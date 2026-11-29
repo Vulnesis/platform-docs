@@ -26,7 +26,7 @@ export const GROUPS = [
   ['AI libraries', 'Belai agents, crews and library items.', ['AgentProfile', 'Crew', 'LibraryItem']],
   ['Keleustes Sandboxes', 'Launch settings and egress for Keleustes Sandboxes.', ['SandboxLaunchProfile', 'SandboxEgressPolicy']],
   ['TEA', 'Products, components and collections published through the Transparency Exchange API.', ['TeaProduct', 'TeaComponent', 'TeaCollection', 'TeaAccessPolicy', 'TeaPublicationTarget']],
-  ['SIEM', 'Guardian searches, detection rules, alerts, reports and log sources.', ['SavedSearch', 'DetectionRule', 'AlertTrigger', 'ScheduledReport', 'LogSource']],
+  ['SIEM', 'Guardian searches, detection rules, alerts, reports, log sources and the Guardian pack.', ['SavedSearch', 'DetectionRule', 'AlertTrigger', 'ScheduledReport', 'LogSource', 'GuardianSubscription']],
   ['Cloud', 'How Vulnesis reaches an AWS estate and what it reads there.', ['AwsConnection', 'AwsAccount', 'CloudSensors']],
   ['API inventory', 'Where OpenAPI and Swagger descriptions are read from.', ['ApiSpecSource']],
   ['Virtual patching', 'Published rule feeds and the configuration runtime sensors enroll with.', ['DetectionRuleFeed', 'RuntimeSensorPolicy']],
@@ -44,7 +44,7 @@ export const OWNER_ONLY_KINDS = new Set(['Organization', 'Member', 'ServiceAccou
 // vdb-site api/internal/config/siem.go SiemKindNames: written in Guardian, which
 // vdb-site vouches to for the caller (a signed assertion, or the caller's own
 // Authentik access token).
-export const GUARDIAN_KINDS = new Set(['SavedSearch', 'DetectionRule', 'AlertTrigger', 'ScheduledReport', 'LogSource']);
+export const GUARDIAN_KINDS = new Set(['SavedSearch', 'DetectionRule', 'AlertTrigger', 'ScheduledReport', 'LogSource', 'GuardianSubscription']);
 // vdb-site api/internal/config/external.go: kinds written in a second phase,
 // after the Postgres transaction commits. Each object has its own result, and
 // one that fails reports phase Failed.
