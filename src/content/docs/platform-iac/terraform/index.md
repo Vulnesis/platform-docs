@@ -8,7 +8,7 @@ checked: ["terraform-provider-resolve@v1.4.1", "vdb-site@fcbbdd3"]
 updated: 29 Nov 2026
 ---
 
-The `vulnesis/resolve` provider manages Vulnesis configuration as code. Each resource is one `vulnetix.com/v1` config document of one [kind](/platform-iac/kinds/catalogue/), applied through the same [server-side engine](/platform-iac/reference/engine/) as `vulnetix config apply` and the Resolve Platform's Download as code. Resources, their examples and their docs are generated from the kind schemas in [`config-schemas`](https://github.com/Vulnesis/config-schemas), so a resource has the fields its kind has.
+The `vulnesis/resolve` provider manages Vulnesis configuration as code. Each resource is one `vulnetix.com/v1` config document of one [kind](/platform-iac/kinds/catalogue/), applied through the same [server-side engine](/platform-iac/reference/engine/) as `vulnesis config apply` and the Resolve Platform's Download as code. Resources, their examples and their docs are generated from the kind schemas in [`config-schemas`](https://github.com/Vulnesis/config-schemas), so a resource has the fields its kind has.
 
 It is one binary for Terraform and OpenTofu, 1.11 or later: secrets use write-only arguments, which arrived in 1.11.
 
@@ -128,7 +128,7 @@ terraform import vulnesis_quality_gate.default default
 terraform import vulnesis_jail_policy.payments_api payments-api
 ```
 
-The first read after an import fills in every field the server holds. Each kind's page shows the import command for its resource, and the repository keeps an `import.sh` beside every example. `vulnetix config export --format hcl` writes resources with `import {}` blocks for what a tenant already has, so the first plan shows no changes; see [Export](/platform-iac/cli/export/).
+The first read after an import fills in every field the server holds. Each kind's page shows the import command for its resource, and the repository keeps an `import.sh` beside every example. `vulnesis config export --format hcl` writes resources with `import {}` blocks for what a tenant already has, so the first plan shows no changes; see [Export](/platform-iac/cli/export/).
 
 ## How state is read, and what a change does
 
@@ -188,7 +188,7 @@ Destroying a resource that another manager owns fails. See the next section.
 
 ## Ownership and drift
 
-Every apply is recorded with the provider's `manager`, `terraform` by default. A GitOps `vulnetix config apply --prune` deletes only objects its own manager owns, so it leaves Terraform's alone, and Terraform cannot delete an object another manager owns. Change `manager` only if you run more than one Terraform configuration against one tenant and want them kept apart.
+Every apply is recorded with the provider's `manager`, `terraform` by default. A GitOps `vulnesis config apply --prune` deletes only objects its own manager owns, so it leaves Terraform's alone, and Terraform cannot delete an object another manager owns. Change `manager` only if you run more than one Terraform configuration against one tenant and want them kept apart.
 
 ## Secrets
 

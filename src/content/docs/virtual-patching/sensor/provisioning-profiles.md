@@ -8,7 +8,7 @@ checked: [cli@d84127e34, vdb-site@07561f7]
 updated: 25 Nov 2026
 ---
 
-A profile replaces the hand-written `/etc/vulnetix-sensor.env` and the per-host flags. It is kept on the site; every device enrolled under it pulls its configuration from there.
+A profile replaces the hand-written `/etc/vulnesis-sensor.env` and the per-host flags. It is kept on the site; every device enrolled under it pulls its configuration from there.
 
 Profiles live on **Sensor Provisioning** (`/resolve/sensor-provisioning`, in the Configuration group). Every route behind it needs a signed-in person: an API key or a sensor credential gets `403`.
 
@@ -52,7 +52,7 @@ The Resolve Platform can show which profile a given email would get (`GET /v1/ru
 | `credentialMode` | The device gets | Who can enroll | Revoke one device | Use when |
 |---|---|---|---|---|
 | `device-key` (default) | `Sensor <deviceUuid>:<secret>`. Only the `/v1/runtime/*` sensor routes accept it. The site keeps only a SHA-256 of the secret. | A person or an MDM | Yes | Almost always. A stolen credential can only report as that sensor, and you revoke it by device. |
-| `user-key` | The enrolling person's own API key, the one `vulnetix auth login` minted. Every request is attributed to them. | A person only. An MDM enroll is refused with `409`. | No: rotate that person's key, which also signs them out of the CLI | Attribution to a named person matters more than per-device revocation |
+| `user-key` | The enrolling person's own API key, the one `vulnesis auth login` minted. Every request is attributed to them. | A person only. An MDM enroll is refused with `409`. | No: rotate that person's key, which also signs them out of the CLI | Attribution to a named person matters more than per-device revocation |
 | `org-key` | The tenant API key, as an env file holds it today | A person or an MDM | No: rotating the org key affects every integration that uses it | Migrating hosts that already run on the org key, without changing what they hold |
 
 ## Configuration
@@ -92,7 +92,7 @@ An edit reaches a connected sensor within seconds, and every sensor within about
 
 An enrolled sensor keeps itself on the latest CLI release with nobody at the host. The guard that runs every minute as root checks `github.com/Vulnetix/cli/releases/latest` at most every 6 hours. When there is a newer tag it:
 
-1. downloads that release's `vulnetix-sensor` binary for the host's architecture and checks its SHA-256 against the release's `checksums.txt` (a mismatch stops the update); when the build pins a release signing key, `checksums.txt` must also carry a valid signature (`checksums.txt.sig`), or the update is refused,
+1. downloads that release's `vulnesis-sensor` binary for the host's architecture and checks its SHA-256 against the release's `checksums.txt` (a mismatch stops the update); when the build pins a release signing key, `checksums.txt` must also carry a valid signature (`checksums.txt.sig`), or the update is refused,
 2. runs the new binary with `--version`, then with `selfcheck` (it must accept the installed credential and profile), before swapping it in,
 3. replaces the installed binary atomically, keeping the old one beside it as `.prev`,
 4. sends a goodbye with the reason `upgrade` and signals the running sensor, which the service restarts onto the new binary.
@@ -101,7 +101,7 @@ The swap is not the end of the update. It stays pending until the new sensor rea
 
 A failed check (GitHub unreachable, a download cut short) is retried after 10 minutes, then 30, then 2 hours, then the usual 6. The guard reads the sensor's environment file, so a proxy set there (`HTTPS_PROXY`) reaches the download. It replaces only the binary its unit runs, and only when that file can be written: a sensor started by hand from another path, or installed read-only, is left alone and says why once. The outcome of the last update (pending, done, rolled back with the reason, or failed) is reported to the site and shown on the sensor list.
 
-**A mirror for hosts that cannot reach GitHub.** Set `"updateBaseUrl"` in the profile's `config` to an https copy of the release layout: `<base>/latest` redirecting to `<base>/tag/<tag>`, and `<base>/download/<tag>/` holding `checksums.txt` (and `checksums.txt.sig` once releases are signed) and the `vulnetix-sensor-linux-amd64` and `-arm64` binaries. The URL may not carry a user name or password. The checksum and signature checks apply to a mirror exactly as to GitHub. The Resolve Platform's profile editor has the field "Update mirror"; in Platform IaC it is `spec.updateBaseUrl` (`update_base_url` in Terraform, provider v1.4.0).
+**A mirror for hosts that cannot reach GitHub.** Set `"updateBaseUrl"` in the profile's `config` to an https copy of the release layout: `<base>/latest` redirecting to `<base>/tag/<tag>`, and `<base>/download/<tag>/` holding `checksums.txt` (and `checksums.txt.sig` once releases are signed) and the `vulnesis-sensor-linux-amd64` and `-arm64` binaries. The URL may not carry a user name or password. The checksum and signature checks apply to a mirror exactly as to GitHub. The Resolve Platform's profile editor has the field "Update mirror"; in Platform IaC it is `spec.updateBaseUrl` (`update_base_url` in Terraform, provider v1.4.0).
 
 A release with a higher major version (v3 to v4) is held, and the sensor says which release is waiting, until the profile sets `"allowMajorUpdate": true`. A major release can change the profile format, the units and the protocol. Like `autoUpdate` it is absent from the configuration until you turn it on, and the Resolve Platform's profile editor has the switch "Allow a new major version"; in Platform IaC it is `spec.allowMajorUpdate` of [`RuntimeSensorPolicy`](/platform-iac/kinds/runtime-sensor-policy/) (`allow_major_update` in Terraform).
 
@@ -135,7 +135,7 @@ Revoke a device from its row. Its credential stops working on its next request (
 
 ### Uninstall codes
 
-For a device under a `locked` profile, issue an uninstall code from its row. The code is valid once, for 24 hours, for that one device. The person runs `sudo vulnetix-sensor uninstall --code <code>`; the sensor sends it to the site, and only on `200` removes itself and is marked revoked. At `standard` and `hardened` no code is needed and uninstall only records itself.
+For a device under a `locked` profile, issue an uninstall code from its row. The code is valid once, for 24 hours, for that one device. The person runs `sudo vulnesis-sensor uninstall --code <code>`; the sensor sends it to the site, and only on `200` removes itself and is marked revoked. At `standard` and `hardened` no code is needed and uninstall only records itself.
 
 ### Delete a profile
 

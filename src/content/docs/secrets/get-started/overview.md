@@ -1,7 +1,7 @@
 ---
 title: Secret detection
 nav: Overview
-description: What vulnetix secrets finds, where it looks, what it sends to Vulnesis, and which pages cover each part.
+description: What vulnesis secrets finds, where it looks, what it sends to Vulnesis, and which pages cover each part.
 order: 1
 sources: [cli/cmd/specialized_scans.go, cli/cmd/scan.go, cli/internal/sast/kinds.go, cli/internal/sast/engine.go, cli/internal/sast/input.go, cli/internal/secretscan/inspect.go, cli/cmd/sarif_persist.go, cli/cmd/config_documents.go]
 checked: [cli@2449840]
@@ -10,16 +10,16 @@ updated: 04 Nov 2026
 
 Secrets scanning is for teams that need to know whether a credential has been written into a repository, its history or its build artefacts, so it can be rotated before someone else finds it. Run it over a whole repository in CI or on demand. To stop a credential at `git commit` inside a coding agent, use the [Strix change guard](/strix/hooks/change-guard/); to stop one being sent to an LLM provider, use the [AI Firewall](/ai-firewall/policy/block-secrets/).
 
-`vulnetix secrets` looks for hard-coded credentials: cloud keys, source-control and CI tokens, AI provider keys, payment keys, database connection strings with passwords, private keys, webhook URLs and about 400 SaaS API tokens. It runs the 1,092 built-in Rego rules of kind `secrets` over your working tree, the printable strings inside binary files, image metadata, decoded Kubernetes `Secret` values and the files changed in your recent git history. It runs on your machine. Credentials are optional.
+`vulnesis secrets` looks for hard-coded credentials: cloud keys, source-control and CI tokens, AI provider keys, payment keys, database connection strings with passwords, private keys, webhook URLs and about 400 SaaS API tokens. It runs the 1,092 built-in Rego rules of kind `secrets` over your working tree, the printable strings inside binary files, image metadata, decoded Kubernetes `Secret` values and the files changed in your recent git history. It runs on your machine. Credentials are optional.
 
-The command is the secrets stage of `vulnetix scan` on its own. These two run the same rules:
+The command is the secrets stage of `vulnesis scan` on its own. These two run the same rules:
 
 ```bash
-vulnetix secrets
-vulnetix scan --only secrets
+vulnesis secrets
+vulnesis scan --only secrets
 ```
 
-`vulnetix secrets` locks the rule set to kind `secrets`: SAST, IaC, container, SCA and licence analysis do not run, and an external pack passed with `--rule` contributes only its rules of kind `secrets`.
+`vulnesis secrets` locks the rule set to kind `secrets`: SAST, IaC, container, SCA and licence analysis do not run, and an external pack passed with `--rule` contributes only its rules of kind `secrets`.
 
 ## What a run does
 

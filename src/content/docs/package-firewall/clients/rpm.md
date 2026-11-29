@@ -16,7 +16,7 @@ updated: 03 Nov 2026
 | Mode | gate: anything under `repodata/` is streamed unchanged; `<name>-<version>-<release>.<arch>.rpm` is checked |
 | Cooldown | no |
 | Default mirror | `https://dl.fedoraproject.org` |
-| Automatic setup | none, needs root. `vulnetix package-firewall rpm` exists but exits with "automatic configuration is not implemented yet"; configure the repository below by hand. |
+| Automatic setup | none, needs root. `vulnesis package-firewall rpm` exists but exits with "automatic configuration is not implemented yet"; configure the repository below by hand. |
 
 The path after `/rpm` is appended to the mirror URL unchanged. With the default mirror, the Fedora release tree is under `/pub/fedora/linux/releases/`.
 

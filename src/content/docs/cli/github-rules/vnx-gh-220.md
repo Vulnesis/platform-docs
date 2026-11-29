@@ -18,7 +18,7 @@ Without private vulnerability reporting, a researcher's only route is often a pu
 | Severity | Low |
 | Confidence | high |
 | CWE | [CWE-1059](https://cwe.mitre.org/data/definitions/1059.html) |
-| Command | `vulnetix gha settings`, `vulnetix gha audit` |
+| Command | `vulnesis gha settings`, `vulnesis gha audit` |
 | Needs | repo, security and analysis. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Enable private vulnerability reporting in the repository's security settings.
 ## Run only this rule
 
 ```sh
-vulnetix gha settings --rule VNX-GH-220
+vulnesis gha settings --rule VNX-GH-220
 ```
 
 ## Scoring

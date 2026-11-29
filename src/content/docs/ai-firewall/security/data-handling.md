@@ -52,7 +52,7 @@ A recorded violation is `policy_uuid`, `policy_name`, `rule_type`, `action` and 
 |---|---|
 | Request content | None; never written |
 | `AiFirewallLog` | No automatic deletion. Turning logging off stops new rows; existing rows remain until the organisation is deleted. |
-| `AiFirewallInventory` | Until cleared with **Clear** on the Resolve Platform or `vulnetix ai-firewall inventory --clear` |
+| `AiFirewallInventory` | Until cleared with **Clear** on the Resolve Platform or `vulnesis ai-firewall inventory --clear` |
 | Guardian copy | Governed by the SIEM's own retention; see [SIEM](/siem/) |
 
 > [!CAREFUL] The provider still has your request
@@ -65,7 +65,7 @@ The hosted gateway runs on AWS ECS Fargate in `ap-southeast-2` (Sydney). Its DNS
 ## Checking it yourself
 
 - The log viewer and `GET /ai-firewall/logs` return every stored field. There is no prompt field to show.
-- `vulnetix ai-firewall status` shows whether logging is on.
+- `vulnesis ai-firewall status` shows whether logging is on.
 - The `X-Vulnetix-Firewall-*` response headers carry rule names and counts, never matched text.
 
 ## Related

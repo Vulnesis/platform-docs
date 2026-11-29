@@ -11,7 +11,7 @@ updated: 04 Nov 2026
 An overlay is a CycloneDX JSON file holding the parts of the document only you know: the supplier of a dependency, the services the code calls, how complete the inventory is, a reviewer's note, a decision about a vulnerability. The CLI merges it into the document it built, then validates the result.
 
 ```bash
-vulnetix cdx --bom-overlay .vulnetix/overlay.cdx.json
+vulnesis cdx --bom-overlay .vulnetix/overlay.cdx.json
 ```
 
 `--bom-overlay` is repeatable. Overlays apply in the order given, and a later one wins where two set the same member, so a shared organisation overlay can be followed by a per-repository one.
@@ -112,20 +112,20 @@ An overlay is how to put a VEX decision into an SBOM the CLI writes. CycloneDX r
 | `response` | Any of `can_not_fix`, `will_not_fix`, `update`, `rollback`, `workaround_available` |
 | `detail` | Free text. CycloneDX asks for "specific details on why the component or service is not impacted" when it is not exploitable. |
 
-An overlay entry with the `id` of a finding a scan already recorded replaces that finding's analysis and keeps its `affects`. `vulnetix cdx` carries the findings in its output file into the next document, and from CLI v4.15.3 the overlay's analysis is applied to them.
+An overlay entry with the `id` of a finding a scan already recorded replaces that finding's analysis and keeps its `affects`. `vulnesis cdx` carries the findings in its output file into the next document, and from CLI v4.15.3 the overlay's analysis is applied to them.
 
 To have a decision suppress findings in later scans, rather than only appear in this document, use [VEX in scans](/vex/scans/vex-file/) or a [VEX source](/platform-iac/guides/vex-sources/). The [status mapping](/vex/#status-mapping) shows how CycloneDX states compare with OpenVEX and CSAF.
 
 ## Check the result
 
 ```bash
-vulnetix cdx --bom-overlay .vulnetix/overlay.cdx.json -o json > /dev/null
+vulnesis cdx --bom-overlay .vulnetix/overlay.cdx.json -o json > /dev/null
 jq '{supplier: .metadata.supplier.name,
      subject: .metadata.component | {name, supplier: .supplier.name},
      services: [.services[].name],
      decisions: [.vulnerabilities[] | select(.analysis) | {id, state: .analysis.state}]}' \
   .vulnetix/sbom.cdx.json
-vulnetix bom validate .vulnetix/sbom.cdx.json
+vulnesis bom validate .vulnetix/sbom.cdx.json
 ```
 
 [`bom validate`](/sbom/read/import-and-validate/) scores completeness, including how many components name a supplier, which is often the reason to write an overlay in the first place.
@@ -135,7 +135,7 @@ vulnetix bom validate .vulnetix/sbom.cdx.json
 The [sbom](/sbom/github-actions/sbom/), [aibom](/sbom/github-actions/aibom/) and [cbom](/sbom/github-actions/cbom/) actions take the values that contain spaces as inputs, one per line where several are allowed:
 
 ```yaml
-- uses: Vulnesis/cli/sbom@v4
+- uses: Vulnesis/cli/sbom@v0.0.1
   with:
     bom-manufacturer: Acme Ltd
     bom-author: |

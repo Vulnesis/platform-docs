@@ -18,7 +18,7 @@ Retired runtimes receive no security patches and are forced onto newer runtimes 
 | Severity | Low |
 | Confidence | high |
 | CWE | [CWE-1104](https://cwe.mitre.org/data/definitions/1104.html) |
-| Command | `vulnetix gha actions`, `vulnetix gha audit` |
+| Command | `vulnesis gha actions`, `vulnesis gha audit` |
 
 ## Remediation
 
@@ -27,7 +27,7 @@ Upgrade to the current major version of the action.
 ## Run only this rule
 
 ```sh
-vulnetix gha actions --rule VNX-GH-107
+vulnesis gha actions --rule VNX-GH-107
 ```
 
 ## Scoring

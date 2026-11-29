@@ -1,5 +1,5 @@
 ---
-title: vulnetix cdx
+title: vulnesis cdx
 description: Generate one local CycloneDX SBOM from manifests, installed packages, container files, pipelines, scripts and compiled binaries, with no network calls.
 order: 1
 sources: [cli/cmd/cdx.go, cli/internal/scanopts/deployment.go, cli/internal/scanopts/authorship.go, cli/internal/cdx/authorship.go]
@@ -7,10 +7,10 @@ checked: [cli@4c8c3b71c]
 updated: 02 Nov 2026
 ---
 
-`vulnetix cdx` writes one CycloneDX JSON document for a directory. It makes no network calls (except Fulcio and Rekor with `--sign`), no VDB lookups and no uploads, updates no memory, runs no quality gate, pulls no image and needs no Docker or Podman daemon. `vulnetix sbom` is an alias.
+`vulnesis cdx` writes one CycloneDX JSON document for a directory. It makes no network calls (except Fulcio and Rekor with `--sign`), no VDB lookups and no uploads, updates no memory, runs no quality gate, pulls no image and needs no Docker or Podman daemon. `vulnesis sbom` is an alias.
 
 ```bash
-vulnetix cdx [path] [flags]
+vulnesis cdx [path] [flags]
 ```
 
 ## What it reads
@@ -86,22 +86,22 @@ Distro packages found with `--include-system` carry the `distro=`, `arch=`, `epo
 
 ```bash
 # Write .vulnetix/sbom.cdx.json and print a summary
-vulnetix cdx
+vulnesis cdx
 
 # Print the CycloneDX JSON to stdout as well
-vulnetix cdx -o cyclonedx-json
+vulnesis cdx -o cyclonedx-json
 
 # An unpacked container filesystem
-vulnetix cdx --container-rootfs ./rootfs
+vulnesis cdx --container-rootfs ./rootfs
 
 # A saved image tar, without Docker
-vulnetix cdx --container-archive ./image.tar --output-file build/image.cdx.json
+vulnesis cdx --container-archive ./image.tar --output-file build/image.cdx.json
 
 # Declared and installed packages only, no inference from pipelines or scripts
-vulnetix cdx --no-ci --no-shell --no-containerfiles
+vulnesis cdx --no-ci --no-shell --no-containerfiles
 
 # CycloneDX 1.6 for a consumer that does not read 1.7
-vulnetix cdx --spec-version 1.6
+vulnesis cdx --spec-version 1.6
 ```
 
 ## What each component records
@@ -142,7 +142,7 @@ A component inferred from a command is graded as an inference: the command may b
 
 ## Existing findings are kept
 
-The default output path is the same file `vulnetix scan` and `vulnetix sca` use as scan memory. When that file already carries `vulnerabilities`, including VEX analysis, `cdx` copies those entries into the new document. A component one of them references that this run did not find again is kept and marked `vulnetix:sbom/carried-over`. An inventory run never deletes finding history.
+The default output path is the same file `vulnesis scan` and `vulnesis sca` use as scan memory. When that file already carries `vulnerabilities`, including VEX analysis, `cdx` copies those entries into the new document. A component one of them references that this run did not find again is kept and marked `vulnetix:sbom/carried-over`. An inventory run never deletes finding history.
 
 ## Signature sidecars
 

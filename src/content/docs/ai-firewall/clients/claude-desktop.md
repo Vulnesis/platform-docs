@@ -7,14 +7,14 @@ checked: [ai-firewall@339de55, cli@4c8c3b7]
 updated: 02 Nov 2026
 ---
 
-Claude Desktop speaks the Anthropic Messages API and can send it to a gateway of your choosing. It has no config file the CLI can write, and it is not in the CLI's client list: `vulnetix ai-firewall install` does nothing for it and `status` does not report it.
+Claude Desktop speaks the Anthropic Messages API and can send it to a gateway of your choosing. It has no config file the CLI can write, and it is not in the CLI's client list: `vulnesis ai-firewall install` does nothing for it and `status` does not report it.
 
 ## Set it up
 
 Store the Anthropic key once for the organisation:
 
 ```bash
-vulnetix ai-firewall key set anthropic --from-env ANTHROPIC_KEY
+vulnesis ai-firewall key set anthropic --from-env ANTHROPIC_KEY
 ```
 
 Then, in the app:
@@ -42,7 +42,7 @@ The menu paths are Claude Desktop's and can change between releases.
 | Status | `code` | Cause | Fix |
 |---|---|---|---|
 | `401` | `invalid_api_key` | The API key field holds an Anthropic key | Use your Vulnesis API key |
-| `403` | `provider_key_missing` | No Anthropic key in the vault. The model picker is empty for the same reason. | `vulnetix ai-firewall key set anthropic`, then restart the app |
+| `403` | `provider_key_missing` | No Anthropic key in the vault. The model picker is empty for the same reason. | `vulnesis ai-firewall key set anthropic`, then restart the app |
 | `403` | `model_not_allowed` | The provider is in allowlist mode and the model is not listed | Pick an allowed model |
 | `404` | `unsupported_api` | The base URL ends in `/v1`, or the slug is not `anthropic` | Use `https://guardrails.vulnes.is/anthropic/<uuid>` |
 

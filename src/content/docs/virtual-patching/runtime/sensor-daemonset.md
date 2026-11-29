@@ -1,6 +1,6 @@
 ---
 title: Sensor as a DaemonSet
-description: Run vulnetix-sensor on every Kubernetes node beside Tetragon, to check every process start against the feeds' hashes, Sigma and YARA rules.
+description: Run vulnesis-sensor on every Kubernetes node beside Tetragon, to check every process start against the feeds' hashes, Sigma and YARA rules.
 order: 3
 nav: DaemonSet (Tetragon)
 sources: [cli/deploy/sensor/kubernetes-node-daemonset.yaml, cli/deploy/sensor/README.md, cli/cmd/vulnetix-sensor/main.go]
@@ -24,7 +24,7 @@ Tetragon writes its events to `/var/run/cilium/tetragon/tetragon.log` on each no
 ## 2. Credentials
 
 ```bash
-kubectl -n kube-system create secret generic vulnetix-sensor \
+kubectl -n kube-system create secret generic vulnesis-sensor \
   --from-literal=VULNESIS_ORG_ID=<org-uuid> \
   --from-literal=VULNESIS_API_KEY=<hmac>
 ```
@@ -37,18 +37,18 @@ Build and push the image as on the [sidecar page](/virtual-patching/runtime/sens
 apiVersion: apps/v1
 kind: DaemonSet
 metadata:
-  name: vulnetix-sensor
+  name: vulnesis-sensor
   namespace: kube-system
 spec:
   selector:
-    matchLabels: { app: vulnetix-sensor }
+    matchLabels: { app: vulnesis-sensor }
   template:
     metadata:
-      labels: { app: vulnetix-sensor }
+      labels: { app: vulnesis-sensor }
     spec:
       containers:
-        - name: vulnetix-sensor
-          image: <registry>/vulnetix-sensor:v3.154.0
+        - name: vulnesis-sensor
+          image: <registry>/vulnesis-sensor:v0.0.1
           args:
             - --mode=monitor
             - --tetragon-export=/var/run/cilium/tetragon/tetragon.log
@@ -57,7 +57,7 @@ spec:
             - --feed=https://vulnes.is/feeds/<org-uuid>/<stix-feed-uuid>
             - --state-dir=/state
           envFrom:
-            - secretRef: { name: vulnetix-sensor }
+            - secretRef: { name: vulnesis-sensor }
           resources:
             requests: { cpu: 20m, memory: 32Mi }
             limits: { memory: 256Mi }
@@ -77,15 +77,15 @@ spec:
         - name: host
           hostPath: { path: /, type: Directory }
         - name: state
-          hostPath: { path: /var/lib/vulnetix-sensor, type: DirectoryOrCreate }
+          hostPath: { path: /var/lib/vulnesis-sensor, type: DirectoryOrCreate }
       tolerations:
         - operator: Exists
 ```
 
 ```bash
-kubectl apply -f vulnetix-sensor-daemonset.yaml
-kubectl -n kube-system rollout status ds/vulnetix-sensor
-kubectl -n kube-system logs ds/vulnetix-sensor --tail=50
+kubectl apply -f vulnesis-sensor-daemonset.yaml
+kubectl -n kube-system rollout status ds/vulnesis-sensor
+kubectl -n kube-system logs ds/vulnesis-sensor --tail=50
 ```
 
 The state directory is a `hostPath`, so each node keeps its sensor identity across pod restarts. `--host-root=/host` is also where the periodic package inventory is read from, so finding pages can say which node has a vulnerable package loaded.

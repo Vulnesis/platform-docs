@@ -1,7 +1,7 @@
 ---
 title: Policy as code with apply and export
 nav: Policy as code
-description: Keep the AI Firewall policy in .vulnetix/ai-firewall.yaml, review changes as pull requests, and apply them from CI with vulnetix ai-firewall apply.
+description: Keep the AI Firewall policy in .vulnetix/ai-firewall.yaml, review changes as pull requests, and apply them from CI with vulnesis ai-firewall apply.
 order: 5
 sources:
   - cli/cmd/ai_firewall_apply.go
@@ -19,9 +19,9 @@ The policy file is the one config-as-code form the AI Firewall has. Every field 
 Start from what is live, so the first apply changes nothing.
 
 ```bash
-vulnetix ai-firewall export
+vulnesis ai-firewall export
 git add .vulnetix/ai-firewall.yaml
-vulnetix ai-firewall apply --dry-run
+vulnesis ai-firewall apply --dry-run
 ```
 
 `export` writes `.vulnetix/ai-firewall.yaml` with `metadata.org` set to your org and `spec.baseline.enabled: false`, and refuses to overwrite an existing file without `--force`. Applying an export straight back is a no-op, with two exceptions:
@@ -34,8 +34,8 @@ To take the recommended rules as well, set `spec.baseline.enabled: true` and dry
 ## Plan, then apply
 
 ```bash
-vulnetix ai-firewall apply --dry-run
-vulnetix ai-firewall apply
+vulnesis ai-firewall apply --dry-run
+vulnesis ai-firewall apply
 ```
 
 The dry run prints the same plan `apply` will execute, under a title that says nothing was changed:
@@ -75,7 +75,7 @@ The changes before it have been made. Fix the cause and run `apply` again; finis
 
 Guardrails and model entries someone added in the Resolve Platform are reported as drift and left alone. Pass `--prune`, or set `spec.prune: true`, when the file is meant to be the whole policy. Without prune, deleting a line from `spec.models` does nothing: the entry stays on the server.
 
-Providers are never pruned, with or without `--prune`. A provider with an action that the file does not mention is reported as drift with the command that clears it. Removing a `deny` opens a provider, so reopening one is always written down as `action: default` or run as `vulnetix ai-firewall policy provider <slug> --clear`.
+Providers are never pruned, with or without `--prune`. A provider with an action that the file does not mention is reported as drift with the command that clears it. Removing a `deny` opens a provider, so reopening one is always written down as `action: default` or run as `vulnesis ai-firewall policy provider <slug> --clear`.
 
 ## Keys
 
@@ -118,10 +118,10 @@ jobs:
       - uses: actions/checkout@v4
       # Install the vulnetix CLI here.
       - name: Plan
-        run: vulnetix ai-firewall apply --dry-run --baseline-required
+        run: vulnesis ai-firewall apply --dry-run --baseline-required
       - name: Apply
         if: github.event_name == 'push'
-        run: vulnetix ai-firewall apply --baseline-required
+        run: vulnesis ai-firewall apply --baseline-required
         env:
           OPENAI_PROVIDER_KEY: ${{ secrets.OPENAI_PROVIDER_KEY }}
 ```
@@ -129,7 +129,7 @@ jobs:
 `apply --dry-run` exits `0` whatever the plan says, so the Plan step shows the changes without failing the job. To fail a job when the live policy has drifted from the committed file, test the JSON plan. Keys and `anyProvider` entries are excluded because they always plan as `update`:
 
 ```bash
-vulnetix ai-firewall apply --dry-run --baseline-required -o json \
+vulnesis ai-firewall apply --dry-run --baseline-required -o json \
   | jq -e '[(.changes // [])[]
             | select(.kind != "key")
             | select((.detail // "") | test("across every provider") | not)

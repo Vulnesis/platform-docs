@@ -14,9 +14,9 @@ The CLI fills in a CycloneDX document from what it can observe: the packages, th
 
 | Command | Writes | Spec version |
 |---|---|---|
-| [`vulnetix cdx`](/sbom/generate/cdx/) (alias `sbom`) | `.vulnetix/sbom.cdx.json`, or `--output-file` | `--spec-version`, `1.6` or `1.7` (default) |
-| [`vulnetix aibom`](/sbom/aibom/overview/) | `.vulnetix/ai-bom.cdx.json` | `--spec-version`, `1.6` or `1.7` |
-| [`vulnetix cbom`](/sbom/cbom/overview/) | `.vulnetix/cbom.cdx.json` | `--spec-version`, `1.6` or `1.7` |
+| [`vulnesis cdx`](/sbom/generate/cdx/) (alias `sbom`) | `.vulnetix/sbom.cdx.json`, or `--output-file` | `--spec-version`, `1.6` or `1.7` (default) |
+| [`vulnesis aibom`](/sbom/aibom/overview/) | `.vulnetix/ai-bom.cdx.json` | `--spec-version`, `1.6` or `1.7` |
+| [`vulnesis cbom`](/sbom/cbom/overview/) | `.vulnetix/cbom.cdx.json` | `--spec-version`, `1.6` or `1.7` |
 | [`scan`](/cli/commands/scan/), `sca`, `sast`, `secrets`, `iac`, `containers` | `.vulnetix/sbom.cdx.json`, and a copy for `-o <file>.cdx.json` | always `1.7` |
 
 The same flags work on all of them. Commands that change a document somebody else wrote, such as [`bom enrich`](/sbom/read/enrich/) and [`bom import`](/sbom/read/import-and-validate/), do not take them: they append themselves to `metadata.tools` and leave the author's identity alone.
@@ -79,7 +79,7 @@ The scan family is the exception. A scan's findings are worth more than the labe
 ## A complete example
 
 ```bash
-vulnetix cdx \
+vulnesis cdx \
   --bom-manufacturer "Acme Ltd" --bom-manufacturer-url https://acme.example \
   --bom-author "Jane Doe <jane@acme.example>" \
   --bom-supplier "Acme Ltd" \

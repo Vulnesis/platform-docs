@@ -21,8 +21,8 @@ The gateway accepts the key as `Authorization: Bearer` (what `ANTHROPIC_AUTH_TOK
 ## With the CLI
 
 ```bash
-vulnetix ai-firewall key set anthropic --from-env ANTHROPIC_KEY   # once per organisation
-vulnetix ai-firewall install claude-code shell
+vulnesis ai-firewall key set anthropic --from-env ANTHROPIC_KEY   # once per organisation
+vulnesis ai-firewall install claude-code shell
 ```
 
 `install claude-code` merges `ANTHROPIC_BASE_URL` (and `ANTHROPIC_MODEL` with `--model`) into the `env` object of `.claude/settings.json`, keeping every other key in the file. Its default scope is `project`: `<git root>/.claude/settings.json`, or `~/.claude/settings.json` outside a repository or with `--scope user`.
@@ -30,7 +30,7 @@ vulnetix ai-firewall install claude-code shell
 The token is not written to `settings.json`, because that file is often committed. `install shell` puts `export ANTHROPIC_AUTH_TOKEN="$VULNESIS_API_KEY"` in your shell rc. With `--embed-key` the literal key goes into `.claude/settings.local.json` instead, mode `600`, and the CLI refuses if that file is in a repository and not git-ignored.
 
 ```bash
-vulnetix ai-firewall install claude-code --scope user --model claude-sonnet-4-5 --dry-run
+vulnesis ai-firewall install claude-code --scope user --model claude-sonnet-4-5 --dry-run
 ```
 
 A `--model` the policy would refuse is an error before anything is written. A provider with no stored key is skipped with the command to fix it.
@@ -66,7 +66,7 @@ with `ANTHROPIC_AUTH_TOKEN` in the environment, or in `.claude/settings.local.js
 
 In Claude Code, `/status` shows the auth token source and the base URL. You want `ANTHROPIC_AUTH_TOKEN` and `https://guardrails.vulnes.is/anthropic/<uuid>`. An OAuth login or `https://api.anthropic.com` means the gateway is not in the path.
 
-From a terminal, `vulnetix ai-firewall status` should show `claude-code` as `wired`. `points elsewhere` raises `bypasses_firewall`.
+From a terminal, `vulnesis ai-firewall status` should show `claude-code` as `wired`. `points elsewhere` raises `bypasses_firewall`.
 
 ## What Claude Code declares
 
@@ -82,7 +82,7 @@ Claude Code resends its full tool list on every request, which is what the [capa
 | `User-Agent`, `x-app` | `claude-cli/<version> (external, cli)` and `cli`; the gateway names the client `claude-code` |
 
 ```bash
-vulnetix ai-firewall inventory --client claude-code
+vulnesis ai-firewall inventory --client claude-code
 ```
 
 A local MCP server is only visible through the `mcp__` prefix, which is a Claude Code naming convention. See [MCP servers](/ai-firewall/policy/mcp-servers/).
@@ -92,7 +92,7 @@ A local MCP server is only visible through the `mcp__` prefix, which is a Claude
 | Status | `code` | Cause | Fix |
 |---|---|---|---|
 | `401` | `invalid_api_key` | The token is a provider key, or empty | Set `ANTHROPIC_AUTH_TOKEN` to your Vulnesis key and empty `ANTHROPIC_API_KEY` |
-| `403` | `provider_key_missing` | No Anthropic key in the vault | `vulnetix ai-firewall key set anthropic` |
+| `403` | `provider_key_missing` | No Anthropic key in the vault | `vulnesis ai-firewall key set anthropic` |
 | `403` | `model_not_allowed` | The provider is in allowlist mode and this model is not listed | Pick an allowed model with `/model`, or allow it |
 | `403` | `model_denied` | The model is denied | Pick another model |
 | `403` | `request_blocked`, `tool_denied`, `mcp_denied`, `skill_denied`, `client_denied` | A rule matched. `blocked_by` names it. | See [Errors](/ai-firewall/reference/errors/) |

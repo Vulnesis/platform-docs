@@ -18,7 +18,7 @@ Actions are dependencies. A vulnerable version, command injection through its in
 | Severity | High |
 | Confidence | high |
 | CWE | [CWE-1395](https://cwe.mitre.org/data/definitions/1395.html) |
-| Command | `vulnetix gha actions`, `vulnetix gha audit` |
+| Command | `vulnesis gha actions`, `vulnesis gha audit` |
 | Needs | action refs. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Upgrade to the fixed version named in the advisory and re-pin to its SHA.
 ## Run only this rule
 
 ```sh
-vulnetix gha actions --rule VNX-GH-105
+vulnesis gha actions --rule VNX-GH-105
 ```
 
 ## Scoring

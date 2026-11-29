@@ -15,7 +15,7 @@ updated: 03 Nov 2026
 | Mode | gate: `repodata.json` is streamed unchanged; `.conda` and `.tar.bz2` downloads are checked |
 | Cooldown | no (gate mode) |
 | Default mirror | `https://conda.anaconda.org` |
-| Automatic setup | none: `vulnetix package-firewall conda` exits 1 |
+| Automatic setup | none: `vulnesis package-firewall conda` exits 1 |
 
 > [!WHY] Why Conda is gated, not filtered
 > conda-forge's `noarch/repodata.json` is about 184 MB. Filtering means holding and policy-checking the whole document, which timed out at the proxy. Gating serves the index as it is and refuses a blocked version when conda downloads it.
@@ -34,7 +34,7 @@ default_channels:
 channel_alias: https://packages.vulnes.is/conda
 ```
 
-The channel path is appended to the mirror, so `/conda/conda-forge` fetches `https://conda.anaconda.org/conda-forge`. conda authenticates with `~/.netrc`, so run any `vulnetix package-firewall <ecosystem>` once, or write the [netrc entry](/package-firewall/get-started/authentication/#what-the-cli-writes) yourself.
+The channel path is appended to the mirror, so `/conda/conda-forge` fetches `https://conda.anaconda.org/conda-forge`. conda authenticates with `~/.netrc`, so run any `vulnesis package-firewall <ecosystem>` once, or write the [netrc entry](/package-firewall/get-started/authentication/#what-the-cli-writes) yourself.
 
 ## Use and verify
 

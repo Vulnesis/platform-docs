@@ -1,5 +1,5 @@
 ---
-title: "vulnetix surface"
+title: "vulnesis surface"
 nav: surface
 description: Check from inside your own network that the routes, operations and hosts registered on your attack surface still answer, and report what responded.
 order: 12
@@ -8,10 +8,10 @@ checked: [cli@v4.13.1]
 updated: 04 Nov 2026
 ---
 
-`vulnetix surface liveness` checks that the routes and hosts on your organisation's attack surface still answer. It runs on your infrastructure, so it can reach internal hosts that Vulnesis's own checker cannot.
+`vulnesis surface liveness` checks that the routes and hosts on your organisation's attack surface still answer. It runs on your infrastructure, so it can reach internal hosts that Vulnesis's own checker cannot.
 
 ```bash
-vulnetix surface liveness [flags]
+vulnesis surface liveness [flags]
 ```
 
 It reads the targets from your attack surface, sends one safe request to each, and reports what answered. The verdicts are worked out by the platform; the command only observes.
@@ -43,8 +43,8 @@ A signed-in organisation. Community credentials are refused. See [Authentication
 
 ```bash
 # Check every registered target
-vulnetix surface liveness
+vulnesis surface liveness
 
 # One repository's routes, over plain HTTP inside a test network
-vulnetix surface liveness --repo acme/payments --scheme http
+vulnesis surface liveness --repo acme/payments --scheme http
 ```

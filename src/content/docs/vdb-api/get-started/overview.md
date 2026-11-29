@@ -1,14 +1,14 @@
 ---
 title: VDB API overview
 nav: Overview
-description: The Vulnesis Vulnerability Database API serves vulnerability, exploit, fix, KEV, detection-rule and package intelligence, and vulnetix vdb CLI commands wrap it.
+description: The Vulnesis Vulnerability Database API serves vulnerability, exploit, fix, KEV, detection-rule and package intelligence, and vulnesis vdb CLI commands wrap it.
 order: 1
 sources: [vdb-api/main.go, vdb-api/internal/handler/openapi-v2.json, vdb-api/internal/handler/openapi-cli.json, vdb-api/internal/handler/openapi.json, vdb-api/internal/middleware/auth.go, vdb-api/internal/middleware/ratelimit.go, cli/cmd/vdb.go]
 checked: [vdb-api@df992c8, cli@4c8c3b71c]
 updated: 05 Nov 2026
 ---
 
-The VDB API is for developers who need vulnerability data inside their own tools, scripts and services: what affects a package, which version fixes it, whether it is exploited. Call the API when you are writing code against it. Use [`vulnetix vdb`](/vdb-api/cli/commands/) for the same routes from a terminal or a shell script without writing HTTP calls, and the [MCP server](/mcp-server/) when an AI agent is the one asking.
+The VDB API is for developers who need vulnerability data inside their own tools, scripts and services: what affects a package, which version fixes it, whether it is exploited. Call the API when you are writing code against it. Use [`vulnesis vdb`](/vdb-api/cli/commands/) for the same routes from a terminal or a shell script without writing HTTP calls, and the [MCP server](/mcp-server/) when an AI agent is the one asking.
 
 The VDB API is a read API over the Vulnesis Vulnerability Database. You send an advisory id, a package, a purl, a CPE or another [input](/vdb-api/api/inputs/), and it answers with the vulnerability record, affected versions, fixes, exploits, KEV status, scores, detection rules and remediation guidance it holds for it.
 
@@ -22,7 +22,7 @@ The VDB API is a read API over the Vulnesis Vulnerability Database. You send an 
 | Authentication | `Authorization: ApiKey <orgId>:<hex>`, or a Bearer token. See [Authentication](/vdb-api/api/authentication/) |
 | Limits | A daily request quota per API key. See [Rate limits](/vdb-api/api/rate-limits/) |
 | Format | JSON. A few routes stream files (exploit archives, raw advisories, CSV, STIX) |
-| CLI | [`vulnetix vdb`](/vdb-api/cli/commands/), about 95 commands over the same routes |
+| CLI | [`vulnesis vdb`](/vdb-api/cli/commands/), about 95 commands over the same routes |
 
 ## v1 and v2
 
@@ -41,7 +41,7 @@ curl -s -H "Authorization: ApiKey ${VULNESIS_ORG_ID}:${VULNESIS_API_KEY}" \
 The same lookup with the CLI:
 
 ```bash
-vulnetix vdb fixes CVE-2021-44228 --ecosystem maven -o json
+vulnesis vdb fixes CVE-2021-44228 --ecosystem maven -o json
 ```
 
 ## Routes without a credential
@@ -73,9 +73,9 @@ The database aggregates public, vendor, government and Vulnetix-derived sources.
 
 - [Quickstart](/vdb-api/get-started/quickstart/): get a key and make your first queries.
 - [Endpoint reference](/vdb-api/reference/endpoints/): every v2 route, grouped by resource, with its parameters.
-- [`vulnetix vdb` commands](/vdb-api/cli/commands/): the CLI reference.
+- [`vulnesis vdb` commands](/vdb-api/cli/commands/): the CLI reference.
 - [Troubleshooting](/vdb-api/reference/troubleshooting/): the errors you are most likely to see, and answers that look wrong but are not.
 
 ## Platform IaC
 
-The VDB API has no configuration of its own to declare. Config-as-code for the Vulnesis platform (`vulnetix config validate|kinds|schema`, the published JSON Schemas and the kinds) is described on [Platform IaC](/platform-iac/).
+The VDB API has no configuration of its own to declare. Config-as-code for the Vulnesis platform (`vulnesis config validate|kinds|schema`, the published JSON Schemas and the kinds) is described on [Platform IaC](/platform-iac/).

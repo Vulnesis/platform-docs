@@ -1,7 +1,7 @@
 ---
 title: SBOM quickstart
 nav: Quickstart
-description: Generate a CycloneDX SBOM with vulnetix cdx, name your organisation and supplier in it, check its completeness, and sign it in CI.
+description: Generate a CycloneDX SBOM with vulnesis cdx, name your organisation and supplier in it, check its completeness, and sign it in CI.
 order: 1.5
 sources: [cli/cmd/cdx.go, cli/cmd/bom.go, cli/internal/bom/quality.go, cli/internal/scanopts/authorship.go, cli/internal/cdx/authorship.go, cli/sbom/action.yml]
 checked: [cli@v4.17.1]
@@ -13,7 +13,7 @@ This page takes a repository from no SBOM to a signed CycloneDX document that sa
 ## Prerequisites
 
 - The Vulnesis CLI on your `PATH`, v4.15.0 or later for the `--bom-manufacturer` and `--bom-supplier` flags ([installing the CLI](/cli/get-started/install/)).
-- No Vulnesis credentials. `vulnetix cdx` makes no uploads.
+- No Vulnesis credentials. `vulnesis cdx` makes no uploads.
 - For step 4, a GitHub Actions job that can request an OIDC token (`id-token: write`).
 
 ## 1. Generate the SBOM
@@ -21,7 +21,7 @@ This page takes a repository from no SBOM to a signed CycloneDX document that sa
 From the repository root:
 
 ```bash
-vulnetix cdx
+vulnesis cdx
 ```
 
 The document is written to `.vulnetix/sbom.cdx.json`, and the terminal summarises what went into it:
@@ -45,7 +45,7 @@ Add `--no-aibom --no-cbom` to keep packages only.
 Without flags, `metadata.manufacturer` is the repository owner from CI or the git remote, and `metadata.supplier` is empty. Name both:
 
 ```bash
-vulnetix cdx --bom-manufacturer "Acme Ltd" --bom-supplier "Acme Ltd"
+vulnesis cdx --bom-manufacturer "Acme Ltd" --bom-supplier "Acme Ltd"
 ```
 
 The document is validated against the CycloneDX schema before it is written. A bad value writes nothing and lists each violation. [Who made the document](/sbom/author/identity/) covers authors, serial numbers and versions.
@@ -53,7 +53,7 @@ The document is validated against the CycloneDX schema before it is written. A b
 ## 3. Check its completeness
 
 ```bash
-vulnetix bom validate .vulnetix/sbom.cdx.json
+vulnesis bom validate .vulnetix/sbom.cdx.json
 ```
 
 Each field shows how many components carry it. An abridged report:
@@ -79,7 +79,7 @@ permissions:
   id-token: write
 steps:
   - uses: actions/checkout@v5
-  - uses: Vulnesis/cli/sbom@v4
+  - uses: Vulnesis/cli/sbom@v0.0.1
     with:
       sign: true
       bom-manufacturer: Acme Ltd

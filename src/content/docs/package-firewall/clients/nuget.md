@@ -19,7 +19,7 @@ updated: 03 Nov 2026
 ## Automatic setup
 
 ```bash
-vulnetix package-firewall nuget
+vulnesis package-firewall nuget
 ```
 
 This replaces `~/.nuget/NuGet/NuGet.Config`, backing up an existing file to `NuGet.Config.vulnetix.bak`:

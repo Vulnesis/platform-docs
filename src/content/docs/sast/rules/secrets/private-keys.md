@@ -9,7 +9,7 @@ updated: "21 Nov 2026"
 generated: true
 ---
 
-14 rules, kind `secrets`. They run under `vulnetix secrets` and the secrets stage of `vulnetix scan`, not under `vulnetix sast`. Each is generated from one entry in `internal/sast/secretsgen/catalog.json`.
+14 rules, kind `secrets`. They run under `vulnesis secrets` and the secrets stage of `vulnesis scan`, not under `vulnesis sast`. Each is generated from one entry in `internal/sast/secretsgen/catalog.json`.
 
 Detection: `keyword` means the pattern is tried only on lines that contain one of the listed keywords (case-insensitive); `entropy` means the matched token must also reach the entry's minimum Shannon entropy. Every catalog rule skips test files, lockfiles, minified and generated files, and paths under `testdata/`, `fixtures/`, `vendor/`, `node_modules/`, `dist/`, `build/` and `src/test/` (the `skip_path` list in `internal/sast/rules/lib_secrets.rego`), and documented example tokens.
 
@@ -30,4 +30,4 @@ Detection: `keyword` means the pattern is tried only on lines that contain one o
 | <a id="vnx-sec-731"></a>`VNX-SEC-731` | Hardcoded session/cookie signing secret | High | keyword + regex + entropy | `session_secret` `cookie secret` `signing key` `secret_key` | CWE-798 |
 | <a id="vnx-sec-732"></a>`VNX-SEC-732` | Hardcoded encryption key (AES/Fernet context) | High | keyword + regex + entropy | `encryption_key` `aes key` `fernet` `secret box` | CWE-798 |
 
-Suppress one with `// nosec <rule-id>` on the line, or `vulnetix ignore add --rule <rule-id>`. See [Suppressing findings](/sast/guides/suppressing-findings/).
+Suppress one with `// nosec <rule-id>` on the line, or `vulnesis ignore add --rule <rule-id>`. See [Suppressing findings](/sast/guides/suppressing-findings/).

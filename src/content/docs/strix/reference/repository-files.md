@@ -14,8 +14,8 @@ updated: 02 Nov 2026
 |---|---|---|
 | `.vulnetix/agent.yaml` | You | The [hook policy](/strix/hooks/policy-file/) |
 | `.vulnetix/license-policy.yaml` | You | A licence allowlist for `license-check` |
-| `.vulnetix/memory.yaml` | `vulnetix scan`, triage, skills | The last scan, history and per-finding triage ([below](#memoryyaml)) |
-| `.vulnetix/capabilities.yaml` | `vulnetix agent capabilities` | Tools on this machine and markers in this repository ([below](#capabilitiesyaml)) |
+| `.vulnetix/memory.yaml` | `vulnesis scan`, triage, skills | The last scan, history and per-finding triage ([below](#memoryyaml)) |
+| `.vulnetix/capabilities.yaml` | `vulnesis agent capabilities` | Tools on this machine and markers in this repository ([below](#capabilitiesyaml)) |
 | `.vulnetix/sast.<ts>.sarif`, `.vulnetix/sast/<branch>.summary.yaml` | `sast-scan` | SAST results and counts |
 | `.vulnetix/secrets.<ts>.json`, `.vulnetix/secrets/<ts>.summary.yaml` | `secret-scan` | Findings and counts, never values |
 | `.vulnetix/iac.<ts>.json`, `.vulnetix/iac/<ts>.summary.yaml` | `iac-scan` | IaC results |
@@ -50,7 +50,7 @@ The CLI defines this file (`cli/internal/memory`). Top-level keys:
 | `history` | list | Earlier scan records, newest first, at most 20 |
 | `findings` | map, keyed by vulnerability id | Triage state per vulnerability |
 | `sast_findings` | map, keyed by fingerprint | SAST finding state: `rule_id`, `severity`, `first_seen`, `last_seen`, `status` (`open`, `resolved`, `suppressed`) |
-| `suppressions` | list | Ignore rules written by `vulnetix ignore` and synced with the Resolve Platform |
+| `suppressions` | list | Ignore rules written by `vulnesis ignore` and synced with the Resolve Platform |
 | `environment` | object | Git and platform context of the last query |
 | `vdb_queries` | list | The last 50 VDB queries: `timestamp`, `command`, `args` |
 
@@ -82,7 +82,7 @@ The CLI defines this file (`cli/internal/memory`). Top-level keys:
 | `history` | Events (`date`, `event`, `detail`), at most 50 per finding |
 
 > [!CAREFUL] The CLI rewrites memory.yaml with only these keys
-> Each `vulnetix scan` loads the file into this structure and writes it back, so a key outside it is dropped. Two skills, `fix` and `dashboard`, still follow an older plugin schema with `schema_version`, `manifests:` and a `vulnerabilities:` list; what they write there does not survive the next scan, and `dashboard` reads those sections. A file that does not parse is replaced by an empty one on the next write, without warning. Keep a copy before editing it by hand.
+> Each `vulnesis scan` loads the file into this structure and writes it back, so a key outside it is dropped. Two skills, `fix` and `dashboard`, still follow an older plugin schema with `schema_version`, `manifests:` and a `vulnerabilities:` list; what they write there does not survive the next scan, and `dashboard` reads those sections. A file that does not parse is replaced by an empty one on the next write, without warning. Keep a copy before editing it by hand.
 
 ### A finding with a decision
 
@@ -120,7 +120,7 @@ The `fix` skill writes, and `dashboard` reads, sections from the older plugin sc
 | `schema_version: 1` | The older format's version marker, in place of `version` |
 | `manifests.<key>` | Per manifest: `path`, `ecosystem`, `last_scanned`, `sbom_generated`, `sbom_path`, `vuln_count`, `scan_source` (`hook`, `fix`, `exploits`, `package-search`). The key is the path with `/` replaced by `--`. |
 | `vulnerabilities.<id>` | The per-vulnerability record, with the same fields as `findings.<id>` plus the sections below |
-| `vulnerabilities.<id>.pocs[]` | Proof-of-concept sources from `vulnetix vdb exploits` (never run): `url`, `source`, `type`, `local_path`, `fetched_date`, `verified`, `analysis` |
+| `vulnerabilities.<id>.pocs[]` | Proof-of-concept sources from `vulnesis vdb exploits` (never run): `url`, `source`, `type`, `local_path`, `fetched_date`, `verified`, `analysis` |
 | `vulnerabilities.<id>.dependabot` | The matching Dependabot alert, read with `gh`: `alert_number`, `alert_state`, `alert_url`, `dismiss_reason`, `dismiss_comment`, `pr_number`, `pr_state`, `pr_url`, `pr_latest_comment`, `last_checked` |
 | `vulnerabilities.<id>.code_scanning` | CodeQL or other code scanning alerts matched to the vulnerability by CWE: `alerts[]` (`alert_number`, `state`, `rule_id`, `rule_name`, `severity`, `dismissed_reason`, `dismissed_comment`, `dismissed_by`, `file_path`, `start_line`, `url`), `tool`, `tool_version`, `last_checked` |
 | `vulnerabilities.<id>.secret_scanning` | GitHub secret scanning alerts: `alerts[]` (`alert_number`, `state`, `secret_type`, `secret_type_display`, `resolution`, `resolution_comment`, `resolved_by`, `validity`, `file_path`, `url`, `push_protection_bypassed`), `last_checked` |
@@ -129,12 +129,12 @@ The `fix` skill writes, and `dashboard` reads, sections from the older plugin sc
 
 ## capabilities.yaml
 
-Written by `vulnetix agent capabilities`; skills read it to scope themselves to what is installed.
+Written by `vulnesis agent capabilities`; skills read it to scope themselves to what is installed.
 
 ```bash
-vulnetix agent capabilities            # refresh if older than 24 hours
-vulnetix agent capabilities --force    # refresh now
-vulnetix agent capabilities --root ../other-repo
+vulnesis agent capabilities            # refresh if older than 24 hours
+vulnesis agent capabilities --force    # refresh now
+vulnesis agent capabilities --root ../other-repo
 ```
 
 | Key | Type | Holds |

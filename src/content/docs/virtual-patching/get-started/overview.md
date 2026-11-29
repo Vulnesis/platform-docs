@@ -8,7 +8,7 @@ checked: [vdb-site@1a06d67, cli@4c8c3b7, saas@50cedf3]
 updated: 04 Nov 2026
 ---
 
-Virtual patching is for teams that run a vulnerable service they cannot upgrade yet, because no fixed version exists or the upgrade has to wait, and need to stop or see exploit attempts in the meantime. When a fixed version exists and you can take it, use [`vulnetix fix`](/sca/autofix/fix/) to move the dependency to it. Use a virtual patch for the time between the finding and that upgrade.
+Virtual patching is for teams that run a vulnerable service they cannot upgrade yet, because no fixed version exists or the upgrade has to wait, and need to stop or see exploit attempts in the meantime. When a fixed version exists and you can take it, use [`vulnesis fix`](/sca/autofix/fix/) to move the dependency to it. Use a virtual patch for the time between the finding and that upgrade.
 
 Vulnesis reads the public proofs of concept for each vulnerability and builds rules from them. A rule is one of two kinds, and the two are never mixed:
 
@@ -30,7 +30,7 @@ Every rule states:
 
 | Route | For | Page |
 |---|---|---|
-| `vulnetix defend <advisory-id>` | One finding, saved into your repository and recorded as a compensating control | [defend command](/virtual-patching/defend/command/) |
+| `vulnesis defend <advisory-id>` | One finding, saved into your repository and recorded as a compensating control | [defend command](/virtual-patching/defend/command/) |
 | A detection rule feed | A curated, published set of rules that your WAF, IDS or SIEM fetches from a stable URL | [Detection rule feeds](/virtual-patching/feeds/detection-rule-feeds/) |
 | The Vulnesis runtime sensor | Running the rules inside your workload, with a person deciding on each hold | [Runtime sensor](/virtual-patching/runtime/sensor/), and [Choose a sensor path](/virtual-patching/get-started/choose-a-sensor-path/) for how to install it |
 

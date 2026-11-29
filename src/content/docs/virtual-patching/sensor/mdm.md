@@ -1,6 +1,6 @@
 ---
 title: MDM enrollment
-description: Enrol vulnetix-sensor on managed Linux devices with no sign-in, using an integration key from your MDM, with steps for Intune, JumpCloud, Fleet and more.
+description: Enrol vulnesis-sensor on managed Linux devices with no sign-in, using an integration key from your MDM, with steps for Intune, JumpCloud, Fleet and more.
 order: 3
 nav: MDM
 sources: [vdb-site/docs/sensor-provisioning-api.md, cli/cmd/vulnetix-sensor/provision_cmds.go, cli/internal/sensor/provision/client.go, cli/deploy/sensor/install.sh]
@@ -16,7 +16,7 @@ Linux only today. The vendors without Linux management are listed at the end, wi
 
 1. An admin creates an **MDM integration** in the Resolve Platform under **Integrations → Device management**. The site generates an Ed25519 key pair, keeps the public key, and shows the private key (base64, a 32-byte seed) and its key id (`kid`) **once**. It is never stored. You can instead paste a public key whose private half you generated yourself.
 2. The admin adds the integration to a [provisioning profile](/virtual-patching/sensor/provisioning-profiles/#matching) with credential mode `device-key` (recommended) or `org-key`. A profile with `user-key` refuses MDM enrollment with `409`, because no person is there to attribute it to.
-3. The MDM writes the private key to `/etc/vulnetix-sensor/mdm.key`, mode `0600`, owner root, and runs `install.sh --enroll --mdm-key /etc/vulnetix-sensor/mdm.key --integration <uuid> --kid <kid>` as root.
+3. The MDM writes the private key to `/etc/vulnesis-sensor/mdm.key`, mode `0600`, owner root, and runs `install.sh --enroll --mdm-key /etc/vulnesis-sensor/mdm.key --integration <uuid> --kid <kid>` as root.
 4. The sensor sends `POST /v1/runtime/provisioning/enroll-mdm` with no `Authorization` header. The body carries the integration, `kid`, the sensor's host key, a device id, the time and a random nonce, signed with the key.
 5. The site checks the signature against the integration's public key. It refuses (`401`) a bad signature, a timestamp more than 5 minutes from its clock, a nonce it has seen before, or a retired key or integration. On success it answers as a person enroll does, and the device appears in the devices list with an empty **Enrolled by** and the MDM device id.
 
@@ -33,21 +33,21 @@ Every provider below runs this script as root, with `MDM_KEY` set however the pr
 
 ```sh
 #!/bin/sh
-# vulnetix-sensor-enroll.sh: run as root.
+# vulnesis-sensor-enroll.sh: run as root.
 set -eu
-VERSION=v3.158.0
+VERSION=v0.0.1
 INTEGRATION=<integration-uuid>
 KID=<kid>
 MDM_KEY="${MDM_KEY:-<private-key-base64>}"
 
-[ -s /etc/vulnetix-sensor/credential ] && exit 0
+[ -s /etc/vulnesis-sensor/credential ] && exit 0
 
-install -d -m 0755 /etc/vulnetix-sensor
-( umask 077; printf '%s\n' "$MDM_KEY" > /etc/vulnetix-sensor/mdm.key )
-chmod 0600 /etc/vulnetix-sensor/mdm.key
+install -d -m 0755 /etc/vulnesis-sensor
+( umask 077; printf '%s\n' "$MDM_KEY" > /etc/vulnesis-sensor/mdm.key )
+chmod 0600 /etc/vulnesis-sensor/mdm.key
 
 curl -fsSL "https://raw.githubusercontent.com/Vulnesis/cli/$VERSION/deploy/sensor/install.sh" \
-  | sh -s -- --enroll --mdm-key /etc/vulnetix-sensor/mdm.key \
+  | sh -s -- --enroll --mdm-key /etc/vulnesis-sensor/mdm.key \
       --integration "$INTEGRATION" --kid "$KID"
 ```
 
@@ -55,7 +55,7 @@ Needs `curl`, outbound HTTPS to `raw.githubusercontent.com`, `github.com` and `w
 
 ## Autoscaled and short-lived hosts
 
-A pool of CI runners, or any group of interchangeable hosts that live minutes, would otherwise appear as a new host per instance, none of them ever removed. Add `--fleet <name>` to the enrol command (`vulnetix-sensor enroll ... --fleet github-runner-x64`; use `--mdm-device-id` for the instance id, because the DMI serial is absent or shared on cloud images). The name is 1 to 63 characters of `a-z`, `0-9`, `.`, `-` and `_`, and it is a label outside the signed message.
+A pool of CI runners, or any group of interchangeable hosts that live minutes, would otherwise appear as a new host per instance, none of them ever removed. Add `--fleet <name>` to the enrol command (`vulnesis-sensor enroll ... --fleet github-runner-x64`; use `--mdm-device-id` for the instance id, because the DMI serial is absent or shared on cloud images). The name is 1 to 63 characters of `a-z`, `0-9`, `.`, `-` and `_`, and it is a label outside the signed message.
 
 The members of a fleet are reported as one repository named for the fleet, so their findings are one list, not one per instance. The site stores one package list for each distinct package set, so forty runners built from one image store it once, and the others show that list. A member that has said nothing for 30 minutes (5 minutes after a goodbye) is retired: it stops appearing in the sensor list, its device credential is revoked, and a package list another member holds is dropped. A spot reclaim sends no goodbye, which is why silence retires it. Do not bake an enrolment into an image: an image that carries the sensor key makes every instance launched from it the same sensor. Enrol each instance at boot, with a key read from a secret store and removed afterwards.
 
@@ -64,7 +64,7 @@ The members of a fleet are reported as one repository named for the fleet, so th
 Microsoft Intune runs bash scripts on enrolled Linux devices as **platform scripts**. Supported distributions are listed on [Intune supported platforms](https://learn.microsoft.com/en-us/intune/fundamentals/ref-supported-platforms) (Ubuntu LTS and RHEL at the time of writing; the scripts page lists an older set).
 
 1. In the Intune admin center, go to **Devices → Manage devices → Scripts and remediations → Platform scripts → Add → Linux**.
-2. Upload `vulnetix-sensor-enroll.sh` with the key written into the `MDM_KEY` default.
+2. Upload `vulnesis-sensor-enroll.sh` with the key written into the `MDM_KEY` default.
 3. Set **Execution context** to **Root**. The default, **User**, runs only when a user signs in and cannot write `/etc`.
 4. Keep the default frequency. Intune runs the script again every 15 minutes by default; the script exits at once on an enrolled device.
 5. Assign it to the device group.
@@ -94,8 +94,8 @@ Fleet runs scripts on Linux hosts as root, in `/bin/sh`, once fleetd has script 
 1. Add the key as a secret variable: **Controls → Variables**, named `FLEET_SECRET_VULNETIX_MDM_KEY` (or the GitOps equivalent). Fleet masks it in the UI and API and expands it on delivery.
 2. In the script, set `MDM_KEY="$FLEET_SECRET_VULNETIX_MDM_KEY"`.
 3. Save it under **Controls → Scripts**.
-4. Run it on hosts: from the host page, `fleetctl run-script --script-path=vulnetix-sensor-enroll.sh --host=<host>`, or the scripts API. A run happens at the host's next check-in, with a 5 minute default timeout.
-5. To cover new hosts automatically, add a policy that fails when the sensor is not enrolled, for example `SELECT 1 FROM file WHERE path = '/etc/vulnetix-sensor/credential';`, and set **Policies → Manage automations → Run script** to this script. Fleet runs it when the policy fails.
+4. Run it on hosts: from the host page, `fleetctl run-script --script-path=vulnesis-sensor-enroll.sh --host=<host>`, or the scripts API. A run happens at the host's next check-in, with a 5 minute default timeout.
+5. To cover new hosts automatically, add a policy that fails when the sensor is not enrolled, for example `SELECT 1 FROM file WHERE path = '/etc/vulnesis-sensor/credential';`, and set **Policies → Manage automations → Run script** to this script. Fleet runs it when the policy fails.
 
 Source: [Scripts](https://fleetdm.com/guides/scripts), [Policy automation: run script](https://fleetdm.com/guides/policy-automation-run-script), [Secrets in scripts](https://fleetdm.com/guides/secrets-in-scripts-and-configuration-profiles), [Agent configuration](https://fleetdm.com/docs/configuration/agent-configuration).
 
@@ -104,7 +104,7 @@ Source: [Scripts](https://fleetdm.com/guides/scripts), [Policy automation: run s
 Omnissa Workspace ONE UEM manages Linux through Intelligent Hub for Linux. Its **Resources → Scripts** and Freestyle Orchestrator do not list Linux; use a **Custom Configuration** profile, which runs a Bash, Python 3, Puppet or Ansible script on the device.
 
 1. Go to **Resources → Profiles & Baselines → Profiles → Add → Add Profile → Linux → Custom Configuration**.
-2. Choose **Bash**, paste the script as the **Installation Script** with the key in the `MDM_KEY` default, and put `vulnetix-sensor uninstall` in the **Removal Script** (on a `locked` profile that needs `--code`, so leave it empty there).
+2. Choose **Bash**, paste the script as the **Installation Script** with the key in the `MDM_KEY` default, and put `vulnesis-sensor uninstall` in the **Removal Script** (on a `locked` profile that needs `--code`, so leave it empty there).
 3. Leave **Enforce Script** off to run it once, or turn it on to run it again at each Hub data transmit (the script exits at once on an enrolled device).
 4. Assign the profile to the smart group.
 
@@ -119,37 +119,37 @@ Ansible, Puppet, Chef and Salt all run as root and have a secret store, so they 
 The full Ansible playbook is on [At scale](/virtual-patching/sensor/iac/#ansible). The tasks that matter:
 
 ```yaml
-- ansible.builtin.copy: { dest: /etc/vulnetix-sensor/mdm.key, content: "{{ vulnetix_mdm_key }}\n", mode: "0600" }
+- ansible.builtin.copy: { dest: /etc/vulnesis-sensor/mdm.key, content: "{{ vulnetix_mdm_key }}\n", mode: "0600" }
   no_log: true
 - ansible.builtin.shell: >
-    curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v3.158.0/deploy/sensor/install.sh
-    | sh -s -- --enroll --mdm-key /etc/vulnetix-sensor/mdm.key --integration {{ vulnetix_integration }} --kid {{ vulnetix_kid }}
-  args: { creates: /etc/vulnetix-sensor/credential }
+    curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.0.1/deploy/sensor/install.sh
+    | sh -s -- --enroll --mdm-key /etc/vulnesis-sensor/mdm.key --integration {{ vulnetix_integration }} --kid {{ vulnetix_kid }}
+  args: { creates: /etc/vulnesis-sensor/credential }
 ```
 
 Puppet:
 
 ```puppet
-file { ['/etc/vulnetix-sensor']: ensure => directory, mode => '0755' }
-file { '/etc/vulnetix-sensor/mdm.key': content => Sensitive(lookup('vulnetix::mdm_key')), mode => '0600', show_diff => false }
-exec { 'vulnetix-sensor-enroll': command => '/bin/sh -c "curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v3.158.0/deploy/sensor/install.sh | sh -s -- --enroll --mdm-key /etc/vulnetix-sensor/mdm.key --integration <uuid> --kid <kid>"', creates => '/etc/vulnetix-sensor/credential', require => File['/etc/vulnetix-sensor/mdm.key'] }
+file { ['/etc/vulnesis-sensor']: ensure => directory, mode => '0755' }
+file { '/etc/vulnesis-sensor/mdm.key': content => Sensitive(lookup('vulnetix::mdm_key')), mode => '0600', show_diff => false }
+exec { 'vulnesis-sensor-enroll': command => '/bin/sh -c "curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.0.1/deploy/sensor/install.sh | sh -s -- --enroll --mdm-key /etc/vulnesis-sensor/mdm.key --integration <uuid> --kid <kid>"', creates => '/etc/vulnesis-sensor/credential', require => File['/etc/vulnesis-sensor/mdm.key'] }
 ```
 
 Chef:
 
 ```ruby
-directory '/etc/vulnetix-sensor' do mode '0755' end
-file '/etc/vulnetix-sensor/mdm.key' do content data_bag_item('vulnetix', 'sensor')['mdm_key']; mode '0600'; sensitive true end
-execute 'vulnetix-sensor-enroll' do command 'curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v3.158.0/deploy/sensor/install.sh | sh -s -- --enroll --mdm-key /etc/vulnetix-sensor/mdm.key --integration <uuid> --kid <kid>'; creates '/etc/vulnetix-sensor/credential' end
+directory '/etc/vulnesis-sensor' do mode '0755' end
+file '/etc/vulnesis-sensor/mdm.key' do content data_bag_item('vulnetix', 'sensor')['mdm_key']; mode '0600'; sensitive true end
+execute 'vulnesis-sensor-enroll' do command 'curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.0.1/deploy/sensor/install.sh | sh -s -- --enroll --mdm-key /etc/vulnesis-sensor/mdm.key --integration <uuid> --kid <kid>'; creates '/etc/vulnesis-sensor/credential' end
 ```
 
 Salt:
 
 ```yaml
-/etc/vulnetix-sensor/mdm.key:
+/etc/vulnesis-sensor/mdm.key:
   file.managed: [{ contents_pillar: vulnetix:mdm_key }, { mode: "0600" }, { makedirs: true }, { show_changes: false }]
-vulnetix-sensor-enroll:
-  cmd.run: [{ name: "curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v3.158.0/deploy/sensor/install.sh | sh -s -- --enroll --mdm-key /etc/vulnetix-sensor/mdm.key --integration <uuid> --kid <kid>" }, { creates: /etc/vulnetix-sensor/credential }, { require: [{ file: /etc/vulnetix-sensor/mdm.key }] }]
+vulnesis-sensor-enroll:
+  cmd.run: [{ name: "curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.0.1/deploy/sensor/install.sh | sh -s -- --enroll --mdm-key /etc/vulnesis-sensor/mdm.key --integration <uuid> --kid <kid>" }, { creates: /etc/vulnesis-sensor/credential }, { require: [{ file: /etc/vulnesis-sensor/mdm.key }] }]
 ```
 
 ## Jamf

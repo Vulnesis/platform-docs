@@ -8,24 +8,24 @@ checked: [cli@v4.24.2]
 updated: 03 Nov 2026
 ---
 
-Installs the CLI and runs [`vulnetix tea release`](/tea/cli/release/), which publishes a product release and its files to the Transparency Exchange API. It needs a Pro plan.
+Installs the CLI and runs [`vulnesis tea release`](/tea/cli/release/), which publishes a product release and its files to the Transparency Exchange API. It needs a Pro plan.
 
 ```yaml
 steps:
   - uses: actions/checkout@v5
-  - uses: Vulnesis/cli/tea-release@v4
+  - uses: Vulnesis/cli/tea-release@v0.0.1
     with:
       tea-files: dist/*.cdx.json
 ```
 
-Runs `vulnetix tea release <tea-files> [--product] [--purl] [--version] [--date] [--visibility] [--pre-release] [--dry-run]`. Credentials are optional: without `org-id` and a credential the CLI runs in community mode. They reach the CLI only as environment variables; see [Credentials](/cli/ci-cd/github-actions/#credentials).
+Runs `vulnesis tea release <tea-files> [--product] [--purl] [--version] [--date] [--visibility] [--pre-release] [--dry-run]`. Credentials are optional: without `org-id` and a credential the CLI runs in community mode. They reach the CLI only as environment variables; see [Credentials](/cli/ci-cd/github-actions/#credentials).
 
 ## Inputs
 
 | Input | Description | Default |
 |---|---|---|
 | `version` | Release of the Vulnesis CLI to install. Empty installs the release this action ref was cut from, which is what a lock file or a SHA pin expects. An exact tag (v4.0.0), a major channel (v4) or latest float instead | - |
-| `binary-path` | Path to an already-built vulnetix binary to use instead of downloading a release | - |
+| `binary-path` | Path to an already-built vulnesis binary to use instead of downloading a release | - |
 | `verify-provenance` | Verify the downloaded CLI against the signed SLSA provenance of its release with cosign, which this action installs: true or false. Every v4 release is signed; set false to install a v3 release that has no provenance.sigstore.json. The SHA-256 checksum is checked either way | `true` |
 | `org-id` | Vulnesis organization ID (UUID), used with api-key. Optional: without credentials the CLI runs in community mode | - |
 | `api-key` | Vulnesis API key. Passed to the CLI as VULNESIS_API_KEY, never on the command line | - |
@@ -85,13 +85,13 @@ jobs:
       attestations: write
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/sbom@v4
+      - uses: Vulnesis/cli/sbom@v0.0.1
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
           artifact-name: sbom
           attest: true
-      - uses: Vulnesis/cli/tea-release@v4
+      - uses: Vulnesis/cli/tea-release@v0.0.1
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}

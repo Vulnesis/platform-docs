@@ -22,10 +22,10 @@ Curation entries and namespace entries use `groupId:artifactId`, for example `co
 ## Automatic setup (Maven)
 
 ```bash
-vulnetix package-firewall maven
+vulnesis package-firewall maven
 ```
 
-This replaces `~/.m2/settings.xml` with the file below. An existing `settings.xml` is first copied to `~/.m2/settings.xml.vulnetix.bak`, and `vulnetix package-firewall uninstall maven` restores it.
+This replaces `~/.m2/settings.xml` with the file below. An existing `settings.xml` is first copied to `~/.m2/settings.xml.vulnetix.bak`, and `vulnesis package-firewall uninstall maven` restores it.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>

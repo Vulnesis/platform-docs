@@ -84,7 +84,7 @@ Automatic rotation works only where the provider's API can create keys:
 | OpenAI | an admin key entry and `projectId` | a project service account, whose key is used |
 | xAI | a management key entry and `teamId` | a team API key |
 | Anthropic | not possible; the Admin API cannot create keys | paste the new key (manual rotation) |
-| Kiro | not possible; there are no API keys, only sign-ins | `vulnetix ai-firewall kiro login`, or paste a sign-in |
+| Kiro | not possible; there are no API keys, only sign-ins | `vulnesis ai-firewall kiro login`, or paste a sign-in |
 
 A rotation creates the new key, checks the provider accepts it, then makes it current in one step. A failure at any step deletes what it created and leaves the current key serving. The old key is deleted at the provider when the grace period ends. Due rotations run every 15 minutes.
 

@@ -9,14 +9,14 @@ updated: "21 Nov 2026"
 generated: true
 ---
 
-The CLI embeds 1899 rules from `internal/sast/rules/`. `vulnetix sast` runs the 793 of kind `sast`; the other kinds run under their own commands and under `vulnetix scan`. Print the same list from the binary you have with `vulnetix sast --list-default-rules`.
+The CLI embeds 1899 rules from `internal/sast/rules/`. `vulnesis sast` runs the 793 of kind `sast`; the other kinds run under their own commands and under `vulnesis scan`. Print the same list from the binary you have with `vulnesis sast --list-default-rules`.
 
 | Kind | Rules | Command |
 |---|---|---|
-| `iac` | 7 | `vulnetix iac` |
-| `oci` | 7 | `vulnetix containers` |
-| `sast` | 793 | `vulnetix sast` |
-| `secrets` | 1092 | `vulnetix secrets` |
+| `iac` | 7 | `vulnesis iac` |
+| `oci` | 7 | `vulnesis containers` |
+| `sast` | 793 | `vulnesis sast` |
+| `secrets` | 1092 | `vulnesis secrets` |
 
 | Severity | Rules |
 |---|---|

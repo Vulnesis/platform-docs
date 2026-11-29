@@ -128,7 +128,7 @@ const rules = files.map((f) => {
     const kv = p.match(/^\*\*([^:]+):\*\* (.*)$/);
     return kv ? [kv[1], kv[2]] : ['Severity', p];
   }));
-  const task = (fields.Command.match(/vulnetix gha (\w+)/) ?? [])[1];
+  const task = (fields.Command.match(/(?:vulnetix|vulnesis) gha (\w+)/) ?? [])[1];
   if (!TASKS[task]) throw new Error(`${f}: unknown task in ${fields.Command}`);
   const line = (label) => (body.match(new RegExp(`^\\*\\*${label}:\\*\\* (.*)$`, 'm')) ?? [])[1];
   const section = (h) => (body.match(new RegExp(`^## ${h}\\n\\n([\\s\\S]*?)(?=\\n## |$)`, 'm')) ?? [])[1]?.trim();
@@ -183,7 +183,7 @@ for (const r of rules) {
     ['Severity', r.severity],
     ['Confidence', r.confidence],
     ['CWE', r.cwe],
-    ['Command', `\`vulnetix gha ${r.task}\`, \`vulnetix gha audit\``],
+    ['Command', `\`vulnesis gha ${r.task}\`, \`vulnesis gha audit\``],
     ...(r.needs ? [['Needs', `${r.needs}. Without them the rule is reported as not evaluated, never as passed.`]] : []),
     ...(r.uses ? [['Uses, when available', `${r.uses}, to rate each finding against the repository's own configuration.`]] : []),
     ...(r.mappings ? [['Mappings', r.mappings]] : []),
@@ -210,7 +210,7 @@ for (const r of rules) {
     '## Run only this rule',
     '',
     '```sh',
-    `vulnetix gha ${r.task} --rule ${r.id}`,
+    `vulnesis gha ${r.task} --rule ${r.id}`,
     '```',
     '',
   ];
@@ -224,12 +224,12 @@ const idx = [
   frontmatter({
     title: 'GitHub posture rules',
     nav: 'All rules',
-    description: 'The VNX-GH rules vulnetix gha evaluates: workflow injection and privilege flaws, the action supply chain, and repository and organisation settings.',
+    description: 'The VNX-GH rules vulnesis gha evaluates: workflow injection and privilege flaws, the action supply chain, and repository and organisation settings.',
     order: 0,
     sources: Object.values(TASKS).map((t) => `vdb-sca-match/ghaudit/${t.file}`).concat(['cli/internal/ghtasks/docs.go']),
   }),
   banner,
-  `${rules.length} rules. The same engine runs in the \`vulnetix gha\` posture commands and in the Software Factory on GitHub App events, so a finding means the same thing in both places. The commands, their flags and the GitHub token each one needs are on [GitHub posture commands](/cli/commands/gha/).`,
+  `${rules.length} rules. The same engine runs in the \`vulnesis gha\` posture commands and in the Software Factory on GitHub App events, so a finding means the same thing in both places. The commands, their flags and the GitHub token each one needs are on [GitHub posture commands](/cli/commands/gha/).`,
   '',
   '| Context | Meaning |',
   '|---|---|',
@@ -239,7 +239,7 @@ const idx = [
 ];
 for (const [task, t] of Object.entries(TASKS)) {
   const rs = rules.filter((r) => r.task === task);
-  idx.push(`## ${t.title} (\`vulnetix gha ${task}\`)`, '', '| Rule | Severity | Context |', '|---|---|---|');
+  idx.push(`## ${t.title} (\`vulnesis gha ${task}\`)`, '', '| Rule | Severity | Context |', '|---|---|---|');
   for (const r of rs) {
     const ctx = [r.needs && `needs ${r.needs}`, r.uses && `uses ${r.uses}`].filter(Boolean).join('; ');
     idx.push(`| [${r.id}](/cli/github-rules/${slug(r.id)}/): ${dashes(r.name)} | ${r.severity} | ${ctx} |`);

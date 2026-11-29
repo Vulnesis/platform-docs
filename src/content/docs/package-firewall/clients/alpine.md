@@ -16,7 +16,7 @@ updated: 03 Nov 2026
 | Mode | gate: `APKINDEX.tar.gz` is streamed unchanged; `<name>-<version>-r<n>.apk` is checked |
 | Cooldown | no |
 | Default mirror | `https://dl-cdn.alpinelinux.org` |
-| Automatic setup | none, needs root. `vulnetix package-firewall alpine` exists but exits with "automatic configuration is not implemented yet"; configure the repository below by hand. |
+| Automatic setup | none, needs root. `vulnesis package-firewall alpine` exists but exits with "automatic configuration is not implemented yet"; configure the repository below by hand. |
 
 ## Configuration
 

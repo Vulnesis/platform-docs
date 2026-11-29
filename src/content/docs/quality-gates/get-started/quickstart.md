@@ -1,7 +1,7 @@
 ---
 title: Quality gates quickstart
 nav: Quickstart
-description: Set your organisation's Quality Gate in a QualityGate document, apply it, run vulnetix scan and read the exit code, then add the Jail gate.
+description: Set your organisation's Quality Gate in a QualityGate document, apply it, run vulnesis scan and read the exit code, then add the Jail gate.
 order: 1.5
 sources: [cli/cmd/config.go, cli/cmd/config_engine_alias.go, cli/cmd/quality_gate_enforce.go, cli/cmd/scan.go, cli/cmd/jail.go, cli/cmd/jail_render.go]
 checked: [cli@v4.17.1]
@@ -29,7 +29,7 @@ spec:
   severity: high
   blockMalware: true
 EOF
-vulnetix config validate
+vulnesis config validate
 ```
 
 ```text
@@ -41,15 +41,15 @@ A field you leave out leaves the matching scan flag in charge. [Settings](/quali
 ## 2. Apply it to the organisation
 
 ```bash
-vulnetix config apply
+vulnesis config apply
 ```
 
-Apply prints the plan and accepts only `yes`. In CI, pass `--auto-approve`. `vulnetix config set quality-gate --severity high` does the same, but is deprecated in favour of the document.
+Apply prints the plan and accepts only `yes`. In CI, pass `--auto-approve`. `vulnesis config set quality-gate --severity high` does the same, but is deprecated in favour of the document.
 
 ## 3. Scan
 
 ```bash
-vulnetix scan --severity low --verbose
+vulnesis scan --severity low --verbose
 ```
 
 The organisation's settings replace the scan's flags, even ones you pass. With `--verbose` the CLI says so on stderr:
@@ -79,10 +79,10 @@ A breach is named with its count, for example `--severity high: 2 vulnerabilitie
 Jail judges the repository's accumulated state across every tool, on the server. Run it after the scan has uploaded:
 
 ```bash
-vulnetix jail
+vulnesis jail
 ```
 
-The verdict starts with `CLEAR`, `JAILED`, `INDETERMINATE` or `NO POLICY`, then names the repository, branch and policy. It exits `0` clear, `1` jailed and `3` indeterminate. An organisation with no jail policy reports `NO POLICY` and exits `0`, so the step is safe to add before rules exist. `vulnetix scan --jail` folds both gates into one step.
+The verdict starts with `CLEAR`, `JAILED`, `INDETERMINATE` or `NO POLICY`, then names the repository, branch and policy. It exits `0` clear, `1` jailed and `3` indeterminate. An organisation with no jail policy reports `NO POLICY` and exits `0`, so the step is safe to add before rules exist. `vulnesis scan --jail` folds both gates into one step.
 
 ## Next
 

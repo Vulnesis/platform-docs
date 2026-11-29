@@ -46,8 +46,8 @@ Outside a git repository nothing is blamed, and every critical or high credentia
 ## `--explain`
 
 ```bash
-vulnetix secrets --explain VNX-SEC-001
-vulnetix secrets --explain deploy/prod.tfvars
+vulnesis secrets --explain VNX-SEC-001
+vulnesis secrets --explain deploy/prod.tfvars
 ```
 
 With a rule id or a file path, `--explain` prints the rotation steps in order (revoke at the provider, check its access logs from the commit date, issue a replacement, remove the copies) and then each place with its status: `committed a1b2c3d · 2026-09-03`, `in git history` or `not committed`. It never prints the value or its line, because the match span is not recorded and a wrong guess at it would print the secret.

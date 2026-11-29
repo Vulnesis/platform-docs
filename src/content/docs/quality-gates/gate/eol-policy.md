@@ -48,9 +48,9 @@ The scan reads the four severities from the organization only when `--block-eol`
 ## Configure
 
 ```bash
-vulnetix config set eol-policy --next-quarter-severity skip --this-quarter-severity low
-vulnetix config set quality-gate --block-eol true
-vulnetix config get eol-policy
+vulnesis config set eol-policy --next-quarter-severity skip --this-quarter-severity low
+vulnesis config set quality-gate --block-eol true
+vulnesis config get eol-policy
 ```
 
 `config set eol-policy` writes only the buckets you pass. In a `QualityGate` document:

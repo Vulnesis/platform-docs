@@ -13,7 +13,7 @@ updated: 02 Nov 2026
 A secret in a prompt is a `blocked_pattern` rule with action `block`. The request is refused with `403 request_blocked`, the error names the rule, and nothing reaches the provider.
 
 ```bash
-vulnetix ai-firewall policy guardrail "Private key material" \
+vulnesis ai-firewall policy guardrail "Private key material" \
   --rule-type blocked_pattern \
   --action block \
   --pattern='-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY(?: BLOCK)?-----' \
@@ -28,7 +28,7 @@ For a credential, `block` is the right action. `redact` forwards the request wit
 
 ## The baseline already covers the common secrets
 
-The [recommended baseline](/ai-firewall/policy/recommended-baseline/) ships eleven secret rules at priorities 10 to 20, all `block` and enabled. `vulnetix ai-firewall apply` composes them in by default; the Resolve Platform adds them from the Blueprints panel.
+The [recommended baseline](/ai-firewall/policy/recommended-baseline/) ships eleven secret rules at priorities 10 to 20, all `block` and enabled. `vulnesis ai-firewall apply` composes them in by default; the Resolve Platform adds them from the Blueprints panel.
 
 | Baseline id | Matches |
 |---|---|
@@ -91,11 +91,11 @@ Internal hostnames, `flag` (change the suffixes to your own):
 Rules run in ascending priority and a block stops evaluation, so put the highest-confidence rules first:
 
 ```bash
-vulnetix ai-firewall policy guardrail no-gitlab-tokens \
+vulnesis ai-firewall policy guardrail no-gitlab-tokens \
   --rule-type blocked_pattern --action block \
   --pattern='\bglpat-[A-Za-z0-9_-]{20,}\b' --priority 21
 
-vulnetix ai-firewall policy guardrail flag-internal-hosts \
+vulnesis ai-firewall policy guardrail flag-internal-hosts \
   --rule-type blocked_pattern --action flag \
   --pattern='(?i)\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:internal|corp|intranet)\b' --priority 40
 ```
@@ -123,7 +123,7 @@ spec:
 
 Scanner rules often use PCRE lookarounds, which RE2 does not support. The CLI and both APIs refuse such a pattern with `pattern does not compile`; drop the lookaround and match the surrounding text instead. See [Regex reference](/ai-firewall/reference/regex-reference/).
 
-The gateway is the last control, not the first. Scan repositories with [`vulnetix scan`](/secrets/) so secrets are caught before anyone pastes them.
+The gateway is the last control, not the first. Scan repositories with [`vulnesis scan`](/secrets/) so secrets are caught before anyone pastes them.
 
 ## Related
 

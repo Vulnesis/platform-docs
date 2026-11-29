@@ -65,4 +65,4 @@ The extension's own download is not quarantined. Clearing `vulnetix.cli.path` le
 
 ## Reporting a problem
 
-Include the output channel with `vulnetix.trace.server` set to `verbose`, the editor and its version (**Help > About**), the OS, and the output of `vulnetix lsp --version 2>/dev/null`. The log contains file paths; redact them if needed.
+Include the output channel with `vulnetix.trace.server` set to `verbose`, the editor and its version (**Help > About**), the OS, and the output of `vulnesis lsp --version 2>/dev/null`. The log contains file paths; redact them if needed.

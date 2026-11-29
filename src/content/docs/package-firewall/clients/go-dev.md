@@ -22,7 +22,7 @@ This proxies the pkg.go.dev API used by `pkgsite-cli`. It does not download modu
 ## Automatic setup
 
 ```bash
-vulnetix package-firewall go-dev
+vulnesis package-firewall go-dev
 ```
 
 This writes only the `~/.netrc` entry. `pkgsite-cli` has no config file, so the command prints how to pass the API base.
@@ -44,4 +44,4 @@ pkgsite-cli -api https://packages.vulnes.is/go-dev/v1beta package github.com/goo
 
 ## Remove
 
-There is no config file to remove. Drop the shared credential with `vulnetix package-firewall uninstall go-dev --remove-credentials`, which also breaks every other ecosystem that relies on it.
+There is no config file to remove. Drop the shared credential with `vulnesis package-firewall uninstall go-dev --remove-credentials`, which also breaks every other ecosystem that relies on it.

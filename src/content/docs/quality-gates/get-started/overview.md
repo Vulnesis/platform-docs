@@ -17,10 +17,10 @@ Vulnesis has two organization policies that decide whether CI goes red. They ans
 | Question | Should this scan's findings break this build? | Is this repository, across every tool that has reported for it, in breach of policy? |
 | Evaluated | In the CLI, against one run's findings | On the server, against the latest result per tool per category |
 | Configured as | Nine settings plus four EOL severities, one row per organization | An ordered list of rules, an org default plus optional per-repository overrides |
-| Runs in | `vulnetix scan`, `sca`, `sast`, `secrets`, `containers`, `iac` | `vulnetix jail`, or `--jail` on the scan commands |
+| Runs in | `vulnesis scan`, `sca`, `sast`, `secrets`, `containers`, `iac` | `vulnesis jail`, or `--jail` on the scan commands |
 | Exit codes | `0` pass, `1` a gate breached | `0` clear, `1` jailed, `2` usage error, `3` indeterminate |
 | Resolve Platform | [www.vulnes.is/resolve/quality-gate](https://www.vulnes.is/resolve/quality-gate) | [www.vulnes.is/resolve/jail](https://www.vulnes.is/resolve/jail) |
-| CLI | `vulnetix config set quality-gate`, `config set eol-policy` | `vulnetix jail`, `jail exempt` |
+| CLI | `vulnesis config set quality-gate`, `config set eol-policy` | `vulnesis jail`, `jail exempt` |
 
 Both belong to the organization (the tenant), so every member of a Business organization is held to the same policy.
 
@@ -51,6 +51,6 @@ Run the Jail gate in a workflow with the [jail GitHub Action](/quality-gates/git
 
 ## Platform IaC
 
-The organization's quality gate is the [`QualityGate`](/platform-iac/kinds/quality-gate/) kind, with every field mapped to its scan flag on that page. `vulnetix config apply` sets it, or `vulnetix config set quality-gate` and `config set eol-policy`. Jail policy is [`JailPolicy`](/platform-iac/kinds/jail-policy/) (the ordered rules, for the tenant default or one repository) and [`JailExemption`](/platform-iac/kinds/jail-exemption/) (a time-boxed waiver). A jail rule can take a `when`; see [where it is evaluated](/platform-iac/reference/cel/#jailpolicy). The licence files are [`LicensePolicy`](/platform-iac/kinds/license-policy/) and [`LicenseExceptions`](/platform-iac/kinds/license-exceptions/). See the [kind catalogue](/platform-iac/kinds/catalogue/).
+The organization's quality gate is the [`QualityGate`](/platform-iac/kinds/quality-gate/) kind, with every field mapped to its scan flag on that page. `vulnesis config apply` sets it, or `vulnesis config set quality-gate` and `config set eol-policy`. Jail policy is [`JailPolicy`](/platform-iac/kinds/jail-policy/) (the ordered rules, for the tenant default or one repository) and [`JailExemption`](/platform-iac/kinds/jail-exemption/) (a time-boxed waiver). A jail rule can take a `when`; see [where it is evaluated](/platform-iac/reference/cel/#jailpolicy). The licence files are [`LicensePolicy`](/platform-iac/kinds/license-policy/) and [`LicenseExceptions`](/platform-iac/kinds/license-exceptions/). See the [kind catalogue](/platform-iac/kinds/catalogue/).
 
 When [Drift protection](/platform-iac/guides/drift-protection/) is on, a change made in the Resolve Platform or through a legacy API to the quality gate, jail policy or jail exemptions that is managed as code (by Terraform or a repository) is refused with HTTP 409 `managed_by_platform_iac`. Change it where it is declared, or ask an owner to turn Drift protection off.

@@ -18,7 +18,7 @@ Push protection stops a credential before it reaches history; secret scanning fi
 | Severity | Medium |
 | Confidence | high |
 | CWE | [CWE-798](https://cwe.mitre.org/data/definitions/798.html) |
-| Command | `vulnetix gha settings`, `vulnetix gha audit` |
+| Command | `vulnesis gha settings`, `vulnesis gha audit` |
 | Needs | repo, security and analysis. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Enable secret scanning and push protection.
 ## Run only this rule
 
 ```sh
-vulnetix gha settings --rule VNX-GH-212
+vulnesis gha settings --rule VNX-GH-212
 ```
 
 ## Scoring

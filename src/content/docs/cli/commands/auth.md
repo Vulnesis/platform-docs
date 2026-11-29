@@ -1,6 +1,6 @@
 ---
 title: auth
-description: Every flag of vulnetix auth, auth login, auth status, auth verify and auth logout.
+description: Every flag of vulnesis auth, auth login, auth status, auth verify and auth logout.
 order: 8
 sources: [cli/cmd/auth.go, cli/internal/upload/client.go]
 checked: [cli@24498404a]
@@ -12,8 +12,8 @@ How the methods and stores behave is on [Authentication](/cli/authentication/ove
 ## auth login
 
 ```sh
-vulnetix auth login [flags]
-vulnetix auth [flags]          # the same
+vulnesis auth login [flags]
+vulnesis auth [flags]          # the same
 ```
 
 | Flag | Default | Effect |
@@ -27,12 +27,12 @@ vulnetix auth [flags]          # the same
 | `--store-dir <dir>` | `$HOME/.vulnetix` | Write the home or keyring metadata file here, for this login only. Not read back; see [Storage](/cli/authentication/storage/#custom-directory). |
 | `--method <m>` | | Deprecated; fails when used without a credential flag |
 
-`--api-key`, `--secret` and `--token` are mutually exclusive. With none of them, the browser device flow runs. On the parent `vulnetix auth`, `--token`'s help text calls it a deprecated alias for `--api-key`, but it is handled as a bearer token, as on `auth login`.
+`--api-key`, `--secret` and `--token` are mutually exclusive. With none of them, the browser device flow runs. On the parent `vulnesis auth`, `--token`'s help text calls it a deprecated alias for `--api-key`, but it is handled as a bearer token, as on `auth login`.
 
 ## auth status
 
 ```sh
-vulnetix auth status [--base-url <url>]
+vulnesis auth status [--base-url <url>]
 ```
 
 Prints the credential in use (organisation, method, source, plan, masked secret), every source's state, and the Package Firewall ecosystems. `--base-url` (default `https://api-vdb.vulnes.is/v1`) is where the plan is looked up, with a 3-second limit. Always exits `0`; it does not prove the credential works.
@@ -40,7 +40,7 @@ Prints the credential in use (organisation, method, source, plan, masked secret)
 ## auth verify
 
 ```sh
-vulnetix auth verify
+vulnesis auth verify
 ```
 
 Loads the credential in use and calls an authenticated VDB endpoint (a full token exchange for SigV4). Writes nothing. Exits `0` when accepted, `1` when nothing is found (`no credentials found`) or the API refuses it (`verification failed: ...`).
@@ -50,7 +50,7 @@ Loads the credential in use and calls an authenticated VDB endpoint (a full toke
 ## auth logout
 
 ```sh
-vulnetix auth logout
+vulnesis auth logout
 ```
 
 Deletes `./.vulnetix/credentials.json` and the home credentials file, and the keychain entries they reference. Leaves environment variables and netrc alone. Exits `1` only when a file cannot be removed.

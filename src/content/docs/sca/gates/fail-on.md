@@ -11,8 +11,8 @@ updated: 02 Nov 2026
 A gate decides the exit code. Display flags such as `--min-severity` and `--filter` never do.
 
 ```bash
-vulnetix sca --fail-on high,kev,malware
-vulnetix sca --fail-on exploit=active --fail-on eol=high --fail-on cooldown=7d
+vulnesis sca --fail-on high,kev,malware
+vulnesis sca --fail-on exploit=active --fail-on eol=high --fail-on cooldown=7d
 ```
 
 `--fail-on` takes comma-separated rules and can be repeated. An unknown rule fails the run and lists the valid ones.
@@ -75,7 +75,7 @@ Artefacts (`.vulnetix/sbom.cdx.json`, `memory.yaml`, `--output` files) are writt
 | `1` | A gate breached, or the command failed (bad flag, unreadable path, API failure) |
 | `3` | `--jail` only: the jail gate could not reach a verdict |
 
-`vulnetix sca`, `fix`, `containers` and `license` do not use exit `2`; flag errors exit `1`. Exit `2` belongs to the standalone `vulnetix jail` command.
+`vulnesis sca`, `fix`, `containers` and `license` do not use exit `2`; flag errors exit `1`. Exit `2` belongs to the standalone `vulnesis jail` command.
 
 A breach prints `quality gate(s) breached:` followed by one message per gate, for example `--severity high: 3 vulnerabilities at or above the threshold`.
 

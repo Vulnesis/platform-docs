@@ -12,8 +12,8 @@ Every snippet runs the same four lines. The rest is how each platform supplies `
 ```sh
 curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
 export PATH="$HOME/.local/bin:$PATH"
-vulnetix auth verify
-vulnetix scan --fail-on high -o dist/sbom.cdx.json -o dist/results.sarif
+vulnesis auth verify
+vulnesis scan --fail-on high -o dist/sbom.cdx.json -o dist/results.sarif
 ```
 
 On most of these platforms the CLI reads no platform-specific pipeline context and attributes results from the git checkout (repository, commit, branch). Pods (Tekton, Argo) are detected as `kubernetes`, and Gitea and Forgejo runners as GitHub Actions. Use `--project`, `--environment` and `--tag key=value`, or the `VULNESIS_*` variables, for anything else. The images below are examples: any image with `sh`, `curl` and CA certificates works. Exit codes, gates and output files are on [CI/CD](/cli/ci-cd/overview/).
@@ -35,9 +35,9 @@ jobs:
           command: |
             curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
             export PATH="$HOME/.local/bin:$PATH"
-            vulnetix auth verify
+            vulnesis auth verify
             mkdir -p dist
-            vulnetix scan --fail-on high -o dist/sbom.cdx.json -o dist/results.sarif
+            vulnesis scan --fail-on high -o dist/sbom.cdx.json -o dist/results.sarif
       - store_artifacts:
           path: dist
 workflows:
@@ -57,9 +57,9 @@ steps:
     command: |
       curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
       export PATH="$HOME/.local/bin:$PATH"
-      vulnetix auth verify
+      vulnesis auth verify
       mkdir -p dist
-      vulnetix scan --fail-on high -o dist/sbom.cdx.json -o dist/results.sarif
+      vulnesis scan --fail-on high -o dist/sbom.cdx.json -o dist/results.sarif
     artifact_paths: "dist/*"
 ```
 
@@ -72,8 +72,8 @@ language: minimal
 script:
   - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
   - export PATH="$HOME/.local/bin:$PATH"
-  - vulnetix auth verify
-  - vulnetix scan --fail-on high
+  - vulnesis auth verify
+  - vulnesis scan --fail-on high
 ```
 
 ## Drone
@@ -94,8 +94,8 @@ steps:
       - apk add --no-cache curl ca-certificates git
       - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
       - export PATH="$HOME/.local/bin:$PATH"
-      - vulnetix auth verify
-      - vulnetix scan --fail-on high
+      - vulnesis auth verify
+      - vulnesis scan --fail-on high
 ```
 
 ## Woodpecker
@@ -113,8 +113,8 @@ steps:
       - apk add --no-cache curl ca-certificates git
       - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
       - export PATH="$HOME/.local/bin:$PATH"
-      - vulnetix auth verify
-      - vulnetix scan --fail-on high
+      - vulnesis auth verify
+      - vulnesis scan --fail-on high
 ```
 
 ## Tekton
@@ -142,8 +142,8 @@ spec:
         apk add --no-cache curl ca-certificates git
         curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
         export PATH="$HOME/.local/bin:$PATH"
-        vulnetix auth verify
-        vulnetix scan --fail-on high
+        vulnesis auth verify
+        vulnesis scan --fail-on high
 ```
 
 ## Argo Workflows
@@ -173,8 +173,8 @@ spec:
             apk add --no-cache curl ca-certificates git
             curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
             export PATH="$HOME/.local/bin:$PATH"
-            vulnetix auth verify
-            vulnetix scan --fail-on high
+            vulnesis auth verify
+            vulnesis scan --fail-on high
         env:
           - name: VULNESIS_ORG_ID
             valueFrom: { secretKeyRef: { name: vulnetix, key: org-id } }
@@ -199,9 +199,9 @@ phases:
   build:
     commands:
       - export PATH="$HOME/.local/bin:$PATH"
-      - vulnetix auth verify
+      - vulnesis auth verify
       - mkdir -p dist
-      - vulnetix scan --fail-on high -o dist/sbom.cdx.json -o dist/results.sarif
+      - vulnesis scan --fail-on high -o dist/sbom.cdx.json -o dist/results.sarif
 artifacts:
   files: ["dist/**/*"]
 ```
@@ -222,8 +222,8 @@ steps:
         apk add --no-cache curl ca-certificates git
         curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir /workspace/.bin
         export PATH="/workspace/.bin:$$PATH"
-        vulnetix auth verify
-        vulnetix scan --fail-on high
+        vulnesis auth verify
+        vulnesis scan --fail-on high
     secretEnv: [VULNESIS_ORG_ID, VULNESIS_API_KEY]
 availableSecrets:
   secretManager:
@@ -250,8 +250,8 @@ Harness secrets, referenced with `<+secrets.getValue("...")>` in the step's `env
       command: |
         curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
         export PATH="$HOME/.local/bin:$PATH"
-        vulnetix auth verify
-        vulnetix scan --fail-on high
+        vulnesis auth verify
+        vulnesis scan --fail-on high
 ```
 
 ## Codefresh
@@ -269,8 +269,8 @@ steps:
       - apk add --no-cache curl ca-certificates git
       - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
       - export PATH="$HOME/.local/bin:$PATH"
-      - vulnetix auth verify
-      - vulnetix scan --fail-on high
+      - vulnesis auth verify
+      - vulnesis scan --fail-on high
 ```
 
 ## TeamCity
@@ -280,9 +280,9 @@ Parameters of type password, named `env.VULNESIS_ORG_ID` and `env.VULNESIS_API_K
 ```sh
 curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
 export PATH="$HOME/.local/bin:$PATH"
-vulnetix auth verify
+vulnesis auth verify
 mkdir -p dist
-vulnetix scan --fail-on high -o dist/sbom.cdx.json -o dist/results.sarif
+vulnesis scan --fail-on high -o dist/sbom.cdx.json -o dist/results.sarif
 ```
 
 Set **Artifact paths** to `dist => vulnetix`.
@@ -296,8 +296,8 @@ export VULNESIS_ORG_ID="$bamboo_vulnetix_org_id"
 export VULNESIS_API_KEY="$bamboo_vulnetix_api_key_password"
 curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
 export PATH="$HOME/.local/bin:$PATH"
-vulnetix auth verify
-vulnetix scan --fail-on high
+vulnesis auth verify
+vulnesis scan --fail-on high
 ```
 
 ## Gitea Actions and Forgejo Actions
@@ -318,11 +318,11 @@ jobs:
       - run: |
           curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
           export PATH="$HOME/.local/bin:$PATH"
-          vulnetix auth verify
-          vulnetix scan --fail-on high
+          vulnesis auth verify
+          vulnesis scan --fail-on high
 ```
 
-Their runners set the `GITHUB_*` variables, so the CLI detects them as GitHub Actions. `gha upload` is built on the GitHub artifacts API; to publish other tools' reports here, use `vulnetix upload --file`.
+Their runners set the `GITHUB_*` variables, so the CLI detects them as GitHub Actions. `gha upload` is built on the GitHub artifacts API; to publish other tools' reports here, use `vulnesis upload --file`.
 
 ## Spacelift
 
@@ -331,8 +331,8 @@ Environment variables on the stack or a context, marked secret (write-only). As 
 ```sh
 curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
 export PATH="$HOME/.local/bin:$PATH"
-vulnetix auth verify
-vulnetix iac --fail-on high
+vulnesis auth verify
+vulnesis iac --fail-on high
 ```
 
 ## Semaphore
@@ -357,8 +357,8 @@ blocks:
             - checkout
             - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
             - export PATH="$HOME/.local/bin:$PATH"
-            - vulnetix auth verify
-            - vulnetix scan --fail-on high
+            - vulnesis auth verify
+            - vulnesis scan --fail-on high
 ```
 
 ## Buddy
@@ -380,8 +380,8 @@ Pipeline or workspace variables marked encrypted.
         - apk add --no-cache curl ca-certificates git
         - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
         - export PATH="$HOME/.local/bin:$PATH"
-        - vulnetix auth verify
-        - vulnetix scan --fail-on high
+        - vulnesis auth verify
+        - vulnesis scan --fail-on high
 ```
 
 ## Earthly
@@ -397,7 +397,7 @@ vulnetix-scan:
     RUN curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir /usr/local/bin
     WORKDIR /workspace
     COPY . .
-    RUN --secret VULNESIS_ORG_ID --secret VULNESIS_API_KEY vulnetix scan --fail-on high
+    RUN --secret VULNESIS_ORG_ID --secret VULNESIS_API_KEY vulnesis scan --fail-on high
 ```
 
 ## Dagger
@@ -420,7 +420,7 @@ class Vulnetix:
             .with_secret_variable("VULNESIS_API_KEY", api_key)
             .with_directory("/workspace", source)
             .with_workdir("/workspace")
-            .with_exec(["vulnetix", "scan", "--fail-on", "high"])
+            .with_exec(["vulnesis", "scan", "--fail-on", "high"])
             .stdout()
         )
 ```
@@ -441,7 +441,7 @@ COPY . .
 RUN --mount=type=secret,id=vulnetix_org_id --mount=type=secret,id=vulnetix_api_key \
     VULNESIS_ORG_ID="$(cat /run/secrets/vulnetix_org_id)" \
     VULNESIS_API_KEY="$(cat /run/secrets/vulnetix_api_key)" \
-    vulnetix scan --fail-on high
+    vulnesis scan --fail-on high
 ```
 
 ```sh

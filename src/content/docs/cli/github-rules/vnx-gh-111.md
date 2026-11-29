@@ -18,7 +18,7 @@ curl | sh runs whatever the server returns at that moment, with the job's token 
 | Severity | Medium |
 | Confidence | high |
 | CWE | [CWE-494](https://cwe.mitre.org/data/definitions/494.html), [CWE-829](https://cwe.mitre.org/data/definitions/829.html) |
-| Command | `vulnetix gha actions`, `vulnetix gha audit` |
+| Command | `vulnesis gha actions`, `vulnesis gha audit` |
 
 ## Remediation
 
@@ -27,7 +27,7 @@ Download to a file, verify a pinned checksum or signature, then execute it, or u
 ## Run only this rule
 
 ```sh
-vulnetix gha actions --rule VNX-GH-111
+vulnesis gha actions --rule VNX-GH-111
 ```
 
 ## Scoring

@@ -21,11 +21,11 @@ How the Software Factory reaches a git forge other than github.com: a bot accoun
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Secret fields | `spec.token`, `spec.app.privateKey`, `spec.oauth.clientSecret`: read on the client from `valueFrom`, sent once, never exported or shown in a plan |
 | Terraform resource | [`vulnesis_forge_connection`](/platform-iac/terraform/resources/#vulnesis_forge_connection), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
-| CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
+| CLI | [`vulnesis config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.21.0/ForgeConnection.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.21.0/ForgeConnection.schema.json) |
 | Newest schema | [`latest/ForgeConnection.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/ForgeConnection.schema.json) |
 | First released in | [`v1.5.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.5.0) |
-| Print the built-in copy | `vulnetix config schema ForgeConnection` |
+| Print the built-in copy | `vulnesis config schema ForgeConnection` |
 
 ## Minimal
 
@@ -63,7 +63,7 @@ Every field that has a schema default, set to that default: [`terraform/forge_co
 ```bash
 export VULNESIS_ORG_ID=...    # the organization UUID
 export VULNESIS_API_KEY=...   # the ApiKey of a developer or owner service account
-vulnetix config apply -f - --manager gitops:acme/platform --auto-approve <<'EOF'
+vulnesis config apply -f - --manager gitops:acme/platform --auto-approve <<'EOF'
 # yaml-language-server: $schema=https://github.com/Vulnesis/config-schemas/releases/latest/download/ForgeConnection.schema.json
 apiVersion: vulnetix.com/v1
 kind: ForgeConnection
@@ -186,7 +186,7 @@ export VULNESIS_API_KEY=...   # the ApiKey of a developer or owner service accou
 export VULNESIS_GITLAB_TOKEN=...   # read on this machine by valueFrom, never written to the document
 export VULNESIS_GITLAB_OAUTH_SECRET=...   # read on this machine by valueFrom, never written to the document
 export VULNESIS_GHES_APP_KEY=...   # read on this machine by valueFrom, never written to the document
-vulnetix config apply -f - --manager gitops:acme/platform --auto-approve <<'EOF'
+vulnesis config apply -f - --manager gitops:acme/platform --auto-approve <<'EOF'
 # yaml-language-server: $schema=https://github.com/Vulnesis/config-schemas/releases/latest/download/ForgeConnection.schema.json
 # A self-managed GitLab group reached with a bot token, with an OAuth
 # application so members can link their own GitLab accounts, and a GitHub
@@ -261,7 +261,7 @@ Paths use dots for nesting and `[]` for the items of a list. **Required** means 
 
 ## Applying this kind
 
-- **Command.** `vulnetix config apply -f <file>`; the CLI line above says from which release. Plan first with [`vulnetix config plan`](/platform-iac/cli/plan/): it shows each object as create, update, delete or no change, with a `planHash` that apply then holds to. Apply writes in one transaction.
+- **Command.** `vulnesis config apply -f <file>`; the CLI line above says from which release. Plan first with [`vulnesis config plan`](/platform-iac/cli/plan/): it shows each object as create, update, delete or no change, with a `planHash` that apply then holds to. Apply writes in one transaction.
 - **Manager.** Each object records the manager that applied it (`terraform`, `console` or `gitops:<repo>`). `--prune` deletes only objects its own manager owns. See [The manager](/platform-iac/cli/plan/#the-manager) and the [config engine](/platform-iac/reference/engine/).
 - **Status.** `connection`, `botLogin` and `version`. The phases the engine reports are explained under [status phases](/platform-iac/reference/engine/#status-phases).
 
@@ -284,4 +284,4 @@ A secret is two arguments, never stored in the plan or the state: `token_wo` (wr
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).
 
-Check a file with `vulnetix config validate -f <file>`. See [Validate documents](/platform-iac/cli/validate/). In an editor, start the file with the [schema comment](/platform-iac/schemas/editors/).
+Check a file with `vulnesis config validate -f <file>`. See [Validate documents](/platform-iac/cli/validate/). In an editor, start the file with the [schema comment](/platform-iac/schemas/editors/).

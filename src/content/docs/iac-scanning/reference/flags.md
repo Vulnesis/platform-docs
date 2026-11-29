@@ -1,6 +1,6 @@
 ---
 title: Flags
-description: Every flag vulnetix iac accepts, with type, default and effect, including the family flags that do nothing on this command.
+description: Every flag vulnesis iac accepts, with type, default and effect, including the family flags that do nothing on this command.
 order: 1
 sources: [cli/cmd/specialized_scans.go, cli/cmd/scan.go, cli/internal/scanopts/surface.go, cli/internal/scanopts/failon.go, cli/cmd/quality_gate_enforce.go]
 checked: [cli@2449840]
@@ -8,10 +8,10 @@ updated: 02 Nov 2026
 ---
 
 ```text
-vulnetix iac [flags]
+vulnesis iac [flags]
 ```
 
-`vulnetix iac` takes the flags of the whole scan family so one command line works for every scanner. They are listed here by what they do on this command.
+`vulnesis iac` takes the flags of the whole scan family so one command line works for every scanner. They are listed here by what they do on this command.
 
 ## What to scan
 

@@ -15,10 +15,10 @@ The [built-in detectors](/ai-firewall/policy/redact-pii/#built-in-detectors) kno
 A `pii_redact` rule with a pattern uses that pattern **instead of** the built-ins. To keep the built-ins and add your own, create two rules:
 
 ```bash
-vulnetix ai-firewall policy guardrail redact-pii \
+vulnesis ai-firewall policy guardrail redact-pii \
   --rule-type pii_redact --action redact --priority 50
 
-vulnetix ai-firewall policy guardrail redact-employee-ids \
+vulnesis ai-firewall policy guardrail redact-employee-ids \
   --rule-type pii_redact --action redact \
   --pattern='\bEMP-[0-9]{6}\b' --priority 51
 ```

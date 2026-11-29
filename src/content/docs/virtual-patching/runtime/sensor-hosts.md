@@ -1,6 +1,6 @@
 ---
 title: Sensor on hosts, and the exec guard
-description: Install vulnetix-sensor as a systemd service on EC2 or EMR with SSM, and use vulnetix-sensor run to refuse execs where there is no eBPF, such as Fargate.
+description: Install vulnesis-sensor as a systemd service on EC2 or EMR with SSM, and use vulnesis-sensor run to refuse execs where there is no eBPF, such as Fargate.
 order: 5
 nav: EC2, EMR, exec guard
 sources: [cli/deploy/sensor/install.sh, cli/deploy/sensor/ssm-document.yaml, cli/deploy/sensor/README.md, cli/cmd/vulnetix-sensor/main.go, cli/internal/sensor/execguard]
@@ -10,16 +10,16 @@ updated: 02 Nov 2026
 
 ## Enroll instead
 
-`install.sh --enroll` installs the binary and then runs `vulnetix-sensor enroll`, which gets the credential and the configuration from a [provisioning profile](/virtual-patching/sensor/provisioning-profiles/) instead of from an env file and flags. A person enrolls with their CLI sign-in; a fleet enrolls with a signing key fetched at boot:
+`install.sh --enroll` installs the binary and then runs `vulnesis-sensor enroll`, which gets the credential and the configuration from a [provisioning profile](/virtual-patching/sensor/provisioning-profiles/) instead of from an env file and flags. A person enrolls with their CLI sign-in; a fleet enrolls with a signing key fetched at boot:
 
 ```bash
-# A person, after vulnetix auth login --store home
-curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v3.158.0/deploy/sensor/install.sh \
+# A person, after vulnesis auth login --store home
+curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.0.1/deploy/sensor/install.sh \
   | sudo sh -s -- --enroll --from-cli-login
 
-# A host, with an MDM integration key in /etc/vulnetix-sensor/mdm.key
-curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v3.158.0/deploy/sensor/install.sh \
-  | sudo sh -s -- --enroll --mdm-key /etc/vulnetix-sensor/mdm.key --integration <integration-uuid> --kid <kid>
+# A host, with an MDM integration key in /etc/vulnesis-sensor/mdm.key
+curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.0.1/deploy/sensor/install.sh \
+  | sudo sh -s -- --enroll --mdm-key /etc/vulnesis-sensor/mdm.key --integration <integration-uuid> --kid <kid>
 ```
 
 See [Your own laptop](/virtual-patching/sensor/byod-laptop/) and [At scale](/virtual-patching/sensor/iac/) for cloud-init, SSM, EMR, Ansible and Terraform. The rest of this page is the install with an env file and positional arguments, which keeps working.
@@ -27,12 +27,12 @@ See [Your own laptop](/virtual-patching/sensor/byod-laptop/) and [At scale](/vir
 ## Any Linux host
 
 ```bash
-VERSION=v3.154.0 ARCH=amd64     # or arm64
-curl -fsSLO "https://github.com/Vulnesis/cli/releases/download/$VERSION/vulnetix-sensor-linux-$ARCH"
+VERSION=v0.0.1 ARCH=amd64     # or arm64
+curl -fsSLO "https://github.com/Vulnesis/cli/releases/download/$VERSION/vulnesis-sensor-linux-$ARCH"
 curl -fsSL "https://github.com/Vulnesis/cli/releases/download/$VERSION/checksums.txt" \
-  | grep " \*\?vulnetix-sensor-linux-$ARCH\$" | sha256sum -c -
-sudo install -m 0755 vulnetix-sensor-linux-$ARCH /usr/local/bin/vulnetix-sensor
-vulnetix-sensor --version
+  | grep " \*\?vulnesis-sensor-linux-$ARCH\$" | sha256sum -c -
+sudo install -m 0755 vulnesis-sensor-linux-$ARCH /usr/local/bin/vulnesis-sensor
+vulnesis-sensor --version
 ```
 
 ## `install.sh` (EC2, EMR)
@@ -45,31 +45,31 @@ install.sh <version> <feed-url> <feed-key> [mode] [listen] [upstream]
 
 | Argument | Default | |
 |---|---|---|
-| `version` | required | A CLI release tag, e.g. `v3.154.0` |
+| `version` | required | A CLI release tag, e.g. `v0.0.1` |
 | `feed-url` | required | A published feed URL |
 | `feed-key` | required | The feed public key, base64 |
 | `mode` | `monitor` | `monitor`, `guard` or `enforce` |
 | `listen`, `upstream` | none | Set both to put the inbound proxy in front of a local app |
 
-The unit always starts the egress proxy on `127.0.0.1:3128`; set `HTTPS_PROXY` for the services you want covered. Credentials are not arguments, because they would land in the process list and the SSM history: put them in `/etc/vulnetix-sensor.env` first.
+The unit always starts the egress proxy on `127.0.0.1:3128`; set `HTTPS_PROXY` for the services you want covered. Credentials are not arguments, because they would land in the process list and the SSM history: put them in `/etc/vulnesis-sensor.env` first.
 
 ```bash
-sudo install -m 0600 /dev/null /etc/vulnetix-sensor.env
-printf 'VULNESIS_ORG_ID=%s\nVULNETIX_API_KEY=%s\n' "<org-uuid>" "<hmac>" | sudo tee /etc/vulnetix-sensor.env >/dev/null
-curl -fsSLO https://raw.githubusercontent.com/Vulnesis/cli/v3.154.0/deploy/sensor/install.sh
-sudo sh install.sh v3.154.0 https://vulnes.is/feeds/<org-uuid>/<feed-uuid> <feed-key> monitor
-systemctl status vulnetix-sensor
+sudo install -m 0600 /dev/null /etc/vulnesis-sensor.env
+printf 'VULNESIS_ORG_ID=%s\nVULNETIX_API_KEY=%s\n' "<org-uuid>" "<hmac>" | sudo tee /etc/vulnesis-sensor.env >/dev/null
+curl -fsSLO https://raw.githubusercontent.com/Vulnesis/cli/v0.0.1/deploy/sensor/install.sh
+sudo sh install.sh v0.0.1 https://vulnes.is/feeds/<org-uuid>/<feed-uuid> <feed-key> monitor
+systemctl status vulnesis-sensor
 ```
 
 The unit runs with `DynamicUser=yes`, `NoNewPrivileges=yes`, `ProtectSystem=strict`, `ProtectHome=yes`, `PrivateTmp=yes`, `MemoryMax=256M` and `Restart=always`.
 
 ### EMR
 
-Write `/etc/vulnetix-sensor.env` and run `install.sh` from a bootstrap action, on every node.
+Write `/etc/vulnesis-sensor.env` and run `install.sh` from a bootstrap action, on every node.
 
 ### EC2 fleets with SSM
 
-`deploy/sensor/ssm-document.yaml` is a Command document that reads the credentials from Secrets Manager, writes `/etc/vulnetix-sensor.env`, then runs `install.sh`.
+`deploy/sensor/ssm-document.yaml` is a Command document that reads the credentials from Secrets Manager, writes `/etc/vulnesis-sensor.env`, then runs `install.sh`.
 
 | Parameter | Default |
 |---|---|
@@ -85,18 +85,18 @@ aws ssm create-document --name VulnetixSensorInstall --document-type Command \
   --document-format YAML --content file://ssm-document.yaml
 
 aws ssm send-command --document-name VulnetixSensorInstall \
-  --targets Key=tag:vulnetix-sensor,Values=on \
-  --parameters Version=v3.154.0,FeedUrl=https://vulnes.is/feeds/<org-uuid>/<feed-uuid>,FeedKey=<feed-key>,Mode=monitor
+  --targets Key=tag:vulnesis-sensor,Values=on \
+  --parameters Version=v0.0.1,FeedUrl=https://vulnes.is/feeds/<org-uuid>/<feed-uuid>,FeedKey=<feed-key>,Mode=monitor
 ```
 
 The instance role needs `secretsmanager:GetSecretValue` on the secret, and the host needs `python3` and the AWS CLI. Use a State Manager association with the same document to keep new instances covered.
 
-## The exec guard: `vulnetix-sensor run`
+## The exec guard: `vulnesis-sensor run`
 
 Where there is no eBPF (Fargate, locked-down hosts), `run` starts the workload itself under a seccomp filter that stops every `execve` and `execveat` until the sensor answers. Each exec is checked against the feeds' Sigma `process_creation` rules, indicator hashes and YARA rules before it runs. In `guard` or `enforce` a match is refused with `EPERM`; a shell reports exit `126`. In guard the exec is held like a request. Every other system call runs untouched.
 
 ```bash
-vulnetix-sensor run --mode guard --feed https://vulnes.is/feeds/<org-uuid>/<feed-uuid> -- /app/server --port 8080
+vulnesis-sensor run --mode guard --feed https://vulnes.is/feeds/<org-uuid>/<feed-uuid> -- /app/server --port 8080
 ```
 
 `run` takes every sensor flag, then `--` and the command, and exits with the workload's exit code.
@@ -105,8 +105,8 @@ Use it as the container entrypoint, with the binary copied into your image:
 
 ```dockerfile
 FROM <your app image>
-COPY --from=<registry>/vulnetix-sensor:v3.154.0 /usr/local/bin/vulnetix-sensor /usr/local/bin/vulnetix-sensor
-ENTRYPOINT ["/usr/local/bin/vulnetix-sensor", "run", "--mode", "guard", \
+COPY --from=<registry>/vulnesis-sensor:v0.0.1 /usr/local/bin/vulnesis-sensor /usr/local/bin/vulnesis-sensor
+ENTRYPOINT ["/usr/local/bin/vulnesis-sensor", "run", "--mode", "guard", \
             "--feed", "https://vulnes.is/feeds/<org-uuid>/<feed-uuid>", "--"]
 CMD ["/app/server"]
 ```

@@ -39,12 +39,12 @@ Only the members you set change. The git properties, the `vcs` references and th
 
 ```bash
 # The SBOM of a release, not of a branch
-vulnetix cdx \
+vulnesis cdx \
   --component-name payment-service --component-version "$VERSION" \
   --component-group com.acme --component-purl "pkg:generic/acme/payment-service@$VERSION"
 
 # The SBOM of a built image
-vulnetix cdx --container-archive image.tar \
+vulnesis cdx --container-archive image.tar \
   --component-type container --component-name payment-service --component-version "$VERSION"
 ```
 

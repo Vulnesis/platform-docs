@@ -18,7 +18,7 @@ SECURITY.md is the reporting route, CODEOWNERS names who must review sensitive p
 | Severity | Low |
 | Confidence | high |
 | CWE | [CWE-1059](https://cwe.mitre.org/data/definitions/1059.html) |
-| Command | `vulnetix gha settings`, `vulnetix gha audit` |
+| Command | `vulnesis gha settings`, `vulnesis gha audit` |
 | Needs | repo, repo files. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Add the missing files; include a github-actions entry in dependabot.yml so actio
 ## Run only this rule
 
 ```sh
-vulnetix gha settings --rule VNX-GH-221
+vulnesis gha settings --rule VNX-GH-221
 ```
 
 ## Scoring

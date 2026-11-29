@@ -323,7 +323,7 @@ pageRules.forEach((r, i) => {
     `// nosec ${r.slug}`,
     '```',
     '',
-    `Or record an ignore rule: \`vulnetix ignore add --rule ${r.slug} --reason "..."\`. See [Suppressing findings](/sast/guides/suppressing-findings/).`,
+    `Or record an ignore rule: \`vulnesis ignore add --rule ${r.slug} --reason "..."\`. See [Suppressing findings](/sast/guides/suppressing-findings/).`,
     '',
   ].join('\n');
   writeFileSync(join(outRules, `${r.slug}.md`), pushSafe(page));
@@ -341,7 +341,7 @@ for (const [key, c] of cats) {
   const rows = rs.map((r) => `| <a id="${r.slug}"></a>\`${r.id}\` | ${cell(r.name)} | ${sevLabel(r.severity)} | ${strategyLabel[r.strategy] ?? cell(r.strategy)} | ${(r.keywords ?? []).slice(0, 6).map((k) => `\`${String(k).replace(/[`|]/g, '')}\``).join(' ')} | ${(r.cwe ?? []).map((n) => `CWE-${n}`).join(', ')} |`);
   const page = [
     frontmatter({ title: `Secret rules: ${c.title}`, nav: c.title, description: noDash(c.summary), order: catOrder++, sources: ['cli/internal/sast/secretsgen/catalog.json', 'cli/internal/sast/secretsgen/main.go'] }),
-    `${rs.length} rules, kind \`secrets\`. They run under \`vulnetix secrets\` and the secrets stage of \`vulnetix scan\`, not under \`vulnetix sast\`. Each is generated from one entry in \`internal/sast/secretsgen/catalog.json\`.`,
+    `${rs.length} rules, kind \`secrets\`. They run under \`vulnesis secrets\` and the secrets stage of \`vulnesis scan\`, not under \`vulnesis sast\`. Each is generated from one entry in \`internal/sast/secretsgen/catalog.json\`.`,
     '',
     'Detection: `keyword` means the pattern is tried only on lines that contain one of the listed keywords (case-insensitive); `entropy` means the matched token must also reach the entry\'s minimum Shannon entropy. Every catalog rule skips test files, lockfiles, minified and generated files, and paths under `testdata/`, `fixtures/`, `vendor/`, `node_modules/`, `dist/`, `build/` and `src/test/` (the `skip_path` list in `internal/sast/rules/lib_secrets.rego`), and documented example tokens.',
     '',
@@ -349,7 +349,7 @@ for (const [key, c] of cats) {
     '|---|---|---|---|---|---|',
     ...rows,
     '',
-    'Suppress one with `// nosec <rule-id>` on the line, or `vulnetix ignore add --rule <rule-id>`. See [Suppressing findings](/sast/guides/suppressing-findings/).',
+    'Suppress one with `// nosec <rule-id>` on the line, or `vulnesis ignore add --rule <rule-id>`. See [Suppressing findings](/sast/guides/suppressing-findings/).',
     '',
   ].join('\n');
   writeFileSync(join(outRules, 'secrets', `${key}.md`), page);
@@ -361,7 +361,7 @@ for (const [key, c] of cats) {
   const rows = cats.filter(([k]) => byCat[k]?.length).map(([k, c]) => `| [${c.title}](/sast/rules/secrets/${k}/) | ${byCat[k].length} | ${cell(noDash(c.summary))} |`);
   const page = [
     frontmatter({ title: 'Secret detection rules', nav: 'Secret rules', description: 'The built-in rules of kind secrets: hand-written rules with their own pages, and the catalog-generated rules grouped by provider category.', order: 1, sources: ['cli/internal/sast/secretsgen/catalog.json', 'cli/internal/sast/secretsgen/main.go', 'cli/internal/sast/kinds.go'] }),
-    `${handWritten.length + catalogRules.length} built-in rules have kind \`secrets\`. They are evaluated by \`vulnetix secrets\` and by \`vulnetix scan\`; \`vulnetix sast\` does not run them. Secret rules declare no languages, so every one reads every text file.`,
+    `${handWritten.length + catalogRules.length} built-in rules have kind \`secrets\`. They are evaluated by \`vulnesis secrets\` and by \`vulnesis scan\`; \`vulnesis sast\` does not run them. Secret rules declare no languages, so every one reads every text file.`,
     '',
     '## Hand-written rules',
     '',
@@ -401,11 +401,11 @@ for (const [key, c] of cats) {
 
   const page = [
     frontmatter({ title: 'SAST rules index', nav: 'Rules index', description: 'Every built-in Rego rule the Vulnesis CLI ships, filterable by language, severity, kind and CWE.', order: 1, sources: ['cli/internal/sast/rules/', 'cli/internal/sast/language_filter.go', 'cli/internal/sast/kinds.go'] }),
-    `The CLI embeds ${all.length} rules from \`internal/sast/rules/\`. \`vulnetix sast\` runs the ${kindCount.sast ?? 0} of kind \`sast\`; the other kinds run under their own commands and under \`vulnetix scan\`. Print the same list from the binary you have with \`vulnetix sast --list-default-rules\`.`,
+    `The CLI embeds ${all.length} rules from \`internal/sast/rules/\`. \`vulnesis sast\` runs the ${kindCount.sast ?? 0} of kind \`sast\`; the other kinds run under their own commands and under \`vulnesis scan\`. Print the same list from the binary you have with \`vulnesis sast --list-default-rules\`.`,
     '',
     '| Kind | Rules | Command |',
     '|---|---|---|',
-    ...kinds.map((k) => `| \`${k}\` | ${kindCount[k]} | ${{ sast: '`vulnetix sast`', secrets: '`vulnetix secrets`', oci: '`vulnetix containers`', iac: '`vulnetix iac`' }[k] ?? '`vulnetix scan`'} |`),
+    ...kinds.map((k) => `| \`${k}\` | ${kindCount[k]} | ${{ sast: '`vulnesis sast`', secrets: '`vulnesis secrets`', oci: '`vulnesis containers`', iac: '`vulnesis iac`' }[k] ?? '`vulnesis scan`'} |`),
     '',
     '| Severity | Rules |',
     '|---|---|',

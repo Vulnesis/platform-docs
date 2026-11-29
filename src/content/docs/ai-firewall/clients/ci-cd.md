@@ -1,7 +1,7 @@
 ---
 title: Agents in CI/CD
 nav: CI/CD
-description: Run Claude Code, aider or SDK code on a CI runner through the gateway with one secret, and gate the job on `vulnetix ai-firewall status --strict`.
+description: Run Claude Code, aider or SDK code on a CI runner through the gateway with one secret, and gate the job on `vulnesis ai-firewall status --strict`.
 order: 11
 sources: [cli/cmd/ai_firewall.go, cli/pkg/aifirewall/checks.go, cli/pkg/auth/credentials.go, cli/cmd/package_firewall.go, ai-firewall/internal/api/handlers.go, ai-firewall/website/content/docs/coding-agents/ci-cd.md]
 checked: [ai-firewall@339de55, cli@4c8c3b7]
@@ -11,7 +11,7 @@ updated: 02 Nov 2026
 A runner needs only your **Vulnesis API key**. The provider key stays in the vault, so it is never a repository secret, never in a log and never exposed to a fork's pull request. Store the provider key once from a workstation:
 
 ```bash
-vulnetix ai-firewall key set anthropic --from-env ANTHROPIC_KEY
+vulnesis ai-firewall key set anthropic --from-env ANTHROPIC_KEY
 ```
 
 In the repository (or organisation) settings:
@@ -69,7 +69,7 @@ OpenAI-shaped base URLs end in `/v1`; Anthropic-shaped ones stop at the UUID. Fo
 
 ## Gate the job
 
-`vulnetix ai-firewall status --strict` fails the step when any **error-level** check fails. Run it before the agent step, so a missing key or refused model is a fast red build rather than a half-finished pull request.
+`vulnesis ai-firewall status --strict` fails the step when any **error-level** check fails. Run it before the agent step, so a missing key or refused model is a fast red build rather than a half-finished pull request.
 
 ```yaml
       - name: AI Firewall posture
@@ -78,7 +78,7 @@ OpenAI-shaped base URLs end in `/v1`; Anthropic-shaped ones stop at the UUID. Fo
           VULNESIS_ORG_ID: ${{ vars.VULNESIS_ORG_ID }}
           ANTHROPIC_BASE_URL: https://guardrails.vulnes.is/anthropic/${{ vars.VULNESIS_ORG_ID }}
           ANTHROPIC_AUTH_TOKEN: ${{ secrets.VULNESIS_API_KEY }}
-        run: vulnetix ai-firewall status --strict
+        run: vulnesis ai-firewall status --strict
 ```
 
 `status` inspects the environment of the step it runs in, so give it the same variables the agent step gets.
@@ -97,7 +97,7 @@ To fail on warnings too, read the JSON summary:
 
 ```yaml
         run: |
-          vulnetix ai-firewall status --strict -o json > fw.json
+          vulnesis ai-firewall status --strict -o json > fw.json
           jq -e '.summary.warnings == 0' fw.json
 ```
 

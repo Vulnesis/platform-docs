@@ -50,11 +50,11 @@ The effective visibility is the narrowest declaration anywhere on that chain, no
 
 ## Making an object public
 
-`PUT /accessPolicy/{uuid}` with `visibility: public` requires `?confirm=public`. Without it the server answers `400 INVALID_REQUEST`: whatever is fetched while an object is public stays fetched. `vulnetix tea share --visibility public` and `tea release --visibility public` add the parameter for you.
+`PUT /accessPolicy/{uuid}` with `visibility: public` requires `?confirm=public`. Without it the server answers `400 INVALID_REQUEST`: whatever is fetched while an object is public stays fetched. `vulnesis tea share --visibility public` and `tea release --visibility public` add the parameter for you.
 
 ## Reading a policy
 
-`GET /accessPolicy/{uuid}`, or `vulnetix tea share <uuid>`:
+`GET /accessPolicy/{uuid}`, or `vulnesis tea share <uuid>`:
 
 ```json
 {

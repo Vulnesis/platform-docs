@@ -27,7 +27,7 @@ The server splits work by cost. Rule evaluation is local and fast except for sec
 
 Code, secret, infrastructure and container rules run on documents you have open. A file nobody opens is not checked. Dependency findings are different: the bulk check at startup covers every manifest the server discovers, and findings appear when you open the manifest.
 
-A whole-workspace scan (`vulnetix/scanWorkspace` in the protocol) exists in the server, but the extension has no command that calls it yet. Run `vulnetix scan` in a terminal for a full scan.
+A whole-workspace scan (`vulnetix/scanWorkspace` in the protocol) exists in the server, but the extension has no command that calls it yet. Run `vulnesis scan` in a terminal for a full scan.
 
 ## What it costs
 
@@ -58,7 +58,7 @@ The extension watches these names anywhere in the workspace and forwards changes
 
 `package.json`, `package-lock.json`, `npm-shrinkwrap.json`, `yarn.lock`, `pnpm-lock.yaml`, `requirements.txt`, `requirements.in`, `pyproject.toml`, `Pipfile`, `Pipfile.lock`, `poetry.lock`, `uv.lock`, `go.mod`, `go.sum`, `Cargo.toml`, `Cargo.lock`, `Gemfile`, `Gemfile.lock`, `pom.xml`, `build.gradle`, `build.gradle.kts`, `composer.json`, `composer.lock`, `packages.lock.json`, `*.csproj`, and `.vulnetix/memory.yaml`.
 
-The server itself recognises every manifest type `vulnetix scan` does. A manifest type outside this list is still checked at startup and on save, but an edit made outside the editor is not noticed until then.
+The server itself recognises every manifest type `vulnesis scan` does. A manifest type outside this list is still checked at startup and on save, but an edit made outside the editor is not noticed until then.
 
 ## Settings that are not wired yet
 

@@ -19,7 +19,7 @@ updated: 03 Nov 2026
 ## Automatic setup
 
 ```bash
-vulnetix package-firewall cargo
+vulnesis package-firewall cargo
 ```
 
 `~/.cargo/config.toml` gets a managed block:

@@ -8,25 +8,25 @@ checked: [cli@v4.24.2]
 updated: 03 Nov 2026
 ---
 
-Installs the CLI and runs [`vulnetix license`](/sca/license/license/) on `path`, evaluating dependency licences against the [licence policy](/sca/license/policy/). It writes `.vulnetix/license.sarif`.
+Installs the CLI and runs [`vulnesis license`](/sca/license/license/) on `path`, evaluating dependency licences against the [licence policy](/sca/license/policy/). It writes `.vulnetix/license.sarif`.
 
 ```yaml
 steps:
   - uses: actions/checkout@v5
-  - uses: Vulnesis/cli/license@v4
+  - uses: Vulnesis/cli/license@v0.0.1
     with:
       org-id: ${{ secrets.VULNESIS_ORG_ID }}
       api-key: ${{ secrets.VULNESIS_API_KEY }}
 ```
 
-Runs `vulnetix license --path <path>`. Credentials are optional: without `org-id` and a credential the CLI runs in community mode. They reach the CLI only as environment variables; see [Credentials](/cli/ci-cd/github-actions/#credentials).
+Runs `vulnesis license --path <path>`. Credentials are optional: without `org-id` and a credential the CLI runs in community mode. They reach the CLI only as environment variables; see [Credentials](/cli/ci-cd/github-actions/#credentials).
 
 ## Inputs
 
 | Input | Description | Default |
 |---|---|---|
 | `version` | Release of the Vulnesis CLI to install. Empty installs the release this action ref was cut from, which is what a lock file or a SHA pin expects. An exact tag (v4.0.0), a major channel (v4) or latest float instead | - |
-| `binary-path` | Path to an already-built vulnetix binary to use instead of downloading a release | - |
+| `binary-path` | Path to an already-built vulnesis binary to use instead of downloading a release | - |
 | `verify-provenance` | Verify the downloaded CLI against the signed SLSA provenance of its release with cosign, which this action installs: true or false. Every v4 release is signed; set false to install a v3 release that has no provenance.sigstore.json. The SHA-256 checksum is checked either way | `true` |
 | `org-id` | Vulnesis organization ID (UUID), used with api-key. Optional: without credentials the CLI runs in community mode | - |
 | `api-key` | Vulnesis API key. Passed to the CLI as VULNESIS_API_KEY, never on the command line | - |
@@ -81,7 +81,7 @@ jobs:
       attestations: write
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/license@v4
+      - uses: Vulnesis/cli/license@v0.0.1
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -94,7 +94,7 @@ jobs:
 
 ## Behaviour
 
-- `license` does not publish to GitHub itself. With `github-code-scanning: true` the action runs `vulnetix gha publish code-scanning` after the command, with the SARIF files the command recorded in its artifact manifest. A failed publish is a warning, never a failure.
+- `license` does not publish to GitHub itself. With `github-code-scanning: true` the action runs `vulnesis gha publish code-scanning` after the command, with the SARIF files the command recorded in its artifact manifest. A failed publish is a warning, never a failure.
 - `license.sarif` is written even when every licence passes, so the next upload closes alerts that were fixed. The category is `vulnetix/license/`. A result sits on the manifest line that declares the package.
 - The policy and exceptions are read from `.vulnetix/license-policy.yaml` and `.vulnetix/license-exceptions.yaml`. See [Platform IaC files](/platform-iac/cli/validate/#which-files-are-platform-iac-documents).
 - `files` lists the paths of everything the command wrote, one per line. `sarif` and `sbom` narrow that to the SARIF files and the CycloneDX SBOM.
@@ -104,7 +104,7 @@ jobs:
 The built-in `artifact-name` and `attest` inputs are the short form. To control those steps yourself, use the outputs. The action's last step fails the job with the command's exit code, so later steps need `if: ${{ !cancelled() }}`; the example turns the failure off and re-raises it at the end.
 
 ```yaml
-      - uses: Vulnesis/cli/license@v4
+      - uses: Vulnesis/cli/license@v0.0.1
         id: vulnetix
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}

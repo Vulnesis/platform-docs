@@ -7,12 +7,12 @@ checked: [cli@4c8c3b7]
 updated: 02 Nov 2026
 ---
 
-This walks one finding through the CLI. It assumes the CLI is installed and signed in ([CLI install](/cli/get-started/install/)) and that you have run `vulnetix scan` in the project, so the CLI knows which package carries the advisory.
+This walks one finding through the CLI. It assumes the CLI is installed and signed in ([CLI install](/cli/get-started/install/)) and that you have run `vulnesis scan` in the project, so the CLI knows which package carries the advisory.
 
 ## 1. See what exists
 
 ```bash
-vulnetix defend CVE-2025-12345
+vulnesis defend CVE-2025-12345
 ```
 
 The output has a **BLOCK** section (virtual patches) and a **DETECT** section (countermeasures). Each rule shows its confidence, the mode it is safe to start in, its false-positive risk and what it does not cover. Formats your repository suggests are listed first and marked *fits your repo*: the CLI found Terraform for `aws_wafv2_web_acl`, a `cloudflare_ruleset`, a `.conf` with `SecRule`, an `nginx.conf`, `suricata.yaml` or `snort.conf`/`snort.lua`. That is inference from files, not proof of what is deployed.
@@ -22,7 +22,7 @@ Reading needs no plan. Without Pro you see the counts and formats only.
 ## 2. Save the rule your edge loads
 
 ```bash
-vulnetix defend CVE-2025-12345 --for modsecurity -O defences/
+vulnesis defend CVE-2025-12345 --for modsecurity -O defences/
 ```
 
 This writes `defences/<rule-id>-modsecurity.conf`. The body is checked against the SHA-256 the database sends; a body that does not match is not written. Use `--for fits` to save every format your repository suggests, or `--for all`.
@@ -42,16 +42,16 @@ The other systems are on the [runtime pages](/virtual-patching/#three-ways-to-ge
 ## 4. Record the control
 
 ```bash
-vulnetix defend CVE-2025-12345 --for modsecurity \
+vulnesis defend CVE-2025-12345 --for modsecurity \
     --record "ModSecurity, prod-eu ingress" --until 2027-01-10
 ```
 
-This writes `.vulnetix/controls.json` and `.vulnetix/vex-compensating-controls.json` and sends the VEX statement to Vulnetix. The finding stays `affected` and counted. The next `vulnetix scan` lists it under **PROTECTED** (a block rule) or **MONITORED** (a detection, or a block rule still in `log` mode) until the date passes. Without `--until` the control lasts 90 days.
+This writes `.vulnetix/controls.json` and `.vulnetix/vex-compensating-controls.json` and sends the VEX statement to Vulnetix. The finding stays `affected` and counted. The next `vulnesis scan` lists it under **PROTECTED** (a block rule) or **MONITORED** (a detection, or a block rule still in `log` mode) until the date passes. Without `--until` the control lasts 90 days.
 
 ## 5. Gate the pipeline
 
 ```bash
-vulnetix scan --fail-on unprotected
+vulnesis scan --fail-on unprotected
 ```
 
 Fails when a finding has no fix and no unexpired recorded control. Add `--accept-defended` to let a recorded control satisfy the severity, exploit and malware gates for the finding it covers.

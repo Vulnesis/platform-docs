@@ -1,5 +1,5 @@
 ---
-title: vulnetix vex apply
+title: vulnesis vex apply
 description: Apply OpenVEX, CycloneDX VEX and CSAF VEX statements to an SBOM, annotate each matched vulnerability, and gate CI on the count that survives VEX.
 order: 1
 sources: [cli/cmd/vex.go, cli/internal/vex/apply.go, cli/cmd/vex_ingest.go]
@@ -8,14 +8,14 @@ updated: 02 Nov 2026
 ---
 
 ```bash
-vulnetix vex apply --vex <file|dir> --bom <file> [flags]
+vulnesis vex apply --vex <file|dir> --bom <file> [flags]
 ```
 
 ```bash
-vulnetix vex apply --vex vendor.openvex.json --bom sbom.cdx.json
-vulnetix vex apply --vex ./vex/ --bom sbom.cdx.json --out annotated.cdx.json
-vulnetix vex apply --vex csaf.json --bom sbom.spdx.json -o json
-vulnetix vex apply --vex ./vex/ --bom sbom.cdx.json --fail-on-effective 0
+vulnesis vex apply --vex vendor.openvex.json --bom sbom.cdx.json
+vulnesis vex apply --vex ./vex/ --bom sbom.cdx.json --out annotated.cdx.json
+vulnesis vex apply --vex csaf.json --bom sbom.spdx.json -o json
+vulnesis vex apply --vex ./vex/ --bom sbom.cdx.json --fail-on-effective 0
 ```
 
 ## Flags

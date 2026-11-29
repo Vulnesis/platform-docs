@@ -18,7 +18,7 @@ A key built from the head branch or head SHA lets a contributor choose which ent
 | Severity | High |
 | Confidence | medium |
 | CWE | [CWE-349](https://cwe.mitre.org/data/definitions/349.html), [CWE-494](https://cwe.mitre.org/data/definitions/494.html) |
-| Command | `vulnetix gha workflows`, `vulnetix gha audit` |
+| Command | `vulnesis gha workflows`, `vulnesis gha audit` |
 
 ## Remediation
 
@@ -27,7 +27,7 @@ Key caches only on base-branch content (hashFiles of the base checkout), and do 
 ## Run only this rule
 
 ```sh
-vulnetix gha workflows --rule VNX-GH-022
+vulnesis gha workflows --rule VNX-GH-022
 ```
 
 ## Scoring

@@ -31,14 +31,14 @@ fi
 echo "$PURL: no known advisories"
 ```
 
-For a whole repository, use [`vulnetix sca`](/sca/) instead; it reads your manifests and lockfiles and applies your quality gate.
+For a whole repository, use [`vulnesis sca`](/sca/) instead; it reads your manifests and lockfiles and applies your quality gate.
 
 ## Check a list of CVEs against KEV
 
 ```bash
 while read -r id; do
   [ -z "$id" ] && continue
-  if out=$(vulnetix vdb kev get "$id" -o json --silent 2>/dev/null); then
+  if out=$(vulnesis vdb kev get "$id" -o json --silent 2>/dev/null); then
     echo "$out" | jq -r '"\(.cveId)\tdue \(.dueDate)\toverdue=\(.overdue)\transomware=\(.knownRansomwareCampaignUse)"'
   else
     echo -e "${id}\tnot in KEV"
@@ -49,7 +49,7 @@ done < cves.txt
 ## Count CVEs per version of a package
 
 ```bash
-vulnetix vdb vulns express --limit 500 -o json --silent \
+vulnesis vdb vulns express --limit 500 -o json --silent \
   | jq -r '.versions[] | "\(.version)\t\(.cveIds | length)"' \
   | sort -t$'\t' -k2 -n -r | head
 ```
@@ -61,36 +61,36 @@ vulnetix vdb vulns express --limit 500 -o json --silent \
 ```bash
 # ids.txt: one id per line, any family (CVE, GHSA, PYSEC, RHSA, USN, ...)
 while read -r id; do
-  vulnetix vdb vuln "$id" -o json --silent > "vuln-${id//[:\/]/_}.json" || echo "failed: $id" >&2
+  vulnesis vdb vuln "$id" -o json --silent > "vuln-${id//[:\/]/_}.json" || echo "failed: $id" >&2
 done < ids.txt
 ```
 
 ## Export the KEV catalogue
 
 ```bash
-vulnetix vdb kev download -o kev.csv                         # Vulnesis KEV, CSV
-vulnetix vdb kev list --source CISA --source enisa -o json --silent > kev.json
-vulnetix vdb kev list --reason known_ransomware -o json --silent   # `vdb kev reasons` lists the values
+vulnesis vdb kev download -o kev.csv                         # Vulnesis KEV, CSV
+vulnesis vdb kev list --source CISA --source enisa -o json --silent > kev.json
+vulnesis vdb kev list --reason known_ransomware -o json --silent   # `vdb kev reasons` lists the values
 ```
 
 ## Build a Snort or Suricata rule pack
 
 ```bash
-vulnetix vdb snort-rules list --source vulnetix \
+vulnesis vdb snort-rules list --source vulnetix \
   --since 2026-10-01T00:00:00Z --limit 200 --format rules -o vulnetix.rules
 ```
 
 `--format rules` writes the raw `.rules` text instead of JSON. The same works for YARA:
 
 ```bash
-vulnetix vdb yara-rules list --tag ransomware --limit 200 --format rules -o ransomware.yar
+vulnesis vdb yara-rules list --tag ransomware --limit 200 --format rules -o ransomware.yar
 ```
 
 ## Page through a month of CVE ids
 
 ```bash
 for offset in 0 500 1000 1500; do
-  vulnetix vdb ids 2024 3 --limit 500 --offset "$offset" -o json --silent | jq -r '.identifiers[]'
+  vulnesis vdb ids 2024 3 --limit 500 --offset "$offset" -o json --silent | jq -r '.identifiers[]'
 done
 ```
 
@@ -99,7 +99,7 @@ Stop when a page comes back with `"hasMore": false`. See [Pagination](/vdb-api/a
 ## Shell aliases
 
 ```bash
-alias vv='vulnetix vdb vuln'
-alias vx='vulnetix vdb exploits'
-alias vf='vulnetix vdb fixes'
+alias vv='vulnesis vdb vuln'
+alias vx='vulnesis vdb exploits'
+alias vf='vulnesis vdb fixes'
 ```

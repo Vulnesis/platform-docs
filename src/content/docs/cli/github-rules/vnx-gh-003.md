@@ -18,7 +18,7 @@ pull_request_target, workflow_run and issue_comment run in the base repository's
 | Severity | Critical |
 | Confidence | high |
 | CWE | [CWE-829](https://cwe.mitre.org/data/definitions/829.html), [CWE-94](https://cwe.mitre.org/data/definitions/94.html) |
-| Command | `vulnetix gha workflows`, `vulnetix gha audit` |
+| Command | `vulnesis gha workflows`, `vulnesis gha audit` |
 | Uses, when available | repo, environments, to rate each finding against the repository's own configuration. |
 | Mappings | CAPEC-437, T1195.002 |
 
@@ -29,7 +29,7 @@ Split the work: run untrusted code under pull_request (no secrets, read-only tok
 ## Run only this rule
 
 ```sh
-vulnetix gha workflows --rule VNX-GH-003
+vulnesis gha workflows --rule VNX-GH-003
 ```
 
 ## Scoring

@@ -1,7 +1,7 @@
 ---
 title: CLI flags, output and cache
 nav: Flags, output and cache
-description: The flags every vulnetix vdb command takes, the order credentials are looked up in, output formats and JSON formatting, the local response cache, and retries.
+description: The flags every vulnesis vdb command takes, the order credentials are looked up in, output formats and JSON formatting, the local response cache, and retries.
 order: 2
 sources: [cli/cmd/vdb.go, cli/cmd/root.go, cli/pkg/auth/credentials.go, cli/pkg/auth/auth.go, cli/pkg/vdb/client.go, cli/pkg/vdb/api.go, cli/pkg/vdb/api_v2.go, cli/pkg/cache/cache.go]
 checked: [cli@4c8c3b71c]
@@ -10,7 +10,7 @@ updated: 02 Nov 2026
 
 ## Global flags
 
-Every `vulnetix vdb` command takes these.
+Every `vulnesis vdb` command takes these.
 
 | Flag | Default | What it does |
 |---|---|---|
@@ -69,18 +69,18 @@ The credentials file:
 }
 ```
 
-`vulnetix auth login` writes it with mode `0600`. With `--store keyring`, the secret goes into the OS keychain and the file keeps only metadata. A netrc file that is readable by other users is rejected; `chmod 600 ~/.netrc`.
+`vulnesis auth login` writes it with mode `0600`. With `--store keyring`, the secret goes into the OS keychain and the file keeps only metadata. A netrc file that is readable by other users is rejected; `chmod 600 ~/.netrc`.
 
-`vulnetix auth status` shows which source wins and every source it found.
+`vulnesis auth status` shows which source wins and every source it found.
 
 ## Output
 
 Data goes to stdout; progress, warnings and rate-limit notes go to stderr. Redirect them separately:
 
 ```bash
-vulnetix vdb vuln CVE-2021-44228 -o json > vuln.json                # data to a file, logs on screen
-vulnetix vdb vuln CVE-2021-44228 -o json > vuln.json 2> vdb.log     # both to files
-vulnetix vdb vuln CVE-2021-44228 -o json --silent | jq '.[0].cveMetadata'
+vulnesis vdb vuln CVE-2021-44228 -o json > vuln.json                # data to a file, logs on screen
+vulnesis vdb vuln CVE-2021-44228 -o json > vuln.json 2> vdb.log     # both to files
+vulnesis vdb vuln CVE-2021-44228 -o json --silent | jq '.[0].cveMetadata'
 ```
 
 | `-o` | Output |
@@ -102,7 +102,7 @@ Responses are cached on disk under `~/.vulnetix/cache/vdb/v<major>.<minor>/`, on
 | Paginated lists | 5 minutes |
 | Affected-version records for an advisory | 10 minutes |
 
-A cached answer costs no API quota. `--refresh-cache` ignores what is cached and stores the new answer; `--no-cache` neither reads nor writes. `vulnetix vdb cache clear` deletes everything.
+A cached answer costs no API quota. `--refresh-cache` ignores what is cached and stores the new answer; `--no-cache` neither reads nor writes. `vulnesis vdb cache clear` deletes everything.
 
 ## Retries and timeouts
 

@@ -42,4 +42,4 @@ The extension shows its errors in the sidebar, on the options page and in the ho
 
 ## Still stuck
 
-Note the extension version (from `chrome://extensions` or `about:addons`), the browser and its version, the page URL, and the exact message. Copy the plan and remaining quota shown in the sidebar. To rule out a stale card, choose **Clear** under Settings > Cache and hover again. To test the key outside the browser, run `vulnetix auth verify` with the same key, and see [Troubleshooting authentication](/cli/authentication/troubleshooting/) if it fails.
+Note the extension version (from `chrome://extensions` or `about:addons`), the browser and its version, the page URL, and the exact message. Copy the plan and remaining quota shown in the sidebar. To rule out a stale card, choose **Clear** under Settings > Cache and hover again. To test the key outside the browser, run `vulnesis auth verify` with the same key, and see [Troubleshooting authentication](/cli/authentication/troubleshooting/) if it fails.

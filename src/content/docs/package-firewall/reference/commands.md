@@ -1,17 +1,17 @@
 ---
 title: CLI commands
-description: Flags, behaviour and exit codes for vulnetix package-firewall and vulnetix config set and get package-firewall.
+description: Flags, behaviour and exit codes for vulnesis package-firewall and vulnesis config set and get package-firewall.
 order: 3
 sources: [cli/cmd/package_firewall.go, cli/pkg/packagefirewall/ecosystem.go, cli/cmd/config.go, cli/cmd/exit_codes.go]
 checked: [cli@4c8c3b7]
 updated: 02 Nov 2026
 ---
 
-## vulnetix package-firewall
+## vulnesis package-firewall
 
 ```text
-vulnetix package-firewall <ecosystem> [--proxy-url URL] [--base-url URL] [--dry-run]
-vulnetix package-firewall uninstall [ecosystem...] [flags]
+vulnesis package-firewall <ecosystem> [--proxy-url URL] [--base-url URL] [--dry-run]
+vulnesis package-firewall uninstall [ecosystem...] [flags]
 ```
 
 | Subcommand | Configures | Writer |
@@ -48,7 +48,7 @@ Each run writes the `~/.netrc` entry, then the ecosystem's files (see each [clie
 | Whole file | `settings.xml`, `NuGet.Config`, Composer and Conan JSON, `pub-tokens.json`, Helm `repositories.yaml`, staged Arch files | file replaced; an existing file is first copied to `<file>.vulnetix.bak` | backup restored, or the file deleted if it still points at the firewall |
 | Merge | `paru.conf`, yay `config.json` | keys set, rest kept; backup written | backup restored, or the keys stripped |
 
-## vulnetix package-firewall uninstall
+## vulnesis package-firewall uninstall
 
 Reverses the setup. Needs no authentication.
 
@@ -64,11 +64,11 @@ Reverses the setup. Needs no authentication.
 
 Exactly one of positional ecosystems, `--all` or `--except` is required. Details on [Uninstall](/package-firewall/reference/uninstall/).
 
-## vulnetix config set package-firewall
+## vulnesis config set package-firewall
 
 ```text
-vulnetix config set package-firewall [flags]
-vulnetix config set package-firewall <ecosystem> <url> [--priority N] [--enable | --disable]
+vulnesis config set package-firewall [flags]
+vulnesis config set package-firewall <ecosystem> <url> [--priority N] [--enable | --disable]
 ```
 
 Without arguments it updates the policy. Only the flags you pass change.
@@ -99,11 +99,11 @@ With `<ecosystem> <url>` it adds or updates a [mirror](/package-firewall/operati
 
 The enforcement mode, per-ecosystem modes, review settings and curation lists are set only in the Resolve Platform.
 
-## vulnetix config get package-firewall
+## vulnesis config get package-firewall
 
 ```bash
-vulnetix config get package-firewall
-vulnetix config get package-firewall -o json
+vulnesis config get package-firewall
+vulnesis config get package-firewall -o json
 ```
 
 Prints the policy and every mirror. `-o json` returns `{"config": {...}, "mirrors": [...]}`. An organization with no stored policy prints `No policy configured` and the proxy applies the open defaults.

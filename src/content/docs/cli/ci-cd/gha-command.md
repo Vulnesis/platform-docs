@@ -13,7 +13,7 @@ The posture subcommands (`gha workflows`, `actions`, `settings`, `org`, `audit`)
 ## gha upload
 
 ```sh
-vulnetix gha upload [--org-id <uuid>] [flags]
+vulnesis gha upload [--org-id <uuid>] [flags]
 ```
 
 Lists the current run's artifacts, downloads and extracts each, classifies every file as SARIF, CycloneDX or SPDX, validates it, and publishes it to Vulnesis in the category the report implies, under the tool that produced it (a gosec report is recorded as gosec). It then prints the ingestion snapshot for each file.
@@ -52,7 +52,7 @@ It reads `GITHUB_TOKEN` (required), `GITHUB_REPOSITORY`, `GITHUB_RUN_ID` and `GI
       - name: Publish scanner reports
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: vulnetix gha upload --org-id "$VULNESIS_ORG_ID" --json --no-banner --no-progress
+        run: vulnesis gha upload --org-id "$VULNESIS_ORG_ID" --json --no-banner --no-progress
 ```
 
 `needs` and `if: always()` both matter, and both fail silently when wrong: a job missing from `needs` may finish after the publish job and is never sent, and without `always()` one failed scanner stops every other report being published.
@@ -64,10 +64,10 @@ Each report is keyed by run, attempt and tool. Re-running the publish job reuses
 ## gha status
 
 ```sh
-vulnetix gha status                        # the current run, inside a workflow
-vulnetix gha status --run-id 30155614396
-vulnetix gha status --run-id 30155614396 --attempt 2 --json
-vulnetix gha status --uuid <ingestion-snapshot-uuid>
+vulnesis gha status                        # the current run, inside a workflow
+vulnesis gha status --run-id 30155614396
+vulnesis gha status --run-id 30155614396 --attempt 2 --json
+vulnesis gha status --uuid <ingestion-snapshot-uuid>
 ```
 
 Reports every tool the run published, its version, the category it was filed under and how many findings it contributed. A tool you set up that is missing from the list did not publish: run this after changing a pipeline rather than trusting a green check.
@@ -82,10 +82,10 @@ Reports every tool the run published, its version, the category it was filed und
 ## gha setup
 
 ```sh
-vulnetix gha setup --list
-vulnetix gha setup --detect
-vulnetix gha setup gosec trivy-fs checkov
-vulnetix gha setup --all --dry-run
+vulnesis gha setup --list
+vulnesis gha setup --detect
+vulnesis gha setup gosec trivy-fs checkov
+vulnesis gha setup --all --dry-run
 ```
 
 Writes or updates `.github/workflows/vulnetix-scanners.yml`: one job per scanner that uploads its report as an artifact, and the publish job above. Running it again for another tool adds that tool and keeps the others. The CLI is installed unpinned in the generated workflow; the scanners are pinned.
@@ -107,7 +107,7 @@ Every scanner, and the exact job it adds, is on [Third-party scanners](/cli/ci-c
 ## gha init
 
 ```sh
-vulnetix gha init [path] [--check] [--dry-run] [--force] [--ref <ref>] [--triggers pr|push|belai] [--runner <label>]
+vulnesis gha init [path] [--check] [--dry-run] [--force] [--ref <ref>] [--triggers pr|push|belai] [--runner <label>]
 ```
 
 Writes a repository's managed `.github/workflows/vulnetix.yml` from what it contains and `.vulnetix/workflow.yaml`, using the [granular actions](/cli/ci-cd/granular-actions/). `--check` writes nothing and exits 1 when the workflow has drifted from the policy. `--triggers` and `--runner` apply when there is no policy file yet.

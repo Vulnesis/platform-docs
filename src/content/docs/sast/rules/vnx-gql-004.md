@@ -102,4 +102,4 @@ Put a `nosec` comment on the line, or on line 1 to cover the whole file. Use the
 // nosec vnx-gql-004
 ```
 
-Or record an ignore rule: `vulnetix ignore add --rule vnx-gql-004 --reason "..."`. See [Suppressing findings](/sast/guides/suppressing-findings/).
+Or record an ignore rule: `vulnesis ignore add --rule vnx-gql-004 --reason "..."`. See [Suppressing findings](/sast/guides/suppressing-findings/).

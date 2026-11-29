@@ -8,7 +8,7 @@ checked: [cli@4c8c3b7, vdb-site@1a06d67]
 updated: 02 Nov 2026
 ---
 
-The profile's `protection` field sets how hard the sensor is to stop on an enrolled Linux host. `vulnetix-sensor enroll` writes the systemd unit to match, and rewrites it when the profile's level changes.
+The profile's `protection` field sets how hard the sensor is to stop on an enrolled Linux host. `vulnesis-sensor enroll` writes the systemd unit to match, and rewrites it when the profile's level changes.
 
 > [!CAREFUL] Root can always stop it
 > A process running as root can stop or remove any other local process, including this one: it can edit or delete the unit, disable the guard timer, kill the sensor, block its network, or boot another kernel. No protection level prevents that. The aim is that every stop is visible in the Resolve Platform, so a stop you did not expect is something you hear about.
@@ -24,7 +24,7 @@ The profile's `protection` field sets how hard the sensor is to stop on an enrol
 | `WatchdogSec=30`: systemd restarts a sensor that stops sending `sd_notify` keepalives | No | Yes | Yes |
 | `StartLimitIntervalSec=0`: systemd never gives up restarting it | No | Yes | Yes |
 | polkit rule denying non-root `manage-units` on the sensor units | No | Yes | Yes |
-| `vulnetix-sensor-guard.timer`, every minute, as root: keep the units in step with the profile | Yes | Yes | Yes |
+| `vulnesis-sensor-guard.timer`, every minute, as root: keep the units in step with the profile | Yes | Yes | Yes |
 | The guard also unmasks and enables the unit, starts it if it is not running (unless `allowUserStop`), and reports what it found | No | Yes | Yes |
 | Uninstall needs a one-time code from the Resolve Platform | No | No | Yes |
 | Runs as a systemd dynamic user with `CAP_NET_BIND_SERVICE`, `CAP_SYS_PTRACE` and `CAP_DAC_READ_SEARCH` only, `NoNewPrivileges=yes`, `ProtectSystem=strict`, `MemoryMax=256M` | Yes | Yes | Yes |
@@ -33,16 +33,16 @@ The profile's `protection` field sets how hard the sensor is to stop on an enrol
 
 ### The polkit rule
 
-`/etc/polkit-1/rules.d/50-vulnetix-sensor.rules` leaves root alone and, for anyone else, answers *no* to:
+`/etc/polkit-1/rules.d/50-vulnesis-sensor.rules` leaves root alone and, for anyone else, answers *no* to:
 
-- `org.freedesktop.systemd1.manage-units` (start, stop, restart) on `vulnetix-sensor.service` and the `vulnetix-sensor-guard.*` units;
+- `org.freedesktop.systemd1.manage-units` (start, stop, restart) on `vulnesis-sensor.service` and the `vulnesis-sensor-guard.*` units;
 - `org.freedesktop.systemd1.manage-unit-files` (enable, disable, mask) on every unit, because systemd does not say which unit that action is for. On a `hardened` or `locked` host, enabling or disabling any unit needs `sudo`.
 
 That covers a desktop user whose distribution would otherwise let an admin-group member manage units after a password prompt. It does not apply to `sudo`, which runs as root.
 
 ### The guard timer
 
-`vulnetix-sensor-guard.timer` runs `vulnetix-sensor guard-check` one minute after boot and every minute after that. Every level gets it, so raising a profile from `standard` to `hardened` takes effect without a reinstall: the guard rewrites the units. From `hardened` up, a masked unit is unmasked and enabled, a disabled one is enabled, and a sensor that is not running is started, unless the profile sets `allowUserStop`. Each time it restores something the guard sends a goodbye with reason `stop` and a detail such as `restored by guard: was masked, was not running`, so the Resolve Platform shows that the unit was tampered with and not only that it came back. The guard is a separate unit, so stopping the sensor does not stop the guard, and at `hardened` and `locked` the timer refuses a manual stop too.
+`vulnesis-sensor-guard.timer` runs `vulnesis-sensor guard-check` one minute after boot and every minute after that. Every level gets it, so raising a profile from `standard` to `hardened` takes effect without a reinstall: the guard rewrites the units. From `hardened` up, a masked unit is unmasked and enabled, a disabled one is enabled, and a sensor that is not running is started, unless the profile sets `allowUserStop`. Each time it restores something the guard sends a goodbye with reason `stop` and a detail such as `restored by guard: was masked, was not running`, so the Resolve Platform shows that the unit was tampered with and not only that it came back. The guard is a separate unit, so stopping the sensor does not stop the guard, and at `hardened` and `locked` the timer refuses a manual stop too.
 
 ### Watchdog
 
@@ -56,9 +56,9 @@ At `hardened` and `locked` the unit is `Type=notify` and the sensor sends a keep
 
 | Actor | `standard` | `hardened` | `locked` |
 |---|---|---|---|
-| Normal user, no `sudo` | Cannot stop, mask or edit the unit, or read the credential (`/etc/vulnetix-sensor/credential` is `0600`, root) | Same | Same |
+| Normal user, no `sudo` | Cannot stop, mask or edit the unit, or read the credential (`/etc/vulnesis-sensor/credential` is `0600`, root) | Same | Same |
 | Normal user with polkit admin rights | Can stop it with a password prompt; console shows `stopped` | Refused by the polkit rule | Refused |
-| Local admin with `sudo` | `systemctl stop`, `disable`, `uninstall`: all work, all visible | `systemctl stop` refused. `kill` restarts it. `mask` or `disable` is undone by the guard within a minute and reported. `vulnetix-sensor uninstall` works and is recorded. | As `hardened`, but uninstall needs a code an admin issued for this device |
+| Local admin with `sudo` | `systemctl stop`, `disable`, `uninstall`: all work, all visible | `systemctl stop` refused. `kill` restarts it. `mask` or `disable` is undone by the guard within a minute and reported. `vulnesis-sensor uninstall` works and is recorded. | As `hardened`, but uninstall needs a code an admin issued for this device |
 | Attacker with a user shell | Cannot stop it | Cannot stop it | Cannot stop it |
 | Attacker with root | Can stop it. A `SIGTERM` stop shows `stopped`; `SIGKILL` with the unit removed shows `silent` after `heartbeatAlertMinutes`. | Has to defeat the unit, the watchdog and the guard timer; each step that is noticed is reported, and anything else ends as `silent` | As `hardened`. Without a code, uninstall through the sensor is refused, so removal has to be by force, which ends as `silent`. |
 

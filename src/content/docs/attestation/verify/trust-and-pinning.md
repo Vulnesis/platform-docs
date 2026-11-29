@@ -49,11 +49,11 @@ A valid signature only means somebody Sigstore trusts made it. For GitHub Action
 
 ```bash
 # Exact. Paste back what the command printed.
-vulnetix attest verify sbom.cdx.json \
+vulnesis attest verify sbom.cdx.json \
   --identity https://github.com/acme/repo/.github/workflows/release.yml@refs/heads/main
 
 # A pattern, for accepting a set on purpose
-vulnetix attest verify sbom.cdx.json --identity-regex '^https://github\.com/acme/.*'
+vulnesis attest verify sbom.cdx.json --identity-regex '^https://github\.com/acme/.*'
 ```
 
 `--identity` is an exact comparison and `--identity-regex` is a Go RE2 pattern, the same split cosign uses. Passing both is an error. Exact is the safe default: every keyless subject is a URL, and in a regex every `.` matches any character, so `https://github.com/acme/repo` would also match `https://githubXcom/acme/repo`.
@@ -61,7 +61,7 @@ vulnetix attest verify sbom.cdx.json --identity-regex '^https://github\.com/acme
 ### Issuer shortcuts
 
 ```bash
-vulnetix attest verify sbom.cdx.json --issuer github
+vulnesis attest verify sbom.cdx.json --issuer github
 ```
 
 | Shortcut | Issuer |
@@ -80,7 +80,7 @@ A full URL is also accepted.
 Requires both an identity pin (`--identity` or `--identity-regex`) and `--issuer`. Without them it fails and prints the flags to add, filled in from the certificate:
 
 ```text
-$ vulnetix attest verify sbom.cdx.json --strict
+$ vulnesis attest verify sbom.cdx.json --strict
 
 strict: --strict requires the signer to be pinned; add:
   --identity https://github.com/acme/repo/.github/workflows/release.yml@refs/heads/main

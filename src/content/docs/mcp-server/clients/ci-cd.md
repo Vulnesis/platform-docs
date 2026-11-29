@@ -119,7 +119,7 @@ Set `VULNESIS_AUTH` and `ANTHROPIC_API_KEY` as masked, protected CI/CD variables
 
 ```yaml
 - run: curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
-- run: vulnetix scan --evaluate-sca --severity high --exploits weaponized
+- run: vulnesis scan --evaluate-sca --severity high --exploits weaponized
 ```
 
 `--exploits` takes `poc`, `active` or `weaponized`. `--severity` takes `low`, `medium`, `high` or `critical`. See the [CLI CI/CD docs](/cli/).

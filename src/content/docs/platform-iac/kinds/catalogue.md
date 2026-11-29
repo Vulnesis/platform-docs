@@ -68,8 +68,8 @@ What a scan must pass, and what it checks.
 
 | Kind | Objects | Status | Terraform | What it declares |
 |---|---|---|---|---|
-| [`QualityGate`](/platform-iac/kinds/quality-gate/) | one | Served | `vulnesis_quality_gate` | The tenant's quality gate: the checks every vulnetix scan in CI must pass. |
-| [`JailPolicy`](/platform-iac/kinds/jail-policy/) | many | Served | `vulnesis_jail_policy` | A jail policy: the ordered rules vulnetix jail evaluates for a repository over everything ever reported for it (vulnerabilities past their SLA. |
+| [`QualityGate`](/platform-iac/kinds/quality-gate/) | one | Served | `vulnesis_quality_gate` | The tenant's quality gate: the checks every vulnesis scan in CI must pass. |
+| [`JailPolicy`](/platform-iac/kinds/jail-policy/) | many | Served | `vulnesis_jail_policy` | A jail policy: the ordered rules vulnesis jail evaluates for a repository over everything ever reported for it (vulnerabilities past their SLA. |
 | [`JailExemption`](/platform-iac/kinds/jail-exemption/) | many | Served | `vulnesis_jail_exemption` | A time-boxed waiver of the jail policy that applies to one repository. |
 | [`LicensePolicy`](/platform-iac/kinds/license-policy/) | many | Validate only | none | A licence policy: which licence categories produce findings and at what severity, how unresolved licences and dependency scopes are treated, and per-project overrides. |
 | [`LicenseExceptions`](/platform-iac/kinds/license-exceptions/) | one | Validate only | none | Recorded, attributed exceptions to the licence policy: a licence exempted everywhere (blanket) or one package exempted, each with who approved it, why, and until when. |

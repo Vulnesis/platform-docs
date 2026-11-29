@@ -14,12 +14,12 @@ Belai is the agent harness inside every factory session, and a terminal coding a
 
 | Platform | Command |
 |---|---|
-| macOS, Linux (Homebrew) | `brew install vulnetix/tap/belai` |
-| Windows (Scoop) | `scoop bucket add vulnetix https://github.com/Vulnesis/scoop-bucket` then `scoop install belai` |
+| macOS, Linux (Homebrew) | `brew install vulnesis/tap/belai` |
+| Windows (Scoop) | `scoop bucket add vulnesis https://github.com/Vulnesis/scoop-bucket` then `scoop install belai` |
 | Any (script) | `curl -fsSL https://raw.githubusercontent.com/Vulnesis/belai/main/install.sh \| sh` |
 | From source | `go install github.com/vulnetix/belai/cmd/belai@latest` |
 
-Upgrade with Homebrew by the tapped name, `brew upgrade --formula vulnetix/tap/belai`, because Homebrew also knows an unrelated cask called `belai`.
+Upgrade with Homebrew by the tapped name, `brew upgrade --formula vulnesis/tap/belai`, because Homebrew also knows an unrelated cask called `belai`.
 
 The install script checks the download against the release checksums and refuses to install on a mismatch. It installs to `/usr/local/bin`, or `~/.local/bin` if that is not writable. `--install-dir` and `--version` choose the directory and version.
 
@@ -43,7 +43,7 @@ At start, Belai checks for a newer release and, if there is one, prints the upgr
 Belai uses the Vulnesis CLI's login for session sync, the library, remote control and the Vulnesis AI Firewall. Sign in with the browser:
 
 ```sh
-vulnetix auth login
+vulnesis auth login
 ```
 
 An API-token login works for scanning but not for remote control, which needs a browser login. Your first `belai` opens **Getting started**, which offers to install the Vulnesis CLI and sign you in; `/welcome` reopens it.

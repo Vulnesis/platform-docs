@@ -1,7 +1,7 @@
 ---
 title: Output and exit codes
 nav: Output
-description: The --output targets, the files vulnetix iac writes, what the upload carries, and the exit codes.
+description: The --output targets, the files vulnesis iac writes, what the upload carries, and the exit codes.
 order: 3
 sources: [cli/cmd/scan.go, cli/cmd/sarif_persist.go, cli/internal/sast/sarif.go, cli/cmd/exit_codes.go, cli/pkg/vdb/api_cli.go]
 checked: [cli@2449840]
@@ -20,7 +20,7 @@ updated: 02 Nov 2026
 `-o` is repeatable; only one stdout keyword is allowed per run. No SBOM is produced.
 
 ```bash
-vulnetix iac --depth 10 -o iac.sarif -o iac.report.json
+vulnesis iac --depth 10 -o iac.sarif -o iac.report.json
 ```
 
 ## Files written
@@ -33,7 +33,7 @@ vulnetix iac --depth 10 -o iac.sarif -o iac.report.json
 `--explain` runs write neither.
 
 > [!CAREFUL] One SARIF path for three commands
-> `vulnetix sast`, `vulnetix secrets` and `vulnetix iac` all write `.vulnetix/sast.sarif`. Keep your own copy with `-o iac.sarif`.
+> `vulnesis sast`, `vulnesis secrets` and `vulnesis iac` all write `.vulnetix/sast.sarif`. Keep your own copy with `-o iac.sarif`.
 
 The SARIF `ruleId` is the rule id as declared (`VNX-TF-002`, `FUGUE-ARM-AS-05`). The `level` is the rule's declared level; the seven built-in rules are all `error`.
 

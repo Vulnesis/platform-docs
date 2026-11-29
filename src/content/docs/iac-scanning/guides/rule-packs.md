@@ -10,12 +10,12 @@ updated: 02 Nov 2026
 The built-in IaC rules are seven Terraform checks for AWS. Everything else comes from rule packs: Git repositories of Rego modules that the CLI fetches and evaluates alongside the built-in rules.
 
 ```bash
-vulnetix iac --rule Vulnesis/opa-fugue-regula
+vulnesis iac --rule Vulnesis/opa-fugue-regula
 ```
 
 ## Packs Vulnesis publishes
 
-All are public on GitHub. Counts are the rules of kind `iac` in each pack at the commit listed on this page; only those run under `vulnetix iac`.
+All are public on GitHub. Counts are the rules of kind `iac` in each pack at the commit listed on this page; only those run under `vulnesis iac`.
 
 | Pack | `iac` rules | Covers |
 |---|---|---|
@@ -30,7 +30,7 @@ All are public on GitHub. Counts are the rules of kind `iac` in each pack at the
 Rule ids keep the source project's prefix (`FUGUE-ARM-AS-05`, `KICS-ANSIBLE-AWS-ENC-001`, `TRIVY-DS-0011`, `CIGNA-TF-AWS-CF-02`), so the report and the SARIF show where each check came from.
 
 > [!CAREFUL] Dockerfile checks run under iac, not containers
-> The KICS and Trivy Dockerfile rules declare kind `iac`. `vulnetix iac --rule Vulnesis/opa-checkmarx-kics` checks your Dockerfiles; `vulnetix containers --rule Vulnesis/opa-checkmarx-kics` does not, because the containers command runs only kinds `oci` and `container`.
+> The KICS and Trivy Dockerfile rules declare kind `iac`. `vulnesis iac --rule Vulnesis/opa-checkmarx-kics` checks your Dockerfiles; `vulnesis containers --rule Vulnesis/opa-checkmarx-kics` does not, because the containers command runs only kinds `oci` and `container`.
 
 ## How packs are fetched
 
@@ -43,18 +43,18 @@ Rule ids keep the source project's prefix (`FUGUE-ARM-AS-05`, `KICS-ANSIBLE-AWS-
 
 ## The kind lock
 
-`vulnetix iac` keeps only rules whose metadata declares `"kind": "iac"`, from the built-in set and from every pack. Library modules (no `id`) are always kept, because rules depend on them. `vulnetix scan` has no lock: there, a pack's rules run under whatever kind they declare, and the embedded rules of kinds you turned off with `--skip` are dropped.
+`vulnesis iac` keeps only rules whose metadata declares `"kind": "iac"`, from the built-in set and from every pack. Library modules (no `id`) are always kept, because rules depend on them. `vulnesis scan` has no lock: there, a pack's rules run under whatever kind they declare, and the embedded rules of kinds you turned off with `--skip` are dropped.
 
 ## Running packs only
 
 ```bash
-vulnetix iac --disable-default-rules --rule Vulnesis/opa-aquasecurity-trivy
+vulnesis iac --disable-default-rules --rule Vulnesis/opa-aquasecurity-trivy
 ```
 
 `--disable-default-rules` drops the seven built-in rules. To try one rule from a pack:
 
 ```bash
-vulnetix iac --rule Vulnesis/opa-fugue-regula --rule-id FUGUE-ARM-AS-05
+vulnesis iac --rule Vulnesis/opa-fugue-regula --rule-id FUGUE-ARM-AS-05
 ```
 
 ## Writing your own pack

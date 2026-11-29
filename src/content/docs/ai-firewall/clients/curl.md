@@ -15,7 +15,7 @@ export VULNESIS_API_KEY="<your Vulnesis API key>"
 export VULNESIS_ORG_ID="<the UUID the key belongs to>"
 ```
 
-`vulnetix ai-firewall snippet --lang sh --sdk curl` prints the first example with your values filled in.
+`vulnesis ai-firewall snippet --lang sh --sdk curl` prints the first example with your values filled in.
 
 ## One request per surface
 

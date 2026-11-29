@@ -82,14 +82,14 @@ These are written in the plain error envelope with `type: "policy_violation"` or
 
 | `code` | `type` | Message | Fix |
 |---|---|---|---|
-| `provider_denied` | `policy_violation` | `provider <slug> is denied by organisation policy` | `vulnetix ai-firewall policy provider <slug> --clear` or `--allow`. Enforced on Pro and above only. |
+| `provider_denied` | `policy_violation` | `provider <slug> is denied by organisation policy` | `vulnesis ai-firewall policy provider <slug> --clear` or `--allow`. Enforced on Pro and above only. |
 | `provider_disabled` | `policy_violation` | `provider <slug> is disabled` | Disabled for every organisation by Vulnetix. Use another provider. |
-| `provider_key_missing` | `policy_violation` | `no <Name> API key configured for your organisation: …` | `vulnetix ai-firewall key set <slug>`. For Kiro: `vulnetix ai-firewall kiro login`. |
+| `provider_key_missing` | `policy_violation` | `no <Name> API key configured for your organisation: …` | `vulnesis ai-firewall key set <slug>`. For Kiro: `vulnesis ai-firewall kiro login`. |
 | `model_denied` | `policy_violation` | `model <model> is denied by organisation policy` | Remove the deny entry, or use another model. |
 | `model_not_allowed` | `policy_violation` | `model <model> is not in the organisation allowlist` | The provider has at least one `allow` entry, so only listed models pass. Add this one. See [Models](/ai-firewall/policy/models/). |
 | `vault_no_grant` | `permission_error` | `no <slug> key in the secrets vault is allowed for this API key owner` | The provider's key is a vault bundle and none of its keys is granted to the principal whose Vulnesis key made the call. Grant it in the [secrets vault](https://www.vulnes.is/resolve/vault). |
 | `vault_key_expired` | `permission_error` | `the <slug> key for this API key owner has expired; …` | Extend or replace the key in the vault. |
-| `vault_kiro_relogin` | `permission_error` | AWS no longer accepts the stored Kiro sign-in | Run `vulnetix ai-firewall kiro login` again. |
+| `vault_kiro_relogin` | `permission_error` | AWS no longer accepts the stored Kiro sign-in | Run `vulnesis ai-firewall kiro login` again. |
 
 > [!CAREFUL] The provider_key_missing message names an old Resolve Platform path
 > The message points at `https://www.vulnes.is/vdb-ai-firewall#byok`. The Resolve Platform page is now [/resolve/ai-firewall](https://www.vulnes.is/resolve/ai-firewall), and keys are stored on its Connect tab.
@@ -142,7 +142,7 @@ All four use `type: "invalid_request_error"` and code `invalid_api_key`.
 
 ## CLI exit codes
 
-`vulnetix ai-firewall` commands exit `0` on success and `1` on any error, including `status --strict` with an error-level check. See [Commands](/ai-firewall/cli/commands/).
+`vulnesis ai-firewall` commands exit `0` on success and `1` on any error, including `status --strict` with an error-level check. See [Commands](/ai-firewall/cli/commands/).
 
 ## Related
 

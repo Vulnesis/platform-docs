@@ -8,7 +8,7 @@ updated: 02 Nov 2026
 status: available
 ---
 
-The server evaluates the same embedded Rego rule set as `vulnetix sast` and `vulnetix scan`, in process, with no network access. Rules are grouped into four kinds:
+The server evaluates the same embedded Rego rule set as `vulnesis sast` and `vulnesis scan`, in process, with no network access. Rules are grouped into four kinds:
 
 | Rule kind | Diagnostic source | Runs | Covers |
 |---|---|---|---|
@@ -36,10 +36,10 @@ The rule catalogue itself is documented with the scanners: [SAST](/sast/), [Secr
 
 ## Git history
 
-The editor never walks git history for secrets: the server indexes with git disabled. `vulnetix scan` walks it by default (`--git-history`, default `true`), so a secret committed and later removed can appear in CI and not in the editor. That is expected, not drift.
+The editor never walks git history for secrets: the server indexes with git disabled. `vulnesis scan` walks it by default (`--git-history`, default `true`), so a secret committed and later removed can appear in CI and not in the editor. That is expected, not drift.
 
 > [!CAREFUL] `nosec` comments do not suppress findings in the editor
-> `vulnetix scan` drops findings on a line carrying `# nosec` or `// nosec` (gosec syntax, also `nosec VNX-ID,VNX-ID` and line 1 for a whole file). The language server does not run that pass, so the editor still shows those findings. Use `.vulnetix/memory.yaml` or `vulnetix.suppressions` to hide them in the editor: see [Suppressions](/vscode/findings/suppressions/).
+> `vulnesis scan` drops findings on a line carrying `# nosec` or `// nosec` (gosec syntax, also `nosec VNX-ID,VNX-ID` and line 1 for a whole file). The language server does not run that pass, so the editor still shows those findings. Use `.vulnetix/memory.yaml` or `vulnetix.suppressions` to hide them in the editor: see [Suppressions](/vscode/findings/suppressions/).
 
 ## Not available yet
 

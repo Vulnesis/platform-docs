@@ -45,7 +45,7 @@ You do not run `ignore add` for a `nosec` comment. A SAST-family scan:
 A SAST-family scan recognises findings in your test suite: a test file corroborated by a test-runner config file or a declared test dependency. Those findings are always lowered to LOW. With `--suppress-test-code` the scan also records a `test-code` suppression for each, so they leave the active findings list.
 
 ```bash
-vulnetix sast --suppress-test-code
+vulnesis sast --suppress-test-code
 ```
 
 These are written to `.vulnetix/memory.yaml` and synced like nosec rules. See [SAST](/sast/) for how test files are detected.

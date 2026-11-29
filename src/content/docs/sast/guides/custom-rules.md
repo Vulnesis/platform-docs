@@ -8,7 +8,7 @@ checked: [cli@4c8c3b7]
 updated: 02 Nov 2026
 ---
 
-A rule pack is a Git repository with a `rules/` directory of `.rego` files. `vulnetix sast --rule <org>/<repo>` clones it, loads every `.rego` file under `rules/` (subdirectories included), and compiles them with the built-in rules. Nothing else in the repository is read.
+A rule pack is a Git repository with a `rules/` directory of `.rego` files. `vulnesis sast --rule <org>/<repo>` clones it, loads every `.rego` file under `rules/` (subdirectories included), and compiles them with the built-in rules. Nothing else in the repository is read.
 
 ```text
 my-sast-rules/
@@ -91,7 +91,7 @@ The CLI rewrites every `package` and `import data.vulnetix.*` line in a pack to 
 | `description` | string | yes | SARIF `shortDescription`, `--explain` text. |
 | `severity` | string | yes | `critical`, `high`, `medium`, `low` or `info`. Drives `--fail-on`, `--min-severity` and grouping. |
 | `languages` | string list | no | Language keys (see [Supported languages](/sast/reference/languages/)). Decides whether the rule compiles at all and which files its findings may be reported on. Empty, missing or `generic`: every file. |
-| `kind` | string | no, default `sast` | `sast`, `secrets`, `oci`/`container` or `iac`. `vulnetix sast` runs only `sast`; the others run under their own commands and `vulnetix scan`. |
+| `kind` | string | no, default `sast` | `sast`, `secrets`, `oci`/`container` or `iac`. `vulnesis sast` runs only `sast`; the others run under their own commands and `vulnesis scan`. |
 | `level` | string | no | SARIF level `error`, `warning` or `note`. Default from severity: critical and high are `error`, medium is `warning`, low and info are `note`. |
 | `help_uri` | string | no | SARIF `helpUri`. |
 | `cwe` | integer list | no | Written as `CWE-<n>` in SARIF. |
@@ -140,11 +140,11 @@ The engine drops some findings before they are reported, so a rule does not have
 ## Loading packs
 
 ```bash
-vulnetix sast --rule myorg/sast-rules                         # built-in rules plus yours
-vulnetix sast --rule myorg/sast-rules --disable-default-rules # yours only
-vulnetix sast -R myorg/sast-rules -R myorg/java-rules         # several packs
-vulnetix sast --rule myorg/sast-rules --rule-registry https://gitlab.com
-vulnetix sast --rule platform/sast-rules --rule-registry https://git.example.com
+vulnesis sast --rule myorg/sast-rules                         # built-in rules plus yours
+vulnesis sast --rule myorg/sast-rules --disable-default-rules # yours only
+vulnesis sast -R myorg/sast-rules -R myorg/java-rules         # several packs
+vulnesis sast --rule myorg/sast-rules --rule-registry https://gitlab.com
+vulnesis sast --rule platform/sast-rules --rule-registry https://git.example.com
 ```
 
 | Behaviour | Detail |
@@ -153,7 +153,7 @@ vulnetix sast --rule platform/sast-rules --rule-registry https://git.example.com
 | Clone | Shallow (`depth 1`) into the user cache: `~/.cache/vulnetix/rules/<org>/<repo>/` (Linux), `~/Library/Caches/vulnetix/rules/<org>/<repo>/` (macOS), `%LOCALAPPDATA%\vulnetix\rules\<org>\<repo>\` (Windows). |
 | Later runs | Pull the cached clone. If the pull fails, the cache is deleted and cloned again. |
 | Private repositories | The clone uses go-git with no stored credentials. Put a token in the registry URL (`--rule-registry "https://x-access-token:$TOKEN@github.com"`); go-git sends it as HTTP basic auth. The URL, token included, is saved as the remote in the cached clone's `.git/config`, so use a short-lived read-only token. |
-| Kind lock | `vulnetix sast` runs only the pack's `kind: sast` rules; `vulnetix scan --rule` runs all kinds, and turns the secrets, container and IaC passes on so the pack's other rules can run. |
+| Kind lock | `vulnesis sast` runs only the pack's `kind: sast` rules; `vulnesis scan --rule` runs all kinds, and turns the secrets, container and IaC passes on so the pack's other rules can run. |
 | Clone failure | `Warning: rules registry not found: <org>/<repo>: <error>`. The scan continues without the pack. |
 
 The run prints `Imported <n> rules from <org>/<repo>` (or `from <k> packs (...)`). `Imported 0 rules from <org>/<repo>` means the pack has no `rules/` directory or no `.rego` files in it.
@@ -176,16 +176,16 @@ Then run it through the CLI on a fixture directory, with only your pack loaded s
 
 ```bash
 git push   # the CLI clones the remote, not your working tree
-vulnetix sast --path ./fixtures --disable-default-rules --rule myorg/sast-rules -o json-sarif \
+vulnesis sast --path ./fixtures --disable-default-rules --rule myorg/sast-rules -o json-sarif \
   | jq '.runs[0].results[] | {ruleId, line: .locations[0].physicalLocation.region.startLine}'
-vulnetix sast --path ./fixtures --disable-default-rules --rule myorg/sast-rules --list-default-rules
+vulnesis sast --path ./fixtures --disable-default-rules --rule myorg/sast-rules --list-default-rules
 ```
 
 `--list-default-rules` prints only the embedded rules; it does not list a pack's rules. Use `--explain <your-rule-id>` with the pack loaded to see one rule's description and every place it fired.
 
 ## Published rule packs
 
-Public packs in the Vulnesis organisation. Only `sast`-kind rules run under `vulnetix sast`; the rest need `vulnetix iac`, `vulnetix containers` or `vulnetix scan`.
+Public packs in the Vulnesis organisation. Only `sast`-kind rules run under `vulnesis sast`; the rest need `vulnesis iac`, `vulnesis containers` or `vulnesis scan`.
 
 | Pack | Rules | Kinds | Covers |
 |---|---|---|---|
@@ -198,6 +198,6 @@ Public packs in the Vulnesis organisation. Only `sast`-kind rules run under `vul
 | `Vulnesis/opa-cigna-tf` | 88 | `iac` | AWS Terraform |
 
 ```bash
-vulnetix sast --depth 10 --rule Vulnesis/opa-gosec
-vulnetix sast --depth 10 --rule Vulnesis/opa-py-ruff --disable-default-rules
+vulnesis sast --depth 10 --rule Vulnesis/opa-gosec
+vulnesis sast --depth 10 --rule Vulnesis/opa-py-ruff --disable-default-rules
 ```

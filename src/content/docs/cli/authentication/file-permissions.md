@@ -34,7 +34,7 @@ printf '.vulnetix/\n' >> .gitignore
 printf '.vulnetix/\n' >> .dockerignore
 ```
 
-`.dockerignore` matters as much as `.gitignore`: `COPY . .` puts the file into an image layer that `docker history` and every derived image can read. A credential that was pushed must be rotated; rewriting history does not recall clones. `vulnetix secrets` scans the tree and its git history for hardcoded credentials; see [Secrets](/secrets/).
+`.dockerignore` matters as much as `.gitignore`: `COPY . .` puts the file into an image layer that `docker history` and every derived image can read. A credential that was pushed must be rotated; rewriting history does not recall clones. `vulnesis secrets` scans the tree and its git history for hardcoded credentials; see [Secrets](/secrets/).
 
 ## Linux
 
@@ -85,14 +85,14 @@ In order of preference:
      -e HOME=/tmp -e VULNESIS_ORG_ID \
      -v "$PWD/secrets/vulnetix_api_key:/run/secrets/vulnetix_api_key:ro" \
      -v "$PWD:/workspace" -w /workspace \
-     registry.example.com/ci/vulnetix:3.154.0 \
-     sh -c 'VULNESIS_API_KEY="$(cat /run/secrets/vulnetix_api_key)" exec vulnetix scan'
+     registry.example.com/ci/vulnesis:0.0.1 \
+     sh -c 'VULNESIS_API_KEY="$(cat /run/secrets/vulnetix_api_key)" exec vulnesis scan'
    ```
 3. **A BuildKit secret during `docker build`**, never stored in a layer:
    ```dockerfile
    # syntax=docker/dockerfile:1
    RUN --mount=type=secret,id=vulnetix_api_key \
-       VULNESIS_API_KEY="$(cat /run/secrets/vulnetix_api_key)" vulnetix scan --fail-on high
+       VULNESIS_API_KEY="$(cat /run/secrets/vulnetix_api_key)" vulnesis scan --fail-on high
    ```
    `docker build --secret id=vulnetix_api_key,src=./api_key.txt --build-arg VULNESIS_ORG_ID=... .`
 4. **Your own credential bind-mounted read-only**, for local use only: `-v "$HOME/.vulnetix:/home/app/.vulnetix:ro"`, and run as your own user (`--user "$(id -u):$(id -g)"`), not root.
@@ -111,7 +111,7 @@ A key passed as a flag is visible in `ps` and `/proc/<pid>/cmdline` while the co
 # bash, zsh: with HISTCONTROL=ignorespace a leading space keeps the line out of history
  export VULNESIS_API_KEY=6e40f1c3...
 export VULNESIS_ORG_ID=8ff8f1e4-0000-4000-8000-000000000000
-vulnetix auth login --noninteractive --store keyring
+vulnesis auth login --noninteractive --store keyring
 ```
 
 `--noninteractive` reads both values from the environment, so the key never appears in argv. Look for keys that already leaked, and rotate any you find:

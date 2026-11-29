@@ -1,5 +1,5 @@
 ---
-title: vulnetix aibom
+title: vulnesis aibom
 description: Discover AI coding agents, AI SDKs, model names and AI infrastructure in a project and write a CycloneDX AI bill of materials.
 order: 1
 sources: [cli/cmd/aibom.go, cli/internal/aibom/catalog/tools.json, cli/internal/aibom/catalog/libraries.json, cli/internal/aibom/catalog/infrastructure.json, cli/cmd/scan.go, cli/cmd/suppress.go]
@@ -7,10 +7,10 @@ checked: [cli@4c8c3b71c]
 updated: 02 Nov 2026
 ---
 
-`vulnetix aibom` finds evidence of AI coding agents and AI use in a project and writes an AI Bill of Materials in CycloneDX.
+`vulnesis aibom` finds evidence of AI coding agents and AI use in a project and writes an AI Bill of Materials in CycloneDX.
 
 ```bash
-vulnetix aibom [path] [flags]
+vulnesis aibom [path] [flags]
 ```
 
 ## Detection passes
@@ -66,12 +66,12 @@ The identity, deployment and signing flags arrived in CLI v4.15.0 and work as th
 ## Examples
 
 ```bash
-vulnetix aibom                                  # summary; writes .vulnetix/ai-bom.cdx.json
-vulnetix aibom ./myproject -o json              # raw detections as JSON
-vulnetix aibom -o cyclonedx-json                # CycloneDX to stdout, still saved to the file
-vulnetix aibom --output-file build/aibom.json   # a different path
-vulnetix aibom --no-env --no-source             # filesystem, commit and IaC evidence only
-vulnetix aibom --catalog ./extra-rules.json     # extend the built-in catalog
+vulnesis aibom                                  # summary; writes .vulnetix/ai-bom.cdx.json
+vulnesis aibom ./myproject -o json              # raw detections as JSON
+vulnesis aibom -o cyclonedx-json                # CycloneDX to stdout, still saved to the file
+vulnesis aibom --output-file build/aibom.json   # a different path
+vulnesis aibom --no-env --no-source             # filesystem, commit and IaC evidence only
+vulnesis aibom --catalog ./extra-rules.json     # extend the built-in catalog
 ```
 
 ## Output document
@@ -92,16 +92,16 @@ Detected components are tracked in `.vulnetix/memory.yaml`. A component missing 
 ## Ignoring a component
 
 ```bash
-vulnetix ignore add --category ai --value claude-sonnet-4 --type false_positive --reason "test fixture string"
+vulnesis ignore add --category ai --value claude-sonnet-4 --type false_positive --reason "test fixture string"
 ```
 
 `--value` is the model id or purl. An ignored AI component is also hidden in the Resolve Platform. See [Ignore rules](/vex/suppression/ignore-rules/).
 
 ## Inside a scan
 
-`vulnetix scan` runs the same catalog and pipeline as one of its passes. Turn it off with `vulnetix scan --no-aibom`.
+`vulnesis scan` runs the same catalog and pipeline as one of its passes. Turn it off with `vulnesis scan --no-aibom`.
 
-| | `vulnetix aibom` | the pass inside `vulnetix scan` |
+| | `vulnesis aibom` | the pass inside `vulnesis scan` |
 |---|---|---|
 | Passes | chosen with `--no-env`, `--no-source`, `--no-commits`, `--no-iac` | all |
 | CycloneDX file written | yes | no |

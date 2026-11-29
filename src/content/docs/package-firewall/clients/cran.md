@@ -21,7 +21,7 @@ updated: 03 Nov 2026
 ## Automatic setup
 
 ```bash
-vulnetix package-firewall cran
+vulnesis package-firewall cran
 ```
 
 `~/.Rprofile` gets a managed block:

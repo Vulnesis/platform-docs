@@ -8,7 +8,7 @@ checked: [cli@v4.17.1, vdb-cyclonedx@eaf787ce2]
 updated: 04 Nov 2026
 ---
 
-The problems people hit most often when signing a document with `--sign` or checking one with `vulnetix attest verify`. Errors print as `Error: <message>` on stderr and exit `1`. A failed check prints `<artifact> could not be verified.`, the check table, and a `Why it failed` section with one line per failed check, then exits `1`.
+The problems people hit most often when signing a document with `--sign` or checking one with `vulnesis attest verify`. Errors print as `Error: <message>` on stderr and exit `1`. A failed check prints `<artifact> could not be verified.`, the check table, and a `Why it failed` section with one line per failed check, then exits `1`.
 
 ## Signing
 
@@ -23,7 +23,7 @@ Signing never fails the command. A problem is printed as a warning and the docum
 
 | Message | Cause | Fix |
 |---|---|---|
-| `no signature found for <file>` with `expected <file>.intoto.jsonl or <file>.sig beside it, or name one with --envelope / --signature` | No sidecar next to the artefact, usually because nothing signed it | Sign it with `vulnetix cdx --sign --output-file <file>`, or name the sidecars. See [Sidecars](/attestation/verify/attest-verify/#sidecars). |
+| `no signature found for <file>` with `expected <file>.intoto.jsonl or <file>.sig beside it, or name one with --envelope / --signature` | No sidecar next to the artefact, usually because nothing signed it | Sign it with `vulnesis cdx --sign --output-file <file>`, or name the sidecars. See [Sidecars](/attestation/verify/attest-verify/#sidecars). |
 | `signature: no certificate accompanies the signature, so there is no key to verify it with` | A `.sig` with no `.pem` beside it | Put the certificate next to the artefact, or pass `--certificate` |
 
 ## Failed checks
@@ -43,7 +43,7 @@ Each line under `Why it failed` starts with the check name.
 | `transparency-log: required, but this run did not perform it` | `--require transparency-log`. `attest verify` never checks the log, so this always fails. | Drop it, and run the `cosign verify-blob` command the output prints. See [The transparency log](/attestation/verify/attest-verify/#the-transparency-log). |
 
 > [!CAREFUL] The help example for `--identity` is a pattern
-> `vulnetix attest verify --help` shows `--identity 'https://github.com/acme/.*'`. `--identity` is exact, so that value never matches. Use `--identity-regex` for patterns.
+> `vulnesis attest verify --help` shows `--identity 'https://github.com/acme/.*'`. `--identity` is exact, so that value never matches. Use `--identity-regex` for patterns.
 
 ## Results look wrong
 
@@ -55,4 +55,4 @@ Each line under `Why it failed` starts with the check name.
 
 ## Still stuck
 
-Collect the CLI version from `vulnetix version`, the exact command, the output of the same command with `-v` (which prints every check), `-o json` output, and which sidecar files sit next to the artefact (`ls -la <file>*`). Note whether `SIGSTORE_ROOT_FILE`, `SIGSTORE_FULCIO_URL` or `SIGSTORE_REKOR_URL` are set, and whether the repository has a `.vulnetix/trusted-root.pem`.
+Collect the CLI version from `vulnesis version`, the exact command, the output of the same command with `-v` (which prints every check), `-o json` output, and which sidecar files sit next to the artefact (`ls -la <file>*`). Note whether `SIGSTORE_ROOT_FILE`, `SIGSTORE_FULCIO_URL` or `SIGSTORE_REKOR_URL` are set, and whether the repository has a `.vulnetix/trusted-root.pem`.

@@ -41,7 +41,7 @@ OpenCode, Hermes Agent (Nous Research) and OpenClaw appear to support a custom O
 
 ## Verify any client
 
-A client the CLI does not know about does not appear in `vulnetix ai-firewall status`, and its absence says nothing. Send a request that a guardrail blocks: a `403` with `code: request_blocked` and `blocked_by` naming the rule, shown in the client, proves that request went through. The [capability inventory](/ai-firewall/operations/inventory/) lists what the gateway saw, with the client name it inferred (often `openai-sdk` or `unknown`).
+A client the CLI does not know about does not appear in `vulnesis ai-firewall status`, and its absence says nothing. Send a request that a guardrail blocks: a `403` with `code: request_blocked` and `blocked_by` naming the rule, shown in the client, proves that request went through. The [capability inventory](/ai-firewall/operations/inventory/) lists what the gateway saw, with the client name it inferred (often `openai-sdk` or `unknown`).
 
 | Error | Usually means |
 |---|---|

@@ -36,8 +36,8 @@ The rules are written to report only what is certain from the file.
 
 ## VNX-TF-008 is a secrets rule
 
-[`VNX-TF-008`](/sast/rules/vnx-tf-008/) (literal AWS access key pair in `.tf`, `.tofu` or `.tfvars`) declares kind `secrets`. It runs under `vulnetix secrets` and `vulnetix scan`, not under `vulnetix iac`. See [Secrets rules](/secrets/reference/rules/).
+[`VNX-TF-008`](/sast/rules/vnx-tf-008/) (literal AWS access key pair in `.tf`, `.tofu` or `.tfvars`) declares kind `secrets`. It runs under `vulnesis secrets` and `vulnesis scan`, not under `vulnesis iac`. See [Secrets rules](/secrets/reference/rules/).
 
 ## Listing the rules
 
-`vulnetix iac --list-default-rules` prints the built-in rule table and exits. It lists every built-in rule of every kind (about 1,900), not only these seven.
+`vulnesis iac --list-default-rules` prints the built-in rule table and exits. It lists every built-in rule of every kind (about 1,900), not only these seven.

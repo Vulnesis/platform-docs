@@ -18,7 +18,7 @@ Webhooks often drive deployments. Without a signing secret anyone can forge an e
 | Severity | Medium |
 | Confidence | high |
 | CWE | [CWE-345](https://cwe.mitre.org/data/definitions/345.html), [CWE-295](https://cwe.mitre.org/data/definitions/295.html) |
-| Command | `vulnetix gha settings`, `vulnetix gha audit` |
+| Command | `vulnesis gha settings`, `vulnesis gha audit` |
 | Needs | webhooks. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Set a webhook secret and verify X-Hub-Signature-256 on receipt; enable SSL verif
 ## Run only this rule
 
 ```sh
-vulnetix gha settings --rule VNX-GH-216
+vulnesis gha settings --rule VNX-GH-216
 ```
 
 ## Scoring

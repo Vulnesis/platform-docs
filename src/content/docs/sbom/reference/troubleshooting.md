@@ -8,7 +8,7 @@ checked: [cli@v4.17.1, vdb-cyclonedx@eaf787ce2]
 updated: 04 Nov 2026
 ---
 
-The problems people hit most often when writing an SBOM, AI-BOM or CBOM with the CLI, or reading one with `vulnetix bom`. Errors print as `Error: <message>` on stderr and the command exits `1`. Warnings print and the command carries on.
+The problems people hit most often when writing an SBOM, AI-BOM or CBOM with the CLI, or reading one with `vulnesis bom`. Errors print as `Error: <message>` on stderr and the command exits `1`. Warnings print and the command carries on.
 
 ## Flags and authoring inputs
 
@@ -56,9 +56,9 @@ Each validation line ends with the input that set the value:
 |---|---|---|
 | `not a recognised SBOM: expected a CycloneDX or SPDX JSON document` | The file is neither CycloneDX JSON nor SPDX JSON, for example SPDX tag-value or CycloneDX XML | Export JSON from the tool that wrote it. See [Formats read](/sbom/read/import-and-validate/#formats-read). |
 | `--out is required: enrichment produces a new document rather than rewriting the input` | `bom enrich` without `--out` | Add `--out <file>`. `-o` is the terminal format. See [Enrich an SBOM](/sbom/read/enrich/). |
-| `vulnerability lookup: not authenticated; run 'vulnetix auth login' or pass --no-vulns` | `bom enrich` with no credential | A warning: licences and VEX are still applied. Sign in, or pass `--no-vulns`. |
+| `vulnerability lookup: not authenticated; run 'vulnesis auth login' or pass --no-vulns` | `bom enrich` with no credential | A warning: licences and VEX are still applied. Sign in, or pass `--no-vulns`. |
 | `<file> failed attestation verification: <check> (<detail>); ...` | `bom import --verify-attestation` and a check failed | See [Attestation troubleshooting](/attestation/reference/troubleshooting/) for each check |
 
 ## Still stuck
 
-Collect the CLI version from `vulnetix version`, the exact command, its output with `-v`, the overlay files you passed, and the `.vulnetix/sbom.cdx.json` (or other output file) it read or wrote. If the problem is a credential, start with [Troubleshooting authentication](/cli/authentication/troubleshooting/).
+Collect the CLI version from `vulnesis version`, the exact command, its output with `-v`, the overlay files you passed, and the `.vulnetix/sbom.cdx.json` (or other output file) it read or wrote. If the problem is a credential, start with [Troubleshooting authentication](/cli/authentication/troubleshooting/).

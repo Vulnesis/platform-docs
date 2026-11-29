@@ -13,20 +13,20 @@ Installs the CLI and publishes results that already exist into GitHub: SARIF to 
 ```yaml
 steps:
   - uses: actions/checkout@v5
-  - uses: Vulnesis/cli/github-publish@v4
+  - uses: Vulnesis/cli/github-publish@v0.0.1
     with:
       org-id: ${{ secrets.VULNESIS_ORG_ID }}
       api-key: ${{ secrets.VULNESIS_API_KEY }}
 ```
 
-Runs `vulnetix gha publish code-scanning | dependency-graph`. Credentials are optional: without `org-id` and a credential the CLI runs in community mode. They reach the CLI only as environment variables; see [Credentials](/cli/ci-cd/github-actions/#credentials).
+Runs `vulnesis gha publish code-scanning | dependency-graph`. Credentials are optional: without `org-id` and a credential the CLI runs in community mode. They reach the CLI only as environment variables; see [Credentials](/cli/ci-cd/github-actions/#credentials).
 
 ## Inputs
 
 | Input | Description | Default |
 |---|---|---|
 | `version` | Release of the Vulnesis CLI to install. Empty installs the release this action ref was cut from, which is what a lock file or a SHA pin expects. An exact tag (v4.0.0), a major channel (v4) or latest float instead | - |
-| `binary-path` | Path to an already-built vulnetix binary to use instead of downloading a release | - |
+| `binary-path` | Path to an already-built vulnesis binary to use instead of downloading a release | - |
 | `verify-provenance` | Verify the downloaded CLI against the signed SLSA provenance of its release with cosign, which this action installs: true or false. Every v4 release is signed; set false to install a v3 release that has no provenance.sigstore.json. The SHA-256 checksum is checked either way | `true` |
 | `org-id` | Vulnesis organization ID (UUID), used with api-key. Optional: without credentials the CLI runs in community mode | - |
 | `api-key` | Vulnesis API key. Passed to the CLI as VULNESIS_API_KEY, never on the command line | - |
@@ -41,7 +41,7 @@ Runs `vulnetix gha publish code-scanning | dependency-graph`. Credentials are op
 | `release-tag` | Attach every file the command wrote to the GitHub release with this tag (needs contents: write) | - |
 | `sarif` | SARIF files to upload to code scanning, one per line (default: every .vulnetix/*.sarif under path) | - |
 | `sbom` | CycloneDX SBOM to submit to the dependency graph (default: .vulnetix/sbom.cdx.json under path) | - |
-| `campaigns` | Mirror Vulnesis remediation campaigns (Pro) as GitHub security campaigns (vulnetix gha publish campaigns). Run it as an organization-level scheduled job after code scanning has published: true or false | `false` |
+| `campaigns` | Mirror Vulnesis remediation campaigns (Pro) as GitHub security campaigns (vulnesis gha publish campaigns). Run it as an organization-level scheduled job after code scanning has published: true or false | `false` |
 | `campaigns-org` | GitHub organization that owns the campaigns; defaults to the repository owner | - |
 | `campaigns-github-token` | GitHub token of an organization owner or security manager (a PAT or GitHub App token); the workflow token cannot manage campaigns. Defaults to github-token | - |
 | `campaigns-recreate` | Close and recreate a GitHub campaign whose Vulnesis cohort changed, because GitHub cannot change a campaign's alerts: true or false | `false` |
@@ -82,7 +82,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/sca@v4
+      - uses: Vulnesis/cli/sca@v0.0.1
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -104,7 +104,7 @@ jobs:
         with:
           name: results
           path: results
-      - uses: Vulnesis/cli/github-publish@v4
+      - uses: Vulnesis/cli/github-publish@v0.0.1
         with:
           sarif: results/sca.sarif
           sbom: results/sbom.cdx.json

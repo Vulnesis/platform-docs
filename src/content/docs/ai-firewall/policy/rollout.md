@@ -29,8 +29,8 @@ A rule that blocks legitimate work gets the firewall switched off. Every new rul
 For capability rules, wait a week or two before writing anything:
 
 ```bash
-vulnetix ai-firewall inventory
-vulnetix ai-firewall inventory --kind mcp_server
+vulnesis ai-firewall inventory
+vulnesis ai-firewall inventory --kind mcp_server
 ```
 
 A tool rule written from a guess removes a capability from someone in the middle of a task. One written from the list of what is actually carried does not.
@@ -38,7 +38,7 @@ A tool rule written from a guess removes a capability from someone in the middle
 ## Rung 1: flag
 
 ```bash
-vulnetix ai-firewall policy guardrail no-connection-strings \
+vulnesis ai-firewall policy guardrail no-connection-strings \
   --rule-type blocked_pattern --action flag \
   --pattern='(?i)\b(?:postgres|mysql)://[^\s:@/]+:[^\s@/]+@' --priority 20
 ```
@@ -72,10 +72,10 @@ Look at the volume after a week:
 | occasionally | The expected shape | Promote |
 | constantly | False positives, or a bigger real problem | Find out which before promoting; see [Tuning](#tuning) |
 
-Promote by changing the action on the existing rule. Take the UUID from `vulnetix ai-firewall get -o json`:
+Promote by changing the action on the existing rule. Take the UUID from `vulnesis ai-firewall get -o json`:
 
 ```bash
-vulnetix ai-firewall policy guardrail no-connection-strings \
+vulnesis ai-firewall policy guardrail no-connection-strings \
   --uuid 0f8c2a6e-4b1d-4f7e-9a3c-5d2e1b7c9f40 --action block
 ```
 
@@ -90,8 +90,8 @@ In a policy file, the promotion is a one-line diff reviewed like any other chang
 ```
 
 ```bash
-vulnetix ai-firewall apply --dry-run
-vulnetix ai-firewall apply
+vulnesis ai-firewall apply --dry-run
+vulnesis ai-firewall apply
 ```
 
 For capability rules, prefer `strip` to `block`. The model is never offered the tool and the developer keeps working with one capability fewer, where `block` makes every request from that configuration fail until the tool is removed locally. A strip on a tool the conversation has already called is applied as a block; see [Tool rules](/ai-firewall/policy/tools/#deny-rules).

@@ -1,6 +1,6 @@
 ---
 title: Code snippets
-description: Generate a runnable program wired to the gateway with vulnetix ai-firewall snippet, for SDKs and providers that no environment variable can redirect.
+description: Generate a runnable program wired to the gateway with vulnesis ai-firewall snippet, for SDKs and providers that no environment variable can redirect.
 order: 4
 sources:
   - cli/cmd/ai_firewall_apply.go
@@ -12,10 +12,10 @@ checked: [cli@4c8c3b7]
 updated: 02 Nov 2026
 ---
 
-`vulnetix ai-firewall snippet` prints a short program that calls the gateway, with this org's gateway URL, provider and an allowed model already filled in. It writes to stdout, so it pipes.
+`vulnesis ai-firewall snippet` prints a short program that calls the gateway, with this org's gateway URL, provider and an allowed model already filled in. It writes to stdout, so it pipes.
 
 ```bash
-vulnetix ai-firewall snippet > hello.py
+vulnesis ai-firewall snippet > hello.py
 VULNESIS_API_KEY=... python hello.py
 ```
 
@@ -53,7 +53,7 @@ The command fails with `no provider has a stored key` when the org has no keys y
 
 ## Example output
 
-`vulnetix ai-firewall snippet --provider openrouter --model openai/gpt-4o-mini` prints:
+`vulnesis ai-firewall snippet --provider openrouter --model openai/gpt-4o-mini` prints:
 
 ```python
 import os

@@ -28,7 +28,7 @@ Three targets make no report. Each run stores an evaluation and its checks, and 
 
 ### Cryptography policy
 
-`crypto.allow` is true for a component the policy permits, and is evaluated for each component of the newest CBOM (`vulnetix cbom`) of each repository in scope, except components an ignore rule covers. `crypto.appliesTo` chooses what is judged and defaults to `category == 'algorithm'`. `crypto.maxViolations` is how many violations still pass (default 0).
+`crypto.allow` is true for a component the policy permits, and is evaluated for each component of the newest CBOM (`vulnesis cbom`) of each repository in scope, except components an ignore rule covers. `crypto.appliesTo` chooses what is judged and defaults to `category == 'algorithm'`. `crypto.maxViolations` is how many violations still pass (default 0).
 
 ```cel
 quantumSafe || (primitive in ['block-cipher', 'hash', 'mac'] && classicalSecurityLevel >= 128)

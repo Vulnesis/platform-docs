@@ -80,7 +80,7 @@ Every feed also publishes `rules.json`, which the [Vulnesis sensor](/virtual-pat
 
 ## Single-rule downloads
 
-`vulnetix defend --for <format>` saves one rule at a time, named `<rule-id>-<suffix>`. The suffixes differ slightly from the feed files because each holds one rule:
+`vulnesis defend --for <format>` saves one rule at a time, named `<rule-id>-<suffix>`. The suffixes differ slightly from the feed files because each holds one rule:
 
 | `--for` | Suffix |
 |---|---|

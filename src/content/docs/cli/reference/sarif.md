@@ -8,7 +8,7 @@ checked: [cli@3e6fd831d]
 updated: 03 Nov 2026
 ---
 
-Every SARIF 2.1.0 file the CLI writes carries what GitHub code scanning reads beyond the schema. Added in CLI v3.160.0. The file is the same whether you upload it with `github/codeql-action/upload-sarif` or with [`vulnetix gha publish code-scanning`](/cli/commands/gha-publish/#code-scanning).
+Every SARIF 2.1.0 file the CLI writes carries what GitHub code scanning reads beyond the schema. Added in CLI v3.160.0. The file is the same whether you upload it with `github/codeql-action/upload-sarif` or with [`vulnesis gha publish code-scanning`](/cli/commands/gha-publish/#code-scanning).
 
 | Field | Value | Why |
 |---|---|---|
@@ -37,7 +37,7 @@ The line hash is a port of `hash()` in github/codeql-action `src/fingerprints.ts
 | File | Written by |
 |---|---|
 | `.vulnetix/sca.sarif` | every scan that runs SCA, clean or not |
-| `.vulnetix/license.sarif` | `vulnetix license` |
+| `.vulnetix/license.sarif` | `vulnesis license` |
 
 Both are written even when clean, so a publish closes alerts that were fixed. A result sits on the manifest line that declares the package. Its fingerprint hashes the ecosystem, package, advisory (or licence rule) and manifest, never the version. A version bump that leaves the advisory open is the same alert; a bump that fixes it closes the alert.
 

@@ -16,39 +16,39 @@ The Vulnesis CLI writes three kinds of CycloneDX bill of materials and reads SBO
 
 | Command | Writes or reads | Default output file | Sends to Vulnesis |
 |---|---|---|---|
-| [`vulnetix cdx`](/sbom/generate/cdx/) (alias `sbom`) | Writes a package SBOM, with AI and crypto components by default | `.vulnetix/sbom.cdx.json` | No |
-| [`vulnetix cbom`](/sbom/cbom/overview/) | Writes a cryptography BOM with post-quantum posture | `.vulnetix/cbom.cdx.json` | Yes, unless `--no-upload` |
-| [`vulnetix aibom`](/sbom/aibom/overview/) | Writes an AI BOM: coding agents, SDKs, models, AI infrastructure | `.vulnetix/ai-bom.cdx.json` | Yes, unless `--no-upload` |
-| [`vulnetix bom import`, `validate`](/sbom/read/import-and-validate/) | Reads CycloneDX 1.0 to 1.7, SPDX 2.2 and 2.3, in-toto envelopes | none, unless `--out` | No |
-| [`vulnetix bom diff`, `merge`, `tree`](/sbom/read/diff-merge-tree/) | Compares, combines and walks documents | stdout or `--out` | No |
-| [`vulnetix bom ls`, `where`, `skew`, `search`](/sbom/read/corpus-queries/) | Queries a set of documents on disk | none | No |
-| [`vulnetix bom enrich`](/sbom/read/enrich/) | Adds licences, vulnerabilities and VEX to a document | `--out` (required) | VEX it applied, when authenticated |
+| [`vulnesis cdx`](/sbom/generate/cdx/) (alias `sbom`) | Writes a package SBOM, with AI and crypto components by default | `.vulnetix/sbom.cdx.json` | No |
+| [`vulnesis cbom`](/sbom/cbom/overview/) | Writes a cryptography BOM with post-quantum posture | `.vulnetix/cbom.cdx.json` | Yes, unless `--no-upload` |
+| [`vulnesis aibom`](/sbom/aibom/overview/) | Writes an AI BOM: coding agents, SDKs, models, AI infrastructure | `.vulnetix/ai-bom.cdx.json` | Yes, unless `--no-upload` |
+| [`vulnesis bom import`, `validate`](/sbom/read/import-and-validate/) | Reads CycloneDX 1.0 to 1.7, SPDX 2.2 and 2.3, in-toto envelopes | none, unless `--out` | No |
+| [`vulnesis bom diff`, `merge`, `tree`](/sbom/read/diff-merge-tree/) | Compares, combines and walks documents | stdout or `--out` | No |
+| [`vulnesis bom ls`, `where`, `skew`, `search`](/sbom/read/corpus-queries/) | Queries a set of documents on disk | none | No |
+| [`vulnesis bom enrich`](/sbom/read/enrich/) | Adds licences, vulnerabilities and VEX to a document | `--out` (required) | VEX it applied, when authenticated |
 
-`vulnetix sbom` produces and `vulnetix bom` inspects. `sbom` is an alias of `cdx`, so it always means CycloneDX.
+`vulnesis sbom` produces and `vulnesis bom` inspects. `sbom` is an alias of `cdx`, so it always means CycloneDX.
 
 Every command that writes a document can be told who made it, what it describes and what else belongs in it, from flags, environment variables or an overlay file. See [Author and customise](/sbom/author/overview/).
 
 Documents that reach Vulnesis are shown in the Resolve Platform: [SBOM Monitoring](/sbom/console/sbom-monitoring/), the [AI Inventory](/sbom/console/ai-inventory/) and the [Crypto Inventory](/sbom/console/crypto-inventory/).
 
-`vulnetix scan` runs the package, crypto and AI inventory passes as part of a full scan. The standalone commands exist for when you want the file, the terminal table, or a CI gate such as `cbom --fail-on`.
+`vulnesis scan` runs the package, crypto and AI inventory passes as part of a full scan. The standalone commands exist for when you want the file, the terminal table, or a CI gate such as `cbom --fail-on`.
 
 ## Quick start
 
 ```bash
 # Package SBOM of the current directory, written to .vulnetix/sbom.cdx.json
-vulnetix cdx
+vulnesis cdx
 
 # Just packages, no AI or crypto components
-vulnetix cdx --no-aibom --no-cbom
+vulnesis cdx --no-aibom --no-cbom
 
 # Read an SBOM somebody else made, and convert SPDX to CycloneDX
-vulnetix bom import vendor.spdx.json --out vendor.cdx.json
+vulnesis bom import vendor.spdx.json --out vendor.cdx.json
 
 # Fail a pull request that adds a vulnerable component
-vulnetix bom diff base.cdx.json head.cdx.json --fail-on vuln-added
+vulnesis bom diff base.cdx.json head.cdx.json --fail-on vuln-added
 
 # Gate on quantum-vulnerable cryptography
-vulnetix cbom --fail-on quantum-vulnerable
+vulnesis cbom --fail-on quantum-vulnerable
 ```
 
 For a guided first run, follow the [SBOM quickstart](/sbom/get-started/quickstart/). When a document is rejected or comes out incomplete, see [Troubleshooting](/sbom/reference/troubleshooting/).

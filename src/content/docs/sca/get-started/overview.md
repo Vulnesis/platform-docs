@@ -1,7 +1,7 @@
 ---
 title: Software composition analysis
 nav: Overview
-description: What vulnetix sca finds, the commands in the SCA family, what runs locally and what is sent to Vulnetix.
+description: What vulnesis sca finds, the commands in the SCA family, what runs locally and what is sent to Vulnetix.
 order: 1
 sources: [cli/cmd/specialized_scans.go, cli/cmd/fix.go, cli/cmd/image.go, cli/cmd/license.go, cli/cmd/scan.go, cli/cmd/cli_sca.go, cli/cmd/quality_gate_enforce.go]
 checked: [cli@4c8c3b7]
@@ -10,25 +10,25 @@ updated: 04 Nov 2026
 
 SCA is for developers and CI pipelines that need to know which of a project's dependencies have known vulnerabilities, exploits, malware reports or end-of-life dates, and to move them to a safe version. It works on what your manifests and lockfiles already declare. The [Package Firewall](/package-firewall/) works earlier, at install time, and refuses a bad version before it is downloaded, so use SCA to find and fix what is in a project and the firewall to keep bad versions out.
 
-`vulnetix sca` reads the package manifests and lockfiles in a directory, resolves every dependency to an exact version, and asks the Vulnesis VDB which known vulnerabilities, exploits, malware reports and end-of-life dates apply. It prints the findings, writes a CycloneDX SBOM, and exits non-zero when a gate you set is breached.
+`vulnesis sca` reads the package manifests and lockfiles in a directory, resolves every dependency to an exact version, and asks the Vulnesis VDB which known vulnerabilities, exploits, malware reports and end-of-life dates apply. It prints the findings, writes a CycloneDX SBOM, and exits non-zero when a gate you set is breached.
 
-It is `vulnetix scan` with every other scanner switched off:
+It is `vulnesis scan` with every other scanner switched off:
 
 ```bash
-vulnetix scan --evaluate-sca --no-licenses --no-sast --no-containers --no-secrets --no-iac
+vulnesis scan --evaluate-sca --no-licenses --no-sast --no-containers --no-secrets --no-iac
 ```
 
 ## The commands
 
 | Command | What it does | Page |
 |---|---|---|
-| `vulnetix sca` | Dependency vulnerabilities, malware, EOL, freshness, reachability | [Ecosystems](/sca/scanning/ecosystems/), [Gates](/sca/gates/fail-on/) |
-| `vulnetix fix` (alias `autofix`) | Moves vulnerable dependencies to a Safe Harbour version with your package manager, then rescans | [vulnetix fix](/sca/autofix/fix/) |
-| `vulnetix sca --sca-autofix` | The same fix workflow inside an SCA or full scan | [vulnetix fix](/sca/autofix/fix/) |
-| `vulnetix containers` | Dockerfile, Compose, Kubernetes and Helm rules, plus an ELF binary pass and rootfs or archive inspection | [Containers](/sca/containers/containers/) |
-| `vulnetix image <ref>` | Inventories one built image layer by layer for Container curation | [Images](/sca/containers/image/) |
-| `vulnetix license` | Licence resolution, conflicts, allow lists, policy and exceptions | [Licences](/sca/license/license/) |
-| `vulnetix vdb vuln <id>` | Looks up one vulnerability, with tree-sitter reachability against your tree | [Reachability](/sca/reachability/overview/) |
+| `vulnesis sca` | Dependency vulnerabilities, malware, EOL, freshness, reachability | [Ecosystems](/sca/scanning/ecosystems/), [Gates](/sca/gates/fail-on/) |
+| `vulnesis fix` (alias `autofix`) | Moves vulnerable dependencies to a Safe Harbour version with your package manager, then rescans | [vulnetix fix](/sca/autofix/fix/) |
+| `vulnesis sca --sca-autofix` | The same fix workflow inside an SCA or full scan | [vulnetix fix](/sca/autofix/fix/) |
+| `vulnesis containers` | Dockerfile, Compose, Kubernetes and Helm rules, plus an ELF binary pass and rootfs or archive inspection | [Containers](/sca/containers/containers/) |
+| `vulnesis image <ref>` | Inventories one built image layer by layer for Container curation | [Images](/sca/containers/image/) |
+| `vulnesis license` | Licence resolution, conflicts, allow lists, policy and exceptions | [Licences](/sca/license/license/) |
+| `vulnesis vdb vuln <id>` | Looks up one vulnerability, with tree-sitter reachability against your tree | [Reachability](/sca/reachability/overview/) |
 
 ## What runs where
 
@@ -41,7 +41,7 @@ vulnetix scan --evaluate-sca --no-licenses --no-sast --no-containers --no-secret
 | Gate evaluation and the exit code | Your machine, after the org quality gate is applied |
 | Recording the scan as a snapshot in the Resolve Platform | VDB API, only when you are signed in to an organisation |
 
-Credentials are optional. With none configured the CLI uses the shared community credentials: lookups work, but nothing is persisted and no org quality gate applies. Sign in with `vulnetix auth login` (see [Authentication](/cli/authentication/overview/)) to record scans and apply your organisation's policy.
+Credentials are optional. With none configured the CLI uses the shared community credentials: lookups work, but nothing is persisted and no org quality gate applies. Sign in with `vulnesis auth login` (see [Authentication](/cli/authentication/overview/)) to record scans and apply your organisation's policy.
 
 ## Files a scan writes
 
@@ -61,7 +61,7 @@ Paths are relative to the git root of `--path` when it is a repository.
 - [Supported ecosystems](/sca/scanning/ecosystems/): every manifest and lockfile.
 - [Gates and exit codes](/sca/gates/fail-on/): how `--fail-on` and the org [quality gate](/quality-gates/) decide the exit code.
 - [Resolve Platform findings](/sca/console/resolve/): what an uploaded scan becomes in Resolve.
-- [Flags](/sca/reference/flags/) and [Environment variables](/sca/reference/environment/): every flag `vulnetix sca` accepts, and the variables and caches that tune it.
+- [Flags](/sca/reference/flags/) and [Environment variables](/sca/reference/environment/): every flag `vulnesis sca` accepts, and the variables and caches that tune it.
 
 ## GitHub Actions
 
@@ -69,6 +69,6 @@ Run it in a workflow with the [sca](/sca/github-actions/sca/), [containers](/sca
 
 ## Platform IaC
 
-SCA has no config kind of its own. Its thresholds come from the organisation's quality gate, the [`QualityGate`](/platform-iac/kinds/quality-gate/) kind. The licence files that `vulnetix license` reads are the [`LicensePolicy`](/platform-iac/kinds/license-policy/) and [`LicenseExceptions`](/platform-iac/kinds/license-exceptions/) kinds; the server stores neither, so they stay in the repository. Findings you have decided do not matter are [`Suppression`](/platform-iac/kinds/suppression/) documents or a [`VexSource`](/platform-iac/kinds/vex-source/). See the [kind catalogue](/platform-iac/kinds/catalogue/).
+SCA has no config kind of its own. Its thresholds come from the organisation's quality gate, the [`QualityGate`](/platform-iac/kinds/quality-gate/) kind. The licence files that `vulnesis license` reads are the [`LicensePolicy`](/platform-iac/kinds/license-policy/) and [`LicenseExceptions`](/platform-iac/kinds/license-exceptions/) kinds; the server stores neither, so they stay in the repository. Findings you have decided do not matter are [`Suppression`](/platform-iac/kinds/suppression/) documents or a [`VexSource`](/platform-iac/kinds/vex-source/). See the [kind catalogue](/platform-iac/kinds/catalogue/).
 
 When [Drift protection](/platform-iac/guides/drift-protection/) is on, a change made in the Resolve Platform or through a legacy API to the quality gate is refused with HTTP 409 `managed_by_platform_iac` if the quality gate is managed as code (by Terraform or a repository). Change it where it is declared, or ask an owner to turn Drift protection off.

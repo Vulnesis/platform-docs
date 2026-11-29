@@ -1,6 +1,6 @@
 ---
 title: Choose a sensor path
-description: Which way to install vulnetix-sensor, and which credential it gets, for a laptop, an org-provisioned device, a cloud fleet or a host that must not be stopped.
+description: Which way to install vulnesis-sensor, and which credential it gets, for a laptop, an org-provisioned device, a cloud fleet or a host that must not be stopped.
 order: 2
 nav: Choose a path
 sources: [vdb-site/docs/sensor-provisioning-api.md, cli/deploy/sensor/README.md, cli/cmd/vulnetix-sensor/main.go, vdb-site/docs/sensor-feeds-api.md]
@@ -16,7 +16,7 @@ Enrollment is Linux only today (`amd64` and `arm64`, with systemd). macOS and Wi
 
 | Who you are, where it runs | Path | Credential the device gets | Page |
 |---|---|---|---|
-| You, on your own Linux laptop | `vulnetix auth login`, then `install.sh --enroll --from-cli-login` | What your profile says: a device key (default) or your own user key | [Your own laptop](/virtual-patching/sensor/byod-laptop/) |
+| You, on your own Linux laptop | `vulnesis auth login`, then `install.sh --enroll --from-cli-login` | What your profile says: a device key (default) or your own user key | [Your own laptop](/virtual-patching/sensor/byod-laptop/) |
 | Your org gave you a profile that matches your email or domain | The same as above: your login picks the profile | Device key, user key or org key, as the profile says | [Your own laptop](/virtual-patching/sensor/byod-laptop/) |
 | Your org manages the device with an MDM (Intune, JumpCloud, Fleet, Workspace ONE, Ansible, Puppet, Chef, Salt) | The MDM pushes a signing key and runs `install.sh --enroll --mdm-key` as root; no person signs in | Device key or org key (user key is refused) | [MDM enrollment](/virtual-patching/sensor/mdm/) |
 | EC2 instances, with a shell or SSM | SSM document, or `install.sh --enroll --mdm-key` with the key from Secrets Manager | Device key or org key | [At scale](/virtual-patching/sensor/iac/#ssm-document) |
@@ -37,7 +37,7 @@ Containers and Lambda do not enroll: they read `VULNESIS_ORG_ID` and `VULNESIS_A
 |---|---|
 | `device-key` (default) | Almost always. Each device has its own credential that only the sensor routes accept, and you can revoke one device. |
 | `user-key` | Every report must be attributed to the person who enrolled. Person enrollment only. Revoking means rotating that person's key. |
-| `org-key` | You need the device to hold the tenant key, as a hand-written `/etc/vulnetix-sensor.env` does. Not revocable per device. |
+| `org-key` | You need the device to hold the tenant key, as a hand-written `/etc/vulnesis-sensor.env` does. Not revocable per device. |
 
 ## Next
 

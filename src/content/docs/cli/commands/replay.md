@@ -1,6 +1,6 @@
 ---
 title: report
-description: vulnetix report renders the last scan's results from .vulnetix/sbom.cdx.json, offline by default, with optional exploit, advisory and version refreshes.
+description: vulnesis report renders the last scan's results from .vulnetix/sbom.cdx.json, offline by default, with optional exploit, advisory and version refreshes.
 order: 2
 sources: [cli/cmd/report.go, cli/internal/scanopts/surface.go, cli/cmd/from_memory.go]
 checked: [cli@24498404a]
@@ -8,17 +8,17 @@ updated: 02 Nov 2026
 ---
 
 ```sh
-vulnetix report [path] [flags]
+vulnesis report [path] [flags]
 ```
 
 `report` prints the same views a scan prints, from the CycloneDX document the scanners already wrote. Nothing is discovered, parsed or evaluated, and by default no network call is made. Use it to look at findings again, in a CI step after the scan, or on a machine that cannot reach the API.
 
 ```sh
-vulnetix report                                   # replay ./.vulnetix/sbom.cdx.json
-vulnetix report ./service                         # another project; same as --path ./service
-vulnetix report --view findings --min-severity high
-vulnetix report --fresh-exploits                  # stored findings, current exploit intelligence
-vulnetix report --fresh-exploits --fresh-advisories
+vulnesis report                                   # replay ./.vulnetix/sbom.cdx.json
+vulnesis report ./service                         # another project; same as --path ./service
+vulnesis report --view findings --min-severity high
+vulnesis report --fresh-exploits                  # stored findings, current exploit intelligence
+vulnesis report --fresh-exploits --fresh-advisories
 ```
 
 ## Flags
@@ -46,6 +46,6 @@ The document holds the components, the vulnerabilities and their VEX analysis, w
 | Exit | When |
 |---|---|
 | `0` | Rendered, whatever the findings |
-| `1` | No stored results: `no scan memory found: <path>/.vulnetix/sbom.cdx.json does not exist (run 'vulnetix scan' first)`, or a refresh failed |
+| `1` | No stored results: `no scan memory found: <path>/.vulnetix/sbom.cdx.json does not exist (run 'vulnesis scan' first)`, or a refresh failed |
 
-`vulnetix scan --from-memory` (and its `--fresh-*` flags) is a deprecated alias for `report`.
+`vulnesis scan --from-memory` (and its `--fresh-*` flags) is a deprecated alias for `report`.

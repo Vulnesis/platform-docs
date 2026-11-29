@@ -16,7 +16,7 @@ The dependency guard runs on `PreToolUse`. It recovers the packages a tool call 
 | A shell command | Each package named by a [recognised install command](#commands-it-reads), in every segment of the line (`&&`, `;`, `\|` and so on) |
 | A write or edit to a dependency manifest | Only what the edit adds or changes. The file is parsed before and after; a package already declared at the same version is skipped. |
 
-A manifest is any file `vulnetix scan` parses as one ([SCA manifests](/sca/scanning/ecosystems/)). An edit whose result does not parse, such as a half-written file, is skipped. A global install (`-g`, `--global`, `--location=global`) is skipped. A local path, URL or git reference is not a registry package and is skipped.
+A manifest is any file `vulnesis scan` parses as one ([SCA manifests](/sca/scanning/ecosystems/)). An edit whose result does not parse, such as a half-written file, is skipped. A global install (`-g`, `--global`, `--location=global`) is skipped. A local path, URL or git reference is not a registry package and is skipped.
 
 ### Commands it reads
 
@@ -75,7 +75,7 @@ The decision for a package is its worst signal. If any package blocks, the whole
 | Limit | Value |
 |---|---|
 | Lookup budget for the whole call | 12 seconds; past it the guard has no opinion |
-| Host hook timeout written by `vulnetix agent install` | 30 seconds |
+| Host hook timeout written by `vulnesis agent install` | 30 seconds |
 | A package nothing is known about | Left alone, never blocked |
 
 ## Example

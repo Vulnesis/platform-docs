@@ -16,7 +16,7 @@ Whether one advisory reaches anything in this repository.
 | | |
 |---|---|
 | Arguments | `<CVE-...\|GHSA-...>` |
-| Runs | A dependency scan of the tree, `vulnetix vdb vuln <id>` (or `vulnetix_vuln` with `detail: summary` over MCP), a reachability scan |
+| Runs | A dependency scan of the tree, `vulnesis vdb vuln <id>` (or `vulnetix_vuln` with `detail: summary` over MCP), a reachability scan |
 | Answer | `AFFECTED`, `NOT AFFECTED` or `CANNOT DETERMINE`, with package, installed version, affected range and fixed version |
 
 It answers four questions in order, and each can end the enquiry:
@@ -35,7 +35,7 @@ A concrete remediation for one triaged finding, applied with a rollback path.
 | | |
 |---|---|
 | Arguments | `<vuln-id>` |
-| Runs | `vulnetix vdb fixes`, `vulnetix vdb vuln`, `vulnetix vdb exploits`, `vulnetix vdb traffic-filters` when no fix exists, the package manager's dry run, `vulnetix scan` |
+| Runs | `vulnesis vdb fixes`, `vulnesis vdb vuln`, `vulnesis vdb exploits`, `vulnesis vdb traffic-filters` when no fix exists, the package manager's dry run, `vulnesis scan` |
 | Grants | `Edit` |
 | Writes | Manifest and lockfile edits; `<file>.vulnetix-backup` copies first; the finding's entry in `.vulnetix/memory.yaml` |
 
@@ -58,7 +58,7 @@ Whether a fix landed, as PASS or FAIL.
 | | |
 |---|---|
 | Arguments | `<vuln-id>` |
-| Runs | `vulnetix scan --evaluate-sca --severity high --exploits weaponized -o json`, then `vulnetix vdb fixes` and `vulnetix vdb vuln` for the advisory |
+| Runs | `vulnesis scan --evaluate-sca --severity high --exploits weaponized -o json`, then `vulnesis vdb fixes` and `vulnesis vdb vuln` for the advisory |
 | Grants | `Bash(git:*)` |
 | Writes | On PASS, `status: fixed`, `decision.choice: fix-applied` and `event: fix-verified`. On FAIL, `status: affected` and `event: fix-verification-failed` with the reason. |
 
@@ -93,4 +93,4 @@ Use it when picking triage back up, before a release, or when joining a reposito
 | `risk-accepted` | `affected` (`will_not_fix`) | Accepted |
 
 > [!CAREFUL] Known defects in these skills at pix-ai-coding-assistant@7aebf02
-> `repo-impact` runs `vulnetix scan --sca`, a flag the current CLI does not have (use `vulnetix sca`, or `vulnetix scan --only sca`), and `vulnetix scan --reachability -o json`, where `--reachability` takes a mode (`direct`, `transitive`, `both`, `off`). `dashboard` and `fix` read and write `vulnerabilities:` and `manifests:` sections that the CLI does not keep when it next saves `memory.yaml`; see [Repository files](/strix/reference/repository-files/#memoryyaml). `verify-fix` suggests a `safe-harbor-resolver` agent that does not exist.
+> `repo-impact` runs `vulnesis scan --sca`, a flag the current CLI does not have (use `vulnesis sca`, or `vulnesis scan --only sca`), and `vulnesis scan --reachability -o json`, where `--reachability` takes a mode (`direct`, `transitive`, `both`, `off`). `dashboard` and `fix` read and write `vulnerabilities:` and `manifests:` sections that the CLI does not keep when it next saves `memory.yaml`; see [Repository files](/strix/reference/repository-files/#memoryyaml). `verify-fix` suggests a `safe-harbor-resolver` agent that does not exist.

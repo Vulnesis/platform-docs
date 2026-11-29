@@ -45,9 +45,9 @@ Four more fields grade an end-of-life date into a severity. They are not nullabl
 ## Setting and clearing
 
 ```bash
-vulnetix config set quality-gate --severity high --block-malware true --cooldown 3
-vulnetix config set quality-gate --severity null --cooldown null
-vulnetix config get quality-gate
+vulnesis config set quality-gate --severity high --block-malware true --cooldown 3
+vulnesis config set quality-gate --severity null --cooldown null
+vulnesis config get quality-gate
 ```
 
 - A flag you pass is written; flags you do not pass keep their stored value.

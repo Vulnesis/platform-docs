@@ -8,20 +8,20 @@ checked: [cli@d84127e34, vdb-site@07561f7]
 updated: 05 Nov 2026
 ---
 
-The sensor runs as two systemd units: `vulnetix-sensor.service` (the sensor) and `vulnetix-sensor-guard.timer`, which runs `vulnetix-sensor-guard.service` as root every minute. The guard keeps the units in step with the profile, restores a stopped sensor under hardened and locked protection, and installs new releases ([Self-update](/virtual-patching/sensor/provisioning-profiles/#self-update)).
+The sensor runs as two systemd units: `vulnesis-sensor.service` (the sensor) and `vulnesis-sensor-guard.timer`, which runs `vulnesis-sensor-guard.service` as root every minute. The guard keeps the units in step with the profile, restores a stopped sensor under hardened and locked protection, and installs new releases ([Self-update](/virtual-patching/sensor/provisioning-profiles/#self-update)).
 
 Most of what follows needs a shell on the host. Start with:
 
 ```sh
-vulnetix-sensor status
-systemctl status vulnetix-sensor.service vulnetix-sensor-guard.service
-journalctl -u vulnetix-sensor-guard.service -u vulnetix-sensor.service --since -1h
+vulnesis-sensor status
+systemctl status vulnesis-sensor.service vulnesis-sensor-guard.service
+journalctl -u vulnesis-sensor-guard.service -u vulnesis-sensor.service --since -1h
 ```
 
 ## It does not update itself
 
 - **The profile turns it off.** `"autoUpdate": false` pins the sensor. A release with a higher major version is held until the profile sets `"allowMajorUpdate": true`; the sensor list says which release is waiting.
-- **The last check failed.** The guard retries after 10 minutes, 30, 2 hours, then 6. The journal says why: `guard: self-update not applied: …`. A host behind a proxy needs `HTTPS_PROXY` in the sensor's environment file (`/etc/vulnetix-sensor.env`), which the guard reads too; a host with no route to GitHub needs a [mirror](/virtual-patching/sensor/provisioning-profiles/#self-update) (`updateBaseUrl`).
+- **The last check failed.** The guard retries after 10 minutes, 30, 2 hours, then 6. The journal says why: `guard: self-update not applied: …`. A host behind a proxy needs `HTTPS_PROXY` in the sensor's environment file (`/etc/vulnesis-sensor.env`), which the guard reads too; a host with no route to GitHub needs a [mirror](/virtual-patching/sensor/provisioning-profiles/#self-update) (`updateBaseUrl`).
 - **The guard is not the unit's binary.** The guard replaces only the binary its unit runs, and only when it can write it. A sensor started by hand from another path, or installed on a read-only file system, logs `guard: self-update skipped: …` once and is left alone.
 - **The release was rolled back here before.** A release that did not reach the server after its swap is restored to the previous one and never taken again on that host; the next release is. The sensor list shows "Rolled back vX" with the reason.
 - **An update is waiting to prove itself.** After a swap nothing newer is taken until the new sensor has reported to the server, or the guard has rolled it back.
@@ -29,19 +29,19 @@ journalctl -u vulnetix-sensor-guard.service -u vulnetix-sensor.service --since -
 
 ### The guard is stuck in `activating`
 
-A guard unit written by a sensor before v4.10 ran the previous binary as `vulnetix-sensor.prev guard-rescue`. A previous binary that did not know that word started as a second sensor, and the guard never finished, so nothing after it ran. A current sensor rewrites its guard unit to the `--guard-rescue` form with a five-minute limit on its own. To unstick a host still on the old unit, remove the previous binary and restart the guard; the guard then updates the sensor and rewrites its unit:
+A guard unit written by a sensor before v4.10 ran the previous binary as `vulnesis-sensor.prev guard-rescue`. A previous binary that did not know that word started as a second sensor, and the guard never finished, so nothing after it ran. A current sensor rewrites its guard unit to the `--guard-rescue` form with a five-minute limit on its own. To unstick a host still on the old unit, remove the previous binary and restart the guard; the guard then updates the sensor and rewrites its unit:
 
 ```sh
-sudo systemctl stop vulnetix-sensor-guard.service
-sudo rm /usr/local/bin/vulnetix-sensor.prev
-sudo systemctl start vulnetix-sensor-guard.service
+sudo systemctl stop vulnesis-sensor-guard.service
+sudo rm /usr/local/bin/vulnesis-sensor.prev
+sudo systemctl start vulnesis-sensor-guard.service
 ```
 
 The next update writes a new `.prev`.
 
 ## A profile change does not show
 
-The running sensor polls its profile and logs `profile "<name>" config changed (<old> -> <new>)` within seconds of an edit; a change that needs a restart (a listener, forwarding, the inventory interval) restarts it. `vulnetix-sensor status` run as an ordinary user reads the copy written at enrolment, because the live copy is in a directory only root can read; it says so. Run it with `sudo` to see the configuration the sensor runs.
+The running sensor polls its profile and logs `profile "<name>" config changed (<old> -> <new>)` within seconds of an edit; a change that needs a restart (a listener, forwarding, the inventory interval) restarts it. `vulnesis-sensor status` run as an ordinary user reads the copy written at enrolment, because the live copy is in a directory only root can read; it says so. Run it with `sudo` to see the configuration the sensor runs.
 
 ## A host is not analysed
 

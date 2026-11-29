@@ -1,14 +1,14 @@
 ---
 title: Publishing with the CLI
 nav: Publishing
-description: Create TEA products, releases, collections and artifacts with vulnetix tea publish, declare download links with tea distribution, and set access with tea share.
+description: Create TEA products, releases, collections and artifacts with vulnesis tea publish, declare download links with tea distribution, and set access with tea share.
 order: 3
 sources: [cli/cmd/tea_publish.go, cli/cmd/tea_distribution.go, cli/pkg/tea/objects.go, vdb-site/api/internal/handler/tea_publisher_handlers.go]
 checked: [cli@4c8c3b71c, vdb-site@1a06d67]
 updated: 02 Nov 2026
 ---
 
-Publishing needs your own credentials (`vulnetix auth login`, or `VULNESIS_ORG_ID` and `VULNESIS_API_KEY`), always writes to your own organisation, and always goes to `https://www.vulnes.is/tea/v1`. It needs the Pro plan or above; on a lower plan the server answers `403 FORBIDDEN`. `--catalogue public` is refused.
+Publishing needs your own credentials (`vulnesis auth login`, or `VULNESIS_ORG_ID` and `VULNESIS_API_KEY`), always writes to your own organisation, and always goes to `https://www.vulnes.is/tea/v1`. It needs the Pro plan or above; on a lower plan the server answers `403 FORBIDDEN`. `--catalogue public` is refused.
 
 For a pipeline, [`tea release`](/tea/cli/release/) does all of this in one command. Use the commands below to publish by hand or to change one object.
 
@@ -28,12 +28,12 @@ A product holds releases, a release has one collection, and a collection holds a
 `--reason` is one of `INITIAL_RELEASE`, `ARTIFACT_ADDED`, `ARTIFACT_UPDATED`, `VEX_UPDATED`, `ARTIFACT_REMOVED`. The `delete` kinds are `product`, `component`, `product-release`, `component-release`, `artifact` and `distribution`. Deleting a product does not reach the component published beside it; they are separate lineages.
 
 ```bash
-PRODUCT=$(vulnetix tea publish product acme/widget --purl pkg:github/acme/widget --json | jq -r .uuid)
-RELEASE=$(vulnetix tea publish release "$PRODUCT" v1.2.3 --json | jq -r .uuid)
-vulnetix tea publish collection "$RELEASE" --reason INITIAL_RELEASE
-vulnetix tea publish artifact "$RELEASE" dist/widget.cdx.json
-vulnetix tea publish artifact "$RELEASE" dist/widget.openvex.json
-vulnetix tea publish list
+PRODUCT=$(vulnesis tea publish product acme/widget --purl pkg:github/acme/widget --json | jq -r .uuid)
+RELEASE=$(vulnesis tea publish release "$PRODUCT" v1.2.3 --json | jq -r .uuid)
+vulnesis tea publish collection "$RELEASE" --reason INITIAL_RELEASE
+vulnesis tea publish artifact "$RELEASE" dist/widget.cdx.json
+vulnesis tea publish artifact "$RELEASE" dist/widget.openvex.json
+vulnesis tea publish list
 ```
 
 Without `--json`, `publish product` and `publish release` print `<uuid>  <name>`.
@@ -87,15 +87,15 @@ An artifact is evidence about a release. A distribution is the release as somebo
 
 ```bash
 # One file
-vulnetix tea distribution add "$REL" --url https://example.com/tool-linux-amd64 \
+vulnesis tea distribution add "$REL" --url https://example.com/tool-linux-amd64 \
   --description "Linux x86-64 binary" --sha256 b9f62ff7...
 
 # Every asset of a release, from its checksums file
-vulnetix tea distribution add "$REL" --checksums checksums.txt \
+vulnesis tea distribution add "$REL" --checksums checksums.txt \
   --base-url https://github.com/owner/repo/releases/download/v1.2.3 --exclude checksums.txt
 
 # A channel with nothing to fetch
-vulnetix tea distribution add "$REL" --description "Homebrew: brew install owner/tap/tool"
+vulnesis tea distribution add "$REL" --description "Homebrew: brew install owner/tap/tool"
 ```
 
 Taking digests from the checksums file means the checksum a consumer reads through TEA is the string your users already verify against. Each add is idempotent on its URL, or on its description when there is no URL, so re-running a release job updates links instead of duplicating them.
@@ -103,10 +103,10 @@ Taking digests from the checksums file means the checksum a consumer reads throu
 ## tea share
 
 ```bash
-vulnetix tea share <uuid>                                   # report the policy in force
-vulnetix tea share <uuid> --visibility public               # anyone, unauthenticated
-vulnetix tea share <uuid> --visibility shared --org <uuid>  # named organisations
-vulnetix tea share <uuid> --visibility private              # your organisation only
+vulnesis tea share <uuid>                                   # report the policy in force
+vulnesis tea share <uuid> --visibility public               # anyone, unauthenticated
+vulnesis tea share <uuid> --visibility shared --org <uuid>  # named organisations
+vulnesis tea share <uuid> --visibility private              # your organisation only
 ```
 
 | Flag | Description |

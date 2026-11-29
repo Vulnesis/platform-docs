@@ -1,6 +1,6 @@
 ---
 title: Environment variables
-description: Every environment variable the vulnetix binary reads for credentials, endpoints, labels, output, caches, tuning and debugging, with defaults.
+description: Every environment variable the vulnesis binary reads for credentials, endpoints, labels, output, caches, tuning and debugging, with defaults.
 order: 2
 sources: [cli/pkg/auth/credentials.go, cli/cmd/root.go, cli/cmd/auth.go, cli/cmd/banner.go, cli/cmd/scan.go, cli/cmd/cli_sca.go, cli/cmd/sast_cache.go, cli/cmd/insights_graph.go, cli/cmd/malscan.go, cli/cmd/memory_limit.go, cli/cmd/profile.go, cli/internal/analytics/ga4.go, cli/internal/scanopts/deployment.go, cli/internal/scanopts/authorship.go, cli/internal/scanopts/surface.go, cli/internal/sast/engine.go, cli/internal/sast/eval_units.go, cli/internal/reachability/scanner.go, cli/internal/analyze/file_facts.go, cli/internal/analyze/forge/auth.go, cli/internal/config/config.go, cli/pkg/vdb/http_trace.go, cli/pkg/vdb/token_store.go, cli/internal/scan/binaries.go, cli/internal/license/persist.go, cli/install.sh]
 checked: [cli@24498404a]

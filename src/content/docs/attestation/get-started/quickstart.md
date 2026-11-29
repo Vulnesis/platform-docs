@@ -1,7 +1,7 @@
 ---
 title: Attestation quickstart
 nav: Quickstart
-description: Sign an SBOM in GitHub Actions with the runner's OIDC identity, then verify it with vulnetix attest verify pinned to that workflow and issuer.
+description: Sign an SBOM in GitHub Actions with the runner's OIDC identity, then verify it with vulnesis attest verify pinned to that workflow and issuer.
 order: 1.5
 sources: [cli/sbom/action.yml, cli/attest/action.yml, cli/cmd/attest.go, cli/internal/attest/verify.go, cli/internal/cdxsign/sign.go]
 checked: [cli@v4.17.1]
@@ -31,12 +31,12 @@ jobs:
       id-token: write          # lets the job sign as itself
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/sbom@v4
+      - uses: Vulnesis/cli/sbom@v0.0.1
         with:
           sign: true
 ```
 
-The action runs `vulnetix cdx --sign` and writes, in `.vulnetix/`:
+The action runs `vulnesis cdx --sign` and writes, in `.vulnetix/`:
 
 | File | Contents |
 |---|---|
@@ -53,7 +53,7 @@ The action runs `vulnetix cdx --sign` and writes, in `.vulnetix/`:
 Add a step after the sbom step:
 
 ```yaml
-      - uses: Vulnesis/cli/attest@v4
+      - uses: Vulnesis/cli/attest@v0.0.1
         with:
           subject: .vulnetix/sbom.cdx.json
           args: --identity https://github.com/${{ github.workflow_ref }} --issuer github
@@ -82,7 +82,7 @@ A failed check exits `1`, prints the check table under `Why it failed`, and fail
 Anyone holding the four files can run the same check:
 
 ```bash
-vulnetix attest verify sbom.cdx.json \
+vulnesis attest verify sbom.cdx.json \
   --identity https://github.com/acme/repo/.github/workflows/sbom.yml@refs/heads/main \
   --issuer github
 ```

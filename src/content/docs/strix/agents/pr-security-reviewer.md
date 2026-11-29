@@ -28,12 +28,12 @@ It is a Claude Code subagent from the plugin, `sonnet` at medium effort, at most
 
    | Scanner | Runs when | Output |
    |---|---|---|
-   | SAST, `vulnetix scan --evaluate-sast` | Source changed | `sast.sarif` |
-   | SCA, `vulnetix scan --evaluate-sca` | A manifest changed | `sca.json` |
-   | Secrets, `vulnetix scan --evaluate-secrets` | Always | `secrets.json` |
-   | Containers, `vulnetix containers` | A Dockerfile or Containerfile changed | `containers.json` |
-   | IaC, `vulnetix iac` | A Terraform or OpenTofu file changed | `iac.json` |
-   | Licences, `vulnetix license -o json-spdx` | A manifest changed | `licenses.json` |
+   | SAST, `vulnesis scan --evaluate-sast` | Source changed | `sast.sarif` |
+   | SCA, `vulnesis scan --evaluate-sca` | A manifest changed | `sca.json` |
+   | Secrets, `vulnesis scan --evaluate-secrets` | Always | `secrets.json` |
+   | Containers, `vulnesis containers` | A Dockerfile or Containerfile changed | `containers.json` |
+   | IaC, `vulnesis iac` | A Terraform or OpenTofu file changed | `iac.json` |
+   | Licences, `vulnesis license -o json-spdx` | A manifest changed | `licenses.json` |
 
 3. **Check new dependencies.** Runs [`dependency-choice`](/strix/skills/dependencies/#dependency-choice) for each direct dependency the diff adds. Existing ones are not rechecked.
 4. **Write the review.** One Markdown review, a section per scanner that ran, and a findings table of at most 50 rows sorted by severity and location.
@@ -63,7 +63,7 @@ In CI, treat `REQUEST_CHANGES` as the failing gate. Example output:
 
 ## Where Vulnesis data comes in
 
-SAST, secrets, container and IaC scanning run locally on the CLI's rules. The vulnerability database is consulted twice: SCA matches the changed manifests' packages against the VDB, and `dependency-choice` looks each new package up (`vulnetix vdb packages search`, `packages get`, `package-vulns`). Both count against your daily API limit; a PR that adds several dependencies uses a visible share on the Community plan.
+SAST, secrets, container and IaC scanning run locally on the CLI's rules. The vulnerability database is consulted twice: SCA matches the changed manifests' packages against the VDB, and `dependency-choice` looks each new package up (`vulnesis vdb packages search`, `packages get`, `package-vulns`). Both count against your daily API limit; a PR that adds several dependencies uses a visible share on the Community plan.
 
 ## Limits
 

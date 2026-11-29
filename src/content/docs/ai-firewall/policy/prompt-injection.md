@@ -63,7 +63,7 @@ Safety bypass requests:
 ```
 
 ```bash
-vulnetix ai-firewall policy guardrail flag-chatml-tokens \
+vulnesis ai-firewall policy guardrail flag-chatml-tokens \
   --rule-type blocked_pattern --action flag \
   --pattern='<\|(?:im_start|im_end|endoftext|system|user|assistant)\|>' \
   --priority 37

@@ -79,12 +79,12 @@ curl -s 'https://www.vulnes.is/tea/v1.0.0/componentRelease/e5a33f26-8056-5f16-a9
   "uuid": "e5a33f26-8056-5f16-a950-41a0db12d48f",
   "componentName": "Vulnesis/cli",
   "version": "v3.82.2",
-  "identifiers": [{ "idType": "PURL", "idValue": "pkg:github/Vulnesis/cli@v3.82.2" }],
+  "identifiers": [{ "idType": "PURL", "idValue": "pkg:github/Vulnesis/cli@v0.0.1" }],
   "distributions": [
     {
       "distributionId": "d6d7b590-1096-5db2-809a-9bea5d83c5ed",
-      "description": "vulnetix-darwin-amd64",
-      "url": "https://github.com/Vulnesis/cli/releases/download/v3.82.2/vulnetix-darwin-amd64",
+      "description": "vulnesis-darwin-amd64",
+      "url": "https://github.com/Vulnesis/cli/releases/download/v3.82.2/vulnesis-darwin-amd64",
       "checksums": [{ "algType": "SHA-256", "algValue": "9ae163c29eba8321382df0e8c1954c063fdec594306c6f5e17979b37f1d83fce" }]
     }
   ],

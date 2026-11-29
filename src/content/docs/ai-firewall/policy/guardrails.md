@@ -49,7 +49,7 @@ A content guardrail is a rule matched against the text of every request the gate
 - A `redact` rewrites the request in place. Later rules see `[REDACTED]`, not the original text, so a redaction at a lower priority number can defuse a block that would otherwise have matched the same text.
 - A rule whose pattern does not compile is skipped. `apply` and both APIs refuse such a pattern when the rule is created; an update that sends a pattern without its rule type is not checked. See [Regex reference](/ai-firewall/reference/regex-reference/#validation).
 
-Priority defaults to `100` when a rule is created in the Resolve Platform or with `vulnetix ai-firewall policy guardrail` without `--priority`. A rule in a policy file without `priority` is stored at `0`. Priority must be 0 or more.
+Priority defaults to `100` when a rule is created in the Resolve Platform or with `vulnesis ai-firewall policy guardrail` without `--priority`. A rule in a policy file without `priority` is stored at `0`. Priority must be 0 or more.
 
 ## What is inspected
 
@@ -108,20 +108,20 @@ Most clients do not show response headers, so a developer whose prompt was redac
 ## Creating a rule
 
 ```bash
-vulnetix ai-firewall policy guardrail no-connection-strings \
+vulnesis ai-firewall policy guardrail no-connection-strings \
   --rule-type blocked_pattern \
   --action flag \
   --pattern='(?i)\b(?:postgres|postgresql|mysql|mongodb(?:\+srv)?|redis|amqp)://[^\s:@/]+:[^\s@/]+@' \
   --priority 20
 ```
 
-The positional argument is the rule's name. Without `--uuid` the command always creates a new rule; it does not look the name up, so running it twice creates two rules. To change an existing rule, pass its UUID from `vulnetix ai-firewall get -o json`:
+The positional argument is the rule's name. Without `--uuid` the command always creates a new rule; it does not look the name up, so running it twice creates two rules. To change an existing rule, pass its UUID from `vulnesis ai-firewall get -o json`:
 
 ```bash
-vulnetix ai-firewall policy guardrail no-connection-strings \
+vulnesis ai-firewall policy guardrail no-connection-strings \
   --uuid 0f8c2a6e-4b1d-4f7e-9a3c-5d2e1b7c9f40 --action block
 
-vulnetix ai-firewall policy guardrail no-connection-strings \
+vulnesis ai-firewall policy guardrail no-connection-strings \
   --uuid 0f8c2a6e-4b1d-4f7e-9a3c-5d2e1b7c9f40 --delete
 ```
 

@@ -18,7 +18,7 @@ By default actions/checkout stores the job's GITHUB_TOKEN in .git/config so late
 | Severity | High |
 | Confidence | high |
 | CWE | [CWE-522](https://cwe.mitre.org/data/definitions/522.html), [CWE-200](https://cwe.mitre.org/data/definitions/200.html) |
-| Command | `vulnetix gha workflows`, `vulnetix gha audit` |
+| Command | `vulnesis gha workflows`, `vulnesis gha audit` |
 
 ## Remediation
 
@@ -27,7 +27,7 @@ Set persist-credentials: false on actions/checkout, and upload only the build ou
 ## Run only this rule
 
 ```sh
-vulnetix gha workflows --rule VNX-GH-004
+vulnesis gha workflows --rule VNX-GH-004
 ```
 
 ## Scoring

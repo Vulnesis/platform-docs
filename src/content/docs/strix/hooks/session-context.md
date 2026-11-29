@@ -27,7 +27,7 @@ This is the recorded snapshot, not a scan run just now.
 | `Malicious package(s)` | Findings with `is_malicious: true`, one per package, at most 5 named |
 | `Known exploited` | Other findings with `in_cisa_kev: true`, at most 5 named |
 
-With no scan on record it says so in one line, "Vulnesis: no scan on record for this repository", and that `vulnetix scan` writes one.
+With no scan on record it says so in one line, "Vulnesis: no scan on record for this repository", and that `vulnesis scan` writes one.
 
 ## When a prompt names an advisory
 
@@ -38,7 +38,7 @@ Vulnesis, from this repository's last scan:
   CVE-2021-44228  <the recorded finding>
   CVE-2024-3094  not in this repository's last scan
 
-From the recorded snapshot. `vulnetix scan` refreshes it.
+From the recorded snapshot. `vulnesis scan` refreshes it.
 ```
 
 "Not in this repository's last scan" is said out loud because silence would read as "not affected", which is a stronger claim than the record supports. With no scan on record, a prompt gets no answer.
@@ -47,4 +47,4 @@ Other identifier schemes (OSV, RUSTSEC, PYSEC, vendor ids) are not matched. Ask 
 
 ## Keeping it current
 
-The record is whatever the last `vulnetix scan` wrote. Run a scan after a dependency change, or let CI run one. See [Repository files](/strix/reference/repository-files/#memoryyaml) for the fields.
+The record is whatever the last `vulnesis scan` wrote. Run a scan after a dependency change, or let CI run one. See [Repository files](/strix/reference/repository-files/#memoryyaml) for the fields.

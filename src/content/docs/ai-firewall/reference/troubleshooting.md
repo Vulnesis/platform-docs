@@ -19,7 +19,7 @@ updated: 02 Nov 2026
 Start with:
 
 ```bash
-vulnetix ai-firewall status
+vulnesis ai-firewall status
 ```
 
 It shows the providers with their policy and key state, the guardrails, every AI client on this machine with its state (`wired`, `points elsewhere`, `not wired`, `manual`), and each conflict as a check with the `403` it would cause. The checks are on [Status and checks](/ai-firewall/cli/status-and-checks/).
@@ -28,10 +28,10 @@ It shows the providers with their policy and key state, the guardrails, every AI
 
 | Error | Cause | Fix |
 |---|---|---|
-| `unsupported authentication method: token` | You are signed in with `VULNESIS_API_TOKEN`. `status`, `install`, `snippet`, `apply` and `export` need the Vulnesis API key itself, to write it into configs or check `metadata.org`, and only API-key and SigV4 credentials provide one. | Unset `VULNESIS_API_TOKEN` and use `VULNESIS_API_KEY` with `VULNESIS_ORG_ID`, or run `vulnetix auth login` with an API key. |
-| `no credentials found` | Neither a stored login nor environment credentials | `vulnetix auth login`, or export both `VULNESIS_API_KEY` and `VULNESIS_ORG_ID` |
+| `unsupported authentication method: token` | You are signed in with `VULNESIS_API_TOKEN`. `status`, `install`, `snippet`, `apply` and `export` need the Vulnesis API key itself, to write it into configs or check `metadata.org`, and only API-key and SigV4 credentials provide one. | Unset `VULNESIS_API_TOKEN` and use `VULNESIS_API_KEY` with `VULNESIS_ORG_ID`, or run `vulnesis auth login` with an API key. |
+| `no credentials found` | Neither a stored login nor environment credentials | `vulnesis auth login`, or export both `VULNESIS_API_KEY` and `VULNESIS_ORG_ID` |
 | Signed in as the wrong org in CI | `VULNESIS_API_KEY` without `VULNESIS_ORG_ID` is ignored, and the CLI falls through to SigV4 variables or a credentials file | Set both variables |
-| `saving to the secrets vault needs an API key sign-in` | `kiro login` with a non-API-key credential | `vulnetix auth login` with an API key |
+| `saving to the secrets vault needs an API key sign-in` | `kiro login` with a non-API-key credential | `vulnesis auth login` with an API key |
 | `AI firewall configuration requires an authenticated Vulnesis org` (403) | The CLI is using the shared community org | Sign in to your own organisation |
 
 ## 401 invalid_api_key
@@ -48,7 +48,7 @@ It shows the providers with their policy and key state, the guardrails, every AI
 You authenticated; policy refused the request. Look the code up in the [error reference](/ai-firewall/reference/errors/). The two that surprise people:
 
 - **`model_not_allowed` on a model nobody denied.** Someone allowed a different model on that provider, which put it into allowlist mode. Allow this one too, or remove the allow entries. `status` reports this for a model pinned in a client config.
-- **`provider_key_missing` after `install`.** The key was removed after wiring, or you wired with `--provider` for a provider without one. `vulnetix ai-firewall key set <slug>`.
+- **`provider_key_missing` after `install`.** The key was removed after wiring, or you wired with `--provider` for a provider without one. `vulnesis ai-firewall key set <slug>`.
 
 ## 404
 
@@ -61,11 +61,11 @@ You authenticated; policy refused the request. Look the code up in the [error re
 
 Nothing errors and nothing is screened. In `status`:
 
-- **`points elsewhere`** (`bypasses_firewall`): the client's base URL is not the gateway. Run `vulnetix ai-firewall install <client>`.
+- **`points elsewhere`** (`bypasses_firewall`): the client's base URL is not the gateway. Run `vulnesis ai-firewall install <client>`.
 - **The shell block was written but not loaded.** `status` reads the process environment, which is what an SDK sees. Open a new shell or source the rc file.
 - **`key_env_unset`**: the base URL points at the gateway and the key variable is empty. Export `VULNESIS_API_KEY`.
-- **The SDK does not read a base-URL variable for this provider.** Only `OPENAI_BASE_URL`, `OPENAI_API_BASE`, `ANTHROPIC_BASE_URL` and (unverified) `GROQ_BASE_URL` are read by SDKs. For Mistral, DeepSeek, xAI, OpenRouter, Together and Fireworks, set `base_url` in code: `vulnetix ai-firewall snippet --provider mistral`.
-- **Vercel AI SDK** ignores `OPENAI_BASE_URL`: `vulnetix ai-firewall snippet --lang ts --sdk vercel-ai`.
+- **The SDK does not read a base-URL variable for this provider.** Only `OPENAI_BASE_URL`, `OPENAI_API_BASE`, `ANTHROPIC_BASE_URL` and (unverified) `GROQ_BASE_URL` are read by SDKs. For Mistral, DeepSeek, xAI, OpenRouter, Together and Fireworks, set `base_url` in code: `vulnesis ai-firewall snippet --provider mistral`.
+- **Vercel AI SDK** ignores `OPENAI_BASE_URL`: `vulnesis ai-firewall snippet --lang ts --sdk vercel-ai`.
 - **`.env` with `${VULNESIS_API_KEY}`** expands under python-dotenv and direnv but not plain Node `dotenv`. Export the variable instead.
 - **Cursor and Windsurf** keep the base URL in application settings; `install` prints what to paste. See [Cursor](/ai-firewall/clients/cursor/) for the traffic Cursor never routes through a custom key.
 
@@ -106,9 +106,9 @@ Every field and message is on the [policy file reference](/ai-firewall/reference
 ## Start over on one machine
 
 ```bash
-vulnetix ai-firewall uninstall --all --dry-run
-vulnetix ai-firewall uninstall --all
-vulnetix ai-firewall install
+vulnesis ai-firewall uninstall --all --dry-run
+vulnesis ai-firewall uninstall --all
+vulnesis ai-firewall install
 ```
 
 `uninstall` touches local files only and needs no sign-in. Policy and stored keys are unchanged.

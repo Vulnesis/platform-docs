@@ -27,9 +27,9 @@ definitions:
           - apk add --no-cache curl ca-certificates git
           - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
           - export PATH="$HOME/.local/bin:$PATH"
-          - vulnetix auth verify
+          - vulnesis auth verify
           - mkdir -p dist
-          - vulnetix scan --fail-on high -o dist/sbom.cdx.json -o dist/results.sarif
+          - vulnesis scan --fail-on high -o dist/sbom.cdx.json -o dist/results.sarif
         artifacts:
           - dist/**
 
@@ -54,14 +54,14 @@ pipelines:
                 - apk add --no-cache curl ca-certificates git
                 - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
                 - export PATH="$HOME/.local/bin:$PATH"
-                - vulnetix sca --fail-on high -o sbom.cdx.json
+                - vulnesis sca --fail-on high -o sbom.cdx.json
           - step:
               name: SAST
               script:
                 - apk add --no-cache curl ca-certificates git
                 - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
                 - export PATH="$HOME/.local/bin:$PATH"
-                - vulnetix sast --fail-on high -o sast.sarif
+                - vulnesis sast --fail-on high -o sast.sarif
 ```
 
 ## Pipeline context
@@ -73,19 +73,19 @@ The CLI detects Bitbucket from `BITBUCKET_BUILD_NUMBER` or `BITBUCKET_COMMIT` an
 A gate exits `1` and fails the step. To report a breach without failing the pipeline, catch the code:
 
 ```yaml
-          - vulnetix scan --fail-on high -o dist/sbom.cdx.json || echo "gate breached (exit $?)"
+          - vulnesis scan --fail-on high -o dist/sbom.cdx.json || echo "gate breached (exit $?)"
 ```
 
 Exit `3` from `--jail` means the gate could not decide; see [Exit codes](/cli/reference/exit-codes/).
 
 ## Third-party reports
 
-`vulnetix upload --file <report>` in the step that produced it; see [upload](/cli/commands/upload/).
+`vulnesis upload --file <report>` in the step that produced it; see [upload](/cli/commands/upload/).
 
 ## Troubleshooting
 
 | Symptom | Fix |
 |---|---|
-| Results look unauthenticated | The variables are not available to that pipeline (deployment variables reach only steps with a matching `deployment:`). Check with `vulnetix auth status`. |
+| Results look unauthenticated | The variables are not available to that pipeline (deployment variables reach only steps with a matching `deployment:`). Check with `vulnesis auth status`. |
 | Step runs out of memory on a large repository | Use `size: 2x` on the step; the CLI sets a soft Go memory limit at 75% of the container limit |
 | `vulnetix: not found` | Each step is a fresh container: install in every step, or build an image with the CLI |

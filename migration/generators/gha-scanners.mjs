@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // gha-scanners.mjs: write the third-party scanner catalogue page for
-// `vulnetix gha setup` from the Vulnesis CLI repository.
+// `vulnesis gha setup` from the Vulnesis CLI repository.
 //
 // Where it comes from:
 //   The catalogue is internal/ghasetup/catalog (embedded in the CLI). The CLI
 //   renders docs/generated/ci-cd/third-party-scanners.md from it with
 //   internal/ghasetup/ghasetupgen (`just gen-gha-setup`), using the same
-//   Render() that `vulnetix gha setup` writes into a repository, so every job
+//   Render() that `vulnesis gha setup` writes into a repository, so every job
 //   on the page is the job the command produces.
 //
 //   This script reads that rendered Hugo page from a git ref of the cli
@@ -101,7 +101,7 @@ if (/\{\{</.test(body)) {
 const fm = [
   '---',
   'title: "Third-party scanners"',
-  'description: "Every scanner vulnetix gha setup can add to a GitHub Actions workflow, the job it writes, and how each report reaches Vulnetix."',
+  'description: "Every scanner vulnesis gha setup can add to a GitHub Actions workflow, the job it writes, and how each report reaches Vulnetix."',
   'order: 3',
   'sources: ["cli/internal/ghasetup/catalog", "cli/internal/ghasetup/render.go", "cli/internal/ghasetup/ghasetupgen/main.go"]',
   `checked: ["cli@${sha}"]`,

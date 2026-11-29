@@ -1,7 +1,7 @@
 ---
 title: Environment variables, caches and performance
 nav: Environment
-description: The environment variables that tune vulnetix sca, the local caches it keeps, and how the scan keeps API round trips off the critical path.
+description: The environment variables that tune vulnesis sca, the local caches it keeps, and how the scan keeps API round trips off the critical path.
 order: 2
 sources: [cli/cmd/cli_sca.go, cli/internal/reachability/scanner.go, cli/internal/license/persist.go, cli/internal/scanopts/deployment.go, cli/internal/scanopts/authorship.go, cli/cmd/stored_licenses.go]
 checked: [cli@4c8c3b7]

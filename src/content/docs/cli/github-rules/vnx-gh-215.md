@@ -18,7 +18,7 @@ Deploy keys are not tied to a user, do not expire, and are typically stored on b
 | Severity | Medium |
 | Confidence | high |
 | CWE | [CWE-732](https://cwe.mitre.org/data/definitions/732.html) |
-| Command | `vulnetix gha settings`, `vulnetix gha audit` |
+| Command | `vulnesis gha settings`, `vulnesis gha audit` |
 | Needs | deploy keys. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Make the key read-only, or replace it with a GitHub App installation token scope
 ## Run only this rule
 
 ```sh
-vulnetix gha settings --rule VNX-GH-215
+vulnesis gha settings --rule VNX-GH-215
 ```
 
 ## Scoring

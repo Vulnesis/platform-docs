@@ -94,8 +94,8 @@ export const jailTable = () =>
 // ai-firewall internal/policy/expr.go. The CLI imports no CEL.
 export const CEL_WHERE = {
   JailPolicy: {
-    where: 'by the jail evaluator in the VDB API, which `vulnetix jail` and `vulnetix scan --jail` call, and by the Software Factory gate node for its `COUNT` rules',
-    fail: 'In the VDB API a rule whose `when` does not compile, or uses a variable its rule kind lacks, is skipped with a warning, and a fact the expression errors on makes the rule `indeterminate` (`vulnetix jail` exits 3). In the factory gate the rule **fails closed**: it breaches, labelled "when could not be evaluated".',
+    where: 'by the jail evaluator in the VDB API, which `vulnesis jail` and `vulnesis scan --jail` call, and by the Software Factory gate node for its `COUNT` rules',
+    fail: 'In the VDB API a rule whose `when` does not compile, or uses a variable its rule kind lacks, is skipped with a warning, and a fact the expression errors on makes the rule `indeterminate` (`vulnesis jail` exits 3). In the factory gate the rule **fails closed**: it breaches, labelled "when could not be evaluated".',
   },
   RiskStrategy: {
     where: 'by the ranking ladder in the Vulnesis site API, over the tenant\'s open findings (at most 5000, most severe first)',
@@ -139,12 +139,12 @@ return {
       'spec.eol.severities.retired': 'Severity for a dependency already past its end of life.',
     },
     intro:
-      'One per tenant, so `metadata.name` is always `default`. Each `spec` field is optional: a field you leave out leaves the matching `vulnetix scan` flag in charge. A field you set overrides that flag for every authenticated scan in the organization. The engine merges: applying a document changes only the fields it sets.',
+      'One per tenant, so `metadata.name` is always `default`. Each `spec` field is optional: a field you leave out leaves the matching `vulnesis scan` flag in charge. A field you set overrides that flag for every authenticated scan in the organization. The engine merges: applying a document changes only the fields it sets.',
     fields: {
       'spec.versionLag':
-        'The schema description says "more than this many releases behind the newest". The CLI gate does the opposite: `vulnetix scan --version-lag N` fails a dependency whose installed version is one of the N most recently published versions. The CLI behaviour is what runs.',
+        'The schema description says "more than this many releases behind the newest". The CLI gate does the opposite: `vulnesis scan --version-lag N` fails a dependency whose installed version is one of the N most recently published versions. The CLI behaviour is what runs.',
       'spec.eol.block':
-        'The description is true of the CLI gate only: `vulnetix scan` reads the horizon severities only when the EOL gate is on. On the platform, once the organization has a quality gate record, uploaded scans get a synthetic `VULNETIX-EOL` finding at the horizon severity whatever `block` says.',
+        'The description is true of the CLI gate only: `vulnesis scan` reads the horizon severities only when the EOL gate is on. On the platform, once the organization has a quality gate record, uploaded scans get a synthetic `VULNETIX-EOL` finding at the horizon severity whatever `block` says.',
       'spec.scaAutofix.maxMajorBump':
         'The `--sca-autofix-max-major-bump` scan flag also accepts a negative number, meaning no limit. The schema has `minimum: 0`, so a document cannot express "no limit"; leave the field out to keep the flag in charge.',
     },
@@ -154,40 +154,40 @@ The same values can also be set with the imperative commands, now deprecated ali
 
 | Field | Command and flag | Scan flag it overrides |
 |---|---|---|
-| \`spec.severity\` | \`vulnetix config set quality-gate --severity\` | \`--severity\` |
-| \`spec.exploits\` | \`vulnetix config set quality-gate --exploits\` | \`--exploits\` |
-| \`spec.blockMalware\` | \`vulnetix config set quality-gate --block-malware\` | \`--block-malware\` |
-| \`spec.blockUnpinned\` | \`vulnetix config set quality-gate --block-unpinned\` | \`--block-unpinned\` |
-| \`spec.cooldownDays\` | \`vulnetix config set quality-gate --cooldown\` | \`--cooldown\` |
-| \`spec.versionLag\` | \`vulnetix config set quality-gate --version-lag\` | \`--version-lag\` |
-| \`spec.eol.block\` | \`vulnetix config set quality-gate --block-eol\` | \`--block-eol\` |
-| \`spec.eol.severities.nextQuarter\` | \`vulnetix config set eol-policy --next-quarter-severity\` | none |
-| \`spec.eol.severities.thisQuarter\` | \`vulnetix config set eol-policy --this-quarter-severity\` | none |
-| \`spec.eol.severities.within30Days\` | \`vulnetix config set eol-policy --within-30-days-severity\` | none |
-| \`spec.eol.severities.retired\` | \`vulnetix config set eol-policy --retired-severity\` | none |
-| \`spec.scaAutofix.strategy\` | \`vulnetix config set quality-gate --sca-autofix-strategy\` | \`--sca-autofix-strategy\` |
-| \`spec.scaAutofix.maxMajorBump\` | \`vulnetix config set quality-gate --sca-autofix-max-major-bump\` | \`--sca-autofix-max-major-bump\` |
+| \`spec.severity\` | \`vulnesis config set quality-gate --severity\` | \`--severity\` |
+| \`spec.exploits\` | \`vulnesis config set quality-gate --exploits\` | \`--exploits\` |
+| \`spec.blockMalware\` | \`vulnesis config set quality-gate --block-malware\` | \`--block-malware\` |
+| \`spec.blockUnpinned\` | \`vulnesis config set quality-gate --block-unpinned\` | \`--block-unpinned\` |
+| \`spec.cooldownDays\` | \`vulnesis config set quality-gate --cooldown\` | \`--cooldown\` |
+| \`spec.versionLag\` | \`vulnesis config set quality-gate --version-lag\` | \`--version-lag\` |
+| \`spec.eol.block\` | \`vulnesis config set quality-gate --block-eol\` | \`--block-eol\` |
+| \`spec.eol.severities.nextQuarter\` | \`vulnesis config set eol-policy --next-quarter-severity\` | none |
+| \`spec.eol.severities.thisQuarter\` | \`vulnesis config set eol-policy --this-quarter-severity\` | none |
+| \`spec.eol.severities.within30Days\` | \`vulnesis config set eol-policy --within-30-days-severity\` | none |
+| \`spec.eol.severities.retired\` | \`vulnesis config set eol-policy --retired-severity\` | none |
+| \`spec.scaAutofix.strategy\` | \`vulnesis config set quality-gate --sca-autofix-strategy\` | \`--sca-autofix-strategy\` |
+| \`spec.scaAutofix.maxMajorBump\` | \`vulnesis config set quality-gate --sca-autofix-max-major-bump\` | \`--sca-autofix-max-major-bump\` |
 
 The \`strict.yaml\` example above, written with the imperative commands:
 
 \`\`\`sh
-vulnetix config set quality-gate --severity high --exploits active \\
+vulnesis config set quality-gate --severity high --exploits active \\
   --block-malware true --block-unpinned true --cooldown 7 --block-eol true \\
   --sca-autofix-strategy safest --sca-autofix-max-major-bump 0
-vulnetix config set eol-policy --next-quarter-severity skip --this-quarter-severity low \\
+vulnesis config set eol-policy --next-quarter-severity skip --this-quarter-severity low \\
   --within-30-days-severity high --retired-severity critical
 \`\`\`
 
-\`vulnetix config get quality-gate\` shows what is stored. See [Imperative commands](/platform-iac/cli/imperative-commands/) for every flag and the \`null\` value that unsets a field.`,
+\`vulnesis config get quality-gate\` shows what is stored. See [Imperative commands](/platform-iac/cli/imperative-commands/) for every flag and the \`null\` value that unsets a field.`,
   },
 
   AiFirewallPolicy: {
     sources: ['cli/pkg/aifirewall/policy.go', 'cli/cmd/ai_firewall_apply.go', 'vdb-site/api/internal/config/aifirewallpolicy.go', 'vdb-site/api/internal/config/aigovernance.go'],
     intro:
-      'The same document is the file `.vulnetix/ai-firewall.yaml`, which `vulnetix ai-firewall apply` reconciles and `vulnetix ai-firewall export` writes. The product reference for that file, with the workflow around it, is [Policy file reference](/ai-firewall/reference/policy-file/). This page is the schema reference, and covers what the config engine does with the same document.',
+      'The same document is the file `.vulnetix/ai-firewall.yaml`, which `vulnesis ai-firewall apply` reconciles and `vulnesis ai-firewall export` writes. The product reference for that file, with the workflow around it, is [Policy file reference](/ai-firewall/reference/policy-file/). This page is the schema reference, and covers what the config engine does with the same document.',
     after: `## Two ways to apply it
 
-| | \`vulnetix ai-firewall apply\` | The config engine |
+| | \`vulnesis ai-firewall apply\` | The config engine |
 |---|---|---|
 | Reads | \`.vulnetix/ai-firewall.yaml\`, or \`-f <file>\` | Documents sent to [\`POST /config/plan\` and \`/config/apply\`](${ENGINE_PAGE}) |
 | \`metadata.org\` | Compared with the authenticated principal | Compared with the tenant, as for every kind |
@@ -198,7 +198,7 @@ vulnetix config set eol-policy --next-quarter-severity skip --this-quarter-sever
 
 Both leave guardrails and model entries the document does not mention alone unless \`spec.prune\` is \`true\`, and neither ever prunes a provider entry. Guardrail rows that belong to an [\`AiGovernanceList\`](/platform-iac/kinds/ai-governance-list/) or to \`spec.capabilities\` are never touched by \`spec.guardrails\` or its prune.
 
-## How vulnetix ai-firewall apply behaves
+## How vulnesis ai-firewall apply behaves
 
 - **Order.** Guardrails, then models, then providers, then keys, then settings, so tightening a policy never passes through a moment where a provider is on and its guardrails are not.
 - **Org guard.** If \`metadata.org\` is set and does not match the authenticated organization, apply refuses. \`--force\` overrides.
@@ -207,7 +207,7 @@ Both leave guardrails and model entries the document does not mention alone unle
 - **Export.** \`export\` writes the live policy with the baseline pinned off, so applying an export is a no-op. Provider keys are never exported.
 
 > [!WHY] The file works in both places
-> Since CLI ${CLI.firstFor('AiFirewallPolicy')} \`vulnetix config validate\`, \`plan\` and \`apply\` know this kind, and a file is a Platform IaC document by its content, not its folder. \`.vulnetix/ai-firewall.yaml\` and a document under \`.vulnetix/config\` are the same thing: define the policy in one of them. \`validate\` reads the well-known file since v3.164.0. \`plan\` and \`apply\` read the well-known file too since CLI v4.0.0 when no \`-f\` is given, so \`config apply --prune\` adopts it. \`ai-firewall apply\` and \`export\` are aliases of the config engine for this kind since v4.0.0. See [Which files are Platform IaC documents](/platform-iac/cli/validate/#which-files-are-platform-iac-documents).`,
+> Since CLI ${CLI.firstFor('AiFirewallPolicy')} \`vulnesis config validate\`, \`plan\` and \`apply\` know this kind, and a file is a Platform IaC document by its content, not its folder. \`.vulnetix/ai-firewall.yaml\` and a document under \`.vulnetix/config\` are the same thing: define the policy in one of them. \`validate\` reads the well-known file since v3.164.0. \`plan\` and \`apply\` read the well-known file too since CLI v4.0.0 when no \`-f\` is given, so \`config apply --prune\` adopts it. \`ai-firewall apply\` and \`export\` are aliases of the config engine for this kind since v4.0.0. See [Which files are Platform IaC documents](/platform-iac/cli/validate/#which-files-are-platform-iac-documents).`,
   },
 
   AiGovernanceList: {
@@ -257,7 +257,7 @@ ${jailTable()}
     sources: ['vdb-site/api/internal/config/licensepolicy.go', 'cli/cmd/license.go'],
     after: `## Where it takes effect
 
-The server does not store this kind. \`vulnetix license\` and \`vulnetix scan --evaluate-licenses\` read the repository file \`.vulnetix/license-policy.yaml\` on the machine running the scan. The engine registers the kind only so that validate and plan check a document against the schema: a plan that includes one shows the warning \`not_stored\` instead of refusing the set as an unknown kind. Commit the policy to \`.vulnetix/license-policy.yaml\` in each repository.`,
+The server does not store this kind. \`vulnesis license\` and \`vulnesis scan --evaluate-licenses\` read the repository file \`.vulnetix/license-policy.yaml\` on the machine running the scan. The engine registers the kind only so that validate and plan check a document against the schema: a plan that includes one shows the warning \`not_stored\` instead of refusing the set as an unknown kind. Commit the policy to \`.vulnetix/license-policy.yaml\` in each repository.`,
   },
 
   MalwareIoc: {
@@ -320,7 +320,7 @@ Both are valid, and a document is exactly one of them.
 | Repository file | \`.vulnetix/license-exceptions.yaml\` | \`blanket\` and \`packages\` at the top level. \`metadata\` is optional. |
 | Config | A document under \`.vulnetix/config\` | \`metadata\` and \`spec\` are required, and \`blanket\` and \`packages\` sit under \`spec\` |
 
-The fields in the table are the same in both. A licence file written before documents carried \`apiVersion\` and \`kind\` is read as this kind from its well-known path, so an older repository keeps working. \`vulnetix license\` and \`vulnetix scan --evaluate-licenses\` read the file, or the document under \`.vulnetix/config\`, unless \`--exceptions-file\` names one. Defining it in both places, or twice, is an error. See [Which files are Platform IaC documents](/platform-iac/cli/validate/#which-files-are-platform-iac-documents). In GitHub Actions the [license action](/sca/github-actions/license/) reads the same files.
+The fields in the table are the same in both. A licence file written before documents carried \`apiVersion\` and \`kind\` is read as this kind from its well-known path, so an older repository keeps working. \`vulnesis license\` and \`vulnesis scan --evaluate-licenses\` read the file, or the document under \`.vulnetix/config\`, unless \`--exceptions-file\` names one. Defining it in both places, or twice, is an error. See [Which files are Platform IaC documents](/platform-iac/cli/validate/#which-files-are-platform-iac-documents). In GitHub Actions the [license action](/sca/github-actions/license/) reads the same files.
 
 \`\`\`yaml
 # The repository file form, .vulnetix/license-exceptions.yaml
@@ -591,7 +591,7 @@ The Resolve Platform's create and update writers, now transaction scoped. A bot 
 
 ## How a scan uses it
 
-The connection chosen for a host and a package or repository is an enabled one whose scope serves the name, the most specific scope first. Two consumers read it. The manifest curator sends the organization's own npm, PyPI and Maven connections to the lock runner with each job, only those matching the job's dependencies plus at most one unscoped default, never to Poetry or pip-tools, and needs the registry credentials plan feature; a login that cannot be opened fails the job instead of running anonymously, and it is never stored in the plan or the result. The runner takes them only when its operator enabled it. \`vulnetix image\` asks for a short-lived pull token for one repository (CLI releases after v4.5.0), which needs an owner, admin or member and the plan feature, and falls back to \`docker login\` for a registry with no token service or a bearer-secret connection. Every vault read is recorded in the vault activity log. Dependency fetches by the SCA processors are not wired to it yet. The behaviour, the limits and what has not been verified against a real registry are in the [private registries guide](/organization/integrations/private-registries/#how-a-scan-uses-a-connection).`,
+The connection chosen for a host and a package or repository is an enabled one whose scope serves the name, the most specific scope first. Two consumers read it. The manifest curator sends the organization's own npm, PyPI and Maven connections to the lock runner with each job, only those matching the job's dependencies plus at most one unscoped default, never to Poetry or pip-tools, and needs the registry credentials plan feature; a login that cannot be opened fails the job instead of running anonymously, and it is never stored in the plan or the result. The runner takes them only when its operator enabled it. \`vulnesis image\` asks for a short-lived pull token for one repository (CLI releases after v4.5.0), which needs an owner, admin or member and the plan feature, and falls back to \`docker login\` for a registry with no token service or a bearer-secret connection. Every vault read is recorded in the vault activity log. Dependency fetches by the SCA processors are not wired to it yet. The behaviour, the limits and what has not been verified against a real registry are in the [private registries guide](/organization/integrations/private-registries/#how-a-scan-uses-a-connection).`,
   },
 
   ComplianceTarget: {

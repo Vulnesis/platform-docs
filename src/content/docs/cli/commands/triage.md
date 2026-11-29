@@ -1,5 +1,5 @@
 ---
-title: "vulnetix triage"
+title: "vulnesis triage"
 nav: triage
 description: Triage GitHub security alerts or your own scan findings against the VDB, record a decision for each, and write the decisions as VEX.
 order: 13
@@ -8,7 +8,7 @@ checked: [cli@v4.13.1]
 updated: 04 Nov 2026
 ---
 
-`vulnetix triage` takes a list of vulnerabilities, adds what the VDB knows about each, and records a decision. It has two sources, chosen with `--provider`:
+`vulnesis triage` takes a list of vulnerabilities, adds what the VDB knows about each, and records a decision. It has two sources, chosen with `--provider`:
 
 | Provider | Reads | Writes |
 |---|---|---|
@@ -16,8 +16,8 @@ updated: 04 Nov 2026
 | `github` | The repository's Dependabot, code scanning and secret scanning alerts, through the GitHub API | A report |
 
 ```bash
-vulnetix triage [vuln-id...] [flags]
-vulnetix triage status [flags]
+vulnesis triage [vuln-id...] [flags]
+vulnesis triage status [flags]
 ```
 
 ## Flags
@@ -58,16 +58,16 @@ Checks that what a provider needs is installed and signed in: for `github`, the 
 
 ```bash
 # Dependabot alerts, enriched from the VDB
-vulnetix triage -p github --tool dependabot
+vulnesis triage -p github --tool dependabot
 
 # Every GitHub security signal at once
-vulnetix triage -p github --tool all
+vulnesis triage -p github --tool all
 
 # Decide two CVEs without prompting, and write OpenVEX
-vulnetix triage CVE-2021-44228 CVE-2022-22965 \
+vulnesis triage CVE-2021-44228 CVE-2022-22965 \
   --vex-status not_affected --vex-justification vulnerable_code_not_in_execute_path \
   --vex-format openvex --vex-output .vulnetix/triage.openvex.json
 
 # Is gh ready?
-vulnetix triage status -p github
+vulnesis triage status -p github
 ```

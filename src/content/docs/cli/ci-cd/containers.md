@@ -14,20 +14,20 @@ Vulnesis does not publish a CLI container image. The repository's `Dockerfile` b
 
 ```dockerfile
 FROM alpine:3.20
-ARG VULNESIS_VERSION=v3.154.0
+ARG VULNESIS_VERSION=v0.0.1
 RUN apk add --no-cache ca-certificates curl git \
  && curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir /usr/local/bin --version "${VULNESIS_VERSION}" \
  && adduser -D -u 10001 scanner
 USER scanner
 WORKDIR /workspace
-ENTRYPOINT ["vulnetix"]
+ENTRYPOINT ["vulnesis"]
 ```
 
 ```sh
-docker build -t registry.example.com/ci/vulnetix:3.154.0 .
+docker build -t registry.example.com/ci/vulnesis:0.0.1 .
 ```
 
-The install step verifies the binary against the release checksums. Rebuild to update; `vulnetix update` inside a container is pointless, and the update check does not run there.
+The install step verifies the binary against the release checksums. Rebuild to update; `vulnesis update` inside a container is pointless, and the update check does not run there.
 
 ## Docker
 
@@ -35,7 +35,7 @@ The install step verifies the binary against the release checksums. Rebuild to u
 docker run --rm \
   -e VULNESIS_ORG_ID -e VULNESIS_API_KEY \
   -v "$PWD:/workspace" \
-  registry.example.com/ci/vulnetix:3.154.0 \
+  registry.example.com/ci/vulnesis:0.0.1 \
   scan --fail-on high -o /workspace/dist/sbom.cdx.json
 ```
 
@@ -52,7 +52,7 @@ podman run --rm \
   -e VULNESIS_ORG_ID -e VULNESIS_API_KEY \
   -v "$PWD:/workspace:Z" \
   --userns=keep-id \
-  registry.example.com/ci/vulnetix:3.154.0 \
+  registry.example.com/ci/vulnesis:0.0.1 \
   scan --fail-on high
 ```
 
@@ -89,7 +89,7 @@ spec:
           volumeMounts: [{ name: workspace, mountPath: /workspace }]
       containers:
         - name: vulnetix
-          image: registry.example.com/ci/vulnetix:3.154.0
+          image: registry.example.com/ci/vulnesis:0.0.1
           args: ["scan", "--path", "/workspace", "--fail-on", "high"]
           env:
             - name: HOME

@@ -1,13 +1,13 @@
 ---
 title: How Jail works
-description: How vulnetix jail evaluates a repository against the organization's policy, latest state per category, staleness, enforcement mode and verdicts.
+description: How vulnesis jail evaluates a repository against the organization's policy, latest state per category, staleness, enforcement mode and verdicts.
 order: 1
 sources: [saas/prisma/models/jail.prisma, cli/cmd/jail.go, vdb-site/api/internal/handler/jail_policy.go, vdb-api/internal/handler/jail_eval.go]
 checked: [cli@4c8c3b7, vdb-site@1a06d67, saas@50cedf37, vdb-api@4145f0a]
 updated: 02 Nov 2026
 ---
 
-A repository is jailed when it breaches a rule in the organization's Jail policy. `vulnetix jail` asks the server whether this repository is in breach, writes the evidence, and sets the exit code. The policy is evaluated server-side by the VDB API.
+A repository is jailed when it breaches a rule in the organization's Jail policy. `vulnesis jail` asks the server whether this repository is in breach, writes the evidence, and sets the exit code. The policy is evaluated server-side by the VDB API.
 
 ## Policy
 

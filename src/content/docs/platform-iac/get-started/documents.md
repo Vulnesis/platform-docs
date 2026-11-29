@@ -21,7 +21,7 @@ spec:
 | Key | Required | Meaning |
 |---|---|---|
 | `apiVersion` | yes | The document format version. Always `vulnetix.com/v1`. |
-| `kind` | yes | The kind of object. `vulnetix config kinds` lists the kinds your CLI knows. |
+| `kind` | yes | The kind of object. `vulnesis config kinds` lists the kinds your CLI knows. |
 | `metadata` | yes | Identity and labels. See below. |
 | `spec` | yes | The settings. Each kind defines its own `spec`. |
 | `$schema` | no | Accepted and ignored by validation, so a JSON document can name its schema. |
@@ -31,7 +31,7 @@ Any other top-level key is rejected. `status` is reserved for the engine, which 
 ## Files
 
 - A file may hold several documents separated by `---`. Empty documents and comment-only documents are skipped.
-- The default location is `.vulnetix/config/`. `vulnetix config validate` reads every `.yaml`, `.yml` and `.json` file under it, recursively.
+- The default location is `.vulnetix/config/`. `vulnesis config validate` reads every `.yaml`, `.yml` and `.json` file under it, recursively.
 - Two documents with the same `kind` and `metadata.name` are an error, anywhere in the set being validated. A later duplicate would otherwise silently win at apply time.
 - YAML values are converted to JSON types before validation. A YAML timestamp such as `2026-11-02` becomes a string.
 

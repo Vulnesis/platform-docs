@@ -20,6 +20,9 @@ status: available
 > [!WHY] Why trust is required
 > The extension runs a binary against your files and honours workspace-scoped rule configuration such as `.vulnetix/memory.yaml`. In an untrusted folder that would let a cloned repository influence what runs.
 
+> [!CAREFUL] The CLI is now `vulnesis` 0.0.1
+> The Vulnesis CLI was renamed from `vulnetix` to `vulnesis`, its versions restarted at 0.0.1, and the earlier releases were withdrawn. Extension 0.3.x still looks for `vulnetix` on `PATH`, downloads `vulnetix-<os>-<arch>` from `v3.100.0`, and expects `>=3.100.0 <4.0.0`, so its managed download no longer works. Install the CLI yourself ([CLI install](/cli/get-started/install/)) and set `vulnetix.cli.path` to the `vulnesis` binary, for example `"vulnetix.cli.path": "/usr/local/bin/vulnesis"`. While the binary speaks LSP protocol `1`, the version range check only adds a warning to the log.
+
 ## CLI platforms
 
 The extension downloads a CLI release asset that matches `process.platform` and `process.arch`. These are the eight published builds:
@@ -56,4 +59,4 @@ Code, secret, infrastructure and container rules run with no network at all. Det
 
 ## Account
 
-None. When no credential is found the server uses the CLI's built-in [community](https://www.vulnes.is/features/community) credentials. If you have already run `vulnetix auth login`, or set `VULNESIS_API_TOKEN` or `VULNESIS_API_KEY` with `VULNESIS_ORG_ID` in the editor's environment, the server uses that instead; the order is on [Privacy and network use](/vscode/configuration/privacy/#credentials). Ranked Safe Harbour versions, which quick fixes and `→ <version>` hints need, are gated by plan; on the community tier the hover card says the fix data was withheld rather than reporting that no fix exists.
+None. When no credential is found the server uses the CLI's built-in [community](https://www.vulnes.is/features/community) credentials. If you have already run `vulnesis auth login`, or set `VULNESIS_API_TOKEN` or `VULNESIS_API_KEY` with `VULNESIS_ORG_ID` in the editor's environment, the server uses that instead; the order is on [Privacy and network use](/vscode/configuration/privacy/#credentials). Ranked Safe Harbour versions, which quick fixes and `→ <version>` hints need, are gated by plan; on the community tier the hover card says the fix data was withheld rather than reporting that no fix exists.

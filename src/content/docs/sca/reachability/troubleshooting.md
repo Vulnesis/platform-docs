@@ -58,4 +58,4 @@ Reachability is skipped on the legacy v1 API because queries are published only 
 
 ## Re-running
 
-There is no standalone reachability command. Re-run `vdb vuln <id>`; the vulnerability record comes from cache when fresh. `vulnetix vdb cache clear` empties the VDB response cache.
+There is no standalone reachability command. Re-run `vdb vuln <id>`; the vulnerability record comes from cache when fresh. `vulnesis vdb cache clear` empties the VDB response cache.

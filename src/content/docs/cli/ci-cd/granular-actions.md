@@ -18,7 +18,7 @@ updated: 05 Nov 2026
 | One or two package managers | `sca/<manager>` for each, with a rest step in the largest |
 | Three or more package managers | `sca`, the high-level action |
 
-A language counts once it has 10 or more files and 2% of the source. [`vulnetix gha init`](#vulnetix-gha-init) applies these rules for you.
+A language counts once it has 10 or more files and 2% of the source. [`vulnesis gha init`](#vulnesis-gha-init) applies these rules for you.
 
 ## A two-language repository
 
@@ -28,13 +28,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/sast/python@v4
+      - uses: Vulnesis/cli/sast/python@v0.0.1
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
           fail-on: critical
       # The rest step: everything the language jobs do not cover.
-      - uses: Vulnesis/cli/sast@v4
+      - uses: Vulnesis/cli/sast@v0.0.1
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/sast/javascript@v4
+      - uses: Vulnesis/cli/sast/javascript@v0.0.1
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -83,10 +83,10 @@ github-code-scanning: ${{ github.event_name == 'push' }}
 
 Never run a public repository's pull request jobs on a self-hosted runner.
 
-## vulnetix gha init
+## vulnesis gha init
 
 ```sh
-vulnetix gha init --triggers pr --runner ''
+vulnesis gha init --triggers pr --runner ''
 ```
 
 Writes `.github/workflows/vulnetix.yml` from what the repository contains and `.vulnetix/workflow.yaml`, and a Dependabot configuration when there is none. It refuses to replace a `vulnetix.yml` it did not write unless you pass `--force`. Re-run it after you change the policy.
@@ -121,4 +121,4 @@ On the push that merged Vulnesis/cli#341, before this bound, those lookups spent
 
 An extra's `prior` step that runs a scanner gets `github-token: ""` on every event, since it only writes the file the extra reads.
 
-`vulnetix gha init --check` writes nothing and exits 1 when the workflow differs from what the policy renders. It ignores action refs, so a [locked](/cli/ci-cd/actions-lockfile/) workflow stays current.
+`vulnesis gha init --check` writes nothing and exits 1 when the workflow differs from what the policy renders. It ignores action refs, so a [locked](/cli/ci-cd/actions-lockfile/) workflow stays current.

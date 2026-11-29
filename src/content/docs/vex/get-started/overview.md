@@ -17,7 +17,7 @@ Two mechanisms hide findings, and they are reported differently:
 | Mechanism | Who asserts it | Scope | Reported as |
 |---|---|---|---|
 | [VEX statements](/vex/scans/vex-file/) (`--vex-file`, `--vex`, declared `VexSource` documents, `vex apply`) | The document's author, often an upstream vendor | Vulnerabilities in an SBOM | "VEX not affected" or "VEX fixed" |
-| [Ignore rules](/vex/suppression/ignore-rules/) (`vulnetix ignore`) and [nosec comments](/vex/suppression/nosec-and-test-code/) | Your team | Findings of every scanner | "suppressed by ignore rules" or "by nosec comments" |
+| [Ignore rules](/vex/suppression/ignore-rules/) (`vulnesis ignore`) and [nosec comments](/vex/suppression/nosec-and-test-code/) | Your team | Findings of every scanner | "suppressed by ignore rules" or "by nosec comments" |
 
 ## Formats
 
@@ -44,11 +44,11 @@ To state one of these CycloneDX states on a finding in an SBOM the CLI writes, s
 
 | Command | Does |
 |---|---|
-| [`vulnetix vex apply`](/vex/commands/apply/) | Apply statements to an SBOM and report total, suppressed and effective counts |
-| [`vulnetix vex ls`, `validate`, `merge`](/vex/commands/ls-validate-merge/) | Review, check and combine VEX documents |
+| [`vulnesis vex apply`](/vex/commands/apply/) | Apply statements to an SBOM and report total, suppressed and effective counts |
+| [`vulnesis vex ls`, `validate`, `merge`](/vex/commands/ls-validate-merge/) | Review, check and combine VEX documents |
 | [`--vex-file` and `--vex`](/vex/scans/vex-file/) on `scan`, `sca`, `sast`, `secrets`, `containers`, `iac` | Apply VEX from files, directories and https URLs before the quality gates. `--vex` needs CLI v4.2.0. An authenticated scan also applies the Resolve Platform's statements (CLI v4.4.0). |
-| [`vulnetix ignore`](/vex/suppression/ignore-rules/) (alias `suppress`) | Add, list, remove and sync ignore rules |
-| `vulnetix vdb vex get`, `vdb vex list` | Read VEX that Vulnesis holds for a CVE. See [VDB API](/vdb-api/). |
+| [`vulnesis ignore`](/vex/suppression/ignore-rules/) (alias `suppress`) | Add, list, remove and sync ignore rules |
+| `vulnesis vdb vex get`, `vdb vex list` | Read VEX that Vulnesis holds for a CVE. See [VDB API](/vdb-api/). |
 
 To apply a vendor's VEX document to a scan and check it step by step, follow the [VEX quickstart](/vex/get-started/quickstart/). Every VEX file the CLI writes under `.vulnetix/` is on [VEX the CLI writes](/vex/reference/files-written/).
 
@@ -64,6 +64,6 @@ Validate, list, merge or apply VEX documents in a workflow with the [vex GitHub 
 
 ## Platform IaC
 
-Suppression rules you write are [`Suppression`](/platform-iac/kinds/suppression/) documents. A standing source of VEX, read from a TEA server, an S3 bucket, a git repository or URLs, is a [`VexSource`](/platform-iac/kinds/vex-source/); see [VEX documents as suppression rules](/platform-iac/guides/vex-sources/). Rules from a local `.vulnetix/memory.yaml` and `vulnetix ignore` stay as they are. See the [kind catalogue](/platform-iac/kinds/catalogue/).
+Suppression rules you write are [`Suppression`](/platform-iac/kinds/suppression/) documents. A standing source of VEX, read from a TEA server, an S3 bucket, a git repository or URLs, is a [`VexSource`](/platform-iac/kinds/vex-source/); see [VEX documents as suppression rules](/platform-iac/guides/vex-sources/). Rules from a local `.vulnetix/memory.yaml` and `vulnesis ignore` stay as they are. See the [kind catalogue](/platform-iac/kinds/catalogue/).
 
 When [Drift protection](/platform-iac/guides/drift-protection/) is on, a change made in the Resolve Platform or through a legacy API to a suppression rule that is managed as code (by Terraform or a repository) is refused with HTTP 409 `managed_by_platform_iac`. Change it where it is declared, or ask an owner to turn Drift protection off. Rules written as a side effect of triaging a finding are not blocked.

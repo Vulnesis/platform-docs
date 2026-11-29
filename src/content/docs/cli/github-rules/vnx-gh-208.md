@@ -18,7 +18,7 @@ Every workflow that omits permissions:, including ones added later by contributo
 | Severity | Medium |
 | Confidence | high |
 | CWE | [CWE-250](https://cwe.mitre.org/data/definitions/250.html), [CWE-276](https://cwe.mitre.org/data/definitions/276.html) |
-| Command | `vulnetix gha settings`, `vulnetix gha audit` |
+| Command | `vulnesis gha settings`, `vulnesis gha audit` |
 | Needs | repo, actions policy. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Set Settings → Actions → General → Workflow permissions to "Read repositor
 ## Run only this rule
 
 ```sh
-vulnetix gha settings --rule VNX-GH-208
+vulnesis gha settings --rule VNX-GH-208
 ```
 
 ## Scoring

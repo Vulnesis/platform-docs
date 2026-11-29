@@ -20,7 +20,7 @@ The organisation's Guardian pack, billed through Stripe to the organisation's ow
 | Objects per tenant | one (`metadata.name: default`) |
 | Token and role | An owner, or a service account with the developer role, or an Authentik access token for either. The kind is written in Guardian, which the Vulnesis API vouches to for the caller; a member can read it but not change it. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Terraform resource | [`vulnesis_guardian_subscription`](/platform-iac/terraform/resources/#vulnesis_guardian_subscription), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
-| CLI | Not yet. The latest CLI, v4.10.2, embeds `config-schemas` v1.15.0, which has no `GuardianSubscription`, so `vulnetix config` refuses the document as an unknown kind before sending it. Use the config API, or Terraform where the kind has a resource, until a CLI release embeds it. |
+| CLI | Not yet. The latest CLI, v4.10.2, embeds `config-schemas` v1.15.0, which has no `GuardianSubscription`, so `vulnesis config` refuses the document as an unknown kind before sending it. Use the config API, or Terraform where the kind has a resource, until a CLI release embeds it. |
 | Pinned schema | [`v1.21.0/GuardianSubscription.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.21.0/GuardianSubscription.schema.json) |
 | Newest schema | [`latest/GuardianSubscription.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/GuardianSubscription.schema.json) |
 | First released in | [`v1.21.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.21.0) |
@@ -60,7 +60,7 @@ Every field that has a schema default, set to that default: [`terraform/guardian
 ```bash
 export VULNESIS_ORG_ID=...    # the organization UUID
 export VULNESIS_API_KEY=...   # the ApiKey of a developer or owner service account
-vulnetix config apply -f - --manager gitops:acme/platform --auto-approve <<'EOF'
+vulnesis config apply -f - --manager gitops:acme/platform --auto-approve <<'EOF'
 # yaml-language-server: $schema=https://github.com/Vulnesis/config-schemas/releases/latest/download/GuardianSubscription.schema.json
 apiVersion: vulnetix.com/v1
 kind: GuardianSubscription
@@ -116,7 +116,7 @@ Every field that has a schema default, set to that default: [`terraform/guardian
 ```bash
 export VULNESIS_ORG_ID=...    # the organization UUID
 export VULNESIS_API_KEY=...   # the ApiKey of a developer or owner service account
-vulnetix config apply -f - --manager gitops:acme/platform --auto-approve <<'EOF'
+vulnesis config apply -f - --manager gitops:acme/platform --auto-approve <<'EOF'
 # yaml-language-server: $schema=https://github.com/Vulnesis/config-schemas/releases/latest/download/GuardianSubscription.schema.json
 # A pack with a promotion code. The spend cap says what the organisation accepts
 # being billed each month after the discount; above it the apply is refused.
@@ -153,7 +153,7 @@ Paths use dots for nesting and `[]` for the items of a list. **Required** means 
 
 ## Applying this kind
 
-- **Command.** Not yet. The latest CLI, v4.10.2, embeds `config-schemas` v1.15.0, which has no `GuardianSubscription`, so `vulnetix config` refuses the document as an unknown kind before sending it. Use the config API, or Terraform where the kind has a resource, until a CLI release embeds it. Plan first with [`vulnetix config plan`](/platform-iac/cli/plan/): it shows each object as create, update, delete or no change, with a `planHash` that apply then holds to. Apply writes in one transaction, except for the second phase below.
+- **Command.** Not yet. The latest CLI, v4.10.2, embeds `config-schemas` v1.15.0, which has no `GuardianSubscription`, so `vulnesis config` refuses the document as an unknown kind before sending it. Use the config API, or Terraform where the kind has a resource, until a CLI release embeds it. Plan first with [`vulnesis config plan`](/platform-iac/cli/plan/): it shows each object as create, update, delete or no change, with a `planHash` that apply then holds to. Apply writes in one transaction, except for the second phase below.
 - **Manager.** Each object records the manager that applied it (`terraform`, `console` or `gitops:<repo>`). `--prune` deletes only objects its own manager owns. See [The manager](/platform-iac/cli/plan/#the-manager) and the [config engine](/platform-iac/reference/engine/).
 - **Second phase.** This kind is not written inside the apply transaction. The other kinds apply and commit first, then each GuardianSubscription is written on its own, in Guardian. One that fails reports `status.phase: Failed` and a `message`, and nothing is recorded for it. The others stay applied and the apply answers 207. Plan again to see what is left. A single `PUT` from the Terraform provider answers 502 `external_failed` instead.
 - **Status.** Applied, Unchanged or Deleted, with no other status fields. The phases the engine reports are explained under [status phases](/platform-iac/reference/engine/#status-phases).

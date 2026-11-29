@@ -10,18 +10,18 @@ updated: 03 Nov 2026
 ## First checks
 
 ```bash
-vulnetix auth status
+vulnesis auth status
 AUTH=$(printf '%s:%s' "$VULNESIS_ORG_ID" "$VULNESIS_API_KEY" | base64 -w0)
 curl -s -o /dev/null -D - -H "Authorization: Basic $AUTH" https://packages.vulnes.is/npm/lodash
 ```
 
-`vulnetix auth status` lists the package managers that point at `packages.vulnes.is` and the file that matched. The `curl` shows the status and every `X-Vulnetix-Firewall-*` header for one request; swap the path for the ecosystem you are debugging.
+`vulnesis auth status` lists the package managers that point at `packages.vulnes.is` and the file that matched. The `curl` shows the status and every `X-Vulnetix-Firewall-*` header for one request; swap the path for the ecosystem you are debugging.
 
 ## By status
 
 | Status | Likely cause | Fix |
 |---|---|---|
-| `401` | The tool is not sending credentials, or they are wrong. | Re-run `vulnetix package-firewall <ecosystem>`. Check the tool reads the file the CLI wrote (table below). Check `~/.netrc` is mode `600`. |
+| `401` | The tool is not sending credentials, or they are wrong. | Re-run `vulnesis package-firewall <ecosystem>`. Check the tool reads the file the CLI wrote (table below). Check `~/.netrc` is mode `600`. |
 | `402` | The ecosystem needs the Package Firewall add-on. | See the plan column on the [overview](/package-firewall/#ecosystems), then add it under [Billing](https://www.vulnes.is/resolve/billing#addons). |
 | `403` | Deny list, or `allowlist_only` with no entry. | Read `X-Vulnetix-Firewall-Reason`. Ask for an allow entry or a deny removal. |
 | `404` on everything | The mirror URL is missing a path (Debian), or the path is not one the adapter knows. | See [Mirrors](/package-firewall/operations/mirrors/) and the client page. |
@@ -90,12 +90,12 @@ If your network needs an HTTP proxy to reach `packages.vulnes.is`, configure it 
 
 ## Start over
 
-Every `vulnetix package-firewall <ecosystem>` run is idempotent. To preview or back out:
+Every `vulnesis package-firewall <ecosystem>` run is idempotent. To preview or back out:
 
 ```bash
-vulnetix package-firewall npm --dry-run
-vulnetix package-firewall uninstall npm --dry-run
-vulnetix package-firewall uninstall --purge
+vulnesis package-firewall npm --dry-run
+vulnesis package-firewall uninstall npm --dry-run
+vulnesis package-firewall uninstall --purge
 ```
 
 See [Uninstall](/package-firewall/reference/uninstall/).

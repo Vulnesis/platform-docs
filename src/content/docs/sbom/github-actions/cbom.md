@@ -8,25 +8,25 @@ checked: [cli@v4.24.2]
 updated: 04 Nov 2026
 ---
 
-Installs the CLI and runs [`vulnetix cbom`](/sbom/cbom/overview/), which writes a CycloneDX cryptography bill of materials to `.vulnetix/cbom.cdx.json`.
+Installs the CLI and runs [`vulnesis cbom`](/sbom/cbom/overview/), which writes a CycloneDX cryptography bill of materials to `.vulnetix/cbom.cdx.json`.
 
 ```yaml
 steps:
   - uses: actions/checkout@v5
-  - uses: Vulnesis/cli/cbom@v4
+  - uses: Vulnesis/cli/cbom@v0.0.1
     with:
       org-id: ${{ secrets.VULNESIS_ORG_ID }}
       api-key: ${{ secrets.VULNESIS_API_KEY }}
 ```
 
-Runs `vulnetix cbom --path <path> [--sign]` with the identity inputs below. Credentials are optional: without `org-id` and a credential the CLI runs in community mode. They reach the CLI only as environment variables; see [Credentials](/cli/ci-cd/github-actions/#credentials).
+Runs `vulnesis cbom --path <path> [--sign]` with the identity inputs below. Credentials are optional: without `org-id` and a credential the CLI runs in community mode. They reach the CLI only as environment variables; see [Credentials](/cli/ci-cd/github-actions/#credentials).
 
 ## Inputs
 
 | Input | Description | Default |
 |---|---|---|
 | `version` | Release of the Vulnesis CLI to install. Empty installs the release this action ref was cut from, which is what a lock file or a SHA pin expects. An exact tag (v4.0.0), a major channel (v4) or latest float instead | - |
-| `binary-path` | Path to an already-built vulnetix binary to use instead of downloading a release | - |
+| `binary-path` | Path to an already-built vulnesis binary to use instead of downloading a release | - |
 | `verify-provenance` | Verify the downloaded CLI against the signed SLSA provenance of its release with cosign, which this action installs: true or false. Every v4 release is signed; set false to install a v3 release that has no provenance.sigstore.json. The SHA-256 checksum is checked either way | `true` |
 | `org-id` | Vulnesis organization ID (UUID), used with api-key. Optional: without credentials the CLI runs in community mode | - |
 | `api-key` | Vulnesis API key. Passed to the CLI as VULNESIS_API_KEY, never on the command line | - |
@@ -86,7 +86,7 @@ jobs:
       attestations: write
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/cbom@v4
+      - uses: Vulnesis/cli/cbom@v0.0.1
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -106,7 +106,7 @@ jobs:
 The built-in `artifact-name` and `attest` inputs are the short form. To control those steps yourself, use the outputs. The action's last step fails the job with the command's exit code, so later steps need `if: ${{ !cancelled() }}`; the example turns the failure off and re-raises it at the end.
 
 ```yaml
-      - uses: Vulnesis/cli/cbom@v4
+      - uses: Vulnesis/cli/cbom@v0.0.1
         id: vulnetix
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}

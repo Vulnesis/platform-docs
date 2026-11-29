@@ -1,7 +1,7 @@
 ---
 title: Output and exit codes
 nav: Output
-description: The --output targets, the files vulnetix secrets writes, what each upload carries, and the exit codes.
+description: The --output targets, the files vulnesis secrets writes, what each upload carries, and the exit codes.
 order: 3
 sources: [cli/cmd/scan.go, cli/cmd/sarif_persist.go, cli/internal/sast/sarif.go, cli/internal/sast/rules/lib_secrets.rego, cli/cmd/exit_codes.go, cli/pkg/vdb/api_cli.go]
 checked: [cli@2449840]
@@ -19,11 +19,11 @@ updated: 02 Nov 2026
 | `*.sarif`, `*.sarif.json` | SARIF 2.1.0 file |
 | `*.report.json` | JSON report file |
 
-No SBOM is produced: `vulnetix secrets` runs no dependency analysis.
+No SBOM is produced: `vulnesis secrets` runs no dependency analysis.
 
 ```bash
-vulnetix secrets -o json-sarif > secrets.sarif
-vulnetix secrets -o secrets.sarif -o secrets.report.json
+vulnesis secrets -o json-sarif > secrets.sarif
+vulnesis secrets -o secrets.sarif -o secrets.report.json
 ```
 
 ## Files written
@@ -36,7 +36,7 @@ vulnetix secrets -o secrets.sarif -o secrets.report.json
 `--explain` runs write neither.
 
 > [!CAREFUL] secrets, sast and iac share one SARIF path
-> `vulnetix sast`, `vulnetix secrets` and `vulnetix iac` all write `.vulnetix/sast.sarif`, so each run replaces the previous one's. In CI, pass `-o secrets.sarif` to keep a copy under its own name.
+> `vulnesis sast`, `vulnesis secrets` and `vulnesis iac` all write `.vulnetix/sast.sarif`, so each run replaces the previous one's. In CI, pass `-o secrets.sarif` to keep a copy under its own name.
 
 ## SARIF levels
 

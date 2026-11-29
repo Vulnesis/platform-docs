@@ -43,10 +43,10 @@ Start here when a run does not start, sits waiting, or fails. The API refuses a 
 
 | Message | Cause | Fix |
 |---|---|---|
-| `the Vulnesis CLI is logged in with an API token, which the website does not accept for remote control` | Remote control needs a browser login | Run `vulnetix auth login` without `--token`, and unset `VULNESIS_API_TOKEN`. See [CLI authentication troubleshooting](/cli/authentication/troubleshooting/). |
+| `the Vulnesis CLI is logged in with an API token, which the website does not accept for remote control` | Remote control needs a browser login | Run `vulnesis auth login` without `--token`, and unset `VULNESIS_API_TOKEN`. See [CLI authentication troubleshooting](/cli/authentication/troubleshooting/). |
 | `session sync is off, so the website cannot see or start sessions` | `sync.enabled` is off | Run `/sync on` in Belai, or set `"sync": {"enabled": true}` in `~/.vulnetix/belai/settings.json` |
 | `no directory to offer: nothing is trusted yet and no --dir was given` | No trusted project and no `--dir` | Run `belai rc --dir <path>`, or open `belai` in the project once and trust it |
 
 ## Still stuck
 
-Note the run's display key (such as `run_3f9a2c1e`) and its failure reason from the run page, and download its evidence zip if it has one. For a host, collect the output of `belai rc --status`, the check lines `belai rc` printed, and `~/.vulnetix/belai/rc/rc.log` if it runs with `--detach`. For a sign-in problem, add `vulnetix auth status` and `vulnetix version`.
+Note the run's display key (such as `run_3f9a2c1e`) and its failure reason from the run page, and download its evidence zip if it has one. For a host, collect the output of `belai rc --status`, the check lines `belai rc` printed, and `~/.vulnetix/belai/rc/rc.log` if it runs with `--detach`. For a sign-in problem, add `vulnesis auth status` and `vulnesis version`.

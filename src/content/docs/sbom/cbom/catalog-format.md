@@ -10,8 +10,8 @@ updated: 02 Nov 2026
 All CBOM detection is driven by a declarative catalog so it can be maintained over time without code changes. The builtin catalog is embedded in the binary (`internal/cbom/catalog/*.json`). You can extend or replace it at runtime:
 
 ```bash
-vulnetix cbom --catalog ./my-algos.json          # merge over the builtin (override by id)
-vulnetix cbom --catalog ./only.json --no-builtin-catalog   # replace entirely
+vulnesis cbom --catalog ./my-algos.json          # merge over the builtin (override by id)
+vulnesis cbom --catalog ./only.json --no-builtin-catalog   # replace entirely
 ```
 
 A catalog file is JSON with any of three top-level keys: `algorithms`, `libraries`, `call_extractors`.

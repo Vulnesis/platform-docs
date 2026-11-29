@@ -40,9 +40,9 @@ steps:
       echo "##vso[task.prependpath]$HOME/.local/bin"
     displayName: Install Vulnesis CLI
   - bash: |
-      vulnetix auth verify
+      vulnesis auth verify
       mkdir -p "$(Build.ArtifactStagingDirectory)/vulnetix"
-      vulnetix scan --fail-on high \
+      vulnesis scan --fail-on high \
         -o "$(Build.ArtifactStagingDirectory)/vulnetix/sbom.cdx.json" \
         -o "$(Build.ArtifactStagingDirectory)/vulnetix/results.sarif"
     displayName: Vulnesis scan
@@ -58,12 +58,12 @@ steps:
 
 An artifact named `CodeAnalysisLogs` holding `.sarif` files is what the Microsoft Security DevOps **SARIF SAST Scans Tab** extension reads, if you have it installed.
 
-On Windows agents (`vmImage: windows-latest`) the `bash` step runs Git Bash. The install script there saves the Windows binary as `vulnetix`, without `.exe`, which Git Bash runs but PowerShell and cmd do not; for those, download `vulnetix-windows-amd64.exe` from the release (see [Install](/cli/get-started/install/#release-assets)).
+On Windows agents (`vmImage: windows-latest`) the `bash` step runs Git Bash. The install script there saves the Windows binary as `vulnesis`, without `.exe`, which Git Bash runs but PowerShell and cmd do not; for those, download `vulnesis-windows-amd64.exe` from the release (see [Install](/cli/get-started/install/#release-assets)).
 
 ## Soft failure
 
 ```yaml
-  - bash: vulnetix scan --fail-on high
+  - bash: vulnesis scan --fail-on high
     displayName: Vulnesis gate (report only)
     continueOnError: true
     env:

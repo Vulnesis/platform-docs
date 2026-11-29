@@ -18,7 +18,7 @@ Three credentials are involved and each goes to a different place. Most `401`s c
 |---|---|---|---|
 | Vulnesis API key | Your application or agent | The gateway | `VULNESIS_API_KEY` by convention |
 | Provider key (OpenAI, Anthropic, ...) | The gateway | The provider | Stored once, encrypted. See [Provider keys](/ai-firewall/get-started/provider-keys/). |
-| CLI login | You, at a terminal | The Vulnesis API, to manage policy | `vulnetix auth login` or `VULNESIS_API_KEY` with `VULNESIS_ORG_ID` |
+| CLI login | You, at a terminal | The Vulnesis API, to manage policy | `vulnesis auth login` or `VULNESIS_API_KEY` with `VULNESIS_ORG_ID` |
 
 ## The Vulnesis API key
 

@@ -43,7 +43,7 @@ password YOUR_API_KEY
 
 ## Where the CLI gets credentials
 
-`vulnetix package-firewall <ecosystem>` resolves credentials in this order:
+`vulnesis package-firewall <ecosystem>` resolves credentials in this order:
 
 1. `VULNESIS_API_KEY` and `VULNESIS_ORG_ID` in the environment.
 2. `VVD_ORG` and `VVD_SECRET` (SigV4). The CLI exchanges them for a derived API key.
@@ -51,7 +51,7 @@ password YOUR_API_KEY
 4. `~/.vulnetix/credentials.json`.
 5. The `machine packages.vulnes.is` entry in `~/.netrc`.
 
-A direct API key is checked against the VDB API before anything is written. If none is found the command exits 1 with `authentication required` and asks you to run `vulnetix auth login`.
+A direct API key is checked against the VDB API before anything is written. If none is found the command exits 1 with `authentication required` and asks you to run `vulnesis auth login`.
 
 ## What the CLI writes
 
@@ -69,7 +69,7 @@ It then writes the ecosystem's own config. Most package managers do not read net
 |---|---|
 | Go (`GOAUTH=netrc`), pkgsite-cli, Conda (`requests`) | npm, Yarn Berry, pip, uv, Cargo, RubyGems, Bundler, Hex, pub, Maven, NuGet, Composer, Conan, CRAN, Helm, Homebrew, paru, yay, pacman |
 
-`--proxy-url` changes the host the credentials are written for. `vulnetix auth status` lists which package managers currently point at the firewall and the file that matched.
+`--proxy-url` changes the host the credentials are written for. `vulnesis auth status` lists which package managers currently point at the firewall and the file that matched.
 
 > [!CAREFUL] One credential, many files
-> The netrc entry is shared by every ecosystem, and several configs embed the key in a URL. After you rotate the API key, re-run `vulnetix package-firewall <ecosystem>` for each ecosystem you use. Each command is idempotent and rewrites its files in place.
+> The netrc entry is shared by every ecosystem, and several configs embed the key in a URL. After you rotate the API key, re-run `vulnesis package-firewall <ecosystem>` for each ecosystem you use. Each command is idempotent and rewrites its files in place.

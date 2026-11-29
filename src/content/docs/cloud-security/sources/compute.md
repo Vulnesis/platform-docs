@@ -21,7 +21,7 @@ The compute source (`compute`) reads what the account already records about its 
 | IAM, S3, CloudTrail, Config, EC2 | CIS AWS Foundations 3.0.0 controls the API can answer | `CIS-AWS-1.4`, `1.5`, `1.8`, `1.9`, `1.16`, `2.1.4`, `2.2.1`, `3.1`, `3.2`, `3.3`, `3.5`, `3.7`, `5.2`, `5.3`, `5.4`, `5.6` |
 | CloudFormation | Each stack's original template | `CFN-SG-1`, `CFN-S3-1`, `CFN-EBS-1`, `CFN-RDS-1`, `CFN-RDS-2`, `CFN-EC2-1`, `CFN-IAM-1` |
 
-The OS package purls are the ones `vulnetix sbom --include-system` emits on the same host, so a package seen by SSM and by the CLI is one component. Matching is against the distro's release rather than the upstream version, because Amazon Linux and RHEL backport fixes without changing the upstream number.
+The OS package purls are the ones `vulnesis sbom --include-system` emits on the same host, so a package seen by SSM and by the CLI is one component. Matching is against the distro's release rather than the upstream version, because Amazon Linux and RHEL backport fixes without changing the upstream number.
 
 A template check judges only literal values. A property set by `!Ref`, `!If` or a parameter is unknown, never a failure. Controls that need the IAM credential report are not attempted, because generating the report is a write.
 

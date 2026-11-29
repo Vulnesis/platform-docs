@@ -12,7 +12,7 @@ With `--forward siem`, the sensor sends every DNS lookup the DNS guard answers a
 
 ```bash
 export VULNESIS_SIEM_TOKEN=gdn_...
-vulnetix-sensor --mode guard \
+vulnesis-sensor --mode guard \
   --feed https://vulnes.is/feeds/<org-uuid>/<feed-uuid> \
   --dns-listen 127.0.0.1:53 --egress-listen 127.0.0.1:3128 \
   --forward siem

@@ -8,7 +8,7 @@ checked: [vdb-site@df5eba5, website@00c3dfa]
 updated: 28 Oct 2026
 ---
 
-The factory checks the GitHub side of every repository it manages: the workflows, the actions and container images they run, and the repository's and organisation's settings. It does this as GitHub tells it about changes, not on a scan schedule you have to remember, and it uses the same rules as `vulnetix gha audit`, so a finding from the CLI and one from the factory agree.
+The factory checks the GitHub side of every repository it manages: the workflows, the actions and container images they run, and the repository's and organisation's settings. It does this as GitHub tells it about changes, not on a scan schedule you have to remember, and it uses the same rules as `vulnesis gha audit`, so a finding from the CLI and one from the factory agree.
 
 ## What is checked
 

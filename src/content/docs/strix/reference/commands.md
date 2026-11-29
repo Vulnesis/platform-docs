@@ -1,20 +1,20 @@
 ---
 title: CLI commands
-description: Every flag of vulnetix agent hook, install, hosts and capabilities, and of vulnetix skills install, check, update, uninstall and prune.
+description: Every flag of vulnesis agent hook, install, hosts and capabilities, and of vulnesis skills install, check, update, uninstall and prune.
 order: 2
 sources: [cli/cmd/agent.go, cli/cmd/skills.go, cli/cmd/skills_prune.go, cli/internal/agent/install.go, cli/internal/agent/capabilities.go]
 checked: [cli@4c8c3b7]
 updated: 02 Nov 2026
 ---
 
-## vulnetix agent
+## vulnesis agent
 
 | Command | Does |
 |---|---|
-| `vulnetix agent hook` | Answers one host hook: payload on stdin, response on stdout. Always exits `0`. |
-| `vulnetix agent install` | Writes the hook entry into each detected host's config |
-| `vulnetix agent hosts` | Prints the support matrix the installer acts on |
-| `vulnetix agent capabilities` | Writes `.vulnetix/capabilities.yaml` |
+| `vulnesis agent hook` | Answers one host hook: payload on stdin, response on stdout. Always exits `0`. |
+| `vulnesis agent install` | Writes the hook entry into each detected host's config |
+| `vulnesis agent hosts` | Prints the support matrix the installer acts on |
+| `vulnesis agent capabilities` | Writes `.vulnetix/capabilities.yaml` |
 
 | Command | Flag | Default | Meaning |
 |---|---|---|---|
@@ -27,7 +27,7 @@ updated: 02 Nov 2026
 | `capabilities` | `--root <dir>` | working directory | Repository to detect |
 | `capabilities` | `--force` | off | Re-detect even if the file is under 24 hours old |
 
-`vulnetix agent hosts` columns: `ID`, `NAME`, `INSTALLED`, `SKILLS`, `HOOKS`, `MCP`. With `-o json` it prints the host table itself (id, name, skills directories, hook dialect and file, MCP, detection paths).
+`vulnesis agent hosts` columns: `ID`, `NAME`, `INSTALLED`, `SKILLS`, `HOOKS`, `MCP`. With `-o json` it prints the host table itself (id, name, skills directories, hook dialect and file, MCP, detection paths).
 
 `install` output, per host:
 
@@ -40,7 +40,7 @@ Claude Code
 
 `hooks` reads `would configure <file>` with `--dry-run`, `already configured` when nothing changed, or a `note` line when the host's hooks are not verified. With no agents detected it says so and suggests `--agent`.
 
-## vulnetix skills
+## vulnesis skills
 
 | Command | Flags | Does |
 |---|---|---|

@@ -1,7 +1,7 @@
 ---
 title: Lockfiles, ranges and installed packages
 nav: Resolution
-description: How vulnetix sca turns declared ranges into exact versions, the build-or-lock rule, JavaScript workspaces, and what happens to a manifest it cannot resolve.
+description: How vulnesis sca turns declared ranges into exact versions, the build-or-lock rule, JavaScript workspaces, and what happens to a manifest it cannot resolve.
 order: 2
 sources: [cli/internal/scan/gate.go, cli/internal/scan/npm_installed.go, cli/internal/scan/npm_workspace.go, cli/internal/scan/pip_installed.go, cli/cmd/scan.go]
 checked: [cli@4c8c3b7]
@@ -26,7 +26,7 @@ The rule applies to npm `package.json` and to Python `requirements.txt`, `requir
 Sibling lock names: `package-lock.json`, `npm-shrinkwrap.json`, `yarn.lock`, `pnpm-lock.yaml`, `bun.lock` for npm; `uv.lock`, `poetry.lock`, `Pipfile.lock`, `pylock.toml` for Python.
 
 > [!CAREFUL] A skipped manifest is not a clean manifest
-> A manifest dropped by this rule contributes no packages, so it cannot fail a gate. The SAST rules VNX-NODE-001, VNX-PHP-001 and VNX-RUBY-001 report a missing lockfile as a finding when SAST runs (`vulnetix scan`). In CI, commit the lockfile or install dependencies before `vulnetix sca`.
+> A manifest dropped by this rule contributes no packages, so it cannot fail a gate. The SAST rules VNX-NODE-001, VNX-PHP-001 and VNX-RUBY-001 report a missing lockfile as a finding when SAST runs (`vulnesis scan`). In CI, commit the lockfile or install dependencies before `vulnesis sca`.
 
 For Python without a project virtualenv, the global and user `site-packages` are used only to check that the declared packages are installed. They are never added to the SBOM as project dependencies.
 

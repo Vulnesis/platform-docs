@@ -71,7 +71,7 @@ curl -s -X PUT "$BASE/artifact/$ARTIFACT/format/0/content" -H "$AUTH" \
 
 ## Idempotency
 
-Every create accepts an `Idempotency-Key` header. A retry with the same key and the same body returns the first result. The same key with a different body is rejected with `409 VERSION_CONFLICT`, because that is a client bug rather than a retry. `vulnetix tea` sends a key derived from each object's identity.
+Every create accepts an `Idempotency-Key` header. A retry with the same key and the same body returns the first result. The same key with a different body is rejected with `409 VERSION_CONFLICT`, because that is a client bug rather than a retry. `vulnesis tea` sends a key derived from each object's identity.
 
 ## Limits
 

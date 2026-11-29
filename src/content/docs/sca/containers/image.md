@@ -1,5 +1,5 @@
 ---
-title: vulnetix image
+title: vulnesis image
 description: Inventory a container image layer by layer from a registry, local engine or saved archive, and record it so Safe Harbour can compare its base image.
 order: 2
 sources: [cli/cmd/image.go, cli/cmd/image_registry.go, cli/internal/imagesrc/tenantauth.go, vdb-site/docs/scan-registries.md, cli/internal/imagesrc/imagesrc.go, cli/internal/imagesrc/flatten.go]
@@ -8,13 +8,13 @@ updated: 03 Nov 2026
 ---
 
 ```bash
-vulnetix image <reference | archive.tar> [flags]
+vulnesis image <reference | archive.tar> [flags]
 ```
 
 ```bash
-vulnetix image node:20.11.1-alpine3.19
-vulnetix image ghcr.io/acme/api:2026.10.27 --platform linux/arm64
-vulnetix image ./api.tar --output api.cdx.json --no-upload
+vulnesis image node:20.11.1-alpine3.19
+vulnesis image ghcr.io/acme/api:2026.10.27 --platform linux/arm64
+vulnesis image ./api.tar --output api.cdx.json --no-upload
 ```
 
 The command reads one image, inventories its packages layer by layer, and records it. Safe Harbour's container lens (`/resolve/safe-harbour?lens=containers`, formerly Container curation) then compares the base image it was built from with equivalent bases on other registries (Chainguard, Docker Hardened Images, Red Hat UBI, distroless and others) and writes a migration guide.
@@ -41,7 +41,7 @@ Your Docker credentials stay on your machine. Only the inventory is sent.
 
 ## Private registries
 
-When you are signed in, `vulnetix image` first tries the organization's own [registry connection](/organization/integrations/private-registries/) for the registry and repository it is about to read. This is in the CLI release after v4.5.0: v4.5.0 and earlier use your Docker credentials only.
+When you are signed in, `vulnesis image` first tries the organization's own [registry connection](/organization/integrations/private-registries/) for the registry and repository it is about to read. This is in the CLI release after v4.5.0: v4.5.0 and earlier use your Docker credentials only.
 
 It asks Vulnesis for a pull token with `POST /v1/scan-registries/oci-token`, naming the registry and the repository. Vulnesis answers with the registry's own short-lived token for that one repository, which the registry expires within minutes and the CLI refreshes during a long pull. The stored login never reaches your machine.
 
@@ -85,5 +85,5 @@ The image is unpacked into a temporary directory the way a runtime applies layer
 
 ## Related
 
-- [`vulnetix containers`](/sca/containers/containers/) records each Dockerfile's `FROM` and install lines for the migration guide.
-- [`vulnetix cdx`](/sbom/) builds an SBOM of a directory, rootfs or archive.
+- [`vulnesis containers`](/sca/containers/containers/) records each Dockerfile's `FROM` and install lines for the migration guide.
+- [`vulnesis cdx`](/sbom/) builds an SBOM of a directory, rootfs or archive.

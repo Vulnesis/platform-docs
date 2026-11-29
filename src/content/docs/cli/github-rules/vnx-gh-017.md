@@ -18,7 +18,7 @@ Masking only redacts exact matches. Encoded, split or transformed output (base64
 | Severity | Medium |
 | Confidence | medium |
 | CWE | [CWE-532](https://cwe.mitre.org/data/definitions/532.html) |
-| Command | `vulnetix gha workflows`, `vulnetix gha audit` |
+| Command | `vulnesis gha workflows`, `vulnesis gha audit` |
 
 ## Remediation
 
@@ -27,7 +27,7 @@ Never print secrets. Pass them to tools through environment variables or files w
 ## Run only this rule
 
 ```sh
-vulnetix gha workflows --rule VNX-GH-017
+vulnesis gha workflows --rule VNX-GH-017
 ```
 
 ## Scoring

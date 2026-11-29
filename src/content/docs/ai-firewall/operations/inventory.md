@@ -17,7 +17,7 @@ checked: [ai-firewall@339de55, vdb-site@1a06d67, vdb-api@4145f0a, cli@4c8c3b7, w
 updated: 02 Nov 2026
 ---
 
-The inventory lists every tool, MCP server and skill your organisation's agents have sent through the gateway. Coding agents re-send their whole tool list on every turn, so an MCP server a developer wired into a local config yesterday appears here the first time that agent makes a request, whether or not it is in any manifest. A repository scan with `vulnetix aibom` finds what is written down; the inventory finds what ran.
+The inventory lists every tool, MCP server and skill your organisation's agents have sent through the gateway. Coding agents re-send their whole tool list on every turn, so an MCP server a developer wired into a local config yesterday appears here the first time that agent makes a request, whether or not it is in any manifest. A repository scan with `vulnesis aibom` finds what is written down; the inventory finds what ran.
 
 It is recorded for every organisation on every plan, and does not need inference logging. It holds names, MCP server URLs and client names only. No prompt, completion, tool argument or tool result is read to build it.
 
@@ -49,11 +49,11 @@ The [AI Firewall page](https://www.vulnes.is/resolve/ai-firewall) shows the inve
 ## CLI
 
 ```bash
-vulnetix ai-firewall inventory
-vulnetix ai-firewall inventory --kind mcp_server
-vulnetix ai-firewall inventory --client claude-code --search github
-vulnetix ai-firewall inventory -o json
-vulnetix ai-firewall inventory --clear
+vulnesis ai-firewall inventory
+vulnesis ai-firewall inventory --kind mcp_server
+vulnesis ai-firewall inventory --client claude-code --search github
+vulnesis ai-firewall inventory -o json
+vulnesis ai-firewall inventory --clear
 ```
 
 | Flag | Default | Meaning |

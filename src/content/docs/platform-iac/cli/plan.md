@@ -1,5 +1,5 @@
 ---
-title: "vulnetix config plan"
+title: "vulnesis config plan"
 nav: Plan
 description: Show what applying config documents would change, per object, without changing anything, with flags, the manager default, credentials, output and exit codes.
 order: 2
@@ -8,10 +8,10 @@ checked: [cli@d01f1dbe3, vdb-site@b424ae4]
 updated: 02 Nov 2026
 ---
 
-`vulnetix config plan` sends your documents to the config engine and prints what applying them would do. Nothing is changed. Added in CLI v3.155.0. From CLI v4.0.0, with no `-f`, it also reads the well-known files; see [Migrating from v3 to v4](/cli/get-started/migrating-to-v4/).
+`vulnesis config plan` sends your documents to the config engine and prints what applying them would do. Nothing is changed. Added in CLI v3.155.0. From CLI v4.0.0, with no `-f`, it also reads the well-known files; see [Migrating from v3 to v4](/cli/get-started/migrating-to-v4/).
 
 ```sh
-vulnetix config plan [-f <file|dir|->]... [--manager <manager>] [--prune] [-o text|json]
+vulnesis config plan [-f <file|dir|->]... [--manager <manager>] [--prune] [-o text|json]
 ```
 
 | Flag | Type | Default | Meaning |
@@ -26,7 +26,7 @@ The command takes no positional arguments.
 ## What it does
 
 1. Reads the documents. If none are found (for example, `.vulnetix/config/` does not exist), it fails with exit 2 instead of planning nothing, because planning nothing with `--prune` would delete every object the manager owns.
-2. Validates every document offline, exactly as [`vulnetix config validate`](/platform-iac/cli/validate/) does. Any problem is printed on standard error and nothing is sent.
+2. Validates every document offline, exactly as [`vulnesis config validate`](/platform-iac/cli/validate/) does. Any problem is printed on standard error and nothing is sent.
 3. Resolves `valueFrom` secrets on this machine. See [Secrets](#secrets).
 4. Replaces each `file:` field with the file's text as `body`. `DetectionRule`, `AgentProfile` and `LibraryItem` name a text file with `file:` where other documents carry `body:`, and the server never reads a path. The path is read relative to the config root (the directory given with `-f`, else `.vulnetix/config`), then the document's directory. An absolute path, a path that climbs out of the root and a symlink that leaves it are refused, so a document in a pull request cannot make a plan send another file.
 5. Sends `POST /api/site/v1/config/plan` with the documents, the manager, `prune`, and `sourceRef`: `GITHUB_SHA`, or else the checkout's `HEAD` commit.
@@ -41,7 +41,7 @@ Every object applied as code records its manager. Only that manager can change o
 |---|---|
 | `gitops:<owner/repo>` | Documents in a repository, applied by CI or by hand. |
 | `terraform` | The Terraform provider. |
-| `console` | Imperative edits: the Resolve Platform, and the deprecated `vulnetix config set quality-gate` and `set eol-policy`. |
+| `console` | Imperative edits: the Resolve Platform, and the deprecated `vulnesis config set quality-gate` and `set eol-policy`. |
 
 Without `--manager`, the CLI uses `gitops:` plus the repository from `GITHUB_REPOSITORY` (set in GitHub Actions), or else from the first `github.com` remote of the git repository in the current directory. Outside such a repository `--manager` is required (exit 2).
 
@@ -53,11 +53,11 @@ The engine changes tenant policy, so plan, apply and export need an owner, or a 
 
 1. `VULNESIS_API_TOKEN`, as `Authorization: Bearer <token>` (an Authentik access token or a session token);
 2. `VULNESIS_API_KEY` with `VULNESIS_ORG_ID`, as `Authorization: ApiKey <org>:<key>`;
-3. the credential `vulnetix auth login` stored, with its usual header (`Bearer` for a token, `ApiKey` otherwise).
+3. the credential `vulnesis auth login` stored, with its usual header (`Bearer` for a token, `ApiKey` otherwise).
 
 In CI use the ApiKey of a `developer` service account in `VULNESIS_API_KEY` and `VULNESIS_ORG_ID`. A `member` service account gets HTTP 403. A 401 or 403 error names the credential source that was tried. See [credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation).
 
-The engine is reached at `https://www.vulnes.is/api/site/v1`. `VULNESIS_WEB_URL` replaces `https://www.vulnes.is`, as it does for `vulnetix auth login`.
+The engine is reached at `https://www.vulnes.is/api/site/v1`. `VULNESIS_WEB_URL` replaces `https://www.vulnes.is`, as it does for `vulnesis auth login`.
 
 ## Secrets
 
@@ -129,15 +129,15 @@ The warning `metadata_not_stored` means `metadata.labels` and `metadata.annotati
 | `2` | Usage: no documents found, no manager could be detected, `-o` is not `text` or `json`, or no credential at all. |
 | `3` | The plan has blocking conditions. The plan is still printed. |
 
-Code 3 means the plan was blocked. It shares the number with `vulnetix jail`'s indeterminate verdict: in both, the code under test is fine and the pipeline's configuration needs fixing.
+Code 3 means the plan was blocked. It shares the number with `vulnesis jail`'s indeterminate verdict: in both, the code under test is fine and the pipeline's configuration needs fixing.
 
 ## Examples
 
 ```sh
-vulnetix config plan
-vulnetix config plan -f .vulnetix/config/quality-gate.yaml -o json
-vulnetix config plan --manager gitops:acme/platform-config --prune
-VULNESIS_ORG_ID=... VULNESIS_API_KEY=... vulnetix config plan --manager terraform
+vulnesis config plan
+vulnesis config plan -f .vulnetix/config/quality-gate.yaml -o json
+vulnesis config plan --manager gitops:acme/platform-config --prune
+VULNESIS_ORG_ID=... VULNESIS_API_KEY=... vulnesis config plan --manager terraform
 ```
 
-To apply a plan, see [`vulnetix config apply`](/platform-iac/cli/apply/).
+To apply a plan, see [`vulnesis config apply`](/platform-iac/cli/apply/).

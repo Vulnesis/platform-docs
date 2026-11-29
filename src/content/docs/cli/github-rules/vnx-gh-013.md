@@ -18,7 +18,7 @@ With this variable set, any process that prints to stdout, a test, a dependency,
 | Severity | High |
 | Confidence | high |
 | CWE | [CWE-77](https://cwe.mitre.org/data/definitions/77.html) |
-| Command | `vulnetix gha workflows`, `vulnetix gha audit` |
+| Command | `vulnesis gha workflows`, `vulnesis gha audit` |
 
 ## Remediation
 
@@ -27,7 +27,7 @@ Remove ACTIONS_ALLOW_UNSECURE_COMMANDS and write to $GITHUB_ENV / $GITHUB_PATH i
 ## Run only this rule
 
 ```sh
-vulnetix gha workflows --rule VNX-GH-013
+vulnesis gha workflows --rule VNX-GH-013
 ```
 
 ## Scoring

@@ -22,7 +22,7 @@ Dart rejects credentials in `PUB_HOSTED_URL` and cannot send Basic auth. It stor
 ## Automatic setup
 
 ```bash
-vulnetix package-firewall pub
+vulnesis package-firewall pub
 source ~/.config/vulnetix/package-firewall/pub.env
 ```
 

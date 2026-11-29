@@ -18,7 +18,7 @@ SHA-pinned actions only stay safe if something updates them. Security updates op
 | Severity | Low |
 | Confidence | high |
 | CWE | [CWE-1104](https://cwe.mitre.org/data/definitions/1104.html) |
-| Command | `vulnetix gha settings`, `vulnetix gha audit` |
+| Command | `vulnesis gha settings`, `vulnesis gha audit` |
 | Needs | repo, security and analysis. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Enable Dependabot security updates, and add a github-actions ecosystem entry to 
 ## Run only this rule
 
 ```sh
-vulnetix gha settings --rule VNX-GH-213
+vulnesis gha settings --rule VNX-GH-213
 ```
 
 ## Scoring

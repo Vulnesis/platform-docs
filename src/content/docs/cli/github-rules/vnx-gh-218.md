@@ -18,7 +18,7 @@ Commit author fields are free text. Without signature verification a commit can 
 | Severity | Low |
 | Confidence | high |
 | CWE | [CWE-345](https://cwe.mitre.org/data/definitions/345.html) |
-| Command | `vulnetix gha settings`, `vulnetix gha audit` |
+| Command | `vulnesis gha settings`, `vulnesis gha audit` |
 | Needs | repo, branches. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Require signed commits on the default branch.
 ## Run only this rule
 
 ```sh
-vulnetix gha settings --rule VNX-GH-218
+vulnesis gha settings --rule VNX-GH-218
 ```
 
 ## Scoring

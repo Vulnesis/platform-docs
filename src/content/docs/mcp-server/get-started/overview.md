@@ -13,7 +13,7 @@ checked: [mcp-server@1725a04]
 updated: 04 Nov 2026
 ---
 
-The MCP server is for developers and security engineers who work through an AI coding agent and want vulnerability answers in that conversation: is this CVE exploited, is this package safe to install, which version fixes it. Your agent calls it as a tool. For the same data from a script or service, call the [VDB API](/vdb-api/) directly or use `vulnetix vdb` from the [CLI](/cli/). To control what your agents send to model providers, use the [AI Firewall](/ai-firewall/), which is a gateway rather than a data source.
+The MCP server is for developers and security engineers who work through an AI coding agent and want vulnerability answers in that conversation: is this CVE exploited, is this package safe to install, which version fixes it. Your agent calls it as a tool. For the same data from a script or service, call the [VDB API](/vdb-api/) directly or use `vulnesis vdb` from the [CLI](/cli/). To control what your agents send to model providers, use the [AI Firewall](/ai-firewall/), which is a gateway rather than a data source.
 
 The Vulnesis MCP server is a remote MCP endpoint that an AI coding agent calls for vulnerability data. It answers from the Vulnesis VDB, which aggregates CVE.org, NVD, VulnCheck, CISA KEV, GitHub and OSV advisories, EUVD and other sources. There is nothing to install: you add a URL and a header to your client.
 

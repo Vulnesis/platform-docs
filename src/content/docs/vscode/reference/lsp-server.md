@@ -1,7 +1,7 @@
 ---
-title: The vulnetix lsp server
-nav: vulnetix lsp
-description: Flags, version handshake, LSP methods and capabilities, accepted settings and exit codes of vulnetix lsp, and how to run it from Neovim or another LSP client.
+title: The vulnesis lsp server
+nav: vulnesis lsp
+description: Flags, version handshake, LSP methods and capabilities, accepted settings and exit codes of vulnesis lsp, and how to run it from Neovim or another LSP client.
 order: 3
 sources: [cli/cmd/lsp.go, cli/cmd/root.go, cli/internal/lsp/server.go, cli/internal/lsp/settings.go, cli/internal/lsp/protocol/types.go, cli/internal/lsp/protocol/version.go, cli/internal/lsp/protocol/vulnetix.go]
 checked: [cli@4c8c3b7]
@@ -9,7 +9,7 @@ updated: 02 Nov 2026
 status: available
 ---
 
-`vulnetix lsp` runs the Vulnesis CLI as a Language Server Protocol server over stdin and stdout. The VS Code extension starts it for you; any other LSP client can start it the same way.
+`vulnesis lsp` runs the Vulnesis CLI as a Language Server Protocol server over stdin and stdout. The VS Code extension starts it for you; any other LSP client can start it the same way.
 
 Nothing is written to stdout except protocol messages. Logs go to stderr, or to `--log-file`.
 
@@ -28,11 +28,11 @@ The server skips the CLI's update check, so it never polls GitHub.
 ## Handshake
 
 ```sh
-vulnetix lsp --version 2>/dev/null
+vulnesis lsp --version 2>/dev/null
 ```
 
 ```json
-{"protocolVersion":1,"cliVersion":"v3.154.0","commit":"d84e157c4","buildDate":"2026-11-01T21:04:27Z","goVersion":"go1.25.0","platform":"linux/amd64","capabilities":["sast","secrets","iac","containers","sca"],"rulesEmbedded":0}
+{"protocolVersion":1,"cliVersion":"v0.0.1","commit":"d84e157c4","buildDate":"2026-11-01T21:04:27Z","goVersion":"go1.25.0","platform":"linux/amd64","capabilities":["sast","secrets","iac","containers","sca"],"rulesEmbedded":0}
 ```
 
 | Field | Meaning |
@@ -90,7 +90,7 @@ The VS Code extension restarts a crashed server up to three times in three minut
 
 ## Use from Neovim
 
-Neovim 0.10 or later, with `vulnetix` on `PATH`:
+Neovim 0.10 or later, with `vulnesis` on `PATH`:
 
 ```lua
 -- init.lua
@@ -99,7 +99,7 @@ vim.api.nvim_create_autocmd('FileType', {
   callback = function(args)
     vim.lsp.start({
       name = 'vulnetix',
-      cmd = { 'vulnetix', 'lsp', '--no-analytics' },
+      cmd = { 'vulnesis', 'lsp', '--no-analytics' },
       root_dir = vim.fs.root(args.buf, { '.git' }),
       init_options = { sca = { safeHarbourStrategy = 'safest' } },
     })
@@ -107,4 +107,4 @@ vim.api.nvim_create_autocmd('FileType', {
 })
 ```
 
-Any other client needs the same three things: the command `vulnetix lsp`, a workspace root, and file watchers on manifests and `.vulnetix/memory.yaml` if you want changes made outside the editor picked up.
+Any other client needs the same three things: the command `vulnesis lsp`, a workspace root, and file watchers on manifests and `.vulnetix/memory.yaml` if you want changes made outside the editor picked up.

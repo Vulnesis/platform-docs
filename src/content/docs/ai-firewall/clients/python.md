@@ -12,12 +12,12 @@ Two settings change: the base URL and the API key. Everything else in your code 
 The CLI prints the OpenAI, Anthropic, LangChain and LlamaIndex examples with your UUID and an allowed model filled in:
 
 ```bash
-vulnetix ai-firewall snippet --lang python --sdk openai --provider openai
-vulnetix ai-firewall snippet --lang python --sdk anthropic
-vulnetix ai-firewall snippet --lang python --sdk langchain --output-file llm.py
+vulnesis ai-firewall snippet --lang python --sdk openai --provider openai
+vulnesis ai-firewall snippet --lang python --sdk anthropic
+vulnesis ai-firewall snippet --lang python --sdk langchain --output-file llm.py
 ```
 
-`openai-python` 1.x reads `OPENAI_BASE_URL`, and `langchain-openai` and LlamaIndex read `OPENAI_API_BASE`, so `vulnetix ai-firewall install shell` alone routes them. Setting the base URL in code, as below, keeps the routing explicit.
+`openai-python` 1.x reads `OPENAI_BASE_URL`, and `langchain-openai` and LlamaIndex read `OPENAI_API_BASE`, so `vulnesis ai-firewall install shell` alone routes them. Setting the base URL in code, as below, keeps the routing explicit.
 
 ## OpenAI SDK
 

@@ -19,7 +19,7 @@ Three methods, applied in this order before the report, SARIF, upload and gates:
 ## Exclude paths
 
 ```bash
-vulnetix iac --exclude '.terraform/**' --exclude 'examples/**'
+vulnesis iac --exclude '.terraform/**' --exclude 'examples/**'
 ```
 
 `--exclude` is a repeatable glob relative to the scan root. Paths your `.gitignore` matches are skipped unless you pass `--iac-include-ignored`. Provider and module downloads under `.terraform/` are usually gitignored already.
@@ -55,7 +55,7 @@ Each suppressed finding is recorded in `.vulnetix/memory.yaml` and, when authent
 ## Ignore rules
 
 ```bash
-vulnetix ignore add --category iac --rule VNX-TF-001 --file infra/site/bucket.tf \
+vulnesis ignore add --category iac --rule VNX-TF-001 --file infra/site/bucket.tf \
   --type risk_accepted --reason "public static website bucket"
 ```
 
@@ -68,7 +68,7 @@ vulnetix ignore add --category iac --rule VNX-TF-001 --file infra/site/bucket.tf
 | `--reason` | Free text. |
 | `--expires-in` | Days until it stops applying; `0` is never. |
 
-At least one of `--rule`, `--finding`, `--value` or `--file` is required. The rule is written to `.vulnetix/memory.yaml` and, when authenticated, saved to your organisation with the repository and branch. `vulnetix ignore list`, `vulnetix ignore remove` and `vulnetix ignore sync` manage them.
+At least one of `--rule`, `--finding`, `--value` or `--file` is required. The rule is written to `.vulnetix/memory.yaml` and, when authenticated, saved to your organisation with the repository and branch. `vulnesis ignore list`, `vulnesis ignore remove` and `vulnesis ignore sync` manage them.
 
 > [!CAREFUL] Line numbers do not narrow IaC rules
 > The matcher is given no line for IaC findings, so `--line` and `--line-range` are not applied. A rule with `--file` covers the whole file. To accept one resource, use a `nosec` comment on its line.

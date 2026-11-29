@@ -18,7 +18,7 @@ Credentials written into the workflow file are visible to anyone who can read th
 | Severity | High |
 | Confidence | high |
 | CWE | [CWE-798](https://cwe.mitre.org/data/definitions/798.html) |
-| Command | `vulnetix gha workflows`, `vulnetix gha audit` |
+| Command | `vulnesis gha workflows`, `vulnesis gha audit` |
 
 ## Remediation
 
@@ -27,7 +27,7 @@ Store the password as an Actions secret and reference it as ${{ secrets.NAME }}.
 ## Run only this rule
 
 ```sh
-vulnetix gha workflows --rule VNX-GH-012
+vulnesis gha workflows --rule VNX-GH-012
 ```
 
 ## Scoring

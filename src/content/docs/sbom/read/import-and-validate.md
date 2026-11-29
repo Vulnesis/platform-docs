@@ -1,14 +1,14 @@
 ---
 title: Import and validate SBOMs
 nav: Import and validate
-description: Read CycloneDX, SPDX and in-toto wrapped SBOMs with vulnetix bom import, convert them to CycloneDX, and score field completeness with vulnetix bom validate.
+description: Read CycloneDX, SPDX and in-toto wrapped SBOMs with vulnesis bom import, convert them to CycloneDX, and score field completeness with vulnesis bom validate.
 order: 1
 sources: [cli/cmd/bom.go, cli/internal/bom/read.go, cli/internal/bom/spdx_read.go, cli/internal/bom/quality.go]
 checked: [cli@4c8c3b71c]
 updated: 02 Nov 2026
 ---
 
-`vulnetix bom` reads SBOM documents, including ones produced by Syft, Trivy, cdxgen or BuildKit. Every subcommand goes through the same loader, so a format accepted by `bom import` is accepted by `bom diff`, `bom merge`, `bom tree`, `bom enrich`, the corpus queries and `vex apply --bom`.
+`vulnesis bom` reads SBOM documents, including ones produced by Syft, Trivy, cdxgen or BuildKit. Every subcommand goes through the same loader, so a format accepted by `bom import` is accepted by `bom diff`, `bom merge`, `bom tree`, `bom enrich`, the corpus queries and `vex apply --bom`.
 
 ## Formats read
 
@@ -37,14 +37,14 @@ When SPDX is converted, its creators become CycloneDX `tools` and `authors` entr
 ## bom import
 
 ```bash
-vulnetix bom import <file|-> [flags]
+vulnesis bom import <file|-> [flags]
 ```
 
 ```bash
-vulnetix bom import sbom.spdx.json
-vulnetix bom import sbom.spdx.json --out sbom.cdx.json
-syft . -o spdx-json | vulnetix bom import - --out sbom.cdx.json
-vulnetix bom import image.att.intoto.jsonl --verify-attestation
+vulnesis bom import sbom.spdx.json
+vulnesis bom import sbom.spdx.json --out sbom.cdx.json
+syft . -o spdx-json | vulnesis bom import - --out sbom.cdx.json
+vulnesis bom import image.att.intoto.jsonl --verify-attestation
 ```
 
 | Flag | Default | Description |
@@ -63,12 +63,12 @@ Pass `-` to read from stdin.
 ## bom validate
 
 ```bash
-vulnetix bom validate <file> [flags]
+vulnesis bom validate <file> [flags]
 ```
 
 ```bash
-vulnetix bom validate sbom.cdx.json
-vulnetix bom validate sbom.spdx.json --min-score 70 -o json
+vulnesis bom validate sbom.cdx.json
+vulnesis bom validate sbom.spdx.json --min-score 70 -o json
 ```
 
 | Flag | Default | Description |

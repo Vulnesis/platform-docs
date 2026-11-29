@@ -10,7 +10,7 @@ updated: 02 Nov 2026
 
 ## Pretty output
 
-`vulnetix vdb vuln <id>` prints a block below the vulnerability detail:
+`vulnesis vdb vuln <id>` prints a block below the vulnerability detail:
 
 ```text
 Reachability: 2 direct, 1 transitive (1 queries)

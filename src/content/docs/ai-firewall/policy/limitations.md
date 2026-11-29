@@ -21,7 +21,7 @@ updated: 02 Nov 2026
 | Responses | An injected model's output, PII the model produces, and exfiltration through output all pass. There is no output filtering. |
 | Tool call arguments the model generates | A content rule cannot see what the model passes to a tool. Tool results coming back are inspected. |
 | Images, documents and other non-text parts | Text inside an image is not read. |
-| Traffic that does not go through the gateway | A client pointed at the provider directly is outside policy. `vulnetix ai-firewall status` reports such clients as `bypasses_firewall`. |
+| Traffic that does not go through the gateway | A client pointed at the provider directly is outside policy. `vulnesis ai-firewall status` reports such clients as `bypasses_firewall`. |
 
 ## Matching is strings, not meaning
 
@@ -55,13 +55,13 @@ There are no rate limits, token budgets or spend caps. `max_messages` bounds how
 
 | Case | How to catch it |
 |---|---|
-| A pattern the gateway cannot compile is skipped | `apply` and both APIs refuse such patterns on create, but an API update that sends a pattern without its rule type is not checked. `vulnetix ai-firewall status` reports stored ones as `guardrail_pattern_invalid`. |
-| A content rule on a plan below Business, or a provider or model rule below Pro | The gateway skips it. `vulnetix ai-firewall get -o json` and the Resolve Platform show the plan. |
+| A pattern the gateway cannot compile is skipped | `apply` and both APIs refuse such patterns on create, but an API update that sends a pattern without its rule type is not checked. `vulnesis ai-firewall status` reports stored ones as `guardrail_pattern_invalid`. |
+| A content rule on a plan below Business, or a provider or model rule below Pro | The gateway skips it. `vulnesis ai-firewall get -o json` and the Resolve Platform show the plan. |
 | An allowlist built only from the Resolve Platform's Allow buttons | It flags unlisted capabilities and never blocks them. See [Tool rules](/ai-firewall/policy/tools/#allowlist-mode). |
 | A request that parses but exposes no text | With logging on, the log row shows `inspected: 0`. |
 
 > [!CAREFUL] status reports some capability globs as invalid
-> `vulnetix ai-firewall status` compiles every enabled rule's pattern as a regex, including capability globs. A glob that starts with `*`, such as the baseline's `*` (`agent-remote-mcp-server`), `*deploy*` and `*shell*`, fails as a regex and is reported as `guardrail_pattern_invalid` even though the gateway enforces it correctly. Ignore that warning for capability rules.
+> `vulnesis ai-firewall status` compiles every enabled rule's pattern as a regex, including capability globs. A glob that starts with `*`, such as the baseline's `*` (`agent-remote-mcp-server`), `*deploy*` and `*shell*`, fails as a regex and is reported as `guardrail_pattern_invalid` even though the gateway enforces it correctly. Ignore that warning for capability rules.
 
 ## The provider
 

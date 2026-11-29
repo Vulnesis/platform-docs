@@ -18,7 +18,7 @@ id-token: write lets the job request an OIDC token that cloud providers exchange
 | Severity | Medium |
 | Confidence | medium |
 | CWE | [CWE-285](https://cwe.mitre.org/data/definitions/285.html), [CWE-863](https://cwe.mitre.org/data/definitions/863.html) |
-| Command | `vulnetix gha workflows`, `vulnetix gha audit` |
+| Command | `vulnesis gha workflows`, `vulnesis gha audit` |
 | Uses, when available | environments, to rate each finding against the repository's own configuration. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Bind the job to an environment with required reviewers or a protected-branch pol
 ## Run only this rule
 
 ```sh
-vulnetix gha workflows --rule VNX-GH-009
+vulnesis gha workflows --rule VNX-GH-009
 ```
 
 ## Scoring

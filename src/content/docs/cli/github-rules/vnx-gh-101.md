@@ -18,7 +18,7 @@ Tags and branches are mutable. When an action repository is compromised, the att
 | Severity | Medium |
 | Confidence | high |
 | CWE | [CWE-829](https://cwe.mitre.org/data/definitions/829.html), [CWE-494](https://cwe.mitre.org/data/definitions/494.html) |
-| Command | `vulnetix gha actions`, `vulnetix gha audit` |
+| Command | `vulnesis gha actions`, `vulnesis gha audit` |
 | Uses, when available | action refs, actions policy, repo, to rate each finding against the repository's own configuration. |
 | Mappings | T1195.001 |
 
@@ -29,7 +29,7 @@ Pin to the full commit SHA and keep the version in a trailing comment (uses: own
 ## Run only this rule
 
 ```sh
-vulnetix gha actions --rule VNX-GH-101
+vulnesis gha actions --rule VNX-GH-101
 ```
 
 ## Scoring

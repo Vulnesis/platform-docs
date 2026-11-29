@@ -1,6 +1,6 @@
 ---
 title: Runtime sensor
-description: What vulnetix-sensor runs, its monitor, guard and enforce modes, how holds are decided, and where to deploy it.
+description: What vulnesis-sensor runs, its monitor, guard and enforce modes, how holds are decided, and where to deploy it.
 order: 1
 nav: Sensor overview
 sources: [cli/cmd/vulnetix-sensor/main.go, cli/deploy/sensor/README.md, vdb-site/docs/sensor-provisioning-api.md, cli/internal/sensor/decide/decide.go, cli/internal/sensor/engine/engine.go, cli/internal/sensor/feed/feed.go, vdb-site/docs/runtime-sensor-api.md, vdb-site/api/main.go, vdb-site/docs/sensor-feeds-api.md]
@@ -8,12 +8,12 @@ checked: [cli@4c8c3b7, vdb-site@1a06d67]
 updated: 02 Nov 2026
 ---
 
-`vulnetix-sensor` is a separate binary from the `vulnetix` CLI. It runs inside or beside your workload, loads rules from one or more [detection rule feeds](/virtual-patching/feeds/detection-rule-feeds/) and indicator lists the site serves ([Rule feeds](/virtual-patching/sensor/feeds/)), and reports every match to the Resolve Platform's **Sensors** page (`/resolve/sensor`), where a person decides what it held.
+`vulnesis-sensor` is a separate binary from the `vulnesis` CLI. It runs inside or beside your workload, loads rules from one or more [detection rule feeds](/virtual-patching/feeds/detection-rule-feeds/) and indicator lists the site serves ([Rule feeds](/virtual-patching/sensor/feeds/)), and reports every match to the Resolve Platform's **Sensors** page (`/resolve/sensor`), where a person decides what it held.
 
-Every release of the CLI attaches `vulnetix-sensor-linux-amd64`, `vulnetix-sensor-linux-arm64` (listed in `checksums.txt`) and the Lambda layers `vulnetix-sensor-lambda-layer-amd64.zip` and `vulnetix-sensor-lambda-layer-arm64.zip`. No container image is published: build one from `deploy/sensor/Dockerfile` in the CLI repository.
+Every release of the CLI attaches `vulnesis-sensor-linux-amd64`, `vulnesis-sensor-linux-arm64` (listed in `checksums.txt`) and the Lambda layers `vulnesis-sensor-lambda-layer-amd64.zip` and `vulnesis-sensor-lambda-layer-arm64.zip`. No container image is published: build one from `deploy/sensor/Dockerfile` in the CLI repository.
 
 ```bash
-docker build -f deploy/sensor/Dockerfile --build-arg VERSION=v3.154.0 -t <registry>/vulnetix-sensor:v3.154.0 .
+docker build -f deploy/sensor/Dockerfile --build-arg VERSION=v0.0.1 -t <registry>/vulnesis-sensor:v0.0.1 .
 ```
 
 The image is distroless, static, and runs as user `65532`.
@@ -69,7 +69,7 @@ Every rule's load result (compiled, rejected, blocking) is reported, so the Reso
 | `--egress-listen` | Outbound HTTP and HTTPS `CONNECT`: set `HTTPS_PROXY` and `HTTP_PROXY` in the app to it |
 | `--dns-listen` | DNS over UDP: point the app's resolver at it. An indicator domain or any subdomain answers `NXDOMAIN` in enforce, is held in guard, is reported in monitor. Covers software that ignores `HTTPS_PROXY`. |
 | `--tetragon-export` | Process starts from Tetragon's JSON export. Detects and reports; does not stop the process. |
-| `vulnetix-sensor run -- <cmd>` | Every `execve` of the workload it starts, under seccomp. Can refuse. |
+| `vulnesis-sensor run -- <cmd>` | Every `execve` of the workload it starts, under seccomp. Can refuse. |
 | `--bpf-lsm` | Exec of an exact path a block-mode Sigma rule names, in the kernel. Can refuse. |
 
 At least one of `--listen`, `--egress-listen`, `--dns-listen`, `--tetragon-export` or `--bpf-lsm` is required, except under `run`.
@@ -80,19 +80,19 @@ A Linux host can get its credential in two ways:
 
 | Way | Credential | Configuration | Page |
 |---|---|---|---|
-| Enroll with `vulnetix-sensor enroll` | Issued by a [provisioning profile](/virtual-patching/sensor/provisioning-profiles/): a per-device key by default, or the enrolling person's key, or the org key. Kept in `/etc/vulnetix-sensor/credential`. | Pulled from the profile within seconds of an edit, and every 5 minutes | [Choose a path](/virtual-patching/get-started/choose-a-sensor-path/) |
-| Set it yourself | `VULNESIS_ORG_ID` and `VULNESIS_API_KEY` (the hex HMAC-SHA256 of the org id, keyed by the org secret), or the file `vulnetix auth login` writes | Flags on the command line | This page and the deploy pages |
+| Enroll with `vulnesis-sensor enroll` | Issued by a [provisioning profile](/virtual-patching/sensor/provisioning-profiles/): a per-device key by default, or the enrolling person's key, or the org key. Kept in `/etc/vulnesis-sensor/credential`. | Pulled from the profile within seconds of an edit, and every 5 minutes | [Choose a path](/virtual-patching/get-started/choose-a-sensor-path/) |
+| Set it yourself | `VULNESIS_ORG_ID` and `VULNESIS_API_KEY` (the hex HMAC-SHA256 of the org id, keyed by the org secret), or the file `vulnesis auth login` writes | Flags on the command line | This page and the deploy pages |
 
 Containers and Lambda functions use the second way. The order the sensor looks in is on [Sensor flags](/virtual-patching/reference/sensor-flags/#precedence). Without any credential it refuses to start unless `--offline` is set, in which case rules load from the feeds and nothing is reported.
 
-It registers itself and reports to `--endpoint` (default `https://www.vulnes.is/api/site`), at `/v1/runtime/*`. Its own key is kept in `--state-dir` (default `/var/lib/vulnetix-sensor`).
+It registers itself and reports to `--endpoint` (default `https://www.vulnes.is/api/site`), at `/v1/runtime/*`. Its own key is kept in `--state-dir` (default `/var/lib/vulnesis-sensor`).
 
 ## Package inventory
 
 Every `--inventory-every` (default `6h`) the sensor reports which installed packages running processes have mapped, read from `--host-root`. A finding page can then say whether the vulnerable package is loaded, and where. Run it once by hand:
 
 ```bash
-sudo vulnetix-sensor inventory --root /
+sudo vulnesis-sensor inventory --root /
 ```
 
 | Field | Means |

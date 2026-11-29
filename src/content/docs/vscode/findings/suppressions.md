@@ -8,7 +8,7 @@ updated: 02 Nov 2026
 status: available
 ---
 
-Every finding the server publishes, from every family, passes through one suppression filter. It uses the same matcher as `vulnetix scan`, so a rule that hides a finding in CI hides it in the editor.
+Every finding the server publishes, from every family, passes through one suppression filter. It uses the same matcher as `vulnesis scan`, so a rule that hides a finding in CI hides it in the editor.
 
 | Source of rules | Scope | Setting |
 |---|---|---|
@@ -75,6 +75,6 @@ Set `vulnetix.diagnostics.showSuppressed` to `true`. Suppressed findings are the
 
 ## What does not suppress in the editor
 
-- `nosec` comments. Only `vulnetix scan` honours them. See [Code, secrets and infrastructure](/vscode/findings/code-secrets-iac/).
+- `nosec` comments. Only `vulnesis scan` honours them. See [Code, secrets and infrastructure](/vscode/findings/code-secrets-iac/).
 - `vulnetix.diagnostics.minimumSeverity` hides by severity, which is a filter, not a suppression: see [Severity and filtering](/vscode/findings/severity/).
 - There is no Suppress or Triage command and no VEX output from the editor yet. Record VEX with the CLI: see [VEX](/vex/).

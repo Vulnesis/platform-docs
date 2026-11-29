@@ -1,7 +1,7 @@
 ---
 title: Choosing a client setup
 nav: Overview
-description: Which request surface each AI client speaks, whether `vulnetix ai-firewall install` can wire it, and which of its traffic never reaches the gateway.
+description: Which request surface each AI client speaks, whether `vulnesis ai-firewall install` can wire it, and which of its traffic never reaches the gateway.
 order: 1
 sources: [cli/pkg/aifirewall/clients.go, cli/pkg/aifirewall/provider.go, cli/pkg/aifirewall/config.go, cli/pkg/aifirewall/detect.go, cli/cmd/ai_firewall.go, ai-firewall/internal/api/server.go, ai-firewall/internal/api/handlers.go, ai-firewall/internal/client/client.go, ai-firewall/internal/wire/wire.go, website/src/components/ai-firewall/setup-guide-content.ts]
 checked: [ai-firewall@339de55, cli@4c8c3b7, website@ad775f3]
@@ -50,14 +50,14 @@ The route decides the surface. A provider serves only the surfaces listed for it
 | Anthropic-shaped (Anthropic SDKs, Claude Code, Claude Desktop) | `https://guardrails.vulnes.is/anthropic/{uuid}`, no `/v1` |
 | Spring AI | `https://guardrails.vulnes.is/{provider}/{uuid}`, no `/v1` (Spring AI appends `/v1/chat/completions`) |
 
-`{uuid}` is the UUID your Vulnesis API key belongs to: your own principal UUID, or the organisation UUID for a single-user organisation. Policy always comes from the organisation. `vulnetix ai-firewall status` prints it as the gateway `org`.
+`{uuid}` is the UUID your Vulnesis API key belongs to: your own principal UUID, or the organisation UUID for a single-user organisation. Policy always comes from the organisation. `vulnesis ai-firewall status` prints it as the gateway `org`.
 
 > [!CAREFUL] `/v1/v1` is the most common mistake
 > The OpenAI SDKs expect the version in the base URL. The Anthropic SDKs add `/v1` themselves. Putting `/v1` on an Anthropic base URL produces `/v1/v1/messages`, which is a `404`.
 
 ## Environment variables the CLI sets
 
-`vulnetix ai-firewall install shell` writes a managed block, fenced by `# Vulnesis AI Firewall` and `# End Vulnesis AI Firewall`, into your shell rc (or the Windows user environment). `install env` writes the same variables into an existing `.env`, `.envrc` or `Makefile` at the git root. Only providers with a stored key, and not denied by policy, are written.
+`vulnesis ai-firewall install shell` writes a managed block, fenced by `# Vulnesis AI Firewall` and `# End Vulnesis AI Firewall`, into your shell rc (or the Windows user environment). `install env` writes the same variables into an existing `.env`, `.envrc` or `Makefile` at the git root. Only providers with a stored key, and not denied by policy, are written.
 
 | Provider | Base-URL variables | Key variable | Value of the key variable |
 |---|---|---|---|
@@ -74,10 +74,10 @@ The route decides the surface. A provider serves only the surfaces listed for it
 ## Install and uninstall
 
 ```bash
-vulnetix ai-firewall install                      # every client detected on this machine
-vulnetix ai-firewall install claude-code codex    # only these
-vulnetix ai-firewall install aider --dry-run      # print the plan, write nothing
-vulnetix ai-firewall uninstall --all --except codex
+vulnesis ai-firewall install                      # every client detected on this machine
+vulnesis ai-firewall install claude-code codex    # only these
+vulnesis ai-firewall install aider --dry-run      # print the plan, write nothing
+vulnesis ai-firewall uninstall --all --except codex
 ```
 
 Client ids: `aider`, `claude-code`, `codex`, `continue`, `cursor`, `env`, `shell`, `windsurf`. The flags (`--provider`, `--model`, `--scope`, `--embed-key`, `--create-env`, `--dry-run`, `--gateway-url`) are in [Wiring clients](/ai-firewall/cli/wiring-clients/).
@@ -91,7 +91,7 @@ Before writing, `install`:
 
 ## Checking a machine
 
-`vulnetix ai-firewall status` reports each client as one of:
+`vulnesis ai-firewall status` reports each client as one of:
 
 | State | Meaning |
 |---|---|

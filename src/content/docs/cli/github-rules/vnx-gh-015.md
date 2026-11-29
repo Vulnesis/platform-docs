@@ -18,7 +18,7 @@ When an if: value contains text outside a single ${{ }} expression (including a 
 | Severity | High |
 | Confidence | high |
 | CWE | [CWE-570](https://cwe.mitre.org/data/definitions/570.html), [CWE-571](https://cwe.mitre.org/data/definitions/571.html), [CWE-697](https://cwe.mitre.org/data/definitions/697.html) |
-| Command | `vulnetix gha workflows`, `vulnetix gha audit` |
+| Command | `vulnesis gha workflows`, `vulnesis gha audit` |
 
 ## Remediation
 
@@ -27,7 +27,7 @@ Write the condition as a single expression, either bare (if: a && b) or entirely
 ## Run only this rule
 
 ```sh
-vulnetix gha workflows --rule VNX-GH-015
+vulnesis gha workflows --rule VNX-GH-015
 ```
 
 ## Scoring

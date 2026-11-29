@@ -61,7 +61,7 @@ Suppressed rows are hidden unless included explicitly. The default order is by s
 | `fixed`, `resolved`, `resolved_with_pedigree` | `fixed` |
 | `suppressed` | `not_affected`. Set by suppression rules; not selectable by hand. |
 
-Every triage or score change writes a VEX record scoped to that finding. `vulnetix fix` posts its own VEX: fixed for what the confirmation scan no longer reports, and affected with risk accepted for packages with no safe version.
+Every triage or score change writes a VEX record scoped to that finding. `vulnesis fix` posts its own VEX: fixed for what the confirmation scan no longer reports, and affected with risk accepted for packages with no safe version.
 
 ## API
 

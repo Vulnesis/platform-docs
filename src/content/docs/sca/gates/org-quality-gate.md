@@ -1,7 +1,7 @@
 ---
 title: How the org quality gate overrides scan flags
 nav: Org quality gate
-description: Which quality gate keys replace which vulnetix sca and fix flags, when the override applies, and how to see it happen.
+description: Which quality gate keys replace which vulnesis sca and fix flags, when the override applies, and how to see it happen.
 order: 2
 sources: [cli/cmd/quality_gate_enforce.go, cli/cmd/scan.go, cli/internal/scanopts/fromcobra.go, vdb-api/internal/handler/v2_cli_quality_gate.go, saas/prisma/models/quality-gate.prisma]
 checked: [cli@4c8c3b7, vdb-api@4145f0a]
@@ -17,7 +17,7 @@ An organisation's [quality gate](/quality-gates/) is the policy for every scan i
 
 | Scan context | Gate applied |
 |---|---|
-| Signed in to an organisation (`vulnetix auth login`, or `VULNESIS_API_KEY` and `VULNESIS_ORG_ID`) | yes |
+| Signed in to an organisation (`vulnesis auth login`, or `VULNESIS_API_KEY` and `VULNESIS_ORG_ID`) | yes |
 | Community credentials, or none | no: flags only |
 | The lookup fails, or the org has no gate configured | no: flags only |
 
@@ -56,7 +56,7 @@ An org value of `false` for a gate switches it off even if the pipeline passed t
 | Where | How |
 |---|---|
 | Resolve Platform | Resolve, Quality gate (`/resolve/quality-gate`) |
-| CLI | `vulnetix config set quality-gate ...` and `vulnetix config get quality-gate` |
-| As a document | A `QualityGate` (`apiVersion: vulnetix.com/v1`), validated offline with `vulnetix config validate`. See [Platform IaC](/platform-iac/). |
+| CLI | `vulnesis config set quality-gate ...` and `vulnesis config get quality-gate` |
+| As a document | A `QualityGate` (`apiVersion: vulnetix.com/v1`), validated offline with `vulnesis config validate`. See [Platform IaC](/platform-iac/). |
 
 The quality gate itself, including its EOL policy, is documented in [Quality gates](/quality-gates/).

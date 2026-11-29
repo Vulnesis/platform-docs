@@ -19,7 +19,7 @@ updated: 02 Nov 2026
 | Plan to read | None | None; any valid API key, including a community-tier key |
 | Identifiers | TEI and PURL | A TEI and a `pkg:github/owner/repo` PURL only |
 | Accepts publication | Yes, at `/tea/v1` and `/tea/v0.4.0` | No |
-| CLI | `vulnetix tea products` | `vulnetix tea --catalogue public products` |
+| CLI | `vulnesis tea products` | `vulnesis tea --catalogue public products` |
 
 A `pkg:npm/...` or `pkg:pypi/...` purl finds nothing in the open source catalogue: its projects carry GitHub purls only.
 
@@ -70,5 +70,5 @@ The CLI reads `repository.visibility` from the GitHub Actions event and sends it
 - With none stored, the CLI sends the shared community credential to the open source root only. It never sends it to the first-party root, where it would return the community organisation's own catalogue instead of the public records.
 - `-v` prints `tea: using the community credential` on stderr.
 - `--server` and `--catalogue` together are an error.
-- A `401` is explained: for the open source root, whether your stored key or the built-in credential was refused; for any other server, that it requires credentials. Each says to run `vulnetix auth login`.
+- A `401` is explained: for the open source root, whether your stored key or the built-in credential was refused; for any other server, that it requires credentials. Each says to run `vulnesis auth login`.
 - `--catalogue public` is read-only. The publishing commands refuse it.

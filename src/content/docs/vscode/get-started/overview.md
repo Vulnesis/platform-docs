@@ -1,7 +1,7 @@
 ---
 title: VS Code extension
 nav: Overview
-description: The Vulnesis extension for VS Code and its forks runs the `vulnetix lsp` server to show dependency, code, secret, IaC and container findings in the editor.
+description: The Vulnesis extension for VS Code and its forks runs the `vulnesis lsp` server to show dependency, code, secret, IaC and container findings in the editor.
 order: 1
 sources: [vulnetix-vscode/package.json, vulnetix-vscode/src/extension.ts, vulnetix-vscode/src/lsp/client.ts, vulnetix-vscode/CHANGELOG.md, cli/cmd/lsp.go, cli/internal/lsp/server.go, belai/internal/profiles/builtin/vulnetix-review.json, pix-ai-coding-assistant/vulnetix/agents/pr-security-reviewer.md]
 checked: [vulnetix-vscode@9ad08fa, cli@4c8c3b7]
@@ -9,9 +9,9 @@ updated: 04 Nov 2026
 status: available
 ---
 
-The extension is for developers who want Vulnesis findings while they edit, on the line that causes them, instead of after a push. It runs the same CLI and rules as `vulnetix scan`, so use it for feedback as you type and keep `vulnetix scan` in CI as the check that gates a build.
+The extension is for developers who want Vulnesis findings while they edit, on the line that causes them, instead of after a push. It runs the same CLI and rules as `vulnesis scan`, so use it for feedback as you type and keep `vulnesis scan` in CI as the check that gates a build.
 
-The extension `vulnetix.vulnetix` has no scanner of its own. It finds or downloads the Vulnesis CLI, starts `vulnetix lsp` as a child process, and talks to it over the Language Server Protocol on stdin and stdout. The server evaluates the CLI's embedded rule set against the files you have open and checks your dependency manifests against the Vulnesis vulnerability database (VDB). Findings arrive as ordinary diagnostics: squiggles in the editor and entries in the Problems panel.
+The extension `vulnetix.vulnetix` has no scanner of its own. It finds or downloads the Vulnesis CLI, starts `vulnesis lsp` as a child process, and talks to it over the Language Server Protocol on stdin and stdout. The server evaluates the CLI's embedded rule set against the files you have open and checks your dependency manifests against the Vulnesis vulnerability database (VDB). Findings arrive as ordinary diagnostics: squiggles in the editor and entries in the Problems panel.
 
 The extension is early. The published builds are 0.2.0 (stable) and 0.3.0 (pre-release) on [Open VSX](https://open-vsx.org/extension/vulnetix/vulnetix); `main` is at 0.3.1.
 
@@ -32,7 +32,7 @@ There are five commands, no keybindings, no sidebar views and no sign-in command
 ## How it fits together
 
 ```
-editor (extension host)  --LSP over stdio-->  vulnetix lsp  --reads-->  workspace files
+editor (extension host)  --LSP over stdio-->  vulnesis lsp  --reads-->  workspace files
                                                    |
                                                    +--HTTPS (package coordinates only)--> api-vdb.vulnes.is
 ```
@@ -40,10 +40,10 @@ editor (extension host)  --LSP over stdio-->  vulnetix lsp  --reads-->  workspac
 - The extension declares `extensionKind: ["workspace"]`, so in a remote session (SSH, WSL, Dev Containers, code-server) it and the server run next to the files.
 - Code, secret, infrastructure and container rules are evaluated in the server process and never use the network.
 - Dependency checks send package name, version and ecosystem to the VDB. Responses are cached on disk.
-- The server is the same `vulnetix` binary you run in CI, so the rules match `vulnetix scan`.
+- The server is the same `vulnesis` binary you run in CI, so the rules match `vulnesis scan`.
 
 > [!WHY] Why a language server and not a library
-> The rule engine compiles about 1,900 policy modules. A long-running server pays that once and then evaluates an edited file in milliseconds. It also means any LSP client can use it: see [The `vulnetix lsp` server](/vscode/reference/lsp-server/).
+> The rule engine compiles about 1,900 policy modules. A long-running server pays that once and then evaluates an edited file in milliseconds. It also means any LSP client can use it: see [The `vulnesis lsp` server](/vscode/reference/lsp-server/).
 
 ## Find the page for your task
 
@@ -65,4 +65,4 @@ Belai's `/vulnetix review` and the Strix `pr-security-reviewer` agent review cod
 
 ## Platform IaC
 
-The extension has no config-as-code of its own: it is configured through VS Code settings, and resource-scoped settings can be committed in `.vscode/settings.json`. The organisation documents the CLI validates with `vulnetix config validate` are described in [Platform IaC](/platform-iac/), with a page for every kind in the [kind catalogue](/platform-iac/kinds/catalogue/). Validating `.vulnetix/config/*.yaml` as you type through `vulnetix lsp` is planned.
+The extension has no config-as-code of its own: it is configured through VS Code settings, and resource-scoped settings can be committed in `.vscode/settings.json`. The organisation documents the CLI validates with `vulnesis config validate` are described in [Platform IaC](/platform-iac/), with a page for every kind in the [kind catalogue](/platform-iac/kinds/catalogue/). Validating `.vulnetix/config/*.yaml` as you type through `vulnesis lsp` is planned.

@@ -16,7 +16,7 @@ export const homeMarkdown = (groups) => [
   '## Start here',
   [
     '1. [Install the CLI](/cli/get-started/install.md) with the install script, Homebrew, Scoop or a direct download.',
-    '2. [Run your first scan](/cli/get-started/quickstart.md): `vulnetix auth login`, then `vulnetix scan` from the project root.',
+    '2. [Run your first scan](/cli/get-started/quickstart.md): `vulnesis auth login`, then `vulnesis scan` from the project root.',
     "3. [Open the Resolve Platform](https://www.vulnes.is/resolve/) to see the scan's findings, triage them and set policy for your organization.",
   ].join('\n'),
   ...groups.flatMap((g) => [`## ${g.title}`, g.segments.map((s) => `- [${s.title}](${mdHref(s.href)}): ${s.summary}`).join('\n')]),

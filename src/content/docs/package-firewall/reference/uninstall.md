@@ -7,14 +7,14 @@ checked: [cli@4c8c3b7]
 updated: 02 Nov 2026
 ---
 
-`vulnetix package-firewall uninstall` reverses what `vulnetix package-firewall <ecosystem>` wrote. It reads and writes local files only and needs no authentication.
+`vulnesis package-firewall uninstall` reverses what `vulnesis package-firewall <ecosystem>` wrote. It reads and writes local files only and needs no authentication.
 
 ```bash
-vulnetix package-firewall uninstall npm pypi
-vulnetix package-firewall uninstall --all
-vulnetix package-firewall uninstall --except aur
-vulnetix package-firewall uninstall npm --remove-credentials
-vulnetix package-firewall uninstall --purge
+vulnesis package-firewall uninstall npm pypi
+vulnesis package-firewall uninstall --all
+vulnesis package-firewall uninstall --except aur
+vulnesis package-firewall uninstall npm --remove-credentials
+vulnesis package-firewall uninstall --purge
 ```
 
 Add `--dry-run` to any of them to see what would be removed. Exactly one of named ecosystems, `--all` or `--except` is required; `--purge` implies `--all`.
@@ -37,7 +37,7 @@ Root-owned files you installed by hand (`/etc/pacman.d/vulnetix-mirrorlist`, APT
 ## Verify
 
 ```bash
-vulnetix auth status
+vulnesis auth status
 ```
 
 The **Package Firewall ecosystems** section no longer lists the ecosystems you removed. After `--purge` it lists none.

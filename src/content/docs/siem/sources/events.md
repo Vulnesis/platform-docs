@@ -73,7 +73,7 @@ curl -sS https://ingest.vulnes.is/v1/ingest/events \
 
 ## The runtime sensor
 
-`vulnetix-sensor --forward siem` sends every DNS and egress decision it makes to this route, as `dns_events` and `net_events` rows with `source` `sensor`.
+`vulnesis-sensor --forward siem` sends every DNS and egress decision it makes to this route, as `dns_events` and `net_events` rows with `source` `sensor`.
 
 | Flag | Env | Default |
 |---|---|---|

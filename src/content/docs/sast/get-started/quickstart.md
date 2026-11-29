@@ -1,7 +1,7 @@
 ---
 title: "Quickstart: first SAST scan and a CI gate"
 nav: Quickstart
-description: Run vulnetix sast on a project, read one finding, fail a build on high severity, and upload SARIF to GitHub code scanning.
+description: Run vulnesis sast on a project, read one finding, fail a build on high severity, and upload SARIF to GitHub code scanning.
 order: 2
 sources: [cli/cmd/specialized_scans.go, cli/cmd/scan.go, cli/internal/scanopts/surface.go, cli/cmd/exit_codes.go, cli/internal/sast/input.go]
 checked: [cli@4c8c3b7]
@@ -14,7 +14,7 @@ You need the Vulnesis CLI on your `PATH` (see [/cli/](/cli/) for install). No ac
 
 ```bash
 cd your-project
-vulnetix sast --depth 10
+vulnesis sast --depth 10
 ```
 
 `--depth 10` matters for any tree deeper than two directories; the default of 3 silently skips `a/b/c/file.py`. The first run compiles the rules for the languages it finds, which takes from a few seconds to a few minutes on a laptop. Later runs reuse the [result cache](/sast/reference/flags/#cache-and-performance) for files that have not changed.
@@ -22,7 +22,7 @@ vulnetix sast --depth 10
 A run on a small Flask app prints, in a pipe or CI:
 
 ```text
-vulnetix sast: FINDINGS  3 sast findings in 1 file, 2 need action, 1 can wait
+vulnesis sast: FINDINGS  3 sast findings in 1 file, 2 need action, 1 can wait
 
   HIGH      app/main.py:5  VNX-PY-003  pickle.loads() unpickles data, which can execute arbitrary code; use json or another data-only format for anything that crosses a trust boundary
   HIGH      app/main.py:8  VNX-PY-007  call() runs a command line built from non-constant text through the shell; pass an argument list with shell=False, or shlex.quote() every interpolated value
@@ -36,7 +36,7 @@ In a terminal the same findings are grouped by rule (see [Reading the results](/
 ## 2. Look at one rule
 
 ```bash
-vulnetix sast --depth 10 --explain VNX-PY-003
+vulnesis sast --depth 10 --explain VNX-PY-003
 ```
 
 `--explain` runs only that rule and prints its description, CWE and every place it fired. It writes and uploads nothing. Each rule also has a page: [VNX-PY-003](/sast/rules/vnx-py-003/).
@@ -46,7 +46,7 @@ vulnetix sast --depth 10 --explain VNX-PY-003
 A scan exits 0 when it finds things, unless you ask it to fail:
 
 ```bash
-vulnetix sast --depth 10 --fail-on high
+vulnesis sast --depth 10 --fail-on high
 echo $?   # 1 when any finding is high or critical
 ```
 
@@ -86,7 +86,7 @@ jobs:
       - name: Install Vulnesis CLI
         run: curl -fsSL https://cli.vulnes.is/install.sh | sh
       - name: SAST
-        run: vulnetix sast --depth 10 --no-progress -o vulnetix-sast.sarif --fail-on high
+        run: vulnesis sast --depth 10 --no-progress -o vulnetix-sast.sarif --fail-on high
       - uses: github/codeql-action/upload-sarif@v3
         if: always()
         with:

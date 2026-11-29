@@ -62,7 +62,7 @@ package has a KEV-listed vulnerability with no fixed version.
 The full pipeline is on [Agents in CI](/mcp-server/clients/ci-cd/). For a gate that must hold, use the CLI, which exits 1 with no model in the path:
 
 ```bash
-vulnetix scan --evaluate-sca --severity high --exploits weaponized
+vulnesis scan --evaluate-sca --severity high --exploits weaponized
 ```
 
 ## Useful review output

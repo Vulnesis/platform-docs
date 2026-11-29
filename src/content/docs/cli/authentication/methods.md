@@ -8,13 +8,13 @@ checked: [cli@24498404a, vdb-site@1a06d67]
 updated: 02 Nov 2026
 ---
 
-`--api-key`, `--secret` and `--token` choose the method and are mutually exclusive. With none of them, `vulnetix auth login` (or plain `vulnetix auth`) starts the browser device flow. Every login calls the API with the new credential before saving it, and saves nothing if that call fails.
+`--api-key`, `--secret` and `--token` choose the method and are mutually exclusive. With none of them, `vulnesis auth login` (or plain `vulnesis auth`) starts the browser device flow. Every login calls the API with the new credential before saving it, and saves nothing if that call fails.
 
 ## Browser device flow
 
 ```sh
-vulnetix auth login
-vulnetix auth login --store keyring
+vulnesis auth login
+vulnesis auth login --store keyring
 ```
 
 The flow is an [RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628) device authorisation grant against `https://www.vulnes.is/api/site/v1/cli/device`:
@@ -38,7 +38,7 @@ The flow is an [RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628) device 
 `VULNESIS_WEB_URL` replaces `https://www.vulnes.is` as the base for the device endpoints, for testing against a local site. With `-v` the CLI prints the authorize and token URLs before the first request:
 
 ```sh
-VULNESIS_WEB_URL=http://localhost:5173 vulnetix auth login -v
+VULNESIS_WEB_URL=http://localhost:5173 vulnesis auth login -v
 ```
 
 ## ApiKey
@@ -46,7 +46,7 @@ VULNESIS_WEB_URL=http://localhost:5173 vulnetix auth login -v
 An organisation-scoped key. The flag needs `--org-id`, a UUID.
 
 ```sh
-vulnetix auth login --api-key "$VULNESIS_API_KEY" --org-id "$VULNESIS_ORG_ID" --store keyring
+vulnesis auth login --api-key "$VULNESIS_API_KEY" --org-id "$VULNESIS_ORG_ID" --store keyring
 ```
 
 Or skip the login and set both variables; every command reads them directly:
@@ -54,7 +54,7 @@ Or skip the login and set both variables; every command reads them directly:
 ```sh
 export VULNESIS_ORG_ID=8ff8f1e4-0000-4000-8000-000000000000
 export VULNESIS_API_KEY=6e40f1c3...
-vulnetix auth verify
+vulnesis auth verify
 ```
 
 The Resolve Platform shows the key as `<orgId>:<hex>`. Paste either form: the CLI strips a leading `<orgId>:` from the key wherever it came from (flag, variable, file or netrc) before building `Authorization: ApiKey <orgId>:<hex>`.
@@ -64,7 +64,7 @@ On an interactive terminal, `--api-key` without `--org-id` prompts for the organ
 ### Non-interactive login
 
 ```sh
-vulnetix auth login --noninteractive --store home
+vulnesis auth login --noninteractive --store home
 ```
 
 `--noninteractive` takes the key from `--api-key` or `VULNESIS_API_KEY` and the organisation from `--org-id` or `VULNESIS_ORG_ID`, never opens a browser and never prompts. It accepts only an ApiKey: combined with `--secret` or `--token` it fails. Use it in provisioning scripts that must not hang on a prompt.
@@ -74,7 +74,7 @@ vulnetix auth login --noninteractive --store home
 An organisation-scoped HMAC secret. The CLI never sends the secret: it sends `ApiKey <org>:<hex(HMAC-SHA256(secret, org))>` to the upload endpoints, and exchanges the secret for a token on the VDB API.
 
 ```sh
-vulnetix auth login --secret "$VVD_SECRET" --org-id "$VVD_ORG" --store keyring
+vulnesis auth login --secret "$VVD_SECRET" --org-id "$VVD_ORG" --store keyring
 ```
 
 The environment pair is `VVD_ORG` and `VVD_SECRET`, not the `VULNESIS_*` names. Both must be set; one alone is ignored. Login and `auth verify` prove a SigV4 secret with a full token exchange.
@@ -85,12 +85,12 @@ The environment pair is `VVD_ORG` and `VVD_SECRET`, not the `VULNESIS_*` names. 
 
 ```sh
 export VULNESIS_API_TOKEN=...
-vulnetix auth verify
+vulnesis auth verify
 ```
 
 Sent as `Authorization: Bearer <token>`. The server resolves the organisation from the token, so no org ID is needed; `VULNESIS_ORG_ID`, if also set, is recorded in the credential and changes nothing else.
 
-`VULNESIS_API_TOKEN` is the first source the CLI reads. When it is set, nothing else is consulted, including a fresh `auth login`. `vulnetix auth login --token <token>` exists but is hidden from help.
+`VULNESIS_API_TOKEN` is the first source the CLI reads. When it is set, nothing else is consulted, including a fresh `auth login`. `vulnesis auth login --token <token>` exists but is hidden from help.
 
 > [!CAREFUL] Do not put an ApiKey in VULNESIS_API_TOKEN
 > The value is sent as a bearer token, so an ApiKey there is rejected, and because the variable outranks every other source, a working credential stored elsewhere is never tried.
@@ -127,4 +127,4 @@ What it means in practice:
 | `upload`, `gha upload` | No | Yes |
 | Reachability analysis | No (`reachability requires Pro / Team / Business / Enterprise`) | By plan |
 
-`vulnetix auth status` shows `Community - unauthenticated (VDB only)` in this state. A free Community plan account gives you your own quota: see [Community](https://www.vulnes.is/features/community).
+`vulnesis auth status` shows `Community - unauthenticated (VDB only)` in this state. A free Community plan account gives you your own quota: see [Community](https://www.vulnes.is/features/community).

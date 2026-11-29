@@ -31,7 +31,7 @@ URL-encode ids that contain `:` or `/` when you put them in a path.
 
 ## Input kinds
 
-Most v2 vulnerability routes and collection searches also take the software itself and resolve it to the advisories that affect it, with the same matcher `vulnetix sca` uses.
+Most v2 vulnerability routes and collection searches also take the software itself and resolve it to the advisories that affect it, with the same matcher `vulnesis sca` uses.
 
 | Query parameter | Input | Notes |
 |---|---|---|
@@ -84,8 +84,8 @@ Every `vdb` command that takes a `<vuln-id>` also takes a purl, CPE, TEI, SWID t
 The CLI resolves the input first and runs the command once per advisory, at most 25. A command's own flag of the same name keeps its meaning, so `fixes --purl` still filters the fixes to that package.
 
 ```bash
-vulnetix vdb workarounds pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1
-vulnetix vdb kev get cpe:2.3:o:paloaltonetworks:pan-os:11.1.0:*:*:*:*:*:*:*
-vulnetix vdb exploits --vendor apache --product log4j --package-version 2.14.1
-vulnetix vdb advisories urn:tei:purl:vulnes.is:pkg:npm/lodash@4.17.20
+vulnesis vdb workarounds pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1
+vulnesis vdb kev get cpe:2.3:o:paloaltonetworks:pan-os:11.1.0:*:*:*:*:*:*:*
+vulnesis vdb exploits --vendor apache --product log4j --package-version 2.14.1
+vulnesis vdb advisories urn:tei:purl:vulnes.is:pkg:npm/lodash@4.17.20
 ```

@@ -81,9 +81,9 @@ curl -s 'https://www.vulnes.is/tea/v1.0.0/discovery?purl=pkg%3Agithub%2FVulnetix
 ## With the CLI
 
 ```bash
-vulnetix tea discover vulnes.is
-vulnetix tea resolve tei://vulnes.is/uuid/54e8820d-0803-5a4f-858d-88a279486564
-vulnetix tea resolve pkg:github/Vulnesis/cli@v3.82.2
+vulnesis tea discover vulnes.is
+vulnesis tea resolve tei://vulnes.is/uuid/54e8820d-0803-5a4f-858d-88a279486564
+vulnesis tea resolve pkg:github/Vulnesis/cli@v0.0.1
 ```
 
 See [Reading with the CLI](/tea/cli/reading/).

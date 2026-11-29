@@ -1,7 +1,7 @@
 ---
 title: Reachability analysis
 nav: Overview
-description: How vulnetix sca and vdb vuln check whether vulnerable code in an installed package is called from your tree, the four verdicts, and what a match proves.
+description: How vulnesis sca and vdb vuln check whether vulnerable code in an installed package is called from your tree, the four verdicts, and what a match proves.
 order: 1
 sources: [cli/cmd/cli_sca.go, cli/cmd/vdb_reachability.go, cli/cmd/vdb.go, cli/cmd/scan.go, cli/internal/reachability/scanner.go, cli/internal/reachability/symbol_match.go, cli/internal/report/build.go, vdb-api/internal/handler/v2_cli_sca_reachability.go]
 checked: [cli@4c8c3b7, vdb-api@4145f0a]
@@ -67,8 +67,8 @@ Tree-sitter is syntactic. It does not resolve types and never runs code.
 ## Single vulnerability lookups
 
 ```bash
-vulnetix vdb vuln CVE-2021-23337
-vulnetix vdb vuln CVE-2021-23337 --output json --reachability direct
+vulnesis vdb vuln CVE-2021-23337
+vulnesis vdb vuln CVE-2021-23337 --output json --reachability direct
 ```
 
 `vdb vuln` and `vdb remediation plan` fetch `GET /v2/vuln/{id}/tree-sitter` and scan the current project. Reachability is skipped on the legacy `-V v1` API. See [Output and memory](/sca/reachability/output/).

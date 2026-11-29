@@ -11,9 +11,9 @@ updated: 02 Nov 2026
 The examples are ES modules (top-level `await`): save them as `.mjs` or `.ts` and run with Node 20 or later. Each reads `VULNESIS_API_KEY` and `VULNESIS_ORG_ID`.
 
 ```bash
-vulnetix ai-firewall snippet --lang ts --sdk openai --provider openai
-vulnetix ai-firewall snippet --lang ts --sdk anthropic
-vulnetix ai-firewall snippet --lang ts --sdk vercel-ai --provider openai
+vulnesis ai-firewall snippet --lang ts --sdk openai --provider openai
+vulnesis ai-firewall snippet --lang ts --sdk anthropic
+vulnesis ai-firewall snippet --lang ts --sdk vercel-ai --provider openai
 ```
 
 `openai-node` reads `OPENAI_BASE_URL`, so `install shell` routes it without code changes. The Vercel AI SDK does not read it.

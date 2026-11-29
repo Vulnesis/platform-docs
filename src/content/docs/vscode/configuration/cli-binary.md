@@ -8,7 +8,10 @@ updated: 02 Nov 2026
 status: available
 ---
 
-The extension needs a `vulnetix` binary that answers `vulnetix lsp --version` with LSP protocol `1`. It never runs `vulnetix update`: the CLI's self-updater would replace the binary under a running server.
+The extension needs a `vulnetix` binary that answers `vulnesis lsp --version` with LSP protocol `1`. It never runs `vulnesis update`: the CLI's self-updater would replace the binary under a running server.
+
+> [!CAREFUL] The CLI is now `vulnesis` 0.0.1
+> The Vulnesis CLI was renamed from `vulnetix` to `vulnesis`, its versions restarted at 0.0.1, and the earlier releases were withdrawn. Extension 0.3.x still looks for `vulnetix` on `PATH`, downloads `vulnetix-<os>-<arch>` from `v3.100.0`, and expects `>=3.100.0 <4.0.0`, so its managed download no longer works. Install the CLI yourself ([CLI install](/cli/get-started/install/)) and set `vulnetix.cli.path` to the `vulnesis` binary, for example `"vulnetix.cli.path": "/usr/local/bin/vulnesis"`. While the binary speaks LSP protocol `1`, the version range check only adds a warning to the log.
 
 ## Resolution order
 
@@ -23,14 +26,14 @@ A configured path that does not exist, is not executable, does not answer `lsp -
 
 ## Compatibility
 
-`vulnetix lsp --version` prints one line of JSON on stdout (the banner, on a terminal, goes elsewhere):
+`vulnesis lsp --version` prints one line of JSON on stdout (the banner, on a terminal, goes elsewhere):
 
 ```sh
-vulnetix lsp --version 2>/dev/null
+vulnesis lsp --version 2>/dev/null
 ```
 
 ```json
-{"protocolVersion":1,"cliVersion":"v3.154.0","commit":"d84e157c4","buildDate":"2026-11-01T21:04:27Z","goVersion":"go1.25.0","platform":"linux/amd64","capabilities":["sast","secrets","iac","containers","sca"],"rulesEmbedded":0}
+{"protocolVersion":1,"cliVersion":"v0.0.1","commit":"d84e157c4","buildDate":"2026-11-01T21:04:27Z","goVersion":"go1.25.0","platform":"linux/amd64","capabilities":["sast","secrets","iac","containers","sca"],"rulesEmbedded":0}
 ```
 
 | Check | Rule | Result |
@@ -65,7 +68,7 @@ To use a newer CLI than `v3.100.0`, install it yourself on `PATH` (it wins over 
 
 ```jsonc
 // User or machine settings. A workspace cannot set this.
-{ "vulnetix.cli.path": "/opt/vulnetix/3.154.0/vulnetix" }
+{ "vulnetix.cli.path": "/opt/vulnesis/0.0.1/vulnesis" }
 ```
 
 **Vulnesis: Set CLI Path** writes the same setting through a file picker. A binary set this way is never updated by the extension.
@@ -92,7 +95,7 @@ Two different processes make requests:
 | Request | Made by | Proxy support |
 |---|---|---|
 | CLI download | The extension host (`fetch`) | Whatever proxy support your editor applies to extension `fetch` calls. If it fails, use a mirror or `vulnetix.cli.path`. |
-| Dependency lookups | The `vulnetix lsp` process | `HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY` from its environment (Go `http.ProxyFromEnvironment`) |
+| Dependency lookups | The `vulnesis lsp` process | `HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY` from its environment (Go `http.ProxyFromEnvironment`) |
 
 The server inherits the editor's environment. On macOS and Linux, launch the editor from a shell that sets the proxy variables; an editor started from the Dock or an application menu does not read your shell profile.
 

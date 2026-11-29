@@ -18,7 +18,7 @@ With a write default, one compromised member account can push to, and run workfl
 | Severity | Medium |
 | Confidence | high |
 | CWE | [CWE-276](https://cwe.mitre.org/data/definitions/276.html) |
-| Command | `vulnetix gha org`, `vulnetix gha audit` |
+| Command | `vulnesis gha org`, `vulnesis gha audit` |
 | Needs | org. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Set the base permission to read or none and grant write through teams.
 ## Run only this rule
 
 ```sh
-vulnetix gha org --rule VNX-GH-302
+vulnesis gha org --rule VNX-GH-302
 ```
 
 ## Scoring

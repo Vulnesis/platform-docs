@@ -8,7 +8,7 @@ checked: [cli@4c8c3b7, config-schemas@9bda9e1]
 updated: 02 Nov 2026
 ---
 
-You need the Vulnesis CLI v3.153.0 or later (`vulnetix version --short`). Validation needs no login. Step 4 needs `vulnetix auth login` with an organization that is not the community org.
+You need the Vulnesis CLI v3.153.0 or later (`vulnesis version --short`). Validation needs no login. Step 4 needs `vulnesis auth login` with an organization that is not the community org.
 
 ## 1. Write the document
 
@@ -33,7 +33,7 @@ The first line binds the file to the pinned schema in editors that run the YAML 
 ## 2. Validate it
 
 ```sh
-vulnetix config validate
+vulnesis config validate
 ```
 
 ```text
@@ -50,25 +50,25 @@ Error: 1 of 1 documents invalid
 
 ## 3. Validate in CI
 
-`vulnetix config validate` exits 0 when every document is valid and 1 otherwise, so it works as a plain pipeline step. In GitHub Actions:
+`vulnesis config validate` exits 0 when every document is valid and 1 otherwise, so it works as a plain pipeline step. In GitHub Actions:
 
 ```yaml
 - name: Validate Vulnesis config
   run: |
-    curl -fsSL -o vulnetix https://github.com/Vulnesis/cli/releases/latest/download/vulnetix-linux-amd64
-    chmod +x vulnetix
-    ./vulnetix config validate
+    curl -fsSL -o vulnesis https://github.com/Vulnesis/cli/releases/latest/download/vulnesis-linux-amd64
+    chmod +x vulnesis
+    ./vulnesis config validate
 ```
 
 A repository with no `.vulnetix/config/` directory passes: there is nothing to validate.
 
 ## 4. Set the values on your organization
 
-To change your organization from these files, run [`vulnetix config plan`](/platform-iac/cli/plan/) and then [`vulnetix config apply`](/platform-iac/cli/apply/). You can also set the same values with the imperative command:
+To change your organization from these files, run [`vulnesis config plan`](/platform-iac/cli/plan/) and then [`vulnesis config apply`](/platform-iac/cli/apply/). You can also set the same values with the imperative command:
 
 ```sh
-vulnetix config set quality-gate --severity high --exploits active --block-malware true --cooldown 7
-vulnetix config get quality-gate
+vulnesis config set quality-gate --severity high --exploits active --block-malware true --cooldown 7
+vulnesis config get quality-gate
 ```
 
-From then on, every authenticated `vulnetix scan` in the organization uses these values in place of its own `--severity`, `--exploits`, `--block-malware` and `--cooldown` flags. The [QualityGate](/platform-iac/kinds/quality-gate/#fields) reference maps every field to its flag.
+From then on, every authenticated `vulnesis scan` in the organization uses these values in place of its own `--severity`, `--exploits`, `--block-malware` and `--cooldown` flags. The [QualityGate](/platform-iac/kinds/quality-gate/#fields) reference maps every field to its flag.

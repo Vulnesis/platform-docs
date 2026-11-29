@@ -8,7 +8,7 @@ checked: [cli@4c8c3b7, pix-ai-coding-assistant@7aebf02]
 updated: 02 Nov 2026
 ---
 
-All three hooks are one command, `vulnetix agent hook`. The host sends its hook payload on stdin; the command writes the host's response on stdout, or nothing. One binary serves Claude Code and Codex alike and runs on Windows.
+All three hooks are one command, `vulnesis agent hook`. The host sends its hook payload on stdin; the command writes the host's response on stdout, or nothing. One binary serves Claude Code and Codex alike and runs on Windows.
 
 | Hook | Fires on | Question it answers | Default when it has something to say |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Exactly two JSON shapes are emitted, the two Claude Code and Codex both accept:
 ## Command reference
 
 ```bash
-vulnetix agent hook [--event <name>] [--root <dir>]
+vulnesis agent hook [--event <name>] [--root <dir>]
 ```
 
 | Flag | Default | Meaning |

@@ -18,7 +18,7 @@ A client you believe is firewalled and is not is worse than one you know is not.
 ## 1. Local configuration
 
 ```bash
-vulnetix ai-firewall status
+vulnesis ai-firewall status
 ```
 
 Every client you use should be `wired`. A `points elsewhere` client has a base URL that is not the gateway and is reported as `bypasses_firewall`. The checks are listed on [Status and checks](/ai-firewall/cli/status-and-checks/).
@@ -53,13 +53,13 @@ Full list: [Headers](/ai-firewall/reference/headers/).
 curl proves the gateway works. Only the client you care about proves that client is wired. Add a rule that blocks a string nobody types, then ask the agent or app to repeat that string:
 
 ```bash
-vulnetix ai-firewall policy guardrail canary \
+vulnesis ai-firewall policy guardrail canary \
   --rule-type blocked_pattern --action block --pattern 'canary-a1b2c3' --priority 1
 ```
 
 The client should show a `403` with `code: request_blocked` and `blocked_by: canary`. Errors come back in the client's own dialect, so Claude Code prints the message instead of a bare status. A normal answer means that client is not going through the gateway; go back to `status` and look at its base URL.
 
-Guardrail changes reach the gateway within 30 seconds, the policy cache lifetime. Remove the canary afterwards with `vulnetix ai-firewall policy guardrail canary --uuid <uuid> --delete`, taking the UUID from `vulnetix ai-firewall get -o json`.
+Guardrail changes reach the gateway within 30 seconds, the policy cache lifetime. Remove the canary afterwards with `vulnesis ai-firewall policy guardrail canary --uuid <uuid> --delete`, taking the UUID from `vulnesis ai-firewall get -o json`.
 
 ## 4. Test rules without calling a provider
 

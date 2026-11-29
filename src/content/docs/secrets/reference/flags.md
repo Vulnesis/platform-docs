@@ -1,6 +1,6 @@
 ---
 title: Flags
-description: Every flag vulnetix secrets accepts, with type, default and effect, including the family flags that do nothing on this command.
+description: Every flag vulnesis secrets accepts, with type, default and effect, including the family flags that do nothing on this command.
 order: 1
 sources: [cli/cmd/specialized_scans.go, cli/cmd/scan.go, cli/internal/scanopts/surface.go, cli/internal/scanopts/failon.go, cli/internal/scanopts/deployment.go, cli/cmd/root.go]
 checked: [cli@2449840]
@@ -8,10 +8,10 @@ updated: 02 Nov 2026
 ---
 
 ```text
-vulnetix secrets [flags]
+vulnesis secrets [flags]
 ```
 
-`vulnetix secrets` takes the flags of the whole scan family (`scan`, `sca`, `sast`, `secrets`, `containers`, `iac`) so a pipeline can pass the same words to each. This page lists them by what they do on this command. `vulnetix secrets --help` prints the same set.
+`vulnesis secrets` takes the flags of the whole scan family (`scan`, `sca`, `sast`, `secrets`, `containers`, `iac`) so a pipeline can pass the same words to each. This page lists them by what they do on this command. `vulnesis secrets --help` prints the same set.
 
 ## What to scan
 

@@ -18,7 +18,7 @@ Public repositories can be created by mistake with internal code, or used to hos
 | Severity | Low |
 | Confidence | high |
 | CWE | [CWE-200](https://cwe.mitre.org/data/definitions/200.html) |
-| Command | `vulnetix gha org`, `vulnetix gha audit` |
+| Command | `vulnesis gha org`, `vulnesis gha audit` |
 | Needs | org. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Restrict public repository creation to owners.
 ## Run only this rule
 
 ```sh
-vulnetix gha org --rule VNX-GH-303
+vulnesis gha org --rule VNX-GH-303
 ```
 
 ## Scoring

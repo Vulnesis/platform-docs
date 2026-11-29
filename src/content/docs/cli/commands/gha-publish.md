@@ -1,5 +1,5 @@
 ---
-title: "vulnetix gha publish"
+title: "vulnesis gha publish"
 nav: gha publish
 description: Publish scan results into GitHub code scanning, the dependency graph, release assets, security advisories and campaigns, with flags, tokens and permissions.
 order: 6
@@ -8,7 +8,7 @@ checked: [cli@3e6fd831d]
 updated: 03 Nov 2026
 ---
 
-`vulnetix gha publish` sends results the CLI already wrote into GitHub, in the formats GitHub reads itself. It is independent of sending them to Vulnesis: it needs no Vulnesis credentials, and [`gha upload`](/cli/ci-cd/gha-command/) and the scan's own upload are unaffected by it.
+`vulnesis gha publish` sends results the CLI already wrote into GitHub, in the formats GitHub reads itself. It is independent of sending them to Vulnesis: it needs no Vulnesis credentials, and [`gha upload`](/cli/ci-cd/gha-command/) and the scan's own upload are unaffected by it.
 
 | Subcommand | Publishes | Since |
 |---|---|---|
@@ -39,7 +39,7 @@ A 401, 403 or 404 is reported with the permission the token lacks. A pull reques
 `scan`, `sca`, `sast`, `secrets`, `iac` and `containers` take `--github-publish` with `code-scanning`, `dependency-graph`, or both, comma-separated or repeated:
 
 ```sh
-vulnetix scan --github-publish code-scanning,dependency-graph
+vulnesis scan --github-publish code-scanning,dependency-graph
 ```
 
 At the end of the scan it publishes the scan's own results. It uploads an empty result set for each scanner that ran clean, so alerts that were fixed close. `code-scanning` forces `--no-cache`, because a cached run must never close an alert that is still real. A failure prints a warning only: the scan's exit code and its upload to Vulnesis are unaffected, and a community run with no Vulnesis credentials still publishes to GitHub.
@@ -47,16 +47,16 @@ At the end of the scan it publishes the scan's own results. It uploads an empty 
 Add `--github-publish-dry-run` to see what would be published: it writes the per-kind SARIF files under `.vulnetix/code-scanning/` and prints the dependency graph snapshot, and submits nothing to GitHub.
 
 ```sh
-vulnetix scan --github-publish code-scanning,dependency-graph --github-publish-dry-run
+vulnesis scan --github-publish code-scanning,dependency-graph --github-publish-dry-run
 ```
 
 > [!CAREFUL] sca before v3.166.1
-> Before v3.166.1, `vulnetix sca --github-publish ...` exits with `unknown flag`, so the [sca action](/sca/github-actions/sca/) fails when `github-code-scanning` or `dependency-graph` is `true`. Run `vulnetix scan` or `vulnetix sast`, or publish `sca.sarif` and the SBOM with the [github-publish action](/cli/github-actions/github-publish/), which calls the subcommands below.
+> Before v3.166.1, `vulnesis sca --github-publish ...` exits with `unknown flag`, so the [sca action](/sca/github-actions/sca/) fails when `github-code-scanning` or `dependency-graph` is `true`. Run `vulnesis scan` or `vulnesis sast`, or publish `sca.sarif` and the SBOM with the [github-publish action](/cli/github-actions/github-publish/), which calls the subcommands below.
 
 ## code-scanning
 
 ```sh
-vulnetix gha publish code-scanning [--path .] [--sarif <file>]... [--out-dir <dir>] [--wait 2m] [--checkout-uri <uri>] [--dry-run] [--repo] [--sha] [--ref]
+vulnesis gha publish code-scanning [--path .] [--sarif <file>]... [--out-dir <dir>] [--wait 2m] [--checkout-uri <uri>] [--dry-run] [--repo] [--sha] [--ref]
 ```
 
 Uploads every `.vulnetix/*.sarif` under `--path`, or each `--sarif`. The files are merged and split into one upload per scanner kind, with the category `vulnetix/<kind>/`, so a secrets upload never closes a SAST alert. Results get GitHub's line hash fingerprint where they lack one. The files that were uploaded are written to `.vulnetix/code-scanning/<kind>.sarif`.
@@ -76,7 +76,7 @@ A run keeps its 25,000 most severe results, because code scanning rejects more, 
 ## dependency-graph
 
 ```sh
-vulnetix gha publish dependency-graph [--path .] [--sbom <file>] [--correlator <id>] [--dry-run] [--repo] [--sha] [--ref]
+vulnesis gha publish dependency-graph [--path .] [--sbom <file>] [--correlator <id>] [--dry-run] [--repo] [--sha] [--ref]
 ```
 
 Builds a dependency graph snapshot from a CycloneDX SBOM (default `<path>/.vulnetix/sbom.cdx.json`) and posts it to the repository.
@@ -94,7 +94,7 @@ Components without a purl cannot be named to the dependency graph and are skippe
 ## release-assets
 
 ```sh
-vulnetix gha publish release-assets [file...] [--tag <tag>] [--manifest <file>] [--clobber] [--create] [--repo]
+vulnesis gha publish release-assets [file...] [--tag <tag>] [--manifest <file>] [--clobber] [--create] [--repo]
 ```
 
 Attaches the named files to the release for `--tag`. With no files named, it attaches every file in the artifact manifest (`--manifest`, else `--artifact-manifest` or `VULNESIS_ARTIFACT_MANIFEST`), including the `.sig`, `.pem` and `.intoto.jsonl` files of a signed SBOM. See [Artifact manifest](/cli/reference/artifact-manifest/).
@@ -110,14 +110,14 @@ Attaches the named files to the release for `--tag`. With no files named, it att
 Two files with the same base name in one run: the second is skipped with a message. The upload host comes from the release's `upload_url`, so GitHub Enterprise Server works.
 
 ```sh
-vulnetix sca --artifact-manifest "$RUNNER_TEMP/vx.jsonl"
-vulnetix gha publish release-assets --tag "$GITHUB_REF_NAME" --manifest "$RUNNER_TEMP/vx.jsonl" --clobber
+vulnesis sca --artifact-manifest "$RUNNER_TEMP/vx.jsonl"
+vulnesis gha publish release-assets --tag "$GITHUB_REF_NAME" --manifest "$RUNNER_TEMP/vx.jsonl" --clobber
 ```
 
 ## advisories
 
 ```sh
-GITHUB_TOKEN=$ADVISORY_PAT vulnetix gha publish advisories [--path .] [--sarif <file>]... [--min-severity high] [--max 10] [--dry-run] [--repo]
+GITHUB_TOKEN=$ADVISORY_PAT vulnesis gha publish advisories [--path .] [--sarif <file>]... [--min-severity high] [--max 10] [--dry-run] [--repo]
 ```
 
 Drafts GitHub repository security advisories for this repository's own SAST findings.
@@ -142,7 +142,7 @@ Drafts GitHub repository security advisories for this repository's own SAST find
 ## campaigns
 
 ```sh
-VULNESIS_ORG_ID=... VULNESIS_API_KEY=... GH_TOKEN=$ORG_PAT vulnetix gha publish campaigns --org acme [--recreate-on-scope-change] [--default-days 90] [--dry-run]
+VULNESIS_ORG_ID=... VULNESIS_API_KEY=... GH_TOKEN=$ORG_PAT vulnesis gha publish campaigns --org acme [--recreate-on-scope-change] [--default-days 90] [--dry-run]
 ```
 
 The command is available since v3.166.0 and needs a Pro plan.

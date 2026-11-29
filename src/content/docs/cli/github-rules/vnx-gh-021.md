@@ -18,7 +18,7 @@ Token-theft campaigns add a step that dumps every secret (or the whole environme
 | Severity | Critical |
 | Confidence | high |
 | CWE | [CWE-200](https://cwe.mitre.org/data/definitions/200.html), [CWE-506](https://cwe.mitre.org/data/definitions/506.html) |
-| Command | `vulnetix gha workflows`, `vulnetix gha audit` |
+| Command | `vulnesis gha workflows`, `vulnesis gha audit` |
 | Mappings | T1552.001, T1567 |
 
 ## Remediation
@@ -28,7 +28,7 @@ Remove the step and treat every secret available to the workflow as compromised:
 ## Run only this rule
 
 ```sh
-vulnetix gha workflows --rule VNX-GH-021
+vulnesis gha workflows --rule VNX-GH-021
 ```
 
 ## Scoring

@@ -21,7 +21,7 @@ When the first workspace folder is available, the extension looks for a usable `
 | 3 | The newest copy previously downloaded into the extension's global storage (`<globalStorage>/cli/<tag>/vulnetix`) | Skipped silently, next step |
 | 4 | None found | Prompt to download |
 
-A candidate is usable when it is executable and `vulnetix lsp --version` prints a handshake with protocol version `1`. A binary on `PATH` that is too old to have `lsp` is skipped, not reported.
+A candidate is usable when it is executable and `vulnesis lsp --version` prints a handshake with protocol version `1`. A binary on `PATH` that is too old to have `lsp` is skipped, not reported.
 
 ## 2. Download, if needed
 
@@ -40,7 +40,7 @@ The download shows progress in a notification and can be cancelled. A checksum m
 The extension runs:
 
 ```sh
-vulnetix lsp --debounce-ms=400 --memory-limit-mb=2048 --no-analytics
+vulnesis lsp --debounce-ms=400 --memory-limit-mb=2048 --no-analytics
 ```
 
 with the values from `vulnetix.scan.debounceMs` and `vulnetix.lsp.memoryLimitMb`, in the workspace folder. On `initialize` the server indexes the workspace, compiles the rules it runs while you type, then checks every dependency manifest it found. Until the rules are loaded, opened files get no code findings rather than an empty list, so a file never reads as clean before it was checked.

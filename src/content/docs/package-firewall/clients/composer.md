@@ -19,7 +19,7 @@ updated: 03 Nov 2026
 ## Automatic setup
 
 ```bash
-vulnetix package-firewall composer
+vulnesis package-firewall composer
 ```
 
 This writes two whole files under `~/.composer/`, backing up existing ones to `.vulnetix.bak`.

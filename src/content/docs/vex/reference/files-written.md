@@ -21,11 +21,11 @@ updated: 02 Nov 2026
 | `jail.vex.json` | `jail` | The jail verdict |
 | `sbom.cdx.json` | `triage` (default `--vex-output`) | CycloneDX VEX analysis on the SBOM's vulnerabilities |
 
-`vulnetix vex apply --vex .vulnetix/ --bom .vulnetix/sbom.cdx.json` reads all of them. Non-VEX JSON files in the directory are skipped.
+`vulnesis vex apply --vex .vulnetix/ --bom .vulnetix/sbom.cdx.json` reads all of them. Non-VEX JSON files in the directory are skipped.
 
 ## Writing VEX from triage
 
-`vulnetix triage --provider vulnetix` records a decision about a vulnerability and writes it as VEX.
+`vulnesis triage --provider vulnetix` records a decision about a vulnerability and writes it as VEX.
 
 | Flag | Default | Description |
 |---|---|---|
@@ -35,7 +35,7 @@ updated: 02 Nov 2026
 | `--vex-justification` | | For `not_affected`: `component_not_present`, `vulnerable_code_not_present`, `vulnerable_code_not_in_execute_path`, `vulnerable_code_cannot_be_controlled_by_adversary`, `inline_mitigations_already_exist` |
 
 ```bash
-vulnetix triage CVE-2024-0001 --provider vulnetix --vex-format openvex --vex-output .vulnetix/triage.openvex.json \
+vulnesis triage CVE-2024-0001 --provider vulnetix --vex-format openvex --vex-output .vulnetix/triage.openvex.json \
   --vex-status not_affected --vex-justification vulnerable_code_not_in_execute_path
 ```
 

@@ -88,7 +88,7 @@ The `402` body:
 
 `requiredPlan` is the feature's plan floor; the add-on is needed as well. A `DELETE` is never refused for a missing add-on, so an organisation whose add-on has lapsed can still remove what it configured. In [Platform IaC](/platform-iac/), a document whose kind needs an add-on you do not hold (`DetectionRuleFeed`, `RuntimeSensorPolicy`) is listed under `skipped` with code `addon_required`, and the rest of the request still applies.
 
-The CLI never decides entitlement itself. On a `402` or a `planLocked` answer, the Vulnesis sensor keeps its last good configuration and its queued events, retries with backoff, and logs once, naming the add-on. `vulnetix auth status` prints "requires the Package Firewall add-on" only when the API says so.
+The CLI never decides entitlement itself. On a `402` or a `planLocked` answer, the Vulnesis sensor keeps its last good configuration and its queued events, retries with backoff, and logs once, naming the add-on. `vulnesis auth status` prints "requires the Package Firewall add-on" only when the API says so.
 
 ## Reading entitlement
 

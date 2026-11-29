@@ -1,7 +1,7 @@
 ---
 title: GitHub posture commands
 nav: gha posture
-description: vulnetix gha workflows, actions, settings, org and audit check GitHub Actions workflows, actions and repository and organisation settings against VNX-GH rules.
+description: vulnesis gha workflows, actions, settings, org and audit check GitHub Actions workflows, actions and repository and organisation settings against VNX-GH rules.
 order: 5
 sources: [cli/cmd/gha_analysis.go, cli/cmd/gha.go, cli/internal/ghtasks/docs.go, cli/internal/analyze/forge/auth.go, vdb-sca-match/ghaudit/rule.go]
 checked: [cli@24498404a, vdb-sca-match@v0.8.14]
@@ -9,11 +9,11 @@ updated: 02 Nov 2026
 ---
 
 ```sh
-vulnetix gha workflows [path] [flags]
-vulnetix gha actions   [path] [flags]
-vulnetix gha settings  [flags]
-vulnetix gha org       [flags]
-vulnetix gha audit     [path] [flags]
+vulnesis gha workflows [path] [flags]
+vulnesis gha actions   [path] [flags]
+vulnesis gha settings  [flags]
+vulnesis gha org       [flags]
+vulnesis gha audit     [path] [flags]
 ```
 
 These commands run the [GitHub posture rules](/cli/github-rules/overview/) (`VNX-GH-001` to `VNX-GH-309`), the same engine the Software Factory runs on GitHub App events. The other `gha` subcommands, `upload`, `status` and `setup`, publish third-party scanner reports and are on [gha upload and status](/cli/ci-cd/gha-command/).
@@ -60,12 +60,12 @@ All five commands take the same flags.
 ## Examples
 
 ```sh
-vulnetix gha workflows                                   # this checkout, table output
-vulnetix gha workflows --rule VNX-GH-001,VNX-GH-003      # two rules only
-vulnetix gha actions --fail-on high
-vulnetix gha audit --repo acme/api --format sarif --output gh.sarif
-vulnetix gha org --org acme --json
-vulnetix gha audit --upload                              # publish next to the factory's findings
+vulnesis gha workflows                                   # this checkout, table output
+vulnesis gha workflows --rule VNX-GH-001,VNX-GH-003      # two rules only
+vulnesis gha actions --fail-on high
+vulnesis gha audit --repo acme/api --format sarif --output gh.sarif
+vulnesis gha org --org acme --json
+vulnesis gha audit --upload                              # publish next to the factory's findings
 ```
 
 ## In GitHub Actions
@@ -94,7 +94,7 @@ jobs:
       - name: Check workflows and actions
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: vulnetix gha workflows --format sarif --output gha.sarif --fail-on high
+        run: vulnesis gha workflows --format sarif --output gha.sarif --fail-on high
       - if: always()
         uses: github/codeql-action/upload-sarif@v3
         with:

@@ -1,6 +1,6 @@
 ---
 title: "Third-party scanners"
-description: "Every scanner vulnetix gha setup can add to a GitHub Actions workflow, the job it writes, and how each report reaches Vulnesis."
+description: "Every scanner vulnesis gha setup can add to a GitHub Actions workflow, the job it writes, and how each report reaches Vulnesis."
 order: 3
 sources: ["cli/internal/ghasetup/catalog", "cli/internal/ghasetup/render.go", "cli/internal/ghasetup/ghasetupgen/main.go"]
 checked: ["cli@5301e4f91"]
@@ -19,9 +19,9 @@ first-party Vulnesis scans.
 From inside the repository:
 
 ```sh
-vulnetix gha setup --list        # what is available
-vulnetix gha setup gosec         # write the workflow
-vulnetix gha setup trivy-fs      # add another; the first is kept
+vulnesis gha setup --list        # what is available
+vulnesis gha setup gosec         # write the workflow
+vulnesis gha setup trivy-fs      # add another; the first is kept
 ```
 
 That writes `.github/workflows/vulnetix-scanners.yml`. Set two repository
@@ -32,7 +32,7 @@ secrets and push:
 | `VULNESIS_ORG_ID` | your organisation uuid |
 | `VULNESIS_API_KEY` | an API key for that organisation |
 
-After the run, `vulnetix gha status` reports what landed.
+After the run, `vulnesis gha status` reports what landed.
 
 ## How it fits together
 
@@ -152,7 +152,7 @@ shape without any change to your repository.
 Runs a repository's own Rego policies and their unit tests.
 
 ```sh
-vulnetix gha setup conftest
+vulnesis gha setup conftest
 ```
 
 The job it adds:
@@ -206,7 +206,7 @@ Baseline dynamic scan of a running target. Runs only when ZAP_TARGET_URL is set.
 > ZAP's baseline script writes its own JSON, not SARIF, so it is converted here. Only ever point this at a target you are authorised to test.
 
 ```sh
-vulnetix gha setup owasp-zap
+vulnesis gha setup owasp-zap
 ```
 
 The job it adds:
@@ -328,7 +328,7 @@ The job it adds:
 AWS CloudFormation template linter with SARIF output.
 
 ```sh
-vulnetix gha setup cfn-lint
+vulnesis gha setup cfn-lint
 ```
 
 The job it adds:
@@ -388,7 +388,7 @@ Policy-as-code checks for Terraform, CloudFormation, Kubernetes and more.
 > Checkov writes its SARIF as results.sarif, the same filename KICS uses. Tool identity comes from the SARIF driver and the artifact name, never the filename.
 
 ```sh
-vulnetix gha setup checkov
+vulnesis gha setup checkov
 ```
 
 The job it adds:
@@ -432,7 +432,7 @@ The job it adds:
 Infrastructure-as-code misconfiguration scanning.
 
 ```sh
-vulnetix gha setup kics
+vulnesis gha setup kics
 ```
 
 The job it adds:
@@ -467,7 +467,7 @@ The job it adds:
 Kubernetes manifest and Helm chart misconfiguration checks.
 
 ```sh
-vulnetix gha setup kube-linter
+vulnesis gha setup kube-linter
 ```
 
 The job it adds:
@@ -513,7 +513,7 @@ The job it adds:
 Kubernetes posture scanning against NSA, MITRE and CIS controls.
 
 ```sh
-vulnetix gha setup kubescape
+vulnesis gha setup kubescape
 ```
 
 The job it adds:
@@ -557,7 +557,7 @@ The job it adds:
 Rego-based policy checks over Terraform, CloudFormation and Kubernetes.
 
 ```sh
-vulnetix gha setup regula
+vulnesis gha setup regula
 ```
 
 The job it adds:
@@ -604,7 +604,7 @@ The job it adds:
 Snyk's infrastructure-as-code scan. Runs only when SNYK_TOKEN is set.
 
 ```sh
-vulnetix gha setup snyk-iac
+vulnesis gha setup snyk-iac
 ```
 
 The job it adds:
@@ -655,7 +655,7 @@ The job it adds:
 Terraform policy violations.
 
 ```sh
-vulnetix gha setup terrascan
+vulnesis gha setup terrascan
 ```
 
 The job it adds:
@@ -705,7 +705,7 @@ The job it adds:
 Terraform linting, including provider-specific invalid-configuration checks.
 
 ```sh
-vulnetix gha setup tflint
+vulnesis gha setup tflint
 ```
 
 The job it adds:
@@ -755,7 +755,7 @@ The job it adds:
 Terraform static analysis. Upstream now recommends Trivy config.
 
 ```sh
-vulnetix gha setup tfsec
+vulnesis gha setup tfsec
 ```
 
 The job it adds:
@@ -790,7 +790,7 @@ Misconfiguration scan of IaC and Dockerfiles.
 > The artifact name must stay "trivy-config" so this is not filed as an SCA scan; see the trivy-fs note.
 
 ```sh
-vulnetix gha setup trivy-config
+vulnesis gha setup trivy-config
 ```
 
 The job it adds:
@@ -826,7 +826,7 @@ The job it adds:
 License, package, and copyright inventory exported as CycloneDX JSON.
 
 ```sh
-vulnetix gha setup scancode
+vulnesis gha setup scancode
 ```
 
 The job it adds:
@@ -898,7 +898,7 @@ The job it adds:
 Rust lints, converted to SARIF.
 
 ```sh
-vulnetix gha setup clippy
+vulnesis gha setup clippy
 ```
 
 The job it adds:
@@ -941,7 +941,7 @@ The job it adds:
 JavaScript and TypeScript lint findings exported as SARIF.
 
 ```sh
-vulnetix gha setup eslint
+vulnesis gha setup eslint
 ```
 
 The job it adds:
@@ -998,7 +998,7 @@ The job it adds:
 Aggregated Go linter suite with SARIF output.
 
 ```sh
-vulnetix gha setup golangci-lint
+vulnesis gha setup golangci-lint
 ```
 
 The job it adds:
@@ -1052,7 +1052,7 @@ The job it adds:
 Ruby lint and security cops converted from RuboCop JSON to SARIF.
 
 ```sh
-vulnetix gha setup rubocop
+vulnesis gha setup rubocop
 ```
 
 The job it adds:
@@ -1194,7 +1194,7 @@ The job it adds:
 Fast Python linter configured for security rules and SARIF output.
 
 ```sh
-vulnetix gha setup ruff
+vulnesis gha setup ruff
 ```
 
 The job it adds:
@@ -1248,7 +1248,7 @@ Shell script analysis, including quoting and injection mistakes.
 > ShellCheck has no SARIF writer of its own, so its json1 output is converted here. The driver name must stay "ShellCheck" or the findings are attributed to nothing.
 
 ```sh
-vulnetix gha setup shellcheck
+vulnesis gha setup shellcheck
 ```
 
 The job it adds:
@@ -1385,7 +1385,7 @@ The job it adds:
 CSS and preprocessor lint findings exported as SARIF.
 
 ```sh
-vulnetix gha setup stylelint
+vulnesis gha setup stylelint
 ```
 
 The job it adds:
@@ -1437,7 +1437,7 @@ The job it adds:
 Swift code quality findings using SwiftLint native SARIF output.
 
 ```sh
-vulnetix gha setup swiftlint
+vulnesis gha setup swiftlint
 ```
 
 The job it adds:
@@ -1483,7 +1483,7 @@ The job it adds:
 Static analysis of Android and iOS application source for insecure patterns.
 
 ```sh
-vulnetix gha setup mobsfscan
+vulnesis gha setup mobsfscan
 ```
 
 The job it adds:
@@ -1533,7 +1533,7 @@ The job it adds:
 Container image best-practice scanner with SARIF output.
 
 ```sh
-vulnetix gha setup dockle
+vulnesis gha setup dockle
 ```
 
 The job it adds:
@@ -1595,7 +1595,7 @@ Vulnerability matching against the packages inside the built image.
 > "grype-image" rather than "grype": the artifact name is what files this as a container scan instead of a dependency scan.
 
 ```sh
-vulnetix gha setup grype-image
+vulnesis gha setup grype-image
 ```
 
 The job it adds:
@@ -1661,7 +1661,7 @@ The job it adds:
 Dockerfile linting.
 
 ```sh
-vulnetix gha setup hadolint
+vulnesis gha setup hadolint
 ```
 
 The job it adds:
@@ -1717,7 +1717,7 @@ The job it adds:
 Snyk's image scan. Runs only when SNYK_TOKEN is set and the repository builds an image.
 
 ```sh
-vulnetix gha setup snyk-container
+vulnesis gha setup snyk-container
 ```
 
 The job it adds:
@@ -1792,7 +1792,7 @@ The job it adds:
 CycloneDX inventory of everything installed inside the built image.
 
 ```sh
-vulnetix gha setup syft-image
+vulnesis gha setup syft-image
 ```
 
 The job it adds:
@@ -1857,7 +1857,7 @@ Vulnerability scan of the image this repository's Dockerfile builds.
 > The artifact name must stay "trivy-image": Trivy reports the driver name "Trivy" in every mode, so this is the only thing separating an image scan from a filesystem or config scan.
 
 ```sh
-vulnetix gha setup trivy-image
+vulnesis gha setup trivy-image
 ```
 
 The job it adds:
@@ -1921,7 +1921,7 @@ The job it adds:
 ProjectDiscovery Nuclei scan against a deployed URL. Set the NUCLEI_TARGET_URL repository variable before enabling.
 
 ```sh
-vulnetix gha setup nuclei
+vulnesis gha setup nuclei
 ```
 
 The job it adds:
@@ -1976,7 +1976,7 @@ The job it adds:
 Python security linter that reports common insecure coding patterns as SARIF.
 
 ```sh
-vulnetix gha setup bandit
+vulnesis gha setup bandit
 ```
 
 The job it adds:
@@ -2028,7 +2028,7 @@ The job it adds:
 Data-flow static analysis that reports where sensitive data is handled unsafely.
 
 ```sh
-vulnetix gha setup bearer
+vulnesis gha setup bearer
 ```
 
 The job it adds:
@@ -2073,7 +2073,7 @@ The job it adds:
 Ruby on Rails static analyzer with SARIF output.
 
 ```sh
-vulnetix gha setup brakeman
+vulnesis gha setup brakeman
 ```
 
 The job it adds:
@@ -2120,7 +2120,7 @@ The job it adds:
 Static analyzer for C and C++ that can emit SARIF.
 
 ```sh
-vulnetix gha setup cppcheck
+vulnesis gha setup cppcheck
 ```
 
 The job it adds:
@@ -2187,7 +2187,7 @@ The job it adds:
 Kotlin static analysis, including its security rule set.
 
 ```sh
-vulnetix gha setup detekt
+vulnesis gha setup detekt
 ```
 
 The job it adds:
@@ -2243,7 +2243,7 @@ The job it adds:
 C/C++ dangerous-function scanner that emits SARIF findings.
 
 ```sh
-vulnetix gha setup flawfinder
+vulnesis gha setup flawfinder
 ```
 
 The job it adds:
@@ -2300,7 +2300,7 @@ The job it adds:
 Go static analysis for common security mistakes.
 
 ```sh
-vulnetix gha setup gosec
+vulnesis gha setup gosec
 ```
 
 The job it adds:
@@ -2354,7 +2354,7 @@ The job it adds:
 JavaScript and TypeScript security scanner with SARIF output.
 
 ```sh
-vulnetix gha setup njsscan
+vulnesis gha setup njsscan
 ```
 
 The job it adds:
@@ -2406,7 +2406,7 @@ The job it adds:
 Open-source fork of Semgrep's engine, running the community rulesets.
 
 ```sh
-vulnetix gha setup opengrep
+vulnesis gha setup opengrep
 ```
 
 The job it adds:
@@ -2454,7 +2454,7 @@ The job it adds:
 Java static analysis using the official PMD GitHub Action and SARIF report.
 
 ```sh
-vulnetix gha setup pmd
+vulnesis gha setup pmd
 ```
 
 The job it adds:
@@ -2489,7 +2489,7 @@ The job it adds:
 PHP static analysis with taint tracking.
 
 ```sh
-vulnetix gha setup psalm
+vulnesis gha setup psalm
 ```
 
 The job it adds:
@@ -2563,7 +2563,7 @@ The job it adds:
 Multi-language static analysis with community rulesets.
 
 ```sh
-vulnetix gha setup semgrep
+vulnesis gha setup semgrep
 ```
 
 The job it adds:
@@ -2609,7 +2609,7 @@ Snyk's static analysis. Runs only when SNYK_TOKEN is set.
 > Snyk reports the driver name "Snyk" for all four of its products, so the artifact name is what separates them.
 
 ```sh
-vulnetix gha setup snyk-code
+vulnesis gha setup snyk-code
 ```
 
 The job it adds:
@@ -2661,7 +2661,7 @@ The job it adds:
 Finds security problems in the workflows themselves.
 
 ```sh
-vulnetix gha setup zizmor
+vulnesis gha setup zizmor
 ```
 
 The job it adds:
@@ -2717,7 +2717,7 @@ The job it adds:
 Multi-language CycloneDX SBOM generator for dependency inventory.
 
 ```sh
-vulnetix gha setup cdxgen
+vulnesis gha setup cdxgen
 ```
 
 The job it adds:
@@ -2764,7 +2764,7 @@ The job it adds:
 CycloneDX SBOM generation for .NET projects and solutions.
 
 ```sh
-vulnetix gha setup cyclonedx-dotnet
+vulnesis gha setup cyclonedx-dotnet
 ```
 
 The job it adds:
@@ -2816,7 +2816,7 @@ The job it adds:
 CycloneDX SBOM generation for Go modules.
 
 ```sh
-vulnetix gha setup cyclonedx-go
+vulnesis gha setup cyclonedx-go
 ```
 
 The job it adds:
@@ -2870,7 +2870,7 @@ The job it adds:
 CycloneDX SBOM from a Maven project's resolved dependency tree.
 
 ```sh
-vulnetix gha setup cyclonedx-maven
+vulnesis gha setup cyclonedx-maven
 ```
 
 The job it adds:
@@ -2924,7 +2924,7 @@ The job it adds:
 CycloneDX SBOM generation for npm projects.
 
 ```sh
-vulnetix gha setup cyclonedx-node
+vulnesis gha setup cyclonedx-node
 ```
 
 The job it adds:
@@ -2972,7 +2972,7 @@ The job it adds:
 CycloneDX SBOM generation for PHP Composer projects.
 
 ```sh
-vulnetix gha setup cyclonedx-php
+vulnesis gha setup cyclonedx-php
 ```
 
 The job it adds:
@@ -3037,7 +3037,7 @@ The job it adds:
 CycloneDX SBOM generation for Python projects.
 
 ```sh
-vulnetix gha setup cyclonedx-python
+vulnesis gha setup cyclonedx-python
 ```
 
 The job it adds:
@@ -3100,7 +3100,7 @@ The job it adds:
 CycloneDX SBOM generation for Ruby Bundler projects.
 
 ```sh
-vulnetix gha setup cyclonedx-ruby
+vulnesis gha setup cyclonedx-ruby
 ```
 
 The job it adds:
@@ -3147,7 +3147,7 @@ The job it adds:
 CycloneDX SBOM generation for Rust crates.
 
 ```sh
-vulnetix gha setup cyclonedx-rust
+vulnesis gha setup cyclonedx-rust
 ```
 
 The job it adds:
@@ -3189,7 +3189,7 @@ The job it adds:
 The dependency graph GitHub already resolved for this repository, as SPDX.
 
 ```sh
-vulnetix gha setup github-sbom
+vulnesis gha setup github-sbom
 ```
 
 The job it adds:
@@ -3235,7 +3235,7 @@ The job it adds:
 Official Go vulnerability scanner with SARIF output for module and package reachability findings.
 
 ```sh
-vulnetix gha setup govulncheck
+vulnesis gha setup govulncheck
 ```
 
 The job it adds:
@@ -3294,7 +3294,7 @@ The job it adds:
 Vulnerability matching against the installed dependency set.
 
 ```sh
-vulnetix gha setup grype
+vulnesis gha setup grype
 ```
 
 The job it adds:
@@ -3335,7 +3335,7 @@ The job it adds:
 npm dependency audit converted to SARIF for Vulnesis ingestion.
 
 ```sh
-vulnetix gha setup npm-audit
+vulnesis gha setup npm-audit
 ```
 
 The job it adds:
@@ -3384,7 +3384,7 @@ The job it adds:
 Dependency vulnerabilities from the OSV database.
 
 ```sh
-vulnetix gha setup osv-scanner
+vulnesis gha setup osv-scanner
 ```
 
 The job it adds:
@@ -3420,7 +3420,7 @@ The job it adds:
 OWASP Dependency-Check SCA scan with SARIF output. Set NVD_API_KEY as a secret for faster database updates.
 
 ```sh
-vulnetix gha setup owasp-dependency-check
+vulnesis gha setup owasp-dependency-check
 ```
 
 The job it adds:
@@ -3490,7 +3490,7 @@ The job it adds:
 JavaScript dependency vulnerability scanner exporting CycloneDX JSON.
 
 ```sh
-vulnetix gha setup retirejs
+vulnesis gha setup retirejs
 ```
 
 The job it adds:
@@ -3537,7 +3537,7 @@ The job it adds:
 Snyk's dependency scan. Runs only when SNYK_TOKEN is set.
 
 ```sh
-vulnetix gha setup snyk-oss
+vulnesis gha setup snyk-oss
 ```
 
 The job it adds:
@@ -3588,7 +3588,7 @@ The job it adds:
 CycloneDX software bill of materials.
 
 ```sh
-vulnetix gha setup syft
+vulnesis gha setup syft
 ```
 
 The job it adds:
@@ -3626,7 +3626,7 @@ Dependency scan of the checked-out tree, as both CycloneDX and SARIF.
 > Trivy reports the driver name "Trivy" for every scan mode, so the artifact name is the only thing that distinguishes a filesystem scan from a config scan. Keep it.
 
 ```sh
-vulnetix gha setup trivy-fs
+vulnesis gha setup trivy-fs
 ```
 
 The job it adds:
@@ -3672,7 +3672,7 @@ The job it adds:
 CycloneDX SBOM generation for Yarn projects.
 
 ```sh
-vulnetix gha setup yarn-cyclonedx
+vulnesis gha setup yarn-cyclonedx
 ```
 
 The job it adds:
@@ -3721,7 +3721,7 @@ The job it adds:
 Yelp detect-secrets baseline scan converted to SARIF for exposed-secret findings.
 
 ```sh
-vulnetix gha setup detect-secrets
+vulnesis gha setup detect-secrets
 ```
 
 The job it adds:
@@ -3849,7 +3849,7 @@ The job it adds:
 Hardcoded secret detection across the working tree and history.
 
 ```sh
-vulnetix gha setup gitleaks
+vulnesis gha setup gitleaks
 ```
 
 The job it adds:
@@ -3889,7 +3889,7 @@ The job it adds:
 High-signal secret detection across the working tree and git history.
 
 ```sh
-vulnetix gha setup noseyparker
+vulnesis gha setup noseyparker
 ```
 
 The job it adds:
@@ -3937,7 +3937,7 @@ The job it adds:
 Verified secret discovery from the working tree, converted from TruffleHog JSONL to SARIF.
 
 ```sh
-vulnetix gha setup trufflehog
+vulnesis gha setup trufflehog
 ```
 
 The job it adds:
@@ -4080,8 +4080,8 @@ Setting up several tools produces one file. This is `gosec`, `semgrep` and
 `trivy-fs` together, verbatim:
 
 ```yaml
-# Managed by `vulnetix gha setup`.
-# Re-run `vulnetix gha setup <tool>` to add a scanner; edits here are overwritten.
+# Managed by `vulnesis gha setup`.
+# Re-run `vulnesis gha setup <tool>` to add a scanner; edits here are overwritten.
 #
 # Each scanner runs independently and uploads its report as a workflow
 # artifact. The publish job then hands every artifact to Vulnesis in one go,
@@ -4219,8 +4219,8 @@ jobs:
       - name: Install Vulnesis CLI
         run: |
           curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 \
-            -o "$RUNNER_TEMP/vulnetix-install.sh" https://cli.vulnes.is/install.sh
-          sh "$RUNNER_TEMP/vulnetix-install.sh" --install-dir "$HOME/.local/bin"
+            -o "$RUNNER_TEMP/vulnesis-install.sh" https://cli.vulnes.is/install.sh
+          sh "$RUNNER_TEMP/vulnesis-install.sh" --install-dir "$HOME/.local/bin"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Publish scanner reports
         env:
@@ -4230,13 +4230,13 @@ jobs:
             echo "::warning::VULNESIS_ORG_ID and VULNESIS_API_KEY are not set for this repository, so the scanners ran but nothing was published. Add both as repository secrets."
             exit 0
           fi
-          vulnetix gha upload --org-id "$VULNESIS_ORG_ID" --json --no-banner --no-progress
+          vulnesis gha upload --org-id "$VULNESIS_ORG_ID" --json --no-banner --no-progress
 ```
 
 ## Self-hosted runners
 
 ```sh
-vulnetix gha setup gosec --runs-on self-hosted,Linux,X64
+vulnesis gha setup gosec --runs-on self-hosted,Linux,X64
 ```
 
 ## Checking what landed
@@ -4246,9 +4246,9 @@ non-zero when a report fails to publish, and `gha status` reports what the run
 actually recorded:
 
 ```sh
-vulnetix gha status                    # the current run, inside a workflow
-vulnetix gha status --run-id 30178087483
-vulnetix gha status --json
+vulnesis gha status                    # the current run, inside a workflow
+vulnesis gha status --run-id 30178087483
+vulnesis gha status --json
 ```
 
 Each tool appears with its own name, version, category and finding counts. A

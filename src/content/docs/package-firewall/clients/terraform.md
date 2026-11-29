@@ -16,7 +16,7 @@ updated: 03 Nov 2026
 | Mode | filter: `versions` lists are filtered; `.../download` requests are checked |
 | Cooldown | no (no publish time in the registry API) |
 | Default mirror | `https://registry.terraform.io` |
-| Automatic setup | none: `vulnetix package-firewall terraform` exits 1 |
+| Automatic setup | none: `vulnesis package-firewall terraform` exits 1 |
 
 The firewall speaks the Terraform registry protocol (`/v1/providers/...` and `/v1/modules/...`). It does not implement the provider network mirror protocol, so a `network_mirror` block pointed at it fails. Providers are keyed as `namespace/name` (`hashicorp/aws`), modules as `namespace/name/provider`.
 

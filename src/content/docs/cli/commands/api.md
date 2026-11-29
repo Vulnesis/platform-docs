@@ -1,5 +1,5 @@
 ---
-title: "vulnetix api"
+title: "vulnesis api"
 nav: api
 description: Find the OpenAPI and Swagger descriptions in a repository and upload them, so the Resolve Platform can inventory your API surface and match routes to findings.
 order: 11
@@ -8,13 +8,13 @@ checked: [cli@v4.13.1]
 updated: 04 Nov 2026
 ---
 
-`vulnetix api` finds the OpenAPI and Swagger descriptions in a working tree and uploads them to your organisation. The uploaded specs appear in the Resolve Platform under API specs, and their routes are matched to findings, so a finding on a handler names the route that reaches it.
+`vulnesis api` finds the OpenAPI and Swagger descriptions in a working tree and uploads them to your organisation. The uploaded specs appear in the Resolve Platform under API specs, and their routes are matched to findings, so a finding on a handler names the route that reaches it.
 
 Finding specs reads files only. The command sends nothing to the hosts a spec describes.
 
 ```bash
-vulnetix api discover [path] [flags]
-vulnetix api upload <file>
+vulnesis api discover [path] [flags]
+vulnesis api upload <file>
 ```
 
 Uploading needs a signed-in organisation. Community credentials can run `discover --no-upload` but cannot upload. See [Authentication](/cli/authentication/overview/).
@@ -44,13 +44,13 @@ The command prints how many specs were accepted and how many were rejected.
 
 ```bash
 # See what would be uploaded
-vulnetix api discover --no-upload
+vulnesis api discover --no-upload
 
 # Find and upload every spec in a monorepo
-vulnetix api discover ./services
+vulnesis api discover ./services
 
 # Upload a spec generated during the build
-vulnetix api upload build/openapi.json
+vulnesis api upload build/openapi.json
 ```
 
 ## Exit codes

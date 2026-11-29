@@ -29,9 +29,9 @@ With inference logging on, the gateway writes one `AiFirewallLog` row per infere
 | Where | How |
 |---|---|
 | Resolve Platform | **Inference logging** card on the Overview tab of the [AI Firewall page](https://www.vulnes.is/resolve/ai-firewall) |
-| CLI | `vulnetix ai-firewall settings --logs` (on), `--no-logs` (off) |
+| CLI | `vulnesis ai-firewall settings --logs` (on), `--no-logs` (off) |
 | Policy file | `spec.settings.logsEnabled: true` in [`.vulnetix/ai-firewall.yaml`](/ai-firewall/reference/policy-file/#specsettings) |
-| Check | `vulnetix ai-firewall status` prints `Inference logging  on` or `off` |
+| Check | `vulnesis ai-firewall status` prints `Inference logging  on` or `off` |
 
 Turning it on needs a paid plan. The CLI API answers `403 inference logging requires a paid plan`; the Resolve Platform answers with a plan-locked marker and the setting stays off. Turning it off is never gated. The gateway checks the plan again on every request, so an organisation that downgrades with the flag still on stops writing rows.
 

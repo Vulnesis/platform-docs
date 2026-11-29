@@ -7,10 +7,10 @@ checked: [ai-firewall@339de55, cli@4c8c3b7]
 updated: 02 Nov 2026
 ---
 
-Cursor keeps its model settings in application state, not a file, so the CLI never writes them. `vulnetix ai-firewall install cursor` prints the values to paste, with your UUID filled in (abridged):
+Cursor keeps its model settings in application state, not a file, so the CLI never writes them. `vulnesis ai-firewall install cursor` prints the values to paste, with your UUID filled in (abridged):
 
 ```bash
-vulnetix ai-firewall install cursor
+vulnesis ai-firewall install cursor
 ```
 
 ```text
@@ -21,7 +21,7 @@ Cursor: Settings > Models > Override OpenAI Base URL
 
 ## Set it up
 
-1. Store the provider key once: `vulnetix ai-firewall key set openai --from-env OPENAI_KEY`.
+1. Store the provider key once: `vulnesis ai-firewall key set openai --from-env OPENAI_KEY`.
 2. In **Settings > Models > API Keys**, turn on **OpenAI API Key** and paste your Vulnesis API key.
 3. Turn on **Override OpenAI Base URL** and set `https://guardrails.vulnes.is/openai/<uuid>/v1`.
 4. Add the model ids you will use, such as `gpt-4o-mini`. Cursor does not read the list from the gateway, and the gateway refuses models your policy does not allow.
@@ -34,7 +34,7 @@ Menu names are Cursor's and change between releases.
 
 ## Verify
 
-`vulnetix ai-firewall status` reports Cursor as `manual`, because the CLI cannot read application state. `manual` does not mean wired.
+`vulnesis ai-firewall status` reports Cursor as `manual`, because the CLI cannot read application state. `manual` does not mean wired.
 
 Inside Cursor, the key's **Verify** button sends a request to the base URL. Then send a chat message that one of your guardrails blocks: a `403` naming the rule in the chat pane proves that request went through. Requests that do arrive appear in the [inventory](/ai-firewall/operations/inventory/) under the client `cursor`.
 

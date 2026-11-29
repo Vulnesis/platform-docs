@@ -45,7 +45,7 @@ Feed files are public, so anyone who can change what a URL serves could change y
 
 The base64 of an Ed25519 signature over the exact bytes of `manifest.json`. Vulnesis signs every publish when its signing key is configured. A feed published without it has no `.sig` file.
 
-The public key is a base64 string of the raw 32 bytes. Release builds of `vulnetix-sensor` have it pinned, so the sensor verifies without being told. Pass `--feed-key` (or set `VULNESIS_FEED_KEY`) only to override it, for example during a key rotation.
+The public key is a base64 string of the raw 32 bytes. Release builds of `vulnesis-sensor` have it pinned, so the sensor verifies without being told. Pass `--feed-key` (or set `VULNESIS_FEED_KEY`) only to override it, for example during a key rotation.
 
 ## Verify by hand
 
@@ -84,4 +84,4 @@ The `<file>.sha256` beside each file is a convenience for scripts that do not ch
 | A file whose SHA-256 does not match the manifest | The feed is refused outright, signed or not |
 | `manifest.json` unchanged since the last fetch (same ETag) | Nothing is reloaded |
 
-`vulnetix-sensor tetragon-policy` is stricter: it refuses to run without a key, because the policy it renders blocks in the kernel.
+`vulnesis-sensor tetragon-policy` is stricter: it refuses to run without a key, because the policy it renders blocks in the kernel.

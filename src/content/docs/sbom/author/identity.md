@@ -67,7 +67,7 @@ CycloneDX requires `serialNumber` to be an RFC 4122 UUID, written `urn:uuid:<uui
 The third form is the useful one: name the release, and every rebuild of that release carries the same serial without you storing a UUID anywhere.
 
 ```bash
-vulnetix cdx --bom-serial "payment-service-$VERSION" --bom-version 1
+vulnesis cdx --bom-serial "payment-service-$VERSION" --bom-version 1
 ```
 
 ## Versions and rewrites
@@ -99,6 +99,6 @@ See [Overlay files](/sbom/author/overlay/).
 
 | Writes | Identity |
 |---|---|
-| `vulnetix image` | No manufacturer |
-| `vulnetix triage --vex-format cdx`, `vulnetix jail --vex-format cyclonedx` | VEX documents with `metadata.authors` of `Vulnesis`, because they carry decisions recorded in Vulnetix. No manufacturer. |
+| `vulnesis image` | No manufacturer |
+| `vulnesis triage --vex-format cdx`, `vulnesis jail --vex-format cyclonedx` | VEX documents with `metadata.authors` of `Vulnesis`, because they carry decisions recorded in Vulnetix. No manufacturer. |
 | `bom enrich`, `bom import` | The input's identity, unchanged. The command appends itself to `metadata.tools`. |

@@ -18,7 +18,7 @@ You need a Vulnesis API key: your organisation UUID and a 64-character hex diges
 | Method | Steps |
 |---|---|
 | Resolve Platform | Sign up at [vulnes.is/vdb-register](https://www.vulnes.is/vdb-register) and copy the API key from the dashboard. |
-| CLI | `vulnetix auth login` opens a browser sign-in and stores the credential. `vulnetix auth status` shows the organisation and plan. |
+| CLI | `vulnesis auth login` opens a browser sign-in and stores the credential. `vulnesis auth status` shows the organisation and plan. |
 | Inside the agent | Connect with no header, then ask the agent to run `vulnetix_auth_start`. Approve in the browser, and `vulnetix_auth_poll` returns the full header value. See [Authentication](/mcp-server/get-started/authentication/). |
 
 The header value is always:

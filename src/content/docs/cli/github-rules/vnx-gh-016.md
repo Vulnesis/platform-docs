@@ -18,7 +18,7 @@ Self-hosted runners are not ephemeral by default: code from a pull request can p
 | Severity | High |
 | Confidence | medium |
 | CWE | [CWE-829](https://cwe.mitre.org/data/definitions/829.html), [CWE-668](https://cwe.mitre.org/data/definitions/668.html) |
-| Command | `vulnetix gha workflows`, `vulnetix gha audit` |
+| Command | `vulnesis gha workflows`, `vulnesis gha audit` |
 | Uses, when available | repo, runner groups, to rate each finding against the repository's own configuration. |
 | Mappings | T1078 |
 
@@ -29,7 +29,7 @@ Run pull request workflows on GitHub-hosted runners, or on ephemeral (just-in-ti
 ## Run only this rule
 
 ```sh
-vulnetix gha workflows --rule VNX-GH-016
+vulnesis gha workflows --rule VNX-GH-016
 ```
 
 ## Scoring

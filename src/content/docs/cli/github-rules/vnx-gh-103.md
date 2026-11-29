@@ -18,7 +18,7 @@ GitHub serves commits from any fork through the parent repository's URL. An atta
 | Severity | Critical |
 | Confidence | high |
 | CWE | [CWE-345](https://cwe.mitre.org/data/definitions/345.html), [CWE-494](https://cwe.mitre.org/data/definitions/494.html) |
-| Command | `vulnetix gha actions`, `vulnetix gha audit` |
+| Command | `vulnesis gha actions`, `vulnesis gha audit` |
 | Needs | action refs. Without them the rule is reported as not evaluated, never as passed. |
 | Mappings | T1195.001 |
 
@@ -29,7 +29,7 @@ Replace the SHA with one that is reachable from a branch or tag of the action re
 ## Run only this rule
 
 ```sh
-vulnetix gha actions --rule VNX-GH-103
+vulnesis gha actions --rule VNX-GH-103
 ```
 
 ## Scoring

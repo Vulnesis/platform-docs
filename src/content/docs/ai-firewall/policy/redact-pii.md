@@ -13,7 +13,7 @@ updated: 02 Nov 2026
 Redaction is for data the model does not need to do the job. A `pii_redact` rule with action `redact` replaces each match with the literal `[REDACTED]` and forwards the request.
 
 ```bash
-vulnetix ai-firewall policy guardrail redact-pii \
+vulnesis ai-firewall policy guardrail redact-pii \
   --rule-type pii_redact \
   --action redact \
   --priority 50
@@ -66,10 +66,10 @@ A redacted request is forwarded and the client gets the provider's ordinary `200
 A redaction rewrites the request in place, and rules at a higher priority number see the rewritten text. To let a redaction defuse a block, give it the lower number:
 
 ```bash
-vulnetix ai-firewall policy guardrail redact-pii \
+vulnesis ai-firewall policy guardrail redact-pii \
   --rule-type pii_redact --action redact --priority 50
 
-vulnetix ai-firewall policy guardrail no-customer-domain \
+vulnesis ai-firewall policy guardrail no-customer-domain \
   --rule-type blocked_pattern --action block \
   --pattern='(?i)@customer\.example\b' --priority 60
 ```

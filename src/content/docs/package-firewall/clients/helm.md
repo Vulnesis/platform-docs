@@ -19,14 +19,14 @@ updated: 03 Nov 2026
 Helm repositories are per URL, and the firewall serves the first active `helm` mirror that answers. The seeded default is a single third-party chart repository. Set your own:
 
 ```bash
-vulnetix config set package-firewall helm https://charts.example.com --priority 0
-vulnetix config set package-firewall helm https://evgkrsk.github.io/nxs-universal-chart --disable
+vulnesis config set package-firewall helm https://charts.example.com --priority 0
+vulnesis config set package-firewall helm https://evgkrsk.github.io/nxs-universal-chart --disable
 ```
 
 ## Automatic setup
 
 ```bash
-vulnetix package-firewall helm
+vulnesis package-firewall helm
 ```
 
 This replaces `~/.config/helm/repositories.yaml` (existing file backed up to `.vulnetix.bak`):

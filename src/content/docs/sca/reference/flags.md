@@ -1,7 +1,7 @@
 ---
-title: vulnetix sca flag reference
+title: vulnesis sca flag reference
 nav: Flags
-description: Every flag vulnetix sca accepts, with type, default and effect, including the hidden legacy spellings.
+description: Every flag vulnesis sca accepts, with type, default and effect, including the hidden legacy spellings.
 order: 1
 sources: [cli/cmd/scan.go, cli/cmd/specialized_scans.go, cli/cmd/root.go, cli/internal/scanopts/surface.go, cli/internal/scanopts/failon.go, cli/internal/scanopts/deployment.go, cli/internal/scanopts/authorship.go, cli/cmd/license_policy.go]
 checked: [cli@4c8c3b7]
@@ -9,10 +9,10 @@ updated: 02 Nov 2026
 ---
 
 ```bash
-vulnetix sca [flags]
+vulnesis sca [flags]
 ```
 
-`vulnetix fix` accepts the same set, with the renamed autofix flags described on [vulnetix fix](/sca/autofix/fix/). Global flags (`--verbose`, `--no-progress`, `--disable-memory`, credentials) are on the [CLI reference](/cli/reference/global-flags/).
+`vulnesis fix` accepts the same set, with the renamed autofix flags described on [vulnetix fix](/sca/autofix/fix/). Global flags (`--verbose`, `--no-progress`, `--disable-memory`, credentials) are on the [CLI reference](/cli/reference/global-flags/).
 
 ## Discovery
 
@@ -89,7 +89,7 @@ See [Gates and exit codes](/sca/gates/fail-on/). An org [quality gate](/sca/gate
 
 ## Accepted, with no effect on `sca`
 
-These belong to the shared scan flag set. They matter for other scanners in `vulnetix scan`.
+These belong to the shared scan flag set. They matter for other scanners in `vulnesis scan`.
 
 | Flags | Used by |
 |---|---|

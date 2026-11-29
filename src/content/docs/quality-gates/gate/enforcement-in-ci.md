@@ -29,7 +29,7 @@ The gate is skipped, and only flags apply, when:
 With `--verbose`, each setting the organization applied is printed to stderr. Organization policy `severity=high`, `cooldown=3`:
 
 ```bash
-vulnetix scan --severity low --verbose
+vulnesis scan --severity low --verbose
 ```
 
 ```text
@@ -38,7 +38,7 @@ org policy applied: --cooldown 3
 Org quality gate: applied 2 settings from org policy (org policy always wins).
 ```
 
-Run `vulnetix config get quality-gate` to see the active policy.
+Run `vulnesis config get quality-gate` to see the active policy.
 
 ## Exit codes
 
@@ -62,7 +62,7 @@ GitHub Actions:
   env:
     VULNESIS_API_KEY: ${{ secrets.VULNESIS_API_KEY }}
     VULNESIS_ORG_ID: ${{ secrets.VULNESIS_ORG_ID }}
-  run: vulnetix scan --severity high --block-malware --verbose
+  run: vulnesis scan --severity high --block-malware --verbose
 ```
 
 GitLab CI:
@@ -70,7 +70,7 @@ GitLab CI:
 ```yaml
 vulnetix:
   script:
-    - vulnetix scan --severity high --block-malware --verbose
+    - vulnesis scan --severity high --block-malware --verbose
   variables:
     VULNESIS_API_KEY: $VULNESIS_API_KEY
     VULNESIS_ORG_ID: $VULNESIS_ORG_ID
@@ -78,8 +78,8 @@ vulnetix:
 
 Rolling out a stricter gate:
 
-1. Run `vulnetix scan` with the stricter flags in a few pipelines and read the breaches.
-2. Set the values org-wide with `vulnetix config set quality-gate`.
+1. Run `vulnesis scan` with the stricter flags in a few pipelines and read the breaches.
+2. Set the values org-wide with `vulnesis config set quality-gate`.
 3. Watch for red builds; to back out one setting, set it to `null`.
 
 Installing the CLI and authenticating in CI are covered in [CLI CI/CD](/cli/).

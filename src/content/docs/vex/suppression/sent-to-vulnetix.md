@@ -22,11 +22,11 @@ Sending is best effort. An unauthenticated run sends nothing, and a failed send 
 | `scan_vex_file` | `scan`, `sca` and the other scan commands with `--vex-file`, `--vex` or a declared `VexSource`; `vex apply --upload` | The VEX documents the scan applied, including ones fetched from a URL |
 | `reconcile` | A scan's reconciliation | The VEX files the scan wrote under `.vulnetix/` |
 | `bom_enrich` | `bom enrich --vex` | The VEX files you passed |
-| `upload` | `vulnetix upload` of an OpenVEX or CSAF file | The uploaded file |
-| `bom_analysis` | `vulnetix gha upload` | A third-party CycloneDX document among the workflow artifacts that carries vulnerability analysis |
-| `triage` | `vulnetix triage` | The VEX file triage wrote |
-| `defend` | `vulnetix defend` | `.vulnetix/vex-compensating-controls.json` |
-| `jail` | `vulnetix jail` | The jail verdict VEX |
+| `upload` | `vulnesis upload` of an OpenVEX or CSAF file | The uploaded file |
+| `bom_analysis` | `vulnesis gha upload` | A third-party CycloneDX document among the workflow artifacts that carries vulnerability analysis |
+| `triage` | `vulnesis triage` | The VEX file triage wrote |
+| `defend` | `vulnesis defend` | `.vulnetix/vex-compensating-controls.json` |
+| `jail` | `vulnesis jail` | The jail verdict VEX |
 
 Before sending, the CLI drops a document that is not OpenVEX, CycloneDX or CSAF, drops one over 8 MiB, and drops exact duplicates by SHA-256. It sends at most 10 documents per request and splits larger sets. Each request has a 60 second timeout. A document's path is sent relative to the repository root when it is inside the repository, otherwise as its base name.
 
@@ -58,7 +58,7 @@ Also:
 
 - A statement that carries one of your organisation's own rule markers links to that rule instead of creating another.
 - A newer statement replaces an older VEX-created rule for the same vulnerability, product and repository.
-- VEX never changes a rule a person made in the Resolve Platform or with `vulnetix ignore`.
+- VEX never changes a rule a person made in the Resolve Platform or with `vulnesis ignore`.
 - The community tier stores nothing: each document comes back with the error `VEX is not stored for the community tier`.
 
 ## Response

@@ -1,7 +1,7 @@
 ---
 title: IaC scanning
 nav: Overview
-description: What vulnetix iac checks in Terraform and other IaC, and how external rule packs add Kubernetes, CloudFormation, ARM, Ansible and Dockerfile checks.
+description: What vulnesis iac checks in Terraform and other IaC, and how external rule packs add Kubernetes, CloudFormation, ARM, Ansible and Dockerfile checks.
 order: 1
 sources: [cli/cmd/specialized_scans.go, cli/cmd/scan.go, cli/internal/sast/kinds.go, cli/internal/sast/language_filter.go, cli/internal/sast/input.go, cli/internal/scan/detector.go, cli/cmd/config_documents.go]
 checked: [cli@2449840]
@@ -10,15 +10,15 @@ updated: 04 Nov 2026
 
 IaC scanning is for engineers who write Terraform and other infrastructure code and want a misconfiguration caught in the file, before it is applied. It reads the code in your repository, so it reports what you are about to deploy. To check what is already running in a connected AWS account, use [Cloud security](/cloud-security/).
 
-`vulnetix iac` checks infrastructure-as-code files for security misconfigurations: a public S3 ACL, a security group open to `0.0.0.0/0`, an IAM policy that allows `*`, an unencrypted EBS volume. It runs the Rego rules of kind `iac` over your files on your machine and reports each problem against the resource you would change. Credentials are optional.
+`vulnesis iac` checks infrastructure-as-code files for security misconfigurations: a public S3 ACL, a security group open to `0.0.0.0/0`, an IAM policy that allows `*`, an unencrypted EBS volume. It runs the Rego rules of kind `iac` over your files on your machine and reports each problem against the resource you would change. Credentials are optional.
 
 This segment is about scanning your own Terraform, Kubernetes and similar code. Vulnesis's own configuration documents (`QualityGate`, `AiFirewallPolicy`) are covered under [Platform IaC](/platform-iac/).
 
-The command is the IaC stage of `vulnetix scan` on its own. These two run the same rules:
+The command is the IaC stage of `vulnesis scan` on its own. These two run the same rules:
 
 ```bash
-vulnetix iac
-vulnetix scan --only iac
+vulnesis iac
+vulnesis scan --only iac
 ```
 
 ## Built-in coverage is Terraform on AWS
@@ -35,12 +35,12 @@ The CLI ships seven rules of kind `iac`, all for Terraform (and OpenTofu) on AWS
 | `VNX-TF-006` | EC2 instance metadata service v1 (IMDSv1) enabled |
 | `VNX-TF-007` | EKS cluster with a public API endpoint open to everyone |
 
-[Rules](/iac-scanning/reference/rules/) has what each one reports and what it leaves alone. Hard-coded AWS keys in Terraform are `VNX-TF-008`, a rule of kind `secrets` that runs under [`vulnetix secrets`](/secrets/), not here.
+[Rules](/iac-scanning/reference/rules/) has what each one reports and what it leaves alone. Hard-coded AWS keys in Terraform are `VNX-TF-008`, a rule of kind `secrets` that runs under [`vulnesis secrets`](/secrets/), not here.
 
 For Kubernetes manifests, Helm output, CloudFormation, Azure Resource Manager templates, Ansible, Dockerfiles and wider Terraform coverage (Azure, GCP), add an external rule pack:
 
 ```bash
-vulnetix iac --rule Vulnesis/opa-fugue-regula --rule Vulnesis/opa-aquasecurity-trivy
+vulnesis iac --rule Vulnesis/opa-fugue-regula --rule Vulnesis/opa-aquasecurity-trivy
 ```
 
 [Rule packs](/iac-scanning/guides/rule-packs/) lists the packs Vulnesis publishes and what each covers.
@@ -79,4 +79,4 @@ Run it in a workflow with the [iac GitHub Action](/iac-scanning/github-actions/i
 
 ## Platform IaC
 
-IaC scanning has no config kind of its own. Its pass or fail threshold can come from the organisation's quality gate, the [`QualityGate`](/platform-iac/kinds/quality-gate/) kind, which `vulnetix config apply` sets, or the imperative `vulnetix config set quality-gate`. The Software Factory's scanners are the [`ScannerProfile`](/platform-iac/kinds/scanner-profile/) kind. See the [kind catalogue](/platform-iac/kinds/catalogue/).
+IaC scanning has no config kind of its own. Its pass or fail threshold can come from the organisation's quality gate, the [`QualityGate`](/platform-iac/kinds/quality-gate/) kind, which `vulnesis config apply` sets, or the imperative `vulnesis config set quality-gate`. The Software Factory's scanners are the [`ScannerProfile`](/platform-iac/kinds/scanner-profile/) kind. See the [kind catalogue](/platform-iac/kinds/catalogue/).

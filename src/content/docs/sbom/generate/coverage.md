@@ -1,6 +1,6 @@
 ---
 title: Discovery coverage
-description: The CI/CD files, shell scripts, recipe files and binary formats vulnetix cdx reads for packages, and how container binaries are attributed to their package.
+description: The CI/CD files, shell scripts, recipe files and binary formats vulnesis cdx reads for packages, and how container binaries are attributed to their package.
 order: 2
 nav: Discovery coverage
 sources: [cli/cmd/cdx.go, cli/internal/scan/detector.go, cli/internal/binpkg/binpkg.go, cli/internal/binpkg/jar.go, vdb-sca-match/parse/local_extra.go]
@@ -64,4 +64,4 @@ When you pass `--container-rootfs` or `--container-archive`, the file lists in t
 
 RPM databases are Berkeley DB or SQLite and need a native library to read file lists. RPM-based images get package components but no per-file attribution, so their binaries are never flagged unpackaged.
 
-`vulnetix containers` runs the same binary discovery and merges the packages into `.vulnetix/sbom.cdx.json`. Turn it off there with `--no-binary-package-analysis`.
+`vulnesis containers` runs the same binary discovery and merges the packages into `.vulnetix/sbom.cdx.json`. Turn it off there with `--no-binary-package-analysis`.

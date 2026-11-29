@@ -9,7 +9,7 @@ updated: "21 Nov 2026"
 generated: true
 ---
 
-1092 built-in rules have kind `secrets`. They are evaluated by `vulnetix secrets` and by `vulnetix scan`; `vulnetix sast` does not run them. Secret rules declare no languages, so every one reads every text file.
+1092 built-in rules have kind `secrets`. They are evaluated by `vulnesis secrets` and by `vulnesis scan`; `vulnesis sast` does not run them. Secret rules declare no languages, so every one reads every text file.
 
 ## Hand-written rules
 

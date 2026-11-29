@@ -1,6 +1,6 @@
 ---
 title: Output formats
-description: The SARIF 2.1.0 document vulnetix sast writes, field by field, where it is written, and what the terminal, JSON report and upload carry.
+description: The SARIF 2.1.0 document vulnesis sast writes, field by field, where it is written, and what the terminal, JSON report and upload carry.
 order: 3
 sources: [cli/internal/sast/sarif.go, cli/internal/sast/rule.go, cli/internal/sast/fingerprint.go, cli/cmd/scan.go, cli/cmd/sarif_persist.go, cli/internal/scanopts/surface.go]
 checked: [cli@4c8c3b7]
@@ -62,7 +62,7 @@ One descriptor per rule loaded for this run, after the kind lock and the languag
 | `region.snippet.text` | The matched line as the rule returned it. `--snippet-context` does not change it. |
 | `fingerprints["vulnetix/v1"]` | First 16 hex digits of SHA-256 of rule ID, path and start line. It changes when the finding moves to another line. |
 | `properties.severity` | `critical`, `high`, `medium`, `low` or `info`. |
-| `properties["vulnetix/kind"]` | `sast` (or `secrets`, `oci`, `iac` from `vulnetix scan`). |
+| `properties["vulnetix/kind"]` | `sast` (or `secrets`, `oci`, `iac` from `vulnesis scan`). |
 | `properties["vulnetix/test-suite"]` | `true` when the file is test code. |
 | `properties["vulnetix/test-framework"]`, `test-language`, `test-confidence`, `test-matched-pattern`, `test-evidence` | How the test file was recognised. `test-confidence` is `confirmed`, `high`, `medium` or `low`. |
 
@@ -103,7 +103,7 @@ Read these before trusting a clean result: files not content-scanned were never 
 Print the rule IDs and locations with `jq`:
 
 ```bash
-vulnetix sast -q -o json-sarif 2>/dev/null \
+vulnesis sast -q -o json-sarif 2>/dev/null \
   | jq -r '.runs[0].results[] | "\(.properties.severity)\t\(.ruleId)\t\(.locations[0].physicalLocation.artifactLocation.uri):\(.locations[0].physicalLocation.region.startLine)"'
 ```
 

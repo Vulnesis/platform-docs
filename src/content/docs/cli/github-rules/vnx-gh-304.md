@@ -18,7 +18,7 @@ An organisation-wide allow-list is the one control that stops a new, unreviewed 
 | Severity | Medium |
 | Confidence | high |
 | CWE | [CWE-829](https://cwe.mitre.org/data/definitions/829.html) |
-| Command | `vulnetix gha org`, `vulnetix gha audit` |
+| Command | `vulnesis gha org`, `vulnesis gha audit` |
 | Needs | org. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Allow GitHub-owned, verified-creator and explicitly listed actions only.
 ## Run only this rule
 
 ```sh
-vulnetix gha org --rule VNX-GH-304
+vulnesis gha org --rule VNX-GH-304
 ```
 
 ## Scoring

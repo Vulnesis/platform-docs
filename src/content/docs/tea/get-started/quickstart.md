@@ -1,7 +1,7 @@
 ---
 title: TEA quickstart
 nav: Quickstart
-description: Read a product's releases and artifacts from a TEA server with vulnetix tea, then publish your own release with tea release or the tea-release action.
+description: Read a product's releases and artifacts from a TEA server with vulnesis tea, then publish your own release with tea release or the tea-release action.
 order: 1.5
 sources: [cli/cmd/tea.go, cli/cmd/tea_release.go, cli/pkg/tea/client.go, cli/tea-release/action.yml]
 checked: [cli@v4.17.1]
@@ -19,7 +19,7 @@ This page reads a published release from the Vulnesis TEA server, then publishes
 ## 1. Find a product
 
 ```bash
-vulnetix tea products --purl pkg:github/Vulnesis/cli
+vulnesis tea products --purl pkg:github/Vulnesis/cli
 ```
 
 ```text
@@ -31,7 +31,7 @@ vulnetix tea products --purl pkg:github/Vulnesis/cli
 ## 2. List its releases
 
 ```bash
-vulnetix tea product 54e8820d-0803-5a4f-858d-88a279486564
+vulnesis tea product 54e8820d-0803-5a4f-858d-88a279486564
 ```
 
 ```text
@@ -49,7 +49,7 @@ releases (100)
 Pass a product release UUID:
 
 ```bash
-vulnetix tea collection 959d737f-7a54-51b7-b236-6ed079105345
+vulnesis tea collection 959d737f-7a54-51b7-b236-6ed079105345
 ```
 
 ```text
@@ -65,7 +65,7 @@ collection v1  INITIAL_RELEASE  2026-08-02T05:50:20Z
 `--dry-run` prints the plan and publishes nothing:
 
 ```bash
-vulnetix tea release dist/*.cdx.json dist/*.openvex.json \
+vulnesis tea release dist/*.cdx.json dist/*.openvex.json \
   --product acme/app --version 1.0.0 --dry-run
 ```
 
@@ -96,7 +96,7 @@ jobs:
         with:
           fetch-depth: 0          # the release date is the tagged commit's date
       # ... your build steps write dist/
-      - uses: Vulnesis/cli/tea-release@v4
+      - uses: Vulnesis/cli/tea-release@v0.0.1
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}

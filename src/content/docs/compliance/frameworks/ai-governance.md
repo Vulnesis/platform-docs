@@ -8,7 +8,7 @@ checked: [vdb-cyclonedx@eaf787c, vdb-site@1a06d67]
 updated: 02 Nov 2026
 ---
 
-The three AI frameworks share one evidence base: the AI inventory that `vulnetix aibom` builds (models, providers, AI SDKs, agents, the infrastructure and data they touch), plus the organisation's scans, triage policy, findings, VEX, provenance and uploaded documents. Each control gets one of five statuses: `satisfied`, `partial`, `gap`, `informational` or `not-applicable`. See [Status vocabulary](/compliance/reference/statuses/).
+The three AI frameworks share one evidence base: the AI inventory that `vulnesis aibom` builds (models, providers, AI SDKs, agents, the infrastructure and data they touch), plus the organisation's scans, triage policy, findings, VEX, provenance and uploaded documents. Each control gets one of five statuses: `satisfied`, `partial`, `gap`, `informational` or `not-applicable`. See [Status vocabulary](/compliance/reference/statuses/).
 
 ## EU Artificial Intelligence Act (`eu_ai_act`)
 

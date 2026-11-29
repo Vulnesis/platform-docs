@@ -18,7 +18,7 @@ Other methods are on [Install](/cli/get-started/install/).
 ## 2. Sign in (optional)
 
 ```sh
-vulnetix auth login
+vulnesis auth login
 ```
 
 This opens a browser, asks you to approve a code, and stores an API key for your organisation. Skip it and the CLI uses the shared community credential: lookups work, but nothing is stored in Vulnesis and no snapshot links are printed. A free Community plan gives you your own quota: [register](https://www.vulnes.is/resolve/register), then log in.
@@ -28,19 +28,19 @@ This opens a browser, asks you to approve a code, and stores an API key for your
 From the project root:
 
 ```sh
-vulnetix scan
+vulnesis scan
 ```
 
 `scan` walks the directory to depth 3, parses every manifest and lockfile it recognises, runs the SAST, secrets, container, IaC, licence and malware passes, and asks the VDB about every package version. On a one-dependency project the result looks like this:
 
 ```text
 Querying VDB via /v2/cli.sca: 1 unique package(s) in 1 batch(es)...
-vulnetix scan: FINDINGS  5 advisories, 1 package, 1 need action
+vulnesis scan: FINDINGS  5 advisories, 1 package, 1 need action
 
 NEEDS ACTION
   CRITICAL  lodash 4.17.20 -> 4.18.0   CVE-2021-23337 +4   KEV weaponized SSVC-act   ./package-lock.json
 
-vulnetix scan: CLEAN  no sast findings
+vulnesis scan: CLEAN  no sast findings
   [OK] BOM:      .vulnetix/sbom.cdx.json
   [OK] Memory:   .vulnetix/memory.yaml
 ```
@@ -52,9 +52,9 @@ The results stay in `.vulnetix/` in the project. Add it to `.gitignore`.
 ## 4. Look again without rescanning
 
 ```sh
-vulnetix report                       # offline replay of .vulnetix/sbom.cdx.json
-vulnetix report --view findings       # one line per advisory
-vulnetix report --fresh-exploits      # stored findings, current exploit intelligence
+vulnesis report                       # offline replay of .vulnetix/sbom.cdx.json
+vulnesis report --view findings       # one line per advisory
+vulnesis report --fresh-exploits      # stored findings, current exploit intelligence
 ```
 
 ## 5. Fail on what matters
@@ -62,8 +62,8 @@ vulnetix report --fresh-exploits      # stored findings, current exploit intelli
 Without a gate, `scan` exits `0` whatever it finds. Add `--fail-on`:
 
 ```sh
-vulnetix scan --fail-on high              # exit 1 on any high or critical finding
-vulnetix scan --fail-on kev,malware       # exit 1 on an actively exploited or malicious package
+vulnesis scan --fail-on high              # exit 1 on any high or critical finding
+vulnesis scan --fail-on kev,malware       # exit 1 on an actively exploited or malicious package
 echo $?
 ```
 

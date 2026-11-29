@@ -26,10 +26,10 @@ vulnetix:
     - apk add --no-cache curl ca-certificates git
     - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
     - export PATH="$HOME/.local/bin:$PATH"
-    - vulnetix auth verify
+    - vulnesis auth verify
   script:
     - mkdir -p dist
-    - vulnetix scan --fail-on high -o dist/sbom.cdx.json -o dist/results.sarif
+    - vulnesis scan --fail-on high -o dist/sbom.cdx.json -o dist/results.sarif
   artifacts:
     when: always
     expire_in: 7 days
@@ -88,7 +88,7 @@ iac:
 license:
   extends: .vulnetix
   script:
-    - vulnetix license --allow MIT,Apache-2.0,BSD-3-Clause
+    - vulnesis license --allow MIT,Apache-2.0,BSD-3-Clause
     - cp .vulnetix/sbom.cdx.json dist/licenses.cdx.json
 
 cbom:
@@ -164,7 +164,7 @@ release:
           url: "$CI_PROJECT_URL/-/jobs/artifacts/$CI_COMMIT_TAG/raw/dist/sbom.cdx.json?job=sca"
 ```
 
-There is no GitLab equivalent of `gha upload`: to publish another tool's report, run `vulnetix upload --file <report>` in the job that produced it.
+There is no GitLab equivalent of `gha upload`: to publish another tool's report, run `vulnesis upload --file <report>` in the job that produced it.
 
 ## Troubleshooting
 

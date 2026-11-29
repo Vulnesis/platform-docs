@@ -7,7 +7,7 @@ checked: [package-firewall@77cd1a5, cli@4c8c3b7, vdb-site@1a06d67, saas@50cedf37
 updated: 03 Nov 2026
 ---
 
-One policy per organization applies to every ecosystem your organization can use (the free ones and, with the Package Firewall add-on, the rest). Set it in the Resolve Platform at [www.vulnes.is/resolve/package-firewall](https://www.vulnes.is/resolve/package-firewall) on the **Policies** tab, or with `vulnetix config set package-firewall`. The proxy picks up a change within 60 seconds.
+One policy per organization applies to every ecosystem your organization can use (the free ones and, with the Package Firewall add-on, the rest). Set it in the Resolve Platform at [www.vulnes.is/resolve/package-firewall](https://www.vulnes.is/resolve/package-firewall) on the **Policies** tab, or with `vulnesis config set package-firewall`. The proxy picks up a change within 60 seconds.
 
 ## Settings
 
@@ -73,13 +73,13 @@ The Quality Gate has a setting with the same name and the opposite meaning; see 
 ## CLI
 
 ```bash
-vulnetix config set package-firewall \
+vulnesis config set package-firewall \
   --cvss-threshold 8.0 \
   --block-malware true \
   --block-kev true \
   --cooldown-days 7
-vulnetix config get package-firewall
-vulnetix config get package-firewall -o json
+vulnesis config get package-firewall
+vulnesis config get package-firewall -o json
 ```
 
 Each call is a partial update: only the flags you pass change. Boolean flags take an explicit value (`--block-malware=false`). The organization comes from your session; see [CLI commands](/package-firewall/reference/commands/) for every flag.

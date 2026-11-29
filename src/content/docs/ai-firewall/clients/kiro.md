@@ -1,6 +1,6 @@
 ---
 title: Belai and Kiro
-description: Route Belai's model traffic through the gateway, and provision the Kiro sign-in the gateway uses in place of an API key with `vulnetix ai-firewall kiro login`.
+description: Route Belai's model traffic through the gateway, and provision the Kiro sign-in the gateway uses in place of an API key with `vulnesis ai-firewall kiro login`.
 order: 9
 sources: [cli/cmd/ai_firewall_kiro.go, cli/pkg/aifirewall/provider.go, ai-firewall/internal/api/kiro.go, ai-firewall/internal/api/codec.go, ai-firewall/internal/api/handlers.go, ai-firewall/internal/api/server.go, ai-firewall/README.md, belai/internal/firewall/vulnetix.go, belai/internal/config/firewall.go]
 checked: [ai-firewall@339de55, cli@4c8c3b7, belai@2b15d69]
@@ -31,9 +31,9 @@ Belai reads the gateway's `X-Vulnetix-Firewall-Decision`, `-Rules`, `-Redactions
 Kiro has no API key. The vault holds a **Kiro sign-in** for the `kiro` provider (an AWS SSO-OIDC refresh token and its client registration), and for each request the gateway trades it for a short-lived access token, sets the sign-in's profile ARN on the request, and calls `q.<api-region>.amazonaws.com`. Tokens are only sent to pinned `oidc`, `q` and `codewhisperer` hosts under `amazonaws.com`. Clients send only their Vulnesis API key.
 
 ```bash
-vulnetix ai-firewall kiro login                                  # AWS Builder ID
-vulnetix ai-firewall kiro login --start-url https://my-org.awsapps.com/start --region eu-central-1
-vulnetix ai-firewall kiro login --import                          # reuse the Kiro IDE or kiro-cli sign-in
+vulnesis ai-firewall kiro login                                  # AWS Builder ID
+vulnesis ai-firewall kiro login --start-url https://my-org.awsapps.com/start --region eu-central-1
+vulnesis ai-firewall kiro login --import                          # reuse the Kiro IDE or kiro-cli sign-in
 ```
 
 | Flag | Default | Meaning |
@@ -48,7 +48,7 @@ vulnetix ai-firewall kiro login --import                          # reuse the Ki
 | `--expires-in-days` | `0` (never) | Expire the vault entry |
 | `--no-browser` | `false` | Print the sign-in URL instead of opening a browser |
 
-Without `--import` the command runs a device sign-in: it opens (or prints) a URL and a code, then waits for approval. The sign-in registers its own AWS client, separate from the Kiro IDE's. Running it again replaces the value of the vault entry that already serves the firewall, so grants and history are kept. It needs an API-key sign-in to the CLI (`vulnetix auth login` with an API key).
+Without `--import` the command runs a device sign-in: it opens (or prints) a URL and a code, then waits for approval. The sign-in registers its own AWS client, separate from the Kiro IDE's. Running it again replaces the value of the vault entry that already serves the firewall, so grants and history are kept. It needs an API-key sign-in to the CLI (`vulnesis auth login` with an API key).
 
 GitHub and Google Kiro sign-ins have no SSO-OIDC refresh path and cannot be used.
 
@@ -63,7 +63,7 @@ Refusals use the AWS error shape (`__type`, `message`, and the `x-amzn-ErrorType
 
 | Status | `code` | Cause | Fix |
 |---|---|---|---|
-| `403` | `provider_key_missing` | No Kiro sign-in in the vault | `vulnetix ai-firewall kiro login` |
+| `403` | `provider_key_missing` | No Kiro sign-in in the vault | `vulnesis ai-firewall kiro login` |
 | `403` | `vault_kiro_relogin` | AWS no longer accepts the stored sign-in | Run `kiro login` again |
 | `502` | none | The token exchange with AWS failed | Retry; check AWS status |
 

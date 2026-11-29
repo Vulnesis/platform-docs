@@ -18,7 +18,7 @@ Approval is the human check before an outsider's code runs on your runners. Only
 | Severity | Medium |
 | Confidence | high |
 | CWE | [CWE-862](https://cwe.mitre.org/data/definitions/862.html) |
-| Command | `vulnetix gha settings`, `vulnetix gha audit` |
+| Command | `vulnesis gha settings`, `vulnesis gha audit` |
 | Needs | repo, actions policy. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Require approval for all outside collaborators; on private repositories, do not 
 ## Run only this rule
 
 ```sh
-vulnetix gha settings --rule VNX-GH-210
+vulnesis gha settings --rule VNX-GH-210
 ```
 
 ## Scoring

@@ -18,7 +18,7 @@ Anyone with write access, including a compromised token, a leaked deploy key, or
 | Severity | High |
 | Confidence | high |
 | CWE | [CWE-284](https://cwe.mitre.org/data/definitions/284.html), [CWE-862](https://cwe.mitre.org/data/definitions/862.html) |
-| Command | `vulnetix gha settings`, `vulnetix gha audit` |
+| Command | `vulnesis gha settings`, `vulnesis gha audit` |
 | Needs | repo, branches. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Add a ruleset targeting the default branch that requires pull requests with at l
 ## Run only this rule
 
 ```sh
-vulnetix gha settings --rule VNX-GH-201
+vulnesis gha settings --rule VNX-GH-201
 ```
 
 ## Scoring

@@ -16,7 +16,7 @@ updated: 02 Nov 2026
 |---|---|
 | `json-cyclonedx` | CycloneDX 1.7 JSON to stdout |
 | `json-report` | The Vulnesis JSON report (`"schema": "vulnetix/report/v1"`) to stdout |
-| `json-sarif` | SARIF 2.1.0 to stdout. It holds rule findings only (SAST, secrets, containers, IaC). For `vulnetix sca` it is an empty SARIF log. |
+| `json-sarif` | SARIF 2.1.0 to stdout. It holds rule findings only (SAST, secrets, containers, IaC). For `vulnesis sca` it is an empty SARIF log. |
 | `*.cdx.json`, `*.cdx`, `*.bom.json`, `*.sbom.json` | CycloneDX 1.7 file, with the dependency tree |
 | `*.report.json` | JSON report file |
 | `*.sarif`, `*.sarif.json` | SARIF file, written only when a rule scanner ran |
@@ -24,7 +24,7 @@ updated: 02 Nov 2026
 Any other value fails with `cannot infer output format`. `--format` is deprecated and maps to `json-cyclonedx`.
 
 > [!CAREFUL] SARIF does not carry dependency vulnerabilities
-> To feed SCA findings to a code-scanning dashboard, use the CycloneDX SBOM or the JSON report. `vulnetix sca -o results.sarif` writes no file, because no rule scanner ran.
+> To feed SCA findings to a code-scanning dashboard, use the CycloneDX SBOM or the JSON report. `vulnesis sca -o results.sarif` writes no file, because no rule scanner ran.
 
 Snapshot links for the Resolve Platform are printed to stderr when stdout carries JSON, so piping stays clean.
 

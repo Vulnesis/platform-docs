@@ -1,19 +1,19 @@
 ---
 title: Ignore rules
-description: Record a triage decision as an anchored, typed, expiring ignore rule with vulnetix ignore, stored in .vulnetix/memory.yaml and shared with your organisation.
+description: Record a triage decision as an anchored, typed, expiring ignore rule with vulnesis ignore, stored in .vulnetix/memory.yaml and shared with your organisation.
 order: 1
 sources: [cli/cmd/suppress.go, cli/cmd/suppress_filter.go, cli/internal/suppress/suppress.go, cli/internal/memory/memory.go]
 checked: [cli@v4.4.0]
 updated: 03 Nov 2026
 ---
 
-`vulnetix ignore` (alias `suppress`) records a decision not to act on a finding: a false positive, an accepted risk, a vulnerability mitigated another way. A rule is anchored to what it covers, typed by why it exists, carries a reason, and can expire.
+`vulnesis ignore` (alias `suppress`) records a decision not to act on a finding: a false positive, an accepted risk, a vulnerability mitigated another way. A rule is anchored to what it covers, typed by why it exists, carries a reason, and can expire.
 
 ```bash
-vulnetix ignore add [flags]       # create a rule
-vulnetix ignore list [flags]      # list local and remote rules
-vulnetix ignore remove [flags]    # deactivate a rule
-vulnetix ignore sync [flags]      # pull the organisation's rules into .vulnetix/memory.yaml
+vulnesis ignore add [flags]       # create a rule
+vulnesis ignore list [flags]      # list local and remote rules
+vulnesis ignore remove [flags]    # deactivate a rule
+vulnesis ignore sync [flags]      # pull the organisation's rules into .vulnetix/memory.yaml
 ```
 
 Credentials are optional. Without them, rules live in `.vulnetix/memory.yaml` and work offline. When you are authenticated, `add` also saves the rule to Vulnesis, and every scan reads the organisation's active rules for the repository and branch alongside the local ones.
@@ -127,21 +127,21 @@ Other keys: `finding_id`, `target_value`, `line_number`, and for nosec rules `sn
 
 ```bash
 # Accept a CVE for 90 days
-vulnetix ignore add --finding CVE-2024-0001 --category sca --type risk_accepted \
+vulnesis ignore add --finding CVE-2024-0001 --category sca --type risk_accepted \
   --reason "vulnerable path is not reachable; upstream fix tracked in JIRA-123" --expires-in 90
 
 # One SAST rule in one file range
-vulnetix ignore add --rule vnx-sec-001 --file internal/handler/login.go --line-range 42-58 \
+vulnesis ignore add --rule vnx-sec-001 --file internal/handler/login.go --line-range 42-58 \
   --reason "input validated by the gateway"
 
 # Secrets false positive in a sample file
-vulnetix ignore add --file config/example.env --category secrets --type false_positive --reason "sample values only"
+vulnesis ignore add --file config/example.env --category secrets --type false_positive --reason "sample values only"
 
 # An inventory component
-vulnetix ignore add --category crypto --value SHA-1 --type risk_accepted --reason "non-security checksum"
+vulnesis ignore add --category crypto --value SHA-1 --type risk_accepted --reason "non-security checksum"
 
-vulnetix ignore list
-vulnetix ignore remove --finding CVE-2024-0001 --reason "fixed upstream"
+vulnesis ignore list
+vulnesis ignore remove --finding CVE-2024-0001 --reason "fixed upstream"
 ```
 
 ## In the Resolve Platform

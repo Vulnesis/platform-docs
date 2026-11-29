@@ -18,7 +18,7 @@ Environment secrets exist so that only gated jobs see them. An ungated environme
 | Severity | High |
 | Confidence | high |
 | CWE | [CWE-284](https://cwe.mitre.org/data/definitions/284.html), [CWE-862](https://cwe.mitre.org/data/definitions/862.html) |
-| Command | `vulnetix gha settings`, `vulnetix gha audit` |
+| Command | `vulnesis gha settings`, `vulnesis gha audit` |
 | Needs | repo, environments. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Add required reviewers (with prevent self-review) or restrict the environment to
 ## Run only this rule
 
 ```sh
-vulnetix gha settings --rule VNX-GH-214
+vulnesis gha settings --rule VNX-GH-214
 ```
 
 ## Scoring

@@ -18,7 +18,7 @@ uses: owner/repo/./@ref and github['event']['issue']['title'] resolve to the sam
 | Severity | Low |
 | Confidence | medium |
 | CWE | [CWE-656](https://cwe.mitre.org/data/definitions/656.html) |
-| Command | `vulnetix gha workflows`, `vulnetix gha audit` |
+| Command | `vulnesis gha workflows`, `vulnesis gha audit` |
 
 ## Remediation
 
@@ -27,7 +27,7 @@ Write the reference or expression in its plain form.
 ## Run only this rule
 
 ```sh
-vulnetix gha workflows --rule VNX-GH-019
+vulnesis gha workflows --rule VNX-GH-019
 ```
 
 ## Scoring

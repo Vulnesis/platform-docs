@@ -18,7 +18,7 @@ Organisation webhooks receive events from every repository. An unsigned or unver
 | Severity | Medium |
 | Confidence | high |
 | CWE | [CWE-345](https://cwe.mitre.org/data/definitions/345.html), [CWE-295](https://cwe.mitre.org/data/definitions/295.html) |
-| Command | `vulnetix gha org`, `vulnetix gha audit` |
+| Command | `vulnesis gha org`, `vulnesis gha audit` |
 | Needs | org. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Set a webhook secret and enable SSL verification.
 ## Run only this rule
 
 ```sh
-vulnetix gha org --rule VNX-GH-309
+vulnesis gha org --rule VNX-GH-309
 ```
 
 ## Scoring

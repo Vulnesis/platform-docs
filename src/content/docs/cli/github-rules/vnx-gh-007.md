@@ -18,7 +18,7 @@ Without a permissions: block the GITHUB_TOKEN gets the repository or organisatio
 | Severity | Medium |
 | Confidence | medium |
 | CWE | [CWE-250](https://cwe.mitre.org/data/definitions/250.html), [CWE-272](https://cwe.mitre.org/data/definitions/272.html) |
-| Command | `vulnetix gha workflows`, `vulnetix gha audit` |
+| Command | `vulnesis gha workflows`, `vulnesis gha audit` |
 | Uses, when available | repo, to rate each finding against the repository's own configuration. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Add `permissions: {}` (or `contents: read`) at the top of the workflow, and gran
 ## Run only this rule
 
 ```sh
-vulnetix gha workflows --rule VNX-GH-007
+vulnesis gha workflows --rule VNX-GH-007
 ```
 
 ## Scoring

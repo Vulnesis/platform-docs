@@ -1,17 +1,17 @@
 ---
-title: "vulnetix config apply"
+title: "vulnesis config apply"
 nav: Apply
-description: Plan config documents, confirm and apply exactly that plan in one transaction with vulnetix config apply, covering flags, the plan hash, the 409 and exit codes.
+description: Plan config documents, confirm and apply exactly that plan in one transaction with vulnesis config apply, covering flags, the plan hash, the 409 and exit codes.
 order: 3
 sources: [cli/cmd/config_engine.go, cli/cmd/config_engine_client.go, cli/cmd/config_engine_test.go, vdb-site/api/internal/handler/config_engine.go, vdb-site/api/internal/config/engine.go]
 checked: [cli@d01f1dbe3, vdb-site@b424ae4]
 updated: 02 Nov 2026
 ---
 
-`vulnetix config apply` makes a plan as [`vulnetix config plan`](/platform-iac/cli/plan/) does, prints it, asks for confirmation, and then applies exactly that plan. Added in CLI v3.155.0. From CLI v4.0.0, with no `-f`, it also reads the well-known files; see [Migrating from v3 to v4](/cli/get-started/migrating-to-v4/).
+`vulnesis config apply` makes a plan as [`vulnesis config plan`](/platform-iac/cli/plan/) does, prints it, asks for confirmation, and then applies exactly that plan. Added in CLI v3.155.0. From CLI v4.0.0, with no `-f`, it also reads the well-known files; see [Migrating from v3 to v4](/cli/get-started/migrating-to-v4/).
 
 ```sh
-vulnetix config apply [-f <file|dir|->]... [--manager <manager>] [--prune] [--auto-approve] [--plan-hash <hash>]
+vulnesis config apply [-f <file|dir|->]... [--manager <manager>] [--prune] [--auto-approve] [--plan-hash <hash>]
 ```
 
 | Flag | Type | Default | Meaning |
@@ -51,9 +51,9 @@ Without a terminal on standard input, or when documents come from `-f -` (standa
 To apply in CI exactly what a reviewer saw, take the hash from the reviewed plan and pass it:
 
 ```sh
-hash=$(vulnetix config plan -o json | jq -r .planHash)
+hash=$(vulnesis config plan -o json | jq -r .planHash)
 # review
-vulnetix config apply --plan-hash "$hash"
+vulnesis config apply --plan-hash "$hash"
 ```
 
 ## When the state moved (409)
@@ -61,7 +61,7 @@ vulnetix config apply --plan-hash "$hash"
 If anything the plan covers changed between the plan and the apply (another apply, an edit in the Resolve Platform, edited documents), the engine answers HTTP 409 and writes nothing. The CLI prints:
 
 ```text
-Error: the configuration changed after this plan was made (someone applied or edited it), so nothing was applied; run 'vulnetix config plan' again and review (the fresh plan: 0 to create, 2 to update, 0 to delete, 0 unchanged)
+Error: the configuration changed after this plan was made (someone applied or edited it), so nothing was applied; run 'vulnesis config plan' again and review (the fresh plan: 0 to create, 2 to update, 0 to delete, 0 unchanged)
 ```
 
 Plan again, review, and apply. The exit code is 1.
@@ -78,10 +78,10 @@ Plan again, review, and apply. The exit code is 1.
 ## Examples
 
 ```sh
-vulnetix config apply
-vulnetix config apply --auto-approve
-vulnetix config apply --prune --auto-approve
-vulnetix config apply --plan-hash 9c1e04...
+vulnesis config apply
+vulnesis config apply --auto-approve
+vulnesis config apply --prune --auto-approve
+vulnesis config apply --plan-hash 9c1e04...
 ```
 
 In GitHub Actions use the action's [`config-apply` task](/cli/ci-cd/github-actions/#config-plan-and-config-apply).

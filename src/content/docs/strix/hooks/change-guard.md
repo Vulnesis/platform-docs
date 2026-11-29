@@ -1,13 +1,13 @@
 ---
 title: Change guard
-description: Checks only what a git commit or git push is about to record for credentials, with the same rules as vulnetix secrets, and blocks by default.
+description: Checks only what a git commit or git push is about to record for credentials, with the same rules as vulnesis secrets, and blocks by default.
 order: 3
 sources: [cli/internal/agent/changeguard.go, cli/internal/agent/run.go, cli/internal/agent/policy.go]
 checked: [cli@4c8c3b7]
 updated: 02 Nov 2026
 ---
 
-The change guard runs on `PreToolUse` when a shell command contains `git commit` or `git push`. It reads exactly what that command would record and runs the secret rules [`vulnetix secrets`](/secrets/) uses, locally. Nothing it reads leaves the machine.
+The change guard runs on `PreToolUse` when a shell command contains `git commit` or `git push`. It reads exactly what that command would record and runs the secret rules [`vulnesis secrets`](/secrets/) uses, locally. Nothing it reads leaves the machine.
 
 ## What it reads
 
@@ -34,7 +34,7 @@ The change guard acts on one signal, `secret`. With the default policy (`changeG
 | Bytes read | 8 MB | Same |
 
 > [!CAREFUL] A capped read is not a clean result
-> When a cap stops it, the guard does not say "no secrets found". It reports how many files it read and that the rest was unchecked. A first push of a whole repository is the common case. Run `vulnetix secrets` over the repository before the first push.
+> When a cap stops it, the guard does not say "no secrets found". It reports how many files it read and that the rest was unchecked. A first push of a whole repository is the common case. Run `vulnesis secrets` over the repository before the first push.
 
 ## Related
 

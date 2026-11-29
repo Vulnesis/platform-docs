@@ -18,7 +18,7 @@ Every member account is a path to every repository it can write to. Phished or r
 | Severity | High |
 | Confidence | high |
 | CWE | [CWE-308](https://cwe.mitre.org/data/definitions/308.html) |
-| Command | `vulnetix gha org`, `vulnetix gha audit` |
+| Command | `vulnesis gha org`, `vulnesis gha audit` |
 | Needs | org. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Require two-factor authentication for the organisation.
 ## Run only this rule
 
 ```sh
-vulnetix gha org --rule VNX-GH-301
+vulnesis gha org --rule VNX-GH-301
 ```
 
 ## Scoring

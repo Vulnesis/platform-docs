@@ -10,7 +10,7 @@ updated: 03 Nov 2026
 
 A [`VexSource`](/platform-iac/kinds/vex-source/) names one place VEX documents live. Vulnesis fetches it on a schedule, records each fetch, and keeps the suppression rules that source created in step with the statements it currently holds. The kind page has the fields and the Minimal and Advanced samples in YAML, HCL and CLI; this page is how it behaves.
 
-Before this kind, VEX became suppression rules only when the CLI pushed it: `vulnetix scan --vex-file` or `--vex`, `vex apply --upload` and the commands listed on [VEX sent to Vulnesis](/vex/suppression/sent-to-vulnetix/). The server never fetched a document itself. A `VexSource` is the standing alternative: the tenant chooses to trust a source, and the server reads it.
+Before this kind, VEX became suppression rules only when the CLI pushed it: `vulnesis scan --vex-file` or `--vex`, `vex apply --upload` and the commands listed on [VEX sent to Vulnesis](/vex/suppression/sent-to-vulnetix/). The server never fetched a document itself. A `VexSource` is the standing alternative: the tenant chooses to trust a source, and the server reads it.
 
 ## What a statement does
 
@@ -27,7 +27,7 @@ A status the formats do not define is skipped and counted.
 
 Statements are matched to findings by **purl**. A statement whose products have no purl, such as a CPE or an unresolved CycloneDX `bom-ref`, is skipped and reported in the fetch's errors. A suppression is anchored on the vulnerability, the purl without its version, and the repository, and carries the product's explicit versions when it names them. A later statement for the same key replaces an earlier one, whichever document it came from. When two carry the same timestamp, the later one in document order wins.
 
-A suppression a source creates is **owned by it**. It goes when the statement leaves the document, and it cannot be changed or deleted through the engine or by hand. The CLI follows: `vulnetix ignore remove --uuid` refuses such a rule and names the source, `ignore sync` leaves it out of `.vulnetix/memory.yaml`, `ignore list` shows it as `VexSource/<name>`, and deactivating it through the API answers `409`. [`Suppression`](/platform-iac/kinds/suppression/) documents are for rules you write yourself.
+A suppression a source creates is **owned by it**. It goes when the statement leaves the document, and it cannot be changed or deleted through the engine or by hand. The CLI follows: `vulnesis ignore remove --uuid` refuses such a rule and names the source, `ignore sync` leaves it out of `.vulnetix/memory.yaml`, `ignore list` shows it as `VexSource/<name>`, and deactivating it through the API answers `409`. [`Suppression`](/platform-iac/kinds/suppression/) documents are for rules you write yourself.
 
 ## Where documents come from
 
@@ -75,7 +75,7 @@ The Advanced sample on the kind page applies as written. A document that uses th
 
 A `path` source plans with the warning `cli_only`: the server shows only the snapshot that is uploaded for it. `POST /config/vex-sources/{name}/snapshot` uploads the documents a path source names, each base64 with the hex SHA-256 of its bytes, and replaces the source's last snapshot, removing the rules for statements that are gone as a fetch would.
 
-Since CLI v4.1.0, `vulnetix config apply` uploads that snapshot itself, after the apply:
+Since CLI v4.1.0, `vulnesis config apply` uploads that snapshot itself, after the apply:
 
 - The path is read as given when absolute, else under the config root and then the repository root. A file is one document. A directory contributes the `.json` files directly in it that are VEX (OpenVEX, CycloneDX VEX or CSAF VEX), so a folder that also holds an SBOM or SARIF is fine. A file you name that is not VEX is an error.
 - A snapshot holds at most 10 documents of at most 8 MiB each.
@@ -86,7 +86,7 @@ The snapshot replaces the last one, so a statement that left the files leaves th
 
 ## What a scan reads
 
-Since CLI v4.2.0 `vulnetix scan` and the scan commands (`sca`, `sast`, `secrets`, `containers`, `iac`) read the `VexSource` documents under `.vulnetix/config` in the directory being scanned and apply their statements before any quality gate, so a CI gate honours what you declared without a second flag. Only the sources the machine can reach are read:
+Since CLI v4.2.0 `vulnesis scan` and the scan commands (`sca`, `sast`, `secrets`, `containers`, `iac`) read the `VexSource` documents under `.vulnetix/config` in the directory being scanned and apply their statements before any quality gate, so a CI gate honours what you declared without a second flag. Only the sources the machine can reach are read:
 
 | Source | In a scan |
 |---|---|

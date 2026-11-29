@@ -11,7 +11,7 @@ updated: 02 Nov 2026
 Every Vulnesis command authenticates as one organisation. On a workstation, sign in once with the browser and keep the key in the OS keychain:
 
 ```sh
-vulnetix auth login --store keyring
+vulnesis auth login --store keyring
 ```
 
 In CI, set environment variables and do not log in. See [Authentication in CI/CD](/cli/authentication/ci-cd/).
@@ -42,11 +42,11 @@ Environment variables are read first and persist nothing. The full order is on [
 
 | Command | What it does |
 |---|---|
-| `vulnetix auth` or `vulnetix auth login` | Signs in. The browser device flow unless a credential flag is given. Verifies the credential against the API before saving it. |
-| `vulnetix auth status` | Shows the credential in use, its source and plan, and the state of every source. It does not check that the credential works. |
-| `vulnetix auth verify` | Loads the credential in use and calls an authenticated VDB endpoint. Exits `1` on failure. Writes nothing. |
-| `vulnetix auth logout` | Deletes the home and project credential files and the keychain entries they reference. |
-| `vulnetix` | With no command, checks the environment, file and netrc sources one by one against the API. |
+| `vulnesis auth` or `vulnesis auth login` | Signs in. The browser device flow unless a credential flag is given. Verifies the credential against the API before saving it. |
+| `vulnesis auth status` | Shows the credential in use, its source and plan, and the state of every source. It does not check that the credential works. |
+| `vulnesis auth verify` | Loads the credential in use and calls an authenticated VDB endpoint. Exits `1` on failure. Writes nothing. |
+| `vulnesis auth logout` | Deletes the home and project credential files and the keychain entries they reference. |
+ `vulnesis` | With no command, checks the environment, file and netrc sources one by one against the API. |
 
 Every flag is on [auth command reference](/cli/commands/auth/).
 

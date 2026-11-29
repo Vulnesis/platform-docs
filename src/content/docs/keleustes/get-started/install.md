@@ -65,8 +65,8 @@ cosign verify-blob-attestation --bundle provenance.sigstore.json --new-bundle-fo
 ## Homebrew (macOS, Linux)
 
 ```sh
-brew install vulnetix/tap/keleustes
-brew upgrade vulnetix/tap/keleustes
+brew install vulnesis/tap/keleustes
+brew upgrade vulnesis/tap/keleustes
 ```
 
 It is a formula, not a cask. It installs the release binary as `bin/keleustes`, which you start from a terminal.
@@ -74,7 +74,7 @@ It is a formula, not a cask. It installs the release binary as `bin/keleustes`, 
 ## Scoop (Windows)
 
 ```powershell
-scoop bucket add vulnetix https://github.com/Vulnesis/scoop-bucket
+scoop bucket add vulnesis https://github.com/Vulnesis/scoop-bucket
 scoop install keleustes
 scoop update keleustes
 ```
@@ -112,7 +112,7 @@ just install-desktop
 | Method | Command |
 |---|---|
 | Shell installer | Run the installer again |
-| Homebrew | `brew upgrade vulnetix/tap/keleustes` |
+| Homebrew | `brew upgrade vulnesis/tap/keleustes` |
 | Scoop | `scoop update keleustes` |
 | cargo | Run the `cargo install` command again |
 

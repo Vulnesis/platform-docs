@@ -20,7 +20,7 @@ updated: 03 Nov 2026
 ## Automatic setup
 
 ```bash
-vulnetix package-firewall hex
+vulnesis package-firewall hex
 source ~/.config/vulnetix/package-firewall/hex.env
 ```
 

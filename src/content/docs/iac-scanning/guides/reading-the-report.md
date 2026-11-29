@@ -45,8 +45,8 @@ The headline counts findings and problems separately (`9 findings · 2 folded as
 ## `--explain`
 
 ```bash
-vulnetix iac --explain infra/storage.tf    # every problem in the file, with its lines
-vulnetix iac --explain VNX-TF-002          # the rule and every place it fires
+vulnesis iac --explain infra/storage.tf    # every problem in the file, with its lines
+vulnesis iac --explain VNX-TF-002          # the rule and every place it fires
 ```
 
 An `--explain` run writes nothing and uploads nothing.

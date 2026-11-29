@@ -8,7 +8,7 @@ checked: [vdb-site@1a06d67, cli@4c8c3b71c]
 updated: 02 Nov 2026
 ---
 
-The server serves both versions, and its discovery document lists both. Use 1.0.0 when your client speaks it. It is the default of `vulnetix tea` and the TEA Explorer. 0.4.0 stays at its own path for clients and publishers that pin it. The CLI reads both and shows one shape.
+The server serves both versions, and its discovery document lists both. Use 1.0.0 when your client speaks it. It is the default of `vulnesis tea` and the TEA Explorer. 0.4.0 stays at its own path for clients and publishers that pin it. The CLI reads both and shows one shape.
 
 | | 0.4.0 | 1.0.0 |
 |---|---|---|
@@ -36,4 +36,4 @@ Publication is a Vulnesis extension, not part of either version.
 | `/tea/v0.4.0` | Yes, beside the 0.4.0 consumption API |
 | `/tea/public/...` | No |
 
-`vulnetix tea` publishes to `/tea/v1` whichever root it reads from.
+`vulnesis tea` publishes to `/tea/v1` whichever root it reads from.

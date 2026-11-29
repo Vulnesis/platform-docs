@@ -83,7 +83,7 @@ KEV-listed vulnerability and no fixed version. Pin to safeHarbour.recommendedVer
 In CI, use the CLI for the hard gate. It exits 1 on its own:
 
 ```bash
-vulnetix scan --evaluate-sca --severity high --exploits weaponized
+vulnesis scan --evaluate-sca --severity high --exploits weaponized
 ```
 
 See [Agents in CI](/mcp-server/clients/ci-cd/).

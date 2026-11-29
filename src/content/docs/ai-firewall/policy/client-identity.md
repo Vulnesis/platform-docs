@@ -51,9 +51,9 @@ These are the strings `client_allow` and `client_deny` match, and they appear in
 ## Client rules
 
 ```bash
-vulnetix ai-firewall policy guardrail supported-agents \
+vulnesis ai-firewall policy guardrail supported-agents \
   --rule-type client_allow --action flag --pattern claude-code --priority 110
-vulnetix ai-firewall policy guardrail supported-agents-codex \
+vulnesis ai-firewall policy guardrail supported-agents-codex \
   --rule-type client_allow --action flag --pattern codex-cli --priority 110
 ```
 

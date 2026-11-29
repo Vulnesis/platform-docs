@@ -49,7 +49,7 @@ Names are the client's to choose and change between releases. Read your inventor
 ## Deny rules
 
 ```bash
-vulnetix ai-firewall policy guardrail no-shell \
+vulnesis ai-firewall policy guardrail no-shell \
   --rule-type tool_deny --action flag --pattern Bash --priority 100
 ```
 
@@ -71,9 +71,9 @@ A tool rule cannot undo what a tool did. `Bash` runs on the developer's machine;
 Any enabled `*_allow` rule switches its family into allowlist mode: a capability in that family that no allow rule matches is treated as a violation. This is the same rule as [model allowlists](/ai-firewall/policy/models/#allowlist-mode).
 
 ```bash
-vulnetix ai-firewall policy guardrail allow-read \
+vulnesis ai-firewall policy guardrail allow-read \
   --rule-type tool_allow --action block --pattern Read --priority 100
-vulnetix ai-firewall policy guardrail allow-grep \
+vulnesis ai-firewall policy guardrail allow-grep \
   --rule-type tool_allow --action block --pattern Grep --priority 100
 ```
 
@@ -93,7 +93,7 @@ Agent tool lists change between point releases. Run any allowlist at `flag` long
 A local (stdio) MCP server never appears on the wire as a server. The client lists its tools and merges them into `tools`, so a local server is governed with a tool rule on its name prefix:
 
 ```bash
-vulnetix ai-firewall policy guardrail no-jira \
+vulnesis ai-firewall policy guardrail no-jira \
   --rule-type tool_deny --action strip --pattern 'mcp__jira__*' --priority 100
 ```
 

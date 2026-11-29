@@ -18,7 +18,7 @@ Repository secrets are available to every job. When a pull_request_target, issue
 | Severity | High |
 | Confidence | medium |
 | CWE | [CWE-200](https://cwe.mitre.org/data/definitions/200.html), [CWE-668](https://cwe.mitre.org/data/definitions/668.html) |
-| Command | `vulnetix gha settings`, `vulnetix gha audit` |
+| Command | `vulnesis gha settings`, `vulnesis gha audit` |
 | Needs | repo. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Move the secret to an environment with required reviewers, and reference it only
 ## Run only this rule
 
 ```sh
-vulnetix gha settings --rule VNX-GH-219
+vulnesis gha settings --rule VNX-GH-219
 ```
 
 ## Scoring

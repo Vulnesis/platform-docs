@@ -19,13 +19,13 @@ Model policy is a list of `allow` and `deny` entries, each tied to one model at 
 
 ```bash
 # Deny one model wherever the catalog lists it
-vulnetix ai-firewall policy model gpt-4o --deny --any-provider
+vulnesis ai-firewall policy model gpt-4o --deny --any-provider
 
 # Allow one model at one provider
-vulnetix ai-firewall policy model gpt-4o-mini --allow --provider openai
+vulnesis ai-firewall policy model gpt-4o-mini --allow --provider openai
 
 # Remove an entry
-vulnetix ai-firewall policy model gpt-4o-mini --remove --provider openai
+vulnesis ai-firewall policy model gpt-4o-mini --remove --provider openai
 ```
 
 Pass exactly one of `--allow`, `--deny`, `--remove`, and exactly one of `--provider <slug>` or `--any-provider`. Removing an entry is not plan-gated.
@@ -97,7 +97,7 @@ Because the slug must match exactly, `--any-provider gpt-4o` does not cover Open
 
 ## Checking a pinned model locally
 
-`vulnetix ai-firewall install --model <m>` and `vulnetix ai-firewall snippet --model <m>` refuse a model the policy would reject, and `vulnetix ai-firewall status` reports `model_denied` or `model_not_allowed` for any client config that pins one. See [Status and checks](/ai-firewall/cli/status-and-checks/).
+`vulnesis ai-firewall install --model <m>` and `vulnesis ai-firewall snippet --model <m>` refuse a model the policy would reject, and `vulnesis ai-firewall status` reports `model_denied` or `model_not_allowed` for any client config that pins one. See [Status and checks](/ai-firewall/cli/status-and-checks/).
 
 ## In a policy file
 

@@ -10,7 +10,7 @@ updated: 02 Nov 2026
 Windsurf keeps the setting in application state, so the CLI never writes it. `install windsurf` prints what to paste (abridged):
 
 ```bash
-vulnetix ai-firewall install windsurf
+vulnesis ai-firewall install windsurf
 ```
 
 ```text
@@ -21,7 +21,7 @@ Windsurf: Settings > Cascade > Model Provider (custom OpenAI endpoint)
 
 ## Set it up
 
-1. Store the provider key once: `vulnetix ai-firewall key set openai --from-env OPENAI_KEY`.
+1. Store the provider key once: `vulnesis ai-firewall key set openai --from-env OPENAI_KEY`.
 2. In the model provider settings, add a custom OpenAI-compatible endpoint with the base URL above (with `/v1`) and your Vulnesis API key.
 3. Add the model ids you will use. Windsurf does not read them from the gateway.
 4. Select one of those models explicitly.

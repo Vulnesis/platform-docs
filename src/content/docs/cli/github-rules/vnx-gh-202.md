@@ -18,7 +18,7 @@ Without a required approval a single account, or a single stolen credential, can
 | Severity | High |
 | Confidence | high |
 | CWE | [CWE-862](https://cwe.mitre.org/data/definitions/862.html) |
-| Command | `vulnetix gha settings`, `vulnetix gha audit` |
+| Command | `vulnesis gha settings`, `vulnesis gha audit` |
 | Needs | repo, branches. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Require at least one approving review (two for repositories that publish release
 ## Run only this rule
 
 ```sh
-vulnetix gha settings --rule VNX-GH-202
+vulnesis gha settings --rule VNX-GH-202
 ```
 
 ## Scoring

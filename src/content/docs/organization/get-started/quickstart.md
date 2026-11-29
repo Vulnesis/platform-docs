@@ -43,7 +43,7 @@ Save the two values as CI secrets and pass them to the CLI as environment variab
   env:
     VULNESIS_ORG_ID: ${{ secrets.VULNESIS_ORG_ID }}
     VULNESIS_API_KEY: ${{ secrets.VULNESIS_API_KEY }}
-  run: vulnetix scan
+  run: vulnesis scan
 ```
 
 The variables take precedence over any stored login.
@@ -51,7 +51,7 @@ The variables take precedence over any stored login.
 ## 5. Check the credential
 
 ```bash
-VULNESIS_ORG_ID=<org id> VULNESIS_API_KEY=<api key> vulnetix auth verify
+VULNESIS_ORG_ID=<org id> VULNESIS_API_KEY=<api key> vulnesis auth verify
 ```
 
 ```text

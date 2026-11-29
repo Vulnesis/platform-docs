@@ -1,7 +1,7 @@
 ---
-title: vulnetix ai-firewall commands
+title: vulnesis ai-firewall commands
 nav: Commands
-description: Every vulnetix ai-firewall subcommand with its flags, defaults, credentials and exit codes.
+description: Every vulnesis ai-firewall subcommand with its flags, defaults, credentials and exit codes.
 order: 1
 sources:
   - cli/cmd/ai_firewall.go
@@ -21,10 +21,10 @@ checked: [cli@4c8c3b7, vdb-api@4145f0a]
 updated: 02 Nov 2026
 ---
 
-`vulnetix ai-firewall` wires the AI clients on a machine to the gateway at `https://guardrails.vulnes.is`, checks that they are wired, and edits the policy the gateway enforces for your organisation. It is separate from `vulnetix package-firewall`, which proxies package registries.
+`vulnesis ai-firewall` wires the AI clients on a machine to the gateway at `https://guardrails.vulnes.is`, checks that they are wired, and edits the policy the gateway enforces for your organisation. It is separate from `vulnesis package-firewall`, which proxies package registries.
 
 ```text
-vulnetix ai-firewall
+vulnesis ai-firewall
 ├── install     [client...]   wire local AI clients to the gateway
 ├── uninstall   [client...]   remove that wiring (local files only)
 ├── status                    what is wired, and where it conflicts with policy
@@ -60,7 +60,7 @@ Every subcommand except `uninstall` needs a Vulnesis credential, found in this o
 ## install
 
 ```bash
-vulnetix ai-firewall install [client...] [flags]
+vulnesis ai-firewall install [client...] [flags]
 ```
 
 Points local AI clients at the gateway. With no client named, every client detected on this machine is wired. Only providers the org holds a key for, and does not deny, are wired. Details and the files each client gets are on [Wiring clients](/ai-firewall/cli/wiring-clients/).
@@ -81,7 +81,7 @@ Fails with `no provider is ready to wire` when no provider has a stored key.
 ## uninstall
 
 ```bash
-vulnetix ai-firewall uninstall <client...> | --all | --except <client>[,<client>]
+vulnesis ai-firewall uninstall <client...> | --all | --except <client>[,<client>]
 ```
 
 Removes what `install` wrote. Server policy and stored keys are not touched, and no credential is needed. Exactly one selector is required: client names, `--all` or `--except`.
@@ -96,7 +96,7 @@ Removes what `install` wrote. Server policy and stored keys are not touched, and
 ## status
 
 ```bash
-vulnetix ai-firewall status [--strict]
+vulnesis ai-firewall status [--strict]
 ```
 
 Prints the gateway, org, credential source, logging state, providers, guardrails, detected local clients and checks. The checks are listed on [Status and checks](/ai-firewall/cli/status-and-checks/).
@@ -108,19 +108,19 @@ Prints the gateway, org, credential source, logging state, providers, guardrails
 ## get
 
 ```bash
-vulnetix ai-firewall get [-o json]
+vulnesis ai-firewall get [-o json]
 ```
 
-Prints the provider catalog with the org's action (`allow`, `deny` or `default (allow)`), the model allow/deny entries, and the guardrails in priority order. Same as `vulnetix config get ai-firewall`.
+Prints the provider catalog with the org's action (`allow`, `deny` or `default (allow)`), the model allow/deny entries, and the guardrails in priority order. Same as `vulnesis config get ai-firewall`.
 
 ## policy
 
-Edits one rule at a time. Each subcommand is also available under `config set`: `vulnetix config set ai-firewall provider`, `vulnetix config set ai-firewall model` and `vulnetix config set ai-firewall guardrail` run the same code.
+Edits one rule at a time. Each subcommand is also available under `config set`: `vulnesis config set ai-firewall provider`, `vulnesis config set ai-firewall model` and `vulnesis config set ai-firewall guardrail` run the same code.
 
 ### policy provider
 
 ```bash
-vulnetix ai-firewall policy provider <slug> --allow | --deny | --clear
+vulnesis ai-firewall policy provider <slug> --allow | --deny | --clear
 ```
 
 Exactly one of the three. `--clear` removes the org's association, which returns the provider to default-allow. `--allow` and `--deny` need the Pro plan.
@@ -128,7 +128,7 @@ Exactly one of the three. `--clear` removes the org's association, which returns
 ### policy model
 
 ```bash
-vulnetix ai-firewall policy model <model-id> (--allow | --deny | --remove) (--provider <slug> | --any-provider)
+vulnesis ai-firewall policy model <model-id> (--allow | --deny | --remove) (--provider <slug> | --any-provider)
 ```
 
 | Flag | Meaning |
@@ -144,7 +144,7 @@ Exactly one action and exactly one of `--provider` and `--any-provider`. See [Mo
 ### policy guardrail
 
 ```bash
-vulnetix ai-firewall policy guardrail <name> --rule-type <type> --action <action> --pattern <pattern> [flags]
+vulnesis ai-firewall policy guardrail <name> --rule-type <type> --action <action> --pattern <pattern> [flags]
 ```
 
 | Flag | Default | Meaning |
@@ -157,10 +157,10 @@ vulnetix ai-firewall policy guardrail <name> --rule-type <type> --action <action
 | `--uuid` | none | Update the guardrail with this UUID instead of creating one. Only changed flags are sent. |
 | `--delete` | `false` | Delete the guardrail. Requires `--uuid`. |
 
-Guardrails need the Business plan; deleting one does not. Which actions each rule type accepts is on [Policy file reference](/ai-firewall/reference/policy-file/#rule-types-actions-and-patterns). Find a guardrail's UUID with `vulnetix ai-firewall get -o json`.
+Guardrails need the Business plan; deleting one does not. Which actions each rule type accepts is on [Policy file reference](/ai-firewall/reference/policy-file/#rule-types-actions-and-patterns). Find a guardrail's UUID with `vulnesis ai-firewall get -o json`.
 
 ```bash
-vulnetix ai-firewall policy guardrail "Block AWS keys" \
+vulnesis ai-firewall policy guardrail "Block AWS keys" \
   --rule-type blocked_pattern --action block \
   --pattern '\b(?:AKIA|ASIA)[A-Z0-9]{16}\b' --priority 10
 ```
@@ -168,8 +168,8 @@ vulnetix ai-firewall policy guardrail "Block AWS keys" \
 ## key
 
 ```bash
-vulnetix ai-firewall key set <provider> --from-env <VAR> | --stdin | --key <key>
-vulnetix ai-firewall key remove <provider>
+vulnesis ai-firewall key set <provider> --from-env <VAR> | --stdin | --key <key>
+vulnesis ai-firewall key remove <provider>
 ```
 
 Stores or removes the provider API key the gateway uses upstream. The key is encrypted with KMS under a context bound to the org and provider and is never returned. See [Provider keys](/ai-firewall/get-started/provider-keys/).
@@ -183,17 +183,17 @@ Stores or removes the provider API key the gateway uses upstream. The key is enc
 Exactly one source. The key is trimmed and must be 1 to 4096 bytes with no control characters. `key set kiro` is refused; use `kiro login`. A key managed in the secrets vault is refused with `409`; change it at `https://www.vulnes.is/resolve/vault`. Storing a key for a disabled provider fails with `400 provider <slug> is disabled`.
 
 ```bash
-vulnetix ai-firewall key set openai --from-env OPENAI_API_KEY
-printf '%s\n' "$ANTHROPIC_API_KEY" | vulnetix ai-firewall key set anthropic --stdin
+vulnesis ai-firewall key set openai --from-env OPENAI_API_KEY
+printf '%s\n' "$ANTHROPIC_API_KEY" | vulnesis ai-firewall key set anthropic --stdin
 ```
 
 ## kiro login
 
 ```bash
-vulnetix ai-firewall kiro login [flags]
+vulnesis ai-firewall kiro login [flags]
 ```
 
-Kiro has no API key. This signs in with an AWS Builder ID, or an IAM Identity Center start URL, and stores the sign-in in the secrets vault as the `kiro` provider's key, granted to the AI Firewall. The gateway mints a short-lived Kiro access token from it for each request. Clients send their Vulnesis API key to `https://guardrails.vulnes.is/kiro/<org-uuid>/v1`. Needs an API key sign-in (`vulnetix auth login` with an API key).
+Kiro has no API key. This signs in with an AWS Builder ID, or an IAM Identity Center start URL, and stores the sign-in in the secrets vault as the `kiro` provider's key, granted to the AI Firewall. The gateway mints a short-lived Kiro access token from it for each request. Clients send their Vulnesis API key to `https://guardrails.vulnes.is/kiro/<org-uuid>/v1`. Needs an API key sign-in (`vulnesis auth login` with an API key).
 
 | Flag | Default | Meaning |
 |---|---|---|
@@ -212,7 +212,7 @@ Run it again when requests fail with `vault_kiro_relogin`; it replaces the value
 ## settings
 
 ```bash
-vulnetix ai-firewall settings --logs | --no-logs
+vulnesis ai-firewall settings --logs | --no-logs
 ```
 
 Turns [inference logging](/ai-firewall/operations/logs/) on or off. Logging records metadata only. Enabling needs a paid plan; disabling never does. Exactly one flag is required.
@@ -220,7 +220,7 @@ Turns [inference logging](/ai-firewall/operations/logs/) on or off. Logging reco
 ## baseline
 
 ```bash
-vulnetix ai-firewall baseline [--ref recommended] [--catalog <file>]
+vulnesis ai-firewall baseline [--ref recommended] [--catalog <file>]
 ```
 
 Prints the recommended guardrail set (id, name, rule type, action, priority) from the server. The rules are on [Recommended baseline](/ai-firewall/policy/recommended-baseline/).
@@ -235,7 +235,7 @@ When the server cannot serve the set, `baseline` prints `No baseline available` 
 ## apply
 
 ```bash
-vulnetix ai-firewall apply [-f .vulnetix/ai-firewall.yaml] [flags]
+vulnesis ai-firewall apply [-f .vulnetix/ai-firewall.yaml] [flags]
 ```
 
 Makes the live policy match a policy file. See [Policy as code](/ai-firewall/cli/policy-file-workflow/) and [Policy file reference](/ai-firewall/reference/policy-file/).
@@ -254,7 +254,7 @@ Makes the live policy match a policy file. See [Policy as code](/ai-firewall/cli
 ## export
 
 ```bash
-vulnetix ai-firewall export [-f .vulnetix/ai-firewall.yaml] [--stdout] [--force]
+vulnesis ai-firewall export [-f .vulnetix/ai-firewall.yaml] [--stdout] [--force]
 ```
 
 Writes the live policy as a policy file with `metadata.org` set and `spec.baseline.enabled: false`. Keys are never written.
@@ -268,7 +268,7 @@ Writes the live policy as a policy file with `metadata.org` set and `spec.baseli
 ## inventory
 
 ```bash
-vulnetix ai-firewall inventory [--kind tool|mcp_server|skill] [--client <name>] [--search <text>] [--limit 200] [--clear]
+vulnesis ai-firewall inventory [--kind tool|mcp_server|skill] [--client <name>] [--search <text>] [--limit 200] [--clear]
 ```
 
 Lists the tools, MCP servers and skills the gateway has seen this org's agents carry. See [Inventory](/ai-firewall/operations/inventory/).
@@ -284,7 +284,7 @@ Lists the tools, MCP servers and skills the gateway has seen this org's agents c
 ## snippet
 
 ```bash
-vulnetix ai-firewall snippet [--lang python] [--sdk openai] [flags]
+vulnesis ai-firewall snippet [--lang python] [--sdk openai] [flags]
 ```
 
 Prints a runnable program with the gateway URL, org UUID and model filled in. See [Code snippets](/ai-firewall/cli/snippets/).

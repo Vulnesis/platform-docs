@@ -16,7 +16,7 @@ updated: 03 Nov 2026
 | Mode | gate: `dists/` is streamed unchanged; `pool/**/<name>_<version>_<arch>.deb` is checked |
 | Cooldown | no |
 | Default mirror | `https://deb.debian.org` |
-| Automatic setup | none, needs root. `vulnetix package-firewall debian` exists but exits with "automatic configuration is not implemented yet"; configure the repository below by hand. |
+| Automatic setup | none, needs root. `vulnesis package-firewall debian` exists but exits with "automatic configuration is not implemented yet"; configure the repository below by hand. |
 
 The firewall only recognises paths that start with `dists/` or `pool/`, and appends that path to the mirror URL. The archive must therefore be the mirror itself, path included.
 
@@ -25,8 +25,8 @@ The firewall only recognises paths that start with `dists/` or `pool/`, and appe
 The seeded default `https://deb.debian.org` has no `dists/` at its root (`https://deb.debian.org/dists/stable/Release` is a 404), so replace it:
 
 ```bash
-vulnetix config set package-firewall debian https://deb.debian.org/debian --priority 0
-vulnetix config set package-firewall debian https://deb.debian.org --disable
+vulnesis config set package-firewall debian https://deb.debian.org/debian --priority 0
+vulnesis config set package-firewall debian https://deb.debian.org --disable
 ```
 
 For Ubuntu use `https://archive.ubuntu.com/ubuntu`. A `404` from a mirror is final and is not retried on the next mirror, which is why the old default must be disabled rather than just outranked.

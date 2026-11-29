@@ -18,7 +18,7 @@ write-all grants every scope including actions, packages, pages and id-token. Wo
 | Severity | Medium |
 | Confidence | high |
 | CWE | [CWE-250](https://cwe.mitre.org/data/definitions/250.html), [CWE-732](https://cwe.mitre.org/data/definitions/732.html) |
-| Command | `vulnetix gha workflows`, `vulnetix gha audit` |
+| Command | `vulnesis gha workflows`, `vulnesis gha audit` |
 
 ## Remediation
 
@@ -27,7 +27,7 @@ Use `permissions: {}` at the workflow level and grant each job only the specific
 ## Run only this rule
 
 ```sh
-vulnetix gha workflows --rule VNX-GH-008
+vulnesis gha workflows --rule VNX-GH-008
 ```
 
 ## Scoring

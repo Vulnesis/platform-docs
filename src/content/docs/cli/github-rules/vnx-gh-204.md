@@ -18,7 +18,7 @@ Workflows hold the keys: secrets, deployment credentials and release signing. If
 | Severity | Medium |
 | Confidence | high |
 | CWE | [CWE-862](https://cwe.mitre.org/data/definitions/862.html) |
-| Command | `vulnetix gha settings`, `vulnetix gha audit` |
+| Command | `vulnesis gha settings`, `vulnesis gha audit` |
 | Needs | repo, branches, codeowners. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Add `/.github/ @your-org/ci-owners` to CODEOWNERS and require code owner review 
 ## Run only this rule
 
 ```sh
-vulnetix gha settings --rule VNX-GH-204
+vulnesis gha settings --rule VNX-GH-204
 ```
 
 ## Scoring

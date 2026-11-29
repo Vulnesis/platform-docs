@@ -1,5 +1,5 @@
 ---
-title: vulnetix defend
+title: vulnesis defend
 description: Read the virtual patches and countermeasures for an advisory, save them as the file your tool loads, and record a compensating control.
 order: 1
 nav: defend
@@ -9,7 +9,7 @@ updated: 02 Nov 2026
 ---
 
 ```bash
-vulnetix defend <advisory-id> [flags]
+vulnesis defend <advisory-id> [flags]
 ```
 
 `<advisory-id>` is any advisory identifier the database knows (CVE, GHSA and other families, widened through aliases). Exactly one is required.
@@ -27,7 +27,7 @@ vulnetix defend <advisory-id> [flags]
 | `--lane` | none | `block` or `detect`, when recording without `--for` |
 | `--package` | from the last scan | Package the control covers. Required when the last scan does not list the advisory on any package. |
 
-Display flags, the same as `vulnetix report`: `--view`, `--filter`, `--min-severity`, `--sort`, `--show`, `--hide`, `-q`/`--quiet`, `--explain`, `--color`, `--ascii`, `--width`. Global flags (`--org-id`, `-v`, `--silent` and the rest) apply too.
+Display flags, the same as `vulnesis report`: `--view`, `--filter`, `--min-severity`, `--sort`, `--show`, `--hide`, `-q`/`--quiet`, `--explain`, `--color`, `--ascii`, `--width`. Global flags (`--org-id`, `-v`, `--silent` and the rest) apply too.
 
 ### `--for` values
 
@@ -97,7 +97,7 @@ When rules exist but none is in the format you asked for, `--for` also fails wit
 ## Saving
 
 ```bash
-vulnetix defend CVE-2025-12345 --for modsecurity,aws-waf -O defences/
+vulnesis defend CVE-2025-12345 --for modsecurity,aws-waf -O defences/
 ```
 
 Each body is downloaded and its SHA-256 compared with the hash the database sent. On a mismatch the file is not written and the command fails with `<format> rule failed its checksum (expected …, got …); not written`.

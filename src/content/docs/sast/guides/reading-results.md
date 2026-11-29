@@ -7,7 +7,7 @@ checked: [cli@4c8c3b7]
 updated: 02 Nov 2026
 ---
 
-In a terminal, `vulnetix sast` groups findings by rule, the way the dependency report groups by package. Each rule appears once, with how many places it fired, then its top files and line numbers:
+In a terminal, `vulnesis sast` groups findings by rule, the way the dependency report groups by package. Each rule appears once, with how many places it fired, then its top files and line numbers:
 
 ```text
  ✖ SAST 19 findings in 8 files          15 need action · 1 can wait · 2 in tests · 1 vendored
@@ -34,10 +34,10 @@ In a terminal, `vulnetix sast` groups findings by rule, the way the dependency r
              schemas/third_party/    1   VNX-CRYPTO-004 ×1
 
  NEXT
-   vulnetix sast --explain VNX-GO-014            the rule, and all 15 places with the matched code
-   vulnetix sast -v                              one snippet per rule, and every file it fired in
-   vulnetix sast --show tests                    rank test code with the rest
-   vulnetix sast --exclude schemas/third_party/  stop scanning code you did not write
+   vulnesis sast --explain VNX-GO-014            the rule, and all 15 places with the matched code
+   vulnesis sast -v                              one snippet per rule, and every file it fired in
+   vulnesis sast --show tests                    rank test code with the rest
+   vulnesis sast --exclude schemas/third_party/  stop scanning code you did not write
 ```
 
 "774 of 2865 rules ran" counts the rules left after the kind lock and the language pre-filter, against every rule loaded, including `--rule` packs.
@@ -59,8 +59,8 @@ In a pipe, or when `CI` is set, `--view auto` prints one plain line per finding 
 ## Explain one rule or file
 
 ```bash
-vulnetix sast --explain VNX-GO-014        # one rule
-vulnetix sast --explain internal/lsp/server.go   # every rule that fired in one file
+vulnesis sast --explain VNX-GO-014        # one rule
+vulnesis sast --explain internal/lsp/server.go   # every rule that fired in one file
 ```
 
 | Query | What runs | Prints |

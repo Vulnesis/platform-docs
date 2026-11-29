@@ -14,7 +14,7 @@ updated: 02 Nov 2026
 A `max_messages` rule matches a request whose conversation has more messages than its pattern. Each turn of an agent resends the whole conversation, so an agent stuck retrying a failing tool sends ever larger requests until something stops it. This rule is that stop.
 
 ```bash
-vulnetix ai-firewall policy guardrail cap-conversation \
+vulnesis ai-firewall policy guardrail cap-conversation \
   --rule-type max_messages \
   --action block \
   --pattern 300 \

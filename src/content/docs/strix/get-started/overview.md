@@ -15,24 +15,24 @@ Strix is the name for the Vulnesis pieces that work alongside a coding agent. So
 
 | Part | Where it runs | What it does | Start with |
 |---|---|---|---|
-| Hooks | Your coding agent, through `vulnetix agent hook` | Checks a dependency before it is installed, a commit or push for credentials, and tells the agent what the last scan found | [Hooks](/strix/hooks/overview/) |
+| Hooks | Your coding agent, through `vulnesis agent hook` | Checks a dependency before it is installed, a commit or push for credentials, and tells the agent what the last scan found | [Hooks](/strix/hooks/overview/) |
 | Skills | Your coding agent's skills directory | 18 procedures that need your working tree: pick a dependency, trace a CVE into this repository, apply and verify a fix, scan, publish VEX | [Skills](/strix/skills/overview/) |
 | Subagents | Claude Code, from the plugin | 5 multi-step workflows with their own context: bulk triage, upgrades, PR review, compliance bundles, incident response | [Subagents](/strix/agents/overview/) |
 | Keleustes Sandboxes | A container Vulnesis runs per purchase | A Belai host that is always online, with your repositories cloned, a hostname egress policy and a launch configuration | [Keleustes Sandboxes](/keleustes/sandboxes/overview/) |
 | Strix calls | The Resolve Platform's `/call` page | Talk to Strix, the factory's coordinator: ask how work is going, start or stop sessions, with a read-back before anything starts | [Voice calls](/strix/calls/voice-calls/) |
 
-Looking a vulnerability up is not a Strix skill. That is the [MCP server](/mcp-server/) (`https://mcp.vulnes.is/mcp`) and the CLI's own `vulnetix vdb` subcommands. Every Strix skill exists because it needs the repository, needs you, or needs a sequence of steps.
+Looking a vulnerability up is not a Strix skill. That is the [MCP server](/mcp-server/) (`https://mcp.vulnes.is/mcp`) and the CLI's own `vulnesis vdb` subcommands. Every Strix skill exists because it needs the repository, needs you, or needs a sequence of steps.
 
 ## Install in one minute
 
 ```bash
-vulnetix agent install      # hooks for Claude Code and Codex
-vulnetix skills install     # the 18 skills, for every agent it can reach
+vulnesis agent install      # hooks for Claude Code and Codex
+vulnesis skills install     # the 18 skills, for every agent it can reach
 ```
 
-No CLI yet: `brew install Vulnesis/tap/vulnetix`, or `curl -fsSL https://cli.vulnes.is/install.sh | sh`. See [Install](/strix/get-started/install/) for each agent, the Claude Code marketplace, and how to check it is working.
+No CLI yet: `brew install vulnesis/tap/vulnesis`, or `curl -fsSL https://cli.vulnes.is/install.sh | sh`. See [Install](/strix/get-started/install/) for each agent, the Claude Code marketplace, and how to check it is working.
 
-No credential is needed. The CLI falls back to the shared Community tier: reads work, the rate limit is shared with every other anonymous caller, and scans store no snapshot. `vulnetix auth login` gives you your own quota.
+No credential is needed. The CLI falls back to the shared Community tier: reads work, the rate limit is shared with every other anonymous caller, and scans store no snapshot. `vulnesis auth login` gives you your own quota.
 
 ## How the parts connect
 
@@ -56,8 +56,8 @@ No credential is needed. The CLI falls back to the shared Community tier: reads 
 | Let a sandbox reach `*.pythonhosted.org` and nothing else new | [Egress policy](/keleustes/sandboxes/egress/) |
 | Check on the factory from my phone | [Voice calls](/strix/calls/voice-calls/) |
 | Fix a hook that says nothing | [Troubleshooting](/strix/get-started/troubleshooting/) |
-| Look up a flag of `vulnetix agent` or `vulnetix skills` | [CLI commands](/strix/reference/commands/) |
+| Look up a flag of `vulnesis agent` or `vulnesis skills` | [CLI commands](/strix/reference/commands/) |
 
 ## Platform IaC
 
-Sandbox launch settings and egress are kinds: [`SandboxLaunchProfile`](/platform-iac/kinds/sandbox-launch-profile/) and [`SandboxEgressPolicy`](/platform-iac/kinds/sandbox-egress-policy/). The sandbox itself is bought in the Resolve Platform. `.vulnetix/agent.yaml`, the repository's hook policy read by `vulnetix agent hook` on every call ([Policy file](/strix/hooks/policy-file/)), is not an `apiVersion: vulnetix.com/v1` document, so `vulnetix config validate` does not check it. Launch configurations are versioned JSON documents in your library, saved through the API.
+Sandbox launch settings and egress are kinds: [`SandboxLaunchProfile`](/platform-iac/kinds/sandbox-launch-profile/) and [`SandboxEgressPolicy`](/platform-iac/kinds/sandbox-egress-policy/). The sandbox itself is bought in the Resolve Platform. `.vulnetix/agent.yaml`, the repository's hook policy read by `vulnesis agent hook` on every call ([Policy file](/strix/hooks/policy-file/)), is not an `apiVersion: vulnetix.com/v1` document, so `vulnesis config validate` does not check it. Launch configurations are versioned JSON documents in your library, saved through the API.

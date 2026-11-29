@@ -26,7 +26,7 @@ The schemas live in the public repository [`Vulnesis/config-schemas`](https://gi
 | [`v1.7.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.7.0) | 56 | `RepositorySettings` gains `labels`, `owner` and `criticality`, which are also variables of the CEL `finding` context. |
 | [`v1.8.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.8.0) | 57 | Adds `SsvcPolicy` and the `ssvc` package: the CISA SSVC decision and how a tenant configures it. |
 
-The CLI embeds one release through the Go module `github.com/vulnetix/config-schemas`, and refuses a kind that a later release added. CLI v3.153.0 and later embed `v1.0.1` or newer; each kind's page says from which CLI release it is known, and `vulnetix config kinds` lists what yours knows. The [catalogue](/platform-iac/kinds/catalogue/) is generated from the newest release.
+The CLI embeds one release through the Go module `github.com/vulnetix/config-schemas`, and refuses a kind that a later release added. CLI v3.153.0 and later embed `v1.0.1` or newer; each kind's page says from which CLI release it is known, and `vulnesis config kinds` lists what yours knows. The [catalogue](/platform-iac/kinds/catalogue/) is generated from the newest release.
 
 ## URLs
 
@@ -85,7 +85,7 @@ sha256sum -c SHA256SUMS
 
 ## The copy inside the CLI
 
-`vulnetix config schema <Kind>` prints the schema embedded in your CLI. It is the source file, so its `$id` uses the placeholder version `v0.0.0-dev`; the released asset has the real tag in its `$id` and is otherwise the same file. Validation never fetches a schema. See [Validate documents](/platform-iac/cli/validate/).
+`vulnesis config schema <Kind>` prints the schema embedded in your CLI. It is the source file, so its `$id` uses the placeholder version `v0.0.0-dev`; the released asset has the real tag in its `$id` and is otherwise the same file. Validation never fetches a schema. See [Validate documents](/platform-iac/cli/validate/).
 
 ## How a release is made
 

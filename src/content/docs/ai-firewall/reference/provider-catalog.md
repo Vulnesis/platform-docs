@@ -18,7 +18,7 @@ checked: [saas@50cedf3, vdb-site@1a06d67, ai-firewall@339de55, cli@4c8c3b7]
 updated: 02 Nov 2026
 ---
 
-The provider is the first path segment of the base URL: `https://guardrails.vulnes.is/{slug}/{org}/v1`. The catalog is a database table; the live list for your organisation, with your policy and key state, is printed by `vulnetix ai-firewall get`.
+The provider is the first path segment of the base URL: `https://guardrails.vulnes.is/{slug}/{org}/v1`. The catalog is a database table; the live list for your organisation, with your policy and key state, is printed by `vulnesis ai-firewall get`.
 
 ## Built-in providers
 
@@ -47,7 +47,7 @@ Every provider needs a stored key before it proxies anything (`403 provider_key_
 
 ## What the CLI knows about each provider
 
-`vulnetix ai-firewall install` and `key set` use a list built into the CLI, which records the environment variables SDKs really read. It covers nine of the thirteen built-ins.
+`vulnesis ai-firewall install` and `key set` use a list built into the CLI, which records the environment variables SDKs really read. It covers nine of the thirteen built-ins.
 
 | Slug | `install` sets | Reached by environment variable |
 |---|---|---|
@@ -59,11 +59,11 @@ Every provider needs a stored key before it proxies anything (`403 provider_key_
 
 `ANTHROPIC_AUTH_TOKEN` is used rather than `ANTHROPIC_API_KEY` because it makes the SDK send `Authorization: Bearer`. Both header forms are accepted by the gateway.
 
-`vulnetix ai-firewall key set <slug>` refuses a slug outside the nine with `unknown provider`, and refuses `kiro` with a pointer to `kiro login`. Store keys for `alibaba`, `moonshot`, `minimax` and custom providers on the Resolve Platform's Connect tab, or with `providers[].key` in a [policy file](/ai-firewall/reference/policy-file/), which goes straight to the API. `policy provider <slug>` and `policy model` accept any slug.
+`vulnesis ai-firewall key set <slug>` refuses a slug outside the nine with `unknown provider`, and refuses `kiro` with a pointer to `kiro login`. Store keys for `alibaba`, `moonshot`, `minimax` and custom providers on the Resolve Platform's Connect tab, or with `providers[].key` in a [policy file](/ai-firewall/reference/policy-file/), which goes straight to the API. `policy provider <slug>` and `policy model` accept any slug.
 
 ## Kiro
 
-Kiro has no API key. `vulnetix ai-firewall kiro login` signs in with an AWS Builder ID (default) or an IAM Identity Center start URL and stores the sign-in in the [secrets vault](https://www.vulnes.is/resolve/vault) as the `kiro` key. The gateway mints a short-lived access token from it on every request.
+Kiro has no API key. `vulnesis ai-firewall kiro login` signs in with an AWS Builder ID (default) or an IAM Identity Center start URL and stores the sign-in in the [secrets vault](https://www.vulnes.is/resolve/vault) as the `kiro` key. The gateway mints a short-lived access token from it on every request.
 
 | Item | Value |
 |---|---|

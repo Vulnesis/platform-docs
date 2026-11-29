@@ -18,7 +18,7 @@ An author can get a harmless change approved, then push different code and merge
 | Severity | Medium |
 | Confidence | high |
 | CWE | [CWE-862](https://cwe.mitre.org/data/definitions/862.html) |
-| Command | `vulnetix gha settings`, `vulnetix gha audit` |
+| Command | `vulnesis gha settings`, `vulnesis gha audit` |
 | Needs | repo, branches. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Enable dismiss stale approvals and require approval of the most recent reviewabl
 ## Run only this rule
 
 ```sh
-vulnetix gha settings --rule VNX-GH-203
+vulnesis gha settings --rule VNX-GH-203
 ```
 
 ## Scoring

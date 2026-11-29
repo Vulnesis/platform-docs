@@ -1,14 +1,14 @@
 ---
 title: Transparency Exchange (TEA)
 nav: Overview
-description: Vulnesis runs an OWASP Transparency Exchange API server for SBOMs, VEX, attestations and download links, and vulnetix tea reads and publishes to TEA servers.
+description: Vulnesis runs an OWASP Transparency Exchange API server for SBOMs, VEX, attestations and download links, and vulnesis tea reads and publishes to TEA servers.
 order: 1
 sources: [vdb-site/api/internal/handler/tea_routes.go, vdb-site/api/internal/handler/tea_v1_routes.go, vdb-site/api/main.go, saas/prisma/models/tea-publisher.prisma, cli/cmd/tea.go, cli/pkg/tea/client.go, tea-spec/README.md]
 checked: [vdb-site@1a06d67, saas@50cedf37, cli@4c8c3b71c, tea-spec@6c93819]
 updated: 04 Nov 2026
 ---
 
-TEA is for software producers who must hand customers, regulators or the public the SBOMs, VEX and attestations for each release, and for consumers who want to fetch that evidence from a standard API, starting from one identifier. Uploading an SBOM with [`vulnetix upload`](/cli/commands/upload/) or a scan puts it in your own organisation for your own findings. Publishing to TEA makes it available to people outside your organisation, release by release, under an access policy you set.
+TEA is for software producers who must hand customers, regulators or the public the SBOMs, VEX and attestations for each release, and for consumers who want to fetch that evidence from a standard API, starting from one identifier. Uploading an SBOM with [`vulnesis upload`](/cli/commands/upload/) or a scan puts it in your own organisation for your own findings. Publishing to TEA makes it available to people outside your organisation, release by release, under an access policy you set.
 
 The Transparency Exchange API (TEA) is an OWASP specification for finding a release's transparency data (SBOMs, VEX, attestations) and where the release can be obtained, starting from one identifier and following DNS. Vulnesis serves a conformant TEA server, and publishes to it on your behalf.
 
@@ -54,7 +54,7 @@ product ──releases──▶ product release ──components[]──▶ comp
 | Source | What appears | Visibility |
 |---|---|---|
 | Your scan history | A product per repository you scanned, with releases and the SBOM, VEX and findings documents each scan produced. Derived on read; nothing is stored. | Follows the repository: `public` if CI last reported it public, otherwise `private` |
-| Objects you publish | Products, components, releases, collections, artifacts and distributions you create with `vulnetix tea` or the API | Your [access policy](/tea/publisher/access-policies/), `private` until you change it |
+| Objects you publish | Products, components, releases, collections, artifacts and distributions you create with `vulnesis tea` or the API | Your [access policy](/tea/publisher/access-policies/), `private` until you change it |
 
 Both answer through the same API, so a consumer cannot tell which half an object came from.
 
@@ -68,6 +68,6 @@ Publish a release from a workflow with the [tea-release GitHub Action](/tea/gith
 
 ## Platform IaC
 
-Products, components, collections, access policies and publication targets are kinds: [`TeaProduct`](/platform-iac/kinds/tea-product/), [`TeaComponent`](/platform-iac/kinds/tea-component/), [`TeaCollection`](/platform-iac/kinds/tea-collection/), [`TeaAccessPolicy`](/platform-iac/kinds/tea-access-policy/) and [`TeaPublicationTarget`](/platform-iac/kinds/tea-publication-target/). Releases and artifacts stay data that CI publishes with `vulnetix tea` or the API: an object that already has published releases is let go on delete, never deleted.
+Products, components, collections, access policies and publication targets are kinds: [`TeaProduct`](/platform-iac/kinds/tea-product/), [`TeaComponent`](/platform-iac/kinds/tea-component/), [`TeaCollection`](/platform-iac/kinds/tea-collection/), [`TeaAccessPolicy`](/platform-iac/kinds/tea-access-policy/) and [`TeaPublicationTarget`](/platform-iac/kinds/tea-publication-target/). Releases and artifacts stay data that CI publishes with `vulnesis tea` or the API: an object that already has published releases is let go on delete, never deleted.
 
 When [Drift protection](/platform-iac/guides/drift-protection/) is on, a change made in the Resolve Platform or through a legacy API to a TEA product, component, collection or access policy through the publisher API that is managed as code (by Terraform or a repository) is refused with HTTP 409 `managed_by_platform_iac`. Change it where it is declared, or ask an owner to turn Drift protection off.

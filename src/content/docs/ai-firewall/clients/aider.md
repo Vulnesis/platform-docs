@@ -12,8 +12,8 @@ aider speaks the `chat` surface through its OpenAI-compatible provider. It reads
 ## With the CLI
 
 ```bash
-vulnetix ai-firewall key set openai --from-env OPENAI_KEY   # once per organisation
-vulnetix ai-firewall install aider shell --model gpt-4o-mini
+vulnesis ai-firewall key set openai --from-env OPENAI_KEY   # once per organisation
+vulnesis ai-firewall install aider shell --model gpt-4o-mini
 ```
 
 `install aider` sets two keys in `.aider.conf.yml` and leaves the rest of the file alone:
@@ -45,7 +45,7 @@ For another `chat` provider, change the slug and use that provider's model name 
 
 ## Verify
 
-`vulnetix ai-firewall status` should show `aider` as `wired`. `key_env_unset` means the config is right but `OPENAI_API_KEY` is empty in this shell, and aider will get `401`. The gateway names the client `aider` from its `aider/` user agent.
+`vulnesis ai-firewall status` should show `aider` as `wired`. `key_env_unset` means the config is right but `OPENAI_API_KEY` is empty in this shell, and aider will get `401`. The gateway names the client `aider` from its `aider/` user agent.
 
 ## Limits
 

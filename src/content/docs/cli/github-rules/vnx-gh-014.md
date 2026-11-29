@@ -18,7 +18,7 @@ github.actor is whoever caused the latest event, not who wrote the code. An atta
 | Severity | High |
 | Confidence | medium |
 | CWE | [CWE-290](https://cwe.mitre.org/data/definitions/290.html), [CWE-863](https://cwe.mitre.org/data/definitions/863.html) |
-| Command | `vulnetix gha workflows`, `vulnetix gha audit` |
+| Command | `vulnesis gha workflows`, `vulnesis gha audit` |
 
 ## Remediation
 
@@ -27,7 +27,7 @@ Check the pull request author (github.event.pull_request.user.login) and that th
 ## Run only this rule
 
 ```sh
-vulnetix gha workflows --rule VNX-GH-014
+vulnesis gha workflows --rule VNX-GH-014
 ```
 
 ## Scoring

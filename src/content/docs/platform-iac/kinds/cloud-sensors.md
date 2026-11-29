@@ -21,11 +21,11 @@ Which AWS-native sources and Vulnesis passes are read, for one account or for ev
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Applied after | [`AwsConnection`](/platform-iac/kinds/aws-connection/), [`AwsAccount`](/platform-iac/kinds/aws-account/) (deleted before them) |
 | Terraform resource | [`vulnesis_cloud_sensors`](/platform-iac/terraform/resources/#vulnesis_cloud_sensors), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
-| CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.165.1 and later. |
+| CLI | [`vulnesis config apply`](/platform-iac/cli/apply/), CLI v3.165.1 and later. |
 | Pinned schema | [`v1.21.0/CloudSensors.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.21.0/CloudSensors.schema.json) |
 | Newest schema | [`latest/CloudSensors.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/CloudSensors.schema.json) |
 | First released in | [`v1.3.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.3.0) |
-| Print the built-in copy | `vulnetix config schema CloudSensors` |
+| Print the built-in copy | `vulnesis config schema CloudSensors` |
 
 ## Minimal
 
@@ -61,7 +61,7 @@ Every field that has a schema default, set to that default: [`terraform/cloud_se
 ```bash
 export VULNESIS_ORG_ID=...    # the organization UUID
 export VULNESIS_API_KEY=...   # the ApiKey of a developer or owner service account
-vulnetix config apply -f - --manager gitops:acme/platform --auto-approve <<'EOF'
+vulnesis config apply -f - --manager gitops:acme/platform --auto-approve <<'EOF'
 # yaml-language-server: $schema=https://github.com/Vulnesis/config-schemas/releases/latest/download/CloudSensors.schema.json
 apiVersion: vulnetix.com/v1
 kind: CloudSensors
@@ -131,7 +131,7 @@ Every field that has a schema default, set to that default: [`terraform/cloud_se
 ```bash
 export VULNESIS_ORG_ID=...    # the organization UUID
 export VULNESIS_API_KEY=...   # the ApiKey of a developer or owner service account
-vulnetix config apply -f - --manager gitops:acme/platform --auto-approve <<'EOF'
+vulnesis config apply -f - --manager gitops:acme/platform --auto-approve <<'EOF'
 # yaml-language-server: $schema=https://github.com/Vulnesis/config-schemas/releases/latest/download/CloudSensors.schema.json
 apiVersion: vulnetix.com/v1
 kind: CloudSensors
@@ -179,7 +179,7 @@ Paths use dots for nesting and `[]` for the items of a list. **Required** means 
 
 ## Applying this kind
 
-- **Command.** `vulnetix config apply -f <file>`; the CLI line above says from which release. Plan first with [`vulnetix config plan`](/platform-iac/cli/plan/): it shows each object as create, update, delete or no change, with a `planHash` that apply then holds to. Apply writes in one transaction.
+- **Command.** `vulnesis config apply -f <file>`; the CLI line above says from which release. Plan first with [`vulnesis config plan`](/platform-iac/cli/plan/): it shows each object as create, update, delete or no change, with a `planHash` that apply then holds to. Apply writes in one transaction.
 - **Manager.** Each object records the manager that applied it (`terraform`, `console` or `gitops:<repo>`). `--prune` deletes only objects its own manager owns. See [The manager](/platform-iac/cli/plan/#the-manager) and the [config engine](/platform-iac/reference/engine/).
 - **Order.** Applied after [`AwsConnection`](/platform-iac/kinds/aws-connection/) and [`AwsAccount`](/platform-iac/kinds/aws-account/), so a document that refers to one by `metadata.name` can be in the same apply. Deleted before them.
 - **Status.** Applied, Unchanged or Deleted, with no other status fields. The phases the engine reports are explained under [status phases](/platform-iac/reference/engine/#status-phases).
@@ -229,4 +229,4 @@ spec:
   sources: [inspector, security-hub, guardduty, waf, compute, compute-artifacts, network-logs, eks-workloads]
 ```
 
-Check a file with `vulnetix config validate -f <file>`. See [Validate documents](/platform-iac/cli/validate/). In an editor, start the file with the [schema comment](/platform-iac/schemas/editors/).
+Check a file with `vulnesis config validate -f <file>`. See [Validate documents](/platform-iac/cli/validate/). In an editor, start the file with the [schema comment](/platform-iac/schemas/editors/).

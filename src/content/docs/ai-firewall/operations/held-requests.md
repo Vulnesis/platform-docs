@@ -50,7 +50,7 @@ An owner or admin approves or denies. Other members get `403 only an owner or ad
 
 The decision applies to the capability for every client, not only the one it was first seen from. It also closes the capability's Software Factory sighting and review card. The gateway's policy cache is 30 seconds, so a decision can take that long to take effect.
 
-To undo a denial, delete the `Denied on review: …` guardrail on the Guardrails tab, or with `vulnetix ai-firewall policy guardrail "<name>" --uuid <uuid> --delete`.
+To undo a denial, delete the `Denied on review: …` guardrail on the Guardrails tab, or with `vulnesis ai-firewall policy guardrail "<name>" --uuid <uuid> --delete`.
 
 ## The timeout
 

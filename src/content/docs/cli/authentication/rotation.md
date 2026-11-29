@@ -19,7 +19,7 @@ These are recommendations; the CLI enforces no expiry.
 | SigV4 secret | Every 365 days, and at once on any suspicion: other keys are derived from it |
 | netrc entry | With the ApiKey inside it |
 
-Rotate at once when a credential appears in a commit, log, screenshot, ticket or shell history; when someone with access leaves; when a laptop or runner is lost or rebuilt; when a dependency in a pipeline that held it turns out malicious; or when `vulnetix auth status` shows a source you did not set up.
+Rotate at once when a credential appears in a commit, log, screenshot, ticket or shell history; when someone with access leaves; when a laptop or runner is lost or rebuilt; when a dependency in a pipeline that held it turns out malicious; or when `vulnesis auth status` shows a source you did not set up.
 
 ## Without downtime
 
@@ -28,14 +28,14 @@ Issue the new credential before revoking the old one.
 1. Issue a new key in the Resolve Platform.
 2. Prove it works without touching the stored one:
    ```sh
-   VULNESIS_API_KEY="$NEW_KEY" VULNESIS_ORG_ID="$ORG" vulnetix auth verify
+   VULNESIS_API_KEY="$NEW_KEY" VULNESIS_ORG_ID="$ORG" vulnesis auth verify
    ```
 3. Put it in place (below, per store).
 4. Wait one full pipeline cycle so running jobs finish with the old value.
 5. Revoke the old key in the Resolve Platform.
 6. Prove the old one is dead:
    ```sh
-   VULNESIS_API_KEY="$OLD_KEY" VULNESIS_ORG_ID="$ORG" vulnetix auth verify   # must exit 1
+   VULNESIS_API_KEY="$OLD_KEY" VULNESIS_ORG_ID="$ORG" vulnesis auth verify   # must exit 1
    ```
 
 ## Per store
@@ -45,17 +45,17 @@ Issue the new credential before revoking the old one.
 Log in again with the same `--store`. `auth login` verifies the new credential before it writes, and only then overwrites the file and the keychain entry, so a bad key leaves the working one in place:
 
 ```sh
-VULNESIS_API_KEY="$NEW_KEY" VULNESIS_ORG_ID="$ORG" vulnetix auth login --noninteractive --store keyring
-vulnetix auth status
+VULNESIS_API_KEY="$NEW_KEY" VULNESIS_ORG_ID="$ORG" vulnesis auth login --noninteractive --store keyring
+vulnesis auth status
 ```
 
-Run `vulnetix auth logout` first only when you also want to clear the other store (a project file, say).
+Run `vulnesis auth logout` first only when you also want to clear the other store (a project file, say).
 
 ### netrc
 
 ```sh
-vulnetix package-firewall uninstall --all --remove-credentials
-VULNESIS_API_KEY="$NEW_KEY" VULNESIS_ORG_ID="$ORG" vulnetix package-firewall npm
+vulnesis package-firewall uninstall --all --remove-credentials
+VULNESIS_API_KEY="$NEW_KEY" VULNESIS_ORG_ID="$ORG" vulnesis package-firewall npm
 ```
 
 Every package manager configured against `packages.vulnes.is` uses the new value on its next request. Re-run one `package-firewall <ecosystem>` command for each package manager you use.
@@ -77,7 +77,7 @@ Revoke first; investigate after.
 2. **Rotate** everything that shared the exposure. A leaked CI key means every secret that pipeline could read is suspect.
 3. **Check the machines** that held it. Someone with file access may have added a project file, a netrc entry or an environment variable, any of which outranks your home credential:
    ```sh
-   vulnetix auth status
+   vulnesis auth status
    find . -path '*/.vulnetix/credentials.json'
    grep -c 'machine packages.vulnes.is' ~/.netrc
    ```

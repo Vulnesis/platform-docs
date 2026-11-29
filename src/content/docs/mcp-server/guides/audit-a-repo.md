@@ -16,7 +16,7 @@ The failure mode is a 400-item list nobody reads. Order matters more than comple
 ## 1. What is it built from
 
 ```bash
-vulnetix agent capabilities
+vulnesis agent capabilities
 ```
 
 Writes `.vulnetix/capabilities.yaml`: package managers, containers, IaC, CI and the scanners on your machine. The prompts read it.

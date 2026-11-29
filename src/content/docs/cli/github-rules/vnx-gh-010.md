@@ -18,7 +18,7 @@ The called workflow receives every secret the caller can see, not just the ones 
 | Severity | Medium |
 | Confidence | high |
 | CWE | [CWE-200](https://cwe.mitre.org/data/definitions/200.html), [CWE-668](https://cwe.mitre.org/data/definitions/668.html) |
-| Command | `vulnetix gha workflows`, `vulnetix gha audit` |
+| Command | `vulnesis gha workflows`, `vulnesis gha audit` |
 | Uses, when available | repo, to rate each finding against the repository's own configuration. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Pass only the secrets the called workflow declares under on.workflow_call.secret
 ## Run only this rule
 
 ```sh
-vulnetix gha workflows --rule VNX-GH-010
+vulnesis gha workflows --rule VNX-GH-010
 ```
 
 ## Scoring

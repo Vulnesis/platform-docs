@@ -8,7 +8,7 @@ updated: 02 Nov 2026
 ---
 
 ```bash
-vulnetix tea release [files...] [flags]
+vulnesis tea release [files...] [flags]
 ```
 
 After a release is cut, `tea release` publishes everything about it, in order:
@@ -40,7 +40,7 @@ jobs:
       # ... your build steps write dist/, and vulnetix is installed
       - name: Publish transparency data
         run: |
-          vulnetix tea release dist/*.cdx.json dist/*.openvex.json \
+          vulnesis tea release dist/*.cdx.json dist/*.openvex.json \
             --checksums-from-release \
             --exclude checksums.txt \
             --channel "name=Homebrew: brew install owner/tap/tool,url=https://github.com/owner/homebrew-tap" \
@@ -93,8 +93,8 @@ Every step is idempotent on the identity it derives: an `Idempotency-Key` per ob
 A release lives under two roots: the product holds the evidence and the component holds the distributions. `--visibility` sets both. Without it nothing is readable outside your organisation, and the command prints the two `tea share` commands that would publish each:
 
 ```text
-  vulnetix tea share <product-uuid> --visibility public     # evidence
-  vulnetix tea share <component-uuid> --visibility public   # downloads
+  vulnesis tea share <product-uuid> --visibility public     # evidence
+  vulnesis tea share <component-uuid> --visibility public   # downloads
 ```
 
 > [!CAREFUL] Set both, or a public SBOM describes a release nobody can reach

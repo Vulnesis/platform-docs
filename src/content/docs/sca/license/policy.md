@@ -19,8 +19,8 @@ There are three ways to state what licences are acceptable. They can be combined
 ## Allow list
 
 ```bash
-vulnetix license --allow MIT,Apache-2.0,BSD-3-Clause
-vulnetix license --allow-file .vulnetix/license-allow.yaml
+vulnesis license --allow MIT,Apache-2.0,BSD-3-Clause
+vulnesis license --allow-file .vulnetix/license-allow.yaml
 ```
 
 ```yaml
@@ -37,9 +37,9 @@ A licence not on the list raises `not-in-allowlist` at `high`. `--allow-file` ov
 ## Policy
 
 ```bash
-vulnetix license policy init       # write the recommended policy
-vulnetix license policy show       # the policy in effect, defaults filled in
-vulnetix license policy validate   # check a policy file
+vulnesis license policy init       # write the recommended policy
+vulnesis license policy show       # the policy in effect, defaults filled in
+vulnesis license policy validate   # check a policy file
 ```
 
 ```yaml
@@ -93,14 +93,14 @@ projects:                   # overrides, selected with --project
 ## Exceptions
 
 ```bash
-vulnetix license exceptions add --license MPL-2.0 \
+vulnesis license exceptions add --license MPL-2.0 \
   --reason "file-level copyleft, unmodified" --approver security@example.com
 
-vulnetix license exceptions add --purl 'pkg:golang/github.com/hashicorp/*' \
+vulnesis license exceptions add --purl 'pkg:golang/github.com/hashicorp/*' \
   --license MPL-2.0 --reason "vendored, unmodified" --expires 2027-08-01
 
-vulnetix license exceptions ls
-vulnetix license exceptions check --expiring-within 90d
+vulnesis license exceptions ls
+vulnesis license exceptions check --expiring-within 90d
 ```
 
 ```yaml

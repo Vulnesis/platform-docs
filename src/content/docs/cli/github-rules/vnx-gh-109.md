@@ -18,7 +18,7 @@ Typosquatted owners (actoins/checkout, aws-action/...) are registered to catch m
 | Severity | High |
 | Confidence | medium |
 | CWE | [CWE-1357](https://cwe.mitre.org/data/definitions/1357.html) |
-| Command | `vulnetix gha actions`, `vulnetix gha audit` |
+| Command | `vulnesis gha actions`, `vulnesis gha audit` |
 | Mappings | T1195.001 |
 
 ## Remediation
@@ -28,7 +28,7 @@ Check the owner's spelling; reference the intended publisher.
 ## Run only this rule
 
 ```sh
-vulnetix gha actions --rule VNX-GH-109
+vulnesis gha actions --rule VNX-GH-109
 ```
 
 ## Scoring

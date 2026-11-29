@@ -17,8 +17,8 @@ updated: 02 Nov 2026
 The baseline is a set of guardrails Vulnesis maintains: secret patterns, prompt-injection phrasing, PII redaction, a runaway-conversation cap and agent capability flags. It is served by the API rather than built into the CLI, so it changes without a CLI release. It contains guardrails only, never provider or model allow and deny entries.
 
 ```bash
-vulnetix ai-firewall baseline
-vulnetix ai-firewall baseline -o json
+vulnesis ai-firewall baseline
+vulnesis ai-firewall baseline -o json
 ```
 
 `-o json` prints every rule with its pattern, description, tags and severity.
@@ -81,9 +81,9 @@ Every other rule flags or blocks from the moment it is applied. The agent capabi
 
 | Route | Behaviour |
 |---|---|
-| `vulnetix ai-firewall apply` | Composes the baseline into the file's guardrails unless `--no-baseline` or `spec.baseline.enabled: false` |
+| `vulnesis ai-firewall apply` | Composes the baseline into the file's guardrails unless `--no-baseline` or `spec.baseline.enabled: false` |
 | Resolve Platform, Guardrails tab and the capability tabs | Blueprints panel: Add one rule, or Add all the organisation does not already have |
-| `vulnetix ai-firewall export` | Writes `spec.baseline.enabled: false`, so re-applying a snapshot adds nothing |
+| `vulnesis ai-firewall export` | Writes `spec.baseline.enabled: false`, so re-applying a snapshot adds nothing |
 
 Composition rules in `apply`:
 

@@ -18,7 +18,7 @@ Any GitHub user can trigger pull_request workflows in a public repository. If th
 | Severity | High |
 | Confidence | high |
 | CWE | [CWE-668](https://cwe.mitre.org/data/definitions/668.html), [CWE-829](https://cwe.mitre.org/data/definitions/829.html) |
-| Command | `vulnetix gha org`, `vulnetix gha audit` |
+| Command | `vulnesis gha org`, `vulnesis gha audit` |
 | Needs | runner groups. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Disable "Allow public repositories" on runner groups that contain self-hosted ru
 ## Run only this rule
 
 ```sh
-vulnetix gha org --rule VNX-GH-307
+vulnesis gha org --rule VNX-GH-307
 ```
 
 ## Scoring

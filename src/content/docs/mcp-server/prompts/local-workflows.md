@@ -28,8 +28,8 @@ curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir ~/.local/bi
 Other install methods (Homebrew, Scoop, Nix, `go install`) are on the [CLI install page](/cli/). Then sign in once; the CLI and the MCP server use the same organisation credential:
 
 ```bash
-vulnetix auth login
-vulnetix auth status
+vulnesis auth login
+vulnesis auth status
 ```
 
 ## What each prompt needs
@@ -55,7 +55,7 @@ vulnetix auth status
 | `vulnetix_secure_code_write` | The file or topic you are working on | |
 | `vulnetix_dashboard` | `.vulnetix/memory.yaml` only | |
 
-Third-party scanners are optional. `vulnetix agent capabilities` writes `.vulnetix/capabilities.yaml` with what it found on your machine, and the workflows read it to decide what to offer.
+Third-party scanners are optional. `vulnesis agent capabilities` writes `.vulnetix/capabilities.yaml` with what it found on your machine, and the workflows read it to decide what to offer.
 
 ## Shared state
 

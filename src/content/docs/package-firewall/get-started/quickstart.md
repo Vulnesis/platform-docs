@@ -12,8 +12,8 @@ This walks through npm. Every other ecosystem follows the same three steps; see 
 ## 1. Sign in
 
 ```bash
-vulnetix auth login
-vulnetix auth status
+vulnesis auth login
+vulnesis auth status
 ```
 
 npm needs the Package Firewall add-on, or the Enterprise plan, which includes it. The pkg.go.dev API (`go-dev`) and the AUR (`aur`) are free on every plan. See [Billing](https://www.vulnes.is/resolve/billing#addons).
@@ -23,8 +23,8 @@ npm needs the Package Firewall add-on, or the Enterprise plan, which includes it
 Preview, then write:
 
 ```bash
-vulnetix package-firewall npm --dry-run
-vulnetix package-firewall npm
+vulnesis package-firewall npm --dry-run
+vulnesis package-firewall npm
 ```
 
 This writes `~/.netrc`, `~/.npmrc` and `~/.yarnrc.yml`. Check it took:
@@ -39,12 +39,12 @@ npm install lodash
 ## 3. Set a policy
 
 ```bash
-vulnetix config set package-firewall \
+vulnesis config set package-firewall \
   --block-malware true \
   --block-kev true \
   --cvss-threshold 9.0 \
   --cooldown-days 7
-vulnetix config get package-firewall
+vulnesis config get package-firewall
 ```
 
 Changes reach the proxy within 60 seconds.

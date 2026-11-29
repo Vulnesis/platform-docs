@@ -48,7 +48,7 @@ Only a signed Vulnesis rule feed that the sensor verifies can hold or block. Eve
 > [!WHY] Why the site serves indicator lists
 > The site fetches the upstream, so a provider key never reaches a device, an `http`-only upstream still works, and every format is parsed in one place. The sensor fetches only signed Vulnesis rule feeds and lists from the site.
 
-On the sensor, a list line is a kind and a value: `d` a domain, `i` an IPv4 or IPv6 address, `u` a URL, `h` a SHA-256. Domains and addresses are checked by the egress proxy (`--egress-listen`) and the DNS guard (`--dns-listen`); a domain also matches its subdomains at the DNS guard. A URL contributes its host as a domain. Hashes are checked against executables seen through Tetragon or `vulnetix-sensor run`. The sensor polls each list on the feed refresh, every 5 minutes, with the etag it holds, so an unchanged list costs a `304`. A list that fails to fetch keeps the last one the sensor had.
+On the sensor, a list line is a kind and a value: `d` a domain, `i` an IPv4 or IPv6 address, `u` a URL, `h` a SHA-256. Domains and addresses are checked by the egress proxy (`--egress-listen`) and the DNS guard (`--dns-listen`); a domain also matches its subdomains at the DNS guard. A URL contributes its host as a domain. Hashes are checked against executables seen through Tetragon or `vulnesis-sensor run`. The sensor polls each list on the feed refresh, every 5 minutes, with the etag it holds, so an unchanged list costs a `304`. A list that fails to fetch keeps the last one the sensor had.
 
 `catalog:` and `org:` feeds need a credential, so `--offline` skips them.
 

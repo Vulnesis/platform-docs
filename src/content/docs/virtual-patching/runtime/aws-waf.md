@@ -9,7 +9,7 @@ updated: 02 Nov 2026
 
 An `AWS_WAF` feed publishes `wafv2-rules.json`: a JSON array of WAFv2 `Rule` objects with `Priority` already numbered 0, 1, 2 and every disabled rule set to `Count`. That is exactly the `--rules` input of a rule group.
 
-`vulnetix defend --for aws-waf` saves one rule as `<id>-wafv2-rule.json`, a single `Rule` object. Wrap it in `[` `]` to use it the same way.
+`vulnesis defend --for aws-waf` saves one rule as `<id>-wafv2-rule.json`, a single `Rule` object. Wrap it in `[` `]` to use it the same way.
 
 ## 1. Fetch and check
 

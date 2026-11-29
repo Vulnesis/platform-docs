@@ -8,7 +8,7 @@ checked: [cli@24498404a]
 updated: 02 Nov 2026
 ---
 
-**Set environment variables from the platform's secret store. Do not run `vulnetix auth login` on a runner.** Environment variables are read first, persist nothing and end with the job. A login writes a plaintext `credentials.json` into a workspace that may be cached, uploaded or shared between steps, and `--store keyring` on a runner falls back to that file because there is no keychain.
+**Set environment variables from the platform's secret store. Do not run `vulnesis auth login` on a runner.** Environment variables are read first, persist nothing and end with the job. A login writes a plaintext `credentials.json` into a workspace that may be cached, uploaded or shared between steps, and `--store keyring` on a runner falls back to that file because there is no keychain.
 
 ```sh
 # job environment, from secrets
@@ -16,7 +16,7 @@ VULNESIS_ORG_ID=...
 VULNESIS_API_KEY=...
 
 # first step of the job
-vulnetix auth verify
+vulnesis auth verify
 ```
 
 `auth verify` exits `1` when nothing is found or the API rejects the credential, so a missing or revoked secret fails the first step, not a scan half an hour in.
@@ -49,21 +49,21 @@ Platform pages with complete pipelines: [CI/CD](/cli/ci-cd/overview/).
 **Never put the secret in argv.** Other processes can read `/proc/<pid>/cmdline`, and most CI systems echo commands:
 
 ```sh
-vulnetix auth login --api-key 6e40f1c3...   # visible in ps and logs
-vulnetix auth verify                        # reads VULNESIS_API_KEY from the environment
+vulnesis auth login --api-key 6e40f1c3...   # visible in ps and logs
+vulnesis auth verify                        # reads VULNESIS_API_KEY from the environment
 ```
 
 **Never echo it.** Print its length or the source instead:
 
 ```sh
 echo "key length: ${#VULNESIS_API_KEY}"
-vulnetix auth status | head -n 8
+vulnesis auth status | head -n 8
 ```
 
 **Fail when the source is wrong.** A typo in a secret name gives a scan that runs on community access and exits `0`:
 
 ```sh
-vulnetix auth status | grep -Eq '^ +Source: +Environment$' \
+vulnesis auth status | grep -Eq '^ +Source: +Environment$' \
   || { echo "expected an environment credential"; exit 1; }
 ```
 
@@ -89,7 +89,7 @@ spec:
       securityContext: { runAsNonRoot: true, runAsUser: 10001 }
       containers:
         - name: vulnetix
-          image: registry.example.com/ci/vulnetix:3.154.0   # your image with the CLI installed
+          image: registry.example.com/ci/vulnesis:0.0.1   # your image with the CLI installed
           securityContext:
             readOnlyRootFilesystem: true
             allowPrivilegeEscalation: false
@@ -101,7 +101,7 @@ spec:
               valueFrom: { secretKeyRef: { name: vulnetix, key: api-key } }
             - name: HOME
               value: /tmp
-          command: ["vulnetix", "auth", "verify"]
+          command: ["vulnesis", "auth", "verify"]
           volumeMounts: [{ name: tmp, mountPath: /tmp }]
       volumes: [{ name: tmp, emptyDir: {} }]
 ```

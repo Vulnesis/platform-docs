@@ -18,7 +18,7 @@ Caches are shared across workflows in the same branch scope. A compromised or in
 | Severity | High |
 | Confidence | medium |
 | CWE | [CWE-349](https://cwe.mitre.org/data/definitions/349.html), [CWE-494](https://cwe.mitre.org/data/definitions/494.html) |
-| Command | `vulnetix gha workflows`, `vulnetix gha audit` |
+| Command | `vulnesis gha workflows`, `vulnesis gha audit` |
 | Mappings | T1195.002 |
 
 ## Remediation
@@ -28,7 +28,7 @@ Disable caching in workflows that publish releases or sign artifacts (remove cac
 ## Run only this rule
 
 ```sh
-vulnetix gha workflows --rule VNX-GH-006
+vulnesis gha workflows --rule VNX-GH-006
 ```
 
 ## Scoring

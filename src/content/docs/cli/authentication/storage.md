@@ -8,7 +8,7 @@ checked: [cli@24498404a]
 updated: 02 Nov 2026
 ---
 
-`vulnetix auth login --store <home|project|keyring>` chooses where the credential goes. The default is `home`. Prefer `keyring` wherever a keychain exists.
+`vulnesis auth login --store <home|project|keyring>` chooses where the credential goes. The default is `home`. Prefer `keyring` wherever a keychain exists.
 
 | `--store` | Writes | Secret |
 |---|---|---|
@@ -78,8 +78,8 @@ The login succeeds. The last line names the store actually used. If a plaintext 
 
 ```sh
 export VULNESIS_CREDENTIALS_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/vulnetix"
-vulnetix auth login --store home
-vulnetix auth status
+vulnesis auth login --store home
+vulnesis auth status
 ```
 
 On a `tmpfs` such as `/run/user/$UID`, the credential never reaches disk and is gone after a reboot. Project credentials are not affected.
@@ -110,7 +110,7 @@ To change a credential, log in again rather than editing the file: login verifie
 ## Logging out
 
 ```sh
-vulnetix auth logout
+vulnesis auth logout
 ```
 
 Deletes `./.vulnetix/credentials.json` (relative to where you run it) and the home file, after deleting any keychain entries they reference. It does not unset environment variables, does not touch netrc, and does not find a file written with `--store-dir`. If `auth status` still shows a credential afterwards, one of those is why.

@@ -18,7 +18,7 @@ Moving an untrusted value into env: fixes script injection, but `git checkout $B
 | Severity | Medium |
 | Confidence | medium |
 | CWE | [CWE-88](https://cwe.mitre.org/data/definitions/88.html) |
-| Command | `vulnetix gha workflows`, `vulnetix gha audit` |
+| Command | `vulnesis gha workflows`, `vulnesis gha audit` |
 
 ## Remediation
 
@@ -27,7 +27,7 @@ Quote the variable and end option parsing: git checkout -- "$BRANCH" (or git swi
 ## Run only this rule
 
 ```sh
-vulnetix gha workflows --rule VNX-GH-020
+vulnesis gha workflows --rule VNX-GH-020
 ```
 
 ## Scoring

@@ -21,7 +21,7 @@ updated: 03 Nov 2026
 ## Automatic setup
 
 ```bash
-vulnetix package-firewall aur
+vulnesis package-firewall aur
 ```
 
 One command covers both. paru and yay configs are merged, not replaced: the original is backed up to `<file>.vulnetix.bak` first.
@@ -69,4 +69,4 @@ sudo pacman -Syu
 
 ## Remove
 
-`vulnetix package-firewall uninstall aur` restores the paru and yay backups and deletes the staged files. Remove the `Include` lines and `/etc/pacman.d/vulnetix-mirrorlist` yourself.
+`vulnesis package-firewall uninstall aur` restores the paru and yay backups and deletes the staged files. Remove the `Include` lines and `/etc/pacman.d/vulnetix-mirrorlist` yourself.

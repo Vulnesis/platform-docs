@@ -20,7 +20,7 @@ updated: 03 Nov 2026
 ## Automatic setup
 
 ```bash
-vulnetix package-firewall pypi
+vulnesis package-firewall pypi
 ```
 
 | File | Read by |

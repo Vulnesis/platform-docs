@@ -8,7 +8,7 @@ updated: 02 Nov 2026
 status: available
 ---
 
-The server parses every manifest it finds with the same parsers as `vulnetix scan`, sends the package coordinates to the VDB in bulk, and reports each vulnerable package on the line that declares it. Diagnostics use the source `vulnetix-sca`. Turn the whole feature off with `vulnetix.sca.enabled: false`; hover, inlay hints and quick fixes are then not advertised either.
+The server parses every manifest it finds with the same parsers as `vulnesis scan`, sends the package coordinates to the VDB in bulk, and reports each vulnerable package on the line that declares it. Diagnostics use the source `vulnetix-sca`. Turn the whole feature off with `vulnetix.sca.enabled: false`; hover, inlay hints and quick fixes are then not advertised either.
 
 ## The diagnostic
 
@@ -63,7 +63,7 @@ Bump lodash 4.17.20 → 4.17.21 (no known vulnerabilities, Safe-Harbour 92)
 
 The suffix is `(no known vulnerabilities)`, `(1 known vulnerability remains)` or `(N known vulnerabilities remain)`. A version the VDB flags as malware is never offered.
 
-Applying a fix edits the manifest line only, as a workspace edit: it works on unsaved buffers and <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes it. A declared range operator is kept, so `^4.17.20` becomes `^4.17.21`. The edit is the same one `vulnetix fix` makes. The extension does not run your package manager; run `npm install` (or the equivalent) yourself to update the lockfile, and the finding clears on the next check.
+Applying a fix edits the manifest line only, as a workspace edit: it works on unsaved buffers and <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes it. A declared range operator is kept, so `^4.17.20` becomes `^4.17.21`. The edit is the same one `vulnesis fix` makes. The extension does not run your package manager; run `npm install` (or the equivalent) yourself to update the lockfile, and the finding clears on the next check.
 
 A transitive-only finding has no version on its line to change, so it has no quick fix. Fix it on the parent, or with an override: see [Fix a vulnerable dependency](/vscode/guides/fix-a-dependency/).
 
@@ -83,7 +83,7 @@ Malware is removed before any pick.
 | `latest` | The highest stable release by the ecosystem's own version rules. Where versions cannot be ordered by number, the most recent by date. Never a pre-release. |
 | `rolling` | Among every non-malware version published on the release day (UTC) of the highest version, pre-releases and vulnerable versions included, the one closest to yours |
 
-The editor defaults to `safest` while `vulnetix fix` defaults to `stable`. A one-click fix behind a lightbulb gets less thought than a command someone typed, so the editor prefers the release with nothing known against it. `rolling` appears in the settings UI from extension 0.3.1; the server accepts it either way. Pick logic is described in full under [SCA](/sca/).
+The editor defaults to `safest` while `vulnesis fix` defaults to `stable`. A one-click fix behind a lightbulb gets less thought than a command someone typed, so the editor prefers the release with nothing known against it. `rolling` appears in the settings UI from extension 0.3.1; the server accepts it either way. Pick logic is described in full under [SCA](/sca/).
 
 An out-of-range or unknown value is logged and replaced with the default; it never disables analysis.
 

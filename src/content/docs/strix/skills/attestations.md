@@ -14,7 +14,7 @@ For a full audit deliverable (SBOM, licences, SARIF and VEX with a checksum mani
 | | |
 |---|---|
 | Arguments | `[--format cyclonedx\|spdx\|both] [--sign] [--output PATH]` |
-| Runs | `vulnetix scan -o json-cyclonedx` (CycloneDX 1.7), `vulnetix license -o json-spdx` (SPDX 2.3) |
+| Runs | `vulnesis scan -o json-cyclonedx` (CycloneDX 1.7), `vulnesis license -o json-spdx` (SPDX 2.3) |
 | Optional tools | `cosign` for `--sign`; `syft` for a cross-check |
 | Writes | `.vulnetix/sboms/<YYYYMMDDTHHMMSSZ>/sbom.cdx.json`, `sbom.spdx.json`, `sbom.cdx.json.sig.bundle`, `sbom.syft.cdx.json` |
 
@@ -30,7 +30,7 @@ For a container image SBOM, use [`container-scan`](/strix/skills/scanners/#conta
 | | |
 |---|---|
 | Arguments | `[--format openvex\|cyclonedx] [--upload]` |
-| Runs | `vulnetix triage --provider vulnetix --vex-format <format> -o json`; `vulnetix upload --file <vex>` with `--upload`; `gh pr comment` inside a pull request |
+| Runs | `vulnesis triage --provider vulnetix --vex-format <format> -o json`; `vulnesis upload --file <vex>` with `--upload`; `gh pr comment` inside a pull request |
 | Writes | `.vulnetix/vex/<timestamp>.vex.json` and a Markdown summary |
 
 It publishes every finding whose `decision.choice` is set to something other than `investigating`, mapping decisions to VEX status as the CLI does (table on [Vulnerability skills](/strix/skills/vulnerabilities/#decision-values)). Entries still `under_investigation` are left out unless you pass `--include-investigating`.

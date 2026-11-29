@@ -11,7 +11,7 @@ updated: 02 Nov 2026
 A recorded control is your statement that a rule is deployed. The CLI cannot see your WAF, so it cannot check, and every output says so.
 
 ```bash
-vulnetix defend CVE-2025-12345 --for modsecurity \
+vulnesis defend CVE-2025-12345 --for modsecurity \
     --record "ModSecurity, prod-eu ingress" --until 2027-01-10
 ```
 
@@ -22,7 +22,7 @@ The lane comes from, in order: the rule being saved with `--for`, the first form
 To record a control you deployed by other means (a rule you wrote yourself, a vendor rule):
 
 ```bash
-vulnetix defend CVE-2025-12345 --lane block --mode block \
+vulnesis defend CVE-2025-12345 --lane block --mode block \
     --record "F5 ASM signature 200101234, all ingress" --package legacy-xml
 ```
 
@@ -65,7 +65,7 @@ The suffix is `(blocking)`, `(log only)` or `(detection only)`. A virtual patch 
 
 Commit both files so CI sees the same controls.
 
-## In `vulnetix scan`
+## In `vulnesis scan`
 
 | Group | When |
 |---|---|

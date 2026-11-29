@@ -18,12 +18,12 @@ updated: 02 Nov 2026
 Provider policy decides which upstream vendors the organisation may reach through the gateway. It is checked before the request body is read, so a denied provider never sees the request and costs nothing to enforce.
 
 ```bash
-vulnetix ai-firewall policy provider deepseek --deny
-vulnetix ai-firewall policy provider openai --allow
-vulnetix ai-firewall policy provider deepseek --clear
+vulnesis ai-firewall policy provider deepseek --deny
+vulnesis ai-firewall policy provider openai --allow
+vulnesis ai-firewall policy provider deepseek --clear
 ```
 
-Pass exactly one of `--allow`, `--deny` or `--clear`. The same command is available as `vulnetix config set ai-firewall provider`.
+Pass exactly one of `--allow`, `--deny` or `--clear`. The same command is available as `vulnesis config set ai-firewall provider`.
 
 ## States
 
@@ -58,14 +58,14 @@ A provider that is allowed but has no key in the vault is refused with the same 
 ```json
 {
   "error": {
-    "message": "no OpenAI API key configured for your organisation: add one with 'vulnetix ai-firewall key set openai' or at https://www.vulnes.is/vdb-ai-firewall#byok",
+    "message": "no OpenAI API key configured for your organisation: add one with 'vulnesis ai-firewall key set openai' or at https://www.vulnes.is/vdb-ai-firewall#byok",
     "type": "policy_violation",
     "code": "provider_key_missing"
   }
 }
 ```
 
-This check runs at every plan. Store a key with `vulnetix ai-firewall key set <provider>`; see [Provider keys](/ai-firewall/get-started/provider-keys/). For `kiro` the message points at `vulnetix ai-firewall kiro login` instead.
+This check runs at every plan. Store a key with `vulnesis ai-firewall key set <provider>`; see [Provider keys](/ai-firewall/get-started/provider-keys/). For `kiro` the message points at `vulnesis ai-firewall kiro login` instead.
 
 ## Routers
 
@@ -109,8 +109,8 @@ spec:
 ## Checking the current state
 
 ```bash
-vulnetix ai-firewall get
-vulnetix ai-firewall status
+vulnesis ai-firewall get
+vulnesis ai-firewall status
 ```
 
 `get` lists every provider with its org policy (`default (allow)`, `allow` or `deny`) and model count. `status` adds whether a key is stored and which environment variables wire it locally.

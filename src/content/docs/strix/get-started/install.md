@@ -1,7 +1,7 @@
 ---
 title: Install, update and verify
 nav: Install
-description: Wire the Strix hooks with vulnetix agent install, install the skills with vulnetix skills install or the Claude Code marketplace, and check each one is live.
+description: Wire the Strix hooks with vulnesis agent install, install the skills with vulnesis skills install or the Claude Code marketplace, and check each one is live.
 order: 2
 sources: [cli/cmd/agent.go, cli/internal/agent/hosts.go, cli/internal/agent/install.go, cli/cmd/skills.go, cli/cmd/skills_prune.go, pix-ai-coding-assistant/.claude-plugin/marketplace.json, pix-ai-coding-assistant/vulnetix/hooks/hooks.json, pix-ai-coding-assistant/skills/_lib/contract.md]
 checked: [cli@4c8c3b7, pix-ai-coding-assistant@7aebf02]
@@ -12,39 +12,39 @@ Strix has three install surfaces, and each is a separate step:
 
 | Surface | Installed by | Reaches |
 |---|---|---|
-| Hooks | `vulnetix agent install` | Claude Code and OpenAI Codex, the two hosts whose hook contract has been run against the CLI |
-| Skills | `vulnetix skills install`, `npx skills add`, or the Claude Code plugin | Every agent in the table below, and more through `npx skills` |
+| Hooks | `vulnesis agent install` | Claude Code and OpenAI Codex, the two hosts whose hook contract has been run against the CLI |
+| Skills | `vulnesis skills install`, `npx skills add`, or the Claude Code plugin | Every agent in the table below, and more through `npx skills` |
 | Subagents | The Claude Code plugin only | Claude Code |
 
-`vulnetix agent install` does not copy skills and does not write MCP configuration. It prints each host's skills directory and the MCP URL so you can see where they go.
+`vulnesis agent install` does not copy skills and does not write MCP configuration. It prints each host's skills directory and the MCP URL so you can see where they go.
 
 ## 1. Install the CLI
 
 Every hook and skill runs the Vulnesis CLI, which must be on the `PATH` of the process that starts your agent.
 
 ```bash
-brew install Vulnesis/tap/vulnetix
+brew install vulnesis/tap/vulnesis
 # or
 curl -fsSL https://cli.vulnes.is/install.sh | sh
 ```
 
-Scoop and Nix also work (`scoop bucket add vulnetix https://github.com/Vulnesis/scoop-bucket; scoop install vulnetix/vulnetix`, `nix profile install github:Vulnesis/cli`). See [Install the CLI](/cli/get-started/install/) for Windows and CI.
+Scoop and Nix also work (`scoop bucket add vulnesis https://github.com/Vulnesis/scoop-bucket; scoop install vulnesis/vulnesis`, `nix profile install github:Vulnesis/cli#vulnesis`). See [Install the CLI](/cli/get-started/install/) for Windows and CI.
 
 ## 2. Wire the hooks
 
 ```bash
-vulnetix agent install
+vulnesis agent install
 ```
 
 It detects the agents on this machine, writes the hook entry into each host's own file in its own format, keeps everything else in that file, and reports what changed. Running it again prints `already configured`.
 
 | Flag | Default | Effect |
 |---|---|---|
-| `--agent <id>` | every detected agent | Wire only this agent. Repeatable. An unknown id fails with `unknown agent "<id>"; run 'vulnetix agent hosts' for the list`. |
+| `--agent <id>` | every detected agent | Wire only this agent. Repeatable. An unknown id fails with `unknown agent "<id>"; run 'vulnesis agent hosts' for the list`. |
 | `--dry-run` | off | Print what would change; write nothing. |
 | `--no-hooks` | off | Skip hook configuration and only report skills directories and MCP. |
 
-Each host gets one entry per event, all running the same command, `vulnetix agent hook`, with a 30-second timeout:
+Each host gets one entry per event, all running the same command, `vulnesis agent hook`, with a 30-second timeout:
 
 | Event | Matcher | Answers |
 |---|---|---|
@@ -59,7 +59,7 @@ At the end it says which credential the guard will use: `Authenticated.`, or tha
 ## 3. Install the skills
 
 ```bash
-vulnetix skills install
+vulnesis skills install
 ```
 
 It uses the first tool it finds, in this order:
@@ -91,7 +91,7 @@ The marketplace is `vulnetix-plugins` and the plugin is `vulnetix` (version 2.0.
 
 ## What each agent gets
 
-From `vulnetix agent hosts`, the table the installer acts on. `vulnetix agent hosts -o json` prints it as JSON.
+From `vulnesis agent hosts`, the table the installer acts on. `vulnesis agent hosts -o json` prints it as JSON.
 
 | Id | Agent | User skills directory | Project skills directory | Hooks | MCP |
 |---|---|---|---|---|---|
@@ -117,41 +117,41 @@ For MCP, point the agent at `https://mcp.vulnes.is/mcp`. See [MCP server](/mcp-s
 
 | Installed with | Update with |
 |---|---|
-| `vulnetix skills install` | `vulnetix skills update` (runs `npx skills update -y`, else `gh skills update --all`, else `claude plugin marketplace update`) |
+| `vulnesis skills install` | `vulnesis skills update` (runs `npx skills update -y`, else `gh skills update --all`, else `claude plugin marketplace update`) |
 | Claude Code plugin | `/plugin update vulnetix` |
-| Hooks | Nothing to update: the hook is the CLI. Upgrade the CLI (`brew upgrade vulnetix`). |
+| Hooks | Nothing to update: the hook is the CLI. Upgrade the CLI (`brew upgrade vulnesis`). |
 
-No updater deletes a skill that a release removed. `vulnetix skills update` and `vulnetix skills check` list leftovers, and `vulnetix skills prune` removes them:
+No updater deletes a skill that a release removed. `vulnesis skills update` and `vulnesis skills check` list leftovers, and `vulnesis skills prune` removes them:
 
 ```bash
-vulnetix skills prune          # print what would be removed
-vulnetix skills prune --yes    # remove it
+vulnesis skills prune          # print what would be removed
+vulnesis skills prune --yes    # remove it
 ```
 
-Prune reads `~/.agents/.skill-lock.json` and only touches entries the lock attributes to a Vulnesis source. Name skills (`vulnetix skills prune fix verify-fix --yes`) to remove those even if the release still ships them.
+Prune reads `~/.agents/.skill-lock.json` and only touches entries the lock attributes to a Vulnesis source. Name skills (`vulnesis skills prune fix verify-fix --yes`) to remove those even if the release still ships them.
 
-> [!CAREFUL] `vulnetix skills uninstall` removes every npx-installed skill
-> With `npx` present it runs `npx skills remove --all`, which removes all skills the `skills` tool installed, not only Vulnesis's. To remove only Vulnesis skills, name them to `vulnetix skills prune --yes`. Without `npx` it prints each agent's skills directory for you to clean by hand.
+> [!CAREFUL] `vulnesis skills uninstall` removes every npx-installed skill
+> With `npx` present it runs `npx skills remove --all`, which removes all skills the `skills` tool installed, not only Vulnesis's. To remove only Vulnesis skills, name them to `vulnesis skills prune --yes`. Without `npx` it prints each agent's skills directory for you to clean by hand.
 
 ## Verify
 
 | Check | Command | Expect |
 |---|---|---|
-| CLI on the agent's `PATH` | `command -v vulnetix && vulnetix --version` | A path and a version |
-| Which credential | `vulnetix auth status` | Your org, or the Community tier |
-| Hosts and surfaces | `vulnetix agent hosts` | `INSTALLED yes` for your agent, `HOOKS yes` for Claude Code and Codex |
-| Hooks wired | `vulnetix agent install --dry-run` | `hooks    already configured` |
-| Skills present | `vulnetix skills check` | The Vulnesis skills in each directory, and any missing or retired ones |
-| Hook answers | `echo '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"npm i left-pad"},"cwd":"'"$PWD"'"}' \| vulnetix agent hook` | Usually nothing: silence is a pass. See [Hooks](/strix/hooks/overview/). |
+| CLI on the agent's `PATH` | `command -v vulnetix && vulnesis --version` | A path and a version |
+| Which credential | `vulnesis auth status` | Your org, or the Community tier |
+| Hosts and surfaces | `vulnesis agent hosts` | `INSTALLED yes` for your agent, `HOOKS yes` for Claude Code and Codex |
+| Hooks wired | `vulnesis agent install --dry-run` | `hooks    already configured` |
+| Skills present | `vulnesis skills check` | The Vulnesis skills in each directory, and any missing or retired ones |
+| Hook answers | `echo '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"npm i left-pad"},"cwd":"'"$PWD"'"}' \| vulnesis agent hook` | Usually nothing: silence is a pass. See [Hooks](/strix/hooks/overview/). |
 
-In Claude Code, `/hooks` lists three `vulnetix agent hook` entries (`PreToolUse`, `SessionStart`, `UserPromptSubmit`) and `/plugin` lists `vulnetix` as enabled.
+In Claude Code, `/hooks` lists three hook entries (`PreToolUse`, `SessionStart`, `UserPromptSubmit`) and `/plugin` lists `vulnetix` as enabled. The plugin's entries still run `vulnetix agent hook`, the CLI's old name; until the plugin is updated, install the hooks with `vulnesis agent install` instead, which writes `vulnesis agent hook`.
 
 ## Credentials
 
 None are required. The CLI looks for one in this order and uses the first it finds: `VULNESIS_API_TOKEN`; `VULNESIS_API_KEY` with `VULNESIS_ORG_ID`; `VVD_ORG` with `VVD_SECRET`; `./.vulnetix/credentials.json`; `~/.vulnetix/credentials.json`; the OS keyring; `.netrc`. With none, it runs on the shared Community credentials. A free Community key with its own quota is at `https://www.vulnes.is/resolve/register`, then:
 
 ```bash
-vulnetix auth login
+vulnesis auth login
 ```
 
 It prints a URL and a code and waits until you approve in the browser. An agent cannot approve it for you. See [Authentication](/cli/authentication/overview/).

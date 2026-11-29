@@ -27,7 +27,7 @@ Skills are read on the Anthropic Messages and Kiro surfaces. OpenAI Chat Complet
 ## Skill rules
 
 ```bash
-vulnetix ai-firewall policy guardrail no-deploy-skill \
+vulnesis ai-firewall policy guardrail no-deploy-skill \
   --rule-type skill_deny --action block --pattern 'deploy' --priority 103
 ```
 
@@ -46,7 +46,7 @@ A `skill_allow` rule puts the skill family into allowlist mode. Because declared
 To guarantee no skill runs, govern the dispatcher, not the skills:
 
 ```bash
-vulnetix ai-firewall policy guardrail no-skills \
+vulnesis ai-firewall policy guardrail no-skills \
   --rule-type tool_deny --action strip --pattern Skill --priority 100
 ```
 

@@ -33,10 +33,10 @@ With the CLI:
 ```bash
 export VULNESIS_ORG_ID=<principalUuid>
 export VULNESIS_API_KEY=<apiKey>
-vulnetix auth verify
+vulnesis auth verify
 ```
 
-The CLI reads the two variables directly; they take precedence over a stored login. To store the key instead, run `vulnetix auth login --noninteractive --org-id <principalUuid> --api-key <apiKey>` (`--store home`, `project` or `keyring`; default `home`). `--noninteractive` never opens a browser, and `--org-id` must be a uuid.
+The CLI reads the two variables directly; they take precedence over a stored login. To store the key instead, run `vulnesis auth login --noninteractive --org-id <principalUuid> --api-key <apiKey>` (`--store home`, `project` or `keyring`; default `home`). `--noninteractive` never opens a browser, and `--org-id` must be a uuid.
 
 Your own key is on **Account menu › Profile**. `POST /v1/account/regenerate` issues a new secret and key and stops the old one.
 
@@ -60,12 +60,12 @@ The Members page asks an owner which role the new account gets, and for a `devel
 
 ### Using one for Platform IaC
 
-A `developer` service account is the credential for Terraform, `vulnetix config apply` and the GitHub Actions. It is the same pair of variables as for the CLI in CI:
+A `developer` service account is the credential for Terraform, `vulnesis config apply` and the GitHub Actions. It is the same pair of variables as for the CLI in CI:
 
 ```sh
 export VULNESIS_ORG_ID=<principalUuid>
 export VULNESIS_API_KEY=<apiKey>
-vulnetix config plan
+vulnesis config plan
 ```
 
 The provider reads the same two names. An Authentik access token (`VULNESIS_API_TOKEN`) works for the same account where your setup already issues tokens. See [credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation).

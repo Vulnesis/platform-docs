@@ -14,13 +14,13 @@ You need the Vulnesis CLI on your `PATH` ([installing the CLI](/cli/get-started/
 Run it from the repository root:
 
 ```bash
-vulnetix secrets
+vulnesis secrets
 ```
 
 The scan reads the working tree to three directory levels and the last 500 commits. For a deep tree, raise the depth:
 
 ```bash
-vulnetix secrets --depth 10
+vulnesis secrets --depth 10
 ```
 
 ## 2. Read the result
@@ -40,7 +40,7 @@ The terminal report groups findings by credential: one row per distinct value, h
 Ask for the rotation steps and every place the credential appears:
 
 ```bash
-vulnetix secrets --explain VNX-SEC-001
+vulnesis secrets --explain VNX-SEC-001
 ```
 
 [Reading the report](/secrets/guides/reading-the-report/) explains each group.
@@ -50,13 +50,13 @@ vulnetix secrets --explain VNX-SEC-001
 `--fail-on` takes a severity. The run exits `1` when any secrets finding is at or above it:
 
 ```bash
-vulnetix secrets --fail-on high
+vulnesis secrets --fail-on high
 ```
 
 In a pipeline, keep the SARIF file for your code-scanning dashboard and print nothing when the scan is clean:
 
 ```bash
-vulnetix secrets --depth 10 --fail-on high -q -o secrets.sarif
+vulnesis secrets --depth 10 --fail-on high -q -o secrets.sarif
 ```
 
 A GitHub Actions job:
@@ -72,7 +72,7 @@ jobs:
       - name: Install the Vulnesis CLI
         run: curl -fsSL https://cli.vulnes.is/install.sh | sh
       - name: Scan for secrets
-        run: vulnetix secrets --depth 10 --fail-on high -o secrets.sarif
+        run: vulnesis secrets --depth 10 --fail-on high -o secrets.sarif
 ```
 
 > [!CAREFUL] Shallow clones hide history
@@ -89,7 +89,7 @@ EXAMPLE_KEY = "AKIAIOSFODNN7EXAMPL3"  # nosec VNX-SEC-001
 or record a rule that the whole organisation shares:
 
 ```bash
-vulnetix ignore add --category secrets --rule VNX-SEC-001 --file docs/example.env \
+vulnesis ignore add --category secrets --rule VNX-SEC-001 --file docs/example.env \
   --type false_positive --reason "documented example key"
 ```
 

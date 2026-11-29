@@ -18,7 +18,7 @@ GitHub substitutes ${{ }} expressions into run: scripts (and script inputs such 
 | Severity | Critical |
 | Confidence | high |
 | CWE | [CWE-94](https://cwe.mitre.org/data/definitions/94.html), [CWE-78](https://cwe.mitre.org/data/definitions/78.html) |
-| Command | `vulnetix gha workflows`, `vulnetix gha audit` |
+| Command | `vulnesis gha workflows`, `vulnesis gha audit` |
 | Uses, when available | repo, to rate each finding against the repository's own configuration. |
 | Mappings | CAPEC-242, T1059, T1195.002 |
 
@@ -29,7 +29,7 @@ Pass the value through an environment variable and reference it as a shell varia
 ## Run only this rule
 
 ```sh
-vulnetix gha workflows --rule VNX-GH-001
+vulnesis gha workflows --rule VNX-GH-001
 ```
 
 ## Scoring

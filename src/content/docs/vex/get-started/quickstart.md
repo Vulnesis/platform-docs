@@ -1,7 +1,7 @@
 ---
 title: VEX quickstart
 nav: Quickstart
-description: Apply a vendor's VEX document to a scan with --vex, read how many findings it hid, and check the document with vulnetix vex validate.
+description: Apply a vendor's VEX document to a scan with --vex, read how many findings it hid, and check the document with vulnesis vex validate.
 order: 1.5
 sources: [cli/cmd/vex.go, cli/cmd/scan.go, cli/internal/vex/read.go, cli/internal/vex/vex.go]
 checked: [cli@v4.17.1]
@@ -40,7 +40,7 @@ Save the vendor's file, for example `vendor.openvex.json`:
 List what it asserts:
 
 ```bash
-vulnetix vex ls --vex vendor.openvex.json
+vulnesis vex ls --vex vendor.openvex.json
 ```
 
 ```text
@@ -53,7 +53,7 @@ CVE-2021-23337        not_affected        vulnerable_code_not_in_...  pkg:npm/lo
 ## 2. Apply it to a scan
 
 ```bash
-vulnetix scan --vex vendor.openvex.json
+vulnesis scan --vex vendor.openvex.json
 ```
 
 `--vex` also takes a directory or an `https://` URL, and can be repeated. Statements are applied once, before the quality gates, so every gate honours them.
@@ -74,7 +74,7 @@ Only `not_affected` and `fixed` hide a finding. A statement that matched no find
 A scan fails only on a document it cannot parse. `vex validate` runs the semantic checks:
 
 ```bash
-vulnetix vex validate --vex vendor.openvex.json
+vulnesis vex validate --vex vendor.openvex.json
 ```
 
 ```text

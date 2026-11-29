@@ -1,23 +1,23 @@
 ---
 title: Enrich an SBOM
-description: Resolve missing licences, attach VDB vulnerabilities and apply VEX to another tool's SBOM with vulnetix bom enrich, keeping its original authorship and digest.
+description: Resolve missing licences, attach VDB vulnerabilities and apply VEX to another tool's SBOM with vulnesis bom enrich, keeping its original authorship and digest.
 order: 4
 sources: [cli/cmd/bom_enrich.go, cli/cmd/bom_enrich_vdb.go, cli/cmd/vex_ingest.go, vdb-cyclonedx/properties.go]
 checked: [cli@4c8c3b71c, vdb-cyclonedx@eaf787c]
 updated: 02 Nov 2026
 ---
 
-`vulnetix bom enrich` reads an SBOM, adds what it can, and writes a standards-valid CycloneDX document. The output is still an SBOM, not a Vulnesis report.
+`vulnesis bom enrich` reads an SBOM, adds what it can, and writes a standards-valid CycloneDX document. The output is still an SBOM, not a Vulnesis report.
 
 ```bash
-vulnetix bom enrich <file> --out <file> [flags]
+vulnesis bom enrich <file> --out <file> [flags]
 ```
 
 ```bash
-vulnetix bom enrich sbom.spdx.json --out enriched.cdx.json
-vulnetix bom enrich sbom.cdx.json --out enriched.cdx.json --vex vendor.openvex.json
-vulnetix bom enrich sbom.cdx.json --out enriched.cdx.json --no-vulns
-vulnetix bom enrich sbom.cdx.json --out enriched.cdx.json --keep-original --sign
+vulnesis bom enrich sbom.spdx.json --out enriched.cdx.json
+vulnesis bom enrich sbom.cdx.json --out enriched.cdx.json --vex vendor.openvex.json
+vulnesis bom enrich sbom.cdx.json --out enriched.cdx.json --no-vulns
+vulnesis bom enrich sbom.cdx.json --out enriched.cdx.json --keep-original --sign
 ```
 
 | Flag | Default | Description |
@@ -38,7 +38,7 @@ vulnetix bom enrich sbom.cdx.json --out enriched.cdx.json --keep-original --sign
 
 | Pass | What it does | When it cannot run |
 |---|---|---|
-| Licences | Resolves components whose licence is absent or `NOASSERTION`, through deps.dev, the ecosystem registries and GitHub. These are the same resolvers `vulnetix license` uses. A licence the document already states is left alone. | Per-component lookups that fail are skipped |
+| Licences | Resolves components whose licence is absent or `NOASSERTION`, through deps.dev, the ecosystem registries and GitHub. These are the same resolvers `vulnesis license` uses. A licence the document already states is left alone. | Per-component lookups that fail are skipped |
 | Vulnerabilities | Adds known vulnerabilities from the Vulnesis VDB as CycloneDX `vulnerabilities` entries, with ratings, EPSS and KEV context | An unreachable or unauthenticated VDB is a warning, not a failure |
 | VEX | Folds the statements from `--vex` into each entry's `analysis` block, using the same matcher as [`vex apply`](/vex/commands/apply/) | Skipped when no `--vex` is given |
 
@@ -64,7 +64,7 @@ Enriching a Syft SBOM produces:
   "lifecycles": [{ "phase": "post-build" }],
   "tools": { "components": [
     { "name": "syft", "version": "1.2.3", "group": "Anchore" },
-    { "name": "vulnetix-bom-enrich", "version": "3.154.0", "group": "Vulnesis" }
+    { "name": "vulnetix-bom-enrich", "version": "0.0.1", "group": "Vulnesis" }
   ]}
 }
 ```

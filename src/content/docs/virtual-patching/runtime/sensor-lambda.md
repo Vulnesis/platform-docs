@@ -1,6 +1,6 @@
 ---
 title: Sensor as a Lambda layer
-description: Add the vulnetix-sensor layer to a function so API Gateway and function URL invocations are checked before the handler runs.
+description: Add the vulnesis-sensor layer to a function so API Gateway and function URL invocations are checked before the handler runs.
 order: 4
 nav: Lambda layer
 sources: [cli/cmd/vulnetix-sensor/lambda.go, cli/deploy/sensor/lambda/build-layer.sh, cli/deploy/sensor/lambda/wrapper, cli/deploy/sensor/lambda/extensions/vulnetix-sensor, cli/internal/sensor/lambdaext/lambdaext.go, cli/.github/workflows/release.yml]
@@ -12,34 +12,34 @@ Lambda has no kernel hooks and no port in front of a function, so the sensor run
 
 ## The layer
 
-Every CLI release attaches `vulnetix-sensor-lambda-layer-amd64.zip` and `vulnetix-sensor-lambda-layer-arm64.zip`. Inside, mounted at `/opt`:
+Every CLI release attaches `vulnesis-sensor-lambda-layer-amd64.zip` and `vulnesis-sensor-lambda-layer-arm64.zip`. Inside, mounted at `/opt`:
 
 | Path | What |
 |---|---|
-| `extensions/vulnetix-sensor` | The launcher Lambda starts as an extension: `exec /opt/vulnetix/vulnetix-sensor lambda-extension` |
-| `vulnetix/vulnetix-sensor` | The binary |
-| `vulnetix/wrapper` | The exec wrapper that points the runtime at the sensor |
+| `extensions/vulnesis-sensor` | The launcher Lambda starts as an extension: `exec /opt/vulnesis/vulnesis-sensor lambda-extension` |
+| `vulnesis/vulnesis-sensor` | The binary |
+| `vulnesis/wrapper` | The exec wrapper that points the runtime at the sensor |
 
 Publish it in your account, matching the function's architecture (`arm64` is Graviton, `amd64` is `x86_64`):
 
 ```bash
-VERSION=v3.154.0 ARCH=arm64
-curl -fsSLO "https://github.com/Vulnesis/cli/releases/download/$VERSION/vulnetix-sensor-lambda-layer-$ARCH.zip"
+VERSION=v0.0.1 ARCH=arm64
+curl -fsSLO "https://github.com/Vulnesis/cli/releases/download/$VERSION/vulnesis-sensor-lambda-layer-$ARCH.zip"
 curl -fsSL "https://github.com/Vulnesis/cli/releases/download/$VERSION/checksums.txt" | grep "lambda-layer-$ARCH.zip" | sha256sum -c -
 
 aws lambda publish-layer-version \
-  --layer-name vulnetix-sensor-$ARCH \
-  --zip-file fileb://vulnetix-sensor-lambda-layer-$ARCH.zip \
+  --layer-name vulnesis-sensor-$ARCH \
+  --zip-file fileb://vulnesis-sensor-lambda-layer-$ARCH.zip \
   --compatible-architectures "$( [ $ARCH = arm64 ] && echo arm64 || echo x86_64 )"
 ```
 
-To build it yourself from the CLI repository: `deploy/sensor/lambda/build-layer.sh arm64 v3.154.0 dist/`.
+To build it yourself from the CLI repository: `deploy/sensor/lambda/build-layer.sh arm64 v0.0.1 dist/`.
 
 ## Configure the function
 
 | Variable | Value |
 |---|---|
-| `AWS_LAMBDA_EXEC_WRAPPER` | `/opt/vulnetix/wrapper` (required) |
+| `AWS_LAMBDA_EXEC_WRAPPER` | `/opt/vulnesis/wrapper` (required) |
 | `VULNESIS_SENSOR_FEEDS` | Comma-separated feed URLs (required) |
 | `VULNESIS_SENSOR_MODE` | `monitor` (default), `guard` or `enforce` |
 | `VULNESIS_FEED_KEY` | Feed public key, base64; only to override the pinned one |
@@ -51,8 +51,8 @@ To build it yourself from the CLI repository: `deploy/sensor/lambda/build-layer.
 ```bash
 aws lambda update-function-configuration \
   --function-name my-api \
-  --layers arn:aws:lambda:<region>:<account>:layer:vulnetix-sensor-arm64:1 \
-  --environment 'Variables={AWS_LAMBDA_EXEC_WRAPPER=/opt/vulnetix/wrapper,VULNESIS_SENSOR_FEEDS=https://vulnes.is/feeds/<org-uuid>/<feed-uuid>,VULNESIS_SENSOR_MODE=monitor,VULNESIS_ORG_ID=<org-uuid>,VULNESIS_API_KEY=<hmac>}'
+  --layers arn:aws:lambda:<region>:<account>:layer:vulnesis-sensor-arm64:1 \
+  --environment 'Variables={AWS_LAMBDA_EXEC_WRAPPER=/opt/vulnesis/wrapper,VULNESIS_SENSOR_FEEDS=https://vulnes.is/feeds/<org-uuid>/<feed-uuid>,VULNESIS_SENSOR_MODE=monitor,VULNESIS_ORG_ID=<org-uuid>,VULNESIS_API_KEY=<hmac>}'
 ```
 
 `--environment` replaces the whole variable set: include the function's existing variables. Keep the API key out of plain configuration where you can: resolve it from Secrets Manager in your deployment tool (SAM, CDK, Terraform) at deploy time.
@@ -70,7 +70,7 @@ MyApi:
       - !Ref VulnetixSensorLayerArn
     Environment:
       Variables:
-        AWS_LAMBDA_EXEC_WRAPPER: /opt/vulnetix/wrapper
+        AWS_LAMBDA_EXEC_WRAPPER: /opt/vulnesis/wrapper
         VULNESIS_SENSOR_FEEDS: https://vulnes.is/feeds/<org-uuid>/<feed-uuid>
         VULNESIS_SENSOR_MODE: guard
         VULNESIS_ORG_ID: '{{resolve:secretsmanager:vulnetix/sensor:SecretString:orgId}}'
@@ -97,5 +97,5 @@ It works with any managed runtime that honours `AWS_LAMBDA_EXEC_WRAPPER`, and wi
 |---|---|
 | guard | Holds the one invocation with a `403`: a function cannot wait for a person. The event still lands in the hold queue, and your decision applies to later invocations. |
 | Reporting | Flushed on every invoke, because Lambda freezes the environment between them |
-| Sensor key | Kept in `/tmp/vulnetix-sensor` for the life of the execution environment, so each cold start registers a new sensor |
+| Sensor key | Kept in `/tmp/vulnesis-sensor` for the life of the execution environment, so each cold start registers a new sensor |
 | Engines | Inbound HTTP rules (`MODSECURITY`, `REGEX_L7`) and, with `VULNESIS_SENSOR_EGRESS`, indicator checks on outbound calls |

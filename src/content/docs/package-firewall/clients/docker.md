@@ -16,7 +16,7 @@ updated: 03 Nov 2026
 | Mode | filter for `tags/list`; gate for manifests requested by tag; blobs and digest manifests streamed unchanged |
 | Cooldown | no |
 | Default mirror | `https://registry-1.docker.io` |
-| Automatic setup | none: `vulnetix package-firewall docker` exits 1 |
+| Automatic setup | none: `vulnesis package-firewall docker` exits 1 |
 
 A manifest pulled by tag is checked as `<repository>@<tag>`, for example `library/nginx@1.27`. A manifest or blob pulled by digest is checked against the known-bad digest set only.
 

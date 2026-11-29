@@ -68,7 +68,7 @@ Skipped entries name the reason: `<TYPE> cannot go in a <FEEDTYPE> feed`, `ruleT
 
 `lane` also accepts `virtual-patch`, `virtual-patches`, `countermeasure` and `countermeasures`. A bad `lane` is `400 lane must be block or detect`.
 
-The CLI's `vulnetix defend` uses the VDB API instead (`/v2/defences/counts`, `/v2/vuln/{id}/{virtual-patches|countermeasures}`, `/v2/{virtual-patches|countermeasures}/{uuid}/archive`); see the [VDB API](/vdb-api/).
+The CLI's `vulnesis defend` uses the VDB API instead (`/v2/defences/counts`, `/v2/vuln/{id}/{virtual-patches|countermeasures}`, `/v2/{virtual-patches|countermeasures}/{uuid}/archive`); see the [VDB API](/vdb-api/).
 
 ## Runtime sensor
 

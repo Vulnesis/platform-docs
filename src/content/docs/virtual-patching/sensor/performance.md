@@ -1,6 +1,6 @@
 ---
 title: Sensor performance and metrics
-description: What vulnetix-sensor costs a host in CPU and memory, the metrics each heartbeat reports, where the Resolve Platform shows them, and the host package inventory.
+description: What vulnesis-sensor costs a host in CPU and memory, the metrics each heartbeat reports, where the Resolve Platform shows them, and the host package inventory.
 order: 8
 nav: Performance and metrics
 sources: [vdb-site/docs/runtime-sensor-api.md, saas/prisma/models/runtime.prisma, cli/internal/sensor/agent/agent.go, cli/internal/sensor/agent/metrics.go, cli/cmd/vulnetix-sensor/main.go, cli/internal/sensor/provision/units.go, cli/deploy/sensor/install.sh, website/src/shared/sensor-metrics.ts]
@@ -10,7 +10,7 @@ updated: 02 Nov 2026
 
 ## What it costs
 
-Measured on one host: an Arch Linux desktop with 518 processes and 1,853 installed packages, running `vulnetix-sensor` v3.156.2.
+Measured on one host: an Arch Linux desktop with 518 processes and 1,853 installed packages, running `vulnesis-sensor` v3.156.2.
 
 | Measure | Result |
 |---|---|
@@ -31,7 +31,7 @@ Releases before the inventory fix peaked at 224 to 240 MB RSS on the same host, 
 
 ### Capabilities
 
-The unit `vulnetix-sensor enroll` writes runs as a systemd dynamic user with `CAP_NET_BIND_SERVICE`, `CAP_SYS_PTRACE` and `CAP_DAC_READ_SEARCH`, both ambient and as the bounding set. The last two let the inventory read `/proc/<pid>/maps` and the `exe` links of processes owned by other users, which needs `PTRACE_MODE_READ`. They are used to read only: the sensor attaches to no process. The unit `install.sh` writes without enrolling does not add them, so its inventory sees only what the dynamic user can read.
+The unit `vulnesis-sensor enroll` writes runs as a systemd dynamic user with `CAP_NET_BIND_SERVICE`, `CAP_SYS_PTRACE` and `CAP_DAC_READ_SEARCH`, both ambient and as the bounding set. The last two let the inventory read `/proc/<pid>/maps` and the `exe` links of processes owned by other users, which needs `PTRACE_MODE_READ`. They are used to read only: the sensor attaches to no process. The unit `install.sh` writes without enrolling does not add them, so its inventory sees only what the dynamic user can read.
 
 ## What it reports
 

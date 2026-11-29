@@ -18,7 +18,7 @@ Security checks (tests, scanners, signature verification) only protect the branc
 | Severity | Low |
 | Confidence | high |
 | CWE | [CWE-754](https://cwe.mitre.org/data/definitions/754.html) |
-| Command | `vulnetix gha settings`, `vulnetix gha audit` |
+| Command | `vulnesis gha settings`, `vulnesis gha audit` |
 | Needs | repo, branches. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Require the security-relevant checks to pass before merging.
 ## Run only this rule
 
 ```sh
-vulnetix gha settings --rule VNX-GH-207
+vulnesis gha settings --rule VNX-GH-207
 ```
 
 ## Scoring

@@ -8,12 +8,12 @@ checked: [cli@v4.24.2]
 updated: 03 Nov 2026
 ---
 
-Installs the Vulnesis CLI and adds it to `PATH` for the later steps of the job. It runs no command, takes no credentials and writes no files. Use it when a step needs a `vulnetix` command that none of the per-command actions covers, or when several `run:` steps share one install.
+Installs the Vulnesis CLI and adds it to `PATH` for the later steps of the job. It runs no command, takes no credentials and writes no files. Use it when a step needs a `vulnesis` command that none of the per-command actions covers, or when several `run:` steps share one install.
 
 ```yaml
 steps:
   - uses: actions/checkout@v5
-  - uses: Vulnesis/cli/setup@v4
+  - uses: Vulnesis/cli/setup@v0.0.1
 ```
 
 Runs no command.
@@ -23,7 +23,7 @@ Runs no command.
 | Input | Description | Default |
 |---|---|---|
 | `version` | Release of the Vulnesis CLI to install. Empty installs the release this action ref was cut from, which is what a lock file or a SHA pin expects. An exact tag (v4.0.0), a major channel (v4) or latest float instead | - |
-| `binary-path` | Path to an already-built vulnetix binary to use instead of downloading a release | - |
+| `binary-path` | Path to an already-built vulnesis binary to use instead of downloading a release | - |
 | `verify-provenance` | Verify the downloaded CLI against the signed SLSA provenance of its release with cosign, which this action installs: true or false. Every v4 release is signed; set false to install a v3 release that has no provenance.sigstore.json. The SHA-256 checksum is checked either way | `true` |
 
 ## Outputs
@@ -56,12 +56,12 @@ jobs:
       VULNESIS_API_KEY: ${{ secrets.VULNESIS_API_KEY }}
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/setup@v4
-      - run: vulnetix auth verify
+      - uses: Vulnesis/cli/setup@v0.0.1
+      - run: vulnesis auth verify
       - name: Scan
         run: |
           mkdir -p dist
-          vulnetix scan --fail-on high -o dist/sbom.cdx.json -o dist/results.sarif
+          vulnesis scan --fail-on high -o dist/sbom.cdx.json -o dist/results.sarif
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:

@@ -18,7 +18,7 @@ Reviewers and update bots read the version comment, not the SHA. A SHA that does
 | Severity | High |
 | Confidence | high |
 | CWE | [CWE-345](https://cwe.mitre.org/data/definitions/345.html), [CWE-451](https://cwe.mitre.org/data/definitions/451.html) |
-| Command | `vulnetix gha actions`, `vulnetix gha audit` |
+| Command | `vulnesis gha actions`, `vulnesis gha audit` |
 | Needs | action refs. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Re-pin to the commit the intended version resolves to, and update the comment an
 ## Run only this rule
 
 ```sh
-vulnetix gha actions --rule VNX-GH-102
+vulnesis gha actions --rule VNX-GH-102
 ```
 
 ## Scoring

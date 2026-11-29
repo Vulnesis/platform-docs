@@ -1,14 +1,14 @@
 ---
-title: vulnetix vdb commands
+title: vulnesis vdb commands
 nav: Commands
-description: Every vulnetix vdb subcommand with its arguments, its own flags and the VDB API route it calls, grouped the same way as the endpoint reference.
+description: Every vulnesis vdb subcommand with its arguments, its own flags and the VDB API route it calls, grouped the same way as the endpoint reference.
 order: 1
 sources: [cli/cmd/vdb.go, cli/cmd/vdb_v2.go, cli/cmd/vdb_kev.go, cli/cmd/vdb_eol.go, cli/cmd/vdb_exploits_poc.go, cli/cmd/vdb_defences.go, cli/cmd/vdb_snort_rules.go, cli/cmd/vdb_yara_rules.go, cli/cmd/vdb_attack_techniques.go, cli/cmd/vdb_iocs.go, cli/cmd/vdb_vex.go, cli/cmd/vdb_triage.go, cli/cmd/vdb_raw.go, cli/cmd/vdb_nuclei.go, cli/cmd/vdb_msrc.go, cli/cmd/vdb_ai.go, cli/cmd/vdb_trends.go, cli/cmd/vdb_sightings.go, cli/cmd/vdb_reachability.go, cli/cmd/vdb_zz_inputs.go, cli/pkg/vdb/api_v2.go, vdb-api/main.go]
 checked: [cli@4c8c3b71c, vdb-api@4145f0a]
 updated: 02 Nov 2026
 ---
 
-`vulnetix vdb <command>` calls the [VDB API](/vdb-api/). Every command takes the [global flags](/vdb-api/cli/flags-and-output/) (`-o`, `--org-id`, `--api-key`, `--no-cache` and the rest). The tables list only each command's own flags.
+`vulnesis vdb <command>` calls the [VDB API](/vdb-api/). Every command takes the [global flags](/vdb-api/cli/flags-and-output/) (`-o`, `--org-id`, `--api-key`, `--no-cache` and the rest). The tables list only each command's own flags.
 
 `<vuln-id>` accepts any [advisory id](/vdb-api/api/inputs/#advisory-ids). Commands marked **inputs** also take a purl, CPE, TEI, SWID tag file or JSON object in its place, and the input flags `--vuln-id`, `--package`, `--ecosystem`, `--package-version`, `--purl`, `--vendor`, `--product`, `--cpe`, `--swid`, `--tei` and `--cel`. A non-id input runs the command once per advisory it resolves to, at most 25. See [Identifiers and inputs](/vdb-api/api/inputs/#in-the-cli).
 

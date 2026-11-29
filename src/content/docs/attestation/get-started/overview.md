@@ -1,7 +1,7 @@
 ---
 title: Attestation
 nav: Overview
-description: Sign the SBOMs the Vulnesis CLI writes with your CI runner's OIDC identity, and verify signatures and in-toto provenance with vulnetix attest verify.
+description: Sign the SBOMs the Vulnesis CLI writes with your CI runner's OIDC identity, and verify signatures and in-toto provenance with vulnesis attest verify.
 order: 1
 sources: [cli/cmd/attest.go, cli/internal/attest/verify.go, cli/internal/attest/roots.go, cli/internal/cdxsign/sign.go, vdb-cyclonedx/fulcio.go]
 checked: [cli@4c8c3b71c, vdb-cyclonedx@eaf787c]
@@ -14,10 +14,10 @@ The CLI signs documents with the identity of the machine that ran it, using publ
 
 | Task | Command | Page |
 |---|---|---|
-| Sign an SBOM you generate | `vulnetix cdx --sign` | [Signing documents](/attestation/sign/signing-documents/) |
-| Sign an SBOM you enriched | `vulnetix bom enrich --sign` | [Signing documents](/attestation/sign/signing-documents/) |
-| Verify a signature and read provenance | `vulnetix attest verify <artifact>` | [attest verify](/attestation/verify/attest-verify/) |
-| Verify at the point of import | `vulnetix bom import --verify-attestation` | [Import and validate](/sbom/read/import-and-validate/) |
+| Sign an SBOM you generate | `vulnesis cdx --sign` | [Signing documents](/attestation/sign/signing-documents/) |
+| Sign an SBOM you enriched | `vulnesis bom enrich --sign` | [Signing documents](/attestation/sign/signing-documents/) |
+| Verify a signature and read provenance | `vulnesis attest verify <artifact>` | [attest verify](/attestation/verify/attest-verify/) |
+| Verify at the point of import | `vulnesis bom import --verify-attestation` | [Import and validate](/sbom/read/import-and-validate/) |
 | Pin the signer, or trust a private Sigstore | `--identity`, `--issuer`, `--trusted-root` | [Trust roots and signer pinning](/attestation/verify/trust-and-pinning/) |
 
 ## Quick start
@@ -31,14 +31,14 @@ jobs:
       id-token: write          # lets the job sign as itself
     steps:
       - uses: actions/checkout@v4
-      - run: vulnetix cdx --sign
+      - run: vulnesis cdx --sign
       - run: |
-          vulnetix attest verify .vulnetix/sbom.cdx.json \
+          vulnesis attest verify .vulnetix/sbom.cdx.json \
             --identity "https://github.com/${{ github.workflow_ref }}" \
             --issuer github
 ```
 
-The job assumes `vulnetix` is on the runner's `PATH`; see [installing the CLI](/cli/). `github.workflow_ref` is `owner/repo/.github/workflows/<file>@<ref>`, which is the certificate identity Fulcio issues to a GitHub Actions job.
+The job assumes `vulnesis` is on the runner's `PATH`; see [installing the CLI](/cli/). `github.workflow_ref` is `owner/repo/.github/workflows/<file>@<ref>`, which is the certificate identity Fulcio issues to a GitHub Actions job.
 
 To sign and verify your first SBOM step by step, follow the [Attestation quickstart](/attestation/get-started/quickstart/). When signing or verification fails, see [Troubleshooting](/attestation/reference/troubleshooting/).
 

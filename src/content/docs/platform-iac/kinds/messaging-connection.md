@@ -21,11 +21,11 @@ One destination the messaging centre can send to: a Slack channel, a Microsoft T
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Secret fields | `spec.jira.apiToken`, `spec.url`: read on the client from `valueFrom`, sent once, never exported or shown in a plan |
 | Terraform resource | [`vulnesis_messaging_connection`](/platform-iac/terraform/resources/#vulnesis_messaging_connection), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
-| CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
+| CLI | [`vulnesis config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.21.0/MessagingConnection.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.21.0/MessagingConnection.schema.json) |
 | Newest schema | [`latest/MessagingConnection.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/MessagingConnection.schema.json) |
 | First released in | [`v1.5.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.5.0) |
-| Print the built-in copy | `vulnetix config schema MessagingConnection` |
+| Print the built-in copy | `vulnesis config schema MessagingConnection` |
 
 ## Minimal
 
@@ -63,7 +63,7 @@ Every field that has a schema default, set to that default: [`terraform/messagin
 ```bash
 export VULNESIS_ORG_ID=...    # the organization UUID
 export VULNESIS_API_KEY=...   # the ApiKey of a developer or owner service account
-vulnetix config apply -f - --manager gitops:acme/platform --auto-approve <<'EOF'
+vulnesis config apply -f - --manager gitops:acme/platform --auto-approve <<'EOF'
 # yaml-language-server: $schema=https://github.com/Vulnesis/config-schemas/releases/latest/download/MessagingConnection.schema.json
 # A Slack connection needs nothing else: apply returns status.authorizationUrl,
 # where a person installs the Vulnesis Slack app into the workspace.
@@ -219,7 +219,7 @@ export VULNESIS_API_KEY=...   # the ApiKey of a developer or owner service accou
 export VULNESIS_TEAMS_WEBHOOK_URL=...   # read on this machine by valueFrom, never written to the document
 export VULNESIS_JIRA_API_TOKEN=...   # read on this machine by valueFrom, never written to the document
 export VULNESIS_SIEM_WEBHOOK_URL=...   # read on this machine by valueFrom, never written to the document
-vulnetix config apply -f - --manager gitops:acme/platform --auto-approve <<'EOF'
+vulnesis config apply -f - --manager gitops:acme/platform --auto-approve <<'EOF'
 # yaml-language-server: $schema=https://github.com/Vulnesis/config-schemas/releases/latest/download/MessagingConnection.schema.json
 # One connection of each shape. Credentials are read from the environment by
 # the client and kept in the tenant's secrets vault.
@@ -311,7 +311,7 @@ Paths use dots for nesting and `[]` for the items of a list. **Required** means 
 
 ## Rules
 
-Conditions the schema enforces beyond each field's own type. `vulnetix config validate` and the engine's plan report a document that breaks one.
+Conditions the schema enforces beyond each field's own type. `vulnesis config validate` and the engine's plan report a document that breaks one.
 
 | On | Rule |
 |---|---|
@@ -321,7 +321,7 @@ Conditions the schema enforces beyond each field's own type. `vulnetix config va
 
 ## Applying this kind
 
-- **Command.** `vulnetix config apply -f <file>`; the CLI line above says from which release. Plan first with [`vulnetix config plan`](/platform-iac/cli/plan/): it shows each object as create, update, delete or no change, with a `planHash` that apply then holds to. Apply writes in one transaction.
+- **Command.** `vulnesis config apply -f <file>`; the CLI line above says from which release. Plan first with [`vulnesis config plan`](/platform-iac/cli/plan/): it shows each object as create, update, delete or no change, with a `planHash` that apply then holds to. Apply writes in one transaction.
 - **Manager.** Each object records the manager that applied it (`terraform`, `console` or `gitops:<repo>`). `--prune` deletes only objects its own manager owns. See [The manager](/platform-iac/cli/plan/#the-manager) and the [config engine](/platform-iac/reference/engine/).
 - **Status.** A Slack connection reports phase `AwaitingAuthorization` with the install URL until someone authorizes it in a browser. A webhook's signing secret is shown once, in the apply that creates it. The phases the engine reports are explained under [status phases](/platform-iac/reference/engine/#status-phases).
 
@@ -347,4 +347,4 @@ A secret is two arguments, never stored in the plan or the state: `api_token_wo`
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).
 
-Check a file with `vulnetix config validate -f <file>`. See [Validate documents](/platform-iac/cli/validate/). In an editor, start the file with the [schema comment](/platform-iac/schemas/editors/).
+Check a file with `vulnesis config validate -f <file>`. See [Validate documents](/platform-iac/cli/validate/). In an editor, start the file with the [schema comment](/platform-iac/schemas/editors/).

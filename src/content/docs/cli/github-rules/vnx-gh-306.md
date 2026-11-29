@@ -18,7 +18,7 @@ A secret shared with all repositories is only as safe as the weakest workflow in
 | Severity | Medium |
 | Confidence | high |
 | CWE | [CWE-200](https://cwe.mitre.org/data/definitions/200.html), [CWE-668](https://cwe.mitre.org/data/definitions/668.html) |
-| Command | `vulnetix gha org`, `vulnetix gha audit` |
+| Command | `vulnesis gha org`, `vulnesis gha audit` |
 | Needs | org. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Set the secret's visibility to selected repositories, or private repositories at
 ## Run only this rule
 
 ```sh
-vulnetix gha org --rule VNX-GH-306
+vulnesis gha org --rule VNX-GH-306
 ```
 
 ## Scoring

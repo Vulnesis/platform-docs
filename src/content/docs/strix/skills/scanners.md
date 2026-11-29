@@ -11,10 +11,10 @@ Each scanner skill wraps one CLI scanner, scopes it to what changed, renders a s
 
 | Skill | CLI scanner | Optional local tools | Output file |
 |---|---|---|---|
-| `sast-scan` | `vulnetix sast -o json-sarif` | `semgrep`, when `.semgrep.yml` (or `.semgrep.yaml`, `semgrep.yml`, `semgrep.yaml`) exists | `.vulnetix/sast.<timestamp>.sarif`; `.vulnetix/sast/<branch>.summary.yaml` |
-| `secret-scan` | `vulnetix secrets -o json` | none | `.vulnetix/secrets.<timestamp>.json`; `.vulnetix/secrets/<timestamp>.summary.yaml` |
-| `iac-scan` | `vulnetix iac -o json` | `terraform` or `tofu`, only to suggest `terraform plan` | `.vulnetix/iac.<timestamp>.json`; `.vulnetix/iac/<timestamp>.summary.yaml` |
-| `container-scan` | `vulnetix containers -o json` | `trivy`, `grype`, `syft`, and `docker` or `podman` for `--image` | `.vulnetix/containers.<timestamp>.json`; `.vulnetix/containers/` |
+| `sast-scan` | `vulnesis sast -o json-sarif` | `semgrep`, when `.semgrep.yml` (or `.semgrep.yaml`, `semgrep.yml`, `semgrep.yaml`) exists | `.vulnetix/sast.<timestamp>.sarif`; `.vulnetix/sast/<branch>.summary.yaml` |
+| `secret-scan` | `vulnesis secrets -o json` | none | `.vulnetix/secrets.<timestamp>.json`; `.vulnetix/secrets/<timestamp>.summary.yaml` |
+| `iac-scan` | `vulnesis iac -o json` | `terraform` or `tofu`, only to suggest `terraform plan` | `.vulnetix/iac.<timestamp>.json`; `.vulnetix/iac/<timestamp>.summary.yaml` |
+| `container-scan` | `vulnesis containers -o json` | `trivy`, `grype`, `syft`, and `docker` or `podman` for `--image` | `.vulnetix/containers.<timestamp>.json`; `.vulnetix/containers/` |
 
 ## sast-scan
 
@@ -23,7 +23,7 @@ Each scanner skill wraps one CLI scanner, scopes it to what changed, renders a s
 | Arguments | `[--rule-id ID] [--paths file1 file2] [--baseline]` |
 | Default scope | Files changed since `git merge-base origin/main HEAD`; the whole repository outside git |
 | `--rule-id` | Passed through, for example `VNX-XXE-001` |
-| `--baseline` | Also records the rule set with `vulnetix scan --evaluate-sast --list-default-rules -o json` |
+| `--baseline` | Also records the rule set with `vulnesis scan --evaluate-sast --list-default-rules -o json` |
 
 With Semgrep and a Semgrep config present, it runs `semgrep --config .semgrep --json --quiet` and merges the findings into the SARIF, de-duplicated by file, line and rule. Repeated violations of one rule get a pointer to `secure-code-write`.
 
@@ -62,7 +62,7 @@ A coach for code you are about to write, grounded in the SAST rules that would f
 | | |
 |---|---|
 | Arguments | `[<file-path>]` or a topic: `auth`, `crypto`, `sql`, `xss`, `deser` (also `file`, `template`) |
-| Runs | `vulnetix scan --list-default-rules -o json`, filtered by topic tag; `vulnetix vdb cwe guidance <cwe-id> -o json` for the rules' CWEs |
+| Runs | `vulnesis scan --list-default-rules -o json`, filtered by topic tag; `vulnesis vdb cwe guidance <cwe-id> -o json` for the rules' CWEs |
 | Writes | Nothing |
 
 It lists the top rules to honour with their CWE, common pitfalls, and passing and failing snippets in the repository's language, then offers `sast-scan --paths <file>` once you have written the code.

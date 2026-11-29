@@ -551,7 +551,7 @@ function statusOf(kind) {
 }
 const STATUS_TEXT = { served: 'Served', validate: 'Validate only', schema: 'Schema only' };
 
-// The CLI line of a kind: from which CLI release `vulnetix config` knows it.
+// The CLI line of a kind: from which CLI release `vulnesis config` knows it.
 function cliFirst(kind) {
   const first = schemaTags.find((t) => hasAt(t, kind));
   return cliEmbedding(first);
@@ -578,7 +578,7 @@ const fence = (lang, text) => '```' + lang + '\n' + text.trim() + '\n```';
 function cliBlock(kind, yaml) {
   const lines = [];
   if (statusOf(kind) === 'validate') {
-    lines.push(`vulnetix config validate -f - <<'EOF'`, yaml, 'EOF');
+    lines.push(`vulnesis config validate -f - <<'EOF'`, yaml, 'EOF');
     return lines.join('\n');
   }
   lines.push(
@@ -588,7 +588,7 @@ function cliBlock(kind, yaml) {
   for (const env of [...new Set([...yaml.matchAll(/\benv:\s*([A-Za-z_][A-Za-z0-9_]*)/g)].map((m) => m[1]))]) {
     lines.push(`export ${env}=...   # read on this machine by valueFrom, never written to the document`);
   }
-  lines.push(`vulnetix config apply -f - --manager gitops:acme/platform --auto-approve <<'EOF'`, yaml, 'EOF');
+  lines.push(`vulnesis config apply -f - --manager gitops:acme/platform --auto-approve <<'EOF'`, yaml, 'EOF');
   return lines.join('\n');
 }
 
@@ -679,10 +679,10 @@ for (const kind of kinds) {
 
   const cliFirstRel = cliFirst(kind);
   const cliCell = status === 'validate'
-    ? `[\`vulnetix config validate\`](/platform-iac/cli/validate/) reads it${cliFirstRel ? ` (CLI ${cliFirstRel} and later)` : ''}; \`plan\` and \`apply\` note it and send nothing.`
+    ? `[\`vulnesis config validate\`](/platform-iac/cli/validate/) reads it${cliFirstRel ? ` (CLI ${cliFirstRel} and later)` : ''}; \`plan\` and \`apply\` note it and send nothing.`
     : cliKnows(kind)
-      ? `[\`vulnetix config apply\`](/platform-iac/cli/apply/), CLI ${cliFirstRel} and later.`
-      : `Not yet. The latest CLI, ${cliLatest}, embeds \`config-schemas\` ${cliSchemas}, which has no \`${kind}\`, so \`vulnetix config\` refuses the document as an unknown kind before sending it. Use the config API, or Terraform where the kind has a resource, until a CLI release embeds it.`;
+      ? `[\`vulnesis config apply\`](/platform-iac/cli/apply/), CLI ${cliFirstRel} and later.`
+      : `Not yet. The latest CLI, ${cliLatest}, embeds \`config-schemas\` ${cliSchemas}, which has no \`${kind}\`, so \`vulnesis config\` refuses the document as an unknown kind before sending it. Use the config API, or Terraform where the kind has a resource, until a CLI release embeds it.`;
 
   let body = '';
   body += `${schema.description}\n\n`;
@@ -701,7 +701,7 @@ for (const kind of kinds) {
   if (pinned) body += `| Pinned schema | [\`${pinned}/${file}\`](${RELEASES}/download/${pinned}/${file}) |\n`;
   body += `| Newest schema | [\`latest/${file}\`](${RELEASES}/latest/download/${file}) |\n`;
   if (first) body += `| First released in | [\`${first}\`](${RELEASES}/tag/${first}) |\n`;
-  if (cliKnows(kind)) body += `| Print the built-in copy | \`vulnetix config schema ${kind}\` |\n`;
+  if (cliKnows(kind)) body += `| Print the built-in copy | \`vulnesis config schema ${kind}\` |\n`;
   body += '\n';
   if (status === 'schema') body += `> [!CAREFUL] Schema only\n> The schema is released, so documents validate in an editor or with any JSON Schema 2020-12 validator, but the config engine does not serve \`${kind}\` yet: plan and apply refuse it as an unknown kind.\n\n`;
 
@@ -724,7 +724,7 @@ for (const kind of kinds) {
 
   if (rules.length) {
     body += '## Rules\n\n';
-    body += 'Conditions the schema enforces beyond each field\'s own type. `vulnetix config validate` and the engine\'s plan report a document that breaks one.\n\n';
+    body += 'Conditions the schema enforces beyond each field\'s own type. `vulnesis config validate` and the engine\'s plan report a document that breaks one.\n\n';
     body += '| On | Rule |\n|---|---|\n';
     for (const r of rules) body += `| ${code(r.at)} | ${cell(r.text)} |\n`;
     body += '\n';
@@ -752,7 +752,7 @@ for (const kind of kinds) {
   const apply = [];
   if (status === 'validate') apply.push('**Not stored.** The engine registers the kind so that validate and plan check a document. A plan that includes one shows the warning `not_stored`, and apply sends nothing for it.');
   else {
-    apply.push(`**Command.** ${cliKnows(kind) ? `\`vulnetix config apply -f <file>\`; the CLI line above says from which release.` : `${cliCell}`} Plan first with [\`vulnetix config plan\`](/platform-iac/cli/plan/): it shows each object as create, update, delete or no change, with a \`planHash\` that apply then holds to. Apply writes in one transaction${EXTERNAL_KINDS.has(kind) ? ', except for the second phase below' : ''}.`);
+    apply.push(`**Command.** ${cliKnows(kind) ? `\`vulnesis config apply -f <file>\`; the CLI line above says from which release.` : `${cliCell}`} Plan first with [\`vulnesis config plan\`](/platform-iac/cli/plan/): it shows each object as create, update, delete or no change, with a \`planHash\` that apply then holds to. Apply writes in one transaction${EXTERNAL_KINDS.has(kind) ? ', except for the second phase below' : ''}.`);
     apply.push(`**Manager.** Each object records the manager that applied it (\`terraform\`, \`console\` or \`gitops:<repo>\`). \`--prune\` deletes only objects its own manager owns. See [The manager](/platform-iac/cli/plan/#the-manager) and the [config engine](${ENGINE_PAGE}).`);
     if (depends.length) apply.push(`**Order.** Applied after ${list(depends.map(kindLink), 'and')}, so a document that refers to one by \`metadata.name\` can be in the same apply. Deleted before them.`);
     if (EXTERNAL_KINDS.has(kind)) apply.push(`**Second phase.** This kind is not written inside the apply transaction. The other kinds apply and commit first, then each ${kind} is written on its own${GUARDIAN_KINDS.has(kind) ? ', in Guardian' : ', in the tenant vault'}. One that fails reports \`status.phase: Failed\` and a \`message\`, and nothing is recorded for it. The others stay applied and the apply answers 207. Plan again to see what is left. A single \`PUT\` from the Terraform provider answers 502 \`external_failed\` instead.`);
@@ -781,7 +781,7 @@ for (const kind of kinds) {
     for (const ex of others) body += `\`examples/${kind}/${ex}\` from \`Vulnesis/config-schemas\`:\n\n${fence('yaml', readExample(kind, ex))}\n\n`;
   }
   body += cliKnows(kind) || status === 'validate'
-    ? 'Check a file with `vulnetix config validate -f <file>`. See [Validate documents](/platform-iac/cli/validate/). In an editor, start the file with the [schema comment](/platform-iac/schemas/editors/).\n'
+    ? 'Check a file with `vulnesis config validate -f <file>`. See [Validate documents](/platform-iac/cli/validate/). In an editor, start the file with the [schema comment](/platform-iac/schemas/editors/).\n'
     : `Check a file in an editor with the [schema comment](/platform-iac/schemas/editors/) on its first line, or with the engine's \`POST /config/validate\`. The latest CLI does not know this kind offline.\n`;
 
   const sources = [
@@ -966,7 +966,7 @@ The engine type-checks every expression when it plans a document, with the same 
 ${whereRows}
 
 > [!CAREFUL] The CLI evaluates no expression
-> \`vulnetix config validate\` checks a \`when\` against the schema only (a string of 1 to 4096 characters). Compiling and type-checking happen in \`plan\` on the engine. \`vulnetix jail\` and \`vulnetix scan --jail\` send their facts to the jail evaluator in the VDB API and print its verdict. A suppression's \`when\` is evaluated by the server, not in \`vulnetix scan\`.
+> \`vulnesis config validate\` checks a \`when\` against the schema only (a string of 1 to 4096 characters). Compiling and type-checking happen in \`plan\` on the engine. \`vulnesis jail\` and \`vulnesis scan --jail\` send their facts to the jail evaluator in the VDB API and print its verdict. A suppression's \`when\` is evaluated by the server, not in \`vulnesis scan\`.
 
 ### JailPolicy
 
@@ -974,7 +974,7 @@ Jail evaluates \`when\` over the facts it already holds, and those do not carry 
 
 ${jailTable()}
 
-\`labels\`, \`owner\` and \`criticality\` come from the asset record of the repository being assessed ([\`RepositorySettings\`](/platform-iac/kinds/repository-settings/#asset-labels-owner-and-criticality)), and are empty for a repository with no record. \`epss\`, \`exploitMaturity\`, \`cwe\` and \`internetExposed\` are not available to jail rules. An expression over one of them type-checks, so plan accepts it, and the rule is then skipped with a warning when the gate runs. A fact the expression errors on is not counted, and the rule then reports \`indeterminate\`: \`vulnetix jail\` exits 3, which is neither a pass nor a breach.
+\`labels\`, \`owner\` and \`criticality\` come from the asset record of the repository being assessed ([\`RepositorySettings\`](/platform-iac/kinds/repository-settings/#asset-labels-owner-and-criticality)), and are empty for a repository with no record. \`epss\`, \`exploitMaturity\`, \`cwe\` and \`internetExposed\` are not available to jail rules. An expression over one of them type-checks, so plan accepts it, and the rule is then skipped with a warning when the gate runs. A fact the expression errors on is not counted, and the rule then reports \`indeterminate\`: \`vulnesis jail\` exits 3, which is neither a pass nor a breach.
 
 ### The factory gate
 

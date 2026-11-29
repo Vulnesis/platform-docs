@@ -27,11 +27,11 @@ machine packages.vulnes.is
 
 ## Writing it
 
-Every `vulnetix package-firewall <ecosystem>` command writes the entry first, idempotently, then that ecosystem's own configuration:
+Every `vulnesis package-firewall <ecosystem>` command writes the entry first, idempotently, then that ecosystem's own configuration:
 
 ```sh
-vulnetix package-firewall npm --dry-run   # show the changes
-vulnetix package-firewall npm
+vulnesis package-firewall npm --dry-run   # show the changes
+vulnesis package-firewall npm
 ```
 
 The entry is written from the credential in use, which must be an ApiKey, or a SigV4 secret (the command fetches the derived ApiKey and writes that). A bearer token fails with `unsupported authentication method: token`. The commands, and what each writes for its package manager, are on [Package Firewall](/package-firewall/). By hand:
@@ -63,17 +63,17 @@ On Windows no mode check is made. Protect `_netrc` with its NTFS ACL; see [File 
 The netrc entry is read only when no environment credential and no credentials file is found (see [Credential precedence](/cli/authentication/precedence/)). Two consequences:
 
 - Configuring any ecosystem signs the CLI in.
-- `vulnetix auth logout` leaves the netrc entry, so the CLI stays signed in.
+- `vulnesis auth logout` leaves the netrc entry, so the CLI stays signed in.
 
 ## Removing the entry
 
 `package-firewall uninstall` removes ecosystem configuration. It removes the netrc entry only when asked:
 
 ```sh
-vulnetix package-firewall uninstall --all --remove-credentials   # every ecosystem and the netrc entry
-vulnetix package-firewall uninstall --purge                      # the same
-vulnetix auth logout
-vulnetix auth status    # expect: Community - unauthenticated (VDB only)
+vulnesis package-firewall uninstall --all --remove-credentials   # every ecosystem and the netrc entry
+vulnesis package-firewall uninstall --purge                      # the same
+vulnesis auth logout
+vulnesis auth status    # expect: Community - unauthenticated (VDB only)
 ```
 
 Or delete the `machine packages.vulnes.is` stanza by hand.

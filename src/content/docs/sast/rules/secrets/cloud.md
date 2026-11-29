@@ -9,7 +9,7 @@ updated: "21 Nov 2026"
 generated: true
 ---
 
-83 rules, kind `secrets`. They run under `vulnetix secrets` and the secrets stage of `vulnetix scan`, not under `vulnetix sast`. Each is generated from one entry in `internal/sast/secretsgen/catalog.json`.
+83 rules, kind `secrets`. They run under `vulnesis secrets` and the secrets stage of `vulnesis scan`, not under `vulnesis sast`. Each is generated from one entry in `internal/sast/secretsgen/catalog.json`.
 
 Detection: `keyword` means the pattern is tried only on lines that contain one of the listed keywords (case-insensitive); `entropy` means the matched token must also reach the entry's minimum Shannon entropy. Every catalog rule skips test files, lockfiles, minified and generated files, and paths under `testdata/`, `fixtures/`, `vendor/`, `node_modules/`, `dist/`, `build/` and `src/test/` (the `skip_path` list in `internal/sast/rules/lib_secrets.rego`), and documented example tokens.
 
@@ -99,4 +99,4 @@ Detection: `keyword` means the pattern is tried only on lines that contain one o
 | <a id="vnx-sec-178"></a>`VNX-SEC-178` | Fly.io org deploy token (FlyV1 macaroon) | High | keyword + regex | `flyv1` `fm2_` | CWE-798 |
 | <a id="vnx-sec-179"></a>`VNX-SEC-179` | Tencent Cloud webhook URL (context) | Medium | regex | `qyapi.weixin.qq.com/cgi-bin/webhook` | CWE-798 |
 
-Suppress one with `// nosec <rule-id>` on the line, or `vulnetix ignore add --rule <rule-id>`. See [Suppressing findings](/sast/guides/suppressing-findings/).
+Suppress one with `// nosec <rule-id>` on the line, or `vulnesis ignore add --rule <rule-id>`. See [Suppressing findings](/sast/guides/suppressing-findings/).

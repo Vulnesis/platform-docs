@@ -12,7 +12,7 @@ updated: 03 Nov 2026
 |---|---|
 | Source URL | `https://packages.vulnes.is/gem/` |
 | Ecosystem ID | `gem` |
-| CLI command | `vulnetix package-firewall gem` |
+| CLI command | `vulnesis package-firewall gem` |
 | Plan | Add-on |
 | Mode | filter: the compact index is filtered |
 | Cooldown | yes |
@@ -21,7 +21,7 @@ updated: 03 Nov 2026
 ## Automatic setup
 
 ```bash
-vulnetix package-firewall gem
+vulnesis package-firewall gem
 ```
 
 | File | Read by |

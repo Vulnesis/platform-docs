@@ -17,7 +17,7 @@ checked: [ai-firewall@339de55, vdb-site@1a06d67, vdb-api@4145f0a]
 updated: 02 Nov 2026
 ---
 
-There are three APIs. The **gateway** at `https://guardrails.vulnes.is` carries inference and enforces policy; it has no policy-editing routes. Policy is written through the **console API** that the [AI Firewall page](https://www.vulnes.is/resolve/ai-firewall) calls, and the **CLI API** that `vulnetix ai-firewall` calls.
+There are three APIs. The **gateway** at `https://guardrails.vulnes.is` carries inference and enforces policy; it has no policy-editing routes. Policy is written through the **console API** that the [AI Firewall page](https://www.vulnes.is/resolve/ai-firewall) calls, and the **CLI API** that `vulnesis ai-firewall` calls.
 
 ## Gateway routes
 
@@ -55,8 +55,8 @@ A `/v1/v1/` in a 404 path is the sign of the wrong one. See [Keys and base URLs]
 Every gateway route except the health probes needs the Vulnesis API key in one of:
 
 ```text
-Authorization: Bearer <vulnetix api key>
-x-api-key: <vulnetix api key>
+Authorization: Bearer <vulnesis api key>
+x-api-key: <vulnesis api key>
 ```
 
 `Authorization` is used when it starts with `Bearer `; otherwise `x-api-key` is read. The key is `hex(HMAC-SHA256(key = principal's secret, message = principal UUID))`, compared case-insensitively. It is verified against the UUID in the URL, so the URL must carry the UUID the key was derived from: for a Business member or service account that is its own principal UUID, not the team's. The policy that applies is the tenant's (the organisation the principal belongs to).
@@ -174,7 +174,7 @@ The Resolve Platform calls `https://www.vulnes.is/api/site/v1` with the signed-i
 
 ## CLI API
 
-`vulnetix ai-firewall` calls `POST https://api-vdb.vulnes.is/v2/cli.<route>` with the CLI's credential:
+`vulnesis ai-firewall` calls `POST https://api-vdb.vulnes.is/v2/cli.<route>` with the CLI's credential:
 
 | Route | Used by |
 |---|---|

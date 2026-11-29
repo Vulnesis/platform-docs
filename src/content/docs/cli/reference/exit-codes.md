@@ -1,6 +1,6 @@
 ---
 title: Exit codes
-description: Every process exit code the vulnetix binary uses, which commands produce each one, and how to branch on them in a pipeline.
+description: Every process exit code the vulnesis binary uses, which commands produce each one, and how to branch on them in a pipeline.
 order: 3
 sources: [cli/cmd/exit_codes.go, cli/main.go, cli/cmd/root.go, cli/cmd/jail.go, cli/cmd/scan_jail.go, cli/cmd/lsp.go, cli/cmd/gha_analysis.go]
 checked: [cli@24498404a]
@@ -15,7 +15,7 @@ The codes are a contract: what each one means will not change within a major ver
 | `1` | `ExitFailure` | The command failed, or a gate breached | Every command: `--fail-on` and the superseded gate flags, `gha <posture> --fail-on`, `jail` and `scan --jail` breaches, `auth verify` failures, `upload` and `gha upload` failures, unknown flags and bad flag values |
 | `2` | `ExitUsage` | A local argument or configuration error before any work | `jail` (bad duration, unwritable artefact path, no credentials) and `config plan`, `config apply` and `config export` (bad arguments). Usage errors in every other command exit `1`. |
 | `3` | `ExitIndeterminate` | The gate ran but could not decide: the backend state it needs is stale or missing. Not a pass and not a breach. | `jail` and `scan --jail`, when no rule breached but at least one could not be evaluated against current scan coverage; `config plan` and `config apply`, when the plan is blocked by drift protection or policy (`ExitPlanBlocked`). See [config plan](/platform-iac/cli/plan/#exit-codes). |
-| `70` | | The language server panicked; a crash note was written | `vulnetix lsp` |
+| `70` | | The language server panicked; a crash note was written | `vulnesis lsp` |
 
 A breach outranks an undecided rule: when one rule breaches and another cannot be evaluated, the exit is `1`, not `3`.
 
@@ -30,7 +30,7 @@ Every non-zero exit prints `Error: <message>` on stderr, except where the comman
 
 ```sh
 set +e
-vulnetix scan --fail-on high --jail
+vulnesis scan --fail-on high --jail
 code=$?
 set -e
 case "$code" in

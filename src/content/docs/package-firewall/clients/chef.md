@@ -16,7 +16,7 @@ updated: 03 Nov 2026
 | Mode | filter: `/api/v1/cookbooks/<name>` is filtered by version; cookbook downloads are checked |
 | Cooldown | yes |
 | Default mirror | `https://supermarket.chef.io` |
-| Automatic setup | none: `vulnetix package-firewall chef` exits 1 |
+| Automatic setup | none: `vulnesis package-firewall chef` exits 1 |
 
 ## Configuration
 
@@ -47,4 +47,4 @@ berks install
 knife supermarket download apt
 ```
 
-No CLI writer exists for Chef, so this configuration has not been exercised by `vulnetix package-firewall`. Confirm requests appear as `chef` in the [decision log](/package-firewall/operations/decision-log/).
+No CLI writer exists for Chef, so this configuration has not been exercised by `vulnesis package-firewall`. Confirm requests appear as `chef` in the [decision log](/package-firewall/operations/decision-log/).

@@ -1,7 +1,7 @@
 ---
 title: SAST overview
 nav: Overview
-description: What vulnetix sast scans, which rules it runs, what it writes, and how it relates to vulnetix scan and the other Rego-engine commands.
+description: What vulnesis sast scans, which rules it runs, what it writes, and how it relates to vulnesis scan and the other Rego-engine commands.
 order: 1
 sources: [cli/cmd/specialized_scans.go, cli/cmd/scan.go, cli/internal/sast/engine.go, cli/internal/sast/kinds.go, cli/internal/sast/input.go, cli/internal/sast/language_filter.go, cli/internal/sast/loader.go]
 checked: [cli@4c8c3b7]
@@ -10,12 +10,12 @@ updated: 04 Nov 2026
 
 SAST is for developers and reviewers who want flaws in the code they write, such as injection or unsafe calls, found on their own machine or in CI before the change merges. It reads your source, not your dependencies: use [SCA](/sca/) for vulnerabilities in the packages you depend on, and [Secrets](/secrets/) for hard-coded credentials.
 
-`vulnetix sast` runs static analysis on the source files in a directory. It evaluates the CLI's built-in Rego rules, plus any rule packs you load with `--rule`, on your machine, using the Open Policy Agent engine compiled into the binary. It does not look up dependencies, licences, secrets, containers or IaC.
+`vulnesis sast` runs static analysis on the source files in a directory. It evaluates the CLI's built-in Rego rules, plus any rule packs you load with `--rule`, on your machine, using the Open Policy Agent engine compiled into the binary. It does not look up dependencies, licences, secrets, containers or IaC.
 
 ```bash
-vulnetix sast                       # scan the current directory
-vulnetix sast --fail-on high        # exit 1 on any high or critical finding
-vulnetix sast -o results.sarif      # also write SARIF where you choose
+vulnesis sast                       # scan the current directory
+vulnesis sast --fail-on high        # exit 1 on any high or critical finding
+vulnesis sast -o results.sarif      # also write SARIF where you choose
 ```
 
 ## What runs
@@ -24,13 +24,13 @@ The CLI embeds 1,899 rules (see the [rules index](/sast/rules/)). Each rule decl
 
 | Command | Rule kind | Built-in rules |
 |---|---|---|
-| `vulnetix sast` | `sast` | 793 |
-| `vulnetix secrets` | `secrets` | 1,092 |
-| `vulnetix containers` | `oci` (and `container` from external packs) | 7 |
-| `vulnetix iac` | `iac` | 7 |
-| `vulnetix scan` | every kind, plus SCA and licences | all |
+| `vulnesis sast` | `sast` | 793 |
+| `vulnesis secrets` | `secrets` | 1,092 |
+| `vulnesis containers` | `oci` (and `container` from external packs) | 7 |
+| `vulnesis iac` | `iac` | 7 |
+| `vulnesis scan` | every kind, plus SCA and licences | all |
 
-The kind lock applies to `--rule` packs too: `vulnetix sast --rule org/pack` runs only the pack's `sast` rules. A rule with no `kind` is `sast`.
+The kind lock applies to `--rule` packs too: `vulnesis sast --rule org/pack` runs only the pack's `sast` rules. A rule with no `kind` is `sast`.
 
 Before compiling, the engine drops every rule whose declared languages are all absent from the scanned tree, judged by file extension and well-known file names. A Python-only repository compiles about 370 rules, not 793. Rules that declare no language, `generic`, or a language the filter does not know are always kept. See [Supported languages](/sast/reference/languages/).
 

@@ -25,12 +25,12 @@ What follows from the order:
 - **A stale `VULNESIS_API_TOKEN` hides every login.** `auth login` writes a file or a keychain entry; resolution never gets past source 1.
 - **A project file beats your own.** A `.vulnetix/credentials.json` in a repository you cloned signs you in as whoever wrote it, inside that directory. See [File permissions](/cli/authentication/file-permissions/#never-commit-credentials).
 - **Half an environment pair is ignored.** `VULNESIS_API_KEY` without `VULNESIS_ORG_ID` falls through to the files, which reads as "the variable did nothing".
-- **netrc is a full credential source.** Any `vulnetix package-firewall <ecosystem>` command writes it, so the CLI stays signed in after `auth logout`. See [netrc](/cli/authentication/netrc/).
+- **netrc is a full credential source.** Any `vulnesis package-firewall <ecosystem>` command writes it, so the CLI stays signed in after `auth logout`. See [netrc](/cli/authentication/netrc/).
 - **There is no `--source` flag and no `--store-dir` on read.** `--store-dir` only chooses where `auth login` writes. To read from a non-default directory, set `VULNESIS_CREDENTIALS_DIR`.
 
 ## The keychain is not a separate level
 
-A keychain secret is reached through source 4 or 5. The file holds the metadata and a flag (`api_key_in_keyring`, `token_in_keyring` or `hmac_in_keyring`), and the secret is loaded from the keychain when the file is read. Delete the file and the keychain entry is orphaned. `vulnetix auth logout` removes both.
+A keychain secret is reached through source 4 or 5. The file holds the metadata and a flag (`api_key_in_keyring`, `token_in_keyring` or `hmac_in_keyring`), and the secret is loaded from the keychain when the file is read. Delete the file and the keychain entry is orphaned. `vulnesis auth logout` removes both.
 
 ## Unusable sources
 
@@ -47,7 +47,7 @@ When resolution ends in an error, VDB commands (`scan`, `sca`, `vdb` and the sca
 ## Which source is in use
 
 ```sh
-vulnetix auth status
+vulnesis auth status
 ```
 
 ```text
@@ -76,7 +76,7 @@ CREDENTIAL SOURCES
 `auth status` reports what was found, not whether it works. An invalid key still shows `Authenticated`, with `Plan: [UNKNOWN]` because the plan lookup failed. To prove the credential, run `auth verify`:
 
 ```sh
-vulnetix auth verify     # exit 0: the API accepted it; exit 1: it did not, or nothing was found
+vulnesis auth verify     # exit 0: the API accepted it; exit 1: it did not, or nothing was found
 ```
 
 ## Asserting the source in a pipeline
@@ -84,9 +84,9 @@ vulnetix auth verify     # exit 0: the API accepted it; exit 1: it did not, or n
 Where a pipeline must not quietly drop to community access, check the source before scanning:
 
 ```sh
-vulnetix auth status | grep -Eq '^ +Source: +Environment$' \
+vulnesis auth status | grep -Eq '^ +Source: +Environment$' \
   || { echo "expected an environment credential"; exit 1; }
-vulnetix auth verify
+vulnesis auth verify
 ```
 
 ## Forcing a source
@@ -95,7 +95,7 @@ Remove the ones above it:
 
 ```sh
 env -u VULNESIS_API_TOKEN -u VULNESIS_API_KEY -u VULNESIS_ORG_ID -u VVD_ORG -u VVD_SECRET \
-  vulnetix auth status
+  vulnesis auth status
 ```
 
 Run it outside any directory that has a `.vulnetix/credentials.json` to reach the home file.

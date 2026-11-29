@@ -20,8 +20,8 @@ The flag wins over the variable. The file is JSON Lines: one object per write, a
 
 ```sh
 export VULNESIS_ARTIFACT_MANIFEST="$RUNNER_TEMP/vx.jsonl"
-vulnetix sca
-vulnetix sast
+vulnesis sca
+vulnesis sast
 jq -r .path "$VULNESIS_ARTIFACT_MANIFEST"
 ```
 

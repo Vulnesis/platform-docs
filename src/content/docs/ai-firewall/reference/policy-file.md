@@ -15,7 +15,7 @@ checked: [cli@4c8c3b7, vdb-api@4145f0a]
 updated: 02 Nov 2026
 ---
 
-`.vulnetix/ai-firewall.yaml` is the declarative form of one organisation's AI Firewall policy: provider and model allow/deny entries, guardrails, the recommended baseline, and the inference logging switch. `vulnetix ai-firewall export` writes it from the live policy and `vulnetix ai-firewall apply` makes the live policy match it. The workflow is on [Policy as code with apply and export](/ai-firewall/cli/policy-file-workflow/); this page is the field reference.
+`.vulnetix/ai-firewall.yaml` is the declarative form of one organisation's AI Firewall policy: provider and model allow/deny entries, guardrails, the recommended baseline, and the inference logging switch. `vulnesis ai-firewall export` writes it from the live policy and `vulnesis ai-firewall apply` makes the live policy match it. The workflow is on [Policy as code with apply and export](/ai-firewall/cli/policy-file-workflow/); this page is the field reference.
 
 The file is read only by the CLI. Nothing on the server stores or watches it, so a change takes effect when someone runs `apply`.
 
@@ -97,7 +97,7 @@ The file is parsed with `gopkg.in/yaml.v3` into fixed structs. Unknown keys are 
 | `metadata.org` | string (UUID) | none | The org UUID the file belongs to. `apply` refuses when it differs from the org UUID of the credential you are signed in with, unless you pass `--force`. Omit it and no check is made. `export` always writes it. |
 
 > [!CAREFUL] The guard compares your credential's org, not the tenant
-> `metadata.org` is compared with the org UUID in your Vulnesis credential (`VULNESIS_ORG_ID`, or the org stored by `vulnetix auth login`). The policy itself is stored on the tenant: a Business member and the team owner sign in as different principals and edit the same policy. A file exported by one member therefore carries that member's UUID, and `apply` run by another member refuses it. Drop `metadata.org`, or have CI apply with one fixed credential.
+> `metadata.org` is compared with the org UUID in your Vulnesis credential (`VULNESIS_ORG_ID`, or the org stored by `vulnesis auth login`). The policy itself is stored on the tenant: a Business member and the team owner sign in as different principals and edit the same policy. A file exported by one member therefore carries that member's UUID, and `apply` run by another member refuses it. Drop `metadata.org`, or have CI apply with one fixed credential.
 
 ## spec
 
@@ -118,7 +118,7 @@ The file is parsed with `gopkg.in/yaml.v3` into fixed structs. Unknown keys are 
 
 ### spec.baseline
 
-The baseline is the server's recommended guardrail set: secret patterns, prompt-injection flags, PII redaction, a runaway-conversation cap and agent capability flags. The rules are listed on [Recommended baseline](/ai-firewall/policy/recommended-baseline/) and printed by `vulnetix ai-firewall baseline`.
+The baseline is the server's recommended guardrail set: secret patterns, prompt-injection flags, PII redaction, a runaway-conversation cap and agent capability flags. The rules are listed on [Recommended baseline](/ai-firewall/policy/recommended-baseline/) and printed by `vulnesis ai-firewall baseline`.
 
 | Field | Type | Default | Value |
 |---|---|---|---|
@@ -184,7 +184,7 @@ Guardrails are reconciled **by name**. The server keys them by UUID, so `apply` 
 | `baselineId` | string | no | | Accepted and ignored. It is never sent to the server and `export` never writes it. |
 
 > [!CAREFUL] An omitted priority is 0 in a file, 100 elsewhere
-> `apply` always sends the priority, so a guardrail without one is stored at `0` and runs before every baseline rule. A guardrail created in the Resolve Platform, or with `vulnetix ai-firewall policy guardrail` without `--priority`, gets the server default of `100`. Give every rule in the file an explicit priority.
+> `apply` always sends the priority, so a guardrail without one is stored at `0` and runs before every baseline rule. A guardrail created in the Resolve Platform, or with `vulnesis ai-firewall policy guardrail` without `--priority`, gets the server default of `100`. Give every rule in the file an explicit priority.
 
 #### Rule types, actions and patterns
 
@@ -257,7 +257,7 @@ A guardrail is updated when any of `ruleType`, `action`, `pattern`, `priority` o
 
 Changes run in this order: guardrails, models, providers, keys, settings. Tightening a policy therefore never passes through a state where a provider is open and the guardrails constraining it are not yet in place. The first failing change stops the run with `applied N of M change(s), then failed: ...`.
 
-Providers are never pruned. Removing a provider's row removes a `deny`, which opens the provider. Reopening one is written down as `action: default`, or run as `vulnetix ai-firewall policy provider <slug> --clear`.
+Providers are never pruned. Removing a provider's row removes a `deny`, which opens the provider. Reopening one is written down as `action: default`, or run as `vulnesis ai-firewall policy provider <slug> --clear`.
 
 ## Plan requirements
 

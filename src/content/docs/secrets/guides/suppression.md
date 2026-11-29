@@ -21,7 +21,7 @@ A suppressed credential is still a credential. If it was ever committed, revoke 
 ## Exclude paths
 
 ```bash
-vulnetix secrets --exclude 'test/**' --ignore 'fixtures/**' --ignore 'docs/examples/*.env'
+vulnesis secrets --exclude 'test/**' --ignore 'fixtures/**' --ignore 'docs/examples/*.env'
 ```
 
 `--exclude` and `--ignore` are both repeatable globs relative to the scan root. A matched file is never read, so a credential in it is never reported. `.gitignore` already excludes ignored paths unless `--secrets-include-ignored` is set. Test-file names and directories such as `testdata/` and `fixtures/` are skipped by the rules themselves ([list](/secrets/guides/what-gets-scanned/#the-working-tree)).
@@ -29,7 +29,7 @@ vulnetix secrets --exclude 'test/**' --ignore 'fixtures/**' --ignore 'docs/examp
 To skip the history and binary passes:
 
 ```bash
-vulnetix secrets --ignore-git --ignore-binaries
+vulnesis secrets --ignore-git --ignore-binaries
 ```
 
 ## `nosec` comments
@@ -57,15 +57,15 @@ Each suppressed finding is recorded in `.vulnetix/memory.yaml` and, when you are
 
 ## Ignore rules
 
-`vulnetix ignore add` (alias `vulnetix suppress add`) records a rule. At least one of `--rule`, `--finding`, `--value` or `--file` is required.
+`vulnesis ignore add` (alias `vulnesis suppress add`) records a rule. At least one of `--rule`, `--finding`, `--value` or `--file` is required.
 
 ```bash
 # One rule in one file
-vulnetix ignore add --category secrets --rule VNX-SEC-001 --file docs/example.env \
+vulnesis ignore add --category secrets --rule VNX-SEC-001 --file docs/example.env \
   --type false_positive --reason "AWS documentation example key"
 
 # Every secrets finding in a file, for 30 days
-vulnetix ignore add --category secrets --file scripts/legacy-deploy.sh \
+vulnesis ignore add --category secrets --file scripts/legacy-deploy.sh \
   --type deferred --expires-in 30 --reason "rotation tracked in OPS-412"
 ```
 
@@ -80,7 +80,7 @@ vulnetix ignore add --category secrets --file scripts/legacy-deploy.sh \
 | `--expires-in` | Days until the rule stops applying. `0` (default) is never. |
 | `--path` | Repository to scope the rule to. Default `.`. |
 
-The rule is written to `.vulnetix/memory.yaml`. When you are authenticated it is also saved to your organisation with the repository (from the git remote) and the current branch, and every member's next scan of that repository loads it. `vulnetix ignore sync` pulls the organisation's rules into `memory.yaml`; `vulnetix ignore list` and `vulnetix ignore remove` manage them.
+The rule is written to `.vulnetix/memory.yaml`. When you are authenticated it is also saved to your organisation with the repository (from the git remote) and the current branch, and every member's next scan of that repository loads it. `vulnesis ignore sync` pulls the organisation's rules into `memory.yaml`; `vulnesis ignore list` and `vulnesis ignore remove` manage them.
 
 > [!CAREFUL] Line numbers do not narrow secrets rules
 > The scanner matches ignore rules without the finding's line, so `--line` and `--line-range` are not applied: a rule with `--file` and `--line` suppresses that rule (or every rule) in the whole file. Use a `nosec` comment to silence one line.

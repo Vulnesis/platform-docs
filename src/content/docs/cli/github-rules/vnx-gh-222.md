@@ -18,7 +18,7 @@ A long-lived secret has had more time to be copied, into logs, forks, laptops, a
 | Severity | Low |
 | Confidence | medium |
 | CWE | [CWE-324](https://cwe.mitre.org/data/definitions/324.html) |
-| Command | `vulnetix gha settings`, `vulnetix gha audit` |
+| Command | `vulnesis gha settings`, `vulnesis gha audit` |
 | Needs | secrets. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Rotate the credential at its issuer and update the secret; prefer OIDC federatio
 ## Run only this rule
 
 ```sh
-vulnetix gha settings --rule VNX-GH-222
+vulnesis gha settings --rule VNX-GH-222
 ```
 
 ## Scoring

@@ -16,7 +16,7 @@ Both paths refuse an exec in the kernel, before it runs, for programs that a blo
 ## Tetragon policy
 
 ```bash
-vulnetix-sensor tetragon-policy \
+vulnesis-sensor tetragon-policy \
   --feed https://vulnes.is/feeds/<org-uuid>/<sigma-feed-uuid> \
   > vulnetix-exec-block.yaml
 kubectl apply -f vulnetix-exec-block.yaml
@@ -49,7 +49,7 @@ Every other rule keeps running in the sensor as detection. If nothing can be ren
 ### What it renders
 
 ```yaml
-# Rendered by vulnetix-sensor tetragon-policy from rules: <rule-uuid>, <rule-uuid>
+# Rendered by vulnesis-sensor tetragon-policy from rules: <rule-uuid>, <rule-uuid>
 # Refuses a matching exec with EPERM in the kernel, in every sensor mode. Re-render after a
 # rule changes or is marked a false positive.
 apiVersion: cilium.io/v1alpha1
@@ -57,7 +57,7 @@ kind: TracingPolicy
 metadata:
   name: vulnetix-exec-block
   labels:
-    app.kubernetes.io/managed-by: vulnetix-sensor
+    app.kubernetes.io/managed-by: vulnesis-sensor
 spec:
   kprobes:
     - call: security_bprm_creds_for_exec
@@ -91,7 +91,7 @@ Sigma `Image` with no modifier becomes `Equal`, `|startswith` becomes `Prefix`, 
 The sensor can load its own BPF LSM program on `bprm_check_security` instead of using Tetragon:
 
 ```bash
-sudo vulnetix-sensor --mode guard --bpf-lsm \
+sudo vulnesis-sensor --mode guard --bpf-lsm \
   --feed https://vulnes.is/feeds/<org-uuid>/<sigma-feed-uuid>
 ```
 

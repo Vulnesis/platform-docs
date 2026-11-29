@@ -21,7 +21,7 @@ Your applications send only the Vulnesis API key. The provider key, such as your
 
 | Stored with | Holds | Scope | Change it with |
 |---|---|---|---|
-| `vulnetix ai-firewall key set`, or the Resolve Platform key field | One key | Every API key owner in the organisation | `key set` again, or `key remove` |
+| `vulnesis ai-firewall key set`, or the Resolve Platform key field | One key | Every API key owner in the organisation | `key set` again, or `key remove` |
 | The [secrets vault](https://www.vulnes.is/resolve/vault), including keys added from the Connect tab | One or more keys, each with an expiry and the API key owners who may use it | Per owner | The Vault page |
 
 Both are stored as one KMS-encrypted value per organisation and provider. A vault-managed key cannot be changed from the CLI or the old Resolve Platform field: `key set` and `key remove` answer `409 the <slug> key is managed in the secrets vault; change it at https://www.vulnes.is/resolve/vault`, so a CLI write cannot replace a multi-owner bundle with one key and drop its expiry.
@@ -31,8 +31,8 @@ Storing keys is available on every plan.
 ## Store or replace a key from the CLI
 
 ```bash
-vulnetix ai-firewall key set openai --from-env OPENAI_API_KEY
-op read "op://Engineering/OpenAI/credential" | vulnetix ai-firewall key set openai --stdin
+vulnesis ai-firewall key set openai --from-env OPENAI_API_KEY
+op read "op://Engineering/OpenAI/credential" | vulnesis ai-firewall key set openai --stdin
 ```
 
 | Source flag | Notes |
@@ -41,14 +41,14 @@ op read "op://Engineering/OpenAI/credential" | vulnetix ai-firewall key set open
 | `--stdin` | Reads the first line |
 | `--key <key>` | Warns: the key lands in shell history and the process list |
 
-The CLI trims the key and rejects an empty key, one over 4096 bytes, or one containing a control character, which would corrupt the upstream `Authorization` header. Setting a key again replaces it. Storing a key for a provider that is disabled in the catalog fails with `400 provider <slug> is disabled`. Kiro has no API key: use [`vulnetix ai-firewall kiro login`](/ai-firewall/cli/commands/#kiro-login).
+The CLI trims the key and rejects an empty key, one over 4096 bytes, or one containing a control character, which would corrupt the upstream `Authorization` header. Setting a key again replaces it. Storing a key for a provider that is disabled in the catalog fails with `400 provider <slug> is disabled`. Kiro has no API key: use [`vulnesis ai-firewall kiro login`](/ai-firewall/cli/commands/#kiro-login).
 
 In a policy file, `providers[].key.fromEnv` or `key.fromFile` does the same at `apply` time. See [Policy file reference](/ai-firewall/reference/policy-file/#specproviders).
 
 ## Remove a key
 
 ```bash
-vulnetix ai-firewall key remove openai
+vulnesis ai-firewall key remove openai
 ```
 
 The gateway reads the stored value on every request, so the next request through that provider fails:
@@ -56,7 +56,7 @@ The gateway reads the stored value on every request, so the next request through
 ```json
 {
   "error": {
-    "message": "no OpenAI API key configured for your organisation: add one with 'vulnetix ai-firewall key set openai' or at https://www.vulnes.is/vdb-ai-firewall#byok",
+    "message": "no OpenAI API key configured for your organisation: add one with 'vulnesis ai-firewall key set openai' or at https://www.vulnes.is/vdb-ai-firewall#byok",
     "type": "policy_violation",
     "code": "provider_key_missing"
   }
@@ -80,7 +80,7 @@ A vault entry for a provider can hold several keys. Each has an expiry (or none)
 |---|---|---|---|
 | `vault_key_expired` | `403` | The only key for this API key owner has expired | Extend or replace it on the Vault page |
 | `vault_no_grant` | `403` | No key in the entry covers this API key owner | Grant the owner, or add a key for them |
-| `vault_kiro_relogin` | `403` | The Kiro sign-in can no longer mint a token | Run `vulnetix ai-firewall kiro login` again |
+| `vault_kiro_relogin` | `403` | The Kiro sign-in can no longer mint a token | Run `vulnesis ai-firewall kiro login` again |
 
 A key added from the Connect tab is saved as a vault value that every API key owner may use; narrow it on the Vault page.
 

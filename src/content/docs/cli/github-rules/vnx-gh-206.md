@@ -18,7 +18,7 @@ An exemption is a standing path around review. Admin accounts and app installati
 | Severity | Medium |
 | Confidence | high |
 | CWE | [CWE-284](https://cwe.mitre.org/data/definitions/284.html), [CWE-863](https://cwe.mitre.org/data/definitions/863.html) |
-| Command | `vulnetix gha settings`, `vulnetix gha audit` |
+| Command | `vulnesis gha settings`, `vulnesis gha audit` |
 | Needs | repo, branches. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Enforce protection for administrators and limit ruleset bypass to a named break-
 ## Run only this rule
 
 ```sh
-vulnetix gha settings --rule VNX-GH-206
+vulnesis gha settings --rule VNX-GH-206
 ```
 
 ## Scoring

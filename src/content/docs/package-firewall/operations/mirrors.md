@@ -59,17 +59,17 @@ New organizations get one or more default mirrors per ecosystem. An organization
 
 ```bash
 # Add a mirror; priority defaults to max(priority)+1 for the ecosystem
-vulnetix config set package-firewall npm https://npm.internal.example.com
+vulnesis config set package-firewall npm https://npm.internal.example.com
 
 # Add or move a mirror to a set priority (lower is tried first)
-vulnetix config set package-firewall npm https://npm.internal.example.com --priority 0
+vulnesis config set package-firewall npm https://npm.internal.example.com --priority 0
 
 # Turn a mirror off or on, matched by ecosystem and URL
-vulnetix config set package-firewall npm https://registry.npmjs.org --disable
-vulnetix config set package-firewall npm https://registry.npmjs.org --enable
+vulnesis config set package-firewall npm https://registry.npmjs.org --disable
+vulnesis config set package-firewall npm https://registry.npmjs.org --enable
 
 # List every mirror with the policy
-vulnetix config get package-firewall
+vulnesis config get package-firewall
 ```
 
 Deleting a mirror is done in the Resolve Platform's **Mirrors** tab.

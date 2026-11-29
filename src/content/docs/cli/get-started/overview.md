@@ -1,30 +1,30 @@
 ---
 title: Vulnesis CLI
 nav: Overview
-description: The vulnetix binary runs every Vulnesis scanner, signs in to your organisation, publishes results from CI, and is the entry point for most Vulnesis products.
+description: The vulnesis binary runs every Vulnesis scanner, signs in to your organisation, publishes results from CI, and is the entry point for most Vulnesis products.
 order: 1
 sources: [cli/cmd/root.go, cli/cmd/exit_codes.go, cli/pkg/auth/credentials.go, cli/cmd/config_documents.go]
 checked: [cli@24498404a]
 updated: 04 Nov 2026
 ---
 
-The Vulnesis CLI is for developers and CI pipelines that need to scan code, dependencies and infrastructure where the code lives, and gate a build on the result. It is the way in to most Vulnesis products: the scanners, SBOMs, VEX, signing and the firewalls all start from a `vulnetix` command. Read this segment for what every command shares, and the product's own segment for one scanner's behaviour.
+The Vulnesis CLI is for developers and CI pipelines that need to scan code, dependencies and infrastructure where the code lives, and gate a build on the result. It is the way in to most Vulnesis products: the scanners, SBOMs, VEX, signing and the firewalls all start from a `vulnesis` command. Read this segment for what every command shares, and the product's own segment for one scanner's behaviour.
 
-`vulnetix` is one Go binary for Linux, macOS and Windows. It parses your manifests and source locally, asks the Vulnesis VDB about the packages it found, writes its results under `.vulnetix/` in the project, and, when you are signed in, publishes those results to your organisation. Files are not uploaded. What is published is the SBOM and the SARIF, and a SARIF result carries a few lines of source around each finding (`--snippet-context`, `0` turns it off).
+`vulnesis` is one Go binary for Linux, macOS and Windows. It parses your manifests and source locally, asks the Vulnesis VDB about the packages it found, writes its results under `.vulnetix/` in the project, and, when you are signed in, publishes those results to your organisation. Files are not uploaded. What is published is the SBOM and the SARIF, and a SARIF result carries a few lines of source around each finding (`--snippet-context`, `0` turns it off).
 
 These pages cover what every command shares: installing it, signing in, running it in CI, the orchestrating `scan` command, `report`, `analyze`, the GitHub posture commands, and the global flags, environment variables and exit codes. Each scanner and product has its own segment, linked from the map below.
 
 ```sh
 curl -fsSL https://cli.vulnes.is/install.sh | sh
-vulnetix auth login
-vulnetix scan
+vulnesis auth login
+vulnesis scan
 ```
 
 Without signing in, VDB lookups use the shared community credential at community rate limits, and nothing is stored in Vulnetix. See [Credential methods](/cli/authentication/methods/#community-fallback).
 
 ## Product map
 
-Every top-level command in `vulnetix --help`, and the docs segment that owns it.
+Every top-level command in `vulnesis --help`, and the docs segment that owns it.
 
 | Command | What it does | Documented in |
 |---|---|---|
@@ -54,7 +54,7 @@ Every top-level command in `vulnetix --help`, and the docs segment that owns it.
 | `lsp` | Runs the Vulnesis language server over stdio | [VS Code](/vscode/) |
 | `malscan` | Scans installed dependency directories for malware | [Malware](/malware/) |
 | `package-firewall` | Configures package managers to use the Vulnesis Package Firewall | [Package Firewall](/package-firewall/) |
-| `pix` | Installs the Strix plugin's skills (`vulnetix pix install`, with `--agent` and `--skill`) | [Strix](/strix/) |
+| `pix` | Installs the Strix plugin's skills (`vulnesis pix install`, with `--agent` and `--skill`) | [Strix](/strix/) |
 | `report` | Renders the stored results of the last scan without rescanning | [CLI: report](/cli/commands/replay/) |
 | `sast` | Runs only static analysis | [SAST](/sast/) |
 | `sca` | Runs only dependency (software composition) analysis | [SCA](/sca/) |
@@ -70,7 +70,7 @@ Every top-level command in `vulnetix --help`, and the docs segment that owns it.
 | `version` | Prints the version, commit and build details | [CLI: utilities](/cli/commands/utilities/) |
 | `vex` | Reads, validates and applies VEX statements | [VEX](/vex/) |
 
-`vulnetix` with no command runs an authentication health check over every credential source. See [Utilities](/cli/commands/utilities/#vulnetix-with-no-command).
+`vulnesis` with no command runs an authentication health check over every credential source. See [Utilities](/cli/commands/utilities/#vulnesis-with-no-command).
 
 ## Find the page for your task
 
@@ -94,6 +94,6 @@ The per-command actions are listed on [GitHub Actions](/cli/ci-cd/github-actions
 
 ## Platform IaC
 
-The CLI is where config-as-code runs from. `vulnetix config validate`, `config kinds` and `config schema` check `apiVersion: vulnetix.com/v1` documents offline against the schemas built into the CLI, which are a release of [Vulnesis/config-schemas](https://github.com/Vulnesis/config-schemas). `config plan`, `apply` and `export` send documents to the config engine; `config set|get` are the imperative forms. `ai-firewall apply|export` and the policy form of `config set package-firewall` became aliases of the engine in CLI v4.0.0, as `config set quality-gate|eol-policy` already were. A file is a Platform IaC document if its `apiVersion` is `vulnetix.com/v1` and its `kind` is one `vulnetix config kinds` lists. The CLI reads `.vulnetix/config` and three well-known files: `.vulnetix/ai-firewall.yaml`, `.vulnetix/license-policy.yaml` and `.vulnetix/license-exceptions.yaml`.
+The CLI is where config-as-code runs from. `vulnesis config validate`, `config kinds` and `config schema` check `apiVersion: vulnetix.com/v1` documents offline against the schemas built into the CLI, which are a release of [Vulnesis/config-schemas](https://github.com/Vulnesis/config-schemas). `config plan`, `apply` and `export` send documents to the config engine; `config set|get` are the imperative forms. `ai-firewall apply|export` and the policy form of `config set package-firewall` became aliases of the engine in CLI v4.0.0, as `config set quality-gate|eol-policy` already were. A file is a Platform IaC document if its `apiVersion` is `vulnetix.com/v1` and its `kind` is one `vulnesis config kinds` lists. The CLI reads `.vulnetix/config` and three well-known files: `.vulnetix/ai-firewall.yaml`, `.vulnetix/license-policy.yaml` and `.vulnetix/license-exceptions.yaml`.
 
-The CLI embeds one release of the schemas, so `vulnetix config kinds` lists the kinds your binary knows. It refuses a kind added in a later release as unknown before it sends anything. The [kind catalogue](/platform-iac/kinds/catalogue/) and each kind's page say from which CLI release a kind is known. The CLI evaluates no CEL expression; see [CEL rule expressions](/platform-iac/reference/cel/). The CLI's own settings (credentials, output and gate flags) are flags and environment variables, not documents. See [Platform IaC](/platform-iac/).
+The CLI embeds one release of the schemas, so `vulnesis config kinds` lists the kinds your binary knows. It refuses a kind added in a later release as unknown before it sends anything. The [kind catalogue](/platform-iac/kinds/catalogue/) and each kind's page say from which CLI release a kind is known. The CLI evaluates no CEL expression; see [CEL rule expressions](/platform-iac/reference/cel/). The CLI's own settings (credentials, output and gate flags) are flags and environment variables, not documents. See [Platform IaC](/platform-iac/).

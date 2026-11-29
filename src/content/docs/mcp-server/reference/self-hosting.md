@@ -62,7 +62,7 @@ Set with `wrangler secret put <NAME>`.
 
 | Name | Needed for | When missing |
 |---|---|---|
-| `MCP_AEAD_KEY` | `vulnetix_auth_start` and `vulnetix_auth_poll`. Must be at least 32 characters. | Both tools return an error result telling the user to run `vulnetix auth login` |
+| `MCP_AEAD_KEY` | `vulnetix_auth_start` and `vulnetix_auth_poll`. Must be at least 32 characters. | Both tools return an error result telling the user to run `vulnesis auth login` |
 | `CF_AIG_TOKEN` | AI analysis through Cloudflare AI Gateway, sent as `cf-aig-authorization` | AI tools return data with `analysisSkipped`, code `unconfigured` |
 | `MCP_STATE_KEY` | Declared for request-state signing | Not read by any code today |
 

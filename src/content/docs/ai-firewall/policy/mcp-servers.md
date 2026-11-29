@@ -41,7 +41,7 @@ An MCP server reaches the gateway in one of two shapes, and a rule written for o
 ```
 
 ```bash
-vulnetix ai-firewall policy guardrail no-remote-mcp \
+vulnesis ai-firewall policy guardrail no-remote-mcp \
   --rule-type mcp_deny --action strip --pattern '*' --priority 102
 ```
 
@@ -64,7 +64,7 @@ Govern a local server with a tool rule on the client's naming convention:
 | Cursor | `mcp_<server>_<tool>` |
 
 ```bash
-vulnetix ai-firewall policy guardrail no-local-jira \
+vulnesis ai-firewall policy guardrail no-local-jira \
   --rule-type tool_deny --action strip --pattern 'mcp__jira__*' --priority 100
 ```
 
@@ -79,7 +79,7 @@ A developer adds an MCP server to a local config, with a long-lived token for th
 ## Allowlisting approved servers
 
 ```bash
-vulnetix ai-firewall policy guardrail approved-remote-mcp \
+vulnesis ai-firewall policy guardrail approved-remote-mcp \
   --rule-type mcp_allow --action strip --pattern jira --priority 100
 ```
 

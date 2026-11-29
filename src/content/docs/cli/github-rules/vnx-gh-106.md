@@ -18,7 +18,7 @@ Image tags are mutable. The image that runs with the job's token and workspace c
 | Severity | Low |
 | Confidence | high |
 | CWE | [CWE-829](https://cwe.mitre.org/data/definitions/829.html), [CWE-494](https://cwe.mitre.org/data/definitions/494.html) |
-| Command | `vulnetix gha actions`, `vulnetix gha audit` |
+| Command | `vulnesis gha actions`, `vulnesis gha audit` |
 
 ## Remediation
 
@@ -27,7 +27,7 @@ Reference images by digest (image@sha256:...), and let an update bot refresh it.
 ## Run only this rule
 
 ```sh
-vulnetix gha actions --rule VNX-GH-106
+vulnesis gha actions --rule VNX-GH-106
 ```
 
 ## Scoring

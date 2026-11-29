@@ -65,7 +65,7 @@ On a host with many users, each extension host has its own storage and would dow
 
 ```jsonc
 // Machine settings (on code-server: ~/.local/share/code-server/Machine/settings.json)
-{ "vulnetix.cli.path": "/usr/local/bin/vulnetix" }
+{ "vulnetix.cli.path": "/usr/local/bin/vulnesis" }
 ```
 
 Cap server memory per user with `vulnetix.lsp.memoryLimitMb` (128 to 16384, default 2048).

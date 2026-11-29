@@ -44,7 +44,7 @@ Requests through it fail. It is fail-closed: a gateway that cannot verify the ke
 
 ## Can a developer bypass it?
 
-Only by sending traffic somewhere else, which needs a provider key. Store provider keys only in the gateway, and use `vulnetix ai-firewall status` on machines to find clients pointing elsewhere. See [Threat model](/ai-firewall/security/threat-model/).
+Only by sending traffic somewhere else, which needs a provider key. Store provider keys only in the gateway, and use `vulnesis ai-firewall status` on machines to find clients pointing elsewhere. See [Threat model](/ai-firewall/security/threat-model/).
 
 ## Are there rate limits or spend caps?
 

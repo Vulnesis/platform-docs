@@ -18,7 +18,7 @@ The organisation default sets the ceiling for every repository that does not ove
 | Severity | Medium |
 | Confidence | high |
 | CWE | [CWE-250](https://cwe.mitre.org/data/definitions/250.html), [CWE-276](https://cwe.mitre.org/data/definitions/276.html) |
-| Command | `vulnetix gha org`, `vulnetix gha audit` |
+| Command | `vulnesis gha org`, `vulnesis gha audit` |
 | Needs | org. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Set the organisation's default workflow permissions to read.
 ## Run only this rule
 
 ```sh
-vulnetix gha org --rule VNX-GH-305
+vulnesis gha org --rule VNX-GH-305
 ```
 
 ## Scoring

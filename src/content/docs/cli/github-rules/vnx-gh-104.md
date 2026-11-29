@@ -18,7 +18,7 @@ An archived action gets no security fixes. A deleted repository, or an owner tha
 | Severity | High |
 | Confidence | high |
 | CWE | [CWE-1104](https://cwe.mitre.org/data/definitions/1104.html), [CWE-494](https://cwe.mitre.org/data/definitions/494.html) |
-| Command | `vulnetix gha actions`, `vulnetix gha audit` |
+| Command | `vulnesis gha actions`, `vulnesis gha audit` |
 | Needs | action refs. Without them the rule is reported as not evaluated, never as passed. |
 | Mappings | T1195.001 |
 
@@ -29,7 +29,7 @@ Replace the action with a maintained alternative, or vendor it into this reposit
 ## Run only this rule
 
 ```sh
-vulnetix gha actions --rule VNX-GH-104
+vulnesis gha actions --rule VNX-GH-104
 ```
 
 ## Scoring

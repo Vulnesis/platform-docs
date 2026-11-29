@@ -14,10 +14,10 @@ A report can only map evidence that exists. Each framework draws on different so
 
 | Evidence | Produced by |
 |---|---|
-| Findings, scanner runs, SBOMs | [`vulnetix scan`](/cli/), [`vulnetix sca`](/sca/), SAST, secrets, IaC and container scans |
+| Findings, scanner runs, SBOMs | [`vulnesis scan`](/cli/), [`vulnesis sca`](/sca/), SAST, secrets, IaC and container scans |
 | Triage decisions, VEX | [Vulnerability management](/vulnerability-management/) |
-| AI inventory (AI-BOM) | `vulnetix aibom` |
-| Crypto inventory (CBOM) | `vulnetix cbom` |
+| AI inventory (AI-BOM) | `vulnesis aibom` |
+| Crypto inventory (CBOM) | `vulnesis cbom` |
 | Quality gate, package firewall, EOL policy | [Quality gates](/quality-gates/), [Package firewall](/package-firewall/) |
 | Threat models | The Resolve Platform's threat-model page |
 

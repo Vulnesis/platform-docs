@@ -1,5 +1,5 @@
 ---
-title: vulnetix cbom
+title: vulnesis cbom
 description: Find cryptographic algorithms, certificates and crypto libraries in a project and write a CycloneDX cryptography BOM with post-quantum posture and a CI gate.
 order: 1
 sources: [cli/cmd/cbom.go, cli/internal/cbom/catalog/algorithms.json, cli/internal/cbom/catalog/libraries.json, cli/cmd/scan.go, cli/cmd/suppress.go]
@@ -7,10 +7,10 @@ checked: [cli@4c8c3b71c]
 updated: 02 Nov 2026
 ---
 
-`vulnetix cbom` finds the cryptography a project uses, in source code and configuration, and writes a Cryptography Bill of Materials in CycloneDX. Each algorithm is classified for post-quantum posture and carries a per-country approval matrix.
+`vulnesis cbom` finds the cryptography a project uses, in source code and configuration, and writes a Cryptography Bill of Materials in CycloneDX. Each algorithm is classified for post-quantum posture and carries a per-country approval matrix.
 
 ```bash
-vulnetix cbom [path] [flags]
+vulnesis cbom [path] [flags]
 ```
 
 ## Detection passes
@@ -73,12 +73,12 @@ The identity, deployment and signing flags arrived in CLI v4.15.0 and work as th
 ## Examples
 
 ```bash
-vulnetix cbom                                   # summary; writes .vulnetix/cbom.cdx.json
-vulnetix cbom ./service -o json                 # raw detections as JSON
-vulnetix cbom -o cyclonedx-json                 # CycloneDX to stdout, still saved to the file
-vulnetix cbom --no-certs --no-deps              # source and configuration only
-vulnetix cbom --fail-on quantum-vulnerable      # CI gate
-vulnetix cbom --catalog ./extra-algos.json      # extend the built-in catalog
+vulnesis cbom                                   # summary; writes .vulnetix/cbom.cdx.json
+vulnesis cbom ./service -o json                 # raw detections as JSON
+vulnesis cbom -o cyclonedx-json                 # CycloneDX to stdout, still saved to the file
+vulnesis cbom --no-certs --no-deps              # source and configuration only
+vulnesis cbom --fail-on quantum-vulnerable      # CI gate
+vulnesis cbom --catalog ./extra-algos.json      # extend the built-in catalog
 ```
 
 ## Output document
@@ -98,16 +98,16 @@ Detected assets are tracked in `.vulnetix/memory.yaml`. An asset that is missing
 ## Ignoring an asset
 
 ```bash
-vulnetix ignore add --category crypto --value SHA-1 --type risk_accepted --reason "legacy checksum only, not a signature"
+vulnesis ignore add --category crypto --value SHA-1 --type risk_accepted --reason "legacy checksum only, not a signature"
 ```
 
 `--value` is the algorithm SPDX id or certificate subject. See [Ignore rules](/vex/suppression/ignore-rules/).
 
 ## Inside a scan
 
-`vulnetix scan` runs the same catalog and pipeline as one of its passes. Turn it off with `vulnetix scan --no-cbom`.
+`vulnesis scan` runs the same catalog and pipeline as one of its passes. Turn it off with `vulnesis scan --no-cbom`.
 
-| | `vulnetix cbom` | the pass inside `vulnetix scan` |
+| | `vulnesis cbom` | the pass inside `vulnesis scan` |
 |---|---|---|
 | Passes | chosen with `--no-source`, `--no-config`, `--no-certs`, `--no-deps` | all four |
 | CycloneDX file written | yes | no |

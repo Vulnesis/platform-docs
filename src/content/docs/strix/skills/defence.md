@@ -17,7 +17,7 @@ Detection content for a CVE when a patch is not available or not deployed yet.
 | | |
 |---|---|
 | Arguments | `<vuln-id>` |
-| Runs | `vulnetix vdb snort-rules`, `vulnetix vdb traffic-filters`, `vulnetix vdb yara-rules`, `vulnetix vdb nuclei` |
+| Runs | `vulnesis vdb snort-rules`, `vulnesis vdb traffic-filters`, `vulnesis vdb yara-rules`, `vulnesis vdb nuclei` |
 | Grants | `Write` |
 | Writes | `.vulnetix/detection/<VULN_ID>/`: `snort.rules`, `suricata.rules`, `vuln.yar`, `nuclei-<id>.yaml` |
 
@@ -32,7 +32,7 @@ A runnable command that shows whether a vulnerability path still responds, again
 | | |
 |---|---|
 | Arguments | `<vuln-id> [--target URL]` |
-| Runs | `vulnetix vdb exploits`, `vulnetix vdb ai-assisted-exploits get`, `vulnetix vdb nuclei get --format yaml` |
+| Runs | `vulnesis vdb exploits`, `vulnesis vdb ai-assisted-exploits get`, `vulnesis vdb nuclei get --format yaml` |
 | Grants | `Bash(nuclei:*)` |
 | Writes | `.vulnetix/exploit-test/<VULN_ID>.yaml` (Nuclei template) or `.py` (demo script) |
 

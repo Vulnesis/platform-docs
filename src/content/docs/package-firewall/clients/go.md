@@ -20,7 +20,7 @@ updated: 04 Nov 2026
 ## Automatic setup
 
 ```bash
-vulnetix package-firewall go
+vulnesis package-firewall go
 ```
 
 | Writes | Content |
@@ -49,7 +49,7 @@ The `|` separator matters. After a comma, `go` moves to the next proxy only on H
 > When the firewall refuses a module by policy, `go` fetches it from `proxy.golang.org` instead, so the default setup records the decision but does not enforce it. To make a refusal stop the build, write the firewall alone:
 >
 > ```bash
-> vulnetix package-firewall go --fail-closed
+> vulnesis package-firewall go --fail-closed
 > ```
 >
 > This writes `GOPROXY="https://packages.vulnes.is"`. Without the add-on every module fetch then fails with HTTP 402.
@@ -90,4 +90,4 @@ Because the list is not filtered, `go get example.com/mod@latest` fails with the
 
 - Private modules that must not go through the proxy: set `GOPRIVATE` (or `GONOPROXY` and `GONOSUMDB`) to their path patterns.
 - The checksum database (`sum.golang.org`) is not proxied. Go still verifies module hashes against it.
-- Remove the setup with `vulnetix package-firewall uninstall go`.
+- Remove the setup with `vulnesis package-firewall uninstall go`.

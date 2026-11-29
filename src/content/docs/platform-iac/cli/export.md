@@ -1,5 +1,5 @@
 ---
-title: "vulnetix config export"
+title: "vulnesis config export"
 nav: Export
 description: Write the organisation's live configuration, or a draft of local documents, as YAML, Terraform HCL or a bash script, with flags, filters, formats and secrets.
 order: 4
@@ -8,10 +8,10 @@ checked: [cli@d01f1dbe3, vdb-site@b424ae4]
 updated: 02 Nov 2026
 ---
 
-`vulnetix config export` asks the config engine to render configuration as code. Added in CLI v3.155.0.
+`vulnesis config export` asks the config engine to render configuration as code. Added in CLI v3.155.0.
 
 ```sh
-vulnetix config export [--kind <Kind>] [--name <name>] [--manager <manager>] [--format yaml|hcl|sh] [-o <file>] [-f <file|dir>]...
+vulnesis config export [--kind <Kind>] [--name <name>] [--manager <manager>] [--format yaml|hcl|sh] [-o <file>] [-f <file|dir>]...
 ```
 
 | Flag | Type | Default | Meaning |
@@ -34,7 +34,7 @@ Without `-f`, the CLI sends `GET /api/site/v1/config/export?format=&kind=&name=&
 With `-f`, the documents are validated offline and sent with `POST /api/site/v1/config/export?format=`. The engine renders them instead of the stored state. Use it to turn YAML into HCL or a script without applying anything:
 
 ```sh
-vulnetix config export -f .vulnetix/config --format hcl -o vulnetix.tf
+vulnesis config export -f .vulnetix/config --format hcl -o vulnetix.tf
 ```
 
 `valueFrom` references in a draft are sent as references, not resolved, so no secret is read. Invalid documents fail with HTTP 422 and the problems.
@@ -45,7 +45,7 @@ vulnetix config export -f .vulnetix/config --format hcl -o vulnetix.tf
 |---|---|
 | `yaml` | `vulnetix.com/v1` documents for `.vulnetix/config/`. |
 | `hcl` | `vulnetix_*` Terraform resources with `import {}` blocks for objects that exist, so adopting them shows no changes in the first `terraform plan`. |
-| `sh` | A bash script that runs `vulnetix config apply -f -` with the YAML inline in a heredoc. |
+| `sh` | A bash script that runs `vulnesis config apply -f -` with the YAML inline in a heredoc. |
 
 All three are rendered by the engine, the same endpoint the Resolve Platform's Download as code uses, so the CLI and the Resolve Platform never differ.
 
@@ -64,8 +64,8 @@ Secrets are never exported. Each secret field comes back as a `valueFrom.env` pl
 ## Examples
 
 ```sh
-vulnetix config export > .vulnetix/config/all.yaml
-vulnetix config export --kind QualityGate --format hcl -o quality-gate.tf
-vulnetix config export --manager gitops:acme/platform-config
-vulnetix config export -f .vulnetix/config --format sh
+vulnesis config export > .vulnetix/config/all.yaml
+vulnesis config export --kind QualityGate --format hcl -o quality-gate.tf
+vulnesis config export --manager gitops:acme/platform-config
+vulnesis config export -f .vulnetix/config --format sh
 ```

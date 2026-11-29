@@ -1,6 +1,6 @@
 ---
 title: scan
-description: vulnetix scan runs every scanner in one pass over a directory, prints one verdict, writes one SBOM and applies one set of gates, with every flag and output.
+description: vulnesis scan runs every scanner in one pass over a directory, prints one verdict, writes one SBOM and applies one set of gates, with every flag and output.
 order: 1
 sources: [cli/cmd/scan.go, cli/cmd/scan_report.go, cli/cmd/scan_help.go, cli/internal/scanopts/surface.go, cli/internal/scanopts/failon.go, cli/internal/scanopts/deployment.go, cli/internal/scanopts/authorship.go, cli/internal/report/options.go, cli/cmd/quality_gate_enforce.go, cli/cmd/scan_jail.go]
 checked: [cli@v4.4.0, vdb-api@6df53b3]
@@ -8,7 +8,7 @@ updated: 03 Nov 2026
 ---
 
 ```sh
-vulnetix scan [flags]
+vulnesis scan [flags]
 ```
 
 `sast` takes `--language` and `--not-language`, and `sca` takes `--package-manager` and `--not-package-manager`, to scan one part of a repository. See [Granular actions](/cli/ci-cd/granular-actions/).
@@ -16,7 +16,7 @@ vulnetix scan [flags]
 `scan` walks a directory, parses manifests, lockfiles, CI files and shell install commands on your machine, asks the VDB about each package version, and runs the rule-based passes over the source. It owns none of the analyses: each pass is the same code its own command runs, so `scan --only licenses --allow MIT` and `license --allow MIT` reach the same verdict. What `scan` adds is one result, one SBOM and one gate decision across all of them.
 
 > [!CAREFUL] scan takes no positional path
-> `vulnetix scan ./service` ignores `./service` and scans the current directory. Use `--path ./service`. (`report` and `analyze` do accept a positional path.)
+> `vulnesis scan ./service` ignores `./service` and scans the current directory. Use `--path ./service`. (`report` and `analyze` do accept a positional path.)
 
 ## Passes
 
@@ -43,12 +43,12 @@ vulnetix scan [flags]
 The first line is the verdict, the groups say what to do, and the tail lists the files written:
 
 ```text
-vulnetix scan: FINDINGS  5 advisories, 1 package, 1 need action
+vulnesis scan: FINDINGS  5 advisories, 1 package, 1 need action
 
 NEEDS ACTION
   CRITICAL  lodash 4.17.20 -> 4.18.0   CVE-2021-23337 +4   KEV weaponized SSVC-act   ./package-lock.json
 
-vulnetix scan: CLEAN  no sast findings
+vulnesis scan: CLEAN  no sast findings
   [OK] BOM:      .vulnetix/sbom.cdx.json
   [OK] Memory:   .vulnetix/memory.yaml
 ```
@@ -66,7 +66,7 @@ The unit is the package: the arrow is the version that clears its advisories, ta
 
 Every finding also has a version verdict: `affected`, `unverified`, `likely not affected` or `not affected`. Only the first two count toward `--fail-on` unless `--strict` is set. Nothing is dropped from the SBOM, SARIF or `-o json-cyclonedx`: ruled-out findings stay there with their verdict. How the version check works is on [SCA](/sca/).
 
-For a finding with no fix, `scan` looks up the block rules and detections built for it, in one request with a 20-second limit, and prints `block` and `detect` lines and a `vulnetix defend <id>` command. `--hide defences` skips the lookup. See [Virtual patching](/virtual-patching/).
+For a finding with no fix, `scan` looks up the block rules and detections built for it, in one request with a 20-second limit, and prints `block` and `detect` lines and a `vulnesis defend <id>` command. `--hide defences` skips the lookup. See [Virtual patching](/virtual-patching/).
 
 ## What to show
 
@@ -92,9 +92,9 @@ Under GitHub Actions the plain view is followed by workflow-command annotations 
 ### Explaining one finding
 
 ```sh
-vulnetix scan --explain CVE-2021-23337
-vulnetix scan --explain lodash@4.17.20
-vulnetix iac --rule Vulnesis/opa-cigna-tf --explain CIGNA-TF-AWS-RDS-02
+vulnesis scan --explain CVE-2021-23337
+vulnesis scan --explain lodash@4.17.20
+vulnesis iac --rule Vulnesis/opa-cigna-tf --explain CIGNA-TF-AWS-RDS-02
 ```
 
 `--explain` runs only what the query needs: a package query sends only that package to the VDB and runs no rules; an advisory id looks up the packages it affects (from the last `.vulnetix/sbom.cdx.json`, else the VDB); a rule id runs that rule alone; a file path runs the rules and skips the dependency lookup. It writes no memory, SBOM, SARIF or VEX, uploads nothing, fails no gate, and exits `1` only when nothing matches. The `NEXT` commands it prints name the owning scanner and repeat your `--path`, `--exclude`, `--rule`, `--rule-registry` and `--vex-file` flags.
@@ -104,10 +104,10 @@ vulnetix iac --rule Vulnesis/opa-cigna-tf --explain CIGNA-TF-AWS-RDS-02
 Without a gate, `scan` exits `0` whatever it finds.
 
 ```sh
-vulnetix scan --fail-on high
-vulnetix scan --fail-on kev,malware,unprotected
-vulnetix scan --fail-on malware,unpinned,lag=1,cooldown=3d,high
-vulnetix scan --fail-on high --strict
+vulnesis scan --fail-on high
+vulnesis scan --fail-on kev,malware,unprotected
+vulnesis scan --fail-on malware,unpinned,lag=1,cooldown=3d,high
+vulnesis scan --fail-on high --strict
 ```
 
 | `--fail-on` rule | Exits 1 when |
@@ -155,7 +155,7 @@ They still work and are hidden from `--help`. On a terminal outside CI the first
 | `--results-only` | `-q` |
 | `--evaluate-sca`, `--evaluate-sast`, `--evaluate-secrets`, `--evaluate-licenses`, `--evaluate-iac`, `--enable-containers` | `--only <kind>` |
 | `--no-sca`, `--no-sast`, `--no-secrets`, `--no-licenses`, `--no-iac`, `--no-containers` | `--skip <kind>` |
-| `--from-memory`, with `--fresh-exploits`, `--fresh-advisories`, `--fresh-vulns` | [`vulnetix report`](/cli/commands/replay/) |
+| `--from-memory`, with `--fresh-exploits`, `--fresh-advisories`, `--fresh-vulns` | [`vulnesis report`](/cli/commands/replay/) |
 | `-f`, `--format` | `-o`, `--output` |
 | `--concurrency` | Never had an effect; set `VULNESIS_SCA_CONCURRENCY` |
 
@@ -184,8 +184,8 @@ They still work and are hidden from `--help`. On a terminal outside CI the first
 | `--disable-memory` | Do not read or write `.vulnetix/memory.yaml` |
 
 ```sh
-vulnetix scan -o dist/sbom.cdx.json -o dist/results.sarif
-vulnetix scan -o json-cyclonedx > sbom.cdx.json
+vulnesis scan -o dist/sbom.cdx.json -o dist/results.sarif
+vulnesis scan -o json-cyclonedx > sbom.cdx.json
 ```
 
 Whatever `-o` says, `scan` writes under `<path>/.vulnetix/`:

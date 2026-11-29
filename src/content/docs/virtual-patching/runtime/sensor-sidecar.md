@@ -1,6 +1,6 @@
 ---
 title: Sensor as a sidecar
-description: Run vulnetix-sensor in the same Kubernetes pod or ECS task as your app, in front of its port and as its egress proxy.
+description: Run vulnesis-sensor in the same Kubernetes pod or ECS task as your app, in front of its port and as its egress proxy.
 order: 2
 nav: Sidecar (EKS, ECS)
 sources: [cli/deploy/sensor/kubernetes-sidecar.yaml, cli/deploy/sensor/ecs-sidecar.json, cli/deploy/sensor/Dockerfile, cli/cmd/vulnetix-sensor/main.go]
@@ -11,22 +11,22 @@ updated: 02 Nov 2026
 The sensor listens on the port your load balancer or Service targets, inspects each request against the feed's `MODSECURITY` and `REGEX_L7` rules, and forwards to the app on localhost. The app sends its outbound calls through the sensor's egress proxy, which checks them against the feed's `STIX` and `OPENIOC` indicators.
 
 ```text
-client -> :8080 vulnetix-sensor -> 127.0.0.1:8081 app
-app -> HTTPS_PROXY 127.0.0.1:3128 vulnetix-sensor -> internet
+client -> :8080 vulnesis-sensor -> 127.0.0.1:8081 app
+app -> HTTPS_PROXY 127.0.0.1:3128 vulnesis-sensor -> internet
 ```
 
 Build and push the image first: no image is published.
 
 ```bash
 git clone https://github.com/Vulnesis/cli && cd cli
-docker build -f deploy/sensor/Dockerfile --build-arg VERSION=v3.154.0 -t <registry>/vulnetix-sensor:v3.154.0 .
-docker push <registry>/vulnetix-sensor:v3.154.0
+docker build -f deploy/sensor/Dockerfile --build-arg VERSION=v0.0.1 -t <registry>/vulnesis-sensor:v0.0.1 .
+docker push <registry>/vulnesis-sensor:v0.0.1
 ```
 
 ## Kubernetes (EKS or any cluster)
 
 ```bash
-kubectl create secret generic vulnetix-sensor \
+kubectl create secret generic vulnesis-sensor \
   --from-literal=VULNESIS_ORG_ID=<org-uuid> \
   --from-literal=VULNESIS_API_KEY=<hmac>
 ```
@@ -44,8 +44,8 @@ spec:
       labels: { app: web }
     spec:
       containers:
-        - name: vulnetix-sensor
-          image: <registry>/vulnetix-sensor:v3.154.0
+        - name: vulnesis-sensor
+          image: <registry>/vulnesis-sensor:v0.0.1
           args:
             - --mode=guard
             - --listen=:8080
@@ -55,7 +55,7 @@ spec:
             - --feed=https://vulnes.is/feeds/<org-uuid>/<feed-uuid>
             - --state-dir=/state
           envFrom:
-            - secretRef: { name: vulnetix-sensor }
+            - secretRef: { name: vulnesis-sensor }
           ports:
             - { name: http, containerPort: 8080 }
           readinessProbe:
@@ -102,8 +102,8 @@ Container definitions for the task. The load balancer target group points at the
 {
   "containerDefinitions": [
     {
-      "name": "vulnetix-sensor",
-      "image": "<registry>/vulnetix-sensor:v3.154.0",
+      "name": "vulnesis-sensor",
+      "image": "<registry>/vulnesis-sensor:v0.0.1",
       "essential": true,
       "portMappings": [{ "containerPort": 8080, "protocol": "tcp" }],
       "command": [
@@ -113,7 +113,7 @@ Container definitions for the task. The load balancer target group points at the
         "--health-path", "/healthz",
         "--egress-listen", "127.0.0.1:3128",
         "--feed", "https://vulnes.is/feeds/<org-uuid>/<feed-uuid>",
-        "--state-dir", "/tmp/vulnetix-sensor"
+        "--state-dir", "/tmp/vulnesis-sensor"
       ],
       "secrets": [
         { "name": "VULNESIS_ORG_ID", "valueFrom": "arn:aws:secretsmanager:<region>:<account>:secret:vulnetix/sensor:orgId::" },
@@ -124,7 +124,7 @@ Container definitions for the task. The load balancer target group points at the
       "memoryReservation": 64,
       "logConfiguration": {
         "logDriver": "awslogs",
-        "options": { "awslogs-group": "/ecs/vulnetix-sensor", "awslogs-region": "<region>", "awslogs-stream-prefix": "sensor" }
+        "options": { "awslogs-group": "/ecs/vulnesis-sensor", "awslogs-region": "<region>", "awslogs-stream-prefix": "sensor" }
       }
     },
     {
@@ -137,7 +137,7 @@ Container definitions for the task. The load balancer target group points at the
         { "name": "HTTP_PROXY", "value": "http://127.0.0.1:3128" },
         { "name": "NO_PROXY", "value": "169.254.169.254,169.254.170.2,localhost,127.0.0.1" }
       ],
-      "dependsOn": [{ "containerName": "vulnetix-sensor", "condition": "START" }]
+      "dependsOn": [{ "containerName": "vulnesis-sensor", "condition": "START" }]
     }
   ]
 }

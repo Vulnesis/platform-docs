@@ -1,7 +1,7 @@
 ---
 title: analyze metrics
 nav: analyze metrics
-description: Every metric vulnetix analyze reports, its definition as the report states it, and how a metric relates to its evidence.
+description: Every metric vulnesis analyze reports, its definition as the report states it, and how a metric relates to its evidence.
 order: 4
 sources: [cli/internal/analyze/collect_git.go, cli/internal/analyze/collect_forge.go, cli/internal/analyze/collect_files.go, cli/internal/analyze/collect_coupling.go, cli/internal/analyze/collect_trend.go, cli/internal/analyze/collect_secrets.go, cli/internal/analyze/collect_trust.go, cli/internal/analyze/collect_deps.go, cli/internal/analyze/collect_symbols.go, cli/internal/analyze/collect_contracts.go, cli/schemas/vulnetix-analyze-report.schema.json]
 checked: [cli@24498404a]

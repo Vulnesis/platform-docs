@@ -54,7 +54,7 @@ The signal for a credential is `secret`, singular. A list naming `secrets` match
 
 ## Malformed files
 
-A file that cannot be read or parsed is reported on stderr, where the person sees it and the agent does not mistake it for a verdict. The message begins `vulnetix agent: parsing .vulnetix/agent.yaml:`, gives the YAML error, and ends `using defaults`. The hook then runs on the defaults. A missing file is not reported.
+A file that cannot be read or parsed is reported on stderr, where the person sees it and the agent does not mistake it for a verdict. The message begins `vulnesis agent: parsing .vulnetix/agent.yaml:`, gives the YAML error, and ends `using defaults`. The hook then runs on the defaults. A missing file is not reported.
 
 ## Examples
 

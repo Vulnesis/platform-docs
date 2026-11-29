@@ -8,6 +8,9 @@ checked: [cli@v4.4.0]
 updated: 03 Nov 2026
 ---
 
+> [!CAREFUL] Historical: v3 and v4 were withdrawn
+> This page records the v3 to v4 change as it shipped, under the old command name `vulnetix`. The CLI is now `vulnesis`, its versions restarted at 0.0.1, and every v3 and v4 release was withdrawn, so the `@v3`, `@v4` and `--version v3` forms below no longer resolve. To install today, see [Install](/cli/get-started/install/) and [Versions restarted at 0.0.1](/cli/ci-cd/versions-and-channels/#versions-restarted-at-001).
+
 CLI v4.0.0 was released on 3 November 2026. It is the first v4 release and the newest release overall: it is the GitHub Latest release, `install.sh` with no version installs it, and `Vulnesis/cli@v4` follows it. See [the releases](https://github.com/Vulnesis/cli/releases).
 
 Nothing forces a move. v3 is frozen at v3.169.2 (commit `f52af4d`): the `v3` tag stays there, `Vulnesis/cli@v3` keeps installing a v3 binary, and a later v3 patch release would be published without moving `v3`, Latest, Homebrew, Scoop or the Nix flake. See [Versions and release channels](/cli/ci-cd/versions-and-channels/).

@@ -1,6 +1,6 @@
 ---
 title: upload
-description: vulnetix upload publishes a SARIF, CycloneDX or SPDX report from another tool to Vulnesis, under that tool's name and in the scan category the report implies.
+description: vulnesis upload publishes a SARIF, CycloneDX or SPDX report from another tool to Vulnesis, under that tool's name and in the scan category the report implies.
 order: 7
 sources: [cli/cmd/upload.go, cli/cmd/upload_publish.go, cli/internal/upload, cli/action.yml]
 checked: [cli@24498404a]
@@ -8,18 +8,18 @@ updated: 02 Nov 2026
 ---
 
 ```sh
-vulnetix upload [flags]
+vulnesis upload [flags]
 ```
 
 The Vulnesis scanners publish their own results. `upload` is for reports other tools wrote: gosec, Grype, Checkov, Syft and so on. Each report is recorded under the name and version of the tool that produced it, in the category inferred from the report, with the same findings, triage and VEX records a Vulnesis scan creates.
 
 ```sh
-vulnetix upload --file gosec.sarif
-vulnetix upload --file grype.cdx.json --org-id 8ff8f1e4-0000-4000-8000-000000000000
-vulnetix upload --dir ./reports --json
+vulnesis upload --file gosec.sarif
+vulnesis upload --file grype.cdx.json --org-id 8ff8f1e4-0000-4000-8000-000000000000
+vulnesis upload --dir ./reports --json
 ```
 
-In GitHub Actions, prefer [`vulnetix gha upload`](/cli/ci-cd/gha-command/), which publishes every report a workflow run uploaded as an artifact, in one call.
+In GitHub Actions, prefer [`vulnesis gha upload`](/cli/ci-cd/gha-command/), which publishes every report a workflow run uploaded as an artifact, in one call.
 
 ## Flags
 
@@ -38,5 +38,5 @@ In GitHub Actions, prefer [`vulnetix gha upload`](/cli/ci-cd/gha-command/), whic
 - The format is read from the content, not the name: Checkov and KICS both write `results.sarif`.
 - A report written by a Vulnesis scanner is refused: the command that wrote it already published it.
 - A file that is not SARIF, CycloneDX or SPDX is refused, naming the tool's own SARIF option where there is one.
-- `upload` needs a real credential. With none it fails: `authentication required: ... Run 'vulnetix auth login' to authenticate`.
+- `upload` needs a real credential. With none it fails: `authentication required: ... Run 'vulnesis auth login' to authenticate`.
 - Any file that fails to publish makes the command exit `1`.

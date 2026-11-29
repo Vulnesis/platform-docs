@@ -18,7 +18,7 @@ A workflow token that can approve pull requests satisfies a one-approval rule on
 | Severity | Medium |
 | Confidence | high |
 | CWE | [CWE-862](https://cwe.mitre.org/data/definitions/862.html) |
-| Command | `vulnetix gha settings`, `vulnetix gha audit` |
+| Command | `vulnesis gha settings`, `vulnesis gha audit` |
 | Needs | repo, actions policy. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Disable "Allow GitHub Actions to create and approve pull requests".
 ## Run only this rule
 
 ```sh
-vulnetix gha settings --rule VNX-GH-209
+vulnesis gha settings --rule VNX-GH-209
 ```
 
 ## Scoring

@@ -15,12 +15,12 @@ updated: 02 Nov 2026
 |---|---|---|
 | Read your code | No tool accepts file content and the Worker has no filesystem | The [prompts](/mcp-server/prompts/overview/), which drive the Vulnesis CLI on your machine |
 | Apply a fix | It has no access to your manifests | `vulnetix_fix_plan` for the edit, then the `vulnetix_fix` prompt or the CLI |
-| Run a scanner | No sandbox, no code execution | `vulnetix scan` locally, which composes with Semgrep, Trivy, Grype, Syft when present |
+| Run a scanner | No sandbox, no code execution | `vulnesis scan` locally, which composes with Semgrep, Trivy, Grype, Syft when present |
 | Run an exploit check | By design, permanently. `vulnetix_exploit_test` returns a command as text. | Run the command yourself against a system you are authorised to test |
 | Remember anything | The server is stateless; nothing is kept between requests | `.vulnetix/memory.yaml`, written by the CLI and read by the `vulnetix_dashboard` prompt |
 | Sign in with OAuth | No authorization server. The RFC 9728 document lists none. | An `Authorization` header in the client config |
 | Return gated records on Community | vdb-api withholds exploit, IOC, sighting and threat-actor records below Pro | The counts, which are returned on every plan |
-| Gate a merge deterministically | An agent's verdict can be wrong in either direction | `vulnetix scan --evaluate-sca --severity high --exploits weaponized`, which exits 1 on its own |
+| Gate a merge deterministically | An agent's verdict can be wrong in either direction | `vulnesis scan --evaluate-sca --severity high --exploits weaponized`, which exits 1 on its own |
 | Run Tasks | The Tasks extension needs durable state across polls | Every tool answers within one exchange |
 | Stream very large Pro exploit lists | Responses are buffered and shaped, bounded by a 3 MiB buffer guard | `vdb_request` with paging, or the CLI |
 | Notify you of a change | No webhooks, resource subscriptions or push of any kind: the server answers requests and holds nothing between them | Poll the tool, or use the Resolve Platform's notifications |

@@ -13,7 +13,7 @@ An exemption waives one rule, or every rule in the policy, for one repository un
 ## Create
 
 ```bash
-vulnetix jail exempt --rule 3f6c2a1e-0000-4000-8000-000000000000 \
+vulnesis jail exempt --rule 3f6c2a1e-0000-4000-8000-000000000000 \
   --reason "tracked in JIRA-42, fix lands in 2.4.0" --expires 336h
 ```
 
@@ -24,12 +24,12 @@ vulnetix jail exempt --rule 3f6c2a1e-0000-4000-8000-000000000000 \
 | `--expires` | `720h` (30 days) | Go duration. Capped at 365 days by the server. |
 | `--path` | `.` | Repository whose identity is used |
 
-Rule UUIDs are shown by `vulnetix jail list` and `vulnetix jail explain`. The same command is available as `vulnetix config set jail exempt`.
+Rule UUIDs are shown by `vulnesis jail list` and `vulnesis jail explain`. The same command is available as `vulnesis config set jail exempt`.
 
 ## Retire
 
 ```bash
-vulnetix jail exempt --deactivate 9a1b2c3d-0000-4000-8000-000000000000 \
+vulnesis jail exempt --deactivate 9a1b2c3d-0000-4000-8000-000000000000 \
   --deactivate-reason "fixed in 2.4.0"
 ```
 

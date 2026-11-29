@@ -12,7 +12,7 @@ Drift protection is an organisation setting that decides whether settings manage
 
 | Setting | Behaviour |
 |---|---|
-| Off (the default) | Advisory only. Nothing is refused. The Resolve Platform shows which settings are managed as code, and [`vulnetix config plan`](/platform-iac/cli/plan/) reports an outside edit as drift. |
+| Off (the default) | Advisory only. Nothing is refused. The Resolve Platform shows which settings are managed as code, and [`vulnesis config plan`](/platform-iac/cli/plan/) reports an outside edit as drift. |
 | On | Enforced. A write that does not come from Platform IaC, to a kind that is managed, is refused with HTTP 409. |
 
 It needs `config-schemas` v1.15.0 for the `Organization` field, and a database migration on the server (see [Before the migration](#before-the-migration)).
@@ -55,7 +55,7 @@ An owner or admin can turn it on or off at any time, in either direction. Settin
 
 | How | Who |
 |---|---|
-| `driftProtection: true` on the [`Organization`](/platform-iac/kinds/organization/#spec-driftProtection) document, applied with `vulnetix config apply`, Terraform or the config API | An owner or a `developer`: a person or a service account. In the Resolve Platform only an owner switches it. |
+| `driftProtection: true` on the [`Organization`](/platform-iac/kinds/organization/#spec-driftProtection) document, applied with `vulnesis config apply`, Terraform or the config API | An owner or a `developer`: a person or a service account. In the Resolve Platform only an owner switches it. |
 | `PUT /v1/config/drift-protection` with `{"enabled": true}` | An owner |
 | `GET /v1/config/drift-protection` | Any member session |
 
@@ -85,7 +85,7 @@ spec:
   driftProtection: true
 ```
 
-The `Organization` document is a singleton that merges: a document without `driftProtection` leaves the setting as it is. Because the CLI embeds one release of the schemas, `vulnetix config validate`, `plan` and `apply` refuse the field until a CLI release embeds `config-schemas` v1.15.0 or later; CLI v4.9.1 embeds v1.14.0. Use the config API or Terraform for it until then.
+The `Organization` document is a singleton that merges: a document without `driftProtection` leaves the setting as it is. Because the CLI embeds one release of the schemas, `vulnesis config validate`, `plan` and `apply` refuse the field until a CLI release embeds `config-schemas` v1.15.0 or later; CLI v4.9.1 embeds v1.14.0. Use the config API or Terraform for it until then.
 
 ## Before the migration
 

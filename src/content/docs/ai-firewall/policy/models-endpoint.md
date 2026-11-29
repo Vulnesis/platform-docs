@@ -66,9 +66,9 @@ curl -s "https://guardrails.vulnes.is/anthropic/$VULNESIS_ORG_ID/v1/models" \
 
 | Cause | Check |
 |---|---|
-| Every model at the provider is denied | `vulnetix ai-firewall get` |
-| Allowlist mode, and the allowed models are not active in the catalog | `vulnetix ai-firewall get` shows `Listed: false` for delisted entries |
-| The catalog has no models for the provider yet | The provider's model count in `vulnetix ai-firewall get` |
+| Every model at the provider is denied | `vulnesis ai-firewall get` |
+| Allowlist mode, and the allowed models are not active in the catalog | `vulnesis ai-firewall get` shows `Listed: false` for delisted entries |
+| The catalog has no models for the provider yet | The provider's model count in `vulnesis ai-firewall get` |
 
 An empty list does not stop inference: a model missing from the catalog still passes unless the provider is in allowlist mode.
 

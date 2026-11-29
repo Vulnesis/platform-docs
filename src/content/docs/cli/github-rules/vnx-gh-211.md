@@ -18,7 +18,7 @@ With no allow-list a contributor can introduce any third-party action in a pull 
 | Severity | Low |
 | Confidence | high |
 | CWE | [CWE-829](https://cwe.mitre.org/data/definitions/829.html) |
-| Command | `vulnetix gha settings`, `vulnetix gha audit` |
+| Command | `vulnesis gha settings`, `vulnesis gha audit` |
 | Needs | repo, actions policy. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Allow GitHub-owned and verified-creator actions plus an explicit list, and requi
 ## Run only this rule
 
 ```sh
-vulnetix gha settings --rule VNX-GH-211
+vulnesis gha settings --rule VNX-GH-211
 ```
 
 ## Scoring

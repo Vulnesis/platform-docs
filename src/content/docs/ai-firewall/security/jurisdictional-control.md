@@ -65,8 +65,8 @@ spec:
 ```
 
 ```bash
-vulnetix ai-firewall apply --dry-run
-vulnetix ai-firewall apply
+vulnesis ai-firewall apply --dry-run
+vulnesis ai-firewall apply
 ```
 
 `baseline.enabled: false` keeps this file to the provider list. Without it, `apply` composes in the [recommended baseline](/ai-firewall/policy/recommended-baseline/), and because guardrails are applied first and need the Business plan, a Pro organisation's `apply` would stop at the first baseline rule before reaching the providers.
@@ -78,14 +78,14 @@ A request to a denied provider is refused before its body is read:
 ```
 
 > [!CAREFUL] New providers arrive allowed
-> When Vulnesis adds a provider to the catalog it has no entry in your policy, so it is allowed. Re-check the list against `vulnetix ai-firewall get` when the catalog changes. A custom provider your organisation adds is also allowed until denied.
+> When Vulnesis adds a provider to the catalog it has no entry in your policy, so it is allowed. Re-check the list against `vulnesis ai-firewall get` when the catalog changes. A custom provider your organisation adds is also allowed until denied.
 
 ## OpenRouter and other routers
 
 `openrouter` is one provider to the policy, whichever vendor serves the model behind it. Allowing it opens every vendor it fronts. Deny it, or put it in allowlist mode with model policy:
 
 ```bash
-vulnetix ai-firewall policy model mistralai/mistral-large --provider openrouter --allow
+vulnesis ai-firewall policy model mistralai/mistral-large --provider openrouter --allow
 ```
 
 The first `allow` entry for a provider makes every other model on that provider `403 model_not_allowed`.
@@ -95,20 +95,20 @@ The first `allow` entry for a provider makes every other model on that provider 
 Model policy works the same way on any provider. Allowing one model switches the provider into allowlist mode:
 
 ```bash
-vulnetix ai-firewall policy model mistral-large-latest --provider mistral --allow
+vulnesis ai-firewall policy model mistral-large-latest --provider mistral --allow
 ```
 
 See [Models](/ai-firewall/policy/models/).
 
 ## Showing that the control works
 
-- `vulnetix ai-firewall status` lists each provider with its policy.
+- `vulnesis ai-firewall status` lists each provider with its policy.
 - With [inference logging](/ai-firewall/operations/logs/) on, every refused attempt is a row with `decision: block` and `blockedBy: provider_policy`, and the Govern tab charts them per week.
 
 ## What it does not give you
 
 - Control over where an approved provider processes or stores the data. That is the provider's region and contract.
-- Protection against an application that calls the provider directly instead of the gateway. `vulnetix ai-firewall status` reports clients whose base URL points elsewhere, on the machine it runs on.
+- Protection against an application that calls the provider directly instead of the gateway. `vulnesis ai-firewall status` reports clients whose base URL points elsewhere, on the machine it runs on.
 
 ## Related
 

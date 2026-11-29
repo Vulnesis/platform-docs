@@ -8,25 +8,25 @@ updated: 02 Nov 2026
 status: planned
 ---
 
-The earlier site at docs-code.vulnes.is documented the planned design alongside what had shipped. None of the items below exist in extension `0.3.1` or in `vulnetix lsp` at `cli@4c8c3b7`. If you set one of the settings, VS Code ignores it.
+The earlier site at docs-code.vulnes.is documented the planned design alongside what had shipped. None of the items below exist in extension `0.3.1` or in `vulnesis lsp` at `cli@4c8c3b7`. If you set one of the settings, VS Code ignores it.
 
 ## Features
 
 | Feature | Use instead |
 |---|---|
-| Sign in from the editor (device flow), sign out, account switching | `vulnetix auth login` in a terminal; the server reads the CLI's credentials. See [Privacy and network use](/vscode/configuration/privacy/#credentials). |
-| Whole-workspace scan command, scan file, scan folder, cancel scan | `vulnetix scan` in a terminal ([CLI](/cli/)) |
+| Sign in from the editor (device flow), sign out, account switching | `vulnesis auth login` in a terminal; the server reads the CLI's credentials. See [Privacy and network use](/vscode/configuration/privacy/#credentials). |
+| Whole-workspace scan command, scan file, scan folder, cancel scan | `vulnesis scan` in a terminal ([CLI](/cli/)) |
 | Sidebar views: posture, findings tree, dependencies, remediation | The Problems panel, filtered by `@source:vulnetix-sca` and the other sources |
-| Licence findings (`vulnetix-license`) | `vulnetix license` ([SCA](/sca/)) |
-| Malware findings in the editor (`vulnetix-malware`) | `vulnetix scan` ([Malware](/malware/)) |
-| SBOM, CBOM, AI BOM and VEX generation | `vulnetix scan` and `vulnetix vex`: see [SBOM](/sbom/) and [VEX](/vex/) |
+| Licence findings (`vulnetix-license`) | `vulnesis license` ([SCA](/sca/)) |
+| Malware findings in the editor (`vulnetix-malware`) | `vulnesis scan` ([Malware](/malware/)) |
+| SBOM, CBOM, AI BOM and VEX generation | `vulnesis scan` and `vulnesis vex`: see [SBOM](/sbom/) and [VEX](/vex/) |
 | Suppress and Triage commands, VEX statements from triage | `.vulnetix/memory.yaml` or `vulnetix.suppressions` ([Suppressions](/vscode/findings/suppressions/)) |
-| `nosec` comments honoured in the editor | Honoured by `vulnetix scan` only |
+| `nosec` comments honoured in the editor | Honoured by `vulnesis scan` only |
 | Organisation quality gate, package firewall and AI firewall in the editor | [Quality gates](/quality-gates/), [Package firewall](/package-firewall/), [AI firewall](/ai-firewall/) |
 | Threat intelligence browser, look up selection | The Resolve Platform, or the [browser extension](/browser-extension/) for identifiers on web pages |
-| Reachability analysis | `vulnetix scan` signed in |
+| Reachability analysis | `vulnesis scan` signed in |
 | Lockfile-regeneration task after a fix, package-manager overrides | Run your package manager yourself ([Fix a vulnerable dependency](/vscode/guides/fix-a-dependency/)) |
-| Custom rule packs | `vulnetix sast` with rule packs ([SAST](/sast/)) |
+| Custom rule packs | `vulnesis sast` with rule packs ([SAST](/sast/)) |
 | A reduced mode for vscode.dev and github.dev | [Browser-only editors](/vscode/editors/browser-only/) |
 | Default keybindings (`Ctrl+Shift+V` chords) | Bind commands yourself ([Commands](/vscode/reference/commands/#keybindings)) |
 | Automatic CLI updates | Install a newer CLI on `PATH` or set `vulnetix.cli.path` |

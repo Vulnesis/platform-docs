@@ -11,10 +11,10 @@ updated: 03 Nov 2026
 `--vex-file`, `--vex` and `--no-vex` are registered on every scan command: `scan`, `sca`, `sast`, `secrets`, `containers` and `iac`. `--vex` and the VexSource documents are in CLI v4.2.0 and later; `--vex-file` and `--no-vex` are older.
 
 ```bash
-vulnetix sca --vex-file vendor.openvex.json
-vulnetix scan --vex-file ./vex/ --severity high
-vulnetix sca --vex https://vex.example.com/acme/product.openvex.json
-vulnetix sca --vex-file ./vex/ --no-vex     # --no-vex wins
+vulnesis sca --vex-file vendor.openvex.json
+vulnesis scan --vex-file ./vex/ --severity high
+vulnesis sca --vex https://vex.example.com/acme/product.openvex.json
+vulnesis sca --vex-file ./vex/ --no-vex     # --no-vex wins
 ```
 
 | Flag | Default | Description |
@@ -49,7 +49,7 @@ A scan also reads the [`VexSource`](/platform-iac/kinds/vex-source/) documents u
 |---|---|
 | `path` | Reads the file or directory. A relative path is tried under the scanned directory, then under `.vulnetix/config`. |
 | `urls` | Fetches each `https` URL, as `--vex` does. |
-| `tea`, `s3`, `git` | Not read from the source. The Resolve Platform fetches these, and an authenticated scan applies the statements it made of them (next section). An unauthenticated scan cannot, and prints `note: VexSource/<name> reads a tea source, which the Resolve Platform fetches; sign in (vulnetix auth login) to have a scan apply its statements, or pass its documents with --vex`. |
+| `tea`, `s3`, `git` | Not read from the source. The Resolve Platform fetches these, and an authenticated scan applies the statements it made of them (next section). An unauthenticated scan cannot, and prints `note: VexSource/<name> reads a tea source, which the Resolve Platform fetches; sign in (vulnesis auth login) to have a scan apply its statements, or pass its documents with --vex`. |
 
 A declared source keeps the limits it was declared with, and the scan never applies it more widely:
 
@@ -77,9 +77,9 @@ A Resolve Platform statement is dropped when a `--vex` document, a `path` or `ur
 
 A rule a `VexSource` made belongs to that source, whose refresh writes and removes it, so the CLI does not change it:
 
-- `vulnetix ignore remove --uuid <rule>` refuses it and names the source. Removing by vulnerability id never reaches it.
-- `vulnetix ignore sync` leaves it out of `.vulnetix/memory.yaml` and says how many it left.
-- `vulnetix ignore list` shows it with the source `VexSource/<name>`, against its vulnerability and product.
+- `vulnesis ignore remove --uuid <rule>` refuses it and names the source. Removing by vulnerability id never reaches it.
+- `vulnesis ignore sync` leaves it out of `.vulnetix/memory.yaml` and says how many it left.
+- `vulnesis ignore list` shows it with the source `VexSource/<name>`, against its vulnerability and product.
 - The API refuses to deactivate it with `409`.
 
 Change or remove the statement at the source, or the `VexSource`, and the next refresh follows. See [Ignore rules](/vex/suppression/ignore-rules/).
@@ -117,7 +117,7 @@ When the scan is authenticated, every VEX document the scan applied, whether it 
 
 ```yaml
 - name: Scan, honouring vendor VEX
-  run: vulnetix scan --vex-file .vulnetix/vendor-vex/ --severity high
+  run: vulnesis scan --vex-file .vulnetix/vendor-vex/ --severity high
   env:
     VULNESIS_ORG_ID: ${{ secrets.VULNESIS_ORG_ID }}
     VULNESIS_API_KEY: ${{ secrets.VULNESIS_API_KEY }}
@@ -125,4 +125,4 @@ When the scan is authenticated, every VEX document the scan applied, whether it 
 
 On GitHub, the `vex` input of the [sca](/sca/github-actions/sca/), [sast](/sast/github-actions/sast/), [secrets](/secrets/github-actions/secrets/), [iac](/iac-scanning/github-actions/iac/) and [containers](/sca/github-actions/containers/) actions and of the [root action](/cli/ci-cd/github-actions/#the-root-action) passes one `--vex` per line (CLI v4.3.0). An authenticated CI scan (CLI v4.4.0) also applies the statements the Resolve Platform holds, including those of `tea`, `s3` and `git` sources, so the `vex` input is for extra or local documents only.
 
-Check the documents first with `vulnetix vex validate --vex .vulnetix/vendor-vex/`: the scan does not run the semantic checks.
+Check the documents first with `vulnesis vex validate --vex .vulnetix/vendor-vex/`: the scan does not run the semantic checks.

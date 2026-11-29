@@ -18,7 +18,7 @@ A force push rewrites history that downstream builds, tags and audits rely on, a
 | Severity | High |
 | Confidence | high |
 | CWE | [CWE-284](https://cwe.mitre.org/data/definitions/284.html) |
-| Command | `vulnetix gha settings`, `vulnetix gha audit` |
+| Command | `vulnesis gha settings`, `vulnesis gha audit` |
 | Needs | repo, branches. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Block force pushes and deletions on the default branch.
 ## Run only this rule
 
 ```sh
-vulnetix gha settings --rule VNX-GH-205
+vulnesis gha settings --rule VNX-GH-205
 ```
 
 ## Scoring

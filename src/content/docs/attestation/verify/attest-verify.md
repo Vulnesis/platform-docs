@@ -1,5 +1,5 @@
 ---
-title: vulnetix attest verify
+title: vulnesis attest verify
 description: Verify an artefact's DSSE envelope or cosign signature against Sigstore, report its signer and in-toto provenance, and fail CI when a required check fails.
 order: 1
 sources: [cli/cmd/attest.go, cli/internal/attest/verify.go, cli/internal/attest/roots.go]
@@ -8,7 +8,7 @@ updated: 05 Nov 2026
 ---
 
 ```bash
-vulnetix attest verify <artifact> [flags]
+vulnesis attest verify <artifact> [flags]
 ```
 
 With no flags it checks the signature and the certificate chain against the built-in Sigstore public-good root, and reports the identity it found:
@@ -24,10 +24,10 @@ Signed by
 
 This check is looser than it could be
   any identity this CA will issue to would also pass, not just this one
-    vulnetix attest verify sbom.cdx.json --identity https://github.com/acme/repo/.github/workflows/release.yml@refs/heads/main
+    vulnesis attest verify sbom.cdx.json --identity https://github.com/acme/repo/.github/workflows/release.yml@refs/heads/main
 
   any OIDC provider this CA accepts would also pass
-    vulnetix attest verify sbom.cdx.json --issuer github
+    vulnesis attest verify sbom.cdx.json --issuer github
 ```
 
 Every suggestion is a complete command with the values filled in from the certificate.
@@ -106,7 +106,7 @@ The same verification flags, except the sidecar paths and `-o`, are on `bom impo
 ```yaml
 - name: Verify the SBOM came from our release workflow
   run: |
-    vulnetix attest verify sbom.cdx.json \
+    vulnesis attest verify sbom.cdx.json \
       --identity "https://github.com/${{ github.repository }}/.github/workflows/release.yml@refs/heads/main" \
       --issuer github
 ```
@@ -114,7 +114,7 @@ The same verification flags, except the sidecar paths and `-o`, are on `bom impo
 At the point of use:
 
 ```bash
-vulnetix bom import vendor-sbom.cdx.json --verify-attestation --strict \
+vulnesis bom import vendor-sbom.cdx.json --verify-attestation --strict \
   --identity https://github.com/vendor/product/.github/workflows/release.yml@refs/heads/main --issuer github
 ```
 

@@ -16,7 +16,7 @@ Which package to add for a capability, and what each option costs.
 | | |
 |---|---|
 | Arguments | `<capability or package name> [--ecosystem npm\|pypi\|...]` |
-| Runs | `vulnetix vdb packages search`, `vulnetix vdb packages get` (health, end of life, OpenSSF Scorecard), `vulnetix vdb package-vulns` (advisory history), or the MCP equivalents |
+| Runs | `vulnesis vdb packages search`, `vulnesis vdb packages get` (health, end of life, OpenSSF Scorecard), `vulnesis vdb package-vulns` (advisory history), or the MCP equivalents |
 | Writes | A decision entry in `.vulnetix/memory.yaml` |
 | Calls | `typosquat-check` before recommending an unfamiliar name |
 
@@ -31,7 +31,7 @@ Whether a name impersonates a popular package or is known-malicious.
 | | |
 |---|---|
 | Arguments | `<package-name>` for one package, or `--installed` for every direct dependency in the lockfile of `derived.primary_package_manager` |
-| Runs | `vulnetix scan --block-malware -o json`, `vulnetix vdb ai-malware list -o json`, `vulnetix vdb packages search` (name-similarity scores) |
+| Runs | `vulnesis scan --block-malware -o json`, `vulnesis vdb ai-malware list -o json`, `vulnesis vdb packages search` (name-similarity scores) |
 | Output | `ALLOW`, `WARN` or `BLOCK` per package, with the reason (similarity, age, maintainer signals) |
 | Writes | An `event: typosquat-check` entry in `.vulnetix/memory.yaml` |
 
@@ -44,7 +44,7 @@ A `fix` bump failed on peer or transitive constraints: find a compatible set.
 | | |
 |---|---|
 | Arguments | `<package-name> [--target-version X]` |
-| Runs | `npm ls`, `pnpm why`, `yarn why`, `pip show`, `go mod why` or `cargo tree -i` for the detected package manager; `vulnetix vdb versions`, `vulnetix vdb fixes` |
+| Runs | `npm ls`, `pnpm why`, `yarn why`, `pip show`, `go mod why` or `cargo tree -i` for the detected package manager; `vulnesis vdb versions`, `vulnesis vdb fixes` |
 | Grants | `Edit`, and the package managers `npm`, `yarn`, `pnpm`, `pip`, `cargo`, `go` |
 | Writes | The manifest or override block, after you approve; `event: dep-resolve` in memory |
 
@@ -64,7 +64,7 @@ Runtimes and packages past end of life, or close to it.
 | | |
 |---|---|
 | Arguments | `[--strict]`: also flag anything reaching end of life within 90 days |
-| Runs | `vulnetix scan --block-eol -o json` (exits non-zero on a hit), `vulnetix vdb product <runtime>` for Node, Python, Java, Go and .NET dates |
+| Runs | `vulnesis scan --block-eol -o json` (exits non-zero on a hit), `vulnesis vdb product <runtime>` for Node, Python, Java, Go and .NET dates |
 | Output | A table of runtime or package, installed version, end-of-life date, days past, action |
 | Writes | `event: eol-check` in memory |
 
@@ -77,7 +77,7 @@ Licence conflicts against a policy.
 | | |
 |---|---|
 | Arguments | `[--policy permissive\|copyleft-aware\|strict]` |
-| Runs | `vulnetix license -o json-spdx` |
+| Runs | `vulnesis license -o json-spdx` |
 | Writes | `.vulnetix/licenses.<timestamp>.spdx.json`, and counts to `.vulnetix/licenses/<timestamp>.summary.yaml` |
 | Reads | `.vulnetix/license-policy.yaml`, an allowlist that overrides the built-in policies, when present |
 

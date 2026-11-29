@@ -1,6 +1,6 @@
 ---
 title: Status and checks
-description: What vulnetix ai-firewall status reports, every check it runs against the org's policy, and how to use it as a CI gate.
+description: What vulnesis ai-firewall status reports, every check it runs against the org's policy, and how to use it as a CI gate.
 order: 3
 sources:
   - cli/cmd/ai_firewall.go
@@ -12,12 +12,12 @@ checked: [cli@4c8c3b7]
 updated: 02 Nov 2026
 ---
 
-`vulnetix ai-firewall status` reads the org's policy from the API, inspects every AI client on the machine, and reports where the two disagree. It catches the failures you would otherwise meet as a `403` at request time, and the one that never errors: a client whose base URL points somewhere other than the gateway, so its traffic is not screened.
+`vulnesis ai-firewall status` reads the org's policy from the API, inspects every AI client on the machine, and reports where the two disagree. It catches the failures you would otherwise meet as a `403` at request time, and the one that never errors: a client whose base URL points somewhere other than the gateway, so its traffic is not screened.
 
 ```bash
-vulnetix ai-firewall status
-vulnetix ai-firewall status --strict
-vulnetix ai-firewall status -o json
+vulnesis ai-firewall status
+vulnesis ai-firewall status --strict
+vulnesis ai-firewall status -o json
 ```
 
 ## What it prints
@@ -44,9 +44,9 @@ vulnetix ai-firewall status -o json
 
 | Check id | Severity | Fires when | Fix |
 |---|---|---|---|
-| `bypasses_firewall` | warning | A client's base URL is set to a host other than the gateway | `vulnetix ai-firewall install <client>` |
-| `provider_denied` | error | A wired client's provider is denied by the org | Change the client, or `vulnetix ai-firewall policy provider <slug> --allow` |
-| `provider_key_missing` | error | A wired client's provider has no stored key | `vulnetix ai-firewall key set <slug>` |
+| `bypasses_firewall` | warning | A client's base URL is set to a host other than the gateway | `vulnesis ai-firewall install <client>` |
+| `provider_denied` | error | A wired client's provider is denied by the org | Change the client, or `vulnesis ai-firewall policy provider <slug> --allow` |
+| `provider_key_missing` | error | A wired client's provider has no stored key | `vulnesis ai-firewall key set <slug>` |
 | `model_denied` | error | The model pinned in a wired client is on the deny list | Pin another model, or remove the entry |
 | `model_not_allowed` | error | The provider is in allowlist mode and the pinned model is not on the list | Pin an allowed model, or add it with `policy model <id> --allow --provider <slug>` |
 | `wire_unsupported` | warning | The client needs a surface (`messages`, `responses`) the gateway does not serve for its provider | Use a provider that serves it; see [Keys and base URLs](/ai-firewall/get-started/keys-and-base-urls/) |
@@ -65,7 +65,7 @@ Only clients in state `wired` get the policy checks. The model checks use the mo
 Warnings never fail `--strict`. A machine whose clients all bypass the gateway passes `status --strict`, because `bypasses_firewall` is a warning. To fail on that too, test the JSON:
 
 ```bash
-vulnetix ai-firewall status -o json | jq -e '(.checks // []) | length == 0'
+vulnesis ai-firewall status -o json | jq -e '(.checks // []) | length == 0'
 ```
 
 ## JSON output

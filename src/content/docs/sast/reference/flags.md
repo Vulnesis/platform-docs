@@ -1,7 +1,7 @@
 ---
-title: vulnetix sast flags
+title: vulnesis sast flags
 nav: Flags
-description: Every flag vulnetix sast accepts, with type, default and effect, plus the environment variables, legacy aliases and exit codes.
+description: Every flag vulnesis sast accepts, with type, default and effect, plus the environment variables, legacy aliases and exit codes.
 order: 1
 sources: [cli/cmd/specialized_scans.go, cli/cmd/scan.go, cli/cmd/sast_rules.go, cli/cmd/sast_cache.go, cli/internal/scanopts/surface.go, cli/cmd/exit_codes.go, cli/cmd/quality_gate_enforce.go, cli/internal/sast/eval_units.go, cli/internal/sast/engine.go, cli/cmd/memory_limit.go, cli/cmd/insights_graph.go, cli/cmd/sarif_persist.go]
 checked: [cli@4c8c3b7]
@@ -9,13 +9,13 @@ updated: 02 Nov 2026
 ---
 
 ```text
-vulnetix sast [flags]
+vulnesis sast [flags]
 ```
 
-`sast` is `vulnetix scan` with SCA, licences, secrets, containers and IaC switched off and the rule kind locked to `sast`. It registers the same flag set as `scan`, so some flags below are accepted but have no effect on a SAST-only run; they are listed under [Accepted, no effect](#accepted-no-effect). Run `vulnetix sast --help` for the grouped list your build has.
+`sast` is `vulnesis scan` with SCA, licences, secrets, containers and IaC switched off and the rule kind locked to `sast`. It registers the same flag set as `scan`, so some flags below are accepted but have no effect on a SAST-only run; they are listed under [Accepted, no effect](#accepted-no-effect). Run `vulnesis sast --help` for the grouped list your build has.
 
 > [!CAREFUL] The help text's "Equivalent to" line is wrong
-> `vulnetix sast --help` says it equals `vulnetix scan --evaluate-sast ... --no-sast ...`. The `--no-sast` is a typo in the command's long description; the command runs SAST and nothing else.
+> `vulnesis sast --help` says it equals `vulnesis scan --evaluate-sast ... --no-sast ...`. The `--no-sast` is a typo in the command's long description; the command runs SAST and nothing else.
 
 ## What to scan
 
@@ -120,7 +120,7 @@ A rule that reads only one file's text is cached per file, keyed by path and the
 
 When findings are reused, the progress line says so: `Reused results for 1247 unchanged file(s) and 38 rule group(s), evaluated 0 file(s) and 0 group(s)`.
 
-Signed in, the scan also builds the repository's code graph (files, symbols, imports, calls) on a quarter of the cores and uploads it with the results, as `vulnetix analyze` does. An unauthenticated scan builds no graph.
+Signed in, the scan also builds the repository's code graph (files, symbols, imports, calls) on a quarter of the cores and uploads it with the results, as `vulnesis analyze` does. An unauthenticated scan builds no graph.
 
 ## Exit codes
 

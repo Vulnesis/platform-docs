@@ -1,7 +1,7 @@
 ---
 title: Wiring clients with install and uninstall
 nav: Wiring clients
-description: What vulnetix ai-firewall install writes for each AI client, how the API key is referenced, and how uninstall restores each file.
+description: What vulnesis ai-firewall install writes for each AI client, how the API key is referenced, and how uninstall restores each file.
 order: 2
 sources:
   - cli/cmd/ai_firewall.go
@@ -14,20 +14,20 @@ checked: [cli@0b41bb394]
 updated: 02 Nov 2026
 ---
 
-`vulnetix ai-firewall install` points the AI clients on this machine at the gateway. It edits the files each client already reads, inside marked blocks or merged keys, so `uninstall` can take exactly its own changes back out.
+`vulnesis ai-firewall install` points the AI clients on this machine at the gateway. It edits the files each client already reads, inside marked blocks or merged keys, so `uninstall` can take exactly its own changes back out.
 
 ```bash
-vulnetix ai-firewall install --dry-run
-vulnetix ai-firewall install
-vulnetix ai-firewall install shell claude-code --model claude-sonnet-4-5
-vulnetix ai-firewall status
+vulnesis ai-firewall install --dry-run
+vulnesis ai-firewall install
+vulnesis ai-firewall install shell claude-code --model claude-sonnet-4-5
+vulnesis ai-firewall status
 ```
 
 Per-client setup by hand, including clients `install` does not handle, is in [Clients](/ai-firewall/clients/overview/).
 
 ## What gets wired
 
-1. **Providers.** Every provider in the gateway catalog that has a stored key and is not denied, or only those named with `--provider`. A provider without a key is skipped, because the gateway would answer every request `403 provider_key_missing`. Store keys first with `vulnetix ai-firewall key set <provider>`.
+1. **Providers.** Every provider in the gateway catalog that has a stored key and is not denied, or only those named with `--provider`. A provider without a key is skipped, because the gateway would answer every request `403 provider_key_missing`. Store keys first with `vulnesis ai-firewall key set <provider>`.
 2. **Clients.** Every client detected on the machine, or only those named. A client is detected when its config file or directory exists or its binary (`claude`, `codex`, `aider`, `cursor`, `windsurf`) is on `PATH`. `shell` is always detected; `env` is detected inside a git repository.
 3. **Wire check.** A client that needs a request surface the gateway does not serve for its provider is skipped with the reason. Claude Code needs `messages` on `anthropic`; Codex needs `responses` on `openai`.
 4. **Model check.** `--model` is refused when the org's policy would reject it, with `model_denied` or `model_not_allowed`.
@@ -114,23 +114,23 @@ No SDK reads a base-URL variable for the six providers in the last row. `install
 ## uninstall
 
 ```bash
-vulnetix ai-firewall uninstall --dry-run --all
-vulnetix ai-firewall uninstall claude-code codex
-vulnetix ai-firewall uninstall --except shell
+vulnesis ai-firewall uninstall --dry-run --all
+vulnesis ai-firewall uninstall claude-code codex
+vulnesis ai-firewall uninstall --except shell
 ```
 
 Uninstall needs no credential and makes no API call. For each client it either restores the `.vulnetix.bak` backup, strips only the keys and blocks `install` wrote, or deletes a file `install` created. A file you wrote is never deleted. For `cursor` and `windsurf` it reminds you to clear the override in the application's settings.
 
-Server-side policy and stored provider keys are not touched. To remove a key, run `vulnetix ai-firewall key remove <provider>`.
+Server-side policy and stored provider keys are not touched. To remove a key, run `vulnesis ai-firewall key remove <provider>`.
 
 ## Next to the Package Firewall
 
-`vulnetix package-firewall` writes its own managed block to the same shell rc file, so a machine wired for both has two blocks: `# Vulnesis AI Firewall` ... `# End Vulnesis AI Firewall` and `# Vulnesis Package Firewall` ... `# End Vulnesis Package Firewall`. Each `uninstall` strips only its own block. The two products are unrelated: the [Package Firewall](/package-firewall/) governs which software packages may be installed.
+`vulnesis package-firewall` writes its own managed block to the same shell rc file, so a machine wired for both has two blocks: `# Vulnesis AI Firewall` ... `# End Vulnesis AI Firewall` and `# Vulnesis Package Firewall` ... `# End Vulnesis Package Firewall`. Each `uninstall` strips only its own block. The two products are unrelated: the [Package Firewall](/package-firewall/) governs which software packages may be installed.
 
 ## Commands to run alongside
 
-- `vulnetix aibom` lists the AI clients and SDKs a repository uses. Run it before `install` to see what there is to wire. See [AI BOM](/sbom/aibom/overview/).
-- `vulnetix secrets` scans files for credentials. Run it after `install --embed-key`, and after wiring Continue, which writes a literal key to `~/.continue/.env`. See [Secrets](/secrets/).
+- `vulnesis aibom` lists the AI clients and SDKs a repository uses. Run it before `install` to see what there is to wire. See [AI BOM](/sbom/aibom/overview/).
+- `vulnesis secrets` scans files for credentials. Run it after `install --embed-key`, and after wiring Continue, which writes a literal key to `~/.continue/.env`. See [Secrets](/secrets/).
 
 ## Related
 

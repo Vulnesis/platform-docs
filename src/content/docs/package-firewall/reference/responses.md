@@ -112,4 +112,4 @@ On every response, blocked or not:
 
 ## CLI exit codes
 
-`vulnetix package-firewall <ecosystem>` and `uninstall` exit `0` when the config was written, was already current, or `--dry-run` finished. They exit `1` on any error; see [CLI commands](/package-firewall/reference/commands/#exit-codes).
+`vulnesis package-firewall <ecosystem>` and `uninstall` exit `0` when the config was written, was already current, or `--dry-run` finished. They exit `1` on any error; see [CLI commands](/package-firewall/reference/commands/#exit-codes).

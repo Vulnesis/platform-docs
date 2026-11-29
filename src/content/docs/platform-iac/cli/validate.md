@@ -1,5 +1,5 @@
 ---
-title: "vulnetix config validate, kinds and schema"
+title: "vulnesis config validate, kinds and schema"
 nav: Validate documents
 description: The offline config-as-code commands that validate documents against their kind's schema, list known kinds and print a kind's schema, with flags and exit codes.
 order: 1
@@ -8,18 +8,18 @@ checked: [cli@3e6fd831d, config-schemas@45c1b24]
 updated: 03 Nov 2026
 ---
 
-Three subcommands of `vulnetix config` work on config documents without credentials or network access. They were added in CLI v3.153.0. Since v3.164.0 they follow [one rule for what a document is](#which-files-are-platform-iac-documents).
+Three subcommands of `vulnesis config` work on config documents without credentials or network access. They were added in CLI v3.153.0. Since v3.164.0 they follow [one rule for what a document is](#which-files-are-platform-iac-documents).
 
 | Command | Does |
 |---|---|
-| `vulnetix config validate` | Checks documents against the schema of their kind, and checks for duplicates. |
-| `vulnetix config kinds` | Prints the kinds this CLI knows, one per line. |
-| `vulnetix config schema <Kind>` | Prints the JSON Schema of one kind. |
+| `vulnesis config validate` | Checks documents against the schema of their kind, and checks for duplicates. |
+| `vulnesis config kinds` | Prints the kinds this CLI knows, one per line. |
+| `vulnesis config schema <Kind>` | Prints the JSON Schema of one kind. |
 
-## vulnetix config validate
+## vulnesis config validate
 
 ```sh
-vulnetix config validate [-f <file|dir|->]...
+vulnesis config validate [-f <file|dir|->]...
 ```
 
 | Flag | Type | Default | Meaning |
@@ -37,10 +37,10 @@ The command takes no positional arguments.
 - `-f` on a directory with no matching files prints the same `no config documents` line and exits 0.
 
 ```sh
-vulnetix config validate
-vulnetix config validate -f .vulnetix/config/quality-gate.yaml
-vulnetix config validate -f gates/ -f extra.yaml
-cat gate.yaml | vulnetix config validate -f -
+vulnesis config validate
+vulnesis config validate -f .vulnetix/config/quality-gate.yaml
+vulnesis config validate -f gates/ -f extra.yaml
+cat gate.yaml | vulnesis config validate -f -
 ```
 
 ### What it checks
@@ -79,7 +79,7 @@ These commands do not use codes `2` and `3`. A bad flag exits `1`.
 
 ## Which files are Platform IaC documents
 
-One rule decides. A document is Platform IaC if and only if its `apiVersion` is `vulnetix.com/v1` and its `kind` is one `vulnetix config kinds` lists. The folder a file sits in does not matter.
+One rule decides. A document is Platform IaC if and only if its `apiVersion` is `vulnetix.com/v1` and its `kind` is one `vulnesis config kinds` lists. The folder a file sits in does not matter.
 
 | Case | Result |
 |---|---|
@@ -107,10 +107,10 @@ In v3, `config plan` and `config apply` read the folder only, and a well-known f
 > [!WHY] Why one rule
 > Before v3.164.0 a file's folder and name decided what it was, and `AiFirewallPolicy` had to stay out of `.vulnetix/config`. Now the content decides, so `.vulnetix/config` can sit beside SARIF or SBOM files the CLI wrote, and a repository can keep a policy in the path its command already reads.
 
-## vulnetix config kinds
+## vulnesis config kinds
 
 ```sh
-vulnetix config kinds
+vulnesis config kinds
 ```
 
 ```text
@@ -134,13 +134,13 @@ VexSource
 
 Prints every kind the CLI knows, sorted, one per line: the kinds of the embedded `config-schemas` release plus `LicenseExceptions`. That is 16 in v3.164.0 to v3.165.0, which embed release `v1.2.0` and validate `LicenseExceptions` with a schema of their own. The list grows when the CLI embeds a newer release. No flags. Exit 0.
 
-## vulnetix config schema
+## vulnesis config schema
 
 ```sh
-vulnetix config schema <Kind>
-vulnetix config schema QualityGate > QualityGate.schema.json
+vulnesis config schema <Kind>
+vulnesis config schema QualityGate > QualityGate.schema.json
 ```
 
-Prints the embedded schema for one kind, byte for byte as it is in the `config-schemas` source tree. Exactly one argument is required; shell completion offers the known kinds. The `$id` reads `.../download/v0.0.0-dev/...`; the released asset is the same file with the release tag in its `$id`. An unknown kind exits 1 with `Error: unknown kind "X"; run 'vulnetix config kinds' for the list`.
+Prints the embedded schema for one kind, byte for byte as it is in the `config-schemas` source tree. Exactly one argument is required; shell completion offers the known kinds. The `$id` reads `.../download/v0.0.0-dev/...`; the released asset is the same file with the release tag in its `$id`. An unknown kind exits 1 with `Error: unknown kind "X"; run 'vulnesis config kinds' for the list`.
 
-`vulnetix config schema common` also works and prints the shared definitions, though `common` is not listed by `kinds`.
+`vulnesis config schema common` also works and prints the shared definitions, though `common` is not listed by `kinds`.

@@ -19,16 +19,16 @@ You need the [Vulnesis CLI](/cli/get-started/install/), your org UUID and your V
 ```bash
 export VULNESIS_ORG_ID=<org-uuid>
 export VULNESIS_API_KEY=<vulnetix-api-key>
-vulnetix auth status
+vulnesis auth status
 ```
 
-With both variables set the CLI needs no stored login. `vulnetix auth login` works too, if it stores an API key.
+With both variables set the CLI needs no stored login. `vulnesis auth login` works too, if it stores an API key.
 
 ## 2. Store a provider key
 
 ```bash
 export OPENAI_PROVIDER_KEY=sk-proj-...
-vulnetix ai-firewall key set openai --from-env OPENAI_PROVIDER_KEY
+vulnesis ai-firewall key set openai --from-env OPENAI_PROVIDER_KEY
 ```
 
 The key is encrypted with KMS and cannot be read back. From now on your applications carry only the Vulnesis key. See [Provider keys](/ai-firewall/get-started/provider-keys/).
@@ -64,7 +64,7 @@ print(resp.choices[0].message.content)
 Guardrails need the Business plan. Add a rule that blocks the word `hunter2`, then send it:
 
 ```bash
-vulnetix ai-firewall policy guardrail canary \
+vulnesis ai-firewall policy guardrail canary \
   --rule-type blocked_pattern --action block --pattern 'hunter2' --priority 1
 
 curl -s -i "https://guardrails.vulnes.is/openai/$VULNESIS_ORG_ID/v1/chat/completions" \
@@ -95,14 +95,14 @@ The response is `403` with an OpenAI-shaped error and `X-Vulnetix-Firewall-*` he
 }
 ```
 
-A completion here means the request did not go through the gateway, or the org is below Business and guardrails are not loaded. Remove the rule when you are done: find its UUID with `vulnetix ai-firewall get -o json`, then run `vulnetix ai-firewall policy guardrail canary --uuid <uuid> --delete`.
+A completion here means the request did not go through the gateway, or the org is below Business and guardrails are not loaded. Remove the rule when you are done: find its UUID with `vulnesis ai-firewall get -o json`, then run `vulnesis ai-firewall policy guardrail canary --uuid <uuid> --delete`.
 
 ## 5. Wire your tools
 
 ```bash
-vulnetix ai-firewall install --dry-run
-vulnetix ai-firewall install
-vulnetix ai-firewall status
+vulnesis ai-firewall install --dry-run
+vulnesis ai-firewall install
+vulnesis ai-firewall status
 ```
 
 `install` writes the gateway into the shell, Claude Code, Codex, Continue and aider configs it finds; `status` confirms each one is `wired`. See [Wiring clients](/ai-firewall/cli/wiring-clients/), or [Clients](/ai-firewall/clients/overview/) to set one up by hand.

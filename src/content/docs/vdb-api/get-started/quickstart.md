@@ -28,13 +28,13 @@ Your credentials are on the Resolve Platform's [Account page](https://www.vulnes
 The quickest way is the browser sign-in:
 
 ```bash
-vulnetix auth login
+vulnesis auth login
 ```
 
 With a key you already have, and no browser:
 
 ```bash
-vulnetix auth login --org-id "$VULNESIS_ORG_ID" --api-key "$VULNESIS_API_KEY" --noninteractive
+vulnesis auth login --org-id "$VULNESIS_ORG_ID" --api-key "$VULNESIS_API_KEY" --noninteractive
 ```
 
 This writes `~/.vulnetix/credentials.json` (mode `0600`). `--store project` writes `.vulnetix/credentials.json` in the current directory instead, and `--store keyring` keeps the secret in the OS keychain and only metadata on disk.
@@ -51,9 +51,9 @@ The full list of credential sources, and the order the CLI tries them in, is in 
 ## 3. Check they work
 
 ```bash
-vulnetix auth status    # which credential source wins, and every source found
-vulnetix auth verify    # makes an authenticated call
-vulnetix vdb status     # CLI version, API health, auth method and result
+vulnesis auth status    # which credential source wins, and every source found
+vulnesis auth verify    # makes an authenticated call
+vulnesis vdb status     # CLI version, API health, auth method and result
 ```
 
 With curl, an authenticated route that returns quickly is a good probe. `401` means the key is wrong; `200` means it is accepted:
@@ -69,25 +69,25 @@ curl -s -o /dev/null -w '%{http_code}\n' \
 Look up a vulnerability by any advisory id. CVE, GHSA, PYSEC, RUSTSEC, GO, RHSA, DSA, USN and many more are accepted:
 
 ```bash
-vulnetix vdb vuln CVE-2021-44228
-vulnetix vdb vuln GHSA-jfh8-c2jp-5v3q
-vulnetix vdb vuln RHSA-2025:1730
+vulnesis vdb vuln CVE-2021-44228
+vulnesis vdb vuln GHSA-jfh8-c2jp-5v3q
+vulnesis vdb vuln RHSA-2025:1730
 ```
 
 Find what affects a package, or a specific version of it:
 
 ```bash
-vulnetix vdb vulns express
-vulnetix vdb purl pkg:npm/express@4.17.1
-vulnetix vdb advisories pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1
+vulnesis vdb vulns express
+vulnesis vdb purl pkg:npm/express@4.17.1
+vulnesis vdb advisories pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1
 ```
 
 Exploits, fixes and KEV status for one CVE:
 
 ```bash
-vulnetix vdb exploits CVE-2021-44228
-vulnetix vdb fixes CVE-2021-44228
-vulnetix vdb kev get CVE-2021-44228
+vulnesis vdb exploits CVE-2021-44228
+vulnesis vdb fixes CVE-2021-44228
+vulnesis vdb kev get CVE-2021-44228
 ```
 
 The same three calls with curl:

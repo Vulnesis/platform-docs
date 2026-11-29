@@ -18,7 +18,7 @@ The run will fail at start-up, or, if the policy is relaxed to make it pass, the
 | Severity | Medium |
 | Confidence | high |
 | CWE | [CWE-284](https://cwe.mitre.org/data/definitions/284.html) |
-| Command | `vulnetix gha actions`, `vulnetix gha audit` |
+| Command | `vulnesis gha actions`, `vulnesis gha audit` |
 | Needs | actions policy. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Replace the action with an allowed one, or add it (pinned) to the allow-list aft
 ## Run only this rule
 
 ```sh
-vulnetix gha actions --rule VNX-GH-108
+vulnesis gha actions --rule VNX-GH-108
 ```
 
 ## Scoring

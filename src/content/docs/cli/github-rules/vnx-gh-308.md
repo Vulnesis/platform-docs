@@ -18,7 +18,7 @@ Repositories inherit this permission; a workflow token can then satisfy one-appr
 | Severity | Medium |
 | Confidence | high |
 | CWE | [CWE-862](https://cwe.mitre.org/data/definitions/862.html) |
-| Command | `vulnetix gha org`, `vulnetix gha audit` |
+| Command | `vulnesis gha org`, `vulnesis gha audit` |
 | Needs | org. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Disable "Allow GitHub Actions to create and approve pull requests" at the organi
 ## Run only this rule
 
 ```sh
-vulnetix gha org --rule VNX-GH-308
+vulnesis gha org --rule VNX-GH-308
 ```
 
 ## Scoring

@@ -29,7 +29,7 @@ All five work on every plan, including Community. Their VDB lookups count agains
 | | |
 |---|---|
 | Input | A list of CVE ids, or every `under_investigation` or `affected` finding in `.vulnetix/memory.yaml` with no CWSS score yet |
-| Runs | `vulnetix vdb vuln` and `vulnetix vdb exploits` per id with `--disable-memory`; manifest search for repository impact; Snort rule availability; Dependabot alert state with `gh` |
+| Runs | `vulnesis vdb vuln` and `vulnesis vdb exploits` per id with `--disable-memory`; manifest search for repository impact; Snort rule availability; Dependabot alert state with `gh` |
 | Tools | `Bash`, `Read`, `Glob`, `Grep`, `Edit`, `Write`, `WebFetch` |
 
 Each vulnerability is analysed independently. The priority uses the VDB's CWSS score (0 to 10) when the response has one, otherwise a weighted score:
@@ -55,11 +55,11 @@ The score and factor breakdown go to each finding's `cwss` block in one consolid
 
 | Stage | Does |
 |---|---|
-| 1 | `vulnetix agent capabilities --force`; asks for the package manager if none is detected |
-| 2 | `vulnetix scan --evaluate-sca -o json --disable-memory > .vulnetix/upgrade/inventory.json` |
+| 1 | `vulnesis agent capabilities --force`; asks for the package manager if none is detected |
+| 2 | `vulnesis scan --evaluate-sca -o json --disable-memory > .vulnetix/upgrade/inventory.json` |
 | 3 | Plans each fix: a patch bump goes ahead, a minor bump asks first, a major bump needs your confirmation and a `dependency-choice` recommendation. Groups by manifest. |
 | 4 | Per item: `fix`, apply, `<package manager> install`, `dep-resolve` and retry on a conflict, `verify-fix`. A failure is logged and the run continues. |
-| 5 | `vulnetix scan --evaluate-sca --severity high --exploits weaponized -o json` |
+| 5 | `vulnesis scan --evaluate-sca --severity high --exploits weaponized -o json` |
 | 6 | Report of what was upgraded, skipped and failed |
 
 ## compliance-bundler
@@ -68,25 +68,25 @@ Writes to `.vulnetix/compliance/<YYYYMMDDTHHMMSSZ>/`; every run is a new directo
 
 | File | From |
 |---|---|
-| `sbom.cdx.json` | `vulnetix scan -o json-cyclonedx` |
-| `licenses.spdx.json` | `vulnetix license -o json-spdx` |
-| `findings.sarif` | `vulnetix scan --evaluate-sast --evaluate-secrets --evaluate-sca -o json-sarif` |
-| `vex.cdx.json` | `vulnetix triage --provider vulnetix --vex-format cyclonedx -o json` |
+| `sbom.cdx.json` | `vulnesis scan -o json-cyclonedx` |
+| `licenses.spdx.json` | `vulnesis license -o json-spdx` |
+| `findings.sarif` | `vulnesis scan --evaluate-sast --evaluate-secrets --evaluate-sca -o json-sarif` |
+| `vex.cdx.json` | `vulnesis triage --provider vulnetix --vex-format cyclonedx -o json` |
 | `*.sig.bundle` | `cosign sign-blob --yes`, when you ask to sign and `cosign` is installed |
 | `manifest.json` | SHA-256 of every file |
 | `README.md` | A Markdown index |
 
-With your agreement it uploads the SBOM and VEX with `vulnetix upload --file`.
+With your agreement it uploads the SBOM and VEX with `vulnesis upload --file`.
 
 ## incident-responder
 
 | Stage | Does |
 |---|---|
-| 1 | Loads capabilities and memory; pulls `vulnetix vdb sightings`, `kev get`, `iocs`, `attack-techniques`, `fixes` and `remediation plan` for the CVE |
+| 1 | Loads capabilities and memory; pulls `vulnesis vdb sightings`, `kev get`, `iocs`, `attack-techniques`, `fixes` and `remediation plan` for the CVE |
 | 2 | **Active** if KEV-listed, sighted within 30 days, or EPSS above 0.5. Otherwise dormant: it recommends `fix` and stops. |
 | 3 | IOCs and ATT&CK summary; a STIX bundle at `.vulnetix/iocs/<VULN_ID>.stix.json` when `derived.soar` is `stix` |
 | 4 | Snort, YARA and Nuclei content to `.vulnetix/detection/<VULN_ID>/`, for the engines installed |
-| 5 | Patch path with `verify-fix`; workarounds from `vulnetix vdb workarounds` |
+| 5 | Patch path with `verify-fix`; workarounds from `vulnesis vdb workarounds` |
 | 6 | OpenVEX to `.vulnetix/vex/<VULN_ID>.<timestamp>.vex.json` |
 | 7 | Report |
 

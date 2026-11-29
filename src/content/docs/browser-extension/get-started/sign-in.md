@@ -13,7 +13,7 @@ Open the sidebar and choose **Sign in**, or open the extension's options page. T
 
 ## Sign in with your browser
 
-The device-code flow, the same one `vulnetix auth login` uses.
+The device-code flow, the same one `vulnesis auth login` uses.
 
 1. Choose **Sign in with browser**. The extension calls `POST https://www.vulnes.is/api/site/v1/cli/device/authorize`.
 2. It shows a user code and **Open verification page**. Approve the code from a browser session that is already signed in to Vulnetix. The code can be copied, or entered at the shown address on another device.

@@ -1,7 +1,7 @@
 ---
 title: Supported ecosystems and files
 nav: Ecosystems
-description: Every manifest, lockfile, SBOM and pipeline file vulnetix sca recognises, the ecosystem it maps to, and whether it has a parser.
+description: Every manifest, lockfile, SBOM and pipeline file vulnesis sca recognises, the ecosystem it maps to, and whether it has a parser.
 order: 1
 sources: [cli/internal/scan/detector.go, cli/cmd/scan.go]
 checked: [cli@4c8c3b7]
@@ -66,7 +66,7 @@ Pip requirements files with other names are also read:
 
 ## Containers, Kubernetes and Helm
 
-These are read by `vulnetix containers` and by `vulnetix scan`. `vulnetix sca` drops them. See [Containers](/sca/containers/containers/).
+These are read by `vulnesis containers` and by `vulnesis scan`. `vulnesis sca` drops them. See [Containers](/sca/containers/containers/).
 
 | File | Ecosystem | Extracted |
 |---|---|---|
@@ -101,9 +101,9 @@ Packages installed by a CI job or a script, with no manifest, are found from the
 
 | Command | Language manifests | Containers, Kubernetes, Helm | Terraform, Nix | SBOM inputs |
 |---|---|---|---|---|
-| `vulnetix sca` | yes | no | no | yes |
-| `vulnetix containers` | no | yes | no | no |
-| `vulnetix iac` | no | no | yes | no |
-| `vulnetix scan` | yes | yes | yes | yes |
+| `vulnesis sca` | yes | no | no | yes |
+| `vulnesis containers` | no | yes | no | no |
+| `vulnesis iac` | no | no | yes | no |
+| `vulnesis scan` | yes | yes | yes | yes |
 
 `sca` reads files that `.gitignore` excludes, because install directories are usually ignored. `containers` and `iac` skip them unless you pass `--include-ignored`.

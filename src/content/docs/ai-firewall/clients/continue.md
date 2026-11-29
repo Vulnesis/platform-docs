@@ -12,8 +12,8 @@ Continue runs inside VS Code and JetBrains IDEs and calls whatever model entries
 ## With the CLI
 
 ```bash
-vulnetix ai-firewall key set openai --from-env OPENAI_KEY   # once per organisation
-vulnetix ai-firewall install continue --model gpt-4o-mini
+vulnesis ai-firewall key set openai --from-env OPENAI_KEY   # once per organisation
+vulnesis ai-firewall install continue --model gpt-4o-mini
 ```
 
 It writes two files, both user scope:
@@ -56,7 +56,7 @@ chmod 600 ~/.continue/.env
 
 ## Verify
 
-`vulnetix ai-firewall status` should show `continue` as `wired`. `points elsewhere` means the entry's `apiBase` is not the gateway, and raises `bypasses_firewall`. Then send a chat message from the IDE with the wired model selected.
+`vulnesis ai-firewall status` should show `continue` as `wired`. `points elsewhere` means the entry's `apiBase` is not the gateway, and raises `bypasses_firewall`. Then send a chat message from the IDE with the wired model selected.
 
 ## Limits
 

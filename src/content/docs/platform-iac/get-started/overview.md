@@ -27,20 +27,20 @@ spec:
 |---|---|---|
 | Kinds | Every kind in `config-schemas` (the catalogue says which release), from the quality gate and jail policy to the organization's members, the Software Factory, TEA, SIEM and cloud connections. Each page has the fields, rules, Minimal and Advanced samples in YAML, HCL and CLI, and how apply treats it. | [Kind catalogue](/platform-iac/kinds/catalogue/) |
 | Config engine | The server side that plans, applies and exports every kind, records who manages each object, and reports status. All kinds are served except `LicensePolicy` and `LicenseExceptions`, which are validate only. | [Engine](/platform-iac/reference/engine/), [Config API](/platform-iac/reference/config-api/) |
-| CLI | `vulnetix config validate`, `kinds` and `schema` work offline; `plan`, `apply` and `export` use the engine. | [Validate](/platform-iac/cli/validate/), [Plan](/platform-iac/cli/plan/), [Apply](/platform-iac/cli/apply/), [Export](/platform-iac/cli/export/) |
+| CLI | `vulnesis config validate`, `kinds` and `schema` work offline; `plan`, `apply` and `export` use the engine. | [Validate](/platform-iac/cli/validate/), [Plan](/platform-iac/cli/plan/), [Apply](/platform-iac/cli/apply/), [Export](/platform-iac/cli/export/) |
 | CEL | A `when` or `selector` expression on jail rules, risk rules, suppressions, package list entries, AI guardrails and detection rule feeds. | [CEL rule expressions](/platform-iac/reference/cel/) |
 | Terraform and OpenTofu | The `vulnesis/resolve` provider, one resource per kind, published on the Terraform and OpenTofu registries, and two AWS modules on the Terraform registry. | [Terraform and OpenTofu](/platform-iac/terraform/) |
 | GitHub Actions | Plan on pull requests, apply on the default branch. | [config-plan](/platform-iac/github-actions/config-plan/), [config-apply](/platform-iac/github-actions/config-apply/) |
 | Schemas | Signed JSON Schemas, with pinned and `latest` URLs. | [Schema releases](/platform-iac/schemas/releases/) |
 
 > [!CAREFUL] Validating is not applying
-> `vulnetix config validate` checks documents and changes nothing in your organization. `vulnetix config plan` shows what applying would change, and `vulnetix config apply` changes it. A CLI release embeds one release of the schemas and refuses a kind added after it as unknown, so check the CLI line on a kind's page; the [roadmap](/platform-iac/planned/roadmap/) lists the gaps.
+> `vulnesis config validate` checks documents and changes nothing in your organization. `vulnesis config plan` shows what applying would change, and `vulnesis config apply` changes it. A CLI release embeds one release of the schemas and refuses a kind added after it as unknown, so check the CLI line on a kind's page; the [roadmap](/platform-iac/planned/roadmap/) lists the gaps.
 
 ## Three ways to apply a document
 
 | Way | Use it when | Credential |
 |---|---|---|
-| `vulnetix config apply` | You keep documents in `.vulnetix/config` or pipe them in; a person or CI applies them. | The ApiKey of a `developer` or `owner` service account, or an owner login |
+| `vulnesis config apply` | You keep documents in `.vulnetix/config` or pipe them in; a person or CI applies them. | The ApiKey of a `developer` or `owner` service account, or an owner login |
 | The `config-apply` workflow node and the GitHub Actions | A config repository should manage the tenant on every push to its default branch, with an approval. | The same token |
 | Terraform or OpenTofu | The rest of your infrastructure is already Terraform. | The same token |
 

@@ -12,13 +12,13 @@ The Package Firewall is for organisations that want to decide which package vers
 
 The Package Firewall is an authenticating proxy at `https://packages.vulnes.is`. You point a package manager at it instead of the public registry. For every request it checks your organization's credentials and add-on, fetches the document from an upstream mirror, applies your organization's policy and curation lists, and then serves, filters or refuses the response.
 
-Policy is per organization and applies to every ecosystem your organization can use. You configure it in the Resolve Platform at [www.vulnes.is/resolve/package-firewall](https://www.vulnes.is/resolve/package-firewall) or with `vulnetix config set package-firewall`.
+Policy is per organization and applies to every ecosystem your organization can use. You configure it in the Resolve Platform at [www.vulnes.is/resolve/package-firewall](https://www.vulnes.is/resolve/package-firewall) or with `vulnesis config set package-firewall`.
 
 ## Ecosystems
 
 Each ecosystem has a route prefix under `https://packages.vulnes.is`. Go is served at the root.
 
-| Ecosystem | ID | Proxy URL | Mode | Plan | Cooldown | `vulnetix package-firewall` |
+| Ecosystem | ID | Proxy URL | Mode | Plan | Cooldown | `vulnesis package-firewall` |
 |---|---|---|---|---|---|---|
 | [Go modules](/package-firewall/clients/go/) | `go` | `/` | native | Add-on | yes | `go` |
 | [pkg.go.dev API](/package-firewall/clients/go-dev/) | `go-dev` | `/go-dev` | filter | Free | no | `go-dev` |
@@ -49,7 +49,7 @@ Each ecosystem has a route prefix under `https://packages.vulnes.is`. Go is serv
 - **ID** is the value you use for mirrors, curation entries and decision-log filters.
 - **Plan**: Free means every account can use it on any plan: the pkg.go.dev API (`go-dev`) and the AUR (`aur`). Add-on means the organization has the Package Firewall add-on ($125 a month, bought in the Resolve Platform under [Billing](https://www.vulnes.is/resolve/billing#addons)) or is on the Enterprise plan, which includes every add-on. That covers every other ecosystem, including the Go module proxy at `/`, Arch Linux (pacman), Homebrew and its bottles. The Resolve Platform plan (Community, Pro, Business or Enterprise) no longer decides which ecosystems you can use. A request for an add-on ecosystem without the add-on returns `402`; see [Block responses](/package-firewall/reference/responses/#plan).
 - **Cooldown** says whether the [cooldown window](/package-firewall/policy/settings/#cooldown) is enforced for that ecosystem today.
-- **manual** means `vulnetix package-firewall <ecosystem>` exits 1 with `automatic <name> configuration is not implemented yet`. The client page gives the configuration to write yourself.
+- **manual** means `vulnesis package-firewall <ecosystem>` exits 1 with `automatic <name> configuration is not implemented yet`. The client page gives the configuration to write yourself.
 
 ## Filter, gate and native
 
@@ -65,14 +65,14 @@ Details of the request path are on [How it works](/package-firewall/get-started/
 
 ## Get started
 
-1. Sign in with the CLI: `vulnetix auth login`.
-2. Point a package manager at the firewall, for example `vulnetix package-firewall npm`. See [Quickstart](/package-firewall/get-started/quickstart/).
-3. Set a policy: `vulnetix config set package-firewall --block-malware true --block-kev true`. See [Policy settings](/package-firewall/policy/settings/).
+1. Sign in with the CLI: `vulnesis auth login`.
+2. Point a package manager at the firewall, for example `vulnesis package-firewall npm`. See [Quickstart](/package-firewall/get-started/quickstart/).
+3. Set a policy: `vulnesis config set package-firewall --block-malware true --block-kev true`. See [Policy settings](/package-firewall/policy/settings/).
 4. Allow or deny named packages and versions with [allow and deny lists](/package-firewall/curation/lists/), and work the [review queue](/package-firewall/curation/review/).
 5. Watch decisions in the [decision log](/package-firewall/operations/decision-log/).
 
 ## Platform IaC
 
-The firewall policy and its mirrors are the [`PackageFirewallPolicy`](/platform-iac/kinds/package-firewall-policy/) kind, and the allow and deny lists are [`PackageList`](/platform-iac/kinds/package-list/) documents of purls. A list entry can take a `when` over the package's signals (malware, CVSS, EPSS, KEV, age and more); see [CEL rule expressions](/platform-iac/reference/cel/). `vulnetix config set package-firewall` and `config get package-firewall` are the imperative forms (see [CLI commands](/package-firewall/reference/commands/)). Both kinds have Terraform resources: [Terraform and OpenTofu](/platform-iac/terraform/).
+The firewall policy and its mirrors are the [`PackageFirewallPolicy`](/platform-iac/kinds/package-firewall-policy/) kind, and the allow and deny lists are [`PackageList`](/platform-iac/kinds/package-list/) documents of purls. A list entry can take a `when` over the package's signals (malware, CVSS, EPSS, KEV, age and more); see [CEL rule expressions](/platform-iac/reference/cel/). `vulnesis config set package-firewall` and `config get package-firewall` are the imperative forms (see [CLI commands](/package-firewall/reference/commands/)). Both kinds have Terraform resources: [Terraform and OpenTofu](/platform-iac/terraform/).
 
 When [Drift protection](/platform-iac/guides/drift-protection/) is on, a change made in the Resolve Platform or through a legacy API to the package firewall policy or its package lists that is managed as code (by Terraform or a repository) is refused with HTTP 409 `managed_by_platform_iac`. Change it where it is declared, or ask an owner to turn Drift protection off.

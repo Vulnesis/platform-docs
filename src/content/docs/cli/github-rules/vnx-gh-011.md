@@ -18,7 +18,7 @@ Secrets are only sent to a runner when referenced. toJSON(secrets) or a dynamic 
 | Severity | High |
 | Confidence | high |
 | CWE | [CWE-200](https://cwe.mitre.org/data/definitions/200.html), [CWE-532](https://cwe.mitre.org/data/definitions/532.html) |
-| Command | `vulnetix gha workflows`, `vulnetix gha audit` |
+| Command | `vulnesis gha workflows`, `vulnesis gha audit` |
 
 ## Remediation
 
@@ -27,7 +27,7 @@ Reference each secret by name, only in the step that needs it.
 ## Run only this rule
 
 ```sh
-vulnetix gha workflows --rule VNX-GH-011
+vulnesis gha workflows --rule VNX-GH-011
 ```
 
 ## Scoring

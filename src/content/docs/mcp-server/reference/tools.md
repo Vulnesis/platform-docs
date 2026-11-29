@@ -134,7 +134,7 @@ The allowed prefixes are listed on [vdb_request](/mcp-server/tools/vdb-request/)
 | `vulnetix_auth_start` | none | `POST https://www.vulnes.is/api/site/v1/cli/device/authorize` |
 | `vulnetix_auth_poll` | `handle` string, at least 8 characters, required | `POST https://www.vulnes.is/api/site/v1/cli/device/token` |
 
-`vulnetix_auth_start` and `vulnetix_auth_poll` need the `MCP_AEAD_KEY` secret on the deployment. Without it they return an error result telling you to run `vulnetix auth login` instead. See [Authentication](/mcp-server/get-started/authentication/).
+`vulnetix_auth_start` and `vulnetix_auth_poll` need the `MCP_AEAD_KEY` secret on the deployment. Without it they return an error result telling you to run `vulnesis auth login` instead. See [Authentication](/mcp-server/get-started/authentication/).
 
 ## Returned fields
 

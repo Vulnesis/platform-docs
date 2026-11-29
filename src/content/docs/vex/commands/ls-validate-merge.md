@@ -14,9 +14,9 @@ All three take `--vex <file|dir>` (repeatable, required) and `-o pretty|json`. I
 Lists every statement and what it asserts, so you can review a set of documents before trusting it to suppress anything.
 
 ```bash
-vulnetix vex ls --vex ./vex/
-vulnetix vex ls --vex ./vex/ --status not_affected
-vulnetix vex ls --vex vendor.openvex.json -o json
+vulnesis vex ls --vex ./vex/
+vulnesis vex ls --vex ./vex/ --status not_affected
+vulnesis vex ls --vex vendor.openvex.json -o json
 ```
 
 | Flag | Default | Description |
@@ -28,8 +28,8 @@ vulnetix vex ls --vex vendor.openvex.json -o json
 A document can parse and still assert nothing usable. `validate` reports these problems.
 
 ```bash
-vulnetix vex validate --vex vendor.openvex.json
-vulnetix vex validate --vex ./vex/ -o json
+vulnesis vex validate --vex vendor.openvex.json
+vulnesis vex validate --vex ./vex/ -o json
 ```
 
 | Problem | Fatal | Why |
@@ -54,8 +54,8 @@ Exits `1` when any problem is fatal.
 Combines documents into one OpenVEX 0.2.0 document.
 
 ```bash
-vulnetix vex merge --vex vendor.openvex.json --vex ours.json --out merged.openvex.json
-vulnetix vex merge --vex ./vex/ --out merged.openvex.json
+vulnesis vex merge --vex vendor.openvex.json --vex ours.json --out merged.openvex.json
+vulnesis vex merge --vex ./vex/ --out merged.openvex.json
 ```
 
 | Flag | Default | Description |

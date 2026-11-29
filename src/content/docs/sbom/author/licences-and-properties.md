@@ -27,7 +27,7 @@ Each value lands where CycloneDX puts that kind of licence:
 A licence with a URL or its full text needs the `license.url` or `license.text` member, which only an [overlay](/sbom/author/overlay/) can set.
 
 ```bash
-vulnetix cdx --bom-license CC0-1.0
+vulnesis cdx --bom-license CC0-1.0
 ```
 
 ## Properties
@@ -41,7 +41,7 @@ CycloneDX properties are "a name-value store" for "data not officially supported
 The value is everything after the first `=`, so it may contain `=`. A name appears once: setting it again, from a flag or an overlay, replaces the value. The flag wins over an overlay.
 
 ```bash
-vulnetix cdx \
+vulnesis cdx \
   --bom-property acme:team=payments \
   --bom-property acme:cost-centre=4410 \
   --bom-property "acme:ticket=https://jira.acme.example/browse/SEC-12"

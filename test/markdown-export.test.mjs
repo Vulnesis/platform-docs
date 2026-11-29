@@ -14,7 +14,7 @@ test('page links point at the Markdown twin, keeping the anchor', () => {
   assert.equal(transformBody('[CLI](/cli/) and [home](/)'), '[CLI](/cli.md) and [home](/index.md)');
   assert.equal(transformBody('[overview](/cli/get-started/overview/)'), '[overview](/cli.md)');
   assert.equal(transformBody('[k]: /cli/get-started/install/'), '[k]: /cli/get-started/install.md');
-  assert.equal(transformBody('[`vulnetix config plan`](/platform-iac/cli/plan/)'), '[`vulnetix config plan`](/platform-iac/cli/plan.md)');
+  assert.equal(transformBody('[`vulnesis config plan`](/platform-iac/cli/plan/)'), '[`vulnesis config plan`](/platform-iac/cli/plan.md)');
 });
 
 test('assets, external links and code are left alone', () => {

@@ -10,8 +10,8 @@ updated: 02 Nov 2026
 Two commands take `--sign`:
 
 ```bash
-vulnetix cdx --sign
-vulnetix bom enrich vendor.cdx.json --out enriched.cdx.json --sign
+vulnesis cdx --sign
+vulnesis bom enrich vendor.cdx.json --out enriched.cdx.json --sign
 ```
 
 The signature uses the identity of the machine running the command: a workflow reference in CI. It is not a Vulnesis credential. A scan run in your pipeline is better attested by you than by the tool vendor, and the result verifies with `cosign verify-blob` against public Sigstore.
@@ -48,7 +48,7 @@ These are the names `cosign verify-blob` expects and the names the Vulnesis rele
 ## Verifying
 
 ```bash
-vulnetix attest verify .vulnetix/sbom.cdx.json
+vulnesis attest verify .vulnetix/sbom.cdx.json
 ```
 
 Or with cosign:

@@ -116,4 +116,4 @@ Put a `nosec` comment on the line, or on line 1 to cover the whole file. Use the
 // nosec vnx-ruby-009
 ```
 
-Or record an ignore rule: `vulnetix ignore add --rule vnx-ruby-009 --reason "..."`. See [Suppressing findings](/sast/guides/suppressing-findings/).
+Or record an ignore rule: `vulnesis ignore add --rule vnx-ruby-009 --reason "..."`. See [Suppressing findings](/sast/guides/suppressing-findings/).

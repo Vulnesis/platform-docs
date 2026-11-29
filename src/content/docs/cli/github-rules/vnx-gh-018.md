@@ -18,7 +18,7 @@ issue_comment runs with a write token and secrets, and anyone who can comment ca
 | Severity | High |
 | Confidence | medium |
 | CWE | [CWE-862](https://cwe.mitre.org/data/definitions/862.html), [CWE-863](https://cwe.mitre.org/data/definitions/863.html) |
-| Command | `vulnetix gha workflows`, `vulnetix gha audit` |
+| Command | `vulnesis gha workflows`, `vulnesis gha audit` |
 | Uses, when available | repo, to rate each finding against the repository's own configuration. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Gate the job on github.event.comment.author_association being OWNER, MEMBER or C
 ## Run only this rule
 
 ```sh
-vulnetix gha workflows --rule VNX-GH-018
+vulnesis gha workflows --rule VNX-GH-018
 ```
 
 ## Scoring

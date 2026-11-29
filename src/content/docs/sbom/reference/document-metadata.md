@@ -29,7 +29,7 @@ On `cdx`, `aibom`, `cbom` and the scan family, the first source that answers win
 | 4 | The repository owner the CI provider states (GitHub, GitLab, Azure DevOps, Bitbucket, Jenkins) |
 | 5 | The owner in the local git remote |
 
-The Vulnesis organisation id the run authenticated as (`VULNESIS_ORG_ID` or `--org-id`) never names a manufacturer. When a name resolves, it is added as the manufacturer's `bom-ref`, `urn:uuid:<org id>`. `vulnetix image` writes no manufacturer.
+The Vulnesis organisation id the run authenticated as (`VULNESIS_ORG_ID` or `--org-id`) never names a manufacturer. When a name resolves, it is added as the manufacturer's `bom-ref`, `urn:uuid:<org id>`. `vulnesis image` writes no manufacturer.
 
 Before CLI v4.15.0, `aibom` and `cbom` used only the git owner, and a scan that rewrote a `.vulnetix/sbom.cdx.json` which already had a `metadata` block kept the manufacturer that file had. A rescan now keeps the file's `serialNumber`, adds 1 to its `version`, and records this run's identity. See [Who made the document](/sbom/author/identity/) for every identity member you can set.
 
@@ -67,5 +67,5 @@ The labels are written to `metadata.properties` as `vulnetix:deployment/*`, to `
 
 ```bash
 export VULNESIS_CLUSTER=prod-eu VULNESIS_ENVIRONMENT=production
-vulnetix cdx --project payment-service --tag team=payments
+vulnesis cdx --project payment-service --tag team=payments
 ```

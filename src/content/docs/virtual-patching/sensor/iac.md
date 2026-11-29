@@ -1,6 +1,6 @@
 ---
 title: Sensors at scale
-description: Enroll vulnetix-sensor on fleets of Linux hosts from cloud-init, SSM, EMR bootstrap actions, Ansible and Terraform, and where containers and Lambda fit.
+description: Enroll vulnesis-sensor on fleets of Linux hosts from cloud-init, SSM, EMR bootstrap actions, Ansible and Terraform, and where containers and Lambda fit.
 order: 4
 nav: At scale
 sources: [vdb-site/docs/sensor-provisioning-api.md, cli/deploy/sensor/install.sh, cli/deploy/sensor/ssm-document.yaml, cli/deploy/sensor/README.md, cli/cmd/vulnetix-sensor/main.go]
@@ -16,11 +16,11 @@ Create the integration first: in the Resolve Platform, **Integrations → Device
 
 | Compute | How it gets credentials | Page |
 |---|---|---|
-| EC2, EMR, any systemd Linux host | Keyed enrollment (this page), or the org key in `/etc/vulnetix-sensor.env` | This page, and [Hosts and the exec guard](/virtual-patching/runtime/sensor-hosts/) |
+| EC2, EMR, any systemd Linux host | Keyed enrollment (this page), or the org key in `/etc/vulnesis-sensor.env` | This page, and [Hosts and the exec guard](/virtual-patching/runtime/sensor-hosts/) |
 | Kubernetes or ECS, in front of an app | Org key in a Secret | [Sidecar](/virtual-patching/runtime/sensor-sidecar/) |
 | Every Kubernetes node | Org key in a Secret | [DaemonSet](/virtual-patching/runtime/sensor-daemonset/) |
 | AWS Lambda | Org key in the function environment | [Lambda layer](/virtual-patching/runtime/sensor-lambda/) |
-| Fargate exec guard | Org key in the task's secrets | [Exec guard](/virtual-patching/runtime/sensor-hosts/#the-exec-guard-vulnetix-sensor-run) |
+| Fargate exec guard | Org key in the task's secrets | [Exec guard](/virtual-patching/runtime/sensor-hosts/#the-exec-guard-vulnesis-sensor-run) |
 
 ## Store the key
 
@@ -54,26 +54,26 @@ User data for any AMI with cloud-init, `curl` and the AWS CLI v2 (Amazon Linux 2
 ```yaml
 #cloud-config
 write_files:
-  - path: /usr/local/sbin/vulnetix-sensor-enroll
+  - path: /usr/local/sbin/vulnesis-sensor-enroll
     permissions: "0700"
     content: |
       #!/bin/sh
       set -eu
-      VERSION=v3.158.0
+      VERSION=v0.0.1
       REGION=<region>
       INTEGRATION=<integration-uuid>
       KID=<kid>
-      install -d -m 0700 /etc/vulnetix-sensor
+      install -d -m 0700 /etc/vulnesis-sensor
       umask 077
       aws secretsmanager get-secret-value --region "$REGION" \
         --secret-id vulnetix/sensor-mdm-key \
-        --query SecretString --output text > /etc/vulnetix-sensor/mdm.key
-      chmod 0600 /etc/vulnetix-sensor/mdm.key
+        --query SecretString --output text > /etc/vulnesis-sensor/mdm.key
+      chmod 0600 /etc/vulnesis-sensor/mdm.key
       curl -fsSL "https://raw.githubusercontent.com/Vulnesis/cli/$VERSION/deploy/sensor/install.sh" \
-        | sh -s -- --enroll --mdm-key /etc/vulnetix-sensor/mdm.key \
+        | sh -s -- --enroll --mdm-key /etc/vulnesis-sensor/mdm.key \
             --integration "$INTEGRATION" --kid "$KID"
 runcmd:
-  - [/usr/local/sbin/vulnetix-sensor-enroll]
+  - [/usr/local/sbin/vulnesis-sensor-enroll]
 ```
 
 Signed enrollment has a 5 minute clock window, so the instance clock must be right. On EC2 it is synced by the Amazon Time Sync Service from boot. The cloud-init output, including any enroll error, is in `/var/log/cloud-init-output.log`.
@@ -104,7 +104,7 @@ resource "aws_launch_template" "app" {
 
   iam_instance_profile { name = aws_iam_instance_profile.app.name }
 
-  user_data = base64encode(templatefile("${path.module}/vulnetix-sensor.cloud-config.yaml", {
+  user_data = base64encode(templatefile("${path.module}/vulnesis-sensor.cloud-config.yaml", {
     region      = var.region
     integration = var.vulnetix_integration_uuid
     kid         = var.vulnetix_kid
@@ -122,11 +122,11 @@ For instances that already run, send the script with the stock `AWS-RunShellScri
 
 ```bash
 aws ssm send-command --document-name AWS-RunShellScript \
-  --targets Key=tag:vulnetix-sensor,Values=on \
+  --targets Key=tag:vulnesis-sensor,Values=on \
   --parameters 'commands=[
-    "install -d -m 0700 /etc/vulnetix-sensor",
-    "umask 077; aws secretsmanager get-secret-value --secret-id vulnetix/sensor-mdm-key --query SecretString --output text > /etc/vulnetix-sensor/mdm.key",
-    "curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v3.158.0/deploy/sensor/install.sh | sh -s -- --enroll --mdm-key /etc/vulnetix-sensor/mdm.key --integration <integration-uuid> --kid <kid>"
+    "install -d -m 0700 /etc/vulnesis-sensor",
+    "umask 077; aws secretsmanager get-secret-value --secret-id vulnetix/sensor-mdm-key --query SecretString --output text > /etc/vulnesis-sensor/mdm.key",
+    "curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.0.1/deploy/sensor/install.sh | sh -s -- --enroll --mdm-key /etc/vulnesis-sensor/mdm.key --integration <integration-uuid> --kid <kid>"
   ]'
 ```
 
@@ -139,18 +139,18 @@ The older `deploy/sensor/ssm-document.yaml` (`VulnetixSensorInstall`) still work
 EMR bootstrap actions run on every node as the `hadoop` user, which has passwordless `sudo`. Upload the script from the cloud-init example to S3 and run it with `sudo`:
 
 ```bash
-aws s3 cp vulnetix-sensor-enroll s3://<bucket>/bootstrap/vulnetix-sensor-enroll
+aws s3 cp vulnesis-sensor-enroll s3://<bucket>/bootstrap/vulnesis-sensor-enroll
 
 aws emr create-cluster ... \
-  --bootstrap-actions Path=s3://<bucket>/bootstrap/run-as-root.sh,Name=vulnetix-sensor
+  --bootstrap-actions Path=s3://<bucket>/bootstrap/run-as-root.sh,Name=vulnesis-sensor
 ```
 
 ```sh
 #!/bin/sh
 # run-as-root.sh
 set -eu
-aws s3 cp s3://<bucket>/bootstrap/vulnetix-sensor-enroll /tmp/vulnetix-sensor-enroll
-sudo sh /tmp/vulnetix-sensor-enroll
+aws s3 cp s3://<bucket>/bootstrap/vulnesis-sensor-enroll /tmp/vulnesis-sensor-enroll
+sudo sh /tmp/vulnesis-sensor-enroll
 ```
 
 The EMR EC2 instance profile needs `secretsmanager:GetSecretValue` on the key and `s3:GetObject` on the scripts.
@@ -158,11 +158,11 @@ The EMR EC2 instance profile needs `secretsmanager:GetSecretValue` on the key an
 ## Ansible
 
 ```yaml
-- name: Enroll vulnetix-sensor
+- name: Enroll vulnesis-sensor
   hosts: sensors
   become: true
   vars:
-    vulnetix_version: v3.158.0
+    vulnetix_version: v0.0.1
     vulnetix_integration: <integration-uuid>
     vulnetix_kid: <kid>
     # From Ansible Vault, or a lookup such as amazon.aws.secretsmanager_secret
@@ -170,13 +170,13 @@ The EMR EC2 instance profile needs `secretsmanager:GetSecretValue` on the key an
   tasks:
     - name: Config directory
       ansible.builtin.file:
-        path: /etc/vulnetix-sensor
+        path: /etc/vulnesis-sensor
         state: directory
         mode: "0700"
 
     - name: Signing key
       ansible.builtin.copy:
-        dest: /etc/vulnetix-sensor/mdm.key
+        dest: /etc/vulnesis-sensor/mdm.key
         content: "{{ vulnetix_mdm_key }}\n"
         mode: "0600"
       no_log: true
@@ -184,22 +184,22 @@ The EMR EC2 instance profile needs `secretsmanager:GetSecretValue` on the key an
     - name: Installer
       ansible.builtin.get_url:
         url: "https://raw.githubusercontent.com/Vulnesis/cli/{{ vulnetix_version }}/deploy/sensor/install.sh"
-        dest: /usr/local/sbin/vulnetix-sensor-install.sh
+        dest: /usr/local/sbin/vulnesis-sensor-install.sh
         mode: "0700"
 
     - name: Install and enroll
       ansible.builtin.command:
         argv:
           - sh
-          - /usr/local/sbin/vulnetix-sensor-install.sh
+          - /usr/local/sbin/vulnesis-sensor-install.sh
           - --enroll
           - --mdm-key
-          - /etc/vulnetix-sensor/mdm.key
+          - /etc/vulnesis-sensor/mdm.key
           - --integration
           - "{{ vulnetix_integration }}"
           - --kid
           - "{{ vulnetix_kid }}"
-        creates: /etc/vulnetix-sensor/credential
+        creates: /etc/vulnesis-sensor/credential
 ```
 
 `creates` keeps later runs from re-enrolling. Drop it, or bump the version, to upgrade.

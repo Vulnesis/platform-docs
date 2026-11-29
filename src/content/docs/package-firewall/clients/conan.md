@@ -21,7 +21,7 @@ Conan 2 only. The default mirror is `center2.conan.io` because `center.conan.io`
 ## Automatic setup
 
 ```bash
-vulnetix package-firewall conan
+vulnesis package-firewall conan
 ```
 
 `~/.conan2/remotes.json`:
@@ -45,7 +45,7 @@ vulnetix package-firewall conan
 }
 ```
 
-Both files are written whole. Existing files are backed up to `.vulnetix.bak` and restored by `vulnetix package-firewall uninstall conan`.
+Both files are written whole. Existing files are backed up to `.vulnetix.bak` and restored by `vulnesis package-firewall uninstall conan`.
 
 ## Manual equivalent
 

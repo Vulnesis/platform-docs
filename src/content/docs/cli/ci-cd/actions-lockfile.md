@@ -15,7 +15,7 @@ gh actions-lock
 gh actions-lock --verify
 ```
 
-Refs such as `Vulnesis/cli/sast/python@v4` narrow to the exact release, and nested paths lock like any other. The third-party actions the composites use are pinned by commit SHA and locked with them.
+Refs such as `Vulnesis/cli/sast/python@v0.0.1` narrow to the exact release, and nested paths lock like any other. The third-party actions the composites use are pinned by commit SHA and locked with them.
 
 ## Local actions
 
@@ -42,16 +42,16 @@ A lock freezes an action's commit. It does not freeze what that commit downloads
 | `version` input | Installs |
 |---|---|
 | empty (the default) | The release this action ref was cut from |
-| `v4.23.1` | That release |
-| `v4` or `latest` | Whatever is newest when the job runs. A lock cannot freeze this |
+| `v0.0.1` | That release |
+| `v0` or `latest` | Whatever is newest when the job runs. A lock cannot freeze this |
 
 So leave `version` empty on a locked or SHA-pinned workflow. The action, its scripts and the binary then all come from one release.
 
 `verify-provenance` is on by default, so the action verifies the binary's signed provenance and its SHA-256 checksum. Release assets sit outside the lock: this check is what binds them to the release.
 
-## How @v4 moves
+## How a major tag moves
 
-`@v4` moves to a release only after a canary installs that release through its own `setup` action and confirms the binary is the tag. It only moves forward, so a locked commit stays reachable from its tag.
+A major tag such as `@v0` moves to a release only after a canary installs that release through its own `setup` action and confirms the binary is the tag. It only moves forward, so a locked commit stays reachable from its tag.
 
 ## Require lockfile
 

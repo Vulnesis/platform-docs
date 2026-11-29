@@ -13,8 +13,8 @@ Every platform page assumes this page. The pattern is the same everywhere: insta
 ```sh
 curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
 export PATH="$HOME/.local/bin:$PATH"
-vulnetix auth verify
-vulnetix scan --fail-on high -o dist/sbom.cdx.json -o dist/results.sarif
+vulnesis auth verify
+vulnesis scan --fail-on high -o dist/sbom.cdx.json -o dist/results.sarif
 ```
 
 ## Install
@@ -27,7 +27,7 @@ The install script needs `sh`, `curl` or `wget`, and CA certificates. It verifie
 | Debian, Ubuntu slim | `apt-get update && apt-get install -y --no-install-recommends curl ca-certificates` |
 | UBI, Fedora | `microdnf install -y curl` or `dnf install -y curl` |
 
-Pin a release for reproducible pipelines (`--version v4.0.0`), take the newest release of a major with a channel (`--version v4`), or leave it unpinned to get fixes without editing pipelines. See [Versions and release channels](/cli/ci-cd/versions-and-channels/). There is no published Vulnesis CLI container image: install into your build image, or bake an image of your own once (see [Containers](/cli/ci-cd/containers/)).
+Pin a release for reproducible pipelines (`--version v0.0.1`), take the newest release of a major with a channel (`--version v0`), or leave it unpinned to get fixes without editing pipelines. See [Versions and release channels](/cli/ci-cd/versions-and-channels/). There is no published Vulnesis CLI container image: install into your build image, or bake an image of your own once (see [Containers](/cli/ci-cd/containers/)).
 
 ## Credentials
 
@@ -36,7 +36,7 @@ Pin a release for reproducible pipelines (`--version v4.0.0`), take the newest r
 | `VULNESIS_ORG_ID` | Organisation UUID |
 | `VULNESIS_API_KEY` | ApiKey |
 
-Set them from the platform's secret store. Do not run `vulnetix auth login` on a runner. `vulnetix auth verify` as the first command fails the job at once when they are missing or revoked. Details: [Authentication in CI/CD](/cli/authentication/ci-cd/).
+Set them from the platform's secret store. Do not run `vulnesis auth login` on a runner. `vulnesis auth verify` as the first command fails the job at once when they are missing or revoked. Details: [Authentication in CI/CD](/cli/authentication/ci-cd/).
 
 Without credentials, scans still run against the community tier, but nothing is stored in Vulnetix.
 
@@ -44,14 +44,14 @@ Without credentials, scans still run against the community tier, but nothing is 
 
 | Goal | Command |
 |---|---|
-| Everything in one pass, one gate | `vulnetix scan` |
-| One scanner only | `vulnetix sca`, `sast`, `secrets`, `containers`, `iac`, `license`, `malscan` (see their segments) |
-| Inventories | `vulnetix cbom`, `vulnetix aibom` |
-| Look again in a later step, offline | `vulnetix report` |
-| Organisation jail policy | `vulnetix jail`, or `scan --jail` |
-| Repository and workflow posture | `vulnetix gha audit` (GitHub) |
-| Repository metrics and org graph | `vulnetix analyze` |
-| Another tool's SARIF, CycloneDX or SPDX | `vulnetix upload --file <report>`; on GitHub Actions `vulnetix gha upload` |
+| Everything in one pass, one gate | `vulnesis scan` |
+| One scanner only | `vulnesis sca`, `sast`, `secrets`, `containers`, `iac`, `license`, `malscan` (see their segments) |
+| Inventories | `vulnesis cbom`, `vulnesis aibom` |
+| Look again in a later step, offline | `vulnesis report` |
+| Organisation jail policy | `vulnesis jail`, or `scan --jail` |
+| Repository and workflow posture | `vulnesis gha audit` (GitHub) |
+| Repository metrics and org graph | `vulnesis analyze` |
+| Another tool's SARIF, CycloneDX or SPDX | `vulnesis upload --file <report>`; on GitHub Actions `vulnesis gha upload` |
 
 Each command publishes its own results when credentials are present. `upload` exists for reports other tools wrote.
 
@@ -60,8 +60,8 @@ Each command publishes its own results when credentials are present. `upload` ex
 Results always land in `<path>/.vulnetix/`; see [Files](/cli/reference/files/). For artifacts, write copies where your platform collects them:
 
 ```sh
-vulnetix scan -o dist/sbom.cdx.json -o dist/results.sarif   # CycloneDX and SARIF
-vulnetix scan -o json-cyclonedx > dist/sbom.cdx.json         # stdout instead
+vulnesis scan -o dist/sbom.cdx.json -o dist/results.sarif   # CycloneDX and SARIF
+vulnesis scan -o json-cyclonedx > dist/sbom.cdx.json         # stdout instead
 ```
 
 The SARIF files are written only when there are findings, so an artifact step must tolerate a missing file. `cbom`, `aibom` and `malscan` take `--output-file` for their document; on those commands `-o` is the terminal format.
@@ -71,9 +71,9 @@ The SARIF files are written only when there are findings, so an artifact step mu
 Without a gate the command reports and exits `0`.
 
 ```sh
-vulnetix scan --fail-on high
-vulnetix scan --fail-on kev,malware,unpinned,eol
-vulnetix scan --fail-on exploit=poc,lag=1,cooldown=3d
+vulnesis scan --fail-on high
+vulnesis scan --fail-on kev,malware,unpinned,eol
+vulnesis scan --fail-on exploit=poc,lag=1,cooldown=3d
 ```
 
 The rules are on [scan: when to fail](/cli/commands/scan/#when-to-fail). An organisation's stored quality-gate policy overrides these flags on authenticated runs. To report a breach without blocking a merge, use the platform's soft-fail (`continue-on-error`, `allow_failure`, `catchError`) rather than removing the gate.
@@ -99,7 +99,7 @@ The CLI uses Go's standard proxy handling: `HTTPS_PROXY`, `HTTP_PROXY` and `NO_P
 
 ## GitHub Actions: one action per command
 
-On GitHub, each command has a composite action, `uses: Vulnesis/cli/<name>@v4`. It installs the CLI, runs the command, and can publish to code scanning and the dependency graph, upload the files it wrote as an artifact, attest them and attach them to a release. Credentials are passed as environment variables only.
+On GitHub, each command has a composite action, `uses: Vulnesis/cli/<name>@v0.0.1`. It installs the CLI, runs the command, and can publish to code scanning and the dependency graph, upload the files it wrote as an artifact, attest them and attach them to a release. Credentials are passed as environment variables only.
 
 | Action | Page |
 |---|---|

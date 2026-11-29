@@ -18,7 +18,7 @@ Lines appended to $GITHUB_ENV become environment variables for every later step,
 | Severity | High |
 | Confidence | high |
 | CWE | [CWE-77](https://cwe.mitre.org/data/definitions/77.html), [CWE-427](https://cwe.mitre.org/data/definitions/427.html) |
-| Command | `vulnetix gha workflows`, `vulnetix gha audit` |
+| Command | `vulnesis gha workflows`, `vulnesis gha audit` |
 | Mappings | T1574 |
 
 ## Remediation
@@ -28,7 +28,7 @@ Do not write untrusted values to GITHUB_ENV/GITHUB_PATH. If a later step needs t
 ## Run only this rule
 
 ```sh
-vulnetix gha workflows --rule VNX-GH-002
+vulnesis gha workflows --rule VNX-GH-002
 ```
 
 ## Scoring

@@ -1,6 +1,6 @@
 ---
-title: vulnetix license
-nav: vulnetix license
+title: vulnesis license
+nav: vulnesis license
 description: How package licences are resolved, the rules and conflict matrix they are evaluated against, the output formats, and how licence checks run inside a scan.
 order: 1
 sources: [cli/cmd/license.go, cli/cmd/license_policy.go, cli/cmd/stored_licenses.go, cli/cmd/scan.go, cli/internal/license/detect.go, cli/internal/license/evaluate.go, cli/internal/license/category.go, cli/internal/license/policy.go, cli/internal/license/registries.go, cli/internal/license/types.go]
@@ -9,12 +9,12 @@ updated: 02 Nov 2026
 ---
 
 ```bash
-vulnetix license [flags]
+vulnesis license [flags]
 ```
 
 The command finds manifests, resolves each package's licence, and evaluates the set against built-in rules and your [policy](/sca/license/policy/). Findings are merged into `.vulnetix/sbom.cdx.json` next to vulnerability findings and tracked in `.vulnetix/memory.yaml`. When you are signed in the results are recorded as a snapshot. Without credentials nothing is uploaded, but the API, registries, deps.dev and GitHub are still asked about licences the local steps could not resolve.
 
-`vulnetix scan` runs the same pipeline unless `--no-licenses` is passed. `vulnetix sca` does not run it.
+`vulnesis scan` runs the same pipeline unless `--no-licenses` is passed. `vulnesis sca` does not run it.
 
 ## Flags
 
@@ -100,7 +100,7 @@ Dependencies in a scope the policy ignores (for example `dev`, `test`) produce n
 
 The merge into `.vulnetix/sbom.cdx.json` is keyed by source, so `scan` and `license` runs never overwrite each other's findings. The licence pass appends `vulnetix-license-analyzer` with its version to `metadata.tools` and leaves the document's `serialNumber`, `timestamp` and `manufacturer` alone. A finding that disappears on a later run (package removed, or licence changed) is marked resolved and written as VEX in the same SBOM.
 
-## Inside `vulnetix scan`
+## Inside `vulnesis scan`
 
 `scan` uses the same detection, policy, exceptions and memory path, so both reach the same verdict.
 
@@ -113,9 +113,9 @@ The merge into `.vulnetix/sbom.cdx.json` is keyed by source, so `scan` and `lice
 | `--exceptions-file` | `--exceptions-file` |
 
 ```bash
-vulnetix license --allow MIT,Apache-2.0 --mode individual
-vulnetix scan --allow MIT,Apache-2.0 --license-mode individual      # same findings
-vulnetix scan --evaluate-sca --evaluate-licenses --allow MIT        # licences need SCA's packages
+vulnesis license --allow MIT,Apache-2.0 --mode individual
+vulnesis scan --allow MIT,Apache-2.0 --license-mode individual      # same findings
+vulnesis scan --evaluate-sca --evaluate-licenses --allow MIT        # licences need SCA's packages
 ```
 
 `--evaluate-licenses` alone resolves nothing, because licences are evaluated on the packages the SCA pass resolves.
@@ -127,4 +127,4 @@ vulnetix scan --evaluate-sca --evaluate-licenses --allow MIT        # licences n
 | `0` | Finished; `--severity` not breached |
 | `1` | `--severity` breached, or an error |
 
-`vulnetix license exceptions check` also exits `1` when any exception has expired.
+`vulnesis license exceptions check` also exits `1` when any exception has expired.

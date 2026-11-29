@@ -8,7 +8,7 @@ checked: [cli@4c8c3b7]
 updated: 02 Nov 2026
 ---
 
-The Vulnesis CLI has no proxy settings of its own. Its HTTP client uses Go's standard proxy and TLS environment, so the same variables that work for `curl` work for `vulnetix`.
+The Vulnesis CLI has no proxy settings of its own. Its HTTP client uses Go's standard proxy and TLS environment, so the same variables that work for `curl` work for `vulnesis`.
 
 ## Hosts to allow
 
@@ -38,15 +38,15 @@ If a proxy allowlist misses one of these, only the feature that uses it breaks.
 | `VULNESIS_SCA_TIMEOUT` | `scan` (SCA) and the language server | Per-request deadline for SCA batches, in seconds. Default 75, clamped to 10 to 300. |
 | `VULNESIS_HTTP_TRACE` | the VDB client | Any value prints one line per HTTP request to stderr: sequence, start offset, duration, status, method, host and path |
 
-Go reads the proxy variables once per process. Set them before you run `vulnetix`.
+Go reads the proxy variables once per process. Set them before you run `vulnesis`.
 
 ```bash
 export HTTPS_PROXY="http://proxy.example.com:8080"
 export NO_PROXY="localhost,127.0.0.1,.example.com"
 export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt   # includes your corporate CA
 
-vulnetix auth verify
-vulnetix scan
+vulnesis auth verify
+vulnesis scan
 ```
 
 Credentials in a proxy URL must be URL-encoded: a password `p@ss` is written `p%40ss`.
@@ -71,9 +71,9 @@ There is no way to turn TLS verification off: no `--skip-tls-verify`, no `--inse
 ## Diagnosing
 
 ```bash
-vulnetix auth status                     # which credential is active, and where it came from
-vulnetix -v auth verify                  # does it reach the API through the proxy
-VULNESIS_HTTP_TRACE=1 vulnetix scan      # every request, with timing
+vulnesis auth status                     # which credential is active, and where it came from
+vulnesis -v auth verify                  # does it reach the API through the proxy
+VULNESIS_HTTP_TRACE=1 vulnesis scan      # every request, with timing
 curl -x "$HTTPS_PROXY" -sI https://api-vdb.vulnes.is/ | head -1   # the proxy itself, without the CLI
 ```
 
@@ -92,7 +92,7 @@ curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir ~/.local/bi
 
 ### GitHub Actions on a self-hosted runner
 
-The `Vulnesis/cli@v4` action downloads the released binary with `install.sh`, so it needs `cli.vulnes.is` and `github.com`; it does not need Go.
+The `Vulnesis/cli@v0.0.1` action downloads the released binary with `install.sh`, so it needs `cli.vulnes.is` and `github.com`; it does not need Go.
 
 ```yaml
 jobs:
@@ -103,11 +103,11 @@ jobs:
       NO_PROXY: ${{ vars.CORPORATE_NO_PROXY }}
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli@v4
+      - uses: Vulnesis/cli@v0.0.1
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
-      - run: vulnetix scan
+      - run: vulnesis scan
 ```
 
 ### GitLab CI
@@ -122,7 +122,7 @@ vulnetix:
     - apt-get update && apt-get install -y curl ca-certificates git
     - curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir /usr/local/bin
   script:
-    - vulnetix scan
+    - vulnesis scan
 ```
 
 Set `VULNESIS_ORG_ID` and `VULNESIS_API_KEY` as masked CI variables; the CLI reads them directly, with no login step. `git` needs its own proxy setting (`git config --global http.proxy "$HTTPS_PROXY"`) if the job clones through the proxy.
@@ -141,7 +141,7 @@ pipeline {
   stages {
     stage('Scan') {
       steps {
-        sh 'vulnetix scan'
+        sh 'vulnesis scan'
       }
     }
   }

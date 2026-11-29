@@ -64,7 +64,7 @@ Two consumers read a connection today, and they get the credential in different 
 | Consumer | Ecosystems | What it gets | Status |
 |---|---|---|---|
 | The manifest curator's lockfile resolver, through `vdb-lock-runner` | `npm`, `pypi`, `maven` | The stored login, for one job | In place; the runner side is an operator opt-in |
-| `vulnetix image` | `oci` | A short-lived pull token for one repository | In the CLI release after v4.5.0 (see below) |
+| `vulnesis image` | `oci` | A short-lived pull token for one repository | In the CLI release after v4.5.0 (see below) |
 | Dependency fetches by the SCA processors | any | Would ask for the login by package name | Not connected |
 
 Either way, a credential reaches a process for one request, for the organisation that owns it and for the registry host it was stored for. It is not written to a plan, a job row, a log, an error or a result. Every read of the vault entry is recorded in the vault activity log, and the organisation is limited to 600 such reads an hour.
@@ -106,7 +106,7 @@ What the runner does with a login:
 
 ### Container images with the CLI
 
-`vulnetix image` reads a private image with your own connection when you are signed in. This is in the CLI release after v4.5.0; v4.5.0 and earlier read a registry with your own Docker credentials only. The CLI asks Vulnesis, with `POST /v1/scan-registries/oci-token`, for a pull token for the one repository it is about to read. Vulnesis does the registry's own token exchange and returns that token, which the registry expires within minutes and which reads only that repository. The stored login never reaches the machine.
+`vulnesis image` reads a private image with your own connection when you are signed in. This is in the CLI release after v4.5.0; v4.5.0 and earlier read a registry with your own Docker credentials only. The CLI asks Vulnesis, with `POST /v1/scan-registries/oci-token`, for a pull token for the one repository it is about to read. Vulnesis does the registry's own token exchange and returns that token, which the registry expires within minutes and which reads only that repository. The stored login never reaches the machine.
 
 - The caller must be an owner, admin or member of the organisation, on a plan with registry credentials. The connection must be an enabled `oci` connection on exactly that host whose scope serves the repository. Anything else, including a host you have not connected and another organisation's host, answers `403 no_connection` without opening the vault.
 - A registry that has no token service (it asks for basic authentication, as a bare `registry:2` with an htpasswd file does) and a connection that stores a bearer token cannot issue a short-lived token. They answer `409 no_ephemeral_credential`, and the CLI uses your own `docker login`. The long-lived login is not handed out to make that work.

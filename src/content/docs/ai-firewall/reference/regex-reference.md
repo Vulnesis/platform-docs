@@ -68,13 +68,13 @@ A negative lookbehind that excludes a known-safe prefix becomes an alternation o
 |---|---|---|
 | Resolve Platform editor | as you type | Flags lookarounds before saving |
 | Resolve Platform API (`POST` and `PUT /v1/ai-firewall/guardrails`) | on save, when the request includes `ruleType` | `400 pattern is not a valid regex (Go RE2 syntax ...)` |
-| CLI API (`vulnetix ai-firewall policy guardrail`) | on create, and on update when `--rule-type` is also passed | `400 pattern is not a valid regex: ...` |
-| `vulnetix ai-firewall apply` | before any server call | refuses the file, with a hint when the pattern has `(?=`, `(?!` or `(?<` |
-| `vulnetix ai-firewall status` | on demand | `guardrail_pattern_invalid` warning for stored rules |
+| CLI API (`vulnesis ai-firewall policy guardrail`) | on create, and on update when `--rule-type` is also passed | `400 pattern is not a valid regex: ...` |
+| `vulnesis ai-firewall apply` | before any server call | refuses the file, with a hint when the pattern has `(?=`, `(?!` or `(?<` |
+| `vulnesis ai-firewall status` | on demand | `guardrail_pattern_invalid` warning for stored rules |
 | Gateway | at request time | the rule is skipped |
 
 > [!CAREFUL] An update that changes only the pattern is not validated
-> Both APIs judge a pattern against its rule type, and an update that sends a new pattern without the rule type skips the check. `vulnetix ai-firewall policy guardrail <name> --uuid <uuid> --pattern <p>` can therefore store a pattern the gateway will skip. Pass `--rule-type` with every pattern change, or change patterns through `apply`, which always validates.
+> Both APIs judge a pattern against its rule type, and an update that sends a new pattern without the rule type skips the check. `vulnesis ai-firewall policy guardrail <name> --uuid <uuid> --pattern <p>` can therefore store a pattern the gateway will skip. Pass `--rule-type` with every pattern change, or change patterns through `apply`, which always validates.
 
 A `blocked_pattern` with an empty pattern is refused at write time. A `pii_redact` with an empty pattern is valid and selects the built-in detectors.
 

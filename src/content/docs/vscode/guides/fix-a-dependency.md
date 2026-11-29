@@ -46,7 +46,7 @@ Before you change a version, read the hover card. A theoretical critical in code
 | `EPSS n%` on an advisory line | The probability of exploitation in the next 30 days |
 | `CVSS n` on an advisory line | Base severity score |
 
-Reachability (whether your code calls the vulnerable function) is not available in the editor; `vulnetix scan` signed in reports it.
+Reachability (whether your code calls the vulnerable function) is not available in the editor; `vulnesis scan` signed in reports it.
 
 ## A transitive dependency
 
@@ -73,8 +73,8 @@ In order of preference:
 The editor fixes one line at a time. To plan and apply fixes across a repository, use the CLI, which resolves targets the same way and also runs the package manager and rescans:
 
 ```sh
-vulnetix fix --strategy safest --max-major-bump 0 --dry-run   # show the plan
-vulnetix fix --strategy safest --max-major-bump 0             # apply interactively
+vulnesis fix --strategy safest --max-major-bump 0 --dry-run   # show the plan
+vulnesis fix --strategy safest --max-major-bump 0             # apply interactively
 ```
 
-See [SCA](/sca/) for `vulnetix fix` and `vulnetix scan --sca-autofix`.
+See [SCA](/sca/) for `vulnesis fix` and `vulnesis scan --sca-autofix`.

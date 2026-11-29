@@ -18,7 +18,7 @@ Admin access includes disabling branch protection, reading environment configura
 | Severity | Medium |
 | Confidence | high |
 | CWE | [CWE-269](https://cwe.mitre.org/data/definitions/269.html) |
-| Command | `vulnetix gha settings`, `vulnetix gha audit` |
+| Command | `vulnesis gha settings`, `vulnesis gha audit` |
 | Needs | collaborators. Without them the rule is reported as not evaluated, never as passed. |
 
 ## Remediation
@@ -28,7 +28,7 @@ Reduce outside collaborators to write or lower, or bring them into the organisat
 ## Run only this rule
 
 ```sh
-vulnetix gha settings --rule VNX-GH-217
+vulnesis gha settings --rule VNX-GH-217
 ```
 
 ## Scoring

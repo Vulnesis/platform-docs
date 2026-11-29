@@ -7,7 +7,7 @@ checked: [package-firewall@77cd1a5, vdb-site@1a06d67, saas@50cedf37]
 updated: 04 Nov 2026
 ---
 
-Each organization has one allow list and one deny list, curated on the Resolve Platform's **Curation** tab at [www.vulnes.is/resolve/package-firewall](https://www.vulnes.is/resolve/package-firewall#curation). They can also be written as a [`PackageList`](/platform-iac/kinds/package-list/) document and applied with `vulnetix config apply`.
+Each organization has one allow list and one deny list, curated on the Resolve Platform's **Curation** tab at [www.vulnes.is/resolve/package-firewall](https://www.vulnes.is/resolve/package-firewall#curation). They can also be written as a [`PackageList`](/platform-iac/kinds/package-list/) document and applied with `vulnesis config apply`.
 
 ## Entry fields
 

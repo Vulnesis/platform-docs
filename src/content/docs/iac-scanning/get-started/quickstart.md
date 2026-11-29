@@ -14,7 +14,7 @@ You need the Vulnesis CLI on your `PATH` ([installing the CLI](/cli/get-started/
 From the root of the Terraform code:
 
 ```bash
-vulnetix iac --depth 10
+vulnesis iac --depth 10
 ```
 
 Given this file:
@@ -52,7 +52,7 @@ the report has one row per resource:
 Show every problem in one file with its lines:
 
 ```bash
-vulnetix iac --depth 10 --explain infra/storage/main.tf
+vulnesis iac --depth 10 --explain infra/storage/main.tf
 ```
 
 ## 2. Add a rule pack
@@ -60,7 +60,7 @@ vulnetix iac --depth 10 --explain infra/storage/main.tf
 The built-in rules cover seven AWS checks. Add the Regula and Checkmarx KICS packs for several hundred more Terraform, CloudFormation, ARM and Kubernetes checks:
 
 ```bash
-vulnetix iac --depth 10 \
+vulnesis iac --depth 10 \
   --rule Vulnesis/opa-fugue-regula \
   --rule Vulnesis/opa-checkmarx-kics
 ```
@@ -70,7 +70,7 @@ Several packs often flag the same line for the same weakness; the report folds t
 ## 3. Fail the build
 
 ```bash
-vulnetix iac --depth 10 --fail-on high -o iac.sarif
+vulnesis iac --depth 10 --fail-on high -o iac.sarif
 ```
 
 The run exits `1` when any IaC finding is `high` or `critical`. A GitHub Actions step:
@@ -79,7 +79,7 @@ The run exits `1` when any IaC finding is `high` or `critical`. A GitHub Actions
 - name: IaC scan
   run: |
     curl -fsSL https://cli.vulnes.is/install.sh | sh
-    vulnetix iac --depth 10 --rule Vulnesis/opa-fugue-regula --fail-on high -o iac.sarif
+    vulnesis iac --depth 10 --rule Vulnesis/opa-fugue-regula --fail-on high -o iac.sarif
 ```
 
 ## 4. Accept a finding

@@ -37,7 +37,7 @@ Client names are always lowercase (`claude-code`, `codex-cli`), so a client patt
 
 | Where | Empty pattern | `^Bash$` |
 |---|---|---|
-| `vulnetix ai-firewall apply` | refused: `a capability rule needs a pattern` | refused: `capability patterns are globs, not regexes` |
+| `vulnesis ai-firewall apply` | refused: `a capability rule needs a pattern` | refused: `capability patterns are globs, not regexes` |
 | CLI API (`policy guardrail`) and console API | refused: `pattern is required for a capability rule` | accepted, and matches only a tool literally named `^Bash$` |
 | Gateway | rule skipped | matches only `^Bash$` |
 

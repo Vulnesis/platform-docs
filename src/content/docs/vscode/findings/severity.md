@@ -8,7 +8,7 @@ updated: 02 Nov 2026
 status: available
 ---
 
-The mapping matches the CLI's SARIF levels, so an Error in the editor is what `vulnetix scan` reports as `error`.
+The mapping matches the CLI's SARIF levels, so an Error in the editor is what `vulnesis scan` reports as `error`.
 
 | Vulnesis severity | CLI label | SARIF level | Editor level | Problems panel |
 |---|---|---|---|---|

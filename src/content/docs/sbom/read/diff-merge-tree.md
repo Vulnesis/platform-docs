@@ -1,6 +1,6 @@
 ---
 title: Diff, merge and tree
-description: Compare two SBOMs as a CI gate with vulnetix bom diff, combine documents with bom merge, and walk the dependency graph forwards or inverted with bom tree.
+description: Compare two SBOMs as a CI gate with vulnesis bom diff, combine documents with bom merge, and walk the dependency graph forwards or inverted with bom tree.
 order: 2
 sources: [cli/cmd/bom.go, cli/internal/bom/diff.go, cli/internal/bom/tree.go]
 checked: [cli@4c8c3b71c]
@@ -12,13 +12,13 @@ All three commands accept CycloneDX or SPDX on either side, through the same loa
 ## bom diff
 
 ```bash
-vulnetix bom diff <before> <after> [flags]
+vulnesis bom diff <before> <after> [flags]
 ```
 
 ```bash
-vulnetix bom diff before.cdx.json after.cdx.json
-vulnetix bom diff v1.cdx.json v2.spdx.json -o markdown
-vulnetix bom diff base.cdx.json head.cdx.json --fail-on vuln-added,downgraded
+vulnesis bom diff before.cdx.json after.cdx.json
+vulnesis bom diff v1.cdx.json v2.spdx.json -o markdown
+vulnesis bom diff base.cdx.json head.cdx.json --fail-on vuln-added,downgraded
 ```
 
 | Flag | Default | Description |
@@ -82,9 +82,9 @@ That is why a dependency bump reads as one upgrade rather than an add plus a rem
 - name: SBOM change review
   run: |
     git worktree add "$RUNNER_TEMP/base" "origin/${{ github.base_ref }}"
-    vulnetix cdx "$RUNNER_TEMP/base" --output-file base.cdx.json
-    vulnetix cdx --output-file head.cdx.json
-    vulnetix bom diff base.cdx.json head.cdx.json -o markdown --fail-on vuln-added,downgraded >> "$GITHUB_STEP_SUMMARY"
+    vulnesis cdx "$RUNNER_TEMP/base" --output-file base.cdx.json
+    vulnesis cdx --output-file head.cdx.json
+    vulnesis bom diff base.cdx.json head.cdx.json -o markdown --fail-on vuln-added,downgraded >> "$GITHUB_STEP_SUMMARY"
 ```
 
 `bom diff` makes no network calls, so this step needs no Vulnesis credentials. A vulnerability can only be counted as added when the documents carry `vulnerabilities`, for example after [`bom enrich`](/sbom/read/enrich/).
@@ -92,11 +92,11 @@ That is why a dependency bump reads as one upgrade rather than an add plus a rem
 ## bom merge
 
 ```bash
-vulnetix bom merge <file> <file...> [flags]
+vulnesis bom merge <file> <file...> [flags]
 ```
 
 ```bash
-vulnetix bom merge app.cdx.json image.spdx.json --out combined.cdx.json
+vulnesis bom merge app.cdx.json image.spdx.json --out combined.cdx.json
 ```
 
 | Flag | Default | Description |
@@ -109,13 +109,13 @@ The merge is keyed on purl and never overwrites. Components from an earlier docu
 ## bom tree
 
 ```bash
-vulnetix bom tree <file> [flags]
+vulnesis bom tree <file> [flags]
 ```
 
 ```bash
-vulnetix bom tree sbom.cdx.json
-vulnetix bom tree sbom.cdx.json --component lodash --invert
-vulnetix bom tree sbom.cdx.json --depth 3
+vulnesis bom tree sbom.cdx.json
+vulnesis bom tree sbom.cdx.json --component lodash --invert
+vulnesis bom tree sbom.cdx.json --depth 3
 ```
 
 | Flag | Default | Description |

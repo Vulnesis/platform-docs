@@ -64,22 +64,22 @@ The provider key is not written to a log, a trace or an error message. A decrypt
 
 | Action | Command | Takes effect |
 |---|---|---|
-| Rotate a provider key | `vulnetix ai-firewall key set openai --from-env NEW_OPENAI_KEY` | Next request |
-| Revoke a provider key | `vulnetix ai-firewall key remove openai` | Next request: `403 provider_key_missing` |
+| Rotate a provider key | `vulnesis ai-firewall key set openai --from-env NEW_OPENAI_KEY` | Next request |
+| Revoke a provider key | `vulnesis ai-firewall key remove openai` | Next request: `403 provider_key_missing` |
 | Revoke a Vulnesis API key | Regenerate the secret on the [Account page](https://www.vulnes.is/resolve/account) | Up to 60 seconds, the gateway's secret cache |
 
 `key set` reads the key from `--from-env <VAR>`, `--stdin` or `--key <value>`. `--key` warns, because the key lands in shell history and the process list.
 
 ## Keys on developer machines
 
-`vulnetix ai-firewall install` writes a reference to `$VULNESIS_API_KEY` into client configs, never the value, with two exceptions:
+`vulnesis ai-firewall install` writes a reference to `$VULNESIS_API_KEY` into client configs, never the value, with two exceptions:
 
 | Case | File | Protection |
 |---|---|---|
 | `--embed-key` | The client's config, or Claude Code's `settings.local.json` | Refused if the file is inside a git repository and not git-ignored. Written with mode `0600`. |
 | Continue | `~/.continue/.env` | Always a literal, because the IDE extension cannot read the shell environment. Mode `0600`. |
 
-Run `vulnetix secrets` in a repository to check that no key was committed.
+Run `vulnesis secrets` in a repository to check that no key was committed.
 
 ## Related
 

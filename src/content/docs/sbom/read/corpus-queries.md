@@ -1,7 +1,7 @@
 ---
 title: Query a set of SBOMs
 nav: Corpus queries
-description: Search packages, vulnerabilities and licences across a directory of SBOMs, and find version skew, with vulnetix bom ls, where, skew and search.
+description: Search packages, vulnerabilities and licences across a directory of SBOMs, and find version skew, with vulnesis bom ls, where, skew and search.
 order: 3
 sources: [cli/cmd/bom_corpus.go, cli/internal/bom/index.go, cli/internal/bom/collect.go]
 checked: [cli@4c8c3b71c]
@@ -22,9 +22,9 @@ Every corpus command takes these flags.
 | `-o`, `--output` | `pretty` | `pretty` (alias `table`) or `json` |
 
 ```bash
-vulnetix bom ls --from ./sboms/
-vulnetix bom ls --from 'releases/*.json'
-vulnetix bom ls --from a.cdx.json --from b.spdx.json
+vulnesis bom ls --from ./sboms/
+vulnesis bom ls --from 'releases/*.json'
+vulnesis bom ls --from a.cdx.json --from b.spdx.json
 ```
 
 A document that could not be read is always reported. Answering from fewer documents than you pointed at, without saying so, would turn "no results" into a wrong answer.
@@ -34,7 +34,7 @@ A document that could not be read is always reported. Answering from fewer docum
 Lists each document: subject, version, format, component and vulnerability counts, and deployment labels.
 
 ```bash
-vulnetix bom ls --from ./sboms/ --recursive
+vulnesis bom ls --from ./sboms/ --recursive
 ```
 
 ```text
@@ -49,13 +49,13 @@ docs.spdx.json        docs-site         3.0.0    spdx SPDX-2.3            1     
 Which documents contain a package, at what version, and whether the dependency is direct there. Direct is where the version can be changed.
 
 ```bash
-vulnetix bom where <package> --from <path> [flags]
+vulnesis bom where <package> --from <path> [flags]
 ```
 
 ```bash
-vulnetix bom where lodash --from ./sboms/
-vulnetix bom where pkg:golang/github.com/hashicorp/golang-lru --from ./sboms/
-vulnetix bom where log4j-core --from ./sboms/ --fail-on-found
+vulnesis bom where lodash --from ./sboms/
+vulnesis bom where pkg:golang/github.com/hashicorp/golang-lru --from ./sboms/
+vulnesis bom where log4j-core --from ./sboms/ --fail-on-found
 ```
 
 | Flag | Default | Description |
@@ -69,9 +69,9 @@ vulnetix bom where log4j-core --from ./sboms/ --fail-on-found
 Packages present at more than one version across the corpus, most divergent first, with how many documents carry each version as a direct dependency.
 
 ```bash
-vulnetix bom skew --from ./sboms/
-vulnetix bom skew --from ./sboms/ --min-versions 3
-vulnetix bom skew --from ./sboms/ --fail-on-count 0
+vulnesis bom skew --from ./sboms/
+vulnesis bom skew --from ./sboms/ --min-versions 3
+vulnesis bom skew --from ./sboms/ --fail-on-count 0
 ```
 
 | Flag | Default | Description |
@@ -84,13 +84,13 @@ vulnetix bom skew --from ./sboms/ --fail-on-count 0
 Searches four facets, each counted and limited separately: packages, documents, vulnerabilities and licences. A query that matches a thousand components still shows the one document it also matched.
 
 ```bash
-vulnetix bom search <query> --from <path> [flags]
+vulnesis bom search <query> --from <path> [flags]
 ```
 
 ```bash
-vulnetix bom search lodash --from ./sboms/
-vulnetix bom search log4shell --from ./sboms/
-vulnetix bom search AGPL --from ./sboms/ --limit 50
+vulnesis bom search lodash --from ./sboms/
+vulnesis bom search log4shell --from ./sboms/
+vulnesis bom search AGPL --from ./sboms/ --limit 50
 ```
 
 | Flag | Default | Description |

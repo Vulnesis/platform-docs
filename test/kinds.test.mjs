@@ -29,7 +29,7 @@ test('every kind page has Minimal and Advanced samples in YAML, HCL and CLI, a g
       assert.match(part, /\*\*YAML\*\*\n\n```yaml\n/, `${f}: ${which} has no YAML`);
       assert.match(part, /\*\*HCL\*\*/, `${f}: ${which} has no HCL block or note`);
       assert.match(part, /\*\*CLI\*\*[^\n]*\n\n```bash\n/, `${f}: ${which} has no CLI`);
-      assert.match(part, /vulnetix config (apply|validate) -f -/, `${f}: ${which} CLI is not a heredoc into config`);
+      assert.match(part, /vulnesis config (apply|validate) -f -/, `${f}: ${which} CLI is not a heredoc into config`);
     }
   }
 });
@@ -45,7 +45,7 @@ test('a kind with a CEL field links the CEL reference, and no page carries a con
 test('a page that claims a Terraform resource shows its Minimal HCL', () => {
   for (const f of pages) {
     const s = read(f);
-    const m = s.match(/^\| Terraform resource \| \[`(vulnetix_\w+)`\]/m);
+    const m = s.match(/^\| Terraform resource \| \[`(vulnesis_\w+)`\]/m);
     if (m) assert.match(s, new RegExp(`resource "${m[1]}" "`), `${f}: ${m[1]} is claimed but no HCL resource block is shown`);
   }
 });

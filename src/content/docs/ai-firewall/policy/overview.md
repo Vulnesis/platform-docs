@@ -95,11 +95,11 @@ Guardrails, capability rules, hold settings and review approvals are cached per 
 
 | Layer | Resolve Platform tab (`https://www.vulnes.is/resolve/ai-firewall`) | CLI | Policy file |
 |---|---|---|---|
-| Providers | Govern (`#govern`) | `vulnetix ai-firewall policy provider` | `spec.providers` |
-| Models | Govern (`#govern`) | `vulnetix ai-firewall policy model` | `spec.models` |
-| Content guardrails | Guardrails (`#guardrails`) | `vulnetix ai-firewall policy guardrail` | `spec.guardrails` |
-| MCP, tool, client and skill rules | MCP (`#mcp`), Tool calls (`#tools`), Clients (`#clients`), Skills (`#skills`) | `vulnetix ai-firewall policy guardrail --rule-type tool_deny` and so on | `spec.guardrails` |
+| Providers | Govern (`#govern`) | `vulnesis ai-firewall policy provider` | `spec.providers` |
+| Models | Govern (`#govern`) | `vulnesis ai-firewall policy model` | `spec.models` |
+| Content guardrails | Guardrails (`#guardrails`) | `vulnesis ai-firewall policy guardrail` | `spec.guardrails` |
+| MCP, tool, client and skill rules | MCP (`#mcp`), Tool calls (`#tools`), Clients (`#clients`), Skills (`#skills`) | `vulnesis ai-firewall policy guardrail --rule-type tool_deny` and so on | `spec.guardrails` |
 | Hold for review | Govern (`#govern`) | none | none |
-| Recommended baseline | Blueprints panels on Guardrails and the capability tabs | `vulnetix ai-firewall baseline`, `apply` | `spec.baseline` |
+| Recommended baseline | Blueprints panels on Guardrails and the capability tabs | `vulnesis ai-firewall baseline`, `apply` | `spec.baseline` |
 
 The policy file is described field by field on [Policy file reference](/ai-firewall/reference/policy-file/).

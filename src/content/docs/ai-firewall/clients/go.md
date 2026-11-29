@@ -8,7 +8,7 @@ updated: 02 Nov 2026
 ---
 
 ```bash
-vulnetix ai-firewall snippet --lang go --sdk openai --provider openai --output-file main.go
+vulnesis ai-firewall snippet --lang go --sdk openai --provider openai --output-file main.go
 ```
 
 prints this program with your UUID and an allowed model filled in. By hand:

@@ -12,8 +12,8 @@ Codex sends `POST /v1/responses`. Of the built-in providers only `openai` serves
 ## With the CLI
 
 ```bash
-vulnetix ai-firewall key set openai --from-env OPENAI_KEY   # once per organisation
-vulnetix ai-firewall install codex --model gpt-4o-mini
+vulnesis ai-firewall key set openai --from-env OPENAI_KEY   # once per organisation
+vulnesis ai-firewall install codex --model gpt-4o-mini
 ```
 
 `install codex` always writes `~/.codex/config.toml` (user scope). It edits the file as text, keeps your comments and table order, and refuses to write a file that does not parse as TOML. It adds two root keys and one fenced table:
@@ -53,7 +53,7 @@ Write the block above into `~/.codex/config.toml` yourself. The four values that
 ## Verify
 
 ```bash
-vulnetix ai-firewall status
+vulnesis ai-firewall status
 ```
 
 `codex` should be `wired`, with the gateway URL as its base URL. `points elsewhere` means `config.toml` names another `base_url` and raises `bypasses_firewall`.

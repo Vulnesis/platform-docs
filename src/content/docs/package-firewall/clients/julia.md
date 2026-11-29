@@ -15,7 +15,7 @@ updated: 03 Nov 2026
 | Mode | gate: `/registries` is streamed unchanged; `/registry`, `/package` and `/artifact` tarballs are checked |
 | Cooldown | no |
 | Default mirror | `https://pkg.julialang.org` |
-| Automatic setup | none: `vulnetix package-firewall julia` exits 1 |
+| Automatic setup | none: `vulnesis package-firewall julia` exits 1 |
 
 ## Configuration
 

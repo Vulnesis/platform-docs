@@ -22,7 +22,7 @@ Errors print as `Error: <message>` on stderr, and the command exits `1`.
 | `missing ApiKey or org for noninteractive login. ...` | `--noninteractive` found no key or no org in flags or environment | Set both `VULNESIS_API_KEY` and `VULNESIS_ORG_ID` |
 | `authentication test failed: ...` | `auth login`: the API rejected the new credential | Wrong or revoked key, wrong org, or the wrong kind (an ApiKey as `--secret`). Nothing was written. |
 | `verification failed: API error (401): Invalid API key` | `auth verify`: the stored or environment credential was rejected | Find the source with `auth status`, then replace it |
-| `no credentials found: ... Run 'vulnetix auth login' to authenticate` | `auth verify`: no source is complete | See [Precedence](/cli/authentication/precedence/) |
+| `no credentials found: ... Run 'vulnesis auth login' to authenticate` | `auth verify`: no source is complete | See [Precedence](/cli/authentication/precedence/) |
 | `netrc credentials are not usable: ... permissions are too open; run chmod 600 ...` | `~/.netrc` readable by group or others | `chmod 600 ~/.netrc` |
 | `netrc credentials are not usable: netrc entry for packages.vulnes.is is missing login or password` | Half-written entry | Fix the stanza or re-run a `package-firewall` command |
 | `authentication required: ...` | `upload` (or a `package-firewall` command) found no credential | Sign in; community access cannot publish |
@@ -39,7 +39,7 @@ These do not stop resolution; the source is skipped and the next one is tried.
 
 | Detail | Cause | Fix |
 |---|---|---|
-| `credentials file ... references an unusable keyring API key: keyring entry "apikey:<org>" not found` (also `token`, `secret`) | The keychain entry is gone: keychain reset, the file was copied from another machine, or another user | `vulnetix auth logout`, then `vulnetix auth login --store keyring` |
+| `credentials file ... references an unusable keyring API key: keyring entry "apikey:<org>" not found` (also `token`, `secret`) | The keychain entry is gone: keychain reset, the file was copied from another machine, or another user | `vulnesis auth logout`, then `vulnesis auth login --store keyring` |
 | `credentials file ... is missing org_id` | Truncated or hand-edited file | Log in again |
 | `failed to parse credentials from ...` | Not JSON | Log in again |
 
@@ -47,7 +47,7 @@ These do not stop resolution; the source is skipped and the next one is tried.
 
 **Logged in, but the CLI acts as someone else or as community.** An environment variable outranks the login: `VULNESIS_API_TOKEN` beats everything, and `VULNESIS_API_KEY` with `VULNESIS_ORG_ID` beats both files. `env | grep -E 'VULNESIS_|VVD_'`.
 
-**Logged out, still signed in.** `auth logout` clears the files and keychain entries only. Check the `Source:` line: an environment variable, or netrc (`vulnetix package-firewall uninstall --all --remove-credentials`).
+**Logged out, still signed in.** `auth logout` clears the files and keychain entries only. Check the `Source:` line: an environment variable, or netrc (`vulnesis package-firewall uninstall --all --remove-credentials`).
 
 **Works locally, community in CI.** The secret name is misspelt, or the platform did not export it. Azure Pipelines does not pass secret variables to a step unless mapped in `env:`. Assert the source: [Precedence](/cli/authentication/precedence/#asserting-the-source-in-a-pipeline).
 
@@ -62,8 +62,8 @@ These do not stop resolution; the source is skipped and the next one is tried.
 ## Checklist
 
 ```sh
-vulnetix auth status                                    # which source, and is any unusable
-vulnetix auth verify                                    # does it work
+vulnesis auth status                                    # which source, and is any unusable
+vulnesis auth verify                                    # does it work
 env | grep -E 'VULNESIS_|VVD_'                          # environment shadowing a file
 ls -la .vulnetix/credentials.json 2>/dev/null           # a project credential you did not create
 stat -c '%a %n' ~/.vulnetix ~/.vulnetix/credentials.json ~/.netrc 2>/dev/null

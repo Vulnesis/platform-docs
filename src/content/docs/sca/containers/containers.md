@@ -1,5 +1,5 @@
 ---
-title: vulnetix containers
+title: vulnesis containers
 description: Container file rules, the ELF binary pass, rootfs and image archive inspection, and what is recorded for Safe Harbour container curation.
 order: 1
 sources: [cli/cmd/specialized_scans.go, cli/cmd/binary_scan.go, cli/cmd/container_sources.go, cli/cmd/scan.go, cli/internal/scan/detector.go, cli/internal/sast/rules/vnx-docker-001.rego, cli/internal/sast/rules/vnx-docker-008.rego]
@@ -7,7 +7,7 @@ checked: [cli@4c8c3b7]
 updated: 02 Nov 2026
 ---
 
-`vulnetix containers` runs three passes over `--path`:
+`vulnesis containers` runs three passes over `--path`:
 
 1. **Rules.** Built-in and external Rego rules of kind `oci` against Dockerfiles, Compose files, Kubernetes manifests and Helm charts. Referenced images become `pkg:oci/...` components in the SBOM, each marked with its registry type and whether the registry is private.
 2. **Binaries.** Every ELF file is hashed and checked for hardening weaknesses, and packages compiled into binaries are read. Directories and tar archives given with `--container-rootfs` and `--container-archive` are inspected the same way, with their OS package databases.
@@ -16,7 +16,7 @@ updated: 02 Nov 2026
 It is equivalent to:
 
 ```bash
-vulnetix scan --enable-containers --no-licenses --no-sast --no-sca --no-secrets --no-iac
+vulnesis scan --enable-containers --no-licenses --no-sast --no-sca --no-secrets --no-iac
 ```
 
 followed by the binary and source passes. The rule pass alone decides the exit code; the other two report errors to stderr and never change it.
@@ -44,7 +44,7 @@ Gitignored files are skipped unless `--include-ignored` or `--containers-include
 | VNX-DOCKER-007 | low | Service image without a `HEALTHCHECK` |
 | VNX-DOCKER-008 | low | OS package install without version pinning |
 
-VNX-DOCKER-003 (secret in a Dockerfile `ARG` or `ENV`, high) is a `secrets` rule and runs under `vulnetix secrets` and `vulnetix scan`, not here. `--list-default-rules` prints the full table. External packs are added with `--rule org/repo`; see [SAST rules](/sast/).
+VNX-DOCKER-003 (secret in a Dockerfile `ARG` or `ENV`, high) is a `secrets` rule and runs under `vulnesis secrets` and `vulnesis scan`, not here. `--list-default-rules` prints the full table. External packs are added with `--rule org/repo`; see [SAST rules](/sast/).
 
 ## Binary pass
 
@@ -52,18 +52,18 @@ For every ELF file it records hashes, the ELF header, hardening weaknesses (no P
 
 Packages compiled into binaries (Go build info, Rust `cargo auditable` lists, JVM archive coordinates) are printed and merged into `.vulnetix/sbom.cdx.json` as real purls, where they are matched like any other package. Existing components, findings and VEX in the SBOM are kept. Where a package database exists, each binary is attributed to the package that installed it.
 
-The inventory is a record, not a verdict. Malware found here is raised as a finding by [`vulnetix malscan`](/malware/). A CIRCL package name with no ecosystem is not matched against advisories.
+The inventory is a record, not a verdict. Malware found here is raised as a finding by [`vulnesis malscan`](/malware/). A CIRCL package name with no ecosystem is not matched against advisories.
 
 `--dry-run` skips the binary pass because it would upload.
 
 ## Rootfs and archives
 
 ```bash
-vulnetix containers --container-rootfs ./rootfs
-vulnetix containers --container-archive ./image.tar
+vulnesis containers --container-rootfs ./rootfs
+vulnesis containers --container-archive ./image.tar
 ```
 
-Both read installed OS packages from `dpkg`, `apk` and `pacman` databases and scan the ELF files, without pulling images or needing a Docker or Podman daemon. Both flags are repeatable. To inventory a built image by reference, layer by layer, use [`vulnetix image`](/sca/containers/image/).
+Both read installed OS packages from `dpkg`, `apk` and `pacman` databases and scan the ELF files, without pulling images or needing a Docker or Podman daemon. Both flags are repeatable. To inventory a built image by reference, layer by layer, use [`vulnesis image`](/sca/containers/image/).
 
 ## Recorded for curation
 

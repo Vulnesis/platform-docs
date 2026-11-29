@@ -1,6 +1,6 @@
 ---
 title: analyze
-description: vulnetix analyze graphs the repository's tech stack with cross-repo join keys and reports evidence-backed activity, security, quality and trust metrics.
+description: vulnesis analyze graphs the repository's tech stack with cross-repo join keys and reports evidence-backed activity, security, quality and trust metrics.
 order: 3
 sources: [cli/cmd/analyze.go, cli/cmd/insights_upload.go, cli/internal/analyze/run.go, cli/internal/analyze/forge/auth.go, cli/internal/analyze/collect_contracts.go, cli/internal/analyze/collect_coupling.go, cli/internal/analyze/collect_egress.go, cli/schemas/vulnetix-analyze-report.schema.json]
 checked: [cli@24498404a]
@@ -8,7 +8,7 @@ updated: 02 Nov 2026
 ---
 
 ```sh
-vulnetix analyze [path] [flags]
+vulnesis analyze [path] [flags]
 ```
 
 `analyze` does two things over one repository:
@@ -91,7 +91,7 @@ jobs:
         run: |
           curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-      - run: vulnetix analyze --fail-on-upload-error
+      - run: vulnesis analyze --fail-on-upload-error
 ```
 
 `fetch-depth: 0` gives `analyze` the full history; the default shallow checkout has one commit.

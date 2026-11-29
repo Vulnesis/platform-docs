@@ -24,12 +24,12 @@ pipeline {
     stage('Install Vulnesis') {
       steps {
         sh 'curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"'
-        sh '"$HOME/.local/bin/vulnetix" auth verify'
+        sh '"$HOME/.local/bin/vulnesis" auth verify'
       }
     }
     stage('Scan') {
       steps {
-        sh 'mkdir -p dist && "$HOME/.local/bin/vulnetix" scan --fail-on high -o dist/sbom.cdx.json -o dist/results.sarif'
+        sh 'mkdir -p dist && "$HOME/.local/bin/vulnesis" scan --fail-on high -o dist/sbom.cdx.json -o dist/results.sarif'
       }
     }
   }
@@ -49,7 +49,7 @@ Each `sh` step is a new shell, so the steps call the binary by its full path. `a
     stage('Scan') {
       steps {
         catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
-          sh '"$HOME/.local/bin/vulnetix" scan --fail-on high'
+          sh '"$HOME/.local/bin/vulnesis" scan --fail-on high'
         }
       }
     }
@@ -59,7 +59,7 @@ To treat an undecided jail gate (exit `3`) differently from a breach (exit `1`):
 
 ```groovy
 script {
-  def code = sh(script: '"$HOME/.local/bin/vulnetix" scan --fail-on high --jail', returnStatus: true)
+  def code = sh(script: '"$HOME/.local/bin/vulnesis" scan --fail-on high --jail', returnStatus: true)
   if (code == 3) { unstable('jail could not decide: check the required scans ran') }
   else if (code != 0) { error("Vulnesis gate failed (exit ${code})") }
 }
@@ -76,8 +76,8 @@ node {
   ]) {
     withEnv(["PATH+VULNETIX=${env.HOME}/.local/bin"]) {
       sh 'curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"'
-      sh 'vulnetix auth verify'
-      sh 'vulnetix scan --fail-on high,kev'
+      sh 'vulnesis auth verify'
+      sh 'vulnesis scan --fail-on high,kev'
     }
   }
 }

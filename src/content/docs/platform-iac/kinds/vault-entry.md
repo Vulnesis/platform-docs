@@ -21,11 +21,11 @@ One secret in the tenant's vault: an AI provider key, an environment variable fo
 | Token and role | An owner, or a person or service account with the developer role, or an Authentik access token for either. As code a developer grants up to developer and cannot change or remove an owner; in the console only an owner manages this kind. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Secret fields | `spec.value`: read on the client from `valueFrom`, sent once, never exported or shown in a plan |
 | Terraform resource | [`vulnesis_vault_entry`](/platform-iac/terraform/resources/#vulnesis_vault_entry), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
-| CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
+| CLI | [`vulnesis config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.21.0/VaultEntry.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.21.0/VaultEntry.schema.json) |
 | Newest schema | [`latest/VaultEntry.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/VaultEntry.schema.json) |
 | First released in | [`v1.5.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.5.0) |
-| Print the built-in copy | `vulnetix config schema VaultEntry` |
+| Print the built-in copy | `vulnesis config schema VaultEntry` |
 
 ## Minimal
 
@@ -63,7 +63,7 @@ Every field that has a schema default, set to that default: [`terraform/vault_en
 ```bash
 export VULNESIS_ORG_ID=...    # the organization UUID
 export VULNESIS_API_KEY=...   # the ApiKey of a developer or owner service account
-vulnetix config apply -f - --manager gitops:acme/platform --auto-approve <<'EOF'
+vulnesis config apply -f - --manager gitops:acme/platform --auto-approve <<'EOF'
 # yaml-language-server: $schema=https://github.com/Vulnesis/config-schemas/releases/latest/download/VaultEntry.schema.json
 apiVersion: vulnetix.com/v1
 kind: VaultEntry
@@ -225,7 +225,7 @@ export VULNESIS_API_KEY=...   # the ApiKey of a developer or owner service accou
 export VULNESIS_ANTHROPIC_KEY=...   # read on this machine by valueFrom, never written to the document
 export VULNESIS_NPM_TOKEN=...   # read on this machine by valueFrom, never written to the document
 export VULNESIS_OPENAI_ADMIN_KEY=...   # read on this machine by valueFrom, never written to the document
-vulnetix config apply -f - --manager gitops:acme/platform --auto-approve <<'EOF'
+vulnesis config apply -f - --manager gitops:acme/platform --auto-approve <<'EOF'
 # yaml-language-server: $schema=https://github.com/Vulnesis/config-schemas/releases/latest/download/VaultEntry.schema.json
 # An Anthropic key for the AI Firewall and two sandboxes, an environment
 # variable for every Belai host but one, and the OpenAI admin key the vault
@@ -311,7 +311,7 @@ Paths use dots for nesting and `[]` for the items of a list. **Required** means 
 
 ## Rules
 
-Conditions the schema enforces beyond each field's own type. `vulnetix config validate` and the engine's plan report a document that breaks one.
+Conditions the schema enforces beyond each field's own type. `vulnesis config validate` and the engine's plan report a document that breaks one.
 
 | On | Rule |
 |---|---|
@@ -321,7 +321,7 @@ Conditions the schema enforces beyond each field's own type. `vulnetix config va
 
 ## Applying this kind
 
-- **Command.** `vulnetix config apply -f <file>`; the CLI line above says from which release. Plan first with [`vulnetix config plan`](/platform-iac/cli/plan/): it shows each object as create, update, delete or no change, with a `planHash` that apply then holds to. Apply writes in one transaction, except for the second phase below.
+- **Command.** `vulnesis config apply -f <file>`; the CLI line above says from which release. Plan first with [`vulnesis config plan`](/platform-iac/cli/plan/): it shows each object as create, update, delete or no change, with a `planHash` that apply then holds to. Apply writes in one transaction, except for the second phase below.
 - **Manager.** Each object records the manager that applied it (`terraform`, `console` or `gitops:<repo>`). `--prune` deletes only objects its own manager owns. See [The manager](/platform-iac/cli/plan/#the-manager) and the [config engine](/platform-iac/reference/engine/).
 - **Second phase.** This kind is not written inside the apply transaction. The other kinds apply and commit first, then each VaultEntry is written on its own, in the tenant vault. One that fails reports `status.phase: Failed` and a `message`, and nothing is recorded for it. The others stay applied and the apply answers 207. Plan again to see what is left. A single `PUT` from the Terraform provider answers 502 `external_failed` instead.
 - **Status.** A failed second-phase write reports phase `Failed` and the entry owns nothing. The phases the engine reports are explained under [status phases](/platform-iac/reference/engine/#status-phases).
@@ -351,4 +351,4 @@ A secret is two arguments, never stored in the plan or the state: `value_wo` (wr
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).
 
-Check a file with `vulnetix config validate -f <file>`. See [Validate documents](/platform-iac/cli/validate/). In an editor, start the file with the [schema comment](/platform-iac/schemas/editors/).
+Check a file with `vulnesis config validate -f <file>`. See [Validate documents](/platform-iac/cli/validate/). In an editor, start the file with the [schema comment](/platform-iac/schemas/editors/).

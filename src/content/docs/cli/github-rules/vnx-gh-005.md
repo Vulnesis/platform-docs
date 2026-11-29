@@ -18,7 +18,7 @@ Artifacts uploaded by a pull_request run are written by the pull request's code.
 | Severity | High |
 | Confidence | medium |
 | CWE | [CWE-494](https://cwe.mitre.org/data/definitions/494.html), [CWE-345](https://cwe.mitre.org/data/definitions/345.html) |
-| Command | `vulnetix gha workflows`, `vulnetix gha audit` |
+| Command | `vulnesis gha workflows`, `vulnesis gha audit` |
 | Mappings | T1195.002 |
 
 ## Remediation
@@ -28,7 +28,7 @@ Download into a dedicated directory outside the workspace (e.g. ${{ runner.temp 
 ## Run only this rule
 
 ```sh
-vulnetix gha workflows --rule VNX-GH-005
+vulnesis gha workflows --rule VNX-GH-005
 ```
 
 ## Scoring

@@ -1,5 +1,5 @@
 ---
-title: vulnetix fix
+title: vulnesis fix
 description: Plan, apply and confirm dependency fixes with your own package manager, from the command line or inside a scan.
 order: 1
 sources: [cli/cmd/fix.go, cli/cmd/fix_autofix.go, cli/cmd/fix_prompt.go, cli/cmd/scan.go, cli/internal/fix/plan.go]
@@ -7,17 +7,17 @@ checked: [cli@4c8c3b7]
 updated: 02 Nov 2026
 ---
 
-`vulnetix fix` runs the SCA pipeline with remediation on. It finds the same vulnerabilities `vulnetix sca` finds, chooses a Safe Harbour target for each vulnerable package, edits the manifests, runs your package manager, and scans again to confirm. `vulnetix autofix` is an alias.
+`vulnesis fix` runs the SCA pipeline with remediation on. It finds the same vulnerabilities `vulnesis sca` finds, chooses a Safe Harbour target for each vulnerable package, edits the manifests, runs your package manager, and scans again to confirm. `vulnetix autofix` is an alias.
 
 ```bash
-vulnetix fix [path] [flags]
+vulnesis fix [path] [flags]
 ```
 
 The same workflow runs inside a wider scan with `--sca-autofix`:
 
 ```bash
-vulnetix sca --sca-autofix --yes
-vulnetix scan --sca-autofix --yes
+vulnesis sca --sca-autofix --yes
+vulnesis scan --sca-autofix --yes
 ```
 
 ## Flags
@@ -53,7 +53,7 @@ vulnetix scan --sca-autofix --yes
 | `1` | A manifest edit or install command failed; a gate breached on the confirmation scan; the manifest choice was needed without a terminal; or any other error |
 | `3` | With `--jail`, the jail gate could not reach a verdict |
 
-The gates run on the confirmation scan, so `vulnetix fix --fail-on high` fails only if high findings remain after the fix.
+The gates run on the confirmation scan, so `vulnesis fix --fail-on high` fails only if high findings remain after the fix.
 
 ## Report
 
@@ -72,10 +72,10 @@ Every finding, including skipped and manual ones, gets a command you can copy an
 ## Examples
 
 ```bash
-vulnetix fix --dry-run                          # the plan, nothing changed
-vulnetix fix --yes                              # CI: fix everything, no prompts
-vulnetix fix --strategy safest --yes            # highest stable clean release
-vulnetix fix --max-major-bump 1 --yes           # allow one major version jump
-vulnetix fix --manifest services/api/package.json
-vulnetix fix --yes --fail-on high               # fail if high findings remain
+vulnesis fix --dry-run                          # the plan, nothing changed
+vulnesis fix --yes                              # CI: fix everything, no prompts
+vulnesis fix --strategy safest --yes            # highest stable clean release
+vulnesis fix --max-major-bump 1 --yes           # allow one major version jump
+vulnesis fix --manifest services/api/package.json
+vulnesis fix --yes --fail-on high               # fail if high findings remain
 ```
