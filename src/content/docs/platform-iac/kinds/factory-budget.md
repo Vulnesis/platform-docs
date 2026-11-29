@@ -4,7 +4,7 @@ description: "A Software Factory budget: a limit on the tokens or calls the fact
 order: 46
 group: "Factory"
 generated: true
-sources: ["config-schemas/schemas/FactoryBudget.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/FactoryBudget/minimal.yaml", "config-schemas/examples/FactoryBudget/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnetix_factory_budget/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_factory_budget/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/factorybudget.go"]
+sources: ["config-schemas/schemas/FactoryBudget.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/FactoryBudget/minimal.yaml", "config-schemas/examples/FactoryBudget/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnesis_factory_budget/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_factory_budget/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/factorybudget.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -20,7 +20,7 @@ A Software Factory budget: a limit on the tokens or calls the factory spends, fo
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Applied after | [`FactoryWorkflow`](/platform-iac/kinds/factory-workflow/) (deleted before them) |
-| Terraform resource | [`vulnetix_factory_budget`](/platform-iac/terraform/resources/#vulnetix_factory_budget), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_factory_budget`](/platform-iac/terraform/resources/#vulnesis_factory_budget), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.19.1/FactoryBudget.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/FactoryBudget.schema.json) |
 | Newest schema | [`latest/FactoryBudget.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/FactoryBudget.schema.json) |
@@ -44,12 +44,12 @@ spec:
   limit: 20000000
 ```
 
-**HCL** (resource `vulnetix_factory_budget`)
+**HCL** (resource `vulnesis_factory_budget`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/FactoryBudget/minimal.yaml.
 
-resource "vulnetix_factory_budget" "org_monthly_tokens" {
+resource "vulnesis_factory_budget" "org_monthly_tokens" {
   name       = "org-monthly-tokens"
   applies_to = "org"
   limit      = 20000000
@@ -135,12 +135,12 @@ spec:
   actionAtLimit: alert_only
 ```
 
-**HCL** (resource `vulnetix_factory_budget`)
+**HCL** (resource `vulnesis_factory_budget`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/FactoryBudget/advanced.yaml.
 
-resource "vulnetix_factory_budget" "patch_train_daily" {
+resource "vulnesis_factory_budget" "patch_train_daily" {
   name            = "patch-train-daily"
   action_at_limit = "pause_run"
   alert_at        = [50, 80, 100]
@@ -155,7 +155,7 @@ resource "vulnetix_factory_budget" "patch_train_daily" {
   }
 }
 
-resource "vulnetix_factory_budget" "patch_step" {
+resource "vulnesis_factory_budget" "patch_step" {
   name            = "patch-step"
   action_at_limit = "downgrade_to_fast"
   applies_to      = "node"
@@ -165,7 +165,7 @@ resource "vulnetix_factory_budget" "patch_step" {
   workflow        = "security-patch-train"
 }
 
-resource "vulnetix_factory_budget" "payments_repo" {
+resource "vulnesis_factory_budget" "payments_repo" {
   name            = "payments-repo"
   action_at_limit = "escalate_human"
   applies_to      = "repo"
@@ -175,7 +175,7 @@ resource "vulnetix_factory_budget" "payments_repo" {
   window          = "month"
 }
 
-resource "vulnetix_factory_budget" "acme_org" {
+resource "vulnesis_factory_budget" "acme_org" {
   name            = "acme-org"
   action_at_limit = "alert_only"
   applies_to      = "org"
@@ -285,13 +285,13 @@ Through the budgets API's validator and writers, so a budget declared as code ge
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_factory_budget` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_factory_budget](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/factory_budget).
+The resource is `vulnesis_factory_budget` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_factory_budget](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/factory_budget).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing FactoryBudget by its name (metadata.name).
-terraform import vulnetix_factory_budget.org_monthly_tokens org-monthly-tokens
+terraform import vulnesis_factory_budget.org_monthly_tokens org-monthly-tokens
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

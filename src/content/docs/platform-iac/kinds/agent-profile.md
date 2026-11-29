@@ -4,7 +4,7 @@ description: "An agent of the organisation's Belai library: the markdown agent d
 order: 47
 group: "AI libraries"
 generated: true
-sources: ["config-schemas/schemas/AgentProfile.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/AgentProfile/minimal.yaml", "config-schemas/examples/AgentProfile/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnetix_agent_profile/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_agent_profile/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/agentprofile.go"]
+sources: ["config-schemas/schemas/AgentProfile.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/AgentProfile/minimal.yaml", "config-schemas/examples/AgentProfile/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnesis_agent_profile/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_agent_profile/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/agentprofile.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -19,7 +19,7 @@ An agent of the organisation's Belai library: the markdown agent definition Bela
 | Status | **Served.** The [config engine](/platform-iac/reference/engine/) plans and applies it. |
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
-| Terraform resource | [`vulnetix_agent_profile`](/platform-iac/terraform/resources/#vulnetix_agent_profile), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_agent_profile`](/platform-iac/terraform/resources/#vulnesis_agent_profile), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.19.1/AgentProfile.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/AgentProfile.schema.json) |
 | Newest schema | [`latest/AgentProfile.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/AgentProfile.schema.json) |
@@ -47,12 +47,12 @@ spec:
     You review pull requests for correctness and security.
 ```
 
-**HCL** (resource `vulnetix_agent_profile`)
+**HCL** (resource `vulnesis_agent_profile`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/AgentProfile/minimal.yaml.
 
-resource "vulnetix_agent_profile" "reviewer" {
+resource "vulnesis_agent_profile" "reviewer" {
   name = "reviewer"
   body = "---\nid: 6f1c2b8a-3d4e-4f5a-9b6c-7d8e9f0a1b2c\nname: reviewer\n---\nYou review pull requests for correctness and security.\n"
 }
@@ -122,12 +122,12 @@ spec:
   file: agents/release-notes.md
 ```
 
-**HCL** (resource `vulnetix_agent_profile`)
+**HCL** (resource `vulnesis_agent_profile`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/AgentProfile/advanced.yaml.
 
-resource "vulnetix_agent_profile" "security_reviewer" {
+resource "vulnesis_agent_profile" "security_reviewer" {
   name = "security-reviewer"
   body = "---\nid: 0b7e4d2c-9a1f-4c3e-8d5b-2f6a7e8c9d01\nname: security-reviewer\ndisplay_name: Security reviewer\npalette: [\"#0f172a\", \"#1e293b\", \"#38bdf8\", \"#f8fafc\"]\n---\nYou review pull requests for injection, authorization and secrets\nhandling, and cite the checklist in checklists/review.md.\n"
   files = [
@@ -145,7 +145,7 @@ resource "vulnetix_agent_profile" "security_reviewer" {
   }
 }
 
-resource "vulnetix_agent_profile" "release_notes" {
+resource "vulnesis_agent_profile" "release_notes" {
   name = "release-notes"
   file = "agents/release-notes.md"
 }
@@ -239,13 +239,13 @@ Conditions the schema enforces beyond each field's own type. `vulnetix config va
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_agent_profile` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_agent_profile](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/agent_profile).
+The resource is `vulnesis_agent_profile` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_agent_profile](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/agent_profile).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing AgentProfile by its name (metadata.name).
-terraform import vulnetix_agent_profile.reviewer reviewer
+terraform import vulnesis_agent_profile.reviewer reviewer
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

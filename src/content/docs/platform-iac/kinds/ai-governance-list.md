@@ -4,7 +4,7 @@ description: "An allow or deny list of AI tools, MCP servers, skills or clients,
 order: 40
 group: "AI firewall"
 generated: true
-sources: ["config-schemas/schemas/AiGovernanceList.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/AiGovernanceList/minimal.yaml", "config-schemas/examples/AiGovernanceList/advanced.yaml", "config-schemas/examples/AiGovernanceList/deny-mcp.yaml", "terraform-provider-resolve/examples/resources/vulnetix_ai_governance_list/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_ai_governance_list/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/aigovernance.go"]
+sources: ["config-schemas/schemas/AiGovernanceList.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/AiGovernanceList/minimal.yaml", "config-schemas/examples/AiGovernanceList/advanced.yaml", "config-schemas/examples/AiGovernanceList/deny-mcp.yaml", "terraform-provider-resolve/examples/resources/vulnesis_ai_governance_list/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_ai_governance_list/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/aigovernance.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -19,7 +19,7 @@ An allow or deny list of AI tools, MCP servers, skills or clients, stored as AI 
 | Status | **Served.** The [config engine](/platform-iac/reference/engine/) plans and applies it. |
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
-| Terraform resource | [`vulnetix_ai_governance_list`](/platform-iac/terraform/resources/#vulnetix_ai_governance_list), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_ai_governance_list`](/platform-iac/terraform/resources/#vulnesis_ai_governance_list), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.157.0 and later. |
 | Pinned schema | [`v1.19.1/AiGovernanceList.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/AiGovernanceList.schema.json) |
 | Newest schema | [`latest/AiGovernanceList.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/AiGovernanceList.schema.json) |
@@ -46,12 +46,12 @@ spec:
     - Bash
 ```
 
-**HCL** (resource `vulnetix_ai_governance_list`)
+**HCL** (resource `vulnesis_ai_governance_list`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/AiGovernanceList/minimal.yaml.
 
-resource "vulnetix_ai_governance_list" "deny_shell_tools" {
+resource "vulnesis_ai_governance_list" "deny_shell_tools" {
   name     = "deny-shell-tools"
   action   = "block"
   family   = "tool"
@@ -123,12 +123,12 @@ spec:
     - "acme-*"
 ```
 
-**HCL** (resource `vulnetix_ai_governance_list`)
+**HCL** (resource `vulnesis_ai_governance_list`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/AiGovernanceList/advanced.yaml.
 
-resource "vulnetix_ai_governance_list" "unapproved_mcp" {
+resource "vulnesis_ai_governance_list" "unapproved_mcp" {
   name     = "unapproved-mcp"
   action   = "strip"
   enabled  = true
@@ -144,7 +144,7 @@ resource "vulnetix_ai_governance_list" "unapproved_mcp" {
   }
 }
 
-resource "vulnetix_ai_governance_list" "approved_skills" {
+resource "vulnesis_ai_governance_list" "approved_skills" {
   name     = "approved-skills"
   action   = "flag"
   enabled  = false
@@ -239,13 +239,13 @@ Each pattern becomes one AI Firewall guardrail row of rule type `<family>_<list>
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_ai_governance_list` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_ai_governance_list](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/ai_governance_list).
+The resource is `vulnesis_ai_governance_list` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_ai_governance_list](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/ai_governance_list).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing AiGovernanceList by its name (metadata.name).
-terraform import vulnetix_ai_governance_list.deny_shell_tools deny-shell-tools
+terraform import vulnesis_ai_governance_list.deny_shell_tools deny-shell-tools
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

@@ -4,7 +4,7 @@ description: "A custom AI Firewall provider owned by the tenant: a model server 
 order: 39
 group: "AI firewall"
 generated: true
-sources: ["config-schemas/schemas/AiProvider.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/AiProvider/minimal.yaml", "config-schemas/examples/AiProvider/advanced.yaml", "config-schemas/examples/AiProvider/vllm.yaml", "terraform-provider-resolve/examples/resources/vulnetix_ai_provider/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_ai_provider/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/aiprovider.go"]
+sources: ["config-schemas/schemas/AiProvider.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/AiProvider/minimal.yaml", "config-schemas/examples/AiProvider/advanced.yaml", "config-schemas/examples/AiProvider/vllm.yaml", "terraform-provider-resolve/examples/resources/vulnesis_ai_provider/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_ai_provider/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/aiprovider.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -20,7 +20,7 @@ A custom AI Firewall provider owned by the tenant: a model server the gateway fo
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Secret fields | `spec.apiKey`: read on the client from `valueFrom`, sent once, never exported or shown in a plan |
-| Terraform resource | [`vulnetix_ai_provider`](/platform-iac/terraform/resources/#vulnetix_ai_provider), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_ai_provider`](/platform-iac/terraform/resources/#vulnesis_ai_provider), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.157.0 and later. |
 | Pinned schema | [`v1.19.1/AiProvider.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/AiProvider.schema.json) |
 | Newest schema | [`latest/AiProvider.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/AiProvider.schema.json) |
@@ -45,12 +45,12 @@ spec:
   auth: bearer
 ```
 
-**HCL** (resource `vulnetix_ai_provider`)
+**HCL** (resource `vulnesis_ai_provider`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/AiProvider/minimal.yaml.
 
-resource "vulnetix_ai_provider" "acme_vllm" {
+resource "vulnesis_ai_provider" "acme_vllm" {
   name     = "acme-vllm"
   auth     = "bearer"
   base_url = "https://llm.acme.example"
@@ -133,7 +133,7 @@ spec:
       maxTokens: 0
 ```
 
-**HCL** (resource `vulnetix_ai_provider`)
+**HCL** (resource `vulnesis_ai_provider`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/AiProvider/advanced.yaml.
@@ -149,7 +149,7 @@ variable "acme_ollama_api_key" {
   ephemeral = true
 }
 
-resource "vulnetix_ai_provider" "acme_vllm" {
+resource "vulnesis_ai_provider" "acme_vllm" {
   name               = "acme-vllm"
   api_key_wo         = var.acme_vllm_api_key
   api_key_wo_version = 1
@@ -182,7 +182,7 @@ resource "vulnetix_ai_provider" "acme_vllm" {
   }
 }
 
-resource "vulnetix_ai_provider" "acme_ollama" {
+resource "vulnesis_ai_provider" "acme_ollama" {
   name               = "acme-ollama"
   api_key_wo         = var.acme_ollama_api_key
   api_key_wo_version = 1
@@ -314,13 +314,13 @@ Conditions the schema enforces beyond each field's own type. `vulnetix config va
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_ai_provider` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_ai_provider](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/ai_provider).
+The resource is `vulnesis_ai_provider` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_ai_provider](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/ai_provider).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing AiProvider by its name (metadata.name).
-terraform import vulnetix_ai_provider.acme_vllm acme-vllm
+terraform import vulnesis_ai_provider.acme_vllm acme-vllm
 ```
 
 A secret is two arguments, never stored in the plan or the state: `api_key_wo` (write-only) and `api_key_wo_version`. Change the version number to send a new value. See [Secrets](/platform-iac/terraform/#secrets).

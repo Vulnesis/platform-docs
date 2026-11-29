@@ -4,7 +4,7 @@ description: "The Wiz service account the tenant authorised. Fields, YAML, HCL a
 order: 20
 group: "Integrations"
 generated: true
-sources: ["config-schemas/schemas/WizConnection.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/WizConnection/minimal.yaml", "config-schemas/examples/WizConnection/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnetix_wiz_connection/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_wiz_connection/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/wizconnection.go"]
+sources: ["config-schemas/schemas/WizConnection.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/WizConnection/minimal.yaml", "config-schemas/examples/WizConnection/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnesis_wiz_connection/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_wiz_connection/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/wizconnection.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -20,7 +20,7 @@ The Wiz service account the tenant authorised. One per tenant. Wiz is connected 
 | Objects per tenant | one (`metadata.name: default`) |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Secret fields | `spec.clientSecret`: read on the client from `valueFrom`, sent once, never exported or shown in a plan |
-| Terraform resource | [`vulnetix_wiz_connection`](/platform-iac/terraform/resources/#vulnetix_wiz_connection), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_wiz_connection`](/platform-iac/terraform/resources/#vulnesis_wiz_connection), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.19.1/WizConnection.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/WizConnection.schema.json) |
 | Newest schema | [`latest/WizConnection.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/WizConnection.schema.json) |
@@ -44,12 +44,12 @@ spec:
   tenantDatacenter: us17
 ```
 
-**HCL** (resource `vulnetix_wiz_connection`)
+**HCL** (resource `vulnesis_wiz_connection`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/WizConnection/minimal.yaml.
 
-resource "vulnetix_wiz_connection" "default" {
+resource "vulnesis_wiz_connection" "default" {
   client_id         = "4ba3c9f2d7e14a6b8c0d1e2f3a4b5c6d"
   tenant_datacenter = "us17"
 }
@@ -97,7 +97,7 @@ spec:
   clientSecret: { env: VULNESIS_WIZ_CLIENT_SECRET }
 ```
 
-**HCL** (resource `vulnetix_wiz_connection`)
+**HCL** (resource `vulnesis_wiz_connection`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/WizConnection/advanced.yaml.
@@ -108,7 +108,7 @@ variable "default_client_secret" {
   ephemeral = true
 }
 
-resource "vulnetix_wiz_connection" "default" {
+resource "vulnesis_wiz_connection" "default" {
   client_id                = "4ba3c9f2d7e14a6b8c0d1e2f3a4b5c6d"
   client_secret_wo         = var.default_client_secret
   client_secret_wo_version = 1
@@ -181,13 +181,13 @@ One per tenant. The Resolve Platform only creates and deletes a Wiz connection, 
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_wiz_connection` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_wiz_connection](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/wiz_connection).
+The resource is `vulnesis_wiz_connection` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_wiz_connection](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/wiz_connection).
 
 Import an object that already exists by its name (`default`):
 
 ```shell
 # Import an existing WizConnection by its name (metadata.name).
-terraform import vulnetix_wiz_connection.default default
+terraform import vulnesis_wiz_connection.default default
 ```
 
 A secret is two arguments, never stored in the plan or the state: `client_secret_wo` (write-only) and `client_secret_wo_version`. Change the version number to send a new value. See [Secrets](/platform-iac/terraform/#secrets).

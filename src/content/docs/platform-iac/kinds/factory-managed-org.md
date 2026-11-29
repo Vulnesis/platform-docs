@@ -4,7 +4,7 @@ description: "An organisation or user account the Software Factory manages: the 
 order: 22
 group: "Repo scope"
 generated: true
-sources: ["config-schemas/schemas/FactoryManagedOrg.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/FactoryManagedOrg/minimal.yaml", "config-schemas/examples/FactoryManagedOrg/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnetix_factory_managed_org/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_factory_managed_org/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/factorymanagedorg.go"]
+sources: ["config-schemas/schemas/FactoryManagedOrg.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/FactoryManagedOrg/minimal.yaml", "config-schemas/examples/FactoryManagedOrg/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnesis_factory_managed_org/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_factory_managed_org/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/factorymanagedorg.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -19,7 +19,7 @@ An organisation or user account the Software Factory manages: the switch on the 
 | Status | **Served.** The [config engine](/platform-iac/reference/engine/) plans and applies it. |
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
-| Terraform resource | [`vulnetix_factory_managed_org`](/platform-iac/terraform/resources/#vulnetix_factory_managed_org), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_factory_managed_org`](/platform-iac/terraform/resources/#vulnesis_factory_managed_org), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.19.1/FactoryManagedOrg.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/FactoryManagedOrg.schema.json) |
 | Newest schema | [`latest/FactoryManagedOrg.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/FactoryManagedOrg.schema.json) |
@@ -42,12 +42,12 @@ spec:
   account: acme-platform
 ```
 
-**HCL** (resource `vulnetix_factory_managed_org`)
+**HCL** (resource `vulnesis_factory_managed_org`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/FactoryManagedOrg/minimal.yaml.
 
-resource "vulnetix_factory_managed_org" "acme_platform" {
+resource "vulnesis_factory_managed_org" "acme_platform" {
   name    = "acme-platform"
   account = "acme-platform"
 }
@@ -98,12 +98,12 @@ spec:
   account: codeberg.org/acme
 ```
 
-**HCL** (resource `vulnetix_factory_managed_org`)
+**HCL** (resource `vulnesis_factory_managed_org`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/FactoryManagedOrg/advanced.yaml.
 
-resource "vulnetix_factory_managed_org" "acme_platform" {
+resource "vulnesis_factory_managed_org" "acme_platform" {
   name    = "acme-platform"
   account = "Acme-Platform"
   labels = {
@@ -114,7 +114,7 @@ resource "vulnetix_factory_managed_org" "acme_platform" {
   }
 }
 
-resource "vulnetix_factory_managed_org" "codeberg_org_acme" {
+resource "vulnesis_factory_managed_org" "codeberg_org_acme" {
   name    = "codeberg-org-acme"
   account = "codeberg.org/acme"
 }
@@ -180,13 +180,13 @@ Paths use dots for nesting and `[]` for the items of a list. **Required** means 
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_factory_managed_org` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_factory_managed_org](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/factory_managed_org).
+The resource is `vulnesis_factory_managed_org` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_factory_managed_org](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/factory_managed_org).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing FactoryManagedOrg by its name (metadata.name).
-terraform import vulnetix_factory_managed_org.acme_platform acme-platform
+terraform import vulnesis_factory_managed_org.acme_platform acme-platform
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

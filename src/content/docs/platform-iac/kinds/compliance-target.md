@@ -4,7 +4,7 @@ description: "A compliance obligation the organisation holds itself to, and how 
 order: 68
 group: "Compliance"
 generated: true
-sources: ["config-schemas/schemas/ComplianceTarget.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/ComplianceTarget/minimal.yaml", "config-schemas/examples/ComplianceTarget/advanced.yaml", "config-schemas/cel/variables.go", "terraform-provider-resolve/examples/resources/vulnetix_compliance_target/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_compliance_target/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/compliancetarget.go", "vdb-site/api/internal/compliancetarget/compliancetarget.go", "vdb-site/api/internal/handler/compliance_targets.go", "vdb-site/api/internal/handler/compliance_report_create.go", "vdb-site/docs/compliance-targets.md", "saas/prisma/migrations/20261228040000_compliance_target/migration.sql"]
+sources: ["config-schemas/schemas/ComplianceTarget.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/ComplianceTarget/minimal.yaml", "config-schemas/examples/ComplianceTarget/advanced.yaml", "config-schemas/cel/variables.go", "terraform-provider-resolve/examples/resources/vulnesis_compliance_target/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_compliance_target/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/compliancetarget.go", "vdb-site/api/internal/compliancetarget/compliancetarget.go", "vdb-site/api/internal/handler/compliance_targets.go", "vdb-site/api/internal/handler/compliance_report_create.go", "vdb-site/docs/compliance-targets.md", "saas/prisma/migrations/20261228040000_compliance_target/migration.sql"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -20,7 +20,7 @@ A compliance obligation the organisation holds itself to, and how often Vulnesis
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | CEL fields | `spec.crypto.allow` (`cbom`), `spec.crypto.appliesTo` (`cbom`): see [CEL rule expressions](/platform-iac/reference/cel/) |
-| Terraform resource | [`vulnetix_compliance_target`](/platform-iac/terraform/resources/#vulnetix_compliance_target), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_compliance_target`](/platform-iac/terraform/resources/#vulnesis_compliance_target), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v4.1.1 and later. |
 | Pinned schema | [`v1.19.1/ComplianceTarget.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/ComplianceTarget.schema.json) |
 | Newest schema | [`latest/ComplianceTarget.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/ComplianceTarget.schema.json) |
@@ -43,12 +43,12 @@ spec:
   framework: owasp_top_10
 ```
 
-**HCL** (resource `vulnetix_compliance_target`)
+**HCL** (resource `vulnesis_compliance_target`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/ComplianceTarget/minimal.yaml.
 
-resource "vulnetix_compliance_target" "quarterly_owasp" {
+resource "vulnesis_compliance_target" "quarterly_owasp" {
   name      = "quarterly-owasp"
   framework = "owasp_top_10"
 }
@@ -132,12 +132,12 @@ spec:
     maxViolations: 0
 ```
 
-**HCL** (resource `vulnetix_compliance_target`)
+**HCL** (resource `vulnesis_compliance_target`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/ComplianceTarget/advanced.yaml.
 
-resource "vulnetix_compliance_target" "eu_ai_act_payments" {
+resource "vulnesis_compliance_target" "eu_ai_act_payments" {
   name      = "eu-ai-act-payments"
   cadence   = "quarterly"
   enabled   = true
@@ -157,7 +157,7 @@ resource "vulnetix_compliance_target" "eu_ai_act_payments" {
   }
 }
 
-resource "vulnetix_compliance_target" "slsa_build_l2" {
+resource "vulnesis_compliance_target" "slsa_build_l2" {
   name      = "slsa-build-l2"
   cadence   = "monthly"
   framework = "slsa"
@@ -166,7 +166,7 @@ resource "vulnetix_compliance_target" "slsa_build_l2" {
   }
 }
 
-resource "vulnetix_compliance_target" "ssdf_core" {
+resource "vulnesis_compliance_target" "ssdf_core" {
   name      = "ssdf-core"
   cadence   = "quarterly"
   framework = "ssdf"
@@ -176,7 +176,7 @@ resource "vulnetix_compliance_target" "ssdf_core" {
   }
 }
 
-resource "vulnetix_compliance_target" "pqc_readiness" {
+resource "vulnesis_compliance_target" "pqc_readiness" {
   name    = "pqc-readiness"
   cadence = "monthly"
   crypto = {
@@ -338,13 +338,13 @@ Conditions the schema enforces beyond each field's own type. `vulnetix config va
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_compliance_target` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_compliance_target](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/compliance_target).
+The resource is `vulnesis_compliance_target` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_compliance_target](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/compliance_target).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing ComplianceTarget by its name (metadata.name).
-terraform import vulnetix_compliance_target.quarterly_owasp quarterly-owasp
+terraform import vulnesis_compliance_target.quarterly_owasp quarterly-owasp
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

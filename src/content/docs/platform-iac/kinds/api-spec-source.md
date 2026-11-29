@@ -4,7 +4,7 @@ description: "Where Vulnesis finds an organisation's OpenAPI and Swagger descrip
 order: 65
 group: "API inventory"
 generated: true
-sources: ["config-schemas/schemas/ApiSpecSource.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/ApiSpecSource/minimal.yaml", "config-schemas/examples/ApiSpecSource/advanced.yaml", "config-schemas/examples/ApiSpecSource/authorized-host.yaml", "config-schemas/examples/ApiSpecSource/gateway.yaml", "config-schemas/examples/ApiSpecSource/repo.yaml", "terraform-provider-resolve/examples/resources/vulnetix_api_spec_source/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_api_spec_source/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/apispecsource.go"]
+sources: ["config-schemas/schemas/ApiSpecSource.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/ApiSpecSource/minimal.yaml", "config-schemas/examples/ApiSpecSource/advanced.yaml", "config-schemas/examples/ApiSpecSource/authorized-host.yaml", "config-schemas/examples/ApiSpecSource/gateway.yaml", "config-schemas/examples/ApiSpecSource/repo.yaml", "terraform-provider-resolve/examples/resources/vulnesis_api_spec_source/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_api_spec_source/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/apispecsource.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -19,7 +19,7 @@ Where Vulnesis finds an organisation's OpenAPI and Swagger descriptions. Each so
 | Status | **Served.** The [config engine](/platform-iac/reference/engine/) plans and applies it. |
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
-| Terraform resource | [`vulnetix_api_spec_source`](/platform-iac/terraform/resources/#vulnetix_api_spec_source), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_api_spec_source`](/platform-iac/terraform/resources/#vulnesis_api_spec_source), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.157.0 and later. |
 | Pinned schema | [`v1.19.1/ApiSpecSource.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/ApiSpecSource.schema.json) |
 | Newest schema | [`latest/ApiSpecSource.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/ApiSpecSource.schema.json) |
@@ -44,12 +44,12 @@ spec:
       url: https://api.acme.com/openapi.json
 ```
 
-**HCL** (resource `vulnetix_api_spec_source`)
+**HCL** (resource `vulnesis_api_spec_source`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/ApiSpecSource/minimal.yaml.
 
-resource "vulnetix_api_spec_source" "payments_openapi" {
+resource "vulnesis_api_spec_source" "payments_openapi" {
   name = "payments-openapi"
   source = {
     url = {
@@ -143,12 +143,12 @@ spec:
   tags: [edge]
 ```
 
-**HCL** (resource `vulnetix_api_spec_source`)
+**HCL** (resource `vulnesis_api_spec_source`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/ApiSpecSource/advanced.yaml.
 
-resource "vulnetix_api_spec_source" "payments_openapi" {
+resource "vulnesis_api_spec_source" "payments_openapi" {
   name     = "payments-openapi"
   owner    = "payments-team"
   schedule = "daily"
@@ -167,7 +167,7 @@ resource "vulnetix_api_spec_source" "payments_openapi" {
   }
 }
 
-resource "vulnetix_api_spec_source" "public_api_spec" {
+resource "vulnesis_api_spec_source" "public_api_spec" {
   name = "public-api-spec"
   probe = {
     mode = "exact"
@@ -180,7 +180,7 @@ resource "vulnetix_api_spec_source" "public_api_spec" {
   }
 }
 
-resource "vulnetix_api_spec_source" "staging_host" {
+resource "vulnesis_api_spec_source" "staging_host" {
   name = "staging-host"
   probe = {
     authorize = true
@@ -194,7 +194,7 @@ resource "vulnetix_api_spec_source" "staging_host" {
   }
 }
 
-resource "vulnetix_api_spec_source" "edge_gateway" {
+resource "vulnesis_api_spec_source" "edge_gateway" {
   name     = "edge-gateway"
   owner    = "platform-team"
   schedule = "6h"
@@ -318,13 +318,13 @@ A tenant declares many sources, each named. A source is small and wholly declare
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_api_spec_source` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_api_spec_source](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/api_spec_source).
+The resource is `vulnesis_api_spec_source` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_api_spec_source](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/api_spec_source).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing ApiSpecSource by its name (metadata.name).
-terraform import vulnetix_api_spec_source.payments_openapi payments-openapi
+terraform import vulnesis_api_spec_source.payments_openapi payments-openapi
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

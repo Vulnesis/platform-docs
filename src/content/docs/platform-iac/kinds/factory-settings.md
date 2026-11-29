@@ -4,7 +4,7 @@ description: "The Software Factory settings document: the tenant-wide factory se
 order: 42
 group: "Factory"
 generated: true
-sources: ["config-schemas/schemas/FactorySettings.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/FactorySettings/minimal.yaml", "config-schemas/examples/FactorySettings/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnetix_factory_settings/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_factory_settings/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/factorysettings.go", "vdb-site/api/internal/handler/factory_settings_code.go"]
+sources: ["config-schemas/schemas/FactorySettings.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/FactorySettings/minimal.yaml", "config-schemas/examples/FactorySettings/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnesis_factory_settings/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_factory_settings/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/factorysettings.go", "vdb-site/api/internal/handler/factory_settings_code.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -19,7 +19,7 @@ The Software Factory settings document: the tenant-wide factory settings the con
 | Status | **Served.** The [config engine](/platform-iac/reference/engine/) plans and applies it. |
 | Objects per tenant | one (`metadata.name: default`) |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
-| Terraform resource | [`vulnetix_factory_settings`](/platform-iac/terraform/resources/#vulnetix_factory_settings), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_factory_settings`](/platform-iac/terraform/resources/#vulnesis_factory_settings), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.19.1/FactorySettings.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/FactorySettings.schema.json) |
 | Newest schema | [`latest/FactorySettings.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/FactorySettings.schema.json) |
@@ -41,12 +41,12 @@ metadata:
 spec: {}
 ```
 
-**HCL** (resource `vulnetix_factory_settings`)
+**HCL** (resource `vulnesis_factory_settings`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/FactorySettings/minimal.yaml.
 
-resource "vulnetix_factory_settings" "default" {
+resource "vulnesis_factory_settings" "default" {
 }
 ```
 
@@ -322,12 +322,12 @@ spec:
     reviewMinPer100: 4
 ```
 
-**HCL** (resource `vulnetix_factory_settings`)
+**HCL** (resource `vulnesis_factory_settings`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/FactorySettings/advanced.yaml.
 
-resource "vulnetix_factory_settings" "default" {
+resource "vulnesis_factory_settings" "default" {
   agents = {
     finalize_at           = 0.8
     max_attempts          = 0
@@ -1156,13 +1156,13 @@ Paths use dots for nesting and `[]` for the items of a list. **Required** means 
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_factory_settings` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_factory_settings](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/factory_settings).
+The resource is `vulnesis_factory_settings` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_factory_settings](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/factory_settings).
 
 Import an object that already exists by its name (`default`):
 
 ```shell
 # Import an existing FactorySettings by its name (metadata.name).
-terraform import vulnetix_factory_settings.default default
+terraform import vulnesis_factory_settings.default default
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

@@ -4,7 +4,7 @@ description: "Something that starts a Software Factory workflow: a GitHub webhoo
 order: 44
 group: "Factory"
 generated: true
-sources: ["config-schemas/schemas/FactoryTrigger.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/FactoryTrigger/minimal.yaml", "config-schemas/examples/FactoryTrigger/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnetix_factory_trigger/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_factory_trigger/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/factorytrigger.go", "vdb-site/api/internal/handler/factory_trigger_conditions.go"]
+sources: ["config-schemas/schemas/FactoryTrigger.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/FactoryTrigger/minimal.yaml", "config-schemas/examples/FactoryTrigger/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnesis_factory_trigger/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_factory_trigger/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/factorytrigger.go", "vdb-site/api/internal/handler/factory_trigger_conditions.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -20,7 +20,7 @@ Something that starts a Software Factory workflow: a GitHub webhook event, a fin
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Applied after | [`FactoryWorkflow`](/platform-iac/kinds/factory-workflow/) (deleted before them) |
-| Terraform resource | [`vulnetix_factory_trigger`](/platform-iac/terraform/resources/#vulnetix_factory_trigger), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_factory_trigger`](/platform-iac/terraform/resources/#vulnesis_factory_trigger), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.19.1/FactoryTrigger.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/FactoryTrigger.schema.json) |
 | Newest schema | [`latest/FactoryTrigger.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/FactoryTrigger.schema.json) |
@@ -45,12 +45,12 @@ spec:
   startAt: [scan]
 ```
 
-**HCL** (resource `vulnetix_factory_trigger`)
+**HCL** (resource `vulnesis_factory_trigger`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/FactoryTrigger/minimal.yaml.
 
-resource "vulnetix_factory_trigger" "run_now" {
+resource "vulnesis_factory_trigger" "run_now" {
   name     = "run-now"
   start_at = ["scan"]
   type     = "manual"
@@ -285,12 +285,12 @@ spec:
   triggers: [suspicious-dns]
 ```
 
-**HCL** (resource `vulnetix_factory_trigger`)
+**HCL** (resource `vulnesis_factory_trigger`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/FactoryTrigger/advanced.yaml.
 
-resource "vulnetix_factory_trigger" "pr_opened" {
+resource "vulnesis_factory_trigger" "pr_opened" {
   name = "pr-opened"
   conditions = {
     actions     = ["opened", "synchronize", "reopened"]
@@ -326,7 +326,7 @@ resource "vulnetix_factory_trigger" "pr_opened" {
   }
 }
 
-resource "vulnetix_factory_trigger" "push_default_branch" {
+resource "vulnesis_factory_trigger" "push_default_branch" {
   name = "push-default-branch"
   conditions = {
     base_branch  = ["@default"]
@@ -340,7 +340,7 @@ resource "vulnetix_factory_trigger" "push_default_branch" {
   workflow = "security-patch-train"
 }
 
-resource "vulnetix_factory_trigger" "ci_failed" {
+resource "vulnesis_factory_trigger" "ci_failed" {
   name = "ci-failed"
   conditions = {
     conclusion = ["failure", "timed_out"]
@@ -351,7 +351,7 @@ resource "vulnetix_factory_trigger" "ci_failed" {
   workflow = "security-patch-train"
 }
 
-resource "vulnetix_factory_trigger" "dependabot_critical" {
+resource "vulnesis_factory_trigger" "dependabot_critical" {
   name = "dependabot-critical"
   conditions = {
     severity = ["critical", "high"]
@@ -362,7 +362,7 @@ resource "vulnetix_factory_trigger" "dependabot_critical" {
   workflow = "security-patch-train"
 }
 
-resource "vulnetix_factory_trigger" "production_deploy" {
+resource "vulnesis_factory_trigger" "production_deploy" {
   name = "production-deploy"
   conditions = {
     conclusion  = ["failure"]
@@ -374,7 +374,7 @@ resource "vulnetix_factory_trigger" "production_deploy" {
   workflow = "security-patch-train"
 }
 
-resource "vulnetix_factory_trigger" "image_published" {
+resource "vulnesis_factory_trigger" "image_published" {
   name = "image-published"
   conditions = {
     package_type = ["container"]
@@ -385,7 +385,7 @@ resource "vulnetix_factory_trigger" "image_published" {
   workflow = "security-patch-train"
 }
 
-resource "vulnetix_factory_trigger" "changes_requested" {
+resource "vulnesis_factory_trigger" "changes_requested" {
   name = "changes-requested"
   conditions = {
     review_state = ["changes_requested"]
@@ -396,7 +396,7 @@ resource "vulnetix_factory_trigger" "changes_requested" {
   workflow = "security-patch-train"
 }
 
-resource "vulnetix_factory_trigger" "security_label" {
+resource "vulnesis_factory_trigger" "security_label" {
   name              = "security-label"
   debounce_seconds  = 30
   label             = "belai:security"
@@ -406,7 +406,7 @@ resource "vulnetix_factory_trigger" "security_label" {
   workflow          = "security-patch-train"
 }
 
-resource "vulnetix_factory_trigger" "critical_finding" {
+resource "vulnesis_factory_trigger" "critical_finding" {
   name     = "critical-finding"
   severity = ["critical", "high"]
   start_at = ["scan"]
@@ -414,7 +414,7 @@ resource "vulnetix_factory_trigger" "critical_finding" {
   workflow = "security-patch-train"
 }
 
-resource "vulnetix_factory_trigger" "card_to_ready" {
+resource "vulnesis_factory_trigger" "card_to_ready" {
   name      = "card-to-ready"
   from_list = "backlog"
   start_at  = ["scan"]
@@ -423,7 +423,7 @@ resource "vulnetix_factory_trigger" "card_to_ready" {
   workflow  = "security-patch-train"
 }
 
-resource "vulnetix_factory_trigger" "new_package" {
+resource "vulnesis_factory_trigger" "new_package" {
   name              = "new-package"
   decision          = ["block"]
   ecosystems        = ["npm", "pypi"]
@@ -437,7 +437,7 @@ resource "vulnetix_factory_trigger" "new_package" {
   workflow          = "security-patch-train"
 }
 
-resource "vulnetix_factory_trigger" "new_mcp_server" {
+resource "vulnesis_factory_trigger" "new_mcp_server" {
   name     = "new-mcp-server"
   event    = "ai.capability_first_seen"
   kinds    = ["mcp_server", "skill"]
@@ -447,7 +447,7 @@ resource "vulnetix_factory_trigger" "new_mcp_server" {
   workflow = "security-patch-train"
 }
 
-resource "vulnetix_factory_trigger" "sandbox_egress" {
+resource "vulnesis_factory_trigger" "sandbox_egress" {
   name      = "sandbox-egress"
   event     = "egress.host_first_seen"
   sandboxes = ["build-sandbox"]
@@ -457,7 +457,7 @@ resource "vulnetix_factory_trigger" "sandbox_egress" {
   workflow  = "security-patch-train"
 }
 
-resource "vulnetix_factory_trigger" "guardian_dns" {
+resource "vulnesis_factory_trigger" "guardian_dns" {
   name       = "guardian-dns"
   categories = ["dns"]
   event      = "siem.fired"
@@ -759,13 +759,13 @@ Written as the Schedules tab writes them: the engine edits the workflow's publis
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_factory_trigger` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_factory_trigger](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/factory_trigger).
+The resource is `vulnesis_factory_trigger` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_factory_trigger](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/factory_trigger).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing FactoryTrigger by its name (metadata.name).
-terraform import vulnetix_factory_trigger.run_now run-now
+terraform import vulnesis_factory_trigger.run_now run-now
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

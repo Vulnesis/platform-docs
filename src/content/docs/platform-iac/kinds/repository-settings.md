@@ -4,7 +4,7 @@ description: "The Software Factory's controls for one repository: the settings p
 order: 23
 group: "Repo scope"
 generated: true
-sources: ["config-schemas/schemas/RepositorySettings.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/RepositorySettings/minimal.yaml", "config-schemas/examples/RepositorySettings/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnetix_repository_settings/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_repository_settings/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/repositorysettings.go", "vdb-site/api/internal/config/repoasset.go", "vdb-site/docs/repository-assets.md"]
+sources: ["config-schemas/schemas/RepositorySettings.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/RepositorySettings/minimal.yaml", "config-schemas/examples/RepositorySettings/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnesis_repository_settings/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_repository_settings/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/repositorysettings.go", "vdb-site/api/internal/config/repoasset.go", "vdb-site/docs/repository-assets.md"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -19,7 +19,7 @@ The Software Factory's controls for one repository: the settings panel of the Fa
 | Status | **Served.** The [config engine](/platform-iac/reference/engine/) plans and applies it. |
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
-| Terraform resource | [`vulnetix_repository_settings`](/platform-iac/terraform/resources/#vulnetix_repository_settings), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_repository_settings`](/platform-iac/terraform/resources/#vulnesis_repository_settings), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.19.1/RepositorySettings.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/RepositorySettings.schema.json) |
 | Newest schema | [`latest/RepositorySettings.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/RepositorySettings.schema.json) |
@@ -43,12 +43,12 @@ spec:
   autonomy: draft_pr
 ```
 
-**HCL** (resource `vulnetix_repository_settings`)
+**HCL** (resource `vulnesis_repository_settings`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/RepositorySettings/minimal.yaml.
 
-resource "vulnetix_repository_settings" "acme_payments_api" {
+resource "vulnesis_repository_settings" "acme_payments_api" {
   name       = "acme-payments-api"
   autonomy   = "draft_pr"
   repository = "acme/payments-api"
@@ -110,12 +110,12 @@ spec:
   criticality: critical
 ```
 
-**HCL** (resource `vulnetix_repository_settings`)
+**HCL** (resource `vulnesis_repository_settings`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/RepositorySettings/advanced.yaml.
 
-resource "vulnetix_repository_settings" "acme_payments_api" {
+resource "vulnesis_repository_settings" "acme_payments_api" {
   name = "acme-payments-api"
   asset_labels = {
     data = "pii"
@@ -232,13 +232,13 @@ Paths use dots for nesting and `[]` for the items of a list. **Required** means 
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_repository_settings` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_repository_settings](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/repository_settings).
+The resource is `vulnesis_repository_settings` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_repository_settings](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/repository_settings).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing RepositorySettings by its name (metadata.name).
-terraform import vulnetix_repository_settings.acme_payments_api acme-payments-api
+terraform import vulnesis_repository_settings.acme_payments_api acme-payments-api
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

@@ -4,7 +4,7 @@ description: "The tenant's remediation policy (triage policy in the console): th
 order: 31
 group: "Prioritisation"
 generated: true
-sources: ["config-schemas/schemas/RemediationPolicy.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/RemediationPolicy/minimal.yaml", "config-schemas/examples/RemediationPolicy/advanced.yaml", "config-schemas/examples/RemediationPolicy/custom.yaml", "config-schemas/examples/RemediationPolicy/standard.yaml", "terraform-provider-resolve/examples/resources/vulnetix_remediation_policy/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_remediation_policy/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/remediationpolicy.go"]
+sources: ["config-schemas/schemas/RemediationPolicy.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/RemediationPolicy/minimal.yaml", "config-schemas/examples/RemediationPolicy/advanced.yaml", "config-schemas/examples/RemediationPolicy/custom.yaml", "config-schemas/examples/RemediationPolicy/standard.yaml", "terraform-provider-resolve/examples/resources/vulnesis_remediation_policy/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_remediation_policy/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/remediationpolicy.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -19,7 +19,7 @@ The tenant's remediation policy (triage policy in the console): the remediation 
 | Status | **Served.** The [config engine](/platform-iac/reference/engine/) plans and applies it. |
 | Objects per tenant | one (`metadata.name: default`) |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
-| Terraform resource | [`vulnetix_remediation_policy`](/platform-iac/terraform/resources/#vulnetix_remediation_policy), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_remediation_policy`](/platform-iac/terraform/resources/#vulnesis_remediation_policy), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.157.0 and later. |
 | Pinned schema | [`v1.19.1/RemediationPolicy.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/RemediationPolicy.schema.json) |
 | Newest schema | [`latest/RemediationPolicy.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/RemediationPolicy.schema.json) |
@@ -42,12 +42,12 @@ spec:
   standard: nist-800-40
 ```
 
-**HCL** (resource `vulnetix_remediation_policy`)
+**HCL** (resource `vulnesis_remediation_policy`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/RemediationPolicy/minimal.yaml.
 
-resource "vulnetix_remediation_policy" "default" {
+resource "vulnesis_remediation_policy" "default" {
   standard = "nist-800-40"
 }
 ```
@@ -106,12 +106,12 @@ spec:
   standard: fedramp
 ```
 
-**HCL** (resource `vulnetix_remediation_policy`)
+**HCL** (resource `vulnesis_remediation_policy`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/RemediationPolicy/advanced.yaml.
 
-resource "vulnetix_remediation_policy" "default" {
+resource "vulnesis_remediation_policy" "default" {
   allowance_days = {
     critical = 2
     high     = 7
@@ -144,7 +144,7 @@ resource "vulnetix_remediation_policy" "default" {
 
 # Or, instead (one per tenant, so declare only one):
 #
-# resource "vulnetix_remediation_policy" "default_2" {
+# resource "vulnesis_remediation_policy" "default_2" {
 #   standard = "fedramp"
 # }
 ```
@@ -243,13 +243,13 @@ A named standard links the published policy row. Custom windows save a new row a
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_remediation_policy` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_remediation_policy](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/remediation_policy).
+The resource is `vulnesis_remediation_policy` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_remediation_policy](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/remediation_policy).
 
 Import an object that already exists by its name (`default`):
 
 ```shell
 # Import an existing RemediationPolicy by its name (metadata.name).
-terraform import vulnetix_remediation_policy.default default
+terraform import vulnesis_remediation_policy.default default
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

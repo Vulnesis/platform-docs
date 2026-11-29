@@ -4,7 +4,7 @@ description: "A Software Factory workflow: the graph of steps a run walks, from 
 order: 43
 group: "Factory"
 generated: true
-sources: ["config-schemas/schemas/FactoryWorkflow.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/FactoryWorkflow/minimal.yaml", "config-schemas/examples/FactoryWorkflow/advanced.yaml", "config-schemas/examples/FactoryWorkflow/config-apply.yaml", "config-schemas/examples/FactoryWorkflow/draft-unconfigured.yaml", "terraform-provider-resolve/examples/resources/vulnetix_factory_workflow/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_factory_workflow/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/factoryworkflow.go", "vdb-site/api/internal/handler/factory_workflow_graph.go"]
+sources: ["config-schemas/schemas/FactoryWorkflow.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/FactoryWorkflow/minimal.yaml", "config-schemas/examples/FactoryWorkflow/advanced.yaml", "config-schemas/examples/FactoryWorkflow/config-apply.yaml", "config-schemas/examples/FactoryWorkflow/draft-unconfigured.yaml", "terraform-provider-resolve/examples/resources/vulnesis_factory_workflow/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_factory_workflow/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/factoryworkflow.go", "vdb-site/api/internal/handler/factory_workflow_graph.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -19,7 +19,7 @@ A Software Factory workflow: the graph of steps a run walks, from a trigger thro
 | Status | **Served.** The [config engine](/platform-iac/reference/engine/) plans and applies it. |
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
-| Terraform resource | [`vulnetix_factory_workflow`](/platform-iac/terraform/resources/#vulnetix_factory_workflow), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_factory_workflow`](/platform-iac/terraform/resources/#vulnesis_factory_workflow), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.19.1/FactoryWorkflow.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/FactoryWorkflow.schema.json) |
 | Newest schema | [`latest/FactoryWorkflow.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/FactoryWorkflow.schema.json) |
@@ -48,12 +48,12 @@ spec:
           kind: manual
 ```
 
-**HCL** (resource `vulnetix_factory_workflow`)
+**HCL** (resource `vulnesis_factory_workflow`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/FactoryWorkflow/minimal.yaml.
 
-resource "vulnetix_factory_workflow" "patch_on_demand" {
+resource "vulnesis_factory_workflow" "patch_on_demand" {
   name = "patch-on-demand"
   graph = {
     nodes = [
@@ -192,12 +192,12 @@ spec:
       orgs: [acme]
 ```
 
-**HCL** (resource `vulnetix_factory_workflow`)
+**HCL** (resource `vulnesis_factory_workflow`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/FactoryWorkflow/advanced.yaml.
 
-resource "vulnetix_factory_workflow" "security_patch_train" {
+resource "vulnesis_factory_workflow" "security_patch_train" {
   name         = "security-patch-train"
   description  = "Scan, patch with belai:security, hold the change to CI and the quality gate, then open a draft pull request."
   display_name = "Security patch train"
@@ -534,13 +534,13 @@ A workflow node, `config-apply`, lets a config repository manage the tenant. Tri
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_factory_workflow` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_factory_workflow](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/factory_workflow).
+The resource is `vulnesis_factory_workflow` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_factory_workflow](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/factory_workflow).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing FactoryWorkflow by its name (metadata.name).
-terraform import vulnetix_factory_workflow.patch_on_demand patch-on-demand
+terraform import vulnesis_factory_workflow.patch_on_demand patch-on-demand
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

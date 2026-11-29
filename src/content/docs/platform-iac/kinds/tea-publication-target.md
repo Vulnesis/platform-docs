@@ -4,7 +4,7 @@ description: "A remote TEA server the tenant is willing to mirror published obje
 order: 56
 group: "TEA"
 generated: true
-sources: ["config-schemas/schemas/TeaPublicationTarget.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/TeaPublicationTarget/minimal.yaml", "config-schemas/examples/TeaPublicationTarget/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnetix_tea_publication_target/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_tea_publication_target/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/tea_records.go"]
+sources: ["config-schemas/schemas/TeaPublicationTarget.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/TeaPublicationTarget/minimal.yaml", "config-schemas/examples/TeaPublicationTarget/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnesis_tea_publication_target/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_tea_publication_target/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/tea_records.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -20,7 +20,7 @@ A remote TEA server the tenant is willing to mirror published objects to, regist
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Secret fields | `spec.credential`: read on the client from `valueFrom`, sent once, never exported or shown in a plan |
-| Terraform resource | [`vulnetix_tea_publication_target`](/platform-iac/terraform/resources/#vulnetix_tea_publication_target), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_tea_publication_target`](/platform-iac/terraform/resources/#vulnesis_tea_publication_target), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.19.1/TeaPublicationTarget.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/TeaPublicationTarget.schema.json) |
 | Newest schema | [`latest/TeaPublicationTarget.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/TeaPublicationTarget.schema.json) |
@@ -43,12 +43,12 @@ spec:
   rootUrl: https://tea.globex.example.com/tea/v1
 ```
 
-**HCL** (resource `vulnetix_tea_publication_target`)
+**HCL** (resource `vulnesis_tea_publication_target`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/TeaPublicationTarget/minimal.yaml.
 
-resource "vulnetix_tea_publication_target" "globex_tea" {
+resource "vulnesis_tea_publication_target" "globex_tea" {
   name     = "globex-tea"
   root_url = "https://tea.globex.example.com/tea/v1"
 }
@@ -93,7 +93,7 @@ spec:
   suspended: true
 ```
 
-**HCL** (resource `vulnetix_tea_publication_target`)
+**HCL** (resource `vulnesis_tea_publication_target`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/TeaPublicationTarget/advanced.yaml.
@@ -104,7 +104,7 @@ variable "globex_tea_credential" {
   ephemeral = true
 }
 
-resource "vulnetix_tea_publication_target" "globex_tea" {
+resource "vulnesis_tea_publication_target" "globex_tea" {
   name                  = "globex-tea"
   credential_wo         = var.globex_tea_credential
   credential_wo_version = 1
@@ -174,13 +174,13 @@ The bearer credential is a `valueFrom` secret, encrypted under a key bound to th
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_tea_publication_target` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_tea_publication_target](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/tea_publication_target).
+The resource is `vulnesis_tea_publication_target` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_tea_publication_target](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/tea_publication_target).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing TeaPublicationTarget by its name (metadata.name).
-terraform import vulnetix_tea_publication_target.globex_tea globex-tea
+terraform import vulnesis_tea_publication_target.globex_tea globex-tea
 ```
 
 A secret is two arguments, never stored in the plan or the state: `credential_wo` (write-only) and `credential_wo_version`. Change the version number to send a new value. See [Secrets](/platform-iac/terraform/#secrets).

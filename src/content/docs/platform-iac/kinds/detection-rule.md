@@ -4,7 +4,7 @@ description: "A Guardian alert rule: a detection run on a schedule over the tena
 order: 58
 group: "SIEM"
 generated: true
-sources: ["config-schemas/schemas/DetectionRule.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/DetectionRule/minimal.yaml", "config-schemas/examples/DetectionRule/advanced.yaml", "config-schemas/examples/DetectionRule/rules.yaml", "terraform-provider-resolve/examples/resources/vulnetix_detection_rule/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_detection_rule/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/siem_rule.go", "vdb-site/api/internal/config/guardian.go"]
+sources: ["config-schemas/schemas/DetectionRule.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/DetectionRule/minimal.yaml", "config-schemas/examples/DetectionRule/advanced.yaml", "config-schemas/examples/DetectionRule/rules.yaml", "terraform-provider-resolve/examples/resources/vulnesis_detection_rule/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_detection_rule/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/siem_rule.go", "vdb-site/api/internal/config/guardian.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -20,7 +20,7 @@ A Guardian alert rule: a detection run on a schedule over the tenant's logs, rai
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role, or an Authentik access token for either. The kind is written in Guardian, which the Vulnesis API vouches to for the caller; a member can read it but not change it. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Applied after | [`SavedSearch`](/platform-iac/kinds/saved-search/), [`MessagingConnection`](/platform-iac/kinds/messaging-connection/) (deleted before them) |
-| Terraform resource | [`vulnetix_detection_rule`](/platform-iac/terraform/resources/#vulnetix_detection_rule), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_detection_rule`](/platform-iac/terraform/resources/#vulnesis_detection_rule), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.165.1 and later. |
 | Pinned schema | [`v1.19.1/DetectionRule.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/DetectionRule.schema.json) |
 | Newest schema | [`latest/DetectionRule.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/DetectionRule.schema.json) |
@@ -43,12 +43,12 @@ spec:
   sigmahq: rules/cloud/aws/cloudtrail/aws_root_account_usage.yml
 ```
 
-**HCL** (resource `vulnetix_detection_rule`)
+**HCL** (resource `vulnesis_detection_rule`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/DetectionRule/minimal.yaml.
 
-resource "vulnetix_detection_rule" "sigmahq_aws_root_login" {
+resource "vulnesis_detection_rule" "sigmahq_aws_root_login" {
   name    = "sigmahq-aws-root-login"
   sigmahq = "rules/cloud/aws/cloudtrail/aws_root_account_usage.yml"
 }
@@ -178,12 +178,12 @@ spec:
   latenessSec: 120
 ```
 
-**HCL** (resource `vulnetix_detection_rule`)
+**HCL** (resource `vulnesis_detection_rule`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/DetectionRule/advanced.yaml.
 
-resource "vulnetix_detection_rule" "dynamic_dns" {
+resource "vulnesis_detection_rule" "dynamic_dns" {
   name               = "dynamic-dns"
   body               = "title: Dynamic DNS lookup\nid: 6f3e0c52-0d4b-4c8e-9a51-2a6b9a0e7d10\nlevel: medium\nlogsource:\n  category: dns_query\ndetection:\n  selection:\n    QueryName|endswith:\n      - .duckdns.org\n      - .no-ip.org\n  condition: selection\n"
   display_name       = "Dynamic DNS lookup"
@@ -224,7 +224,7 @@ resource "vulnetix_detection_rule" "dynamic_dns" {
   }
 }
 
-resource "vulnetix_detection_rule" "brute_force_file" {
+resource "vulnesis_detection_rule" "brute_force_file" {
   name         = "brute-force-file"
   display_name = "SSH brute force"
   enabled      = false
@@ -233,14 +233,14 @@ resource "vulnetix_detection_rule" "brute_force_file" {
   level        = "high"
 }
 
-resource "vulnetix_detection_rule" "dns_search_rule" {
+resource "vulnesis_detection_rule" "dns_search_rule" {
   name         = "dns-search-rule"
   interval_sec = 600
   level        = "low"
   search_ref   = "dynamic-dns-lookups"
 }
 
-resource "vulnetix_detection_rule" "log4shell_countermeasure" {
+resource "vulnesis_detection_rule" "log4shell_countermeasure" {
   name              = "log4shell-countermeasure"
   countermeasure    = "3b1f8a62-7d2e-4c41-9a0b-5e6f7c8d9e01"
   interval_sec      = 300
@@ -250,14 +250,14 @@ resource "vulnetix_detection_rule" "log4shell_countermeasure" {
   }
 }
 
-resource "vulnetix_detection_rule" "sigmahq_aws_root_login" {
+resource "vulnesis_detection_rule" "sigmahq_aws_root_login" {
   name         = "sigmahq-aws-root-login"
   level        = "high"
   sigmahq      = "rules/cloud/aws/cloudtrail/aws_root_account_usage.yml"
   suppress_sec = 3600
 }
 
-resource "vulnetix_detection_rule" "indicator_domains" {
+resource "vulnesis_detection_rule" "indicator_domains" {
   name               = "indicator-domains"
   display_name       = "Indicator domain resolved"
   ioc                = "ioc-dns"
@@ -446,13 +446,13 @@ Written in Guardian, in the second phase; see [SIEM kinds](/platform-iac/referen
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_detection_rule` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_detection_rule](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/detection_rule).
+The resource is `vulnesis_detection_rule` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_detection_rule](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/detection_rule).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing DetectionRule by its name (metadata.name).
-terraform import vulnetix_detection_rule.sigmahq_aws_root_login sigmahq-aws-root-login
+terraform import vulnesis_detection_rule.sigmahq_aws_root_login sigmahq-aws-root-login
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

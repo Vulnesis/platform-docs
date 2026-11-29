@@ -4,7 +4,7 @@ description: "A jail policy: the ordered rules vulnetix jail evaluates for a rep
 order: 25
 group: "Scanners and gates"
 generated: true
-sources: ["config-schemas/schemas/JailPolicy.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/JailPolicy/minimal.yaml", "config-schemas/examples/JailPolicy/advanced.yaml", "config-schemas/examples/JailPolicy/org-default.yaml", "config-schemas/examples/JailPolicy/repo-goal.yaml", "config-schemas/cel/variables.go", "terraform-provider-resolve/examples/resources/vulnetix_jail_policy/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_jail_policy/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/jail.go", "vdb-api/internal/handler/jail_when.go"]
+sources: ["config-schemas/schemas/JailPolicy.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/JailPolicy/minimal.yaml", "config-schemas/examples/JailPolicy/advanced.yaml", "config-schemas/examples/JailPolicy/org-default.yaml", "config-schemas/examples/JailPolicy/repo-goal.yaml", "config-schemas/cel/variables.go", "terraform-provider-resolve/examples/resources/vulnesis_jail_policy/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_jail_policy/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/jail.go", "vdb-api/internal/handler/jail_when.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -20,7 +20,7 @@ A jail policy: the ordered rules vulnetix jail evaluates for a repository over e
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | CEL fields | `spec.rules[].when` (`finding`): see [CEL rule expressions](/platform-iac/reference/cel/) |
-| Terraform resource | [`vulnetix_jail_policy`](/platform-iac/terraform/resources/#vulnetix_jail_policy), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_jail_policy`](/platform-iac/terraform/resources/#vulnesis_jail_policy), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.157.0 and later. |
 | Pinned schema | [`v1.19.1/JailPolicy.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/JailPolicy.schema.json) |
 | Newest schema | [`latest/JailPolicy.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/JailPolicy.schema.json) |
@@ -42,12 +42,12 @@ metadata:
 spec: {}
 ```
 
-**HCL** (resource `vulnetix_jail_policy`)
+**HCL** (resource `vulnesis_jail_policy`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/JailPolicy/minimal.yaml.
 
-resource "vulnetix_jail_policy" "org_default" {
+resource "vulnesis_jail_policy" "org_default" {
   name = "org-default"
 }
 ```
@@ -128,12 +128,12 @@ spec:
       onStale: pass
 ```
 
-**HCL** (resource `vulnetix_jail_policy`)
+**HCL** (resource `vulnesis_jail_policy`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/JailPolicy/advanced.yaml.
 
-resource "vulnetix_jail_policy" "payments_api" {
+resource "vulnesis_jail_policy" "payments_api" {
   name                   = "payments-api"
   default_staleness_days = 7
   description            = "Payments ships with no overdue criticals, no live secrets, and moment.js on its way out."
@@ -363,13 +363,13 @@ Jail evaluates `when` over the facts it already holds, and those do not carry ev
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_jail_policy` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_jail_policy](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/jail_policy).
+The resource is `vulnesis_jail_policy` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_jail_policy](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/jail_policy).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing JailPolicy by its name (metadata.name).
-terraform import vulnetix_jail_policy.org_default org-default
+terraform import vulnesis_jail_policy.org_default org-default
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

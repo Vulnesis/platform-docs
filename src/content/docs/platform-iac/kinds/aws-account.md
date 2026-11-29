@@ -4,7 +4,7 @@ description: "One AWS account the AwsConnection reaches, keyed on its account id
 order: 63
 group: "Cloud"
 generated: true
-sources: ["config-schemas/schemas/AwsAccount.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/AwsAccount/minimal.yaml", "config-schemas/examples/AwsAccount/advanced.yaml", "config-schemas/examples/AwsAccount/accounts.yaml", "terraform-provider-resolve/examples/resources/vulnetix_aws_account/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_aws_account/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/cloud.go"]
+sources: ["config-schemas/schemas/AwsAccount.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/AwsAccount/minimal.yaml", "config-schemas/examples/AwsAccount/advanced.yaml", "config-schemas/examples/AwsAccount/accounts.yaml", "terraform-provider-resolve/examples/resources/vulnesis_aws_account/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_aws_account/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/cloud.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -20,7 +20,7 @@ One AWS account the AwsConnection reaches, keyed on its account id within the te
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Applied after | [`AwsConnection`](/platform-iac/kinds/aws-connection/) (deleted before them) |
-| Terraform resource | [`vulnetix_aws_account`](/platform-iac/terraform/resources/#vulnetix_aws_account), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_aws_account`](/platform-iac/terraform/resources/#vulnesis_aws_account), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.165.1 and later. |
 | Pinned schema | [`v1.19.1/AwsAccount.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/AwsAccount.schema.json) |
 | Newest schema | [`latest/AwsAccount.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/AwsAccount.schema.json) |
@@ -43,12 +43,12 @@ spec:
   accountId: "123456789012"
 ```
 
-**HCL** (resource `vulnetix_aws_account`)
+**HCL** (resource `vulnesis_aws_account`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/AwsAccount/minimal.yaml.
 
-resource "vulnetix_aws_account" "production" {
+resource "vulnesis_aws_account" "production" {
   name       = "production"
   account_id = "123456789012"
 }
@@ -96,12 +96,12 @@ spec:
   deploy: true
 ```
 
-**HCL** (resource `vulnetix_aws_account`)
+**HCL** (resource `vulnesis_aws_account`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/AwsAccount/advanced.yaml.
 
-resource "vulnetix_aws_account" "production" {
+resource "vulnesis_aws_account" "production" {
   name         = "production"
   account_id   = "123456789012"
   account_name = "acme-production"
@@ -180,13 +180,13 @@ Paths use dots for nesting and `[]` for the items of a list. **Required** means 
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_aws_account` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_aws_account](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/aws_account).
+The resource is `vulnesis_aws_account` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_aws_account](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/aws_account).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing AwsAccount by its name (metadata.name).
-terraform import vulnetix_aws_account.production production
+terraform import vulnesis_aws_account.production production
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

@@ -4,7 +4,7 @@ description: "A private package or container registry that Vulnesis scans may re
 order: 21
 group: "Integrations"
 generated: true
-sources: ["config-schemas/schemas/RegistryConnection.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/RegistryConnection/minimal.yaml", "config-schemas/examples/RegistryConnection/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnetix_registry_connection/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_registry_connection/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/registryconnection.go", "vdb-site/api/internal/handler/config_scanregistry_store.go", "vdb-site/api/internal/handler/scan_registries.go", "vdb-site/api/internal/scanregistry/scanregistry.go", "vdb-site/docs/scan-registries.md", "saas/prisma/migrations/20261228020000_scan_registry_connection/migration.sql"]
+sources: ["config-schemas/schemas/RegistryConnection.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/RegistryConnection/minimal.yaml", "config-schemas/examples/RegistryConnection/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnesis_registry_connection/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_registry_connection/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/registryconnection.go", "vdb-site/api/internal/handler/config_scanregistry_store.go", "vdb-site/api/internal/handler/scan_registries.go", "vdb-site/api/internal/scanregistry/scanregistry.go", "vdb-site/docs/scan-registries.md", "saas/prisma/migrations/20261228020000_scan_registry_connection/migration.sql"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -20,7 +20,7 @@ A private package or container registry that Vulnesis scans may read, and how to
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Secret fields | `spec.secret`: read on the client from `valueFrom`, sent once, never exported or shown in a plan |
-| Terraform resource | [`vulnetix_registry_connection`](/platform-iac/terraform/resources/#vulnetix_registry_connection), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_registry_connection`](/platform-iac/terraform/resources/#vulnesis_registry_connection), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.19.1/RegistryConnection.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/RegistryConnection.schema.json) |
 | Newest schema | [`latest/RegistryConnection.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/RegistryConnection.schema.json) |
@@ -44,12 +44,12 @@ spec:
   url: https://npm.pkg.github.com/
 ```
 
-**HCL** (resource `vulnetix_registry_connection`)
+**HCL** (resource `vulnesis_registry_connection`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/RegistryConnection/minimal.yaml.
 
-resource "vulnetix_registry_connection" "github_packages" {
+resource "vulnesis_registry_connection" "github_packages" {
   name      = "github-packages"
   ecosystem = "npm"
   url       = "https://npm.pkg.github.com/"
@@ -110,7 +110,7 @@ spec:
   secret: { env: VULNESIS_ACME_REGISTRY_TOKEN }
 ```
 
-**HCL** (resource `vulnetix_registry_connection`)
+**HCL** (resource `vulnesis_registry_connection`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/RegistryConnection/advanced.yaml.
@@ -126,7 +126,7 @@ variable "acme_registry_secret" {
   ephemeral = true
 }
 
-resource "vulnetix_registry_connection" "acme_artifactory_npm" {
+resource "vulnesis_registry_connection" "acme_artifactory_npm" {
   name              = "acme-artifactory-npm"
   ecosystem         = "npm"
   enabled           = true
@@ -143,7 +143,7 @@ resource "vulnetix_registry_connection" "acme_artifactory_npm" {
   }
 }
 
-resource "vulnetix_registry_connection" "acme_registry" {
+resource "vulnesis_registry_connection" "acme_registry" {
   name              = "acme-registry"
   ecosystem         = "oci"
   scope             = ["acme/payments", "acme/platform"]
@@ -244,13 +244,13 @@ The connection chosen for a host and a package or repository is an enabled one w
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_registry_connection` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_registry_connection](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/registry_connection).
+The resource is `vulnesis_registry_connection` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_registry_connection](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/registry_connection).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing RegistryConnection by its name (metadata.name).
-terraform import vulnetix_registry_connection.github_packages github-packages
+terraform import vulnesis_registry_connection.github_packages github-packages
 ```
 
 A secret is two arguments, never stored in the plan or the state: `secret_wo` (write-only) and `secret_wo_version`. Change the version number to send a new value. See [Secrets](/platform-iac/terraform/#secrets).

@@ -4,7 +4,7 @@ description: "How the Software Factory reaches a git forge other than github.com
 order: 16
 group: "Integrations"
 generated: true
-sources: ["config-schemas/schemas/ForgeConnection.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/ForgeConnection/minimal.yaml", "config-schemas/examples/ForgeConnection/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnetix_forge_connection/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_forge_connection/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/forgeconnection.go"]
+sources: ["config-schemas/schemas/ForgeConnection.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/ForgeConnection/minimal.yaml", "config-schemas/examples/ForgeConnection/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnesis_forge_connection/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_forge_connection/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/forgeconnection.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -20,7 +20,7 @@ How the Software Factory reaches a git forge other than github.com: a bot accoun
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Secret fields | `spec.token`, `spec.app.privateKey`, `spec.oauth.clientSecret`: read on the client from `valueFrom`, sent once, never exported or shown in a plan |
-| Terraform resource | [`vulnetix_forge_connection`](/platform-iac/terraform/resources/#vulnetix_forge_connection), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_forge_connection`](/platform-iac/terraform/resources/#vulnesis_forge_connection), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.19.1/ForgeConnection.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/ForgeConnection.schema.json) |
 | Newest schema | [`latest/ForgeConnection.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/ForgeConnection.schema.json) |
@@ -44,12 +44,12 @@ spec:
   host: codeberg.org
 ```
 
-**HCL** (resource `vulnetix_forge_connection`)
+**HCL** (resource `vulnesis_forge_connection`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/ForgeConnection/minimal.yaml.
 
-resource "vulnetix_forge_connection" "codeberg" {
+resource "vulnesis_forge_connection" "codeberg" {
   name = "codeberg"
   host = "codeberg.org"
   type = "forgejo"
@@ -119,7 +119,7 @@ spec:
     privateKey: { env: VULNESIS_GHES_APP_KEY }
 ```
 
-**HCL** (resource `vulnetix_forge_connection`)
+**HCL** (resource `vulnesis_forge_connection`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/ForgeConnection/advanced.yaml.
@@ -140,7 +140,7 @@ variable "ghes_acme_app_private_key" {
   ephemeral = true
 }
 
-resource "vulnetix_forge_connection" "gitlab_platform" {
+resource "vulnesis_forge_connection" "gitlab_platform" {
   name     = "gitlab-platform"
   account  = "platform"
   api_base = "https://gitlab.example.com/api/v4"
@@ -161,7 +161,7 @@ resource "vulnetix_forge_connection" "gitlab_platform" {
   }
 }
 
-resource "vulnetix_forge_connection" "ghes_acme" {
+resource "vulnesis_forge_connection" "ghes_acme" {
   name    = "ghes-acme"
   account = "acme"
   app = {
@@ -271,13 +271,13 @@ The Resolve Platform's create and update writers, now transaction scoped. A bot 
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_forge_connection` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_forge_connection](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/forge_connection).
+The resource is `vulnesis_forge_connection` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_forge_connection](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/forge_connection).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing ForgeConnection by its name (metadata.name).
-terraform import vulnetix_forge_connection.codeberg codeberg
+terraform import vulnesis_forge_connection.codeberg codeberg
 ```
 
 A secret is two arguments, never stored in the plan or the state: `token_wo` (write-only) and `token_wo_version`, `private_key_wo` (write-only) and `private_key_wo_version`, `client_secret_wo` (write-only) and `client_secret_wo_version`. Change the version number to send a new value. See [Secrets](/platform-iac/terraform/#secrets).

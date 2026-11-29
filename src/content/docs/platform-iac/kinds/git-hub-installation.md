@@ -4,7 +4,7 @@ description: "Adopts an installation of the Vulnesis GitHub App on github.com, s
 order: 15
 group: "Integrations"
 generated: true
-sources: ["config-schemas/schemas/GitHubInstallation.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/GitHubInstallation/minimal.yaml", "config-schemas/examples/GitHubInstallation/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnetix_git_hub_installation/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_git_hub_installation/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/githubinstallation.go"]
+sources: ["config-schemas/schemas/GitHubInstallation.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/GitHubInstallation/minimal.yaml", "config-schemas/examples/GitHubInstallation/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnesis_git_hub_installation/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_git_hub_installation/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/githubinstallation.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -19,7 +19,7 @@ Adopts an installation of the Vulnesis GitHub App on github.com, so that configu
 | Status | **Served.** The [config engine](/platform-iac/reference/engine/) plans and applies it. |
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
-| Terraform resource | [`vulnetix_git_hub_installation`](/platform-iac/terraform/resources/#vulnetix_git_hub_installation), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_git_hub_installation`](/platform-iac/terraform/resources/#vulnesis_git_hub_installation), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.19.1/GitHubInstallation.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/GitHubInstallation.schema.json) |
 | Newest schema | [`latest/GitHubInstallation.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/GitHubInstallation.schema.json) |
@@ -42,12 +42,12 @@ spec:
   installationId: 51234567
 ```
 
-**HCL** (resource `vulnetix_git_hub_installation`)
+**HCL** (resource `vulnesis_git_hub_installation`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/GitHubInstallation/minimal.yaml.
 
-resource "vulnetix_git_hub_installation" "acme" {
+resource "vulnesis_git_hub_installation" "acme" {
   name            = "acme"
   installation_id = 51234567
 }
@@ -93,12 +93,12 @@ spec:
   installationId: 51234567
 ```
 
-**HCL** (resource `vulnetix_git_hub_installation`)
+**HCL** (resource `vulnesis_git_hub_installation`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/GitHubInstallation/advanced.yaml.
 
-resource "vulnetix_git_hub_installation" "acme" {
+resource "vulnesis_git_hub_installation" "acme" {
   name            = "acme"
   installation_id = 51234567
   labels = {
@@ -162,13 +162,13 @@ Adopt only, by `spec.installationId`. The Vulnesis GitHub App is installed on Gi
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_git_hub_installation` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_git_hub_installation](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/git_hub_installation).
+The resource is `vulnesis_git_hub_installation` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_git_hub_installation](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/git_hub_installation).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing GitHubInstallation by its name (metadata.name).
-terraform import vulnetix_git_hub_installation.acme acme
+terraform import vulnesis_git_hub_installation.acme acme
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

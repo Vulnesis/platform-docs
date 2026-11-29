@@ -4,7 +4,7 @@ description: "A remediation campaign: a named, time-boxed push to drive a chosen
 order: 35
 group: "Campaigns"
 generated: true
-sources: ["config-schemas/schemas/Campaign.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/Campaign/minimal.yaml", "config-schemas/examples/Campaign/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnetix_campaign/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_campaign/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/campaign.go"]
+sources: ["config-schemas/schemas/Campaign.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/Campaign/minimal.yaml", "config-schemas/examples/Campaign/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnesis_campaign/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_campaign/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/campaign.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -19,7 +19,7 @@ A remediation campaign: a named, time-boxed push to drive a chosen set of vulner
 | Status | **Served.** The [config engine](/platform-iac/reference/engine/) plans and applies it. |
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
-| Terraform resource | [`vulnetix_campaign`](/platform-iac/terraform/resources/#vulnetix_campaign), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_campaign`](/platform-iac/terraform/resources/#vulnesis_campaign), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.19.1/Campaign.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/Campaign.schema.json) |
 | Newest schema | [`latest/Campaign.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/Campaign.schema.json) |
@@ -46,12 +46,12 @@ spec:
       - type: gone-from-scans
 ```
 
-**HCL** (resource `vulnetix_campaign`)
+**HCL** (resource `vulnesis_campaign`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/Campaign/minimal.yaml.
 
-resource "vulnetix_campaign" "log4shell" {
+resource "vulnesis_campaign" "log4shell" {
   name         = "log4shell"
   display_name = "Log4Shell clean-up"
   done = {
@@ -198,12 +198,12 @@ spec:
       role: contact
 ```
 
-**HCL** (resource `vulnetix_campaign`)
+**HCL** (resource `vulnesis_campaign`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/Campaign/advanced.yaml.
 
-resource "vulnetix_campaign" "kev_burndown_q1" {
+resource "vulnesis_campaign" "kev_burndown_q1" {
   name = "kev-burndown-q1"
   contributors = [
     {
@@ -568,13 +568,13 @@ Conditions the schema enforces beyond each field's own type. `vulnetix config va
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_campaign` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_campaign](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/campaign).
+The resource is `vulnesis_campaign` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_campaign](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/campaign).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing Campaign by its name (metadata.name).
-terraform import vulnetix_campaign.log4shell log4shell
+terraform import vulnesis_campaign.log4shell log4shell
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

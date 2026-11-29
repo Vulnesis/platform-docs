@@ -4,7 +4,7 @@ description: "One destination the messaging centre can send to: a Slack channel,
 order: 17
 group: "Integrations"
 generated: true
-sources: ["config-schemas/schemas/MessagingConnection.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/MessagingConnection/minimal.yaml", "config-schemas/examples/MessagingConnection/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnetix_messaging_connection/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_messaging_connection/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/messagingconnection.go"]
+sources: ["config-schemas/schemas/MessagingConnection.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/MessagingConnection/minimal.yaml", "config-schemas/examples/MessagingConnection/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnesis_messaging_connection/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_messaging_connection/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/messagingconnection.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -20,7 +20,7 @@ One destination the messaging centre can send to: a Slack channel, a Microsoft T
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Secret fields | `spec.jira.apiToken`, `spec.url`: read on the client from `valueFrom`, sent once, never exported or shown in a plan |
-| Terraform resource | [`vulnetix_messaging_connection`](/platform-iac/terraform/resources/#vulnetix_messaging_connection), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_messaging_connection`](/platform-iac/terraform/resources/#vulnesis_messaging_connection), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.19.1/MessagingConnection.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/MessagingConnection.schema.json) |
 | Newest schema | [`latest/MessagingConnection.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/MessagingConnection.schema.json) |
@@ -45,12 +45,12 @@ spec:
   type: slack
 ```
 
-**HCL** (resource `vulnetix_messaging_connection`)
+**HCL** (resource `vulnesis_messaging_connection`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/MessagingConnection/minimal.yaml.
 
-resource "vulnetix_messaging_connection" "security_slack" {
+resource "vulnesis_messaging_connection" "security_slack" {
   name = "security-slack"
   type = "slack"
 }
@@ -139,7 +139,7 @@ spec:
     env: VULNESIS_SIEM_WEBHOOK_URL
 ```
 
-**HCL** (resource `vulnetix_messaging_connection`)
+**HCL** (resource `vulnesis_messaging_connection`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/MessagingConnection/advanced.yaml.
@@ -160,7 +160,7 @@ variable "siem_webhook_url" {
   ephemeral = true
 }
 
-resource "vulnetix_messaging_connection" "security_slack" {
+resource "vulnesis_messaging_connection" "security_slack" {
   name         = "security-slack"
   display_name = "Security alerts (Slack)"
   paused       = false
@@ -177,7 +177,7 @@ resource "vulnetix_messaging_connection" "security_slack" {
   }
 }
 
-resource "vulnetix_messaging_connection" "platform_teams" {
+resource "vulnesis_messaging_connection" "platform_teams" {
   name           = "platform-teams"
   display_name   = "Platform team (Teams)"
   type           = "teams"
@@ -185,7 +185,7 @@ resource "vulnetix_messaging_connection" "platform_teams" {
   url_wo_version = 1
 }
 
-resource "vulnetix_messaging_connection" "appsec_jira" {
+resource "vulnesis_messaging_connection" "appsec_jira" {
   name         = "appsec-jira"
   display_name = "AppSec Jira"
   jira = {
@@ -199,7 +199,7 @@ resource "vulnetix_messaging_connection" "appsec_jira" {
   type = "jira"
 }
 
-resource "vulnetix_messaging_connection" "siem_webhook" {
+resource "vulnesis_messaging_connection" "siem_webhook" {
   name           = "siem-webhook"
   display_name   = "SIEM intake"
   paused         = true
@@ -334,13 +334,13 @@ Conditions the schema enforces beyond each field's own type. `vulnetix config va
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_messaging_connection` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_messaging_connection](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/messaging_connection).
+The resource is `vulnesis_messaging_connection` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_messaging_connection](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/messaging_connection).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing MessagingConnection by its name (metadata.name).
-terraform import vulnetix_messaging_connection.security_slack security-slack
+terraform import vulnesis_messaging_connection.security_slack security-slack
 ```
 
 A secret is two arguments, never stored in the plan or the state: `api_token_wo` (write-only) and `api_token_wo_version`, `url_wo` (write-only) and `url_wo_version`. Change the version number to send a new value. See [Secrets](/platform-iac/terraform/#secrets).

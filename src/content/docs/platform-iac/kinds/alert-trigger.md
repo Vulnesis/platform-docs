@@ -4,7 +4,7 @@ description: "A Guardian trigger: run a SavedSearch or a DetectionRule on a sche
 order: 59
 group: "SIEM"
 generated: true
-sources: ["config-schemas/schemas/AlertTrigger.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/AlertTrigger/minimal.yaml", "config-schemas/examples/AlertTrigger/advanced.yaml", "config-schemas/examples/AlertTrigger/triggers.yaml", "terraform-provider-resolve/examples/resources/vulnetix_alert_trigger/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_alert_trigger/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/siem_trigger.go", "vdb-site/api/internal/config/guardian.go"]
+sources: ["config-schemas/schemas/AlertTrigger.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/AlertTrigger/minimal.yaml", "config-schemas/examples/AlertTrigger/advanced.yaml", "config-schemas/examples/AlertTrigger/triggers.yaml", "terraform-provider-resolve/examples/resources/vulnesis_alert_trigger/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_alert_trigger/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/siem_trigger.go", "vdb-site/api/internal/config/guardian.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -20,7 +20,7 @@ A Guardian trigger: run a SavedSearch or a DetectionRule on a schedule and, when
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role, or an Authentik access token for either. The kind is written in Guardian, which the Vulnesis API vouches to for the caller; a member can read it but not change it. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Applied after | [`SavedSearch`](/platform-iac/kinds/saved-search/), [`DetectionRule`](/platform-iac/kinds/detection-rule/), [`MessagingConnection`](/platform-iac/kinds/messaging-connection/) (deleted before them) |
-| Terraform resource | [`vulnetix_alert_trigger`](/platform-iac/terraform/resources/#vulnetix_alert_trigger), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_alert_trigger`](/platform-iac/terraform/resources/#vulnesis_alert_trigger), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.165.1 and later. |
 | Pinned schema | [`v1.19.1/AlertTrigger.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/AlertTrigger.schema.json) |
 | Newest schema | [`latest/AlertTrigger.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/AlertTrigger.schema.json) |
@@ -45,12 +45,12 @@ spec:
     kind: workflow
 ```
 
-**HCL** (resource `vulnetix_alert_trigger`)
+**HCL** (resource `vulnesis_alert_trigger`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/AlertTrigger/minimal.yaml.
 
-resource "vulnetix_alert_trigger" "dns_investigate" {
+resource "vulnesis_alert_trigger" "dns_investigate" {
   name = "dns-investigate"
   destination = {
     kind = "workflow"
@@ -154,12 +154,12 @@ spec:
     severity: notice
 ```
 
-**HCL** (resource `vulnetix_alert_trigger`)
+**HCL** (resource `vulnesis_alert_trigger`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/AlertTrigger/advanced.yaml.
 
-resource "vulnetix_alert_trigger" "dns_investigate" {
+resource "vulnesis_alert_trigger" "dns_investigate" {
   name = "dns-investigate"
   destination = {
     kind     = "workflow"
@@ -189,7 +189,7 @@ resource "vulnetix_alert_trigger" "dns_investigate" {
   }
 }
 
-resource "vulnetix_alert_trigger" "root_login_page" {
+resource "vulnesis_alert_trigger" "root_login_page" {
   name = "root-login-page"
   destination = {
     connections = ["secops-slack"]
@@ -206,7 +206,7 @@ resource "vulnetix_alert_trigger" "root_login_page" {
   rule_ref = "sigmahq-aws-root-login"
 }
 
-resource "vulnetix_alert_trigger" "failed_logins_digest" {
+resource "vulnesis_alert_trigger" "failed_logins_digest" {
   name = "failed-logins-digest"
   destination = {
     emails   = ["secops@example.com", "oncall@example.com"]
@@ -366,13 +366,13 @@ Written in Guardian, in the second phase; see [SIEM kinds](/platform-iac/referen
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_alert_trigger` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_alert_trigger](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/alert_trigger).
+The resource is `vulnesis_alert_trigger` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_alert_trigger](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/alert_trigger).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing AlertTrigger by its name (metadata.name).
-terraform import vulnetix_alert_trigger.dns_investigate dns-investigate
+terraform import vulnesis_alert_trigger.dns_investigate dns-investigate
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

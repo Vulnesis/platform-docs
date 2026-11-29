@@ -4,7 +4,7 @@ description: "How Vulnesis reaches the tenant's AWS estate. Fields, YAML, HCL an
 order: 62
 group: "Cloud"
 generated: true
-sources: ["config-schemas/schemas/AwsConnection.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/AwsConnection/minimal.yaml", "config-schemas/examples/AwsConnection/advanced.yaml", "config-schemas/examples/AwsConnection/iam-user.yaml", "config-schemas/examples/AwsConnection/sso.yaml", "terraform-provider-resolve/examples/resources/vulnetix_aws_connection/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_aws_connection/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/cloud.go", "vdb-site/api/internal/handler/config_cloud_store.go"]
+sources: ["config-schemas/schemas/AwsConnection.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/AwsConnection/minimal.yaml", "config-schemas/examples/AwsConnection/advanced.yaml", "config-schemas/examples/AwsConnection/iam-user.yaml", "config-schemas/examples/AwsConnection/sso.yaml", "terraform-provider-resolve/examples/resources/vulnesis_aws_connection/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_aws_connection/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/cloud.go", "vdb-site/api/internal/handler/config_cloud_store.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -20,7 +20,7 @@ How Vulnesis reaches the tenant's AWS estate. One per tenant. sso: IAM Identity 
 | Objects per tenant | one (`metadata.name: default`) |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Secret fields | `spec.iamUser.secretAccessKey`: read on the client from `valueFrom`, sent once, never exported or shown in a plan |
-| Terraform resource | [`vulnetix_aws_connection`](/platform-iac/terraform/resources/#vulnetix_aws_connection), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_aws_connection`](/platform-iac/terraform/resources/#vulnesis_aws_connection), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.165.1 and later. |
 | Pinned schema | [`v1.19.1/AwsConnection.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/AwsConnection.schema.json) |
 | Newest schema | [`latest/AwsConnection.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/AwsConnection.schema.json) |
@@ -45,12 +45,12 @@ spec:
     startUrl: https://acme.awsapps.com/start
 ```
 
-**HCL** (resource `vulnetix_aws_connection`)
+**HCL** (resource `vulnesis_aws_connection`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/AwsConnection/minimal.yaml.
 
-resource "vulnetix_aws_connection" "default" {
+resource "vulnesis_aws_connection" "default" {
   region = "ap-southeast-2"
   sso = {
     start_url = "https://acme.awsapps.com/start"
@@ -114,12 +114,12 @@ spec:
   advancedNetworking: false
 ```
 
-**HCL** (resource `vulnetix_aws_connection`)
+**HCL** (resource `vulnesis_aws_connection`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/AwsConnection/advanced.yaml.
 
-resource "vulnetix_aws_connection" "default" {
+resource "vulnesis_aws_connection" "default" {
   advanced_networking = true
   region              = "ap-southeast-2"
   sso = {
@@ -140,7 +140,7 @@ resource "vulnetix_aws_connection" "default" {
 #   sensitive = true
 #   ephemeral = true
 # }
-# resource "vulnetix_aws_connection" "default_2" {
+# resource "vulnesis_aws_connection" "default_2" {
 #   advanced_networking = false
 #   iam_user = {
 #     access_key_id                = "AKIAIOSFODNN7EXAMPLE"
@@ -240,13 +240,13 @@ Every write goes through the AWS drawer's own steps inside the apply transaction
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_aws_connection` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_aws_connection](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/aws_connection).
+The resource is `vulnesis_aws_connection` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_aws_connection](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/aws_connection).
 
 Import an object that already exists by its name (`default`):
 
 ```shell
 # Import an existing AwsConnection by its name (metadata.name).
-terraform import vulnetix_aws_connection.default default
+terraform import vulnesis_aws_connection.default default
 ```
 
 A secret is two arguments, never stored in the plan or the state: `secret_access_key_wo` (write-only) and `secret_access_key_wo_version`. Change the version number to send a new value. See [Secrets](/platform-iac/terraform/#secrets).

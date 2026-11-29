@@ -4,7 +4,7 @@ description: "A Guardian scheduled send: run a SavedSearch on a calendar and sen
 order: 60
 group: "SIEM"
 generated: true
-sources: ["config-schemas/schemas/ScheduledReport.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/ScheduledReport/minimal.yaml", "config-schemas/examples/ScheduledReport/advanced.yaml", "config-schemas/examples/ScheduledReport/reports.yaml", "terraform-provider-resolve/examples/resources/vulnetix_scheduled_report/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_scheduled_report/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/siem_trigger.go", "vdb-site/api/internal/config/guardian.go"]
+sources: ["config-schemas/schemas/ScheduledReport.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/ScheduledReport/minimal.yaml", "config-schemas/examples/ScheduledReport/advanced.yaml", "config-schemas/examples/ScheduledReport/reports.yaml", "terraform-provider-resolve/examples/resources/vulnesis_scheduled_report/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_scheduled_report/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/siem_trigger.go", "vdb-site/api/internal/config/guardian.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -20,7 +20,7 @@ A Guardian scheduled send: run a SavedSearch on a calendar and send its rows to 
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role, or an Authentik access token for either. The kind is written in Guardian, which the Vulnesis API vouches to for the caller; a member can read it but not change it. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Applied after | [`SavedSearch`](/platform-iac/kinds/saved-search/), [`MessagingConnection`](/platform-iac/kinds/messaging-connection/) (deleted before them) |
-| Terraform resource | [`vulnetix_scheduled_report`](/platform-iac/terraform/resources/#vulnetix_scheduled_report), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_scheduled_report`](/platform-iac/terraform/resources/#vulnesis_scheduled_report), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.165.1 and later. |
 | Pinned schema | [`v1.19.1/ScheduledReport.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/ScheduledReport.schema.json) |
 | Newest schema | [`latest/ScheduledReport.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/ScheduledReport.schema.json) |
@@ -46,12 +46,12 @@ spec:
     connections: [secops-slack]
 ```
 
-**HCL** (resource `vulnetix_scheduled_report`)
+**HCL** (resource `vulnesis_scheduled_report`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/ScheduledReport/minimal.yaml.
 
-resource "vulnetix_scheduled_report" "daily_dns_digest" {
+resource "vulnesis_scheduled_report" "daily_dns_digest" {
   name = "daily-dns-digest"
   destination = {
     connections = ["secops-slack"]
@@ -140,12 +140,12 @@ spec:
   format: { layout: summary, link: true }
 ```
 
-**HCL** (resource `vulnetix_scheduled_report`)
+**HCL** (resource `vulnesis_scheduled_report`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/ScheduledReport/advanced.yaml.
 
-resource "vulnetix_scheduled_report" "weekly_console_sign_ins" {
+resource "vulnesis_scheduled_report" "weekly_console_sign_ins" {
   name = "weekly-console-sign-ins"
   at   = "08:00"
   destination = {
@@ -176,7 +176,7 @@ resource "vulnetix_scheduled_report" "weekly_console_sign_ins" {
   }
 }
 
-resource "vulnetix_scheduled_report" "monthly_dns_digest" {
+resource "vulnesis_scheduled_report" "monthly_dns_digest" {
   name = "monthly-dns-digest"
   at   = "09:30"
   destination = {
@@ -317,13 +317,13 @@ Written in Guardian, in the second phase; see [SIEM kinds](/platform-iac/referen
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_scheduled_report` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_scheduled_report](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/scheduled_report).
+The resource is `vulnesis_scheduled_report` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_scheduled_report](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/scheduled_report).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing ScheduledReport by its name (metadata.name).
-terraform import vulnetix_scheduled_report.daily_dns_digest daily-dns-digest
+terraform import vulnesis_scheduled_report.daily_dns_digest daily-dns-digest
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

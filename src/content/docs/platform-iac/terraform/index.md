@@ -1,62 +1,75 @@
 ---
 title: Terraform and OpenTofu
 nav: Overview
-description: The vulnetix/resolve provider for Terraform and OpenTofu, covering install, authentication, one resource per kind, import by name, write-only secrets and state.
+description: The vulnesis/resolve provider for Terraform and OpenTofu, covering install, authentication, one resource per kind, import by name, write-only secrets and state.
 order: 1
 sources: ["terraform-provider-resolve/README.md", "terraform-provider-resolve/docs/index.md", "terraform-provider-resolve/examples/provider/provider.tf", "terraform-provider-resolve/templates/resources.md.tmpl", "terraform-provider-resolve/cmd/genresources/served.go", "vdb-site/api/internal/orgroles/orgroles.go"]
 checked: ["terraform-provider-resolve@v1.4.1", "vdb-site@fcbbdd3"]
-updated: 04 Nov 2026
+updated: 29 Nov 2026
 ---
 
-The `vulnetix/resolve` provider manages Vulnesis configuration as code. Each resource is one `vulnetix.com/v1` config document of one [kind](/platform-iac/kinds/catalogue/), applied through the same [server-side engine](/platform-iac/reference/engine/) as `vulnetix config apply` and the Resolve Platform's Download as code. Resources, their examples and their docs are generated from the kind schemas in [`config-schemas`](https://github.com/Vulnesis/config-schemas), so a resource has the fields its kind has.
+The `vulnesis/resolve` provider manages Vulnesis configuration as code. Each resource is one `vulnetix.com/v1` config document of one [kind](/platform-iac/kinds/catalogue/), applied through the same [server-side engine](/platform-iac/reference/engine/) as `vulnetix config apply` and the Resolve Platform's Download as code. Resources, their examples and their docs are generated from the kind schemas in [`config-schemas`](https://github.com/Vulnesis/config-schemas), so a resource has the fields its kind has.
 
 It is one binary for Terraform and OpenTofu, 1.11 or later: secrets use write-only arguments, which arrived in 1.11.
 
 ## Install
 
-The provider is published on the [Terraform registry as `vulnetix/resolve`](https://registry.terraform.io/providers/vulnetix/resolve/latest). Its source is [`Vulnesis/terraform-provider-resolve`](https://github.com/Vulnesis/terraform-provider-resolve). It is also on the [OpenTofu registry](https://search.opentofu.org/provider/vulnetix/resolve/latest). The current release is v1.4.1. A configuration needs the source and a version constraint:
+The provider is published on the [Terraform registry as `vulnesis/resolve`](https://registry.terraform.io/providers/vulnesis/resolve/latest). Its source is [`Vulnesis/terraform-provider-resolve`](https://github.com/Vulnesis/terraform-provider-resolve). It is also on the [OpenTofu registry](https://search.opentofu.org/provider/vulnesis/resolve/latest). From 3.0.0 the address is `vulnesis/resolve`; releases up to 2.0.0 are `vulnetix/resolve` (see [Upgrading from vulnetix/resolve](#upgrading-from-vulnetixresolve)). A configuration needs the source and a version constraint:
 
 ```hcl
 terraform {
   required_providers {
-    vulnetix = {
-      source  = "vulnetix/resolve"
-      version = "~> 1.4"
+    vulnesis = {
+      source  = "vulnesis/resolve"
+      version = "~> 3.0"
     }
   }
 }
 
 # The credential is read from VULNESIS_ORG_ID and VULNESIS_API_KEY when not set
 # here. Keep it out of the configuration: pass it from your CI secret store.
-provider "vulnetix" {
+provider "vulnesis" {
   # endpoint = "https://www.vulnes.is/api/site/v1"
   # org_id   = var.vulnetix_org_id
   # api_key  = var.vulnetix_api_key   # the ApiKey of a developer or owner service account
   # manager  = "terraform"
 }
 
-resource "vulnetix_quality_gate" "default" {
+resource "vulnesis_quality_gate" "default" {
   severity      = "high"
   block_malware = true
 }
 ```
 
-Then `terraform init && terraform apply`. `terraform init` downloads the provider from the registry and checks it against the release's signed checksums. The local name stays `vulnetix`, so resources are `vulnetix_*` even though the source address is `vulnetix/resolve`. `~> 1.4` accepts any 1.x release from 1.4 on and never a 2.0; pin `version = "1.4.1"` for an exact release. Commit `.terraform.lock.hcl` so every machine installs the same build.
+Then `terraform init && terraform apply`. `terraform init` downloads the provider from the registry and checks it against the release's signed checksums. The local name is `vulnesis`, so resources and data sources are `vulnesis_*`. `~> 3.0` accepts any 3.x release and never a 4.0; pin `version = "3.0.0"` for an exact release. Commit `.terraform.lock.hcl` so every machine installs the same build.
 
 To authenticate, see [Authentication](#authentication). The provider needs Terraform or OpenTofu 1.11 or later.
 
 ### OpenTofu
 
-The provider is on the [OpenTofu registry](https://search.opentofu.org/provider/vulnetix/resolve/latest) under the same address, and it is the same binary for both tools. The configuration above works unchanged with `tofu init && tofu apply`: `source = "vulnetix/resolve"` resolves to `registry.opentofu.org/vulnetix/resolve`, which checks the release against the same signing key.
+The provider is on the [OpenTofu registry](https://search.opentofu.org/provider/vulnesis/resolve/latest) under the same address, and it is the same binary for both tools. The configuration above works unchanged with `tofu init && tofu apply`: `source = "vulnesis/resolve"` resolves to `registry.opentofu.org/vulnesis/resolve`, which checks the release against the same signing key.
+
+### Upgrading from vulnetix/resolve
+
+Releases up to 2.0.0 are `vulnetix/resolve` with `vulnetix_*` types. To move to 3.0.0, change `required_providers` to `vulnesis = { source = "vulnesis/resolve", version = "~> 3.0" }`, rename `provider "vulnetix"` to `provider "vulnesis"`, rename each `vulnetix_<kind>` type and reference to `vulnesis_<kind>`, and add a `moved` block per resource:
+
+```hcl
+moved {
+  from = vulnetix_quality_gate.default
+  to   = vulnesis_quality_gate.default
+}
+```
+
+Then `terraform init -upgrade` and `terraform plan`: each resource shows as moved, with nothing created or destroyed. `moved` across providers needs Terraform 1.8 or OpenTofu 1.9, so any version this provider supports has it. Data sources hold no state and need only the rename; `import` blocks need only their `to` address renamed. The provider's [upgrade guide](https://github.com/Vulnesis/terraform-provider-resolve/blob/main/docs/guides/upgrade-to-vulnesis.md) lists the `moved` blocks from existing state.
 
 ### Verifying a release
 
 Each release publishes zips per platform, a manifest, `terraform-provider-resolve_<version>_SHA256SUMS` and a detached signature `..._SHA256SUMS.sig`. Releases are signed with the RSA key `9BC243B2CE39D50B4ACEFA84BE9293952EA5128B`. The registry returns the public key with the download details of a version, under `signing_keys.gpg_public_keys`. To check a release by hand, import the key, download the two files from the [GitHub release](https://github.com/Vulnesis/terraform-provider-resolve/releases) and run:
 
 ```bash
-curl -s https://registry.terraform.io/v1/providers/vulnetix/resolve/1.1.0/download/linux/amd64 \
+curl -s https://registry.terraform.io/v1/providers/vulnesis/resolve/3.0.0/download/linux/amd64 \
   | jq -r '.signing_keys.gpg_public_keys[0].ascii_armor' | gpg --import
-gpg --verify terraform-provider-resolve_1.1.0_SHA256SUMS.sig terraform-provider-resolve_1.1.0_SHA256SUMS
+gpg --verify terraform-provider-resolve_3.0.0_SHA256SUMS.sig terraform-provider-resolve_3.0.0_SHA256SUMS
 ```
 
 Confirm that the fingerprint `gpg` reports is the one above, then check the zip you use against `SHA256SUMS` with `sha256sum -c`.
@@ -75,7 +88,7 @@ go build -o "$HOME/go/bin/terraform-provider-resolve" .
 # ~/.terraformrc, or ~/.tofurc for OpenTofu
 provider_installation {
   dev_overrides {
-    "vulnetix/resolve" = "/home/you/go/bin"
+    "vulnesis/resolve" = "/home/you/go/bin"
   }
   direct {}
 }
@@ -111,8 +124,8 @@ The kinds that are validate only, [`LicensePolicy`](/platform-iac/kinds/license-
 Import any object by its name (`metadata.name`). A kind with one object per tenant is named `default`:
 
 ```bash
-terraform import vulnetix_quality_gate.default default
-terraform import vulnetix_jail_policy.payments_api payments-api
+terraform import vulnesis_quality_gate.default default
+terraform import vulnesis_jail_policy.payments_api payments-api
 ```
 
 The first read after an import fills in every field the server holds. Each kind's page shows the import command for its resource, and the repository keeps an `import.sh` beside every example. `vulnetix config export --format hcl` writes resources with `import {}` blocks for what a tenant already has, so the first plan shows no changes; see [Export](/platform-iac/cli/export/).
@@ -151,7 +164,7 @@ Every resource has a computed `status` block:
 | `status.once` | Sensitive. Credentials the server shows only when it creates the object: a [`ServiceAccount`](/platform-iac/kinds/service-account/)'s `apiKey` and `secret`, a messaging connection's `signingSecret`, a [`LogSource`](/platform-iac/kinds/log-source/)'s ingest token. |
 
 > [!CAREFUL] Shown-once values are stored in the state
-> Terraform has no write-only computed attribute, so `status.once` is kept in the state from the create. Keep the state encrypted and its access narrow. The server cannot show the values again, so to get new ones replace the object (`terraform apply -replace=vulnetix_service_account.ci`). A SIEM kind is written in Guardian after the config database; when Guardian refuses, the apply fails with its reason and records nothing, so apply again once it is fixed.
+> Terraform has no write-only computed attribute, so `status.once` is kept in the state from the create. Keep the state encrypted and its access narrow. The server cannot show the values again, so to get new ones replace the object (`terraform apply -replace=vulnesis_service_account.ci`). A SIEM kind is written in Guardian after the config database; when Guardian refuses, the apply fails with its reason and records nothing, so apply again once it is fixed.
 
 ### Destroying a resource
 
@@ -193,7 +206,7 @@ variable "vllm_api_key" {
   ephemeral = true
 }
 
-resource "vulnetix_ai_provider" "vllm" {
+resource "vulnesis_ai_provider" "vllm" {
   name               = "acme-vllm"
   auth               = "bearer"
   base_url           = "https://llm.acme.example"
@@ -211,15 +224,17 @@ The provider is the same binary for both tools. Everything above applies to Open
 
 | Registry | Address | Status |
 |---|---|---|
-| Terraform registry | [`registry.terraform.io/vulnetix/resolve`](https://registry.terraform.io/providers/vulnetix/resolve/latest) | Published. Every release is listed. |
-| OpenTofu registry | [`registry.opentofu.org/vulnetix/resolve`](https://search.opentofu.org/provider/vulnetix/resolve/latest) | Published. Every release is listed, signed with the same key. |
+| Terraform registry | [`registry.terraform.io/vulnesis/resolve`](https://registry.terraform.io/providers/vulnesis/resolve/latest) | Published. Every release is listed. |
+| OpenTofu registry | [`registry.opentofu.org/vulnesis/resolve`](https://search.opentofu.org/provider/vulnesis/resolve/latest) | Published. Every release is listed, signed with the same key. |
 
-The address is `vulnetix/resolve`: namespace `vulnetix`, type `resolve`. The local name stays `vulnetix`, so the resources keep the `vulnetix_` prefix. Both registries require the repository to be named `terraform-provider-{type}` and the release archives to be named `terraform-provider-{type}_{version}_{os}_{arch}.zip`, which is why the repository is `Vulnesis/terraform-provider-resolve`.
+The address is `vulnesis/resolve`: namespace `vulnesis`, type `resolve`. The local name is `vulnesis`, so the resources and data sources have the `vulnesis_` prefix. Releases up to 2.0.0 were published as `vulnetix/resolve` with `vulnetix_*` types; they stay on both registries. Both registries require the repository to be named `terraform-provider-{type}` and the release archives to be named `terraform-provider-{type}_{version}_{os}_{arch}.zip`, which is why the repository is `Vulnesis/terraform-provider-resolve`.
 
 A release is a `vX.Y.Z` tag on the repository. Its workflow publishes a GitHub release in the registry layout: zips per platform, a manifest, `SHA256SUMS` and a detached GPG signature that both registries read.
 
 | Release | Change |
 |---|---|
+| v3.0.0 | Published as `vulnesis/resolve`; every resource and data source is renamed from `vulnetix_*` to `vulnesis_*`. The arguments, server objects and credentials are unchanged. A `moved` block keeps the state: see [Upgrading from vulnetix/resolve](#upgrading-from-vulnetixresolve). |
+| v2.0.0 | Vulnesis is the default brand: with no `brand` the endpoint is `https://www.vulnes.is/api/site/v1`. Adds `guardian_subscription` (config-schemas v1.21.0). |
 | v1.4.1 | `vulnetix_member` and `vulnetix_service_account` say a `developer` applies them as code, granting up to `developer` (config-schemas v1.19.1). |
 | v1.4.0 | config-schemas v1.19.0: `vulnetix_runtime_sensor_policy` takes `update_base_url`. |
 | v1.3.4 | An import reads a value equal to its schema default as unset, so a configuration that leaves defaults out plans clean after it. Objects that hold a required secret, or fewer list items than the schema minimum, import. |

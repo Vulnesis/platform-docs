@@ -4,7 +4,7 @@ description: "Who may read one published TEA object: a product, a component or a
 order: 55
 group: "TEA"
 generated: true
-sources: ["config-schemas/schemas/TeaAccessPolicy.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/TeaAccessPolicy/minimal.yaml", "config-schemas/examples/TeaAccessPolicy/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnetix_tea_access_policy/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_tea_access_policy/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/tea_records.go"]
+sources: ["config-schemas/schemas/TeaAccessPolicy.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/TeaAccessPolicy/minimal.yaml", "config-schemas/examples/TeaAccessPolicy/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnesis_tea_access_policy/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_tea_access_policy/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/tea_records.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -20,7 +20,7 @@ Who may read one published TEA object: a product, a component or a release's col
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Applied after | [`TeaProduct`](/platform-iac/kinds/tea-product/), [`TeaComponent`](/platform-iac/kinds/tea-component/), [`TeaCollection`](/platform-iac/kinds/tea-collection/) (deleted before them) |
-| Terraform resource | [`vulnetix_tea_access_policy`](/platform-iac/terraform/resources/#vulnetix_tea_access_policy), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_tea_access_policy`](/platform-iac/terraform/resources/#vulnesis_tea_access_policy), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.19.1/TeaAccessPolicy.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/TeaAccessPolicy.schema.json) |
 | Newest schema | [`latest/TeaAccessPolicy.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/TeaAccessPolicy.schema.json) |
@@ -44,12 +44,12 @@ spec:
   visibility: private
 ```
 
-**HCL** (resource `vulnetix_tea_access_policy`)
+**HCL** (resource `vulnesis_tea_access_policy`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/TeaAccessPolicy/minimal.yaml.
 
-resource "vulnetix_tea_access_policy" "acme_payments" {
+resource "vulnesis_tea_access_policy" "acme_payments" {
   name       = "acme-payments"
   product    = "acme-payments"
   visibility = "private"
@@ -118,12 +118,12 @@ spec:
   visibility: private
 ```
 
-**HCL** (resource `vulnetix_tea_access_policy`)
+**HCL** (resource `vulnesis_tea_access_policy`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/TeaAccessPolicy/advanced.yaml.
 
-resource "vulnetix_tea_access_policy" "acme_payments" {
+resource "vulnesis_tea_access_policy" "acme_payments" {
   name           = "acme-payments"
   confirm_public = true
   product        = "acme-payments"
@@ -133,7 +133,7 @@ resource "vulnetix_tea_access_policy" "acme_payments" {
   }
 }
 
-resource "vulnetix_tea_access_policy" "payments_api" {
+resource "vulnesis_tea_access_policy" "payments_api" {
   name      = "payments-api"
   component = "payments-api"
   shared_with = [
@@ -146,7 +146,7 @@ resource "vulnetix_tea_access_policy" "payments_api" {
   visibility = "shared"
 }
 
-resource "vulnetix_tea_access_policy" "acme_payments_2_4_0" {
+resource "vulnesis_tea_access_policy" "acme_payments_2_4_0" {
   name       = "acme-payments-2-4-0"
   collection = "acme-payments-2-4-0"
   visibility = "private"
@@ -244,13 +244,13 @@ Set as the publisher API sets it, refusing a policy wider than its parent enforc
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_tea_access_policy` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_tea_access_policy](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/tea_access_policy).
+The resource is `vulnesis_tea_access_policy` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_tea_access_policy](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/tea_access_policy).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing TeaAccessPolicy by its name (metadata.name).
-terraform import vulnetix_tea_access_policy.acme_payments acme-payments
+terraform import vulnesis_tea_access_policy.acme_payments acme-payments
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

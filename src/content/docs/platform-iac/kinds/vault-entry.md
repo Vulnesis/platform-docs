@@ -4,7 +4,7 @@ description: "One secret in the tenant's vault: an AI provider key, an environme
 order: 14
 group: "Vault"
 generated: true
-sources: ["config-schemas/schemas/VaultEntry.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/VaultEntry/minimal.yaml", "config-schemas/examples/VaultEntry/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnetix_vault_entry/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_vault_entry/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/vaultentry.go"]
+sources: ["config-schemas/schemas/VaultEntry.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/VaultEntry/minimal.yaml", "config-schemas/examples/VaultEntry/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnesis_vault_entry/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_vault_entry/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/vaultentry.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -20,7 +20,7 @@ One secret in the tenant's vault: an AI provider key, an environment variable fo
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a person or service account with the developer role, or an Authentik access token for either. As code a developer grants up to developer and cannot change or remove an owner; in the console only an owner manages this kind. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Secret fields | `spec.value`: read on the client from `valueFrom`, sent once, never exported or shown in a plan |
-| Terraform resource | [`vulnetix_vault_entry`](/platform-iac/terraform/resources/#vulnetix_vault_entry), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_vault_entry`](/platform-iac/terraform/resources/#vulnesis_vault_entry), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.19.1/VaultEntry.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/VaultEntry.schema.json) |
 | Newest schema | [`latest/VaultEntry.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/VaultEntry.schema.json) |
@@ -44,12 +44,12 @@ spec:
   name: NPM_TOKEN
 ```
 
-**HCL** (resource `vulnetix_vault_entry`)
+**HCL** (resource `vulnesis_vault_entry`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/VaultEntry/minimal.yaml.
 
-resource "vulnetix_vault_entry" "npm_token" {
+resource "vulnesis_vault_entry" "npm_token" {
   name       = "npm-token"
   entry_name = "NPM_TOKEN"
   type       = "env"
@@ -137,7 +137,7 @@ spec:
   value: { env: VULNESIS_OPENAI_ADMIN_KEY }
 ```
 
-**HCL** (resource `vulnetix_vault_entry`)
+**HCL** (resource `vulnesis_vault_entry`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/VaultEntry/advanced.yaml.
@@ -158,7 +158,7 @@ variable "openai_admin_value" {
   ephemeral = true
 }
 
-resource "vulnetix_vault_entry" "anthropic_production" {
+resource "vulnesis_vault_entry" "anthropic_production" {
   name       = "anthropic-production"
   entry_name = "Anthropic production"
   expires_at = "2027-06-30T00:00:00Z"
@@ -186,7 +186,7 @@ resource "vulnetix_vault_entry" "anthropic_production" {
   }
 }
 
-resource "vulnetix_vault_entry" "npm_token" {
+resource "vulnesis_vault_entry" "npm_token" {
   name       = "npm-token"
   entry_name = "NPM_TOKEN"
   grants = [
@@ -205,7 +205,7 @@ resource "vulnetix_vault_entry" "npm_token" {
   value_wo_version = 1
 }
 
-resource "vulnetix_vault_entry" "openai_admin" {
+resource "vulnesis_vault_entry" "openai_admin" {
   name             = "openai-admin"
   entry_name       = "OpenAI admin"
   provider_slug    = "openai"
@@ -338,13 +338,13 @@ Conditions the schema enforces beyond each field's own type. `vulnetix config va
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_vault_entry` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_vault_entry](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/vault_entry).
+The resource is `vulnesis_vault_entry` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_vault_entry](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/vault_entry).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing VaultEntry by its name (metadata.name).
-terraform import vulnetix_vault_entry.npm_token npm-token
+terraform import vulnesis_vault_entry.npm_token npm-token
 ```
 
 A secret is two arguments, never stored in the plan or the state: `value_wo` (write-only) and `value_wo_version`. Change the version number to send a new value. See [Secrets](/platform-iac/terraform/#secrets).

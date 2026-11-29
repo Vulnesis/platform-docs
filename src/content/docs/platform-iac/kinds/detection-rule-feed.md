@@ -4,7 +4,7 @@ description: "A curated feed of virtual patches, countermeasures and catalogue r
 order: 66
 group: "Virtual patching"
 generated: true
-sources: ["config-schemas/schemas/DetectionRuleFeed.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/DetectionRuleFeed/minimal.yaml", "config-schemas/examples/DetectionRuleFeed/advanced.yaml", "config-schemas/examples/DetectionRuleFeed/feeds.yaml", "config-schemas/cel/variables.go", "terraform-provider-resolve/examples/resources/vulnetix_detection_rule_feed/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_detection_rule_feed/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/detectionrulefeed.go", "vdb-site/api/internal/handler/detection_rule_feeds_selector.go"]
+sources: ["config-schemas/schemas/DetectionRuleFeed.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/DetectionRuleFeed/minimal.yaml", "config-schemas/examples/DetectionRuleFeed/advanced.yaml", "config-schemas/examples/DetectionRuleFeed/feeds.yaml", "config-schemas/cel/variables.go", "terraform-provider-resolve/examples/resources/vulnesis_detection_rule_feed/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_detection_rule_feed/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/detectionrulefeed.go", "vdb-site/api/internal/handler/detection_rule_feeds_selector.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -20,7 +20,7 @@ A curated feed of virtual patches, countermeasures and catalogue rules, publishe
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | CEL fields | `spec.selector.when` (`cve`): see [CEL rule expressions](/platform-iac/reference/cel/) |
-| Terraform resource | [`vulnetix_detection_rule_feed`](/platform-iac/terraform/resources/#vulnetix_detection_rule_feed), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_detection_rule_feed`](/platform-iac/terraform/resources/#vulnesis_detection_rule_feed), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.165.1 and later. |
 | Pinned schema | [`v1.19.1/DetectionRuleFeed.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/DetectionRuleFeed.schema.json) |
 | Newest schema | [`latest/DetectionRuleFeed.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/DetectionRuleFeed.schema.json) |
@@ -47,12 +47,12 @@ spec:
       rule: 9c2d4e6f-1a3b-4c5d-8e7f-0a1b2c3d4e5f
 ```
 
-**HCL** (resource `vulnetix_detection_rule_feed`)
+**HCL** (resource `vulnesis_detection_rule_feed`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/DetectionRuleFeed/minimal.yaml.
 
-resource "vulnetix_detection_rule_feed" "edge_waf" {
+resource "vulnesis_detection_rule_feed" "edge_waf" {
   name = "edge-waf"
   entries = [
     {
@@ -124,12 +124,12 @@ spec:
   publish: true
 ```
 
-**HCL** (resource `vulnetix_detection_rule_feed`)
+**HCL** (resource `vulnesis_detection_rule_feed`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/DetectionRuleFeed/advanced.yaml.
 
-resource "vulnetix_detection_rule_feed" "edge_suricata" {
+resource "vulnesis_detection_rule_feed" "edge_suricata" {
   name         = "edge-suricata"
   description  = "Block-lane Suricata rules for exploited edge appliance CVEs, fetched by the perimeter IPS."
   display_name = "Edge Suricata virtual patches"
@@ -273,13 +273,13 @@ Conditions the schema enforces beyond each field's own type. `vulnetix config va
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_detection_rule_feed` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_detection_rule_feed](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/detection_rule_feed).
+The resource is `vulnesis_detection_rule_feed` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_detection_rule_feed](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/detection_rule_feed).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing DetectionRuleFeed by its name (metadata.name).
-terraform import vulnetix_detection_rule_feed.edge_waf edge-waf
+terraform import vulnesis_detection_rule_feed.edge_waf edge-waf
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

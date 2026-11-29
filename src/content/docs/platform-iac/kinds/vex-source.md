@@ -4,7 +4,7 @@ description: "VEX documents read back as suppression rules. Fields, YAML, HCL an
 order: 34
 group: "Suppression"
 generated: true
-sources: ["config-schemas/schemas/VexSource.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/VexSource/minimal.yaml", "config-schemas/examples/VexSource/advanced.yaml", "config-schemas/examples/VexSource/sources.yaml", "config-schemas/examples/VexSource/unsupported-features.yaml", "terraform-provider-resolve/examples/resources/vulnetix_vex_source/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_vex_source/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/vexsource.go", "vdb-site/api/internal/vexsource/spec.go"]
+sources: ["config-schemas/schemas/VexSource.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/VexSource/minimal.yaml", "config-schemas/examples/VexSource/advanced.yaml", "config-schemas/examples/VexSource/sources.yaml", "config-schemas/examples/VexSource/unsupported-features.yaml", "terraform-provider-resolve/examples/resources/vulnesis_vex_source/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_vex_source/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/vexsource.go", "vdb-site/api/internal/vexsource/spec.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -22,7 +22,7 @@ How sources are fetched, how statements become suppressions and how a `path` sou
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Applied after | [`VaultEntry`](/platform-iac/kinds/vault-entry/) (deleted before them) |
-| Terraform resource | [`vulnetix_vex_source`](/platform-iac/terraform/resources/#vulnetix_vex_source), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_vex_source`](/platform-iac/terraform/resources/#vulnesis_vex_source), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.157.0 and later. |
 | Pinned schema | [`v1.19.1/VexSource.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/VexSource.schema.json) |
 | Newest schema | [`latest/VexSource.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/VexSource.schema.json) |
@@ -46,12 +46,12 @@ spec:
     path: .vulnetix/vex.openvex.json
 ```
 
-**HCL** (resource `vulnetix_vex_source`)
+**HCL** (resource `vulnesis_vex_source`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/VexSource/minimal.yaml.
 
-resource "vulnetix_vex_source" "local_vex" {
+resource "vulnesis_vex_source" "local_vex" {
   name = "local-vex"
   path = {
     path = ".vulnetix/vex.openvex.json"
@@ -202,12 +202,12 @@ spec:
         credentialRef: vendor-vex-token
 ```
 
-**HCL** (resource `vulnetix_vex_source`)
+**HCL** (resource `vulnesis_vex_source`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/VexSource/advanced.yaml.
 
-resource "vulnetix_vex_source" "vendor_tea_product" {
+resource "vulnesis_vex_source" "vendor_tea_product" {
   name     = "vendor-tea-product"
   format   = "auto"
   on_error = "keep-last"
@@ -232,7 +232,7 @@ resource "vulnetix_vex_source" "vendor_tea_product" {
   }
 }
 
-resource "vulnetix_vex_source" "vendor_tea_release" {
+resource "vulnesis_vex_source" "vendor_tea_release" {
   name   = "vendor-tea-release"
   format = "cyclonedx"
   refresh = {
@@ -244,7 +244,7 @@ resource "vulnetix_vex_source" "vendor_tea_release" {
   }
 }
 
-resource "vulnetix_vex_source" "vendor_tea_collection" {
+resource "vulnesis_vex_source" "vendor_tea_collection" {
   name = "vendor-tea-collection"
   refresh = {
     webhook = true
@@ -258,7 +258,7 @@ resource "vulnetix_vex_source" "vendor_tea_collection" {
   }
 }
 
-resource "vulnetix_vex_source" "vex_bucket" {
+resource "vulnesis_vex_source" "vex_bucket" {
   name     = "vex-bucket"
   format   = "openvex"
   on_error = "keep-last"
@@ -274,7 +274,7 @@ resource "vulnetix_vex_source" "vex_bucket" {
   }
 }
 
-resource "vulnetix_vex_source" "vex_bucket_object" {
+resource "vulnesis_vex_source" "vex_bucket_object" {
   name   = "vex-bucket-object"
   format = "openvex"
   refresh = {
@@ -288,7 +288,7 @@ resource "vulnetix_vex_source" "vex_bucket_object" {
   }
 }
 
-resource "vulnetix_vex_source" "platform_repo" {
+resource "vulnesis_vex_source" "platform_repo" {
   name = "platform-repo"
   git = {
     credential_ref = "github-advisories-token"
@@ -301,7 +301,7 @@ resource "vulnetix_vex_source" "platform_repo" {
   }
 }
 
-resource "vulnetix_vex_source" "local_vex" {
+resource "vulnesis_vex_source" "local_vex" {
   name   = "local-vex"
   format = "cyclonedx"
   path = {
@@ -309,7 +309,7 @@ resource "vulnetix_vex_source" "local_vex" {
   }
 }
 
-resource "vulnetix_vex_source" "upstream_urls" {
+resource "vulnesis_vex_source" "upstream_urls" {
   name     = "upstream-urls"
   on_error = "clear"
   refresh = {
@@ -540,13 +540,13 @@ A `path` source plans with the warning `cli_only`: the server never fetches it. 
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_vex_source` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_vex_source](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/vex_source).
+The resource is `vulnesis_vex_source` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_vex_source](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/vex_source).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing VexSource by its name (metadata.name).
-terraform import vulnetix_vex_source.local_vex local-vex
+terraform import vulnesis_vex_source.local_vex local-vex
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

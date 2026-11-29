@@ -4,7 +4,7 @@ description: "A messaging workflow: which events go to which messaging connectio
 order: 18
 group: "Integrations"
 generated: true
-sources: ["config-schemas/schemas/MessagingRoute.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/MessagingRoute/minimal.yaml", "config-schemas/examples/MessagingRoute/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnetix_messaging_route/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_messaging_route/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/messagingroute.go"]
+sources: ["config-schemas/schemas/MessagingRoute.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/MessagingRoute/minimal.yaml", "config-schemas/examples/MessagingRoute/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnesis_messaging_route/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_messaging_route/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/messagingroute.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -20,7 +20,7 @@ A messaging workflow: which events go to which messaging connections, filtered h
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Applied after | [`MessagingConnection`](/platform-iac/kinds/messaging-connection/), [`MessagingTemplate`](/platform-iac/kinds/messaging-template/) (deleted before them) |
-| Terraform resource | [`vulnetix_messaging_route`](/platform-iac/terraform/resources/#vulnetix_messaging_route), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_messaging_route`](/platform-iac/terraform/resources/#vulnesis_messaging_route), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.19.1/MessagingRoute.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/MessagingRoute.schema.json) |
 | Newest schema | [`latest/MessagingRoute.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/MessagingRoute.schema.json) |
@@ -44,12 +44,12 @@ spec:
     - scan.build_broken
 ```
 
-**HCL** (resource `vulnetix_messaging_route`)
+**HCL** (resource `vulnesis_messaging_route`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/MessagingRoute/minimal.yaml.
 
-resource "vulnetix_messaging_route" "broken_builds" {
+resource "vulnesis_messaging_route" "broken_builds" {
   name        = "broken-builds"
   event_types = ["scan.build_broken"]
 }
@@ -181,12 +181,12 @@ spec:
   mode: shadow
 ```
 
-**HCL** (resource `vulnetix_messaging_route`)
+**HCL** (resource `vulnesis_messaging_route`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/MessagingRoute/advanced.yaml.
 
-resource "vulnetix_messaging_route" "critical_findings" {
+resource "vulnesis_messaging_route" "critical_findings" {
   name = "critical-findings"
   actor_filter = {
     kinds      = ["service_account"]
@@ -281,7 +281,7 @@ resource "vulnetix_messaging_route" "critical_findings" {
   }
 }
 
-resource "vulnetix_messaging_route" "nightly_digest" {
+resource "vulnesis_messaging_route" "nightly_digest" {
   name = "nightly-digest"
   digest = {
     hour = 8
@@ -506,13 +506,13 @@ Connections are referenced by the `metadata.name` of a [`MessagingConnection`](/
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_messaging_route` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_messaging_route](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/messaging_route).
+The resource is `vulnesis_messaging_route` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_messaging_route](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/messaging_route).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing MessagingRoute by its name (metadata.name).
-terraform import vulnetix_messaging_route.broken_builds broken-builds
+terraform import vulnesis_messaging_route.broken_builds broken-builds
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

@@ -4,7 +4,7 @@ description: "The launch configuration of one Keleustes sandbox: what the next l
 order: 50
 group: "Keleustes Sandboxes"
 generated: true
-sources: ["config-schemas/schemas/SandboxLaunchProfile.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/SandboxLaunchProfile/minimal.yaml", "config-schemas/examples/SandboxLaunchProfile/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnetix_sandbox_launch_profile/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_sandbox_launch_profile/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/sandboxlaunchprofile.go"]
+sources: ["config-schemas/schemas/SandboxLaunchProfile.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/SandboxLaunchProfile/minimal.yaml", "config-schemas/examples/SandboxLaunchProfile/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnesis_sandbox_launch_profile/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_sandbox_launch_profile/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/sandboxlaunchprofile.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -19,7 +19,7 @@ The launch configuration of one Keleustes sandbox: what the next launch or relau
 | Status | **Served.** The [config engine](/platform-iac/reference/engine/) plans and applies it. |
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
-| Terraform resource | [`vulnetix_sandbox_launch_profile`](/platform-iac/terraform/resources/#vulnetix_sandbox_launch_profile), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_sandbox_launch_profile`](/platform-iac/terraform/resources/#vulnesis_sandbox_launch_profile), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.19.1/SandboxLaunchProfile.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/SandboxLaunchProfile.schema.json) |
 | Newest schema | [`latest/SandboxLaunchProfile.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/SandboxLaunchProfile.schema.json) |
@@ -42,12 +42,12 @@ spec:
   sandbox: 3c9e1f2a-7b4d-4e6f-8a1b-2c3d4e5f6a7b
 ```
 
-**HCL** (resource `vulnetix_sandbox_launch_profile`)
+**HCL** (resource `vulnesis_sandbox_launch_profile`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/SandboxLaunchProfile/minimal.yaml.
 
-resource "vulnetix_sandbox_launch_profile" "dev_sandbox" {
+resource "vulnesis_sandbox_launch_profile" "dev_sandbox" {
   name    = "dev-sandbox"
   sandbox = "3c9e1f2a-7b4d-4e6f-8a1b-2c3d4e5f6a7b"
 }
@@ -105,12 +105,12 @@ spec:
       ruff: "0.8.4"
 ```
 
-**HCL** (resource `vulnetix_sandbox_launch_profile`)
+**HCL** (resource `vulnesis_sandbox_launch_profile`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/SandboxLaunchProfile/advanced.yaml.
 
-resource "vulnetix_sandbox_launch_profile" "dev_sandbox" {
+resource "vulnesis_sandbox_launch_profile" "dev_sandbox" {
   name       = "dev-sandbox"
   classifier = "jev"
   extensions = [
@@ -221,13 +221,13 @@ Paths use dots for nesting and `[]` for the items of a list. **Required** means 
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_sandbox_launch_profile` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_sandbox_launch_profile](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/sandbox_launch_profile).
+The resource is `vulnesis_sandbox_launch_profile` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_sandbox_launch_profile](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/sandbox_launch_profile).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing SandboxLaunchProfile by its name (metadata.name).
-terraform import vulnetix_sandbox_launch_profile.dev_sandbox dev-sandbox
+terraform import vulnesis_sandbox_launch_profile.dev_sandbox dev-sandbox
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

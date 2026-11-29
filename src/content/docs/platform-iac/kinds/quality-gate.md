@@ -4,7 +4,7 @@ description: "The tenant's quality gate: the checks every vulnetix scan in CI mu
 order: 24
 group: "Scanners and gates"
 generated: true
-sources: ["config-schemas/schemas/QualityGate.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/QualityGate/minimal.yaml", "config-schemas/examples/QualityGate/advanced.yaml", "config-schemas/examples/QualityGate/strict.yaml", "terraform-provider-resolve/examples/resources/vulnetix_quality_gate/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_quality_gate/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "cli/cmd/config.go", "cli/cmd/scan.go", "cli/cmd/quality_gate_enforce.go", "cli/internal/scan/eol_severity.go", "vdb-api/internal/handler/v2_cli_quality_gate.go", "vdb-api/internal/handler/cli_persist_eol.go", "saas/prisma/models/quality-gate.prisma", "vdb-site/api/internal/config/qualitygate.go"]
+sources: ["config-schemas/schemas/QualityGate.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/QualityGate/minimal.yaml", "config-schemas/examples/QualityGate/advanced.yaml", "config-schemas/examples/QualityGate/strict.yaml", "terraform-provider-resolve/examples/resources/vulnesis_quality_gate/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_quality_gate/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "cli/cmd/config.go", "cli/cmd/scan.go", "cli/cmd/quality_gate_enforce.go", "cli/internal/scan/eol_severity.go", "vdb-api/internal/handler/v2_cli_quality_gate.go", "vdb-api/internal/handler/cli_persist_eol.go", "saas/prisma/models/quality-gate.prisma", "vdb-site/api/internal/config/qualitygate.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -21,7 +21,7 @@ One per tenant, so `metadata.name` is always `default`. Each `spec` field is opt
 | Status | **Served.** The [config engine](/platform-iac/reference/engine/) plans and applies it. |
 | Objects per tenant | one (`metadata.name: default`) |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
-| Terraform resource | [`vulnetix_quality_gate`](/platform-iac/terraform/resources/#vulnetix_quality_gate), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_quality_gate`](/platform-iac/terraform/resources/#vulnesis_quality_gate), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.153.0 and later. |
 | Pinned schema | [`v1.19.1/QualityGate.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/QualityGate.schema.json) |
 | Newest schema | [`latest/QualityGate.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/QualityGate.schema.json) |
@@ -43,12 +43,12 @@ metadata:
 spec: {}
 ```
 
-**HCL** (resource `vulnetix_quality_gate`)
+**HCL** (resource `vulnesis_quality_gate`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/QualityGate/minimal.yaml.
 
-resource "vulnetix_quality_gate" "default" {
+resource "vulnesis_quality_gate" "default" {
 }
 ```
 
@@ -104,12 +104,12 @@ spec:
     maxMajorBump: 1
 ```
 
-**HCL** (resource `vulnetix_quality_gate`)
+**HCL** (resource `vulnesis_quality_gate`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/QualityGate/advanced.yaml.
 
-resource "vulnetix_quality_gate" "default" {
+resource "vulnesis_quality_gate" "default" {
   block_malware  = true
   block_unpinned = true
   cooldown_days  = 7
@@ -256,13 +256,13 @@ vulnetix config set eol-policy --next-quarter-severity skip --this-quarter-sever
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_quality_gate` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_quality_gate](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/quality_gate).
+The resource is `vulnesis_quality_gate` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_quality_gate](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/quality_gate).
 
 Import an object that already exists by its name (`default`):
 
 ```shell
 # Import an existing QualityGate by its name (metadata.name).
-terraform import vulnetix_quality_gate.default default
+terraform import vulnesis_quality_gate.default default
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

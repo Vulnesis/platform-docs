@@ -4,7 +4,7 @@ description: "An organisation's own message template, which a MessagingRoute use
 order: 19
 group: "Integrations"
 generated: true
-sources: ["config-schemas/schemas/MessagingTemplate.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/MessagingTemplate/minimal.yaml", "config-schemas/examples/MessagingTemplate/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnetix_messaging_template/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_messaging_template/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/messagingtemplate.go"]
+sources: ["config-schemas/schemas/MessagingTemplate.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/MessagingTemplate/minimal.yaml", "config-schemas/examples/MessagingTemplate/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnesis_messaging_template/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_messaging_template/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/messagingtemplate.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -19,7 +19,7 @@ An organisation's own message template, which a MessagingRoute uses instead of t
 | Status | **Served.** The [config engine](/platform-iac/reference/engine/) plans and applies it. |
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
-| Terraform resource | [`vulnetix_messaging_template`](/platform-iac/terraform/resources/#vulnetix_messaging_template), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_messaging_template`](/platform-iac/terraform/resources/#vulnesis_messaging_template), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.19.1/MessagingTemplate.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/MessagingTemplate.schema.json) |
 | Newest schema | [`latest/MessagingTemplate.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/MessagingTemplate.schema.json) |
@@ -43,12 +43,12 @@ spec:
     title: "{{.event.title}}"
 ```
 
-**HCL** (resource `vulnetix_messaging_template`)
+**HCL** (resource `vulnesis_messaging_template`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/MessagingTemplate/minimal.yaml.
 
-resource "vulnetix_messaging_template" "plain_title" {
+resource "vulnesis_messaging_template" "plain_title" {
   name = "plain-title"
   content = {
     title = "{{.event.title}}"
@@ -123,12 +123,12 @@ spec:
       includePayload: true
 ```
 
-**HCL** (resource `vulnetix_messaging_template`)
+**HCL** (resource `vulnesis_messaging_template`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/MessagingTemplate/advanced.yaml.
 
-resource "vulnetix_messaging_template" "security_findings" {
+resource "vulnesis_messaging_template" "security_findings" {
   name                 = "security-findings"
   base_system_template = "generic"
   content = {
@@ -276,13 +276,13 @@ The template is compiled at plan with the messaging centre's template compiler, 
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_messaging_template` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_messaging_template](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/messaging_template).
+The resource is `vulnesis_messaging_template` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_messaging_template](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/messaging_template).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing MessagingTemplate by its name (metadata.name).
-terraform import vulnetix_messaging_template.plain_title plain-title
+terraform import vulnesis_messaging_template.plain_title plain-title
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

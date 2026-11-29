@@ -4,7 +4,7 @@ description: "A time-boxed waiver of the jail policy that applies to one reposit
 order: 26
 group: "Scanners and gates"
 generated: true
-sources: ["config-schemas/schemas/JailExemption.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/JailExemption/minimal.yaml", "config-schemas/examples/JailExemption/advanced.yaml", "config-schemas/examples/JailExemption/payments-migration.yaml", "terraform-provider-resolve/examples/resources/vulnetix_jail_exemption/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_jail_exemption/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/jail.go", "vdb-site/api/internal/config/names.go"]
+sources: ["config-schemas/schemas/JailExemption.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/JailExemption/minimal.yaml", "config-schemas/examples/JailExemption/advanced.yaml", "config-schemas/examples/JailExemption/payments-migration.yaml", "terraform-provider-resolve/examples/resources/vulnesis_jail_exemption/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_jail_exemption/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/jail.go", "vdb-site/api/internal/config/names.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -20,7 +20,7 @@ A time-boxed waiver of the jail policy that applies to one repository. It applie
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Applied after | [`JailPolicy`](/platform-iac/kinds/jail-policy/) (deleted before them) |
-| Terraform resource | [`vulnetix_jail_exemption`](/platform-iac/terraform/resources/#vulnetix_jail_exemption), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_jail_exemption`](/platform-iac/terraform/resources/#vulnesis_jail_exemption), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.157.0 and later. |
 | Pinned schema | [`v1.19.1/JailExemption.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/JailExemption.schema.json) |
 | Newest schema | [`latest/JailExemption.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/JailExemption.schema.json) |
@@ -44,12 +44,12 @@ spec:
   reason: Migration to date-fns is scheduled for the Q1 release train.
 ```
 
-**HCL** (resource `vulnetix_jail_exemption`)
+**HCL** (resource `vulnesis_jail_exemption`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/JailExemption/minimal.yaml.
 
-resource "vulnetix_jail_exemption" "payments_moment_migration" {
+resource "vulnesis_jail_exemption" "payments_moment_migration" {
   name       = "payments-moment-migration"
   reason     = "Migration to date-fns is scheduled for the Q1 release train."
   repository = "acme/payments-api"
@@ -98,12 +98,12 @@ spec:
   expires: 2026-12-31T17:00:00Z
 ```
 
-**HCL** (resource `vulnetix_jail_exemption`)
+**HCL** (resource `vulnesis_jail_exemption`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/JailExemption/advanced.yaml.
 
-resource "vulnetix_jail_exemption" "payments_moment_migration" {
+resource "vulnesis_jail_exemption" "payments_moment_migration" {
   name       = "payments-moment-migration"
   expires    = "2026-12-31T17:00:00Z"
   reason     = "Migration to date-fns is scheduled for the Q1 release train."
@@ -177,13 +177,13 @@ Paths use dots for nesting and `[]` for the items of a list. **Required** means 
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_jail_exemption` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_jail_exemption](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/jail_exemption).
+The resource is `vulnesis_jail_exemption` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_jail_exemption](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/jail_exemption).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing JailExemption by its name (metadata.name).
-terraform import vulnetix_jail_exemption.payments_moment_migration payments-moment-migration
+terraform import vulnesis_jail_exemption.payments_moment_migration payments-moment-migration
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

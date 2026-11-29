@@ -4,7 +4,7 @@ description: "Which AWS-native sources and Vulnesis passes are read, for one acc
 order: 64
 group: "Cloud"
 generated: true
-sources: ["config-schemas/schemas/CloudSensors.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/CloudSensors/minimal.yaml", "config-schemas/examples/CloudSensors/advanced.yaml", "config-schemas/examples/CloudSensors/sensors.yaml", "terraform-provider-resolve/examples/resources/vulnetix_cloud_sensors/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_cloud_sensors/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/cloud.go"]
+sources: ["config-schemas/schemas/CloudSensors.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/CloudSensors/minimal.yaml", "config-schemas/examples/CloudSensors/advanced.yaml", "config-schemas/examples/CloudSensors/sensors.yaml", "terraform-provider-resolve/examples/resources/vulnesis_cloud_sensors/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_cloud_sensors/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/cloud.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -20,7 +20,7 @@ Which AWS-native sources and Vulnesis passes are read, for one account or for ev
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Applied after | [`AwsConnection`](/platform-iac/kinds/aws-connection/), [`AwsAccount`](/platform-iac/kinds/aws-account/) (deleted before them) |
-| Terraform resource | [`vulnetix_cloud_sensors`](/platform-iac/terraform/resources/#vulnetix_cloud_sensors), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_cloud_sensors`](/platform-iac/terraform/resources/#vulnesis_cloud_sensors), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.165.1 and later. |
 | Pinned schema | [`v1.19.1/CloudSensors.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/CloudSensors.schema.json) |
 | Newest schema | [`latest/CloudSensors.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/CloudSensors.schema.json) |
@@ -43,12 +43,12 @@ spec:
   sources: [inspector, security-hub]
 ```
 
-**HCL** (resource `vulnetix_cloud_sensors`)
+**HCL** (resource `vulnesis_cloud_sensors`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/CloudSensors/minimal.yaml.
 
-resource "vulnetix_cloud_sensors" "estate" {
+resource "vulnesis_cloud_sensors" "estate" {
   name    = "estate"
   sources = ["inspector", "security-hub"]
 }
@@ -105,12 +105,12 @@ spec:
   deploy: true
 ```
 
-**HCL** (resource `vulnetix_cloud_sensors`)
+**HCL** (resource `vulnesis_cloud_sensors`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/CloudSensors/advanced.yaml.
 
-resource "vulnetix_cloud_sensors" "estate" {
+resource "vulnesis_cloud_sensors" "estate" {
   name    = "estate"
   account = "*"
   deploy  = true
@@ -194,13 +194,13 @@ Paths use dots for nesting and `[]` for the items of a list. **Required** means 
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_cloud_sensors` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_cloud_sensors](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/cloud_sensors).
+The resource is `vulnesis_cloud_sensors` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_cloud_sensors](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/cloud_sensors).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing CloudSensors by its name (metadata.name).
-terraform import vulnetix_cloud_sensors.estate estate
+terraform import vulnesis_cloud_sensors.estate estate
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

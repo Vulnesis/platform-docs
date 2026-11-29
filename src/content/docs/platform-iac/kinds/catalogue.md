@@ -26,10 +26,10 @@ Who the organization is, who is in it, and how it is told things.
 
 | Kind | Objects | Status | Terraform | What it declares |
 |---|---|---|---|---|
-| [`Organization`](/platform-iac/kinds/organization/) | one | Served | `vulnetix_organization` | The organisation's own settings: its display name, its company email domains and whether Drift protection is on. |
-| [`Member`](/platform-iac/kinds/member/) | many | Served | `vulnetix_member` | A person in the organisation, by email address, with their role. |
-| [`ServiceAccount`](/platform-iac/kinds/service-account/) | many | Served | `vulnetix_service_account` | A credential for CI that is not a person. |
-| [`NotificationDefaults`](/platform-iac/kinds/notification-defaults/) | one | Served | `vulnetix_notification_defaults` | The organisation's default browser push notifications: which events are pushed to a person who has not chosen for themselves. |
+| [`Organization`](/platform-iac/kinds/organization/) | one | Served | `vulnesis_organization` | The organisation's own settings: its display name, its company email domains and whether Drift protection is on. |
+| [`Member`](/platform-iac/kinds/member/) | many | Served | `vulnesis_member` | A person in the organisation, by email address, with their role. |
+| [`ServiceAccount`](/platform-iac/kinds/service-account/) | many | Served | `vulnesis_service_account` | A credential for CI that is not a person. |
+| [`NotificationDefaults`](/platform-iac/kinds/notification-defaults/) | one | Served | `vulnesis_notification_defaults` | The organisation's default browser push notifications: which events are pushed to a person who has not chosen for themselves. |
 
 ## Vault
 
@@ -37,7 +37,7 @@ Secrets the organization keeps for its other settings.
 
 | Kind | Objects | Status | Terraform | What it declares |
 |---|---|---|---|---|
-| [`VaultEntry`](/platform-iac/kinds/vault-entry/) | many | Served | `vulnetix_vault_entry` | One secret in the tenant's vault: an AI provider key, an environment variable for Keleustes sandboxes and Belai hosts, or a provider management key. |
+| [`VaultEntry`](/platform-iac/kinds/vault-entry/) | many | Served | `vulnesis_vault_entry` | One secret in the tenant's vault: an AI provider key, an environment variable for Keleustes sandboxes and Belai hosts, or a provider management key. |
 
 ## Integrations
 
@@ -45,13 +45,13 @@ Connections to GitHub, other forges, messaging services, Wiz and your own packag
 
 | Kind | Objects | Status | Terraform | What it declares |
 |---|---|---|---|---|
-| [`GitHubInstallation`](/platform-iac/kinds/git-hub-installation/) | many | Served | `vulnetix_git_hub_installation` | Adopts an installation of the Vulnesis GitHub App on github.com, so that configuration as code can name it and depend on it. |
-| [`ForgeConnection`](/platform-iac/kinds/forge-connection/) | many | Served | `vulnetix_forge_connection` | How the Software Factory reaches a git forge other than github.com: a bot account's access token on Gitea, Forgejo or GitLab (or GitHub Enterprise Server). |
-| [`MessagingConnection`](/platform-iac/kinds/messaging-connection/) | many | Served | `vulnetix_messaging_connection` | One destination the messaging centre can send to: a Slack channel, a Microsoft Teams workflow, a Discord or Google Chat incoming webhook, a Jira site. |
-| [`MessagingRoute`](/platform-iac/kinds/messaging-route/) | many | Served | `vulnetix_messaging_route` | A messaging workflow: which events go to which messaging connections, filtered how, rendered with which template, and how often. |
-| [`MessagingTemplate`](/platform-iac/kinds/messaging-template/) | many | Served | `vulnetix_messaging_template` | An organisation's own message template, which a MessagingRoute uses instead of the system template for the event type. |
-| [`WizConnection`](/platform-iac/kinds/wiz-connection/) | one | Served | `vulnetix_wiz_connection` | The Wiz service account the tenant authorised. |
-| [`RegistryConnection`](/platform-iac/kinds/registry-connection/) | many | Served | `vulnetix_registry_connection` | A private package or container registry that Vulnesis scans may read, and how to authenticate to it: an npm registry, a PyPI index, a Maven repository or an OCI registry. |
+| [`GitHubInstallation`](/platform-iac/kinds/git-hub-installation/) | many | Served | `vulnesis_git_hub_installation` | Adopts an installation of the Vulnesis GitHub App on github.com, so that configuration as code can name it and depend on it. |
+| [`ForgeConnection`](/platform-iac/kinds/forge-connection/) | many | Served | `vulnesis_forge_connection` | How the Software Factory reaches a git forge other than github.com: a bot account's access token on Gitea, Forgejo or GitLab (or GitHub Enterprise Server). |
+| [`MessagingConnection`](/platform-iac/kinds/messaging-connection/) | many | Served | `vulnesis_messaging_connection` | One destination the messaging centre can send to: a Slack channel, a Microsoft Teams workflow, a Discord or Google Chat incoming webhook, a Jira site. |
+| [`MessagingRoute`](/platform-iac/kinds/messaging-route/) | many | Served | `vulnesis_messaging_route` | A messaging workflow: which events go to which messaging connections, filtered how, rendered with which template, and how often. |
+| [`MessagingTemplate`](/platform-iac/kinds/messaging-template/) | many | Served | `vulnesis_messaging_template` | An organisation's own message template, which a MessagingRoute uses instead of the system template for the event type. |
+| [`WizConnection`](/platform-iac/kinds/wiz-connection/) | one | Served | `vulnesis_wiz_connection` | The Wiz service account the tenant authorised. |
+| [`RegistryConnection`](/platform-iac/kinds/registry-connection/) | many | Served | `vulnesis_registry_connection` | A private package or container registry that Vulnesis scans may read, and how to authenticate to it: an npm registry, a PyPI index, a Maven repository or an OCI registry. |
 
 ## Repo scope
 
@@ -59,8 +59,8 @@ Which organizations and repositories the Software Factory works on, and how.
 
 | Kind | Objects | Status | Terraform | What it declares |
 |---|---|---|---|---|
-| [`FactoryManagedOrg`](/platform-iac/kinds/factory-managed-org/) | many | Served | `vulnetix_factory_managed_org` | An organisation or user account the Software Factory manages: the switch on the Factory organisations page. |
-| [`RepositorySettings`](/platform-iac/kinds/repository-settings/) | many | Served | `vulnetix_repository_settings` | The Software Factory's controls for one repository: the settings panel of the Factory repositories page. |
+| [`FactoryManagedOrg`](/platform-iac/kinds/factory-managed-org/) | many | Served | `vulnesis_factory_managed_org` | An organisation or user account the Software Factory manages: the switch on the Factory organisations page. |
+| [`RepositorySettings`](/platform-iac/kinds/repository-settings/) | many | Served | `vulnesis_repository_settings` | The Software Factory's controls for one repository: the settings panel of the Factory repositories page. |
 
 ## Scanners and gates
 
@@ -68,12 +68,12 @@ What a scan must pass, and what it checks.
 
 | Kind | Objects | Status | Terraform | What it declares |
 |---|---|---|---|---|
-| [`QualityGate`](/platform-iac/kinds/quality-gate/) | one | Served | `vulnetix_quality_gate` | The tenant's quality gate: the checks every vulnetix scan in CI must pass. |
-| [`JailPolicy`](/platform-iac/kinds/jail-policy/) | many | Served | `vulnetix_jail_policy` | A jail policy: the ordered rules vulnetix jail evaluates for a repository over everything ever reported for it (vulnerabilities past their SLA. |
-| [`JailExemption`](/platform-iac/kinds/jail-exemption/) | many | Served | `vulnetix_jail_exemption` | A time-boxed waiver of the jail policy that applies to one repository. |
+| [`QualityGate`](/platform-iac/kinds/quality-gate/) | one | Served | `vulnesis_quality_gate` | The tenant's quality gate: the checks every vulnetix scan in CI must pass. |
+| [`JailPolicy`](/platform-iac/kinds/jail-policy/) | many | Served | `vulnesis_jail_policy` | A jail policy: the ordered rules vulnetix jail evaluates for a repository over everything ever reported for it (vulnerabilities past their SLA. |
+| [`JailExemption`](/platform-iac/kinds/jail-exemption/) | many | Served | `vulnesis_jail_exemption` | A time-boxed waiver of the jail policy that applies to one repository. |
 | [`LicensePolicy`](/platform-iac/kinds/license-policy/) | many | Validate only | none | A licence policy: which licence categories produce findings and at what severity, how unresolved licences and dependency scopes are treated, and per-project overrides. |
 | [`LicenseExceptions`](/platform-iac/kinds/license-exceptions/) | one | Validate only | none | Recorded, attributed exceptions to the licence policy: a licence exempted everywhere (blanket) or one package exempted, each with who approved it, why, and until when. |
-| [`ScannerProfile`](/platform-iac/kinds/scanner-profile/) | one | Served | `vulnetix_scanner_profile` | Which scanners the Software Factory runs, the SLSA level its builds must reach, and the evidence it keeps. |
+| [`ScannerProfile`](/platform-iac/kinds/scanner-profile/) | one | Served | `vulnesis_scanner_profile` | Which scanners the Software Factory runs, the SLSA level its builds must reach, and the evidence it keeps. |
 
 ## Prioritisation
 
@@ -81,9 +81,9 @@ How open findings are ranked, how the CISA SSVC decision is made, and how fast f
 
 | Kind | Objects | Status | Terraform | What it declares |
 |---|---|---|---|---|
-| [`RiskStrategy`](/platform-iac/kinds/risk-strategy/) | many | Served | `vulnetix_risk_strategy` | A risk prioritisation strategy: an ordered list of rules that puts every open finding in a priority tier. |
-| [`RemediationPolicy`](/platform-iac/kinds/remediation-policy/) | one | Served | `vulnetix_remediation_policy` | The tenant's remediation policy (triage policy in the console): the remediation window per severity band, the triage threshold. |
-| [`SsvcPolicy`](/platform-iac/kinds/ssvc-policy/) | one | Served | `vulnetix_ssvc_policy` | How the tenant makes its CISA SSVC decision (https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc) for a finding: Track, Track*, Attend or Act. |
+| [`RiskStrategy`](/platform-iac/kinds/risk-strategy/) | many | Served | `vulnesis_risk_strategy` | A risk prioritisation strategy: an ordered list of rules that puts every open finding in a priority tier. |
+| [`RemediationPolicy`](/platform-iac/kinds/remediation-policy/) | one | Served | `vulnesis_remediation_policy` | The tenant's remediation policy (triage policy in the console): the remediation window per severity band, the triage threshold. |
+| [`SsvcPolicy`](/platform-iac/kinds/ssvc-policy/) | one | Served | `vulnesis_ssvc_policy` | How the tenant makes its CISA SSVC decision (https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc) for a finding: Track, Track*, Attend or Act. |
 
 ## Suppression
 
@@ -91,8 +91,8 @@ Findings that are known not to matter, and the VEX documents that say so.
 
 | Kind | Objects | Status | Terraform | What it declares |
 |---|---|---|---|---|
-| [`Suppression`](/platform-iac/kinds/suppression/) | many | Served | `vulnetix_suppression` | A suppression rule: findings that match its scope are suppressed, now and in every later scan, until it expires. |
-| [`VexSource`](/platform-iac/kinds/vex-source/) | many | Served | `vulnetix_vex_source` | VEX documents read back as suppression rules. |
+| [`Suppression`](/platform-iac/kinds/suppression/) | many | Served | `vulnesis_suppression` | A suppression rule: findings that match its scope are suppressed, now and in every later scan, until it expires. |
+| [`VexSource`](/platform-iac/kinds/vex-source/) | many | Served | `vulnesis_vex_source` | VEX documents read back as suppression rules. |
 
 ## Campaigns
 
@@ -100,7 +100,7 @@ Time-boxed remediation work across repositories.
 
 | Kind | Objects | Status | Terraform | What it declares |
 |---|---|---|---|---|
-| [`Campaign`](/platform-iac/kinds/campaign/) | many | Served | `vulnetix_campaign` | A remediation campaign: a named, time-boxed push to drive a chosen set of vulnerabilities, dependencies or repositories to a defined done state. |
+| [`Campaign`](/platform-iac/kinds/campaign/) | many | Served | `vulnesis_campaign` | A remediation campaign: a named, time-boxed push to drive a chosen set of vulnerabilities, dependencies or repositories to a defined done state. |
 
 ## Package firewall
 
@@ -108,8 +108,8 @@ What the package firewall lets through.
 
 | Kind | Objects | Status | Terraform | What it declares |
 |---|---|---|---|---|
-| [`PackageFirewallPolicy`](/platform-iac/kinds/package-firewall-policy/) | one | Served | `vulnetix_package_firewall_policy` | The tenant's package firewall policy: what the registry proxy refuses to serve, the posture it enforces in, per-ecosystem posture overrides. |
-| [`PackageList`](/platform-iac/kinds/package-list/) | many | Served | `vulnetix_package_list` | Entries for the tenant's package firewall allow list or deny list. |
+| [`PackageFirewallPolicy`](/platform-iac/kinds/package-firewall-policy/) | one | Served | `vulnesis_package_firewall_policy` | The tenant's package firewall policy: what the registry proxy refuses to serve, the posture it enforces in, per-ecosystem posture overrides. |
+| [`PackageList`](/platform-iac/kinds/package-list/) | many | Served | `vulnesis_package_list` | Entries for the tenant's package firewall allow list or deny list. |
 
 ## AI firewall
 
@@ -117,9 +117,9 @@ What the AI firewall lets models and agents do.
 
 | Kind | Objects | Status | Terraform | What it declares |
 |---|---|---|---|---|
-| [`AiFirewallPolicy`](/platform-iac/kinds/ai-firewall-policy/) | one | Served | `vulnetix_ai_firewall_policy` | The tenant's AI Firewall policy: which providers and models its agents may use, the guardrails the gateway applies to every request, the hold for review setting. |
-| [`AiProvider`](/platform-iac/kinds/ai-provider/) | many | Served | `vulnetix_ai_provider` | A custom AI Firewall provider owned by the tenant: a model server the gateway forwards to, beside the built-in catalogue. |
-| [`AiGovernanceList`](/platform-iac/kinds/ai-governance-list/) | many | Served | `vulnetix_ai_governance_list` | An allow or deny list of AI tools, MCP servers, skills or clients, stored as AI Firewall guardrails: one guardrail row per pattern, of rule type <family>_<list>. |
+| [`AiFirewallPolicy`](/platform-iac/kinds/ai-firewall-policy/) | one | Served | `vulnesis_ai_firewall_policy` | The tenant's AI Firewall policy: which providers and models its agents may use, the guardrails the gateway applies to every request, the hold for review setting. |
+| [`AiProvider`](/platform-iac/kinds/ai-provider/) | many | Served | `vulnesis_ai_provider` | A custom AI Firewall provider owned by the tenant: a model server the gateway forwards to, beside the built-in catalogue. |
+| [`AiGovernanceList`](/platform-iac/kinds/ai-governance-list/) | many | Served | `vulnesis_ai_governance_list` | An allow or deny list of AI tools, MCP servers, skills or clients, stored as AI Firewall guardrails: one guardrail row per pattern, of rule type <family>_<list>. |
 
 ## Malware
 
@@ -127,7 +127,7 @@ Indicators of compromise the organization manages.
 
 | Kind | Objects | Status | Terraform | What it declares |
 |---|---|---|---|---|
-| [`MalwareIoc`](/platform-iac/kinds/malware-ioc/) | many | Served | `vulnetix_malware_ioc` | An indicator of compromise the tenant manages itself, beside the ones its malware scans found. |
+| [`MalwareIoc`](/platform-iac/kinds/malware-ioc/) | many | Served | `vulnesis_malware_ioc` | An indicator of compromise the tenant manages itself, beside the ones its malware scans found. |
 
 ## Factory
 
@@ -135,11 +135,11 @@ Software Factory settings, workflows, triggers, schedules and budgets.
 
 | Kind | Objects | Status | Terraform | What it declares |
 |---|---|---|---|---|
-| [`FactorySettings`](/platform-iac/kinds/factory-settings/) | one | Served | `vulnetix_factory_settings` | The Software Factory settings document: the tenant-wide factory settings the console's Settings page edits. |
-| [`FactoryWorkflow`](/platform-iac/kinds/factory-workflow/) | many | Served | `vulnetix_factory_workflow` | A Software Factory workflow: the graph of steps a run walks, from a trigger through scans, decisions, crews, gates and people to its outputs. |
-| [`FactoryTrigger`](/platform-iac/kinds/factory-trigger/) | many | Served | `vulnetix_factory_trigger` | Something that starts a Software Factory workflow: a GitHub webhook event, a finding, an issue label, a kanban card move, a firewall sighting, or a person pressing Run. |
-| [`FactorySchedule`](/platform-iac/kinds/factory-schedule/) | many | Served | `vulnetix_factory_schedule` | A cron schedule that starts a Software Factory workflow: a cron trigger node in the workflow's graph whose id is metadata.name (at most 40 characters). |
-| [`FactoryBudget`](/platform-iac/kinds/factory-budget/) | many | Served | `vulnetix_factory_budget` | A Software Factory budget: a limit on the tokens or calls the factory spends, for the whole factory, one GitHub organisation, one repository, one workflow or one step. |
+| [`FactorySettings`](/platform-iac/kinds/factory-settings/) | one | Served | `vulnesis_factory_settings` | The Software Factory settings document: the tenant-wide factory settings the console's Settings page edits. |
+| [`FactoryWorkflow`](/platform-iac/kinds/factory-workflow/) | many | Served | `vulnesis_factory_workflow` | A Software Factory workflow: the graph of steps a run walks, from a trigger through scans, decisions, crews, gates and people to its outputs. |
+| [`FactoryTrigger`](/platform-iac/kinds/factory-trigger/) | many | Served | `vulnesis_factory_trigger` | Something that starts a Software Factory workflow: a GitHub webhook event, a finding, an issue label, a kanban card move, a firewall sighting, or a person pressing Run. |
+| [`FactorySchedule`](/platform-iac/kinds/factory-schedule/) | many | Served | `vulnesis_factory_schedule` | A cron schedule that starts a Software Factory workflow: a cron trigger node in the workflow's graph whose id is metadata.name (at most 40 characters). |
+| [`FactoryBudget`](/platform-iac/kinds/factory-budget/) | many | Served | `vulnesis_factory_budget` | A Software Factory budget: a limit on the tokens or calls the factory spends, for the whole factory, one GitHub organisation, one repository, one workflow or one step. |
 
 ## AI libraries
 
@@ -147,9 +147,9 @@ Belai agents, crews and library items.
 
 | Kind | Objects | Status | Terraform | What it declares |
 |---|---|---|---|---|
-| [`AgentProfile`](/platform-iac/kinds/agent-profile/) | many | Served | `vulnetix_agent_profile` | An agent of the organisation's Belai library: the markdown agent definition Belai writes, and the files the agent uses beside it. |
-| [`Crew`](/platform-iac/kinds/crew/) | many | Served | `vulnetix_crew` | A crew of the organisation's Belai library: a named set of worker agents a host runs together. |
-| [`LibraryItem`](/platform-iac/kinds/library-item/) | many | Served | `vulnetix_library_item` | One item of the organisation's Belai library that is not an agent or a crew: a skill (an Agent Skills SKILL.md), prompt, command, process, MCP server, repo, budget set. |
+| [`AgentProfile`](/platform-iac/kinds/agent-profile/) | many | Served | `vulnesis_agent_profile` | An agent of the organisation's Belai library: the markdown agent definition Belai writes, and the files the agent uses beside it. |
+| [`Crew`](/platform-iac/kinds/crew/) | many | Served | `vulnesis_crew` | A crew of the organisation's Belai library: a named set of worker agents a host runs together. |
+| [`LibraryItem`](/platform-iac/kinds/library-item/) | many | Served | `vulnesis_library_item` | One item of the organisation's Belai library that is not an agent or a crew: a skill (an Agent Skills SKILL.md), prompt, command, process, MCP server, repo, budget set. |
 
 ## Keleustes Sandboxes
 
@@ -157,8 +157,8 @@ Launch settings and egress for Keleustes Sandboxes.
 
 | Kind | Objects | Status | Terraform | What it declares |
 |---|---|---|---|---|
-| [`SandboxLaunchProfile`](/platform-iac/kinds/sandbox-launch-profile/) | many | Served | `vulnetix_sandbox_launch_profile` | The launch configuration of one Keleustes sandbox: what the next launch or relaunch of the sandbox installs and how Belai runs on it. |
-| [`SandboxEgressPolicy`](/platform-iac/kinds/sandbox-egress-policy/) | many | Served | `vulnetix_sandbox_egress_policy` | The outbound network policy of one Keleustes sandbox: its egress mode and the hostnames allowed or denied, the same two things the console's egress page sets. |
+| [`SandboxLaunchProfile`](/platform-iac/kinds/sandbox-launch-profile/) | many | Served | `vulnesis_sandbox_launch_profile` | The launch configuration of one Keleustes sandbox: what the next launch or relaunch of the sandbox installs and how Belai runs on it. |
+| [`SandboxEgressPolicy`](/platform-iac/kinds/sandbox-egress-policy/) | many | Served | `vulnesis_sandbox_egress_policy` | The outbound network policy of one Keleustes sandbox: its egress mode and the hostnames allowed or denied, the same two things the console's egress page sets. |
 
 ## TEA
 
@@ -166,11 +166,11 @@ Products, components and collections published through the Transparency Exchange
 
 | Kind | Objects | Status | Terraform | What it declares |
 |---|---|---|---|---|
-| [`TeaProduct`](/platform-iac/kinds/tea-product/) | many | Served | `vulnetix_tea_product` | A product the tenant publishes through the Transparency Exchange API (TEA): the top of the product, release, collection and artifact tree that TEA consumers read. |
-| [`TeaComponent`](/platform-iac/kinds/tea-component/) | many | Served | `vulnetix_tea_component` | A component the tenant publishes through the Transparency Exchange API (TEA): a part a product is assembled from, such as a service, a library or an installer. |
-| [`TeaCollection`](/platform-iac/kinds/tea-collection/) | many | Served | `vulnetix_tea_collection` | The collection of one published release: the versioned set of artifacts (SBOMs, VEX documents, attestations) TEA serves for it. |
-| [`TeaAccessPolicy`](/platform-iac/kinds/tea-access-policy/) | many | Served | `vulnetix_tea_access_policy` | Who may read one published TEA object: a product, a component or a release's collection. |
-| [`TeaPublicationTarget`](/platform-iac/kinds/tea-publication-target/) | many | Served | `vulnetix_tea_publication_target` | A remote TEA server the tenant is willing to mirror published objects to, registered once so it can be reviewed, rather than named by URL in each access policy. |
+| [`TeaProduct`](/platform-iac/kinds/tea-product/) | many | Served | `vulnesis_tea_product` | A product the tenant publishes through the Transparency Exchange API (TEA): the top of the product, release, collection and artifact tree that TEA consumers read. |
+| [`TeaComponent`](/platform-iac/kinds/tea-component/) | many | Served | `vulnesis_tea_component` | A component the tenant publishes through the Transparency Exchange API (TEA): a part a product is assembled from, such as a service, a library or an installer. |
+| [`TeaCollection`](/platform-iac/kinds/tea-collection/) | many | Served | `vulnesis_tea_collection` | The collection of one published release: the versioned set of artifacts (SBOMs, VEX documents, attestations) TEA serves for it. |
+| [`TeaAccessPolicy`](/platform-iac/kinds/tea-access-policy/) | many | Served | `vulnesis_tea_access_policy` | Who may read one published TEA object: a product, a component or a release's collection. |
+| [`TeaPublicationTarget`](/platform-iac/kinds/tea-publication-target/) | many | Served | `vulnesis_tea_publication_target` | A remote TEA server the tenant is willing to mirror published objects to, registered once so it can be reviewed, rather than named by URL in each access policy. |
 
 ## SIEM
 
@@ -178,11 +178,11 @@ Guardian searches, detection rules, alerts, reports and log sources.
 
 | Kind | Objects | Status | Terraform | What it declares |
 |---|---|---|---|---|
-| [`SavedSearch`](/platform-iac/kinds/saved-search/) | many | Served | `vulnetix_saved_search` | A Guardian saved search. |
-| [`DetectionRule`](/platform-iac/kinds/detection-rule/) | many | Served | `vulnetix_detection_rule` | A Guardian alert rule: a detection run on a schedule over the tenant's logs, raising alerts. |
-| [`AlertTrigger`](/platform-iac/kinds/alert-trigger/) | many | Served | `vulnetix_alert_trigger` | A Guardian trigger: run a SavedSearch or a DetectionRule on a schedule and, when its rows pass the levers, start a Software Factory workflow. |
-| [`ScheduledReport`](/platform-iac/kinds/scheduled-report/) | many | Served | `vulnetix_scheduled_report` | A Guardian scheduled send: run a SavedSearch on a calendar and send its rows to messaging connections or email. |
-| [`LogSource`](/platform-iac/kinds/log-source/) | many | Served | `vulnetix_log_source` | A way logs reach Guardian, backed by a Guardian ingest token of the same type. |
+| [`SavedSearch`](/platform-iac/kinds/saved-search/) | many | Served | `vulnesis_saved_search` | A Guardian saved search. |
+| [`DetectionRule`](/platform-iac/kinds/detection-rule/) | many | Served | `vulnesis_detection_rule` | A Guardian alert rule: a detection run on a schedule over the tenant's logs, raising alerts. |
+| [`AlertTrigger`](/platform-iac/kinds/alert-trigger/) | many | Served | `vulnesis_alert_trigger` | A Guardian trigger: run a SavedSearch or a DetectionRule on a schedule and, when its rows pass the levers, start a Software Factory workflow. |
+| [`ScheduledReport`](/platform-iac/kinds/scheduled-report/) | many | Served | `vulnesis_scheduled_report` | A Guardian scheduled send: run a SavedSearch on a calendar and send its rows to messaging connections or email. |
+| [`LogSource`](/platform-iac/kinds/log-source/) | many | Served | `vulnesis_log_source` | A way logs reach Guardian, backed by a Guardian ingest token of the same type. |
 
 ## Cloud
 
@@ -190,9 +190,9 @@ How Vulnesis reaches an AWS estate and what it reads there.
 
 | Kind | Objects | Status | Terraform | What it declares |
 |---|---|---|---|---|
-| [`AwsConnection`](/platform-iac/kinds/aws-connection/) | one | Served | `vulnetix_aws_connection` | How Vulnesis reaches the tenant's AWS estate. |
-| [`AwsAccount`](/platform-iac/kinds/aws-account/) | many | Served | `vulnetix_aws_account` | One AWS account the AwsConnection reaches, keyed on its account id within the tenant (two tenants may connect the same account). |
-| [`CloudSensors`](/platform-iac/kinds/cloud-sensors/) | many | Served | `vulnetix_cloud_sensors` | Which AWS-native sources and Vulnesis passes are read, for one account or for every account. |
+| [`AwsConnection`](/platform-iac/kinds/aws-connection/) | one | Served | `vulnesis_aws_connection` | How Vulnesis reaches the tenant's AWS estate. |
+| [`AwsAccount`](/platform-iac/kinds/aws-account/) | many | Served | `vulnesis_aws_account` | One AWS account the AwsConnection reaches, keyed on its account id within the tenant (two tenants may connect the same account). |
+| [`CloudSensors`](/platform-iac/kinds/cloud-sensors/) | many | Served | `vulnesis_cloud_sensors` | Which AWS-native sources and Vulnesis passes are read, for one account or for every account. |
 
 ## API inventory
 
@@ -200,7 +200,7 @@ Where OpenAPI and Swagger descriptions are read from.
 
 | Kind | Objects | Status | Terraform | What it declares |
 |---|---|---|---|---|
-| [`ApiSpecSource`](/platform-iac/kinds/api-spec-source/) | many | Served | `vulnetix_api_spec_source` | Where Vulnesis finds an organisation's OpenAPI and Swagger descriptions. |
+| [`ApiSpecSource`](/platform-iac/kinds/api-spec-source/) | many | Served | `vulnesis_api_spec_source` | Where Vulnesis finds an organisation's OpenAPI and Swagger descriptions. |
 
 ## Virtual patching
 
@@ -208,8 +208,8 @@ Published rule feeds and the configuration runtime sensors enroll with.
 
 | Kind | Objects | Status | Terraform | What it declares |
 |---|---|---|---|---|
-| [`DetectionRuleFeed`](/platform-iac/kinds/detection-rule-feed/) | many | Served | `vulnetix_detection_rule_feed` | A curated feed of virtual patches, countermeasures and catalogue rules, published to a public URL for IDS, IPS, WAF. |
-| [`RuntimeSensorPolicy`](/platform-iac/kinds/runtime-sensor-policy/) | many | Served | `vulnetix_runtime_sensor_policy` | The configuration runtime sensors enroll with and keep pulling: mode, hold, rule feeds, forwarding and tamper protection, and which people or MDM systems it applies to. |
+| [`DetectionRuleFeed`](/platform-iac/kinds/detection-rule-feed/) | many | Served | `vulnesis_detection_rule_feed` | A curated feed of virtual patches, countermeasures and catalogue rules, published to a public URL for IDS, IPS, WAF. |
+| [`RuntimeSensorPolicy`](/platform-iac/kinds/runtime-sensor-policy/) | many | Served | `vulnesis_runtime_sensor_policy` | The configuration runtime sensors enroll with and keep pulling: mode, hold, rule feeds, forwarding and tamper protection, and which people or MDM systems it applies to. |
 
 ## Compliance
 
@@ -217,4 +217,4 @@ Compliance obligations measured on a cadence: report frameworks, SLSA, NIST SSDF
 
 | Kind | Objects | Status | Terraform | What it declares |
 |---|---|---|---|---|
-| [`ComplianceTarget`](/platform-iac/kinds/compliance-target/) | many | Served | `vulnetix_compliance_target` | A compliance obligation the organisation holds itself to, and how often Vulnesis measures it. |
+| [`ComplianceTarget`](/platform-iac/kinds/compliance-target/) | many | Served | `vulnesis_compliance_target` | A compliance obligation the organisation holds itself to, and how often Vulnesis measures it. |

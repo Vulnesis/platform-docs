@@ -4,7 +4,7 @@ description: "A Guardian saved search. Fields, YAML, HCL and CLI samples, and ho
 order: 57
 group: "SIEM"
 generated: true
-sources: ["config-schemas/schemas/SavedSearch.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/SavedSearch/minimal.yaml", "config-schemas/examples/SavedSearch/advanced.yaml", "config-schemas/examples/SavedSearch/searches.yaml", "terraform-provider-resolve/examples/resources/vulnetix_saved_search/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_saved_search/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/siem_search.go", "vdb-site/api/internal/config/guardian.go"]
+sources: ["config-schemas/schemas/SavedSearch.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/SavedSearch/minimal.yaml", "config-schemas/examples/SavedSearch/advanced.yaml", "config-schemas/examples/SavedSearch/searches.yaml", "terraform-provider-resolve/examples/resources/vulnesis_saved_search/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_saved_search/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/siem_search.go", "vdb-site/api/internal/config/guardian.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -19,7 +19,7 @@ A Guardian saved search. It is the source of a ScheduledReport, an AlertTrigger,
 | Status | **Served.** The [config engine](/platform-iac/reference/engine/) plans and applies it. |
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role, or an Authentik access token for either. The kind is written in Guardian, which the Vulnesis API vouches to for the caller; a member can read it but not change it. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
-| Terraform resource | [`vulnetix_saved_search`](/platform-iac/terraform/resources/#vulnetix_saved_search), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_saved_search`](/platform-iac/terraform/resources/#vulnesis_saved_search), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.165.1 and later. |
 | Pinned schema | [`v1.19.1/SavedSearch.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/SavedSearch.schema.json) |
 | Newest schema | [`latest/SavedSearch.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/SavedSearch.schema.json) |
@@ -44,12 +44,12 @@ spec:
     | where qname endswith ('.duckdns.org', '.no-ip.org', '.ddns.net')
 ```
 
-**HCL** (resource `vulnetix_saved_search`)
+**HCL** (resource `vulnesis_saved_search`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/SavedSearch/minimal.yaml.
 
-resource "vulnetix_saved_search" "dynamic_dns_lookups" {
+resource "vulnesis_saved_search" "dynamic_dns_lookups" {
   name = "dynamic-dns-lookups"
   text = "dns_events\n| where qname endswith ('.duckdns.org', '.no-ip.org', '.ddns.net')\n"
 }
@@ -118,12 +118,12 @@ spec:
   rangeMs: 604800000
 ```
 
-**HCL** (resource `vulnetix_saved_search`)
+**HCL** (resource `vulnesis_saved_search`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/SavedSearch/advanced.yaml.
 
-resource "vulnetix_saved_search" "dynamic_dns_lookups" {
+resource "vulnesis_saved_search" "dynamic_dns_lookups" {
   name         = "dynamic-dns-lookups"
   display_name = "Dynamic DNS lookups"
   mode         = "dsl"
@@ -137,7 +137,7 @@ resource "vulnetix_saved_search" "dynamic_dns_lookups" {
   }
 }
 
-resource "vulnetix_saved_search" "console_sign_ins" {
+resource "vulnesis_saved_search" "console_sign_ins" {
   name         = "console-sign-ins"
   display_name = "AWS console sign-ins"
   mode         = "sigma"
@@ -223,13 +223,13 @@ Written in Guardian, in the second phase; see [SIEM kinds](/platform-iac/referen
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_saved_search` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_saved_search](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/saved_search).
+The resource is `vulnesis_saved_search` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_saved_search](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/saved_search).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing SavedSearch by its name (metadata.name).
-terraform import vulnetix_saved_search.dynamic_dns_lookups dynamic-dns-lookups
+terraform import vulnesis_saved_search.dynamic_dns_lookups dynamic-dns-lookups
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

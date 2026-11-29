@@ -4,7 +4,7 @@ description: "A product the tenant publishes through the Transparency Exchange A
 order: 52
 group: "TEA"
 generated: true
-sources: ["config-schemas/schemas/TeaProduct.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/TeaProduct/minimal.yaml", "config-schemas/examples/TeaProduct/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnetix_tea_product/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_tea_product/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/tea.go"]
+sources: ["config-schemas/schemas/TeaProduct.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/TeaProduct/minimal.yaml", "config-schemas/examples/TeaProduct/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnesis_tea_product/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_tea_product/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/tea.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -19,7 +19,7 @@ A product the tenant publishes through the Transparency Exchange API (TEA): the 
 | Status | **Served.** The [config engine](/platform-iac/reference/engine/) plans and applies it. |
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
-| Terraform resource | [`vulnetix_tea_product`](/platform-iac/terraform/resources/#vulnetix_tea_product), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_tea_product`](/platform-iac/terraform/resources/#vulnesis_tea_product), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.19.1/TeaProduct.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/TeaProduct.schema.json) |
 | Newest schema | [`latest/TeaProduct.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/TeaProduct.schema.json) |
@@ -42,12 +42,12 @@ spec:
   name: Acme Payments
 ```
 
-**HCL** (resource `vulnetix_tea_product`)
+**HCL** (resource `vulnesis_tea_product`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/TeaProduct/minimal.yaml.
 
-resource "vulnetix_tea_product" "acme_payments" {
+resource "vulnesis_tea_product" "acme_payments" {
   name         = "acme-payments"
   product_name = "Acme Payments"
 }
@@ -96,12 +96,12 @@ spec:
       idValue: cpe:2.3:a:acme:payments:*:*:*:*:*:*:*:*
 ```
 
-**HCL** (resource `vulnetix_tea_product`)
+**HCL** (resource `vulnesis_tea_product`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/TeaProduct/advanced.yaml.
 
-resource "vulnetix_tea_product" "acme_payments" {
+resource "vulnesis_tea_product" "acme_payments" {
   name = "acme-payments"
   identifiers = [
     {
@@ -181,13 +181,13 @@ Through the publisher API's validators and writers. The uuid is derived from the
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_tea_product` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_tea_product](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/tea_product).
+The resource is `vulnesis_tea_product` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_tea_product](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/tea_product).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing TeaProduct by its name (metadata.name).
-terraform import vulnetix_tea_product.acme_payments acme-payments
+terraform import vulnesis_tea_product.acme_payments acme-payments
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

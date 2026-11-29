@@ -4,7 +4,7 @@ description: "The organisation's own settings: its display name, its company ema
 order: 10
 group: "Org"
 generated: true
-sources: ["config-schemas/schemas/Organization.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/Organization/minimal.yaml", "config-schemas/examples/Organization/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnetix_organization/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_organization/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/organization.go"]
+sources: ["config-schemas/schemas/Organization.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/Organization/minimal.yaml", "config-schemas/examples/Organization/advanced.yaml", "terraform-provider-resolve/examples/resources/vulnesis_organization/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_organization/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/organization.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -19,7 +19,7 @@ The organisation's own settings: its display name, its company email domains and
 | Status | **Served.** The [config engine](/platform-iac/reference/engine/) plans and applies it. |
 | Objects per tenant | one (`metadata.name: default`) |
 | Token and role | An owner, or a person or service account with the developer role, or an Authentik access token for either. As code a developer grants up to developer and cannot change or remove an owner; in the console only an owner manages this kind. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
-| Terraform resource | [`vulnetix_organization`](/platform-iac/terraform/resources/#vulnetix_organization), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_organization`](/platform-iac/terraform/resources/#vulnesis_organization), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.19.1/Organization.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/Organization.schema.json) |
 | Newest schema | [`latest/Organization.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/Organization.schema.json) |
@@ -41,12 +41,12 @@ metadata:
 spec: {}
 ```
 
-**HCL** (resource `vulnetix_organization`)
+**HCL** (resource `vulnesis_organization`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/Organization/minimal.yaml.
 
-resource "vulnetix_organization" "default" {
+resource "vulnesis_organization" "default" {
 }
 ```
 
@@ -91,12 +91,12 @@ spec:
   driftProtection: true
 ```
 
-**HCL** (resource `vulnetix_organization`)
+**HCL** (resource `vulnesis_organization`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/Organization/advanced.yaml.
 
-resource "vulnetix_organization" "default" {
+resource "vulnesis_organization" "default" {
   company_email_domains = ["acme.com", "acme.co.uk"]
   display_name          = "Acme Corporation"
   drift_protection      = true
@@ -173,13 +173,13 @@ Paths use dots for nesting and `[]` for the items of a list. **Required** means 
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_organization` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_organization](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/organization).
+The resource is `vulnesis_organization` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_organization](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/organization).
 
 Import an object that already exists by its name (`default`):
 
 ```shell
 # Import an existing Organization by its name (metadata.name).
-terraform import vulnetix_organization.default default
+terraform import vulnesis_organization.default default
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).

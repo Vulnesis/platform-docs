@@ -15,7 +15,7 @@
 //   x-vulnetix            in each schema: validateOnly, singleton, dependsOn,
 //                         secrets and celFields
 //   examples/<Kind>/*     in config-schemas: the YAML samples
-//   the provider          examples/resources/vulnetix_<kind>/ in
+//   the provider          examples/resources/vulnesis_<kind>/ in
 //                         Vulnesis/terraform-provider-resolve at its main: the
 //                         HCL samples and the import command
 //   the CLI               the release pinned in releases.json, and the
@@ -187,7 +187,7 @@ function snake(s) {
   });
   return out;
 }
-const tfResource = (kind) => `vulnetix_${snake(kind)}`;
+const tfResource = (kind) => `vulnesis_${snake(kind)}`;
 
 // ── Schema loading and $ref resolution ──────────────────────────────────────
 const files = readdirSync(schemaDir).filter((f) => f.endsWith('.schema.json')).sort();
@@ -766,7 +766,7 @@ for (const kind of kinds) {
   body += '## Terraform and OpenTofu\n\n';
   if (tfPresent) {
     const imp = providerFile(`examples/resources/${res}/import.sh`);
-    body += `The resource is \`${res}\` in the \`vulnetix/resolve\` provider. Its arguments are the \`spec\` in snake case, beside \`name\`, \`labels\` and \`annotations\` from \`metadata\`. The Minimal and Advanced HCL are above. The provider's own reference is [${res}](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/${snake(kind)}).\n\n`;
+    body += `The resource is \`${res}\` in the \`vulnesis/resolve\` provider. Its arguments are the \`spec\` in snake case, beside \`name\`, \`labels\` and \`annotations\` from \`metadata\`. The Minimal and Advanced HCL are above. The provider's own reference is [${res}](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/${snake(kind)}).\n\n`;
     body += `Import an object that already exists by its name${meta.singleton ? ' (`default`)' : ''}:\n\n${fence('shell', imp ?? `terraform import ${res}.example <name>`)}\n\n`;
     if (meta.secrets.length) body += `A secret is two arguments, never stored in the plan or the state: ${meta.secrets.map((p) => { const n = snake(p.split('.').at(-1)); return `\`${n}_wo\` (write-only) and \`${n}_wo_version\``; }).join(', ')}. Change the version number to send a new value. See [Secrets](${TF_PAGE}#secrets).\n\n`;
     body += `Install, authentication and how state is read: [Terraform and OpenTofu](${TF_PAGE}).\n\n`;
@@ -866,7 +866,7 @@ const tfOut = join(docsRoot, 'terraform', 'resources.md');
 if (isGenerated(tfOut)) {
   mkdirSync(join(tfOut, '..'), { recursive: true });
   const withTf = catalogue.filter((c) => c.tf);
-  let body = `The \`vulnetix/resolve\` provider has ${withTf.length} resources, one for each kind the engine stores that the provider's \`${providerRefName}\` branch has generated. Each is one \`vulnetix.com/v1\` document of its kind; its arguments are the kind's \`spec\` in snake case, beside \`name\`, \`labels\` and \`annotations\` from \`metadata\`. A kind's page has the resource's **Minimal** and **Advanced** HCL beside the YAML and CLI forms, the fields, and how apply treats it. For install, authentication, state and secrets, see [Terraform and OpenTofu](${TF_PAGE}).\n\n`;
+  let body = `The \`vulnesis/resolve\` provider has ${withTf.length} resources, one for each kind the engine stores that the provider's \`${providerRefName}\` branch has generated. Each is one \`vulnetix.com/v1\` document of its kind; its arguments are the kind's \`spec\` in snake case, beside \`name\`, \`labels\` and \`annotations\` from \`metadata\`. A kind's page has the resource's **Minimal** and **Advanced** HCL beside the YAML and CLI forms, the fields, and how apply treats it. For install, authentication, state and secrets, see [Terraform and OpenTofu](${TF_PAGE}).\n\n`;
   body += 'Import takes the object\'s name (`metadata.name`); a kind with one object per tenant is named `default`. A secret is a write-only `<name>_wo` argument with a `<name>_wo_version` number.\n\n';
   for (const [group, blurb, ks] of GROUPS) {
     const rowsIn = ks.map((k) => catalogue.find((c) => c.kind === k)).filter(Boolean);
@@ -887,7 +887,7 @@ if (isGenerated(tfOut)) {
     '---',
     'title: Terraform resources',
     'nav: Resources',
-    `description: ${JSON.stringify('Every resource of the vulnetix/resolve provider with its kind, how many objects a tenant has, its import command, and links to its Minimal and Advanced HCL.')}`,
+    `description: ${JSON.stringify('Every resource of the vulnesis/resolve provider with its kind, how many objects a tenant has, its import command, and links to its Minimal and Advanced HCL.')}`,
     'order: 2',
     'generated: true',
     `sources: ["terraform-provider-resolve/examples/resources/", "terraform-provider-resolve/cmd/genresources/served.go", "config-schemas/schemas/"]`,

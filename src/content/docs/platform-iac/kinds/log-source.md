@@ -4,7 +4,7 @@ description: "A way logs reach Guardian, backed by a Guardian ingest token of th
 order: 61
 group: "SIEM"
 generated: true
-sources: ["config-schemas/schemas/LogSource.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/LogSource/minimal.yaml", "config-schemas/examples/LogSource/advanced.yaml", "config-schemas/examples/LogSource/sources.yaml", "terraform-provider-resolve/examples/resources/vulnetix_log_source/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_log_source/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/siem_source.go", "vdb-site/api/internal/config/guardian.go"]
+sources: ["config-schemas/schemas/LogSource.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/LogSource/minimal.yaml", "config-schemas/examples/LogSource/advanced.yaml", "config-schemas/examples/LogSource/sources.yaml", "terraform-provider-resolve/examples/resources/vulnesis_log_source/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_log_source/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/siem_source.go", "vdb-site/api/internal/config/guardian.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -20,7 +20,7 @@ A way logs reach Guardian, backed by a Guardian ingest token of the same type. T
 | Objects per tenant | many, keyed by `metadata.name` |
 | Token and role | An owner, or a service account with the developer role, or an Authentik access token for either. The kind is written in Guardian, which the Vulnesis API vouches to for the caller; a member can read it but not change it. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Secret fields | `spec.cloudflare.apiToken`: read on the client from `valueFrom`, sent once, never exported or shown in a plan |
-| Terraform resource | [`vulnetix_log_source`](/platform-iac/terraform/resources/#vulnetix_log_source), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_log_source`](/platform-iac/terraform/resources/#vulnesis_log_source), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.165.1 and later. |
 | Pinned schema | [`v1.19.1/LogSource.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/LogSource.schema.json) |
 | Newest schema | [`latest/LogSource.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/LogSource.schema.json) |
@@ -43,12 +43,12 @@ spec:
   type: events
 ```
 
-**HCL** (resource `vulnetix_log_source`)
+**HCL** (resource `vulnesis_log_source`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/LogSource/minimal.yaml.
 
-resource "vulnetix_log_source" "sensor_events" {
+resource "vulnesis_log_source" "sensor_events" {
   name = "sensor-events"
   type = "events"
 }
@@ -114,7 +114,7 @@ spec:
   label: Runtime sensors
 ```
 
-**HCL** (resource `vulnetix_log_source`)
+**HCL** (resource `vulnesis_log_source`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/LogSource/advanced.yaml.
@@ -125,7 +125,7 @@ variable "cloudflare_edge_cloudflare_api_token" {
   ephemeral = true
 }
 
-resource "vulnetix_log_source" "cloudflare_edge" {
+resource "vulnesis_log_source" "cloudflare_edge" {
   name = "cloudflare-edge"
   cloudflare = {
     account_id           = "0123456789abcdef0123456789abcdef"
@@ -144,13 +144,13 @@ resource "vulnetix_log_source" "cloudflare_edge" {
   }
 }
 
-resource "vulnetix_log_source" "aws_prod" {
+resource "vulnesis_log_source" "aws_prod" {
   name  = "aws-prod"
   label = "Production VPCs"
   type  = "aws"
 }
 
-resource "vulnetix_log_source" "sensor_events" {
+resource "vulnesis_log_source" "sensor_events" {
   name  = "sensor-events"
   label = "Runtime sensors"
   type  = "events"
@@ -254,13 +254,13 @@ Written in Guardian, in the second phase; see [SIEM kinds](/platform-iac/referen
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_log_source` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_log_source](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/log_source).
+The resource is `vulnesis_log_source` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_log_source](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/log_source).
 
 Import an object that already exists by its name:
 
 ```shell
 # Import an existing LogSource by its name (metadata.name).
-terraform import vulnetix_log_source.sensor_events sensor-events
+terraform import vulnesis_log_source.sensor_events sensor-events
 ```
 
 A secret is two arguments, never stored in the plan or the state: `api_token_wo` (write-only) and `api_token_wo_version`. Change the version number to send a new value. See [Secrets](/platform-iac/terraform/#secrets).

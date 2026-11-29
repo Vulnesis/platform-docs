@@ -4,7 +4,7 @@ description: "How the tenant makes its CISA SSVC decision (https://www.cisa.gov/
 order: 32
 group: "Prioritisation"
 generated: true
-sources: ["config-schemas/schemas/SsvcPolicy.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/SsvcPolicy/minimal.yaml", "config-schemas/examples/SsvcPolicy/advanced.yaml", "config-schemas/cel/variables.go", "terraform-provider-resolve/examples/resources/vulnetix_ssvc_policy/minimal.tf", "terraform-provider-resolve/examples/resources/vulnetix_ssvc_policy/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/ssvcpolicy.go", "vdb-site/api/internal/handler/ssvc.go", "vdb-site/docs/ssvc.md", "config-schemas/ssvc/policy.go", "config-schemas/ssvc/ssvc.go"]
+sources: ["config-schemas/schemas/SsvcPolicy.schema.json", "config-schemas/schemas/common.schema.json", "config-schemas/examples/SsvcPolicy/minimal.yaml", "config-schemas/examples/SsvcPolicy/advanced.yaml", "config-schemas/cel/variables.go", "terraform-provider-resolve/examples/resources/vulnesis_ssvc_policy/minimal.tf", "terraform-provider-resolve/examples/resources/vulnesis_ssvc_policy/advanced.tf", "vdb-site/docs/platform-iac-engine.md", "vdb-site/api/internal/handler/config_engine_kinds.go", "vdb-site/api/internal/config/ssvcpolicy.go", "vdb-site/api/internal/handler/ssvc.go", "vdb-site/docs/ssvc.md", "config-schemas/ssvc/policy.go", "config-schemas/ssvc/ssvc.go"]
 checked: ["config-schemas@v1.19.1", "terraform-provider-resolve@af8ff2c", "cli@v4.10.2"]
 ---
 
@@ -20,7 +20,7 @@ How the tenant makes its CISA SSVC decision (https://www.cisa.gov/stakeholder-sp
 | Objects per tenant | one (`metadata.name: default`) |
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | CEL fields | `spec.exploitation.active` (`finding`), `spec.exploitation.poc` (`finding`), `spec.automatable` (`finding`), `spec.technicalImpact` (`finding`), `spec.overrides[].when` (`finding`): see [CEL rule expressions](/platform-iac/reference/cel/) |
-| Terraform resource | [`vulnetix_ssvc_policy`](/platform-iac/terraform/resources/#vulnetix_ssvc_policy), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
+| Terraform resource | [`vulnesis_ssvc_policy`](/platform-iac/terraform/resources/#vulnesis_ssvc_policy), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
 | CLI | [`vulnetix config apply`](/platform-iac/cli/apply/), CLI v3.168.0 and later. |
 | Pinned schema | [`v1.19.1/SsvcPolicy.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.19.1/SsvcPolicy.schema.json) |
 | Newest schema | [`latest/SsvcPolicy.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/SsvcPolicy.schema.json) |
@@ -42,12 +42,12 @@ metadata:
 spec: {}
 ```
 
-**HCL** (resource `vulnetix_ssvc_policy`)
+**HCL** (resource `vulnesis_ssvc_policy`)
 
 ```hcl
 # Only the arguments the kind requires. From config-schemas examples/SsvcPolicy/minimal.yaml.
 
-resource "vulnetix_ssvc_policy" "default" {
+resource "vulnesis_ssvc_policy" "default" {
 }
 ```
 
@@ -129,12 +129,12 @@ spec:
       dueDays: 3
 ```
 
-**HCL** (resource `vulnetix_ssvc_policy`)
+**HCL** (resource `vulnesis_ssvc_policy`)
 
 ```hcl
 # Every argument the kind supports. From config-schemas examples/SsvcPolicy/advanced.yaml.
 
-resource "vulnetix_ssvc_policy" "default" {
+resource "vulnesis_ssvc_policy" "default" {
   automatable = "cvss >= 9.0 || epss >= 0.5"
   exploitation = {
     active = "kev || exploitMaturity in ['active', 'weaponized']"
@@ -377,13 +377,13 @@ The policy applies only when the tenant has stored one. With no stored policy, t
 
 ## Terraform and OpenTofu
 
-The resource is `vulnetix_ssvc_policy` in the `vulnetix/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnetix_ssvc_policy](https://registry.terraform.io/providers/vulnetix/resolve/latest/docs/resources/ssvc_policy).
+The resource is `vulnesis_ssvc_policy` in the `vulnesis/resolve` provider. Its arguments are the `spec` in snake case, beside `name`, `labels` and `annotations` from `metadata`. The Minimal and Advanced HCL are above. The provider's own reference is [vulnesis_ssvc_policy](https://registry.terraform.io/providers/vulnesis/resolve/latest/docs/resources/ssvc_policy).
 
 Import an object that already exists by its name (`default`):
 
 ```shell
 # Import an existing SsvcPolicy by its name (metadata.name).
-terraform import vulnetix_ssvc_policy.default default
+terraform import vulnesis_ssvc_policy.default default
 ```
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).
