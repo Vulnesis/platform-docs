@@ -75,6 +75,15 @@ brew uninstall vulnesis
 
 The formula in [Vulnesis/homebrew-tap](https://github.com/Vulnesis/homebrew-tap) downloads the release binary for the machine's OS and architecture and pins its SHA-256. The release workflow updates it on every release. It does not install shell completions; see [completion](/cli/commands/completion/).
 
+If Homebrew stops with `Formulae found in multiple taps`, the machine still has the tap under its old name, `vulnetix/tap`. Remove it, then install from the new one:
+
+```sh
+brew untap vulnetix/tap
+brew install vulnesis/tap/vulnesis
+```
+
+If `brew untap` refuses because formulae from the old tap are still installed, run `brew uninstall` on each one it names, then run both commands again. Reinstall any other tools you removed from `vulnesis/tap`.
+
 The same tap also carries `crit-validate`, a separate tool and not part of `vulnesis`. It checks CVE records (CVE JSON 5) that carry CRIT extensions against the rules of the [CRIT specification](https://github.com/Vulnesis/ietf-crit-spec), and converts a CRIT record between its JSON form and its vector string. Install it with `brew install vulnesis/tap/crit-validate` (macOS and Linux, amd64 and arm64), or `go install github.com/Vulnetix/ietf-crit-spec/cmd/crit-validate@latest`.
 
 ## Scoop
