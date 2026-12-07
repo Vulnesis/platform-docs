@@ -4,8 +4,8 @@ nav: "VNX-SEC-020"
 description: "Reports hardcoded GitLab tokens (glpat-, gldt-, glrt-, glrtr-, glcbt-, gloas-, glptt-, glagent-, glft-, glimt-, glffct-."
 order: 914
 sources: ["cli/internal/sast/rules/vnx-sec-020.rego", "cli/internal/sast/docs/vnx-sec-020.md"]
-checked: ["cli@5301e4f"]
-updated: "21 Nov 2026"
+checked: ["cli@c6ba46a"]
+updated: "07 Dec 2026"
 generated: true
 ---
 

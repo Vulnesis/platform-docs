@@ -4,8 +4,8 @@ nav: "VNX-NODE-018"
 description: "Reports jsonwebtoken decode() in a file that never calls verify(), and a jsonwebtoken algorithms list containing 'none'. Not reported."
 order: 814
 sources: ["cli/internal/sast/rules/vnx-node-018.rego", "cli/internal/sast/docs/vnx-node-018.md"]
-checked: ["cli@5301e4f"]
-updated: "21 Nov 2026"
+checked: ["cli@c6ba46a"]
+updated: "07 Dec 2026"
 generated: true
 ---
 

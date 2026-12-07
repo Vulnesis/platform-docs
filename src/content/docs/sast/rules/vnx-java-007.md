@@ -4,8 +4,8 @@ nav: "VNX-JAVA-007"
 description: "Reports sendRedirect(), Spring redirect: views, RedirectView and Location headers whose target is a request value or a variable assigned from one."
 order: 755
 sources: ["cli/internal/sast/rules/vnx-java-007.rego", "cli/internal/sast/docs/vnx-java-007.md"]
-checked: ["cli@5301e4f"]
-updated: "21 Nov 2026"
+checked: ["cli@c6ba46a"]
+updated: "07 Dec 2026"
 generated: true
 ---
 

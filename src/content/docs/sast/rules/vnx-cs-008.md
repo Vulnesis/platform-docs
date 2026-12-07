@@ -4,8 +4,8 @@ nav: "VNX-CS-008"
 description: "Detects C# HttpClient, WebClient, WebRequest.Create, HttpRequestMessage, RestClient."
 order: 692
 sources: ["cli/internal/sast/rules/vnx-cs-008.rego", "cli/internal/sast/docs/vnx-cs-008.md"]
-checked: ["cli@5301e4f"]
-updated: "21 Nov 2026"
+checked: ["cli@c6ba46a"]
+updated: "07 Dec 2026"
 generated: true
 ---
 

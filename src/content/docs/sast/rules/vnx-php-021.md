@@ -4,8 +4,8 @@ nav: "VNX-PHP-021"
 description: "Detects a $guarded = [] property declaration and Model::unguard() without reguard() in Laravel application code."
 order: 849
 sources: ["cli/internal/sast/rules/vnx-php-021.rego", "cli/internal/sast/docs/vnx-php-021.md"]
-checked: ["cli@5301e4f"]
-updated: "21 Nov 2026"
+checked: ["cli@c6ba46a"]
+updated: "07 Dec 2026"
 generated: true
 ---
 

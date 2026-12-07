@@ -4,8 +4,8 @@ nav: "VNX-GO-027"
 description: "Detects a file opened, written, removed or served (os, ioutil, http.ServeFile."
 order: 729
 sources: ["cli/internal/sast/rules/vnx-go-027.rego", "cli/internal/sast/docs/vnx-go-027.md"]
-checked: ["cli@5301e4f"]
-updated: "21 Nov 2026"
+checked: ["cli@c6ba46a"]
+updated: "07 Dec 2026"
 generated: true
 ---
 

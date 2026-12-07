@@ -4,8 +4,8 @@ nav: "VNX-PY-017"
 description: "A password is hashed with MD5 or SHA-1 in a .py file. Reported."
 order: 871
 sources: ["cli/internal/sast/rules/vnx-py-017.rego", "cli/internal/sast/docs/vnx-py-017.md"]
-checked: ["cli@5301e4f"]
-updated: "21 Nov 2026"
+checked: ["cli@c6ba46a"]
+updated: "07 Dec 2026"
 generated: true
 ---
 

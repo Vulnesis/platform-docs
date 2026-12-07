@@ -4,8 +4,8 @@ nav: "VNX-SEC-042"
 description: "Reports complete Slack incoming, workflow and trigger webhook URLs (hooks.slack.com) written into files; placeholder URLs are not reported."
 order: 936
 sources: ["cli/internal/sast/rules/vnx-sec-042.rego", "cli/internal/sast/docs/vnx-sec-042.md"]
-checked: ["cli@5301e4f"]
-updated: "21 Nov 2026"
+checked: ["cli@c6ba46a"]
+updated: "07 Dec 2026"
 generated: true
 ---
 

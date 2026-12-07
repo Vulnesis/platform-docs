@@ -4,8 +4,8 @@ nav: "VNX-DOCKER-004"
 description: "Reports a Dockerfile ADD that downloads an http(s) URL or a git repository with no --checksum, in every ADD form."
 order: 698
 sources: ["cli/internal/sast/rules/vnx-docker-004.rego", "cli/internal/sast/docs/vnx-docker-004.md"]
-checked: ["cli@5301e4f"]
-updated: "21 Nov 2026"
+checked: ["cli@c6ba46a"]
+updated: "07 Dec 2026"
 generated: true
 ---
 

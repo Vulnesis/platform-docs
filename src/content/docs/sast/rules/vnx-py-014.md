@@ -4,8 +4,8 @@ nav: "VNX-PY-014"
 description: "Detect Python XML parsers configured to resolve external entities (SAX external-entity features on, lxml resolve_entities=True or no_network=False."
 order: 868
 sources: ["cli/internal/sast/rules/vnx-py-014.rego", "cli/internal/sast/docs/vnx-py-014.md"]
-checked: ["cli@5301e4f"]
-updated: "21 Nov 2026"
+checked: ["cli@c6ba46a"]
+updated: "07 Dec 2026"
 generated: true
 ---
 
