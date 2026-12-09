@@ -7,7 +7,7 @@ checked: [cli@24498404a]
 updated: 02 Nov 2026
 ---
 
-Flags win over environment variables wherever both exist. Variables used only by one product's commands (the runtime sensor, the SIEM forwarder, the AI Firewall) are documented in that product's segment.
+Flags win over environment variables wherever both exist. CLI v0.2.0 and later read only the names on this page. v0.1.0 and earlier read the same names starting `VULNETIX_`: see [Rename VULNETIX_* variables](/cli/reference/rename-variables/). Variables used only by one product's commands (the runtime sensor, the SIEM forwarder, the AI Firewall) are documented in that product's segment.
 
 ## Credentials
 

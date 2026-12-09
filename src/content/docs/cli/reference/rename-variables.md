@@ -1,0 +1,88 @@
+---
+title: Rename VULNETIX_* variables
+nav: Rename old variables
+description: Environment variables that started VULNETIX_ now start VULNESIS_. Which versions read which names, and what to change in CI, sensors and Belai.
+order: 7
+sources: [cli/pkg/auth/credentials.go, cli/install.sh, cli/deploy/sensor/install.sh]
+checked: [cli@13efcebd3]
+updated: 09 Dec 2026
+---
+
+Every environment variable that started `VULNETIX_` now starts `VULNESIS_`. The rest of each name is the same, and so are the values.
+
+**The old names are ignored without an error or a warning.** A CI job that still sets `VULNETIX_API_KEY` runs without your account: scans are not saved, your organisation's policy is not applied, and the job can still pass. Check each place with [`vulnesis auth verify`](/cli/commands/auth/), which fails when no credential works.
+
+## Which versions read which names
+
+| Product | Reads only `VULNETIX_*` | Reads only `VULNESIS_*` |
+|---|---|---|
+| Vulnesis CLI and runtime sensor | v0.1.0 and earlier | v0.2.0 and later |
+| Belai | v0.5.1 and earlier | v0.6.0 and later |
+
+No version reads both. To upgrade without a gap, set both names to the same value first, upgrade, then remove the old name.
+
+## The names
+
+| Old | New | Used by |
+|---|---|---|
+| `VULNETIX_API_KEY`, `VULNETIX_ORG_ID`, `VULNETIX_API_TOKEN` | `VULNESIS_API_KEY`, `VULNESIS_ORG_ID`, `VULNESIS_API_TOKEN` | CLI, sensor, Belai |
+| `VULNETIX_CREDENTIALS_DIR` | `VULNESIS_CREDENTIALS_DIR` | CLI, Belai |
+| `VULNETIX_API_URL`, `VULNETIX_WEB_URL`, `VULNETIX_BRAND` | `VULNESIS_API_URL`, `VULNESIS_WEB_URL`, `VULNESIS_BRAND` | CLI, Belai |
+| `VULNETIX_PROJECT`, `_ENVIRONMENT`, `_CLUSTER`, `_NAMESPACE` | `VULNESIS_PROJECT`, `_ENVIRONMENT`, `_CLUSTER`, `_NAMESPACE` | CLI |
+| `VULNETIX_BOM_*`, `VULNETIX_COMPONENT_*` | `VULNESIS_BOM_*`, `VULNESIS_COMPONENT_*` | CLI |
+| `VULNETIX_NO_ANALYTICS` | `VULNESIS_NO_ANALYTICS` | CLI, install script |
+| `VULNETIX_REQUIRE_PROVENANCE`, `VULNETIX_INSECURE_SKIP_VERIFY` | `VULNESIS_REQUIRE_PROVENANCE`, `VULNESIS_INSECURE_SKIP_VERIFY` | Install script |
+| `VULNETIX_SIEM_TOKEN`, `VULNETIX_SIEM_URL`, `VULNETIX_FEED_KEY`, `VULNETIX_ENDPOINT` | `VULNESIS_SIEM_TOKEN`, `VULNESIS_SIEM_URL`, `VULNESIS_FEED_KEY`, `VULNESIS_ENDPOINT` | Sensor |
+| `VULNETIX_SENSOR_FEEDS`, `_MODE`, `_PORT`, `_EGRESS` | `VULNESIS_SENSOR_FEEDS`, `_MODE`, `_PORT`, `_EGRESS` | Sensor on Lambda |
+
+Caches, tuning and debugging variables follow the same rule. [Environment variables](/cli/reference/environment-variables/) lists them all. `VVD_ORG` and `VVD_SECRET` do not change.
+
+## CI
+
+- **GitHub Actions with `org-id` and `api-key` inputs:** nothing breaks, because the inputs keep their names. The names of your repository secrets are your choice.
+- **Steps that set `env:` and run `vulnesis`:** rename the variables.
+- **GitLab, Azure DevOps, Bitbucket and others:** rename the variables in the CI settings and in the pipeline file.
+
+A job that installs the latest CLI changes over as soon as v0.2.0 is published. Set both names before then:
+
+```yaml
+env:
+  VULNESIS_ORG_ID: ${{ secrets.VULNESIS_ORG_ID }}
+  VULNESIS_API_KEY: ${{ secrets.VULNESIS_API_KEY }}
+  # Only for CLI v0.1.0 and earlier. Remove after the upgrade.
+  VULNETIX_ORG_ID: ${{ secrets.VULNESIS_ORG_ID }}
+  VULNETIX_API_KEY: ${{ secrets.VULNESIS_API_KEY }}
+```
+
+**If you enforce provenance when installing:** `install.sh` comes from the latest release, even when you pin an older CLI with `--version`. Once v0.2.0 is out, `VULNETIX_REQUIRE_PROVENANCE=1` no longer enforces anything. Set `VULNESIS_REQUIRE_PROVENANCE=1`, or pass `--require-provenance`.
+
+## Runtime sensors
+
+Enrolled sensors update themselves to v0.2.0 and keep reporting, because an enrolled sensor uses its device credential. Two settings need the new name first, or they stop working after the update:
+
+- `VULNETIX_SIEM_TOKEN`, which forwards events to Guardian
+- `VULNETIX_FEED_KEY`, which verifies feeds you sign yourself
+
+A sensor that is not enrolled reads its credentials from the environment, and stops with a credentials error if it is upgraded before they are renamed.
+
+| Where the sensor runs | What to change |
+|---|---|
+| Linux host | `/etc/vulnesis-sensor.env`, then `sudo systemctl restart vulnesis-sensor` |
+| EC2 with SSM | Run the current `ssm-document.yaml`, which writes the new names |
+| ECS | The container's `environment` and `secrets`. The sensor is an essential container, so a credentials error stops the task. |
+| Kubernetes | The container's `env` |
+| Lambda | The function's environment variables, together with the layer version |
+
+On a Linux host, this adds the new names and leaves the old ones in place, so it is safe to run before the update:
+
+```bash
+sudo sed -i -n 'p; s/^VULNETIX_/VULNESIS_/p' /etc/vulnesis-sensor.env
+```
+
+## Belai
+
+Upgrade Belai before the CLI, or both together. Belai v0.5.1 removes `VULNESIS_API_KEY` before it starts the CLI, so with CLI v0.2.0 it cannot sign in from the environment. A login saved by `vulnesis auth login` is not affected.
+
+## AI Firewall
+
+`vulnesis ai-firewall install` writes the variable's name into your AI clients' configuration. After upgrading the CLI, run it again so that they read `VULNESIS_API_KEY`.

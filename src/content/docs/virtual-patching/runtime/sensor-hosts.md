@@ -55,7 +55,7 @@ The unit always starts the egress proxy on `127.0.0.1:3128`; set `HTTPS_PROXY` f
 
 ```bash
 sudo install -m 0600 /dev/null /etc/vulnesis-sensor.env
-printf 'VULNESIS_ORG_ID=%s\nVULNETIX_API_KEY=%s\n' "<org-uuid>" "<hmac>" | sudo tee /etc/vulnesis-sensor.env >/dev/null
+printf 'VULNETIX_ORG_ID=%s\nVULNETIX_API_KEY=%s\n' "<org-uuid>" "<hmac>" | sudo tee /etc/vulnesis-sensor.env >/dev/null
 curl -fsSLO https://raw.githubusercontent.com/Vulnesis/cli/v0.0.1/deploy/sensor/install.sh
 sudo sh install.sh v0.0.1 https://vulnes.is/feeds/<org-uuid>/<feed-uuid> <feed-key> monitor
 systemctl status vulnesis-sensor
