@@ -23,7 +23,7 @@
 // each pinned file to compare it with its recorded digest. To move to a new
 // font release, change the version in docs.css and Doc.astro and record the
 // new digests here (`curl -s <url> | openssl dgst -sha384 -binary | base64`).
-import { createHash } from 'node:crypto';
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -59,7 +59,7 @@ export const remoteProblems = async (urls, fetchBytes, pinned = PINNED) => {
     if (!pinned[url]) { errs.push(`${url}: not pinned in scripts/sri.mjs`); continue; }
     let bytes;
     try { bytes = await fetchBytes(url); } catch (e) { errs.push(`${url}: could not fetch (${e.message ?? e})`); continue; }
-    if (digest('sha384', bytes) !== pinned[url]) errs.push(`${url}: does not match its pinned digest`);
+    if (!sameDigest(digest('sha384', bytes), pinned[url])) errs.push(`${url}: does not match its pinned digest`);
   }
   return errs;
 };
@@ -85,6 +85,14 @@ const ATTR = String.raw`(?:\s+[^\s=>"'/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>"']+)
 const TOKENS = new RegExp(String.raw`<script(${ATTR})\s*>([\s\S]*?)</script>|<style(${ATTR})\s*>([\s\S]*?)</style>|<(link|meta)(${ATTR})\s*/?>`, 'gi');
 
 export const digest = (algo, bytes) => `${algo}-${createHash(algo).update(bytes).digest('base64')}`;
+
+// Constant-time comparison of two digest strings.
+export const sameDigest = (a, b) => {
+  const x = Buffer.from(String(a));
+  const y = Buffer.from(String(b));
+  return x.length === y.length && timingSafeEqual(x, y);
+};
+
 const attr = (attrs, name) => attrs.match(new RegExp(String.raw`\s${name}\s*=\s*"([^"]*)"`, 'i'))?.[1];
 const sameOrigin = (url) => typeof url === 'string' && url.startsWith('/') && !url.startsWith('//');
 const CSP = /<meta http-equiv="content-security-policy" content="([^"]*)">/i;

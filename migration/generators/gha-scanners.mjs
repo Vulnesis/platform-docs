@@ -60,10 +60,10 @@ const fmEnd = src.indexOf('\n---\n', 4);
 let body = src.slice(fmEnd + 5);
 
 // Drop the generator's own Hugo notice; the frontmatter and banner replace it.
-body = body.replace(/^\{\{< callout type="info" >\}\}\nThis page is generated[\s\S]*?\{\{< \/callout >\}\}\n\n/m, '');
+body = body.replace(/^\{\{< callout type="info" >\}\}\nThis page is generated[\s\S]*?\{\{< \/callout >\}\}\n\n/m, ''); // nosec VNX-76 -- removes the generator notice from trusted repo content at build time, not a security filter
 
 // Remaining callouts are warnings about a specific scanner: a plain blockquote.
-body = body.replace(/\{\{< callout type="[a-z]+" >\}\}\n([\s\S]*?)\n\{\{< \/callout >\}\}/g, (_, inner) =>
+body = body.replace(/\{\{< callout type="[a-z]+" >\}\}\n([\s\S]*?)\n\{\{< \/callout >\}\}/g, (_, inner) => // nosec VNX-184 -- rewrites Hugo callouts in trusted repo content at build time, not input validation
   inner.split('\n').map((l) => (l ? `> ${l}` : '>')).join('\n'));
 
 // Heading ids: Astro assigns github-slugger ids, so drop the Hugo `{#id}` and

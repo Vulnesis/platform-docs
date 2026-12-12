@@ -58,7 +58,7 @@ for (const file of htmlFiles(dist)) {
   let m;
   while ((m = linkRe.exec(html))) {
     const target = m[1];
-    if (/^(https?:|mailto:|data:|javascript:)/.test(target)) continue;
+    if (/^(https?:|mailto:|data:|javascript:)/i.test(target)) continue;
     const clean = target.split('?')[0].split('#')[0];
     if (clean === '') continue; // same-page, already checked by anchor pass
     const abs = resolve(join(dist, decodeURIComponent(clean)));

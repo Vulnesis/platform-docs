@@ -25,11 +25,13 @@
     "vite": "8.3.5",
     "zod": "4.6.7",
     "http-cache-semantics": "4.3.0",
-    "nanoid@npm:^3.3.20": "3.3.19"
+    "nanoid@npm:^3.3.20": "3.3.19",
+    "tar": "8.1.6",
+    "css-what": "8.1.0"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.4.1",
-    "astro": "^7.3.3"
+    "astro": "^7.4.14"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
