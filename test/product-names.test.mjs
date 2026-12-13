@@ -27,7 +27,7 @@ const walk = (dir) => readdirSync(dir).flatMap((n) => {
 
 // Prose only: drop fenced code, inline code and link targets.
 export const prose = (text) => text
-  .replace(/^```[\s\S]*?^```/gm, '')
+  .replace(/^```[\s\S]*?^```/gm, '') // nosec VNX-796 -- strips fenced code from prose for a naming test, not a path or input filter
   .replace(/`[^`\n]*`/g, '')
   .replace(/\]\([^)]*\)/g, ']');
 

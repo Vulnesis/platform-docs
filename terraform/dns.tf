@@ -16,7 +16,7 @@
 # which maps every old URL to its page. The two-level ones need the advanced
 # certificate in certificates.tf before they can be proxied.
 
-resource "cloudflare_dns_record" "docs" {
+resource "cloudflare_dns_record" "docs" { # nosec SCALR-AWS-0001 -- the AWS resource allow-list does not apply to GitHub and Cloudflare resources
   zone_id = var.cloudflare_zone_id
   name    = "docs.vulnes.is" # provider v5 stores the FQDN; a bare label plans a diff on every run
   type    = "CNAME"

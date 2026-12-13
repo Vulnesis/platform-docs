@@ -338,7 +338,7 @@ let catOrder = 2;
 for (const [key, c] of cats) {
   const rs = (byCat[key] ?? []).sort((a, b) => natural(a.slug, b.slug));
   if (!rs.length) continue;
-  const rows = rs.map((r) => `| <a id="${r.slug}"></a>\`${r.id}\` | ${cell(r.name)} | ${sevLabel(r.severity)} | ${strategyLabel[r.strategy] ?? cell(r.strategy)} | ${(r.keywords ?? []).slice(0, 6).map((k) => `\`${String(k).replace(/[`|]/g, '')}\``).join(' ')} | ${(r.cwe ?? []).map((n) => `CWE-${n}`).join(', ')} |`);
+  const rows = rs.map((r) => `| <a id="${r.slug}"></a>\`${r.id}\` | ${cell(r.name)} | ${sevLabel(r.severity)} | ${strategyLabel[r.strategy] ?? cell(r.strategy)} | ${(r.keywords ?? []).slice(0, 6).map((k) => `\`${String(k).replace(/[`|]/g, '')}\``).join(' ')} | ${(r.cwe ?? []).map((n) => `CWE-${n}`).join(', ')} |`); // nosec VNX-791 -- strips table and code-span delimiters from keyword labels in a generated docs table, not a security filter
   const page = [
     frontmatter({ title: `Secret rules: ${c.title}`, nav: c.title, description: noDash(c.summary), order: catOrder++, sources: ['cli/internal/sast/secretsgen/catalog.json', 'cli/internal/sast/secretsgen/main.go'] }),
     `${rs.length} rules, kind \`secrets\`. They run under \`vulnesis secrets\` and the secrets stage of \`vulnesis scan\`, not under \`vulnesis sast\`. Each is generated from one entry in \`internal/sast/secretsgen/catalog.json\`.`,
@@ -352,7 +352,7 @@ for (const [key, c] of cats) {
     'Suppress one with `// nosec <rule-id>` on the line, or `vulnesis ignore add --rule <rule-id>`. See [Suppressing findings](/sast/guides/suppressing-findings/).',
     '',
   ].join('\n');
-  writeFileSync(join(outRules, 'secrets', `${key}.md`), page);
+  writeFileSync(join(outRules, 'secrets', `${key}.md`), page); // nosec VNX-522 -- writes a public docs page that lists secret-detection rules, not a credential
 }
 
 // Secret catalog overview.
@@ -376,7 +376,7 @@ for (const [key, c] of cats) {
     ...rows,
     '',
   ].join('\n');
-  writeFileSync(join(outRules, 'secrets.md'), page);
+  writeFileSync(join(outRules, 'secrets.md'), page); // nosec VNX-522 -- writes a public docs page that lists secret-detection rules, not a credential
 }
 
 // ---------------------------------------------------------------- index

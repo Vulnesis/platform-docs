@@ -15,11 +15,11 @@
 # zone, which the DNS-edit token does not have. Set manage_docs_certificate to
 # true with such a token, apply, wait for status "active", then switch each
 # host's DNS (see redirects/wrangler.toml and vdb-site var.retired_docs_hosts).
-resource "cloudflare_certificate_pack" "retired_docs" {
+resource "cloudflare_certificate_pack" "retired_docs" { # nosec SCALR-AWS-0001 -- the AWS resource allow-list does not apply to GitHub and Cloudflare resources
   count = var.manage_docs_certificate ? 1 : 0
 
-  zone_id               = var.cloudflare_zone_id
-  type                  = "advanced"
+  zone_id = var.cloudflare_zone_id
+  type    = "advanced"
   # Let's Encrypt, not Google: while these hosts are CNAMEs to vulnesis.github.io a
   # CA follows the CNAME and reads GitHub's CAA records, which allow DigiCert,
   # Let's Encrypt and Sectigo only. A Google (pki.goog) pack stayed in

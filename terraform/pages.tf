@@ -10,7 +10,7 @@
 #
 # The provider needs TF_VAR_github_token, an org admin token.
 
-resource "github_repository_pages" "platform_docs" {
+resource "github_repository_pages" "platform_docs" { # nosec SCALR-AWS-0001 -- the AWS resource allow-list does not apply to GitHub and Cloudflare resources
   count = var.manage_pages ? 1 : 0
 
   repository = "platform-docs"
