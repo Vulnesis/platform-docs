@@ -1,0 +1,38 @@
+version: "1"
+suppressions:
+  - uuid: 479aaa0f-5c19-4782-a810-1c8092b7e8ad
+    rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/gha-workflows@v0.2.5
+    category: license
+    type: risk_accepted
+    reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with what this repo ships
+    repository_full_name: Vulnesis/platform-docs
+    created_at: 1797129519
+    is_active: true
+    origin: cli
+  - uuid: d78db391-cdf4-444b-a0ea-4da79635d594
+    rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/sca/pip@v0.2.5
+    category: license
+    type: risk_accepted
+    reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with what this repo ships
+    repository_full_name: Vulnesis/platform-docs
+    created_at: 1797129519
+    is_active: true
+    origin: cli
+  - uuid: 2746c9b5-333e-4e79-a498-2bae16f6bf1b
+    rule_id: LICENSE:unknown-license:pypi:docs.vulnes.is@
+    category: license
+    type: false_positive
+    reason: 'Not a package: public/CNAME is the GitHub Pages custom-domain file, misread as a pip requirements file'
+    repository_full_name: Vulnesis/platform-docs
+    created_at: 1797129519
+    is_active: true
+    origin: cli
+  - uuid: 444dff2e-b0f7-4f0a-b4c1-28135ab5d33c
+    rule_id: LICENSE:unknown-license:pypi:53f8b42dfe8ecaf54afee3866f5fc6cd@
+    category: license
+    type: false_positive
+    reason: 'Not a package: public/53f8b42dfe8ecaf54afee3866f5fc6cd.txt is the IndexNow key file, misread as a pip requirements file'
+    repository_full_name: Vulnesis/platform-docs
+    created_at: 1797129520
+    is_active: true
+    origin: cli
