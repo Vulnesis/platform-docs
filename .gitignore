@@ -6,3 +6,8 @@ dist/
 .env
 terraform/.terraform/
 *.tfstate*
+
+# Vulnesis scan output and credentials
+.vulnesis/*
+!.vulnesis/workflow.yaml
+!.vulnesis/memory.yaml
