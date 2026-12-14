@@ -4,8 +4,8 @@ nav: "VNX-CRYPTO-008"
 description: "Reports a MAC, signature, digest or secret token checked with ordinary equality (==, !=, ===, !==, Java equals/Arrays.equals, Go bytes.Equal) in Python."
 order: 682
 sources: ["cli/internal/sast/rules/vnx-crypto-008.rego", "cli/internal/sast/docs/vnx-crypto-008.md"]
-checked: ["cli@c6ba46a"]
-updated: "07 Dec 2026"
+checked: ["cli@ba4b65c"]
+updated: "14 Dec 2026"
 generated: true
 ---
 
@@ -96,6 +96,24 @@ if tok.RefreshToken != login.RefreshToken { ... }
 // a credential compared with a published constant
 return creds.APIKey == CommunityAPIKey
 ```
+
+Change detection is not reported even when a hash call sits just above it, as long as neither side is named for, or assigned from, what a caller sent. It is recognised in two shapes: the stored side is overwritten with the other on one of the six lines below, or one side is named for the previous value (`prev`, `previous`, `old`, `last`, `cached`) and the other for the new one (`new`, `current`, `cur`, `fresh`, `latest`):
+
+```go
+sig := state.Signature()        // a sha256 of the state
+if sig == a.intelSyncSig {      // has it changed since the last write?
+	return
+}
+a.intelSyncSig = sig
+```
+
+```python
+new_digest = hashlib.sha256(fh.read()).hexdigest()
+if new_digest == previous_digest:
+    return None
+```
+
+A signature read from a request is still reported in either shape (`newSig := r.Header.Get("X-Signature")` compared with `previousSig`).
 
 The byte-loop form (`expected[i] != supplied[i]` with an early return) keeps its own context test: code whose file name, function, class or doc comment names a MAC, signature, digest or secret.
 

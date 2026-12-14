@@ -166,7 +166,7 @@ for (const r of rules) sevCount[r.severity] = (sevCount[r.severity] ?? 0) + 1;
 // ---------------------------------------------------------------- malware patterns
 
 const gomod = cliRead('go.mod');
-const engVer = (gomod.match(/github\.com\/vulnetix\/malscan-engine\s+(v[\w.\-]+)/) ?? [])[1];
+const engVer = (gomod.match(/github\.com\/vulne(?:tix|sis)\/malscan-engine\s+(v[\w.\-]+)/) ?? [])[1];
 if (!engVer) {
   console.error('scanner-catalogues: malscan-engine is not in the cli go.mod');
   process.exit(2);
