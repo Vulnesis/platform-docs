@@ -8,7 +8,7 @@ checked: [vdb-site@1a06d67, saas@50cedf37, cloudscan@67eeabb, website@ad775f37]
 updated: 02 Nov 2026
 ---
 
-A connected account is swept for its resources and the CVEs CRIT criteria say affect them. Everything beyond that is a **source** you turn on. Each source is off until you choose it, and each one, when on, attaches one named inline policy to the probe's role (`vulnetix-reporter-execution`).
+A connected account is swept for its resources and the CVEs CRIT criteria say affect them. Everything beyond that is a **source** you turn on. Each source is off until you choose it, and each one, when on, attaches one named inline policy to the probe's role (`vulnesis-reporter-execution`).
 
 ## Turning one on
 
@@ -32,17 +32,17 @@ A choice applies to every connected account, including accounts connected later.
 
 | Id | Label | Reads | Inline policy |
 |---|---|---|---|
-| `inspector` | Amazon Inspector | Vulnerability findings for EC2, ECR images and Lambda, with the package, installed version and fixed version | `vulnetix-reporter-inspector` |
-| `security-hub` | AWS Security Hub | Security Hub's own control and standards findings. A finding Security Hub carries for another product is filed under that product. | `vulnetix-reporter-securityhub` |
-| `guardduty` | Amazon GuardDuty | Threat detection findings, through Security Hub | `vulnetix-reporter-securityhub` |
-| `config` | AWS Config | Config rule evaluations, through Security Hub | `vulnetix-reporter-securityhub` |
-| `macie` | Amazon Macie | Sensitive-data findings, through Security Hub. The classified data is never read. | `vulnetix-reporter-securityhub` |
-| `access-analyzer` | IAM Access Analyzer | External-access and unused-access findings, through Security Hub | `vulnetix-reporter-securityhub` |
-| `waf` | AWS WAF | Web ACL configuration. See [AWS WAF posture](/cloud-security/sources/waf-posture/). | `vulnetix-reporter-waf` |
-| `compute` | Compute runtime | SSM inventory, EMR, EKS, ECS, CIS controls, CloudFormation templates. See [Compute runtime](/cloud-security/sources/compute/). | `vulnetix-reporter-compute` |
-| `compute-artifacts` | Images and Lambda code | Packages inside ECR images and Lambda code. Needs `compute`. | `vulnetix-reporter-artifacts` |
-| `network-logs` | Network logs | Resolver query logs and VPC flow logs in CloudWatch Logs, matched against indicators. Needs `compute`. | `vulnetix-reporter-network-logs` |
-| `eks-workloads` | EKS workloads | Pods and their images, through the Kubernetes API. Needs `compute` and an EKS access entry per cluster. | `vulnetix-reporter-eks-workloads` |
+| `inspector` | Amazon Inspector | Vulnerability findings for EC2, ECR images and Lambda, with the package, installed version and fixed version | `vulnesis-reporter-inspector` |
+| `security-hub` | AWS Security Hub | Security Hub's own control and standards findings. A finding Security Hub carries for another product is filed under that product. | `vulnesis-reporter-securityhub` |
+| `guardduty` | Amazon GuardDuty | Threat detection findings, through Security Hub | `vulnesis-reporter-securityhub` |
+| `config` | AWS Config | Config rule evaluations, through Security Hub | `vulnesis-reporter-securityhub` |
+| `macie` | Amazon Macie | Sensitive-data findings, through Security Hub. The classified data is never read. | `vulnesis-reporter-securityhub` |
+| `access-analyzer` | IAM Access Analyzer | External-access and unused-access findings, through Security Hub | `vulnesis-reporter-securityhub` |
+| `waf` | AWS WAF | Web ACL configuration. See [AWS WAF posture](/cloud-security/sources/waf-posture/). | `vulnesis-reporter-waf` |
+| `compute` | Compute runtime | SSM inventory, EMR, EKS, ECS, CIS controls, CloudFormation templates. See [Compute runtime](/cloud-security/sources/compute/). | `vulnesis-reporter-compute` |
+| `compute-artifacts` | Images and Lambda code | Packages inside ECR images and Lambda code. Needs `compute`. | `vulnesis-reporter-artifacts` |
+| `network-logs` | Network logs | Resolver query logs and VPC flow logs in CloudWatch Logs, matched against indicators. Needs `compute`. | `vulnesis-reporter-network-logs` |
+| `eks-workloads` | EKS workloads | Pods and their images, through the Kubernetes API. Needs `compute` and an EKS access entry per cluster. | `vulnesis-reporter-eks-workloads` |
 
 The exact actions each policy grants are on [Permissions](/cloud-security/aws/permissions/#per-source-inline-policies).
 

@@ -24,7 +24,7 @@ The pass runs on its own chain beside the sweep. A sweep that fails still produc
 
 ## Turn it on
 
-Switch on **AWS WAF** under **Integrations > Cloud** and press **Deploy**. This attaches `vulnetix-reporter-waf` (actions on [Permissions](/cloud-security/aws/permissions/#per-source-inline-policies)) and sets `ReadWafConfiguration=true`. The probe must be `v0.5.0` or later; on an older probe the WAF tab says the probe is too old rather than showing an empty table. Upgrade it from the AWS drawer ([Upgrade the probe](/cloud-security/aws/verify-upgrade-disconnect/#upgrade-the-probe)).
+Switch on **AWS WAF** under **Integrations > Cloud** and press **Deploy**. This attaches `vulnesis-reporter-waf` (actions on [Permissions](/cloud-security/aws/permissions/#per-source-inline-policies)) and sets `ReadWafConfiguration=true`. The probe must be `v0.5.0` or later; on an older probe the WAF tab says the probe is too old rather than showing an empty table. Upgrade it from the AWS drawer ([Upgrade the probe](/cloud-security/aws/verify-upgrade-disconnect/#upgrade-the-probe)).
 
 ## Where it shows
 

@@ -8,9 +8,9 @@ checked: [vdb-site@1a06d67, website@ad775f37]
 updated: 02 Nov 2026
 ---
 
-Use this connector only for an account that does not use IAM Identity Center. The stacks, the role and the probe are identical to the [Identity Center connector](/cloud-security/aws/connect-identity-center/). The difference is the credential: an access key does not expire, so it stays stored (KMS-encrypted) until you rotate or remove it. Once the bootstrap stack exists, Vulnesis assumes `VulnetixSecurityAuditor` for its work and the key is only the fallback.
+Use this connector only for an account that does not use IAM Identity Center. The stacks, the role and the probe are identical to the [Identity Center connector](/cloud-security/aws/connect-identity-center/). The difference is the credential: an access key does not expire, so it stays stored (KMS-encrypted) until you rotate or remove it. Once the bootstrap stack exists, Vulnesis assumes `VulnesisSecurityAuditor` for its work and the key is only the fallback.
 
-To deploy the bootstrap stack with Terraform or OpenTofu instead, use the [`aws-onboarding`](/platform-iac/terraform/modules/#aws-onboarding) module. It creates the same `vulnetix-security-bootstrap` stack the Resolve Platform deploys. You then give the account id and the module's `auditor_role_arn` output to the AWS integration in the Resolve Platform, which deploys the pipeline stack.
+To deploy the bootstrap stack with Terraform or OpenTofu instead, use the [`aws-onboarding`](/platform-iac/terraform/modules/#aws-onboarding) module. It creates the same `vulnesis-security-bootstrap` stack the Resolve Platform deploys. You then give the account id and the module's `auditor_role_arn` output to the AWS integration in the Resolve Platform, which deploys the pipeline stack.
 
 ## Steps
 
@@ -41,10 +41,10 @@ The generated policy has six statements. Every resource is scoped to the names t
 | Sid | Covers |
 |---|---|
 | `IdentifyTheAccount` | `sts:GetCallerIdentity` |
-| `ManageVulnetixStacks` | CloudFormation create, update, delete, describe and drift detection on the stacks `vulnetix-security-bootstrap` and `vulnetix-security-pipeline` only |
+| `ManageVulnesisStacks` | CloudFormation create, update, delete, describe and drift detection on the stacks `vulnesis-security-bootstrap` and `vulnesis-security-pipeline` only |
 | `ValidateTemplates` | `cloudformation:ValidateTemplate` |
-| `CreateTheAccessRole` | IAM role and inline policy management on the roles `VulnetixSecurityAuditor` and `vulnetix-reporter-execution` only |
-| `CreateTheLogBucket` | Bucket and object management on `vulnetix-cloudtrail-<your-account-id>` only |
+| `CreateTheAccessRole` | IAM role and inline policy management on the roles `VulnesisSecurityAuditor` and `vulnesis-reporter-execution` only |
+| `CreateTheLogBucket` | Bucket and object management on `vulnesis-cloudtrail-<your-account-id>` only |
 | `CreateTheLoggingPipeline` | CloudTrail, EventBridge, SQS, Lambda, CloudWatch Logs, Security Hub and Secrets Manager actions the pipeline stack uses, on `*` |
 
 > [!WHY] Why the pipeline statement is on `*`
