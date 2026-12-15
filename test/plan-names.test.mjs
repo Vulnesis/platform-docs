@@ -2,7 +2,8 @@
 // X-VDB-Plan value stay `teams`, so the lowercase code form is allowed; the
 // word "Teams" in a plan sense is not. Microsoft Teams as a messaging
 // provider is allowed on lines that name it as one, as is the bug bounty
-// researcher filter (**Individuals** or **Teams**), and the SAST rule pages
+// researcher filter (**Individuals** or **Teams**), FIRST's full name (Forum of Incident
+// Response and Security Teams), and the SAST rule pages
 // are generated from rule prose about people ("teams discover this").
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -12,7 +13,7 @@ import { join, relative } from 'node:path';
 const ROOT = join(import.meta.dirname, '..');
 const DIRS = ['src/content/docs', 'src/segments', 'src/pages', 'src/layouts', 'src/lib'];
 const SKIP = [/^src\/content\/docs\/sast\/rules\//];
-const MESSAGING = /Slack|Discord|Google Chat|Microsoft|webhook|logic\.azure|office\.com|UPN|\(Teams\)|\*\*Individuals\*\*/i;
+const MESSAGING = /Slack|Discord|Google Chat|Microsoft|webhook|logic\.azure|office\.com|UPN|\(Teams\)|\*\*Individuals\*\*|Incident Response and Security Teams/i;
 
 const walk = (dir) => readdirSync(dir).flatMap((n) => {
   const p = join(dir, n);

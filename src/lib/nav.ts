@@ -53,6 +53,7 @@ export const GROUPS: SegmentGroup[] = [
   { title: 'Agents, editors and the browser', ids: ['strix', 'mcp-server', 'vscode', 'browser-extension'] },
   { title: 'Findings, runtime and cloud', ids: ['vulnerability-management', 'virtual-patching', 'siem', 'cloud-security'] },
   { title: 'Compliance, your organization and the VDB API', ids: ['compliance', 'organization', 'vdb-api'] },
+  { title: 'Self-hosted', ids: ['onprem'] },
 ];
 
 const ORDER = GROUPS.flatMap((g) => g.ids);

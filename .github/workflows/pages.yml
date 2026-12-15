@@ -158,6 +158,9 @@ jobs:
           node migration/generators/github-rules.mjs --cli ../cli
           node migration/generators/sast-rules.mjs --cli ../cli
           node migration/generators/scanner-catalogues.mjs --cli ../cli --engine ../malscan-engine
+          # The self-hosted processor tables, from the processors.json commit pinned
+          # in onprem-processors.json (public, fetched from vulnes.is).
+          node migration/generators/onprem-processors.mjs
 
       - name: Fail if a generated page is stale
         working-directory: platform-docs

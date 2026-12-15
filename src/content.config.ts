@@ -26,6 +26,11 @@ const docs = defineCollection({
     // shipped (the VS Code extension). Doc.astro renders it as a badge under the
     // title, with a note on anything that is not `available`.
     status: z.enum(['available', 'in-development', 'planned']).optional(),
+    // Self-hosted processor pages: the schedule the page recommends (cron, UTC)
+    // and the raw API endpoint that serves the source's upstream bytes, both
+    // read by migration/generators/onprem-processors.mjs for the catalogue.
+    recommendedSchedule: z.string().optional(),
+    rawEndpoint: z.string().optional(),
   }),
 });
 

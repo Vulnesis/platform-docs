@@ -1,0 +1,93 @@
+---
+title: "Akamai PSIRT advisories"
+nav: "Akamai"
+description: "Fetches Akamai's first-party security advisories (Guardicore, App & API Protector, Linode and others) from its blog pages, with optional AI enrichment."
+order: 503
+group: "Vendor security advisories"
+sources: ["processors.json@20b53560", "https://www.akamai.com/blog/security"]
+checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
+updated: "16 Dec 2026"
+recommendedSchedule: "0 5 * * 0"
+rawEndpoint: "none"
+---
+`akamai-fetch-processor` fetches Akamai's own vulnerability advisories, which Akamai publishes only as blog posts, and stores one record per advisory under the CVE named in the post's title.
+
+## At a glance
+
+<!-- processors-json:generated -->
+| | |
+|---|---|
+| Task | `akamai-fetch-processor` |
+| Image | `go-processors:akamai-fetch-processor-<commit>` from your registry |
+| Acquisition | fetch |
+| Published schedule | `0 5 * * SUN` UTC, weekly on Sunday at 05:00 |
+| CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
+| Run time | about 15 min expected; stopped after 60 min |
+| Required credentials | none |
+| Optional credentials | none |
+| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Runs as | uid 65532, non-root |
+
+Current at vdb-manager `20b535608311`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+<!-- /processors-json:generated -->
+
+## Source
+
+Akamai's PSIRT publishes advisories for its own products (Guardicore, App & API Protector, Kona Site Defender, Edge DNS, EdgeWorkers, Bot Manager, and Linode since the acquisition) as blog posts under `www.akamai.com/blog/security/` and `/blog/security-research/`, with slugs of the form `advisory-cve-YYYY-NNNN-...`. Each page carries a JSON-LD `BlogPosting` block. Volume is low: roughly 5 to 15 advisories a year.
+
+Akamai blocks every listing surface (index pages, RSS, sitemap), so the processor starts from a short built-in list of advisory pages and follows links to other `advisory-cve-` pages it finds on each one. Pages are fetched six seconds apart through a client that presents a Chrome TLS fingerprint, because Akamai's bot gate rejects other clients.
+
+Outbound host: `www.akamai.com` (HTTPS). When AI enrichment is configured, also your own AI gateway (`AI_GATEWAY_URL`). Nothing is cloned.
+
+## Licence and passthrough
+
+No redistribution licence is stated for Akamai's blog, and the source is not listed in the Vulnesis licensing appendix: Akamai's website terms apply, so check the publisher's terms. Note that collection depends on passing Akamai's bot gate with a browser TLS fingerprint; decide whether that is acceptable under your own policy before enabling the task. Content is tagged with the source `akamai`. Vulnesis-derived fields: a CVSS v4.0 vector computed from the description text, and, when AI is configured, inferred CWE, ATT&CK techniques and affected-version data.
+
+## Data mapping
+
+| Upstream field | API field | Route |
+|---|---|---|
+| First CVE id in the title (else body) | `cveMetadata.cveId` | `/v2/vuln/{identifier}` |
+| Page slug, as `akamai-<slug>` | `aliases` | `/v2/info/{identifier}` |
+| JSON-LD `headline` (else page heading) | `containers.cna.title` | `/v2/vuln/{identifier}` |
+| JSON-LD `datePublished`, `dateModified` | `cveMetadata.datePublished`, `dateUpdated` | `/v2/vuln/{identifier}` |
+| JSON-LD `description` | `descriptions` | `/v2/vuln/{identifier}/advisories` |
+| CVSS vector in the body, when present | `metrics` | `/v2/vuln/{identifier}` |
+| Page URL | `references` | `/v2/vuln/{identifier}/advisories` |
+
+## Processing conditions and source shortcomings
+
+- Each page is hashed over its stable fields (slug, title, description, dates, CVE list); an unchanged page is skipped after download.
+- The product family is inferred from the title for vendor and product labels. No affected-version rows are written.
+- A CVSS metric is written only when a vector appears in the page; most posts state only a severity word.
+- Every extra CVE mentioned in the body is offered as an alias, but CVE-to-CVE aliases from one page are suppressed; the `akamai-<slug>` alias is kept and appears as its own placeholder id.
+- When `AI_GATEWAY_URL` and `CF_AIG_TOKEN` are set, stored records are passed to AI enrichment (CWE, ATT&CK and affected versions; see the AI notes for the platform). Without them the step is skipped.
+- Opinion: discovery is bounded. The built-in list holds two pages and newly found pages are not remembered between runs, so an advisory not linked from those pages is never collected. Expect partial coverage of Akamai's advisories.
+- Opinion: if Akamai changes its bot rules, every fetch fails with 403 and the run records nothing new.
+
+## API endpoints
+
+- `/v2/vuln/{identifier}`, `/v2/info/{identifier}`: per-source record `akamai`.
+- `/v2/vuln/{identifier}/advisories`: description and the advisory link.
+- `/v2/vuln/{identifier}/cwe-guidance`, `/v2/vuln/{identifier}/attack-techniques`: AI-inferred data, when AI is configured.
+
+**Raw endpoint:** none: fetched pages are archived to the object store but not served by the API.
+
+## Scheduling
+
+Recommended: `0 5 * * 0` (Sunday 05:00 UTC), the published schedule. Akamai publishes a handful of advisories a year, and each run re-fetches every known page at six-second spacing, so more frequent runs add load on Akamai's edge for no gain.
+
+To change it in a fork of onprem-k3s, edit the schedule where your fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler. Runs never overlap.
+
+## Hardware
+
+The published CPU and memory are more than enough. No scratch disk beyond writable `/tmp`. Network volume is a few megabytes per run. Database growth is a handful of records a year.
+
+## Depends on and feeds
+
+No prerequisites. Records merge at query time with the same CVE from [MITRE CVE](/onprem/processors/mitre-cve-json-processor/) and [NVD](/onprem/processors/nist-nvd-recent-json-processor/).
+
+## Use cases
+
+- Read Akamai's own advisory text and link for a CVE in Akamai or Linode products with `vulnesis vdb vuln` or `vulnesis vdb advisories`, the CLI pointed at your vdb-api through `VULNESIS_API_URL`.
+- With AI configured, get CWE guidance and ATT&CK mappings for these CVEs through `vulnesis vdb cwe guidance` and `vulnesis vdb attack-techniques`.

@@ -1,0 +1,92 @@
+---
+title: "OCaml security advisories (OSEC)"
+nav: "OCaml OSEC"
+description: "Imports OSEC advisories for opam packages, with version constraints, CVE and GHSA aliases, CVSS vectors and fix commits."
+order: 209
+group: "Ecosystem advisory databases"
+sources: ["processors.json@20b53560", "https://github.com/ocaml/security-advisories"]
+checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
+updated: "16 Dec 2026"
+recommendedSchedule: "0 3 * * MON"
+rawEndpoint: "none"
+---
+This processor imports the OCaml community's `OSEC-*` advisories, the only advisory source for opam packages, so OCaml dependencies get vulnerability matches in your VDB.
+
+## At a glance
+
+<!-- processors-json:generated -->
+| | |
+|---|---|
+| Task | `ocaml-git-processor` |
+| Image | `go-processors:ocaml-git-processor-<commit>` from your registry |
+| Acquisition | git |
+| Published schedule | `0 3 * * MON` UTC, weekly on Monday at 03:00 |
+| CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
+| Run time | about 45 min expected; stopped after 180 min |
+| Required credentials | none |
+| Optional credentials | none |
+| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Runs as | uid 65532, non-root |
+
+Current at vdb-manager `20b535608311`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+<!-- /processors-json:generated -->
+
+## Source
+
+The OCaml security team publishes advisories in the `ocaml/security-advisories` git repository as Markdown files carrying a block in their own key-value format (`id`, `published`, `modified`, `aliases`, `severity`, `affected`, `events`, `references`, `cwe`). It is not OSV. The catalogue holds tens of advisories and grows by a few a year.
+
+Each run makes a shallow clone into `/data` from `github.com`, the only outbound host.
+
+## Licence and passthrough
+
+The Vulnesis licensing appendix lists the OCaml advisory database under Creative Commons Attribution; check the repository's licence file before redistributing. Advisory text, constraints and references are served as published, tagged with source `ocaml`. Vulnesis-derived: a CVSS v4.0 vector inferred from the description text. If you redistribute API output, attribute the OCaml security team.
+
+## Data mapping
+
+| Upstream field | API field | Route |
+|---|---|---|
+| `id`, or first CVE in `aliases` | `cveMetadata.cveId` | `/v2/vuln/{identifier}` |
+| `aliases` (CVE, GHSA) | `aliases` | `/v2/vuln/{identifier}`, `/v2/search/vulns` |
+| `published`, `modified` | `cveMetadata.datePublished`, `dateUpdated` | `/v2/vuln/{identifier}`, `/v2/vuln/{identifier}/timeline` |
+| Markdown H1 and body | `title`, `descriptions` | `/v2/vuln/{identifier}` |
+| `severity` | `metrics` | `/v2/vuln/{identifier}` |
+| `cwe` | `problemTypes` | `/v2/vuln/{identifier}/cwe-guidance` |
+| `affected` package and constraints | `packageName`, `versions` (`version`, `lessThan`, `lessThanOrEqual`) | `/v2/vuln/{identifier}/affected`, `/v2/vuln/{identifier}/fixes/registry` |
+| `events` (fix commits), `references` | `references` | `/v2/vuln/{identifier}` |
+| Fenced code blocks | exploit entries | `/v2/vuln/{identifier}/exploits` |
+
+## Processing conditions and source shortcomings
+
+- The record is keyed on the first CVE alias when there is one, otherwise on the `OSEC-` id, which stays an alias.
+- Each group of AND-ed constraints becomes one range: `>=` and `>` both set the lower bound, `<` sets `lessThan`, `<=` sets `lessThanOrEqual`, `=` pins one version. `!=` is dropped. A range with no lower bound starts at `0`.
+- `events` commit hashes become commit references, not ranges.
+- Any fenced code block tagged with a programming language creates an exploit entry: "the advisory contains code", not a verified exploit.
+- No AI enrichment runs in this processor.
+- The repository head is recorded as done even when a run stops at its time limit or some files fail, so those files are retried only after the next upstream commit. With this volume a run rarely comes near the limit.
+- Shortcoming: `>` is stored as inclusive, so the boundary version itself is wrongly shown as affected; `!=` exclusions are lost. Opam versions are labelled `semver` although opam ordering differs.
+- Shortcoming: an advisory whose block cannot be parsed is skipped with a log line and no record.
+
+## API endpoints
+
+- `/v2/vuln/{identifier}`: one record per source, this one with `x_dataSource` `ocaml` in the Vulnesis ADP container.
+- `/v2/vuln/{identifier}/affected`, `/fixes/registry` (opam packages), `/timeline`, `/exploits` (only where the advisory has a CVE alias).
+- `/v2/identifiers` with prefix `OSEC-`.
+
+**Raw endpoint:** none: upstream files are archived to the object store but not served by the API.
+
+## Scheduling
+
+Recommended `0 3 * * MON`, the published schedule: the source changes a few times a year, so weekly is enough. Daily is cheap if you want it, because an unchanged repository head exits early. To change it, edit it where your fork of onprem-k3s renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or set it in your own scheduler. Runs never overlap. When the head has changed, files whose content is unchanged are skipped.
+
+## Hardware
+
+CPU fits. Memory: at start-up the processor loads every CVE id in your database (all sources) to link exploits, so memory grows with the VDB, not with this source; on a populated install raise memory to 1 GiB. Scratch in `/data` is a few MB, network is one shallow clone, and database growth is tens of records.
+
+## Depends on and feeds
+
+- Nothing must run first. For exploit links to attach, records from [MITRE CVE](/onprem/processors/mitre-cve-json-processor/) or [NVD](/onprem/processors/nist-nvd-recent-json-processor/) should already exist.
+
+## Use cases
+
+- Match opam dependencies in `vulnesis scan` SCA enrichment, with `VULNESIS_API_URL` pointing at your vdb-api.
+- Look up an `OSEC-` id or its CVE with `vulnesis vdb vuln`, and the fixed version with `vulnesis vdb fixes`.

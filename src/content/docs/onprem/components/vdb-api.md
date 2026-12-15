@@ -1,0 +1,69 @@
+---
+title: "VDB API"
+description: "The vdb-api image: its environment, health checks, resources, organization keys, and which processors each group of routes needs."
+order: 3
+sources: ["onprem-k3s/deploy/vdb-api/vdb-api.yaml", "onprem-k3s/scripts/org", "onprem-k3s/docs/operator-manual.md", "vdb-api GET /v2/spec"]
+checked: ["onprem-k3s@b85ba2a7", "vdb-api@9551ff24"]
+updated: "16 Dec 2026"
+---
+The VDB API serves the database over HTTPS with the same routes, parameters and plan gates as the hosted API at `api-vdb.vulnes.is`. The [endpoint reference](/vdb-api/reference/endpoints/) applies to your install; your own `GET /v2/spec` is the authoritative list for the version you run.
+
+## Image
+
+`vdb-api:<tag>` from your registry. Tags are vdb-api commits, and `main` follows releases. Pin a commit for repeatable deployments. It listens on port 3000 over plain HTTP: terminate TLS in front of it.
+
+| Check | Path | Meaning |
+|---|---|---|
+| Liveness | `GET /health` | the process is up |
+| Readiness | `GET /ready` | 503 `{"status":"warming"}` until its caches are warm, then 200. Route traffic only when ready |
+
+It runs as uid 65532 with a read-only root filesystem and needs a writable `/tmp`. The reference requests 0.5 CPU and 1 GiB and limits memory to 3 GiB per replica; `API_REPLICAS` sets the count, and rolling updates add a replica before removing one.
+
+## Environment
+
+| Variable | Value on a self-hosted install |
+|---|---|
+| `DATABASE_URL_WRITE`, `DATABASE_URL_READ`, `SAAS_DATABASE_URL` | Postgres connection strings (see [PostgreSQL](/onprem/components/postgresql/)) |
+| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION`, `ARTIFACTS_BUCKET`, checksum settings | the object store (see [Object store](/onprem/components/object-store/)) |
+| `AUTH_BACKEND` | `local`: the API checks organization keys itself |
+| `AUTH_LOCAL_KEY` | 32 random bytes, hex. Seals every organization secret. Back it up: a new one invalidates every key |
+| `JWT_SECRET` | 32 random bytes, hex. Signs the 15-minute session tokens from `/v2/auth/token` |
+| `SNAPSHOT_BASE_URL` | `https://<your API hostname>`, so links the API writes point at your install |
+| `AI_FIREWALL_BASE_URL` | set and empty: no hosted AI Firewall gateway is advertised |
+| `SSL_CERT_FILE` | `/etc/ssl/certs/ca-certificates.crt`, the system bundle, for outbound TLS |
+| `PORT`, `LOG_LEVEL` | `3000`, `info` |
+
+Leave the hosted-only settings unset; each falls back on its own: KMS signing and bring-your-own-key KMS, AppConfig feature flags, the GitHub token secret, and the upload bucket and queue (uploads stay off). The API makes no AI calls and has no AI settings.
+
+## Organizations and keys
+
+Keys are issued on your install and never involve Vulnesis. In onprem-k3s:
+
+- `just org-add NAME [plan]` creates an organization (plan `enterprise` unless given: `community`, `pro`, `business` or `enterprise`).
+- `just org-key create ORG_UUID` prints the secret and API key once; `rotate` replaces it (the old one stops within a minute); `revoke` removes it; `just org-list` lists organizations and plans.
+
+Clients send `Authorization: ApiKey ORG_UUID:API_KEY`, or sign with SigV4 using the organization UUID as the access key. Authentik tokens are not accepted. The plan decides gated fields and routes exactly as on the hosted API.
+
+## Which routes need which processors
+
+A route answers from whatever the enabled processors have written; with a source off, its records are simply absent.
+
+| Routes | Needs |
+|---|---|
+| `/v2/vuln/{identifier}`, `/info`, `/search/vulns`, `/identifiers`, `/timeline` | [Vulnerability records](/onprem/reference/processor-catalogue/#vulnerability-records), plus any advisory source |
+| `/affected`, `/fixes/registry`, `/{package}/versions`, `/packages/*`, `/scan/*`, `/v2/cli.sca` | [Ecosystem advisory databases](/onprem/reference/processor-catalogue/#ecosystem-advisory-databases) and [package registries](/onprem/reference/processor-catalogue/#package-registries) |
+| `/fixes/distributions` | [Linux distributions](/onprem/reference/processor-catalogue/#linux-distributions) |
+| `/advisories`, vendor `/archives` | [Vendor](/onprem/reference/processor-catalogue/#vendor-security-advisories) and [government](/onprem/reference/processor-catalogue/#government-and-cert-advisories) advisories |
+| `/kev`, `/vulnetix-kev`, `/iocs`, `/sightings`, `/malware/*`, `/threat-actors` | [Known exploited and threat activity](/onprem/reference/processor-catalogue/#known-exploited-and-threat-activity) |
+| `/exploits*`, `/snort-rules`, `/yara-rules`, `/nuclei`, `/virtual-patches`, `/countermeasures` | [Exploits and detection content](/onprem/reference/processor-catalogue/#exploits-and-detection-content) (defences also need [AI](/onprem/components/ai/)) |
+| `/triage`, EPSS and CESS fields, `/eol/*`, `/scorecard` | [Scoring, lifecycle and enrichment](/onprem/reference/processor-catalogue/#scoring-lifecycle-and-enrichment) |
+| `/summary`, trends, `/malware-campaigns`, every vendor `/archives` list, `/msrc/patch-tuesdays` | [summary-processor](/onprem/processors/summary-processor/): these answer 503 until it has run once, so run it by hand after a fresh install or restore |
+| `/raw/*` | defined for MITRE CVE, GHSA, OSV and EUVD, but empty in the current release (see [Object store](/onprem/components/object-store/#raw-routes)) |
+
+Each processor page lists its exact routes. Four derived processors (cve-dashboard-facts, org-stats, insights-org-graph, surface-liveness) write data that only the hosted Resolve Platform reads; no route of the VDB API serves it, so leave them off unless you query the database yourself.
+
+Some vendor archive routes (`/msrc`, `/redhat`, `/broadcom` monthly archives) and `/v2/info` build file links on the hosted `vulnes.is` domain rather than your object store; treat those links as pointers to the public copies.
+
+## Pointing the CLI at it
+
+Set `VULNESIS_API_URL` to `https://<your API hostname>` and authenticate the CLI with one of your organization keys. `vulnesis scan`, the SCA enrichment, quality gates and every `vulnesis vdb` command then use your install.
