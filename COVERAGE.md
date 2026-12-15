@@ -128,7 +128,7 @@ Scanned 3644 atoms from vdb-site@857108d, website@bdba7fa, belai@ea3372a, saas@1
 | Calling Strix | strix | `strix/calling-strix` | verified | 24 |
 | Voice tools | strix | `strix/voice-tools` | verified | 36 |
 | Call history, memory and review | strix | `strix/call-history` | verified | 15 |
-| Strix buttons in the console | strix | `strix/strix-buttons` | verified | 2 |
+| Strix buttons in the Resolve Platform | strix | `strix/strix-buttons` | verified | 2 |
 | Stopping work: the five stops | strix | `strix/stopping-work` | verified | 0 |
 | Install, update and sign in | belai | `belai/install-and-sign-in` | verified | 13 |
 | Top-level flags | belai | `belai/cli-reference` | verified | 66 |

@@ -10,7 +10,7 @@ updated: 04 Nov 2026
 
 Cloud security is for teams that run workloads in AWS and need findings that name the affected resource, not only the vulnerable package. It answers which ARN in which account is exposed to which CVE or fails which control, and checks Wiz claims from inside the account. Use it for the state of your resources. Use the [SIEM](/siem/) to collect, search and alert on the logs those resources produce.
 
-Cloud security connects your AWS accounts to Vulnetix. A small function, the **probe** (`vulnetix-security-reporter`), runs inside each account, enumerates its resources, and reports findings that name a resource ARN and the CVE or control it fails. The probe is the only thing that reads your account's data. Vulnesis assumes a role in the account to deploy and maintain it, and to start a sweep.
+Cloud security connects your AWS accounts to Vulnesis. A small function, the **probe** (`vulnesis-security-reporter`), runs inside each account, enumerates its resources, and reports findings that name a resource ARN and the CVE or control it fails. The probe is the only thing that reads your account's data. Vulnesis assumes a role in the account to deploy and maintain it, and to start a sweep.
 
 ## What you get
 
@@ -27,7 +27,7 @@ Every cloud finding is an ordinary finding (category `cloud`), so triage, suppre
 ## How it fits together
 
 1. You connect an account from **Integrations > AWS** in the Resolve Platform, with IAM Identity Center or, for accounts without it, an IAM user access key. See [Connect with IAM Identity Center](/cloud-security/aws/connect-identity-center/).
-2. Vulnesis deploys two CloudFormation stacks into the account: `vulnetix-security-bootstrap` (a CloudTrail bucket and the cross-account role) and `vulnetix-security-pipeline` (a multi-region trail, an EventBridge rule, an SQS queue, a secret and the probe). See [What Vulnesis deploys](/cloud-security/aws/what-gets-deployed/).
+2. Vulnesis deploys two CloudFormation stacks into the account: `vulnesis-security-bootstrap` (a CloudTrail bucket and the cross-account role) and `vulnesis-security-pipeline` (a multi-region trail, an EventBridge rule, an SQS queue, a secret and the probe). See [What Vulnesis deploys](/cloud-security/aws/what-gets-deployed/).
 3. Vulnesis invokes the probe on a schedule: daily, staggered across a 4-hour window. The probe reads the account, looks up CRIT criteria from the VDB API and posts its findings back.
 4. Each extra source you turn on attaches one named, read-only inline policy to the probe's role on the next stack deploy. See [Cloud-native sources](/cloud-security/sources/native-sources/).
 
