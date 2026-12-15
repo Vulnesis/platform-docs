@@ -4,7 +4,7 @@ nav: Overview
 description: The vulnesis/resolve provider for Terraform and OpenTofu, covering install, authentication, one resource per kind, import by name, write-only secrets and state.
 order: 1
 sources: ["terraform-provider-resolve/README.md", "terraform-provider-resolve/docs/index.md", "terraform-provider-resolve/examples/provider/provider.tf", "terraform-provider-resolve/templates/resources.md.tmpl", "terraform-provider-resolve/cmd/genresources/served.go", "vdb-site/api/internal/orgroles/orgroles.go"]
-checked: ["terraform-provider-resolve@v0.1.1", "vdb-site@fcbbdd3"]
+checked: ["terraform-provider-resolve@v0.1.2", "vdb-site@fcbbdd3"]
 updated: 15 Dec 2026
 ---
 
@@ -54,7 +54,7 @@ With OpenTofu, `source = "vulnesis/resolve"` resolves to `registry.opentofu.org/
 It is the same binary for both tools, but Terraform resolves `vulnesis/resolve` to `registry.terraform.io`, which does not list it yet, so `terraform init` fails with "provider not found". Until it does, put the release zip in Terraform's local plugin directory, which `terraform init` checks before the registry:
 
 ```bash
-v=0.1.1; os_arch=linux_amd64   # darwin_arm64, windows_amd64, ...
+v=0.1.2; os_arch=linux_amd64   # darwin_arm64, windows_amd64, ...
 d="$HOME/.terraform.d/plugins/registry.terraform.io/vulnesis/resolve"
 mkdir -p "$d"
 curl -fsSLo "$d/terraform-provider-resolve_${v}_${os_arch}.zip" \
@@ -247,6 +247,7 @@ A release is a `vX.Y.Z` tag on the repository. Its workflow publishes a GitHub r
 
 | Release | Change |
 |---|---|
+| v0.1.2 | The credential diagnostics name Vulnesis: "No Vulnesis credentials" and "Two Vulnesis credentials". |
 | v0.1.1 | Dependency updates for security fixes (`x/crypto`, `x/net`, gRPC, go-git, OpenTelemetry). No change to resources. |
 | v0.1.0 | Reads only `VULNESIS_*` environment variables; the `VULNETIX_*` names are no longer read. config-schemas v1.21.1. |
 | v0.0.1 | The first release as `vulnesis/resolve`. Resources and data sources are `vulnesis_*`; a `moved` block from each `vulnetix_*` type keeps its state (see [Upgrading from vulnetix/resolve](#upgrading-from-vulnetixresolve)). With no `brand` the endpoint is `https://www.vulnes.is/api/site/v1`. config-schemas v1.21.0, including `vulnesis_guardian_subscription`. |
