@@ -2,7 +2,7 @@
 title: "Break-glass access with WireGuard"
 nav: "Break-glass access"
 description: "Reach the host from off-site over WireGuard: host and peer settings, IPv4 port forwarding and IPv6 firewall rules on your router, checks and recovery."
-order: 5
+order: 6
 sources: ["onprem-k3s/nix/modules/wireguard.nix", "onprem-k3s/docs/operator-manual.md"]
 checked: ["onprem-k3s@5077a5a"]
 updated: "17 Dec 2026"
@@ -131,4 +131,5 @@ Test the local console path before you rely on the install, and keep its credent
 
 - [Management plane](/onprem/networking/management-plane/): SSH and the dashboards the tunnel carries.
 - [DNS](/onprem/networking/dns/#management): naming the endpoint.
+- [DNS records with Terraform](/onprem/networking/dns-terraform/): managing a zone's records from your workstation.
 - [Customisation](/onprem/administer/customisation/#remote-access): the settings in one table.

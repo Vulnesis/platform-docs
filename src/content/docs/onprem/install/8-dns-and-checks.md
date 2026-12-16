@@ -18,7 +18,7 @@ This step makes the install reachable by name, gives the processors their source
 ## DNS
 
 1. Run `just dns`. It prints the records your settings need and changes nothing.
-2. Create them at your DNS provider as DNS-only records, not proxied.
+2. Create them at your DNS provider as DNS-only records, not proxied. On Cloudflare, the [sample Terraform configuration](/onprem/networking/dns-terraform/) creates them.
 3. Run `just dns --check`. It reports `OK`, `MISSING` or `WRONG` for each record.
 
 | Record | Name | Value |
@@ -31,7 +31,7 @@ This step makes the install reachable by name, gives the processors their source
 
 ## Certificates
 
-With `acme`, cert-manager requests the certificates once the records resolve and renews them itself. Run `just up api` to request them now. With `selfsigned` or `none`, no DNS or internet access is needed.
+With `acme`, cert-manager requests the certificates once the records resolve and renews them itself. [Let's Encrypt validation](/onprem/networking/dns-terraform/#lets-encrypt-validation) lists what it needs. Run `just up api` to request them now. With `selfsigned` or `none`, no DNS or internet access is needed.
 
 ## Third-party credentials
 

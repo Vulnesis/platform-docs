@@ -51,7 +51,7 @@ The [VDB API endpoint reference](/vdb-api/reference/endpoints/) lists every rout
 5. [Provision the cluster](/onprem/install/5-provision/) from the Nix flake.
 6. [Seed the data](/onprem/install/6-seed/) with a Vulnesis admin (optional, and only at this stage), or [backfill with the processors](/onprem/install/backfill/).
 7. [Create your organization and keys](/onprem/install/7-organisation/).
-8. [Set up DNS, add source credentials and run the checks](/onprem/install/8-dns-and-checks/).
+8. [Set up DNS, add source credentials and run the checks](/onprem/install/8-dns-and-checks/). A [Terraform sample](/onprem/networking/dns-terraform/) creates the records on Cloudflare.
 
 The [install overview](/onprem/install/overview/) shows who does each step and what it depends on. [Networking](/onprem/networking/overview/) covers ports, DNS and remote administration, and [Observability](/onprem/administer/observability/) covers monitoring.
 

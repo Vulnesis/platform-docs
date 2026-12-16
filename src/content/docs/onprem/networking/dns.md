@@ -33,7 +33,7 @@ The install answers only to names under your own domain. This page covers DNS at
 | AAAA | all three, with IPv6 on | the host's stable IPv6 address |
 | CAA (optional) | the domain | `0 issue "letsencrypt.org"`. Keep it if your zone already has CAA records |
 
-Create them as **DNS-only** records. A proxy or CDN in front breaks both Postgres and certificate validation, which must reach the host itself.
+Create them as **DNS-only** records. A proxy or CDN in front breaks both Postgres and certificate validation, which must reach the host itself. On Cloudflare, the [sample Terraform configuration](/onprem/networking/dns-terraform/) creates them.
 
 Behind NAT, the A records carry your router's public address, and the router forwards 80 and 443 to the host.
 
@@ -45,7 +45,7 @@ Behind NAT, the A records carry your router's public address, and the router for
 | `selfsigned` | internal names only | issued on the host; clients must trust it |
 | `none` | internal names only | none; put your own TLS proxy in front |
 
-With `acme`, one certificate covers the API name and one covers both database names. Postgres clients connect with full verification against the system trust store.
+With `acme`, one certificate covers the API name and one covers both database names. [DNS records with Terraform](/onprem/networking/dns-terraform/#lets-encrypt-validation) lists what validation needs. Postgres clients connect with full verification against the system trust store.
 
 ### Internal-only installs
 
@@ -80,5 +80,6 @@ Keep the dynamic-DNS name for the WireGuard endpoint in a different zone, or wit
 
 ## Related
 
+- [DNS records with Terraform](/onprem/networking/dns-terraform/): a sample configuration that creates the records on Cloudflare.
 - [Install step 8](/onprem/install/8-dns-and-checks/): DNS in the install order.
 - [Runtime traffic](/onprem/networking/runtime-traffic/): who may connect once the names resolve.

@@ -2,7 +2,7 @@
 title: "Runtime traffic"
 nav: "Runtime traffic"
 description: "What reaches the install and what it reaches while it runs: API and Postgres access ranges, TLS, and the outbound hosts for an egress allow-list."
-order: 3
+order: 4
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/nix/modules/host.nix", "onprem-k3s/versions.env"]
 checked: ["onprem-k3s@a194b46"]
 updated: "17 Dec 2026"
@@ -17,7 +17,7 @@ At runtime, clients connect inbound to the API and optionally to Postgres, and t
 | Postgres primary and read-only pool | 5432 | nobody, until you list ranges | `onprem.db.allow` / `DB_ALLOW` |
 
 - Ranges are CIDRs of either address family. With IPv6 on, include an IPv6 range unless the value is `any`.
-- `acme` certificates need `httpAllow` set to `any`, because the certificate authority validates over port 80 from the internet.
+- `acme` certificates need `httpAllow` set to `any`, because the certificate authority validates over port 80 from the internet. [Let's Encrypt validation](/onprem/networking/dns-terraform/#lets-encrypt-validation) lists the DNS records it validates through.
 - TLS ends at the gateway on the host, which routes by the name the client asks for. Postgres clients need a client library that sends the server name, which PostgreSQL 14 and later do.
 - The ranges are enforced at the gateway's load balancer.
 

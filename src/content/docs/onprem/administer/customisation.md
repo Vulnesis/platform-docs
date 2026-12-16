@@ -61,7 +61,7 @@ WireGuard, Tailscale, Netdata, Headlamp and the `onprem.stack` options exist on 
 | `onprem.db.readHostname` | `DB_RO_HOSTNAME` | `db-ro.<domain>` | the read-only pool's name |
 | `onprem.db.allow` | `DB_ALLOW` | empty (closed) | who may reach port 5432 |
 
-See [DNS](/onprem/networking/dns/) and [Runtime traffic](/onprem/networking/runtime-traffic/).
+See [DNS](/onprem/networking/dns/), [DNS records with Terraform](/onprem/networking/dns-terraform/) and [Runtime traffic](/onprem/networking/runtime-traffic/).
 
 ## Database
 

@@ -20,7 +20,7 @@ The install is eight steps, run in order from a workstation against one host. Ea
 | [5. Provision the cluster](/onprem/install/5-provision/) | you | steps 2, 3 and 4 |
 | [6. Seed the data](/onprem/install/6-seed/) (optional) | a Vulnesis admin, with you | step 5, and no organization created yet |
 | [7. Create your organization and keys](/onprem/install/7-organisation/) | you | step 6 finished or skipped |
-| [8. DNS, credentials and checks](/onprem/install/8-dns-and-checks/) | you | control of your DNS zone |
+| [8. DNS, credentials and checks](/onprem/install/8-dns-and-checks/) | you | control of your DNS zone, optionally with the [Terraform sample](/onprem/networking/dns-terraform/) |
 
 Step 6 is the only step that cannot be done later. It replaces the database contents and takes up to 5 hours on NVMe, 35 hours on SSD and 80 hours on spinning disks. The alternative is to [backfill with the processors](/onprem/install/backfill/).
 

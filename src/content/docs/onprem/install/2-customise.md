@@ -24,7 +24,7 @@ Everything specific to your site goes in one host file. The shared files stay as
 | Host name | `onprem.hostName` | lowercase letters, digits and `-`. Fixed once data exists |
 | Domain | `onprem.domain` | your own. The API and database names default to `api.`, `db.` and `db-ro.` under it |
 | Operator login | `onprem.operator.user`, `onprem.operator.keys` | the SSH public keys are the only way in: password and root logins are off |
-| Certificate | `onprem.api.tls`, `onprem.api.acmeEmail` | `acme` (Let's Encrypt), `selfsigned` or `none` |
+| Certificate | `onprem.api.tls`, `onprem.api.acmeEmail` | `acme` (Let's Encrypt, which validates through your [DNS records](/onprem/networking/dns-terraform/#lets-encrypt-validation)), `selfsigned` or `none` |
 | Who reaches the API | `onprem.api.httpAllow` | `any`, or address ranges. `acme` needs `any` |
 | Data disk | `fileSystems."/srv/onprem"`, `onprem.dataDir` | the device path is filled in at [step 4](/onprem/install/4-host/), once the host exists |
 

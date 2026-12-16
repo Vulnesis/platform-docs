@@ -17,7 +17,7 @@ Traffic to and from the host falls into three planes. Keeping them separate mean
 | [Management](/onprem/networking/management-plane/) | administrators run commands and open dashboards | your workstation, over SSH | SSH open, keys only |
 | [Break glass](/onprem/networking/break-glass/) | reach the host from off-site, or when the normal path is down | your workstation, over WireGuard, or the machine's console | off until enabled |
 
-[DNS](/onprem/networking/dns/) serves the runtime plane. The management and break-glass planes work without it.
+[DNS](/onprem/networking/dns/) serves the runtime plane. A [Terraform sample](/onprem/networking/dns-terraform/) creates its records on Cloudflare. The management and break-glass planes work without it.
 
 ## Ports
 
