@@ -34,6 +34,7 @@ Creative Commons Attribution licences. Redistribution permitted with attribution
 - [circl](/vdb-api/sources/vulnerability-intelligence/) (CC-BY 4.0)
 - [CERT-UA](/vdb-api/sources/government-cyber-defence/) (CC-BY 4.0)
 - [CERT-EU](/vdb-api/sources/government-cyber-defence/) (CC-BY 4.0)
+- [AusCERT](/vdb-api/sources/government-cyber-defence/) (CC-BY)
 - [ENISA CSIRT](/vdb-api/sources/government-cyber-defence/) (CC-BY 4.0)
 - [ACSC Alert](/vdb-api/sources/government-cyber-defence/) (CC-BY 4.0, © Commonwealth of Australia)
 - [deps.dev Packages](/vdb-api/sources/ecosystem-patch-intelligence/) (CC-BY 4.0)
@@ -202,7 +203,6 @@ Sources published via RSS feeds or public web pages without explicit redistribut
 - [CERT-TW](/vdb-api/sources/government-cyber-defence/)
 - [Android Security Bulletins](/vdb-api/sources/ecosystem-patch-intelligence/): Google/AOSP content licence; bulletin text terms not explicitly stated
 - [Linux Kernel CVE](/vdb-api/sources/ecosystem-patch-intelligence/): Linux CNA; no explicit data redistribution licence stated
-- [AusCERT](/vdb-api/sources/government-cyber-defence/): terms unconfirmed. The bulletin feed we read is public, but full bulletins on the AusCERT portal are for members, and AusCERT publishes no reuse licence that we could find (checked 16 Dec 2026). Treat redistribution as restricted until AusCERT confirms otherwise
 
 <p><em>OSV ecosystem package-level advisories (npm, Maven, NuGet, crates.io, Hex, Packagist, Pub, RubyGems, SwiftURL, R CRAN/Bioconductor, curl, git, GitHub Actions, and others) follow the terms of their upstream advisory database, typically GHSA (CC-BY 4.0) or Google OSV (Apache 2.0).</em></p>
 
