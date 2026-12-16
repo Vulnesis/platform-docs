@@ -61,7 +61,7 @@ No redistribution licence is stated for Akamai's blog, and the source is not lis
 - The product family is inferred from the title for vendor and product labels. No affected-version rows are written.
 - A CVSS metric is written only when a vector appears in the page; most posts state only a severity word.
 - Every extra CVE mentioned in the body is offered as an alias, but CVE-to-CVE aliases from one page are suppressed; the `akamai-<slug>` alias is kept and appears as its own placeholder id.
-- When `AI_GATEWAY_URL` and `CF_AIG_TOKEN` are set, stored records are passed to AI enrichment (CWE, ATT&CK and affected versions; see the AI notes for the platform). Without them the step is skipped.
+- When the LLM gateway is configured ([Bring your own AI](/onprem/components/ai/)), stored records are passed to AI enrichment (CWE, ATT&CK and affected versions; see the AI notes for the platform). Without it the step is skipped.
 - Opinion: discovery is bounded. The built-in list holds two pages and newly found pages are not remembered between runs, so an advisory not linked from those pages is never collected. Expect partial coverage of Akamai's advisories.
 - Opinion: if Akamai changes its bot rules, every fetch fails with 403 and the run records nothing new.
 

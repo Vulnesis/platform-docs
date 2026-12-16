@@ -62,7 +62,7 @@ The repository states no licence that Vulnesis has recorded. The [licensing appe
 - A `withdrawn` advisory is kept with `state` `REJECTED`. Its `datePublished` is replaced by the withdrawal date.
 - `Ubuntu`-type severity entries are dropped. Other vectors are kept once each.
 - The processor records which advisory files it has seen and skips unchanged ones. If the repository HEAD has not moved since the last good run, the run exits early. A run with any file error does not record the HEAD, so the next run retries.
-- When AI enrichment is on (`AI_GATEWAY_URL` and `CF_AIG_TOKEN` set, and the Cloudflare AI switch on in the database), stored records get CWE, ATT&CK, affected-routine and tree-sitter inference. Without AI those fields stay empty.
+- When the LLM gateway is configured ([Bring your own AI](/onprem/components/ai/)), stored records get CWE, ATT&CK, affected-routine and tree-sitter inference. Without AI those fields stay empty.
 - Shortcoming: the advisories describe image packages, not upstream projects. A CVE therefore shows a CleanStart-specific `affected` entry next to upstream ranges, and consumers must pick the one that matches what they run.
 - Shortcoming: the processor narrows its walk to files changed in the last three days of history. With a weekly schedule and full history, older changes can be missed until the per-file check catches them on a full scan.
 

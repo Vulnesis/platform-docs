@@ -61,7 +61,7 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists AlmaLinux under vend
 - Malicious-package records are skipped, and records with no id and no CVE alias are skipped.
 - A `withdrawn` advisory is kept with `state` `REJECTED`, and its `datePublished` becomes the withdrawal date.
 - The processor records which advisory files it has seen and skips unchanged ones. If the HEAD has not moved since the last good run, the run exits early. A run with errors leaves the marker alone so the next run retries.
-- When AI enrichment is on (`AI_GATEWAY_URL` and `CF_AIG_TOKEN` set, and the Cloudflare AI switch on), records get CWE, ATT&CK and tree-sitter inference. Without AI those fields stay empty.
+- When the LLM gateway is configured ([Bring your own AI](/onprem/components/ai/)), records get CWE, ATT&CK and tree-sitter inference. Without AI those fields stay empty.
 - Shortcoming: an advisory filed under its ALSA id does not show up in `/v2/vuln/{CVE}/fixes/distributions` for a CVE lookup, because that route reads rows keyed by the CVE. Query the ALSA id, or follow the CVE's `aliases`.
 - Shortcoming: the package ecosystem is per release (`AlmaLinux:8`, `AlmaLinux:9`), and versions are RPM `epoch:version-release` strings. Compare them as RPM versions, not semver.
 

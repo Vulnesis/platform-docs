@@ -59,7 +59,7 @@ The index and proxy are Google services under the Go module mirror's terms; modu
 - A run stops itself shortly before its expected duration and saves the cursor. On a busy index most runs end this way, so the install can lag the index head.
 - An advisory is written only on factual evidence (shell execution, decode-then-exec, `//go:generate` downloads, credential exfiltration, a known-bad indicator), a known-bad owner, or two independent corroborating signals. Weak signals are kept as context on the package version.
 - Dual-use code (an `exec` with no sign of malice) becomes a vulnerability candidate with a conservative CVSS vector, not a malware record, and names no threat actor.
-- With a SystemOne decision endpoint configured, a detection is dropped only on a near-certain "legitimate" answer; with it off, every detection is kept. `GO_MALWARE_GATE_MODEL` is only logged.
+- With a SystemOne decision endpoint configured, a detection is dropped only on a near-certain "legitimate" answer; with it off, every detection is kept. The gate asks the decision model, never a language model; `GO_MALWARE_GATE_MODEL` in the current manifest is only logged and is removed in the next one.
 - A version a reviewer has cleared is never re-flagged.
 - Shortcoming: Go has no registry publisher accounts, so attribution is limited to the claimed GitHub project and embedded emails.
 - Shortcoming: static matching over-fires on security tooling and installers; expect false positives without the decision endpoint.

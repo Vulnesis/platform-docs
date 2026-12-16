@@ -37,7 +37,7 @@ The input is your own database and object store: exploit records that have an ar
 
 Each exploit goes through three model stages: triage decides where the exploit can be caught (HTTP traffic, other network traffic, host behaviour, file content, or network then host), authoring writes one artefact per format that answer allows, and repair rewrites any artefact the format validator rejected, at most twice.
 
-Outbound hosts: the host of `AI_GATEWAY_URL` (your own OpenAI-compatible server or AI gateway) and, behind it, your model provider. The processor needs `S3_BUCKET_NAME` and refuses to start without it, because the PoC bodies live in the object store. With no gateway configured, or with the Cloudflare AI switch off in the database, it exits without work.
+Outbound hosts: the host of `AI_GATEWAY_URL` (your own OpenAI-compatible server or AI gateway) and, behind it, your model provider. The processor needs `S3_BUCKET_NAME` and refuses to start without it, because the PoC bodies live in the object store. With no gateway configured it exits without work. The AI switches in the database apply only to a Cloudflare or TypeSafe host from the next published manifest; see [Bring your own AI](/onprem/components/ai/).
 
 ## Licence and passthrough
 

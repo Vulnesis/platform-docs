@@ -92,7 +92,7 @@ Memory fits; the processor streams archives to disk. The CPU allowance runs four
 ## Depends on and feeds
 
 - No prerequisite. CVE records from [MITRE CVE](/onprem/processors/mitre-cve-json-processor/) and [GHSA](/onprem/processors/ghsa-git-processor/) join through the alias links.
-- AI passes need the LLM gateway settings (`AI_GATEWAY_URL`, `CF_AIG_TOKEN`); without them the records are stored and the AI fields stay empty.
+- AI passes need the LLM gateway ([Bring your own AI](/onprem/components/ai/)); without it the records are stored and the AI fields stay empty.
 
 ## Use cases
 

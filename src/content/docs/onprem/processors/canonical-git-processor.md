@@ -61,7 +61,7 @@ The repository is licensed CC BY-SA 4.0. Attribution to Canonical is required, a
 - Canonical's own priority label (severity type `Ubuntu`) is dropped. A CVSS vector is kept only when the notice has one, which is rare.
 - Files unchanged since the last run are skipped.
 - Withdrawn notices are stored with state `REJECTED`.
-- With the AI gateway configured (`AI_GATEWAY_URL`, `CF_AIG_TOKEN`), stored notices are sent for CWE, ATT&CK and affected-version inference.
+- With the LLM gateway configured ([Bring your own AI](/onprem/components/ai/)), stored notices are sent for CWE, ATT&CK and affected-version inference.
 - If any file fails, the repository position is not saved, so the next run walks the repository again.
 - Shortcoming: in a recent sample, about seven in ten notices listed no CVE in `upstream[]` at all, so many USN records have no machine-readable CVE link.
 - Shortcoming: versions are deb versions per release and only meaningful with the release in `vendor`; there is no single cross-release range.

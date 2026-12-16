@@ -63,7 +63,7 @@ The documents are published by Microsoft under its website terms of use and carr
 - When it has changed, every listed CSAF document is downloaded again and hashed; only changed documents are stored. The change times in `changes.csv` are not used to skip downloads.
 - A document is in a Patch Tuesday when its initial release date is the second Tuesday of a month (revisions do not move it).
 - VEX statuses override the CSAF statuses for the same products; VEX remediations are added.
-- With AI enrichment configured (`AI_GATEWAY_URL` and `CF_AIG_TOKEN`), each changed advisory gets CWE, ATT&CK, affected-function and tree-sitter inference. Without it these fields stay empty.
+- With the LLM gateway configured ([Bring your own AI](/onprem/components/ai/)), each changed advisory gets CWE, ATT&CK, affected-function and tree-sitter inference. Without it these fields stay empty.
 - CRIT records for Azure services are not produced on the published command; adding `--emit-crit=true` to the processor's arguments turns them on.
 - Shortcoming: CVE records reach MSRC content only through `x_aliases`, because the record is keyed on `msrc_CVE-...`. The API upper-cases the prefix of an id before looking it up, so a direct lookup of a `msrc_CVE-` id does not find it, and `msrcPatches` in `/v2/vuln/{identifier}/advisories` stays empty for a CVE. Use the `/v2/msrc/...` routes.
 - Shortcoming: `csafUrl`, `vexUrl` and `manifestUrl` in the MSRC routes point at Vulnesis's public archive on `vulnes.is`, not at your own object store.
