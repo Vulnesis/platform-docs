@@ -4,7 +4,7 @@ nav: "Overview"
 description: "The three network planes of a self-hosted install: runtime, management and break glass, with every port, direction and default state."
 order: 1
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/nix/modules/host.nix", "onprem-k3s/nix/modules/wireguard.nix"]
-checked: ["onprem-k3s@a194b46", "onprem-k3s@0c250bb"]
+checked: ["onprem-k3s@5077a5a"]
 updated: "17 Dec 2026"
 ---
 Traffic to and from the host falls into three planes. Keeping them separate means an outage in one does not lock you out of the others.

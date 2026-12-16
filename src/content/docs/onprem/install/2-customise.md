@@ -1,7 +1,7 @@
 ---
 title: "2. Customise for your site"
 nav: "2. Customise"
-description: "Create your host file, set the required values, choose the optional features, and record your changes in your own copy of the repository."
+description: "Create your host file, set the required values, choose the optional features, and record your changes in your own fork."
 order: 3
 sources: ["onprem-k3s/hosts/example.nix", "onprem-k3s/docs/operator-manual.md", "onprem-k3s/nix/modules/default.nix"]
 checked: ["onprem-k3s@a194b46"]
@@ -11,7 +11,7 @@ Everything specific to your site goes in one host file. The shared files stay as
 
 ## Before you start
 
-- Write access to your own copy of the repository ([step 1](/onprem/install/1-repository/)).
+- Write access to your own fork ([step 1](/onprem/install/1-repository/)).
 - Decided: the host's name, your DNS domain, who logs in, and how the API gets its certificate.
 
 ## Steps
@@ -41,8 +41,8 @@ Everything specific to your site goes in one host file. The shared files stay as
 | Which processors run, and when | `onprem.processors.disabled`, `onprem.processors.schedules` | [Processors](/onprem/components/processors/) |
 | Your own AI endpoints | `onprem.processors.ai.*` | [AI](/onprem/components/ai/) |
 
-5. Commit the host file to your copy. Host files are git-ignored, so add it with `git add -f hosts/vdb1.nix`. Credentials never go in this file; they go in the host's secrets file at [step 5](/onprem/install/5-provision/).
-6. Keep a short record in your copy of each customisation and why you made it.
+5. Commit the host file to your fork. Host files are git-ignored, so add it with `git add -f hosts/vdb1.nix`. Credentials never go in this file; they go in the host's secrets file at [step 5](/onprem/install/5-provision/).
+6. Keep a short record in your fork of each customisation and why you made it.
 
 [Customisation](/onprem/administer/customisation/) lists every setting, its default, and how to switch each optional feature on and off.
 
@@ -50,8 +50,8 @@ Everything specific to your site goes in one host file. The shared files stay as
 
 Put site values only in your host file. When you change a shared file, such as a recipe, a module or a manifest, decide which kind of change it is:
 
-- **Specific to your site**: keep it in your copy and record it, so you can carry it through each upstream merge.
-- **Useful to every install**: open a pull request to `Vulnesis/onprem-k3s`. Once merged upstream, your copy no longer carries the difference.
+- **Specific to your site**: keep it in your fork and record it, so you can carry it through each upstream merge.
+- **Useful to every install**: open a pull request to `Vulnesis/onprem-k3s`. Once merged upstream, your fork no longer carries the difference.
 
 ## Check
 

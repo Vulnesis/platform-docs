@@ -3,7 +3,7 @@ title: "Hardware"
 description: "Host, disk and memory requirements for the self-hosted data platform, and the processor load from the published schedules."
 order: 4
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/config/example.env", "onprem-k3s/deploy/vdb-api/vdb-api.yaml", "processors.json@de8b4e39"]
-checked: ["onprem-k3s@a194b46", "vdb-manager@de8b4e39"]
+checked: ["onprem-k3s@5077a5a", "vdb-manager@de8b4e39"]
 updated: "16 Dec 2026"
 ---
 ## Requirements
@@ -11,7 +11,7 @@ updated: "16 Dec 2026"
 | | Minimum | Recommended for all processors |
 |---|---|---|
 | CPU | x86_64, 8 cores | 16 cores |
-| Memory | 16 GB | 32 GB or more |
+| Memory | 24 GB | 32 GB |
 | OS disk | 250 GB (container images) | 250 GB SSD |
 | Postgres disk | 2 TB | 2 to 4 TB NVMe, its own disk |
 | Object store disk | 200 GB | 500 GB, on its own disk or the Postgres disk |
@@ -30,7 +30,7 @@ The images are x86_64 (linux/amd64).
 | All processors together | `PROCESSORS_CPU` (default 4) and `PROCESSORS_MEMORY` (default 12 GiB) | the same, as a quota |
 | Object store, k3s, Traefik, cert-manager | about 1 to 2 GiB | |
 
-The defaults add up to about 24 GiB of requests and 30 GiB of limits, so they fit a 32 GB host. The k3s reservations (`onprem.k3s.systemReserved` and `kubeReserved`, 3 GiB together) are part of that sum. On a 16 GB host, lower `PROCESSORS_MEMORY` and run a subset of processors: a task that needs more than the budget never starts, and the largest task needs 7 GiB. With more than 32 GB, raise Postgres to about 8 GB shared buffers and 20 GB effective cache, and the processor budget to 8 CPU and 16 GiB; the load figures below explain why.
+The defaults add up to about 24 GiB of requests and 30 GiB of limits, so they fit a 32 GB host. The k3s reservations (`onprem.k3s.systemReserved` and `kubeReserved`, 3 GiB together) are part of that sum. A 24 GB host meets the requests, which is the minimum. Below the full budget, a task that needs more than the memory left never starts, and the largest task needs 7 GiB. With more than 32 GB, raise Postgres to about 8 GB shared buffers and 20 GB effective cache, and the processor budget to 8 CPU and 16 GiB; the load figures below explain why.
 
 ## Processor load
 

@@ -44,8 +44,8 @@ The [VDB API endpoint reference](/vdb-api/reference/endpoints/) lists every rout
 
 ## How to install
 
-1. [Clone and review the repository](/onprem/install/1-repository/), after sending Vulnesis your GitHub handles.
-2. [Customise it for your site](/onprem/install/2-customise/) in your own copy.
+1. [Clone and review the repository](/onprem/install/1-repository/), after sending Vulnesis your GitHub handles to receive fork rights.
+2. [Customise it for your site](/onprem/install/2-customise/) in your own fork.
 3. [Get registry access](/onprem/install/3-registry/) from a Vulnesis admin.
 4. [Prepare the hardware and a NixOS host](/onprem/install/4-host/).
 5. [Provision the cluster](/onprem/install/5-provision/) from the Nix flake.

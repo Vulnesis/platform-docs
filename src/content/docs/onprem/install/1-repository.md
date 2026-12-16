@@ -1,13 +1,13 @@
 ---
 title: "1. Clone and review the repository"
 nav: "1. Repository"
-description: "Get access to the private onprem-k3s repository, make your own copy, install the workstation tools and review what it deploys."
+description: "Get fork rights to the private onprem-k3s repository, fork it, install the workstation tools and review what it deploys."
 order: 2
 sources: ["onprem-k3s/README.md", "onprem-k3s/docs/operator-manual.md"]
-checked: ["onprem-k3s@a194b46"]
+checked: ["onprem-k3s@5077a5a"]
 updated: "17 Dec 2026"
 ---
-onprem-k3s is the reference deployment. It holds the host configuration, the deployment recipes and the schema migrations. Your host's settings live in your own copy of it.
+onprem-k3s is the reference deployment. It holds the host configuration, the deployment recipes and the schema migrations. Your host's settings live in your own fork of it.
 
 ## Before you start
 
@@ -17,9 +17,9 @@ onprem-k3s is the reference deployment. It holds the host configuration, the dep
 
 ## Steps
 
-1. Send your Vulnesis admin the GitHub handle of each person who needs the repository. `Vulnesis/onprem-k3s` is private, and the admin grants each handle read access.
-2. Make your own private copy. Fork it, or create an empty private repository in your organization and push a clone to it.
-3. Clone your copy to the workstation. Keep `Vulnesis/onprem-k3s` as a second remote named `upstream`, so you can merge releases.
+1. Send your Vulnesis admin the GitHub handle of each person who needs the repository. `Vulnesis/onprem-k3s` is private, and the admin gives each handle the right to read and fork it.
+2. Fork it into your own organization. The fork is private and is your fork for everything that follows.
+3. Clone your fork to the workstation. Keep `Vulnesis/onprem-k3s` as a second remote named `upstream`, so you can merge releases.
 4. Read these files before changing anything:
 
 | File | What it tells you |
@@ -36,7 +36,7 @@ onprem-k3s is the reference deployment. It holds the host configuration, the dep
 
 ## Check
 
-- `git remote -v` shows your copy as `origin` and `Vulnesis/onprem-k3s` as `upstream`.
+- `git remote -v` shows your fork as `origin` and `Vulnesis/onprem-k3s` as `upstream`.
 - `just test` passes.
 
 ## Next

@@ -4,7 +4,7 @@ nav: "Customisation"
 description: "Every onprem-k3s setting a site can change, with its NixOS option, config variable and default, and how to switch each optional feature on or off."
 order: 2
 sources: ["onprem-k3s/nix/modules/default.nix", "onprem-k3s/config/example.env", "onprem-k3s/hosts/example.nix", "onprem-k3s/nix/modules/wireguard.nix"]
-checked: ["onprem-k3s@a194b46", "onprem-k3s@0c250bb"]
+checked: ["onprem-k3s@5077a5a"]
 updated: "17 Dec 2026"
 ---
 A site customises the reference deployment through one file: `hosts/<name>.nix` on NixOS, or `config/<name>.env` on other Linux. This page lists the settings a site changes. [Install step 2](/onprem/install/2-customise/) says which to set first.
@@ -165,4 +165,4 @@ See [Observability](/onprem/administer/observability/).
 
 ## Record what you change
 
-Keep site values in your host file and commit it to your own copy of the repository. A change to a shared file that would help every install belongs upstream as a pull request to `Vulnesis/onprem-k3s`. See [install step 2](/onprem/install/2-customise/#keep-site-changes-separate).
+Keep site values in your host file and commit it to your own fork. A change to a shared file that would help every install belongs upstream as a pull request to `Vulnesis/onprem-k3s`. See [install step 2](/onprem/install/2-customise/#keep-site-changes-separate).

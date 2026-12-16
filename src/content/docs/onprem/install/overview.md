@@ -4,7 +4,7 @@ nav: "Overview"
 description: "The eight steps from an empty machine to a checked install: who does each one, what it depends on, and what done means."
 order: 1
 sources: ["onprem-k3s/README.md", "onprem-k3s/docs/operator-manual.md", "onprem-k3s/docs/administrator-tools.md"]
-checked: ["onprem-k3s@a194b46"]
+checked: ["onprem-k3s@5077a5a"]
 updated: "17 Dec 2026"
 ---
 The install is eight steps, run in order from a workstation against one host. Each step page has the same parts: **Before you start**, **Steps**, **Check**, and **Next**.
@@ -13,8 +13,8 @@ The install is eight steps, run in order from a workstation against one host. Ea
 
 | Step | Who | Depends on |
 |---|---|---|
-| [1. Clone and review the repository](/onprem/install/1-repository/) | you; a Vulnesis admin grants access | your GitHub handles sent to Vulnesis |
-| [2. Customise for your site](/onprem/install/2-customise/) | you | write access to your own copy of the repository |
+| [1. Clone and review the repository](/onprem/install/1-repository/) | you; a Vulnesis admin grants fork rights | your GitHub handles sent to Vulnesis |
+| [2. Customise for your site](/onprem/install/2-customise/) | you | write access to your own fork |
 | [3. Get registry access](/onprem/install/3-registry/) | a Vulnesis admin provisions the key; you set it | the [Self-hosted licence](/onprem/get-started/access/) |
 | [4. Prepare the hardware and NixOS host](/onprem/install/4-host/) | you | a machine that meets [Hardware](/onprem/get-started/hardware/) |
 | [5. Provision the cluster](/onprem/install/5-provision/) | you | steps 2, 3 and 4 |
