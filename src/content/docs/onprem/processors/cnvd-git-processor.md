@@ -35,7 +35,7 @@ Current at vdb-manager `20b535608311`. The values change with each release: read
 
 CNVD is run by CNCERT/CC. It offers no public API, so the processor reads CIRCL's git mirror of the CNVD JSON dumps, [CNVD-Dump](https://helga.circl.lu/vulnerability-lookup/CNVD-Dump). The mirror holds several hundred dump files, each containing many records, and is a rolling window rather than the full CNVD history. Its update cadence is set by CIRCL and is not documented. Records are in Chinese.
 
-Each run makes a shallow clone of the mirror into its scratch `/data` directory. Outbound host: `helga.circl.lu`.
+The scratch volume is the work directory: the first run makes a shallow clone of the mirror and later runs pull. Outbound host: `helga.circl.lu`.
 
 ## Licence and passthrough
 
@@ -58,7 +58,7 @@ CNVD content is proprietary to its publisher and CNVD's terms prohibit bulk expo
 
 - The record is always keyed on the CNVD number; CVE ids from the `cves` block become aliases, never the primary id. Records with no `number` are skipped.
 - Each record is skipped when its content hash matches the stored copy, so unchanged records cost no writes.
-- The run stops at its soft deadline (about 10% before the expected duration) and still records the upstream commit as processed, so dump files it did not reach are not revisited until the mirror changes again.
+- A run that stops at its soft deadline (about 10% before the expected duration) keeps its position at the first dump file it did not reach and reports the run as truncated; the next run continues from there.
 - When a previous run exists, only files changed in the last three days are read. On a fresh shallow clone the processor cannot diff history: if the newest upstream commit is under three days old the run finds no files and exits without work; otherwise it reads every file and relies on the content hash.
 - No AI enrichment runs for this source.
 - Shortcoming: CNVD publishes a Chinese severity label (`serverity`: 低, 中, 高, 超危) and no CVSS vector. The label is not carried into `metrics`, so CNVD records have no severity in the API, and the description-derived Vulnesis score, which matches English keywords, rarely fires on Chinese text.
@@ -74,11 +74,11 @@ CNVD content is proprietary to its publisher and CNVD's terms prohibit bulk expo
 
 ## Scheduling
 
-Recommended `0 3 * * *` (UTC). Because a run only does work once the newest upstream commit is more than three days old, daily runs pick that window up sooner than the published weekly schedule. An unchanged mirror exits right after the clone, so the extra runs cost one clone each. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap: a run still going blocks the next.
+Recommended `0 3 * * *` (UTC). Because a run only does work once the newest upstream commit is more than three days old, daily runs pick that window up sooner than the published weekly schedule. An unchanged mirror exits right after the pull, so the extra runs cost one pull each. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap: a run still going blocks the next.
 
 ## Hardware
 
-The published CPU and memory fit; one dump file is held in memory at a time. Allow writable `/tmp` and `/data` with room for the clone, which is the main network transfer of each run. The first run loads every record in the mirror (tens of thousands) and may hit the soft deadline; give the first run a larger expected duration so it completes, since a truncated run is not resumed.
+The published CPU and memory fit; one dump file is held in memory at a time. Allow writable `/tmp` and the scratch volume with room for the working copy. The first run loads every record in the mirror (tens of thousands) and may hit the soft deadline; the next run continues from where it stopped.
 
 ## Depends on and feeds
 

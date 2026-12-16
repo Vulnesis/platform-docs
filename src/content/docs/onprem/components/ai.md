@@ -9,8 +9,6 @@ updated: "16 Dec 2026"
 ---
 AI is optional and off by default. Without it, every processor still imports its source; AI adds inferred fields on top (weaknesses, ATT&CK techniques, affected versions, detection content, cloud resource mappings) and guards one heuristic. Vulnesis-hosted AI is never used on a self-hosted install: you point the processors at a gateway you run. The VDB API makes no AI calls.
 
-This page describes the contract **from the next published manifest**. Images at the manifest the processor pages are pinned to behave differently in a few places, listed under [Current release](#current-release).
-
 The processors expect an OpenAI-compatible gateway, such as agentgateway, LiteLLM, vLLM or a provider's own API. The gateway holds the provider keys and routes by model id. One gateway can serve all three endpoints behind one credential.
 
 | Endpoint | Variable | Request | Used for |
@@ -58,13 +56,13 @@ SystemOne is a protocol for models that score yes/no statements and never genera
 
 `EMBED_URL` takes the OpenAI embeddings format: `model` and an `input` array in, `data[].embedding` out. Give the base URL (`/embeddings` is appended) or the full `/embeddings` URL, so it can equal `AI_GATEWAY_URL`. `EMBED_API_KEY` is its own credential, sent as Bearer; on the gateway's host with no key set, the gateway token is used. `EMBED_MODEL` defaults to `baai/bge-large-en-v1.5`. The vectors must have **1024 dimensions**: any other width stops the run with a permanent error.
 
-Only enrich-exploit-embed uses embeddings, and the API does not serve them. Their one consumer, the proof-of-concept sandbox, is SaaS-only, so on a self-hosted install embeddings cost calls and storage for no visible result: leave `EMBED_URL` empty unless that changes.
+Only enrich-exploit-embed uses embeddings, and the API does not serve them. Leave `EMBED_URL` empty unless you use the vectors yourself.
 
 ## Credentials
 
 All four AI credentials are optional: `AI_GATEWAY_TOKEN`, `SYSTEMONE_API_KEY`, `TYPESAFE_API_KEY` and `EMBED_API_KEY`. A credential is only ever sent to the host it belongs to; the gateway token goes only to the gateway's own host and port. `EMBED_API_KEY`, `SYSTEMONE_API_KEY` and `TYPESAFE_API_KEY` are needed only for an endpoint on another host than the gateway.
 
-In onprem-k3s all four go in the secrets file. If yours still has a `CF_AIG_TOKEN` line from an earlier release, rename it `AI_GATEWAY_TOKEN`; the token is supplied to the processors under both names, so the currently published images still find it.
+In onprem-k3s all four go in the secrets file.
 
 ## What each use adds
 
@@ -73,7 +71,7 @@ In onprem-k3s all four go in the secrets file. If yours still has a `CF_AIG_TOKE
 | Weakness and technique inference | NVD, VulnCheck NVD, OSV, GHSA, PyPI, OSS-Fuzz, OSS malware, several distributions and vendors, finding enrichment queue, GitHub PoC | CWE, ATT&CK techniques, detections and mitigations | `/cwe-guidance`, `/attack-techniques`, `/remediation-plan` | fields from the source only; the queue asks again once AI is on |
 | Affected versions, tree-sitter queries, PoC extraction, Snort rules | the same | affected ranges where the source has none, code detection queries, exploits, rules | `/affected-packages`, `/v1/vuln/{identifier}/tree-sitter`, `/exploits`, `/snort-rules` | absent |
 | Defence chain | aienrich-defence-processor | validated virtual patches and countermeasures from real exploits | `/virtual-patches`, `/countermeasures`, `/defences/counts` | none produced |
-| Cloud resource inference | crit-inference-processor | CRIT records for advisories rules could not map, labelled `<source>:ai` | `/crit/lookup` | queue waits; also waits while no CRIT model is set |
+| Cloud resource inference | crit-inference-processor | CRIT records for advisories rules could not map, labelled `<source>:ai` | `/crit/lookup` | queue waits |
 | Malware false-positive gate | the package registry processors, PR diff exploits | removes a heuristic malicious-package detection only when the decision model is near-certain it is safe | fewer false `/malware` reports | every detection is kept |
 | Exploit embeddings | enrich-exploit-embed | similar-exploit examples for PoC extraction | not served | none written |
 
@@ -95,18 +93,3 @@ Your organizations' scan data is not sent: the finding enrichment queue picks wh
 
 ai-models-processor keeps the AI Firewall model catalogue current by calling each provider's OpenAI-compatible `/v1/models` with `AI_MODELS_API_KEY_<PROVIDER>`. OpenRouter needs no key; OpenAI, Groq, Mistral, DeepSeek, xAI, Together and Fireworks are skipped without one. It runs no inference and ignores the switches.
 
-## Current release
-
-The processor pages are generated from a pinned [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json). Until that manifest carries the contract above, the images behave as follows:
-
-| Area | Current release |
-|---|---|
-| Gateway token | `CF_AIG_TOKEN` is required for any gateway and is sent as `cf-aig-authorization: Bearer`. Without it LLM enrichment stays off. |
-| Provider key | `AI_MODELS_API_KEY_<PROVIDER>`, chosen by the part of the model id before the first `/`, is sent as `Authorization: Bearer` to any gateway. |
-| Model ids | An id starting with `@` or without a `/` is sent with a `workers-ai/` prefix. |
-| Switches | LLM gateway requests follow the Cloudflare switch whatever the host. |
-| URLs | HTTPS only, with plain HTTP on loopback alone. |
-| Embeddings | `EMBED_URL` takes the Workers AI run format (a `text` array in, `result.data` out). `EMBED_API_KEY` is required and is filled from the `SYSTEMONE_API_KEY` credential. |
-| SystemOne and Jev | Each needs its own key; neither inherits the gateway token. |
-| CRIT inference | With no enabled model, crit-inference-processor reports an error for each candidate. onprem-k3s seeds one, so this arises only if you switch it off. |
-| `GO_MALWARE_GATE_MODEL` | Listed in the manifest for the registry processors, and used for nothing but a log line. It is removed in the next manifest. |

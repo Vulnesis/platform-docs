@@ -33,7 +33,7 @@ Current at vdb-manager `20b535608311`. The values change with each release: read
 
 ## Source
 
-Open-Xchange GmbH publishes CSAF 2.0 advisories (`OXAS-ADV-YYYY-NNNN`) with a plain-text `index.txt` listing each document's path. Each advisory covers one to six CVEs. Open-Xchange publishes a few advisory documents a year, usually tied to App Suite releases; the index holds under twenty documents today.
+Open-Xchange GmbH publishes CSAF 2.0 advisories (`OXAS-ADV-YYYY-NNNN`) with a plain-text `index.txt` listing each document's path. Each advisory covers one to six CVEs. Open-Xchange publishes a few advisory documents a year, usually tied to App Suite releases; the index holds under twenty documents.
 
 Outbound host: `documentation.open-xchange.com`. Nothing is cloned. Fetches run in a small pool of workers at about five requests a second.
 
@@ -74,7 +74,7 @@ The documents are Open-Xchange content. The Vulnesis [licensing appendix](/vdb-a
 
 ## Scheduling
 
-Recommended `0 3 * * SAT` (UTC), the published schedule; a few advisories a year need no more. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler and keep runs from overlapping. An unchanged index costs one small request, so daily runs would be cheap.
+Recommended `0 3 * * SAT` (UTC), the published schedule; a few advisories a year need no more. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler and keep runs from overlapping. An unchanged index costs one small request, so daily runs would be cheap.
 
 ## Hardware
 

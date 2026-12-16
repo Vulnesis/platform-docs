@@ -35,7 +35,7 @@ Current at vdb-manager `20b535608311`. The values change with each release: read
 
 CleanStart publishes advisories for its hardened container image catalogue as OSV JSON files in a public git repository on GitHub ([cleanstart-dev/cleanstart-security-advisories](https://github.com/cleanstart-dev/cleanstart-security-advisories)). Advisory ids vary in form (`CSAB-*` and others). New files land as CleanStart rebuilds images. The cadence is not documented upstream.
 
-The processor clones the repository at run time into `/data`, so it needs outbound HTTPS to `github.com`. The image ships with a copy of the repository under `/data`. On onprem-k3s, `/data` is an empty per-run volume that hides that copy, so every run makes a fresh shallow clone.
+The processor needs outbound HTTPS to `github.com`. The scratch volume is its work directory: the first run starts from the repository built into the image and then pulls, and later runs pull.
 
 ## Licence and passthrough
 
@@ -76,13 +76,13 @@ The repository states no licence that Vulnesis has recorded. The [licensing appe
 
 ## Scheduling
 
-Recommended: `0 3 * * *` (daily). The published schedule is weekly, which is longer than the three-day change window the walk relies on. A run with no upstream change exits after the clone, so running daily costs little.
+Recommended: `0 3 * * *` (daily). The published schedule is weekly, which is longer than the three-day change window the walk relies on. A run with no upstream change exits after the pull, so running daily costs little.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap: a run still in progress blocks the next.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap: a run still in progress blocks the next.
 
 ## Hardware
 
-The published CPU and memory fit. The memory limit is hard, and the Go heap is capped at 80% of it. Scratch disk is a small shallow clone in a writable `/data`, plus `/tmp`. Database growth is small: hundreds to low thousands of records. The first run stores everything. Later runs touch only changed files.
+The published CPU and memory fit. The memory limit is hard, and the Go heap is capped at 80% of it. Scratch disk is a small working copy on the scratch volume, plus `/tmp`. Database growth is small: hundreds to low thousands of records. The first run stores everything. Later runs touch only changed files.
 
 ## Depends on and feeds
 

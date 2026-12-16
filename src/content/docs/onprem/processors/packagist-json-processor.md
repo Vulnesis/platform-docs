@@ -60,7 +60,7 @@ Packagist metadata is published under Packagist's terms; package code is license
 - Versions your reviewers cleared as false positives are never flagged again. Declared authors and emails are never recorded as threat actors; an attribution pass links actors only on a substantive basis.
 - With a SystemOne endpoint configured, a decision model may drop a detection only when near-certain it is safe; without one (the on-prem default) every detection is kept.
 - Opinion: Packagist hosts metadata, not code. The scanned ZIP is whatever the source repository serves for that tag, so a repository rewritten after publication can differ from what users installed earlier.
-- Opinion: PHP shell-execution rules have historically over-fired on ordinary calls such as `curl_exec`; the engine now anchors them, but reviewer clearance is still the remedy for residual false positives.
+- Opinion: the PHP shell-execution rules are anchored so that ordinary calls such as `curl_exec` do not match; reviewer clearance is the remedy for residual false positives.
 
 ## API endpoints
 
@@ -81,7 +81,7 @@ The published CPU and memory fit. `/tmp` use is small; network volume is metadat
 
 ## Depends on and feeds
 
-- Nothing must run first. The code runs without the GitHub App credentials (enrichment off), but onprem-k3s keeps the task suspended until they exist.
+- Nothing must run first. Without the GitHub App credentials the task runs and skips GitHub enrichment.
 - Feeds [malscan-stix-processor](/onprem/processors/malscan-stix-processor/) and [summary-processor](/onprem/processors/summary-processor/) (`/v2/malware-trends`).
 
 ## Use cases

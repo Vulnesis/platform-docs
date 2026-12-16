@@ -7,7 +7,7 @@ group: "Vendor security advisories"
 sources: ["processors.json@20b53560", "https://discuss.elastic.co/c/announcements/security-announcements/31.rss"]
 checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
 updated: "16 Dec 2026"
-recommendedSchedule: "15 */6 * * *"
+recommendedSchedule: "0 9 * * *"
 rawEndpoint: "none"
 ---
 Imports Elastic's security announcements for Elasticsearch, Kibana, Logstash, Beats, Fleet and related products, and records whether Elastic Cloud and the self-managed Stack are affected.
@@ -60,7 +60,6 @@ The announcements are Elastic content on Elastic's forum, under Elastic's websit
 - When the primary id is a CVE, other CVEs in the same announcement are not linked to it (co-listed CVEs are treated as a bundle, not aliases); the `ESA-` and `GHSA-` links stay.
 - The `ESA-` id and any `GHSA-` id not held by another source get a bare placeholder record under `elastic` with no title and no date.
 - CRIT staging is on in the published command: one record for Elastic Cloud (provider-fixed, automatic) and one for the named self-managed product, `vex_status` `fixed`.
-- A run within 24 hours of the last completed run exits without fetching. With a fixed daily cron this means only every second day does work, because each run starts slightly less than 24 hours after the previous one finished.
 - Shortcoming: the feed carries no CVSS score, affected versions or fixed versions in structured form, so the API shows none for this source.
 
 ## API endpoints
@@ -74,11 +73,11 @@ The announcements are Elastic content on Elastic's forum, under Elastic's websit
 
 ## Scheduling
 
-Recommended `15 */6 * * *` (UTC). Because of the 24-hour gate, the published daily schedule only imports every second day. Starting every six hours gives a real run about every 30 hours, and the starts in between exit after one database read. Since the feed holds 30 items, even weekly runs would not lose announcements, only delay them. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler and keep runs from overlapping.
+Recommended `0 9 * * *` (UTC), the published schedule. Elastic posts several announcements a month, so daily is ample. Since the feed holds 30 items, even weekly runs would not lose announcements, only delay them. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler and keep runs from overlapping.
 
 ## Hardware
 
-The published CPU and memory fit with room to spare. One feed request per real run, well under 1 MB. Writable `/tmp` only; nothing in `/data`. Database growth: tens of records a month.
+The published CPU and memory fit with room to spare. One feed request per run, well under 1 MB. Writable `/tmp` only; nothing in `/data`. Database growth: tens of records a month.
 
 ## Depends on and feeds
 

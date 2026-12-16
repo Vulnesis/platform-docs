@@ -35,7 +35,7 @@ Current at vdb-manager `20b535608311`. The values change with each release: read
 
 The Python Packaging Authority publishes the [advisory-database](https://github.com/pypa/advisory-database) git repository: OSV-format YAML files named `PYSEC-YYYY-NNN.yaml` under `vulns/<package>/`. Most records are generated from CVEs that name a PyPI package, with ranges computed from the package's release history. It changes a few times a week and holds a few thousand advisories.
 
-Each run makes a shallow clone over HTTPS from `github.com` into the scratch `/data` volume. Allow `github.com`, plus your AI gateway host if you configure one.
+The repository comes over HTTPS from `github.com`. The scratch volume is the work directory: the first run starts from the copy built into the image and then pulls, and later runs pull. Allow `github.com`, plus your AI gateway host if you configure one.
 
 ## Licence and passthrough
 
@@ -76,13 +76,13 @@ The database is published under CC-BY 4.0: redistribution is permitted with attr
 
 ## Scheduling
 
-Recommended: `0 6 * * *`. Upstream changes a few times a week; the published daily schedule is right. An unchanged HEAD exits after a clone; a changed one writes only edited files. Runs never overlap.
+Recommended: `0 6 * * *`. Upstream changes a few times a week; the published daily schedule is right. An unchanged HEAD exits after a pull; a changed one writes only edited files. Runs never overlap.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 ## Hardware
 
-The published CPU and memory fit. `/data` needs about a hundred megabytes for the clone and `/tmp` must be writable. The first run writes a few thousand records; later runs write a handful. With AI enabled, inference dominates run time.
+The published CPU and memory fit. The scratch volume needs about a hundred megabytes for the working copy and `/tmp` must be writable. The first run writes a few thousand records; later runs write a handful. With AI enabled, inference dominates run time.
 
 ## Depends on and feeds
 

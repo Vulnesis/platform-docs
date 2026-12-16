@@ -35,7 +35,7 @@ Current at vdb-manager `20b535608311`. The values change with each release: read
 
 The Rust Secure Code working group publishes [advisory-db](https://github.com/rustsec/advisory-db) as a git repository of Markdown files with a TOML front matter block, one per `RUSTSEC-YYYY-NNNN` advisory, under `crates/<crate>/` and `rust/<component>/`. It gets a few new advisories a week and holds about 1,300.
 
-Each run makes a shallow clone over HTTPS from `github.com` into the scratch `/data` volume. Allow `github.com`.
+The scratch volume is the work directory: the first run starts from the repository built into the image and then pulls over HTTPS from `github.com`; later runs pull. Allow `github.com`.
 
 ## Licence and passthrough
 
@@ -64,7 +64,7 @@ The repository places its content in the public domain under CC0 1.0, so there a
 - `informational` advisories (unmaintained, unsound, notice) are stored with an `[INFORMATIONAL: ...]` prefix on the description, not dropped.
 - `withdrawn` advisories are kept with `state` `REJECTED`, dated by the withdrawal.
 - A fenced code block under a heading containing "PoC", "proof of concept", "reproduce" or "exploit" creates an exploit entry linked to every CVE the advisory names. Only a hash and size of the code are kept; the code itself is in the archived Markdown file, not in the API.
-- An unchanged repository HEAD exits early; otherwise only changed files are written. A run that stops at its time budget or has file errors still records the repository as processed, so unreached files wait until upstream changes again.
+- An unchanged repository HEAD exits early; otherwise only changed files are written. A run that stops at its time budget keeps its position at the first file it did not reach and reports the run as truncated; the next run continues from there.
 - No AI enrichment runs here.
 - Many advisories have no CVE and no CVSS vector, so they show no severity unless another source covers the same id.
 - Informational advisories describe maintenance status, not a vulnerability; they appear in scan results beside real vulnerabilities and need the description prefix to tell them apart.
@@ -80,13 +80,13 @@ The repository places its content in the public domain under CC0 1.0, so there a
 
 ## Scheduling
 
-Recommended: `0 4 * * *`. Upstream changes a few times a week; the published daily schedule is right. An unchanged HEAD exits after a clone. Runs never overlap. Before the first batch the processor loads every known CVE id, which adds a minute or more on a large database.
+Recommended: `0 4 * * *`. Upstream changes a few times a week; the published daily schedule is right. An unchanged HEAD exits after a pull. Runs never overlap. Before the first batch the processor loads every known CVE id, which adds a minute or more on a large database.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 ## Hardware
 
-The published CPU suffices. Memory holds the list of known CVE ids, which grows with your database; keep at least 25% headroom over the published value once NVD is fully loaded. `/data` needs tens of megabytes for the clone and `/tmp` must be writable. The full set is about 1,300 records.
+The published CPU suffices. Memory holds the list of known CVE ids, which grows with your database; keep at least 25% headroom over the published value once NVD is fully loaded. The scratch volume needs tens of megabytes for the working copy and `/tmp` must be writable. The full set is about 1,300 records.
 
 ## Depends on and feeds
 

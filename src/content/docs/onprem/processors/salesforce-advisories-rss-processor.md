@@ -60,7 +60,7 @@ Salesforce's advisories are public but carry no stated redistribution licence, a
 - The CVSS score quoted in the body is not stored as a metric. It is only used for cloud resource attribution.
 - Analytics and asset CDN links are dropped from references.
 - Cloud resource (CRIT) records are only produced when the task runs with `--emit-crit=true`. The published task does not pass it, so a default install writes none.
-- Opinion: the feed has no affected versions and no structured product field, so the API shows no affected products for these records. The lowercase slug ids (`tableau-...`, `status-...`) are found by direct lookup from vdb-api `eb3f16f`, sent in their stored case; an older API image reaches them only through search and aliases.
+- Opinion: the feed has no affected versions and no structured product field, so the API shows no affected products for these records. The lowercase slug ids (`tableau-...`, `status-...`) are found by direct lookup when sent in their stored case.
 
 ## API endpoints
 
@@ -73,7 +73,7 @@ Salesforce's advisories are public but carry no stated redistribution licence, a
 
 ## Scheduling
 
-Recommended: `0 5 * * *`. A run is one feed request and unchanged items are skipped, so daily polling costs almost nothing and catches advisories within a day; the weekly published schedule can leave a critical Tableau advisory unseen for six days. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap: a run still going blocks the next.
+Recommended: `0 5 * * *`. A run is one feed request and unchanged items are skipped, so daily polling costs almost nothing and catches advisories within a day; the weekly published schedule can leave a critical Tableau advisory unseen for six days. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap: a run still going blocks the next.
 
 ## Hardware
 

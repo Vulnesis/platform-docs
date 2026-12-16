@@ -35,7 +35,7 @@ Current at vdb-manager `20b535608311`. The values change with each release: read
 
 AlmaLinux publishes its security errata as OSV JSON in [AlmaLinux/osv-database](https://github.com/AlmaLinux/osv-database). There is one `ALSA-YYYY:NNNN.json` file per advisory under `advisories/`, covering AlmaLinux 8, 9 and later. Advisories follow Red Hat's errata, so new files appear on most working days, and the corpus is several thousand advisories.
 
-The processor clones the repository at run time into `/data`, so it needs outbound HTTPS to `github.com`. The image ships with a copy under `/data`. On onprem-k3s, `/data` is an empty per-run volume that hides that copy, so each run makes a fresh shallow clone.
+The processor pulls the repository at run time, so it needs outbound HTTPS to `github.com`. The scratch volume is the work directory: the first run starts from the copy built into the image and then pulls, and later runs pull.
 
 ## Licence and passthrough
 
@@ -76,13 +76,13 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists AlmaLinux under vend
 
 ## Scheduling
 
-Recommended: `15 3 * * *` (daily). Errata land most days, and the published schedule is already right. Running more often only helps if you need same-day errata. A run with no upstream change exits after the clone.
+Recommended: `15 3 * * *` (daily). Errata land most days, and the published schedule is already right. Running more often only helps if you need same-day errata. A run with no upstream change exits after the pull.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap: a run still in progress blocks the next.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap: a run still in progress blocks the next.
 
 ## Hardware
 
-The published CPU and memory fit. The memory limit is hard, and the Go heap is capped at 80% of it. Scratch disk is a shallow clone of tens of megabytes in a writable `/data`, plus `/tmp`. The first run stores several thousand advisories. Daily runs touch tens of files.
+The published CPU and memory fit. The memory limit is hard, and the Go heap is capped at 80% of it. Scratch disk is a shallow clone of tens of megabytes on the scratch volume, plus `/tmp`. The first run stores several thousand advisories. Daily runs touch tens of files.
 
 ## Depends on and feeds
 

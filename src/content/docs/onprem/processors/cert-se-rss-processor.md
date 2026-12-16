@@ -59,7 +59,7 @@ CERT-SE states no redistribution licence for the feed; Vulnesis treats a public 
 - When neither Swedish phrasing matches, the first decimal within 60 characters of "CVSS" is taken as the score. Text such as "enligt CVSS 3.1" without a score can therefore be stored as a score of 3.1.
 - No CWEs, affected products or reference links beyond the item link are extracted.
 - Co-listed CVEs are not recorded as aliases. Items with an unchanged link, title and date are skipped; use `--all` or `--force` to reprocess.
-- The upstream item is archived to the object store. No AI calls are made, although the manifest passes AI settings.
+- The upstream item is archived to the object store. No AI calls are made.
 - Weakness: a 10-item window means a busy day can push items out before a daily run sees them, and score-only metrics without vectors cannot be recomputed or checked.
 
 ## API endpoints

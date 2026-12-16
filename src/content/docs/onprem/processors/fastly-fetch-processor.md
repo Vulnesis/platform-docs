@@ -53,7 +53,7 @@ Blog posts are Fastly content under its website terms. Only the post title and U
 ## Processing conditions and source shortcomings
 
 - A post with no CVE id is skipped.
-- The reference is attached to every per-source record you already hold for the CVE. A CVE you do not hold yet is skipped and picked up on a later run, since each run re-reads every post.
+- The reference is attached to every per-source record you already hold for the CVE. A CVE you do not hold is skipped and picked up on a later run, since each run re-reads every post.
 - An identical reference is never inserted twice, so re-runs add nothing.
 - A run within 24 hours of the last completed run exits without fetching.
 - CRIT staging is on in the published command: one record per CVE, source record and named Fastly service the CRIT dictionary resolves. Posts with no mapped product but a recognisable service token are offered to CRIT inference.
@@ -70,7 +70,7 @@ Blog posts are Fastly content under its website terms. Only the post title and U
 
 ## Scheduling
 
-Recommended `0 6 * * TUE` (UTC), the published schedule. A few posts a year, so weekly is enough. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler and keep runs from overlapping. Every real run re-fetches every listing page and post, so running more often than weekly mostly adds load on Fastly's site.
+Recommended `0 6 * * TUE` (UTC), the published schedule. A few posts a year, so weekly is enough. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler and keep runs from overlapping. Every real run re-fetches every listing page and post, so running more often than weekly mostly adds load on Fastly's site.
 
 ## Hardware
 

@@ -7,7 +7,7 @@ group: "Vulnerability records"
 sources: ["processors.json@20b53560", "https://nvd.nist.gov/developers/vulnerabilities"]
 checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
 updated: "16 Dec 2026"
-recommendedSchedule: "0 */4 * * *"
+recommendedSchedule: "0 11 * * *"
 rawEndpoint: "none"
 ---
 This processor fetches nothing from the internet. It reads the NVD records already in your database and computes how many of them lack each kind of enrichment, which `GET /v2/nvd-deep-dive` then serves.
@@ -63,7 +63,6 @@ The response holds `generatedAt`, an `allTime` bucket, `yearly` buckets and the 
 ## Processing conditions and source shortcomings
 
 - Only records in state PUBLISHED with a `CVE-` id are counted.
-- A run is skipped if the previous successful run finished less than 24 hours earlier. With a once-a-day schedule this skips every other day, because each run finishes after it started; see Scheduling.
 - The query has a 30-minute limit; on timeout the run fails and the previous figures stay in place.
 - `missingCisaAdp`, `noPackageName`, `noProgramTarget`, `noRepo` and `noPlatforms` read close to 100% by construction: NVD records do not carry those CVE JSON 5 fields, and the NVD processors store no CISA ADP container for them.
 - No AI inference runs.
@@ -77,7 +76,7 @@ The response holds `generatedAt`, an `allTime` bucket, `yearly` buckets and the 
 
 ## Scheduling
 
-Recommended: `0 */4 * * *`. The 24-hour freshness check makes the published daily schedule refresh the figures only every other day. Running every four hours costs a quick no-op check on most runs and refreshes the figures about once every 24 to 28 hours. If you keep a daily schedule, expect a 48-hour refresh. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
+Recommended: `0 11 * * *`, the published schedule. The figures move only as the NVD processors store records, so a daily refresh is enough. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

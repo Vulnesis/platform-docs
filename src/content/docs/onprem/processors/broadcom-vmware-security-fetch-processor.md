@@ -71,7 +71,7 @@ None of these sources is listed in the Vulnesis licensing appendix. The VMware r
 
 - `/v2/vuln/{identifier}`, `/v2/info/{identifier}`: per-source record `broadcom-vmware`, with the VMSA id in `aliases`.
 - `/v2/vuln/{identifier}/affected`: VMware, stemcell and buildpack rows.
-- `/v2/broadcom/archives` and `/v2/broadcom/archive/{month}`: VMSA advisories by month beside Bitnami advisories. The `csafUrl` field there links the CSAF document. From vdb-api `eb3f16f` with `PUBLIC_BASE_URL` set (onprem-k3s sets it), these links point at `/v2/archive-files/...` on your own API, served from your bucket; otherwise they name Vulnesis's hosted archive on vulnes.is.
+- `/v2/broadcom/archives` and `/v2/broadcom/archive/{month}`: VMSA advisories by month beside Bitnami advisories. The `csafUrl` field there links the CSAF document. With `PUBLIC_BASE_URL` set (onprem-k3s sets it to your API hostname), these links point at `/v2/archive-files/...` on your own API, served from your bucket.
 - `/v2/crit/lookup` and `/v2/crit/lookup/{provider}/{service}/{resource_type}` with provider `vmware`.
 
 **Raw endpoint:** none: advisory records are archived to the object store but not served by the API.
@@ -80,7 +80,7 @@ None of these sources is listed in the Vulnesis licensing appendix. The VMware r
 
 Recommended: `0 3 * * 0` (Sunday 03:00 UTC), the published schedule. The VMware repository changes a few times a month and each run re-reads two years of Ubuntu notices and all release lists, so weekly is the right cost.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

@@ -37,7 +37,7 @@ The Go module mirror (Google) publishes a time-ordered index of every module ver
 
 Outbound hosts: `index.golang.org`, `proxy.golang.org`, `api.github.com` (repository lookups), `vulnes.is` (the known-bad indicator feed; if unreachable, that check is skipped), and any host named in a non-GitHub module path, probed to see whether it is a Gitea or Forgejo forge. A fixed egress allow-list cannot cover the last group; blocked probes are ignored.
 
-processors.json marks `GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY` required, so onprem-k3s keeps the CronJob suspended until both are set, though the processor runs without them and only skips GitHub lookups. Use your own GitHub App and set `GITHUB_APP_ACCOUNT` to the account it is installed on; the default is `Vulnesis` and nothing sets it for you.
+`GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY` are optional: without them the processor runs and skips GitHub lookups. Use your own GitHub App. `GITHUB_APP_ACCOUNT` is optional; when it is unset and the App has exactly one installation, that installation is used.
 
 ## Licence and passthrough
 
@@ -59,7 +59,7 @@ The index and proxy are Google services under the Go module mirror's terms; modu
 - A run stops itself shortly before its expected duration and saves the cursor. On a busy index most runs end this way, so the install can lag the index head.
 - An advisory is written only on factual evidence (shell execution, decode-then-exec, `//go:generate` downloads, credential exfiltration, a known-bad indicator), a known-bad owner, or two independent corroborating signals. Weak signals are kept as context on the package version.
 - Dual-use code (an `exec` with no sign of malice) becomes a vulnerability candidate with a conservative CVSS vector, not a malware record, and names no threat actor.
-- With a SystemOne decision endpoint configured, a detection is dropped only on a near-certain "legitimate" answer; with it off, every detection is kept. The gate asks the decision model, never a language model; `GO_MALWARE_GATE_MODEL` in the current manifest is only logged and is removed in the next one.
+- With a SystemOne decision endpoint configured, a detection is dropped only on a near-certain "legitimate" answer; with it off, every detection is kept. The gate asks the decision model, never a language model.
 - A version a reviewer has cleared is never re-flagged.
 - Shortcoming: Go has no registry publisher accounts, so attribution is limited to the claimed GitHub project and embedded emails.
 - Shortcoming: static matching over-fires on security tooling and installers; expect false positives without the decision endpoint.

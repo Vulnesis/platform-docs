@@ -7,7 +7,7 @@ group: "Exploits and detection content"
 sources: ["processors.json@20b53560", "https://hackerone.com/hacktivity"]
 checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
 updated: "16 Dec 2026"
-recommendedSchedule: "15 * * * *"
+recommendedSchedule: "15 6 * * *"
 rawEndpoint: "none"
 ---
 This processor imports every publicly disclosed HackerOne report: one `H1-<reportId>` vulnerability record each, a bug bounty entry, and an exploit record linked to the report and to any CVE ids the report carries.
@@ -61,12 +61,11 @@ Report content belongs to the reporting researcher under HackerOne's Finder term
 - The first run has no date filter and walks the full history; HackerOne errors at about 5,000 results deep, so the processor restarts below the oldest disclosure it has seen. Later runs ask only for reports disclosed since the previous run.
 - Every report is stored whatever its `substate`, including `informative`, `not-applicable` and `duplicate`. The `substate` is shown, not used as a filter.
 - A CVSS vector is built only when all eight components are present; otherwise only the rating and score are stored.
-- Each CVE id in `cve_ids` gets a minimal placeholder record if it is not yet in your VDB.
+- Each CVE id in `cve_ids` gets a minimal placeholder record if it is not in your VDB.
 - Every upstream record is archived to the object store when a bucket is configured.
 - A run that hits its time budget, or a page that fails twice, ends the run normally and the next run starts after that run's end time, so reports between are skipped until a full re-run.
 - Opinion: most disclosed reports carry no CVE id, no vector and no body, so the `H1-` records are thin: a title, a programme and a rating.
 - Bug bounty entries are matched to a CVE by text, so a lookup for `CVE-2024-1234` can also return reports that name `CVE-2024-12345`.
-- Opinion: the freshness check waits 24 hours from the end of the previous run, so a once-a-day schedule actually runs every second day.
 
 ## API endpoints
 
@@ -78,7 +77,7 @@ Report content belongs to the reporting researcher under HackerOne's Finder term
 
 ## Scheduling
 
-Hourly at minute 15. Because of the 24-hour freshness check, an hourly schedule gives one real run roughly every 25 hours, and the other runs exit after one query. The published daily schedule fetches only every second day. Runs never overlap (Kubernetes `Forbid`). To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
+Recommended `15 6 * * *` (UTC), the published schedule: disclosures arrive at tens a day, and each run asks for the reports disclosed since the previous one. Runs never overlap (Kubernetes `Forbid`). To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 ## Hardware
 

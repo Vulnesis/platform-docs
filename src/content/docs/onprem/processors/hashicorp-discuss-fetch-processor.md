@@ -62,7 +62,7 @@ The posts are HashiCorp content on its forum, under HashiCorp's website terms; n
 - The HCSEC id stays the primary id because HashiCorp often bundles several CVEs in one bulletin. For the same reason no score is derived from the bulletin text.
 - No CRIT records: the products are self-managed software, not cloud resources.
 - Shortcoming: CVSS vectors, affected versions and fixed versions are prose in the post, not stored as structured data; the API shows no score or version range for this source.
-- The product (from the topic tags) is recorded with the bulletin but no per-record route returns it today.
+- The product (from the topic tags) is recorded with the bulletin but no per-record route returns it.
 - Shortcoming: a meta-bulletin that links to sub-bulletins is imported as its own record with the union of their CVEs.
 
 ## API endpoints
@@ -74,7 +74,7 @@ The posts are HashiCorp content on its forum, under HashiCorp's website terms; n
 
 ## Scheduling
 
-Recommended `0 5 * * FRI` (UTC), the published schedule. One or two bulletins a month, and the HCSEC RSS processor covers recent ones daily, so weekly is enough here. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler and keep runs from overlapping. Each real run fetches about 200 topics, so daily runs would multiply that traffic for little gain.
+Recommended `0 5 * * FRI` (UTC), the published schedule. One or two bulletins a month, and the HCSEC RSS processor covers recent ones daily, so weekly is enough here. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler and keep runs from overlapping. Each real run fetches about 200 topics, so daily runs would multiply that traffic for little gain.
 
 ## Hardware
 

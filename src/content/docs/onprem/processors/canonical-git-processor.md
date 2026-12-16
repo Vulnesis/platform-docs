@@ -35,7 +35,7 @@ Current at vdb-manager `20b535608311`. The values change with each release: read
 
 Canonical publishes every USN as an OSV JSON file in the [canonical/ubuntu-security-notices](https://github.com/canonical/ubuntu-security-notices) git repository (`osv/usn/USN-*.json`, 7,000 to 8,000 files), several most weekdays. The OSV `ecosystem` names the release (`Ubuntu:22.04:LTS`, `Ubuntu:Pro:18.04:LTS`).
 
-Egress: `github.com` over HTTPS (git). The image ships a sparse clone of `osv/usn` under `/data`, but onprem-k3s mounts an empty scratch volume there, so every run clones the whole repository again at depth 1. The working tree is over 20 GB, mostly directories the processor does not read.
+Egress: `github.com` over HTTPS (git). Only the `osv/usn` path is fetched (a sparse checkout). The scratch volume is the work directory: the first run starts from the copy built into the image and then pulls, and later runs pull.
 
 ## Licence and passthrough
 
@@ -77,11 +77,11 @@ The repository is licensed CC BY-SA 4.0. Attribution to Canonical is required, a
 
 ## Scheduling
 
-Recommended `30 3 * * *`: one run a day catches the day's notices, and the published schedule is already right. Each run clones the whole repository before it checks whether anything changed, so running more often costs a full download each time. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. An unchanged repository exits after the clone.
+Recommended `30 3 * * *`: one run a day catches the day's notices, and the published schedule is already right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. An unchanged repository exits after the pull.
 
 ## Hardware
 
-The published resources fit. The scratch volume at `/data` needs at least 30 GB free for the full clone, and the network transfer per run is several GB. Writable `/tmp` and `/data` are required. Expect around ten thousand records, plus alias placeholders.
+The published resources fit. The scratch volume holds the working copy of the notices path. Writable `/tmp` and the scratch volume are required. Expect around ten thousand records, plus alias placeholders.
 
 ## Depends on and feeds
 

@@ -59,7 +59,7 @@ Vercel is not listed in the [licensing appendix](/vdb-api/sources/licensing/) an
 - The date is Vercel's last-updated date, so a revised bulletin shows its revision date as the publication date.
 - No CVSS, CWE, affected packages or fixed versions are stored, though Next.js bulletins state fixed versions in prose.
 - Cloud resource (CRIT) records are produced only with `--emit-crit=true`. The published task does not pass it, so a default install writes none.
-- Opinion: slug-keyed bulletins (no CVE) have lowercase ids such as `vercel-april-2026-security-incident`; from vdb-api `eb3f16f` they are found by direct id in that case, and by an older API image only through search. For Next.js CVEs, the npm advisory sources carry the version ranges that these bulletins lack.
+- Opinion: slug-keyed bulletins (no CVE) have lowercase ids such as `vercel-april-2026-security-incident`; they are found by direct lookup when sent in that case. For Next.js CVEs, the npm advisory sources carry the version ranges that these bulletins lack.
 
 ## API endpoints
 

@@ -53,7 +53,7 @@ The misp-galaxy repository states that its JSON files are dual-licensed under CC
 ## Processing conditions and source shortcomings
 
 - Every string in an actor's `meta` block, its `description` and its `synonyms` is searched for CVE ids; matches are upper-cased and de-duplicated. Actors with no CVE id are skipped.
-- An actor is linked only to CVEs already present in your database (from any source, or through an alias). CVEs not yet ingested are skipped silently and picked up on a later run once the file changes.
+- An actor is linked only to CVEs already present in your database (from any source, or through an alias). CVEs not in your database are skipped silently and picked up on a later run once the file changes.
 - The whole file is fetched on every run. If its content hash matches the last run and that run was within a day, the processor exits without writing.
 - A run that hits its time budget leaves its progress unrecorded so the next run repeats the pass.
 - The actor title is cut to 500 characters.
@@ -69,7 +69,7 @@ The misp-galaxy repository states that its JSON files are dual-licensed under CC
 
 ## Scheduling
 
-Recommended: `30 3 * * *`. Upstream changes a few times a month, so daily is ample; the published schedule is right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. An unchanged file costs one download (a few megabytes) and exits.
+Recommended: `30 3 * * *`. Upstream changes a few times a month, so daily is ample; the published schedule is right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. An unchanged file costs one download (a few megabytes) and exits.
 
 ## Hardware
 

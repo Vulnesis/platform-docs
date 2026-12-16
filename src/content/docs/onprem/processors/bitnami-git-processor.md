@@ -35,7 +35,7 @@ Current at vdb-manager `20b535608311`. The values change with each release: read
 
 Bitnami (Broadcom) publishes OSV JSON advisories in the `bitnami/vulndb` git repository, one `BIT-<component>-<year>-<n>` file per component and vulnerability, for the software it packages in its container images and Helm charts. The repository is updated most days and holds several thousand advisories, most carrying a CVSS vector.
 
-Each run makes a shallow clone into `/data` from `github.com`. With AI enrichment configured, it also calls your `AI_GATEWAY_URL` host.
+The scratch volume is the work directory: the first run starts from the repository built into the image and then pulls from `github.com`, and later runs pull. With AI enrichment configured, it also calls your `AI_GATEWAY_URL` host.
 
 ## Licence and passthrough
 
@@ -79,7 +79,7 @@ Recommended `30 5 * * *`, the published schedule: the repository changes most da
 
 ## Hardware
 
-The published CPU and memory fit incremental runs. The first run stores the whole catalogue and may need several runs to finish within the time limit; each picks up where the last stopped. Scratch in `/data` is the shallow clone. Database growth is several thousand records plus their affected ranges.
+The published CPU and memory fit incremental runs. The first run stores the whole catalogue and may need several runs to finish within the time limit; each picks up where the last stopped. Scratch disk is the working copy. Database growth is several thousand records plus their affected ranges.
 
 ## Depends on and feeds
 

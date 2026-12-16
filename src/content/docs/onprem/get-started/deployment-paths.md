@@ -30,7 +30,7 @@ onprem-k3s is the reference deployment: one host running k3s, CloudNativePG, Gar
 
 Every option and its default is in the fork's `config/example.env` and `nix/modules/default.nix`; the component versions are in `versions.env`. Those files are authoritative for your release.
 
-### What the fork does not offer yet
+### What you add yourself
 
 - **Per-task resources.** CronJobs take CPU and memory from `processors.json` as published. To give a task more memory, change the fork's processor rendering (`scripts/processors`) and keep that change when you merge upstream releases. Schedules need no fork change: set `PROCESSORS_SCHEDULES`.
 - **Backups.** No database or object store backup is configured. Add one (CloudNativePG's backup to an S3 bucket you control, or your own tooling) before you rely on the data.

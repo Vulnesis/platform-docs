@@ -77,7 +77,7 @@ ABB marks the feed TLP:WHITE (unrestricted disclosure). The Vulnesis licensing a
 
 Recommended: `0 4 * * *` (daily, 04:00 UTC). ABB publishes irregularly and an unchanged feed costs one HTTP request, so daily polling picks up new advisories within a day at almost no cost. The published schedule (weekly) is safe but can leave a new advisory unseen for up to a week.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap: a run still going blocks the next one.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap: a run still going blocks the next one.
 
 ## Hardware
 

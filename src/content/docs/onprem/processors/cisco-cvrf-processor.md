@@ -72,13 +72,13 @@ Advisory text, scores and product names are served as published, tagged `cisco`.
 
 - [`/v2/cisco/archives` and `/v2/cisco/archive/{month}`](/vdb-api/reference/endpoints/) list the advisories by month.
 - [`/v2/vuln/{identifier}`](/vdb-api/reference/endpoints/): the CVE record lists the `cisco-sa-*` advisory in `x_aliases`; the advisory's own record carries `x_dataSource` `cisco`.
-- From vdb-api `eb3f16f`, a `cisco-sa-*` id is found by [`/v2/vuln/{identifier}`](/vdb-api/reference/endpoints/), `/affected` and `/advisories` when sent in its stored lower case. An older API image upper-cases the prefix and does not find it.
+- A `cisco-sa-*` id is found by [`/v2/vuln/{identifier}`](/vdb-api/reference/endpoints/), `/affected` and `/advisories` when sent in its stored lower case.
 
 **Raw endpoint:** none: upstream XML documents are archived to the object store but not served by the API.
 
 ## Scheduling
 
-Recommended `20 18 * * *` (UTC): Cisco publishes during US business hours, so an evening UTC run picks up the same day's advisories. The published schedule (morning UTC) works but lands most advisories a day late. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap in onprem-k3s; enforce the same in your own scheduler. An unchanged listing costs one request, but any change triggers a full re-download, so running much more often than daily mostly adds traffic.
+Recommended `20 18 * * *` (UTC): Cisco publishes during US business hours, so an evening UTC run picks up the same day's advisories. The published schedule (morning UTC) works but lands most advisories a day late. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap in onprem-k3s; enforce the same in your own scheduler. An unchanged listing costs one request, but any change triggers a full re-download, so running much more often than daily mostly adds traffic.
 
 ## Hardware
 

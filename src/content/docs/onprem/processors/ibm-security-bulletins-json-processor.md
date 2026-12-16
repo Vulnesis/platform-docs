@@ -75,7 +75,7 @@ The bulletins are IBM content under IBM's website terms of use; no open licence 
 
 ## Scheduling
 
-Recommended `0 7 * * *` (UTC), the published schedule. Daily keeps five days of slack inside IBM's six-day window; do not run it less often than every three days. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler and keep runs from overlapping. Each run is one listing request and writes only changed bulletins, so twice daily is also cheap. Watch for failed runs: a week of failures loses data for good.
+Recommended `0 7 * * *` (UTC), the published schedule. Daily keeps five days of slack inside IBM's six-day window; do not run it less often than every three days. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler and keep runs from overlapping. Each run is one listing request and writes only changed bulletins, so twice daily is also cheap. Watch for failed runs: a week of failures loses data for good.
 
 ## Hardware
 

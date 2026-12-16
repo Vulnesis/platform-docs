@@ -35,7 +35,7 @@ Current at vdb-manager `20b535608311`. The values change with each release: read
 
 GitHub publishes the [GitHub Advisory Database](https://github.com/github/advisory-database) as a public git repository of OSV-format JSON files, one per `GHSA-xxxx-xxxx-xxxx` advisory, in `reviewed` and `unreviewed` trees. It covers npm, PyPI, Maven, Go, RubyGems, NuGet, Packagist, crates.io, Pub, Hex, Swift and GitHub Actions. The repository changes many times a day and holds roughly 350,000 advisories, most of them unreviewed copies of NVD records.
 
-Each run makes a shallow clone over HTTPS from `github.com` into the scratch `/data` volume. Allow `github.com` on your egress list, plus your AI gateway host if you configure one.
+The repository comes over HTTPS from `github.com`. The scratch volume is the work directory: the first run starts from the copy built into the image and then pulls, and later runs pull. Allow `github.com` on your egress list, plus your AI gateway host if you configure one.
 
 ## Licence and passthrough
 
@@ -74,17 +74,17 @@ The database is published under CC-BY 4.0: redistribution is permitted with attr
 - `/v2/vuln/{identifier}/exploits`: proof-of-concept links from the AI pass.
 - `/v2/search/vulns`, `/v2/packages/search`, `/v2/{package}/vulns` and `/v2/cli.sca`: package and version matching.
 
-**Raw endpoint:** `/v2/raw/ghsa/{cveId}` (Business plan or above) takes a GHSA id or a CVE aliased to one. It finds nothing until the processor change in the next published manifest, which records each archived file where the route looks; advisories loaded before then are found once the processor next stores them. Advisory files are archived to the object store either way.
+**Raw endpoint:** `/v2/raw/ghsa/{cveId}` (Business plan or above) takes a GHSA id or a CVE aliased to one, and returns the advisory file once the processor has stored it.
 
 ## Scheduling
 
-Recommended: `30 */6 * * *`. Upstream changes many times a day; the published daily schedule works if a day of lag is acceptable. A changed HEAD costs a full clone, a hash of every file and a load of all stored hashes (minutes on a large database), so running more often than every few hours is wasteful. Runs never overlap. A run stopped by its time budget leaves the repository marker unset, so the next run continues.
+Recommended: `30 */6 * * *`. Upstream changes many times a day; the published daily schedule works if a day of lag is acceptable. A changed HEAD costs a pull, a hash of every file and a load of all stored hashes (minutes on a large database), so running more often than every few hours is wasteful. Runs never overlap. A run stopped by its time budget leaves the repository marker unset, so the next run continues.
 
-The first load is slow: about one second per advisory was measured against a remote database, over 100 hours for the full set, and each run stops before its expected duration. For the first load, run it hourly or raise its expected duration (which sets both the internal budget and the Kubernetes deadline). To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler.
+The first load is slow: about one second per advisory was measured against a remote database, over 100 hours for the full set, and each run stops before its expected duration. For the first load, run it hourly or raise its expected duration (which sets both the internal budget and the Kubernetes deadline). To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 ## Hardware
 
-The published memory fits; the map of stored file hashes is the largest consumer. The limit equals the request, so add 25% headroom if you also load other large sources. `/data` needs a few gigabytes for several hundred thousand files and `/tmp` must be writable. Each run downloads the full shallow clone. Expect several hundred thousand records once loaded.
+The published memory fits; the map of stored file hashes is the largest consumer. The limit equals the request, so add 25% headroom if you also load other large sources. The scratch volume needs a few gigabytes for several hundred thousand files and `/tmp` must be writable. Each run pulls the changes since the last one. Expect several hundred thousand records once loaded.
 
 ## Depends on and feeds
 

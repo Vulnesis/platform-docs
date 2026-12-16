@@ -37,7 +37,7 @@ There is no single publisher. The source is GitHub Code Search over all public r
 
 Outbound host: `api.github.com` (code search, file contents, commit history). Nothing is cloned to `/data`.
 
-It authenticates as a GitHub App you create and install: `GITHUB_APP_ID` and the private key (credential `APP_PRIVATE_KEY`). Also set `GITHUB_APP_ACCOUNT` to the user or organisation the App is installed on; when it is unset the processor looks for an installation on the Vulnesis organisation and every search fails.
+It authenticates as a GitHub App you create and install: `GITHUB_APP_ID` and the private key (credential `APP_PRIVATE_KEY`). `GITHUB_APP_ACCOUNT` is optional: when it is unset and the App has exactly one installation, that installation is used.
 
 ## Licence and passthrough
 
@@ -62,7 +62,7 @@ Each repository carries its own licence, and many carry none, which means all ri
 - Each rule is linked to the ids in its own text; a rule with none inherits the ids of its file.
 - A file whose content has not changed since the last run is not re-read. Within each search, the walk stops at the first unchanged file, so older files behind it that were never stored are not reached on that run.
 - A file that yields no parseable rule is recorded and skipped; failures are counted and reported at the end of the run.
-- The per-file exploit entry is linked only to CVEs, minting a `RESERVED` record for a well-formed CVE id with no record yet. GHSA, CNVD, BDU and OSEC ids are linked to the rules only.
+- The per-file exploit entry is linked only to CVEs, minting a `RESERVED` record for a well-formed CVE id with no record. GHSA, CNVD, BDU and OSEC ids are linked to the rules only.
 - Shortcoming: a vulnerability id in a comment or reference URL is treated as what the rule detects. Some links are therefore context, not detection.
 - Shortcoming: GitHub Code Search returns at most 1,000 results per query and indexes only default branches, so coverage is partial. `dateUpdated` repeats the first commit date and does not show later edits.
 

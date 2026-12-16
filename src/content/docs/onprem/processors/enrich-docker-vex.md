@@ -33,7 +33,7 @@ Current at vdb-manager `20b535608311`. The values change with each release: read
 
 ## Source
 
-Docker publishes advisories for Docker Hardened Images (DHI) in the [docker-hardened-images/advisories](https://github.com/docker-hardened-images/advisories) git repository. This processor reads only its `vex/` directory: one OpenVEX 0.2.0 JSON document per image, each holding one statement per assessed CVE. The repository changes several times a week as images are rebuilt; it holds a few hundred VEX documents. Outbound host: `github.com`. The processor clones the repository at run time (shallow) into its scratch `/data`.
+Docker publishes advisories for Docker Hardened Images (DHI) in the [docker-hardened-images/advisories](https://github.com/docker-hardened-images/advisories) git repository. This processor reads only its `vex/` directory: one OpenVEX 0.2.0 JSON document per image, each holding one statement per assessed CVE. The repository changes several times a week as images are rebuilt; it holds a few hundred VEX documents. Outbound host: `github.com`. The scratch volume is the work directory: the first run starts from the repository built into the image and then pulls, and later runs pull.
 
 ## Licence and passthrough
 
@@ -70,11 +70,11 @@ The advisories repository is published under Apache 2.0; keep the licence notice
 
 ## Scheduling
 
-Daily, 30 minutes after Docker advisories, as published: VEX statements are only written for CVEs that processor has loaded, so it must finish first. Upstream changes a few times a week, so daily is enough. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler, keeping it after `docker-git-processor`. Runs never overlap. An unchanged repository costs one shallow clone and an early exit.
+Daily, 30 minutes after Docker advisories, as published: VEX statements are only written for CVEs that processor has loaded, so it must finish first. Upstream changes a few times a week, so daily is enough. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler, keeping it after `docker-git-processor`. Runs never overlap. An unchanged repository costs one pull and an early exit.
 
 ## Hardware
 
-The published CPU and memory fit. Scratch disk: a shallow clone of the advisories repository in `/data` (tens of megabytes), plus `/tmp`. Network volume per run is the clone. Database growth is small: hundreds of affected entries and references, growing as Docker adds images.
+The published CPU and memory fit. Scratch disk: the working copy of the advisories repository (tens of megabytes), plus `/tmp`. Network volume per run is the pull. Database growth is small: hundreds of affected entries and references, growing as Docker adds images.
 
 ## Depends on and feeds
 

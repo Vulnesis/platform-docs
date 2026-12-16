@@ -12,7 +12,7 @@ A processor is a short-lived job that fetches one source, maps it into the datab
 
 vdb-manager publishes the list of processors for each release, public and without credentials:
 
-- `https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json`, the current release
+- `https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json`, the latest release
 - `https://vulnes.is/marketing/downloads/onprem-k3s/processors/<vdb-manager commit>.json`, a pinned one
 
 It is published only once every image it names can be pulled. It is the authoritative source for everything that changes between releases; these docs quote one release and link to it.
@@ -36,7 +36,7 @@ It is published only once every image it names can be pulled. It is the authorit
 | Item | Value |
 |---|---|
 | User | uid and gid 65532, non-root, all capabilities dropped (unless `runAsRoot`) |
-| Writable paths | `/tmp` (also `HOME` and `TMPDIR`) and `/data` (git processors clone their source here). Both scratch, empty each run |
+| Writable paths | `/tmp` (also `HOME` and `TMPDIR`) and a scratch volume, which git processors use as their work directory. Both are empty at the start of each run |
 | Database | `DATABASE_URL`, the processor role |
 | Object store | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION`, checksum settings (see [Object store](/onprem/components/object-store/)) |
 | Deadlines | `EXPECTED_DURATION_MINUTES` = `expectedMinutes`: the processor stops taking new work near it and exits cleanly. Kill it if it runs past 4 times that, with a floor of 60 minutes |
@@ -59,11 +59,10 @@ Most processors need no credential. Some sources require a key or account of you
 | `CROWDSEC_APIKEY` | CrowdSec CTI |
 | `VARIOT_API_TOKEN` | VARIoT |
 | `OSM_API_TOKEN` | OpenSourceMalware |
-| `GITHUB_APP_ID`, `APP_PRIVATE_KEY` | a GitHub App of yours, for processors that read GitHub at volume. Install it on your own GitHub account and set `GITHUB_APP_ACCOUNT` to that account name in the processors environment: it defaults to `Vulnesis`, and an App installed elsewhere is otherwise refused |
-| `SHADOWSERVER_PROXY_URL`, `SHADOWSERVER_PROXY_TOKEN` | optional, only if Shadowserver blocks your egress range |
+| `GITHUB_APP_ID`, `APP_PRIVATE_KEY` | a GitHub App of yours, for processors that read GitHub at volume. Optional for most tasks, which skip GitHub enrichment without it; required by github-enrichment-processor, github-poc-processor, github-yara-fetch-processor and enrich-nse-fetch. `GITHUB_APP_ACCOUNT` names the account the App is installed on, and is not needed when the App has one installation |
 | AI keys | optional, see [AI](/onprem/components/ai/) |
 
-The catalogue shows which tasks require which. In the current processors.json the GitHub App keys are marked required for most package registry and several enrichment tasks, although those tasks run without them and only skip GitHub enrichment; without a GitHub App, onprem-k3s keeps them suspended. A task whose required credential is missing cannot do its work: onprem-k3s applies it suspended and `just proc status` names the missing keys; add them to the secrets file, `just secrets-sync`, then `just proc apply`. The current key list is the fork's `secrets.tsv`.
+The catalogue shows which tasks require which. A task whose required credential is missing cannot do its work: onprem-k3s applies it suspended and `just proc status` names the missing keys; add them to the secrets file, `just secrets-sync`, then `just proc apply`. The current key list is the fork's `secrets.tsv`.
 
 ## History on a new install
 
@@ -76,7 +75,7 @@ Disable tasks you do not need (`PROCESSORS_DISABLED` in onprem-k3s, or simply do
 - **Vulnerability records first.** Advisory, enrichment and scoring processors attach to records; MITRE CVE and NVD are the base most others link to.
 - **Package registries before malware and Safe Harbour.** The registry processors record package versions; malicious-package reports, Safe Harbour picks and `/v2/cli.sca` matching need them.
 - **Enrichers after their inputs.** EPSS, references, Nuclei, exploit relinking and AI enrichment add to what the other processors wrote.
-- **Derived processors last.** summary-processor feeds the trend and archive-list routes and must run once before they answer; `just proc apply` in onprem-k3s starts that first run for you. cve-dashboard-facts, org-stats, insights-org-graph and surface-liveness feed only the hosted Resolve Platform: drop them.
+- **Derived processors last.** summary-processor feeds the trend and archive-list routes and must run once before they answer; `just proc apply` in onprem-k3s starts that first run for you.
 
 Each processor page has a "Depends on and feeds" section. The [catalogue](/onprem/reference/processor-catalogue/) lists all of them by group.
 

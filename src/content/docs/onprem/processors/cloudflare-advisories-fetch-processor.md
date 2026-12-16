@@ -60,9 +60,9 @@ GitHub repository advisories, blog posts and changelog entries are Cloudflare co
 - GitHub advisories are canonical. A blog post or changelog entry is dropped when every CVE it names was already seen in an earlier surface in the same run.
 - A changelog entry is kept only if its text names a CVE and contains a security word (vulnerability, security, CVE, fixed, patch).
 - Each record is hashed from its id, update time and text; unchanged records are skipped on later runs.
-- Description, CVSS score and affected packages that GitHub provides are not stored. Records are title-only by design today.
+- Description, CVSS score and affected packages that GitHub provides are not stored. Records are title-only by design.
 - CRIT cloud-resource records are not produced on the published command. Adding `--emit-crit=true` to the processor's arguments turns on CRIT staging for advisories that describe a flaw in a Cloudflare service (not "the WAF blocks CVE-X"); CRIT staging writes to your object store and needs the CRIT dictionaries the image ships.
-- Shortcoming: only the first 100 GitHub advisories are read. The repository is well under that today.
+- Shortcoming: only the first 100 GitHub advisories are read. The repository holds well under that.
 - Shortcoming: minted `CFADVISORY-*` ids are built from the post title, so a retitled post creates a second record.
 
 ## API endpoints
@@ -75,7 +75,7 @@ GitHub repository advisories, blog posts and changelog entries are Cloudflare co
 
 ## Scheduling
 
-Recommended `0 12 * * *` (UTC), the published schedule. Upstream changes a few times a month, so daily is ample and weekly would also do. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler and do not let runs overlap (onprem-k3s forbids it). Every run re-reads all three surfaces but writes only changed records, so a run costs a few dozen requests.
+Recommended `0 12 * * *` (UTC), the published schedule. Upstream changes a few times a month, so daily is ample and weekly would also do. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler and do not let runs overlap (onprem-k3s forbids it). Every run re-reads all three surfaces but writes only changed records, so a run costs a few dozen requests.
 
 ## Hardware
 

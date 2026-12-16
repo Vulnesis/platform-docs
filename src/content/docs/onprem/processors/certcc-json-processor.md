@@ -58,7 +58,7 @@ The [licensing appendix](/vdb-api/sources/licensing/) records Carnegie Mellon's 
 - Each scheduled run fetches only the current calendar month. There is no history on a fresh install: the archive since 2000 is only loaded by a backfill mode the CronJob does not use. Older notes arrive only through their CVE ids in other sources.
 - A note is stored once. Notes already in the database are skipped on later runs, so CERT/CC revisions to a note are not picked up.
 - The run on the first of a month looks only at the new month. A note published on the last day of a month after that day's run is never fetched.
-- The processor records when it last ran and exits without work if less than 24 hours have passed, so extra runs do nothing.
+- The processor records when it last ran and does its work once a day, so extra runs on the same day do nothing.
 - Only CVSS v2 base vectors are kept; CVSS v3 vectors in the same field are dropped. CERT/CC's own CAM and VRDA assessments and the temporal and environmental CVSS values are stored, but the API does not return them.
 - No CWE and no affected products are recorded, and no Vulnesis-derived score is added.
 - CVE aliases link to CVE records only if those exist when the note is stored. Each note also gets a GCVE issuance.
@@ -78,9 +78,9 @@ See the [endpoint reference](/vdb-api/reference/endpoints/).
 
 ## Scheduling
 
-Recommended: `30 6 * * *` (daily). CERT/CC publishes a few notes a month and the processor refuses to run twice within 24 hours, so the published schedule is right and more frequent runs exit at once. To reduce the month-boundary gap, a daily time late in the UTC day (for example `30 23 * * *`) catches more of the month's last day.
+Recommended: `30 6 * * *` (daily). CERT/CC publishes a few notes a month and the processor does its work once a day, so the published schedule is right and more frequent runs exit at once. To reduce the month-boundary gap, a daily time late in the UTC day (for example `30 23 * * *`) catches more of the month's last day.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

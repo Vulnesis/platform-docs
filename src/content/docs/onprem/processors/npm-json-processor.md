@@ -70,7 +70,7 @@ Registry metadata is published under npm's terms of use; package contents are li
 - `/v2/vuln/{identifier}` for `GCVE-110-NPM-*` and `GCVE-110-VULN-NPM-*`, `source` `npm`; listed in `/v2/gcve/{year}/{month}`.
 - `/v2/cli.sca` flags a malicious dependency through the package-version link.
 - `/v2/packages/search`, `/v2/ecosystems` counts, Safe Harbour data in `/v2/packages/safety-matrix`.
-- `/v2/malware/{ecosystem}/{package}` with `npm` returns these advisories from vdb-api `eb3f16f`. An older API image filters on a different registry address and does not.
+- `/v2/malware/{ecosystem}/{package}` with `npm` returns these advisories.
 
 **Raw endpoint:** none: the scanned scripts and sources are archived to the object store but not served by the API.
 
@@ -84,7 +84,7 @@ The published CPU and memory fit. `/tmp` use is small; network volume is documen
 
 ## Depends on and feeds
 
-- Nothing must run first. The code runs without the GitHub App credentials (enrichment off), but onprem-k3s keeps the task suspended until they exist.
+- Nothing must run first. Without the GitHub App credentials the task runs and skips GitHub enrichment.
 - Feeds [malscan-stix-processor](/onprem/processors/malscan-stix-processor/) and [summary-processor](/onprem/processors/summary-processor/) (`/v2/malware-trends`).
 
 ## Use cases

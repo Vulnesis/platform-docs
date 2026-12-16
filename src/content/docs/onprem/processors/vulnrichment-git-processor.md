@@ -10,7 +10,7 @@ updated: "16 Dec 2026"
 recommendedSchedule: "0 6 * * *"
 rawEndpoint: "none"
 ---
-`vulnrichment-git-processor` clones CISA's Vulnrichment repository and stores each CVE record, with CISA's ADP container, as a `cisa_adp` record linked to the CVE.
+`vulnrichment-git-processor` pulls CISA's Vulnrichment repository and stores each CVE record, with CISA's ADP container, as a `cisa_adp` record linked to the CVE.
 
 ## At a glance
 
@@ -35,7 +35,7 @@ Current at vdb-manager `20b535608311`. The values change with each release: read
 
 CISA publishes [cisagov/vulnrichment](https://github.com/cisagov/vulnrichment), a git repository of CVE JSON 5 records (one file per CVE under `{year}/{n}xxx/`). Each file holds the CNA container plus CISA's ADP container, which adds SSVC decision points (exploitation, automatable, technical impact) and, where the CNA gave none, CVSS, CWE and CPE data. CISA updates it many times a day; it holds about 170,000 files.
 
-Outbound host: `github.com` (HTTPS git). The processor clones the repository into `/data` at the start of every run; the image carries no data. The clone takes several minutes.
+Outbound host: `github.com` (HTTPS git). The scratch volume is the work directory: the first run starts from the repository built into the image and then pulls; later runs pull.
 
 ## Licence and passthrough
 
@@ -74,13 +74,13 @@ Vulnrichment is a US government work and is published under CC0 1.0: no restrict
 
 ## Scheduling
 
-Recommended: `0 6 * * *`, the published schedule. CISA changes the repository many times a day, so the head almost never matches and each run clones and walks the recent changes; twice a day is reasonable if you want SSVC sooner, at the cost of one more full clone.
+Recommended: `0 6 * * *`, the published schedule. CISA changes the repository many times a day, so the head almost never matches and each run pulls and walks the recent changes; twice a day is reasonable if you want SSVC sooner.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap: a run still going blocks the next.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap: a run still going blocks the next.
 
 ## Hardware
 
-The published CPU and memory fit. `/data` must be writable and hold the clone of about 170,000 files; allow a few GB. `/tmp` must be writable. Each run downloads the clone again because `/data` is scratch per run. The first install stores about 170,000 records and needs several runs to finish within the time budget; later runs touch hundreds to a few thousand.
+The published CPU and memory fit. The scratch volume must be writable and hold the working copy of about 170,000 files; allow a few GB. `/tmp` must be writable. The first install stores about 170,000 records and needs several runs to finish within the time budget; later runs touch hundreds to a few thousand.
 
 ## Depends on and feeds
 

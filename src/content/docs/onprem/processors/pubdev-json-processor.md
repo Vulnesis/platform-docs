@@ -59,7 +59,7 @@ pub.dev content is published under the pub.dev terms of service; package code is
 - An advisory needs one piece of evidence, a known-bad owner, or two weaker signals together; reputation alone never publishes. Dual-use code execution without evidence becomes a vulnerability advisory (`GCVE-110-VULN-PUB-`), never malware.
 - Versions your reviewers cleared as false positives are never flagged again. Declared publishers and emails are never recorded as threat actors; an attribution pass links actors only on a substantive basis.
 - With a SystemOne endpoint configured, a decision model may drop a detection only when near-certain it is safe; without one (the on-prem default) every detection is kept.
-- Opinion: the saved position is the newest release processed. If a run stops at its time budget, the older releases it did not reach fall behind that position and are skipped until they publish again.
+- A run that stops at its time budget keeps its position at the first release it did not reach and reports the run as truncated; the next run continues from there.
 - Opinion: the listing exposes no change serial, only publish times, so a release published with a backdated time would never be seen.
 
 ## API endpoints
@@ -73,7 +73,7 @@ pub.dev content is published under the pub.dev terms of service; package code is
 
 ## Scheduling
 
-Keep the published hourly schedule, `5 * * * *`. Hourly volume is small, so runs normally finish well inside their budget and the skip above does not occur. Every run re-scans at least the first listing page, archives included, even when nothing is new, so running more often adds that fixed cost each time. Runs never overlap: a run still going blocks the next. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
+Keep the published hourly schedule, `5 * * * *`. Hourly volume is small, so runs normally finish well inside their budget. Every run re-scans at least the first listing page, archives included, even when nothing is new, so running more often adds that fixed cost each time. Runs never overlap: a run still going blocks the next. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 ## Hardware
 
@@ -81,7 +81,7 @@ The published CPU and memory fit. Archives are read with a size bound; `/tmp` us
 
 ## Depends on and feeds
 
-- Nothing must run first. The code runs without the GitHub App credentials (enrichment off), but onprem-k3s keeps the task suspended until they exist.
+- Nothing must run first. Without the GitHub App credentials the task runs and skips GitHub enrichment.
 - Feeds [malscan-stix-processor](/onprem/processors/malscan-stix-processor/) and [summary-processor](/onprem/processors/summary-processor/) (`/v2/malware-trends`).
 
 ## Use cases

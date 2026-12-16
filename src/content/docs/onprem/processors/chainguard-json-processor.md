@@ -73,7 +73,7 @@ The feed carries no licence statement. The Vulnesis licensing appendix lists Cha
 
 ## Scheduling
 
-Daily matches how often scanners re-check images, and the published schedule is already right. Twice a day is reasonable if you rebuild on Chainguard updates. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. An unchanged feed ends the run after one download, so running more often costs little.
+Daily matches how often scanners re-check images, and the published schedule is already right. Twice a day is reasonable if you rebuild on Chainguard updates. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. An unchanged feed ends the run after one download, so running more often costs little.
 
 ## Hardware
 

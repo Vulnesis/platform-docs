@@ -77,7 +77,7 @@ The pages are subject to Snyk's website terms; the [licensing appendix](/vdb-api
 
 ## Scheduling
 
-Recommended `0 4 * * *` (UTC), daily instead of the published weekly schedule: new disclosures appear on page 1, and a run with nothing new costs about five listing requests. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap.
+Recommended `0 4 * * *` (UTC), daily instead of the published weekly schedule: new disclosures appear on page 1, and a run with nothing new costs about five listing requests. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

@@ -61,7 +61,7 @@ The General registry metadata is published under the MIT licence; check the repo
 - When a SystemOne or TypeSafe decision endpoint is configured (`SYSTEMONE_URL` with `SYSTEMONE_API_KEY`), it can drop a detection it judges near-certainly benign. Without one, every detection is kept.
 - Bot commit authors (JuliaRegistrator, GitHub Actions) are never treated as threat actors. Neither is the package's declared identity.
 - The processor saves the registry HEAD at the end of each run and next time scans only packages changed since then. A first run scans the last 300 commits, not the whole registry.
-- Without GitHub credentials the code runs in a reduced mode: versions are recorded, but no build scripts are fetched, so detection has nothing to scan. onprem-k3s marks `GITHUB_APP_ID` and the App private key as required, so it applies this task suspended until you add them. Use your own GitHub App.
+- Without GitHub App credentials the task runs in a reduced mode: versions are recorded, but no build scripts are fetched, so detection has nothing to scan. Use your own GitHub App.
 - Shortcoming: packages skipped because of the time budget or a GitHub rate limit are not revisited until their registry files change again. A full first pass needs about 25,000 GitHub API requests, several hours of an App's hourly limit.
 - Shortcoming: only `deps/build.jl` is scanned. Malicious code in a package's `src/`, loaded at `using` time, is not detected.
 
@@ -78,7 +78,7 @@ The General registry metadata is published under the MIT licence; check the repo
 
 Recommended: `45 2 * * *` (daily). This is the published schedule. Running more often catches a malicious version sooner, but each run spends GitHub API budget on every changed package. Hourly runs share that budget with other GitHub-using processors on the same App.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap: a run still in progress blocks the next.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap: a run still in progress blocks the next.
 
 ## Hardware
 

@@ -39,7 +39,7 @@ Outbound host: `ess-api.coalitioninc.com` (HTTPS), up to 50 requests per run, no
 
 ## Licence and passthrough
 
-Coalition publishes ESS free to view; it does not state an open data licence, and Vulnesis has not yet had redistribution confirmed by Coalition. Check Coalition's terms before redistributing. The probability and its variation are stored as published. Vulnesis derives `x_cess.score` (the probability multiplied by 10) and appends Coalition's visibility flags and exploit count to the description text. Keep the Coalition attribution if you pass API output on.
+Coalition publishes ESS free to view; it does not state an open data licence. Check Coalition's terms before redistributing. The probability and its variation are stored as published. Vulnesis derives `x_cess.score` (the probability multiplied by 10) and appends Coalition's visibility flags and exploit count to the description text. Keep the Coalition attribution if you pass API output on.
 
 ## Data mapping
 
@@ -76,7 +76,7 @@ Coalition publishes ESS free to view; it does not state an open data licence, an
 
 Recommended: `*/30 * * * *`. Throughput is 50 CVEs per run, so the schedule sets how fast the corpus is covered; the published schedule is a reasonable balance against load on Coalition's free API. Running every 10 minutes triples coverage speed; do so only if Coalition's terms allow that request rate.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. There is no early exit: every run spends up to 50 requests, because it always has CVEs to refresh.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. There is no early exit: every run spends up to 50 requests, because it always has CVEs to refresh.
 
 ## Hardware
 

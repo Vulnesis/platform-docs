@@ -37,7 +37,7 @@ Current at vdb-manager `20b535608311`. The values change with each release: read
 
 Outbound hosts: `crates.io`, `static.crates.io`, `api.github.com`, `raw.githubusercontent.com` (a third-party known-bad indicator feed), and your decision endpoint if configured.
 
-`GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY` let it read the crate's GitHub repository, contributors and licence, and attribute malware records. The code runs without them (skipping that enrichment), but the manifest marks them required, so onprem-k3s applies the task suspended until both are in its secrets.
+`GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY` let it read the crate's GitHub repository, contributors and licence, and attribute malware records. Both are optional: without them the task runs and skips that enrichment.
 
 ## Licence and passthrough
 

@@ -31,14 +31,14 @@ Credentials are those a task cannot run without; a task missing one is applied s
 | [Snyk disclosed vulnerabilities](/onprem/processors/snyk-fetch-processor/)<br>`snyk-fetch-processor` | `0 4 * * SAT` | `0 4 * * *` | 0.25 vCPU, 512 MiB | 120 | none | none |
 | [Wiz vulnerability database](/onprem/processors/wiz-json-processor/)<br>`wiz-json-processor` | `0 */6 * * *` | `0 */6 * * *` | 0.25 vCPU, 1 GiB | 60 | none | none |
 | [Open Cloud Vulnerability Database (Wiz open-cvdb)](/onprem/processors/wizsec-git-processor/)<br>`wizsec-git-processor` | `0 3 * * THU` | `0 3 * * THU` | 0.25 vCPU, 512 MiB | 45 | none | none |
-| [NVD deep dive (enrichment gap statistics)](/onprem/processors/nvd-deepdive-processor/)<br>`nvd-deepdive-processor` | `0 11 * * *` | `0 */4 * * *` | 0.25 vCPU, 1 GiB | 45 | none | none |
+| [NVD deep dive (enrichment gap statistics)](/onprem/processors/nvd-deepdive-processor/)<br>`nvd-deepdive-processor` | `0 11 * * *` | `0 11 * * *` | 0.25 vCPU, 1 GiB | 45 | none | none |
 
 ## Ecosystem advisory databases
 
 | Processor | Published | Recommended | CPU, memory | Minutes | Credentials | Raw endpoint |
 |---|---|---|---|---|---|---|
 | [GitHub Advisory Database](/onprem/processors/ghsa-git-processor/)<br>`ghsa-git-processor` | `30 4 * * *` | `30 */6 * * *` | 0.5 vCPU, 2 GiB | 60 | none | `/v2/raw/ghsa/{cveId}` |
-| [GitLab CVE records](/onprem/processors/gitlab-json-processor/)<br>`gitlab-json-processor` | `0 8 * * *` | `20 */6 * * *` | 0.5 vCPU, 1 GiB | 30 | none | none |
+| [GitLab CVE records](/onprem/processors/gitlab-json-processor/)<br>`gitlab-json-processor` | `0 8 * * *` | `0 8 * * *` | 0.5 vCPU, 1 GiB | 30 | none | none |
 | [GitLab Gemnasium advisory database](/onprem/processors/gemnasium-git-processor/)<br>`gemnasium-git-processor` | `0 3 * * *` | `0 3 * * *` | 0.25 vCPU, 512 MiB | 45 | none | none |
 | [OSS-Fuzz vulnerability database](/onprem/processors/ossfuzz-git-processor/)<br>`ossfuzz-git-processor` | `0 4 * * THU` | `0 4 * * *` | 0.25 vCPU, 512 MiB | 45 | none | none |
 | [PyPA Python advisory database](/onprem/processors/pypi-git-processor/)<br>`pypi-git-processor` | `0 6 * * *` | `0 6 * * *` | 0.25 vCPU, 512 MiB | 45 | none | none |
@@ -108,11 +108,11 @@ Credentials are those a task cannot run without; a task missing one is applied s
 | [Confluent security advisories (CONFSA)](/onprem/processors/confluent-json-processor/)<br>`confluent-json-processor` | `0 5 * * THU` | `0 5 * * THU` | 0.25 vCPU, 512 MiB | 15 | none | none |
 | [Databricks security bulletins](/onprem/processors/databricks-fetch-processor/)<br>`databricks-fetch-processor` | `0 6 * * SAT` | `0 6 * * SAT` | 0.25 vCPU, 512 MiB | 20 | none | none |
 | [DigitalOcean security blog](/onprem/processors/digitalocean-fetch-processor/)<br>`digitalocean-fetch-processor` | `0 5 * * WED` | `0 5 * * WED` | 0.25 vCPU, 512 MiB | 15 | none | none |
-| [Elastic security announcements (ESA)](/onprem/processors/elastic-rss-processor/)<br>`elastic-rss-processor` | `0 9 * * *` | `15 */6 * * *` | 0.25 vCPU, 512 MiB | 15 | none | none |
+| [Elastic security announcements (ESA)](/onprem/processors/elastic-rss-processor/)<br>`elastic-rss-processor` | `0 9 * * *` | `0 9 * * *` | 0.25 vCPU, 512 MiB | 15 | none | none |
 | [Fastly security advisories and commentary](/onprem/processors/fastly-fetch-processor/)<br>`fastly-fetch-processor` | `0 6 * * TUE` | `0 6 * * TUE` | 0.25 vCPU, 512 MiB | 15 | none | none |
 | [Google Cloud security bulletins](/onprem/processors/gcp-security-bulletins-rss-processor/)<br>`gcp-security-bulletins-rss-processor` | `30 12 * * *` | `30 12 * * *` | 0.25 vCPU, 512 MiB | 30 | none | none |
 | [HashiCorp security bulletins (full archive)](/onprem/processors/hashicorp-discuss-fetch-processor/)<br>`hashicorp-discuss-fetch-processor` | `0 5 * * FRI` | `0 5 * * FRI` | 0.25 vCPU, 512 MiB | 15 | none | none |
-| [HashiCorp security bulletins (HCSEC RSS)](/onprem/processors/hashicorp-hcsec-rss-processor/)<br>`hashicorp-hcsec-rss-processor` | `0 17 * * *` | `45 */6 * * *` | 0.25 vCPU, 512 MiB | 15 | none | none |
+| [HashiCorp security bulletins (HCSEC RSS)](/onprem/processors/hashicorp-hcsec-rss-processor/)<br>`hashicorp-hcsec-rss-processor` | `0 17 * * *` | `0 17 * * *` | 0.25 vCPU, 512 MiB | 15 | none | none |
 | [IBM security bulletins](/onprem/processors/ibm-security-bulletins-json-processor/)<br>`ibm-security-bulletins-json-processor` | `0 7 * * *` | `0 7 * * *` | 0.25 vCPU, 512 MiB | 60 | none | none |
 | [MongoDB security alerts](/onprem/processors/mongodb-rss-processor/)<br>`mongodb-rss-processor` | `0 6 * * 0` | `0 6 * * 0` | 0.25 vCPU, 512 MiB | 15 | none | none |
 | [Microsoft Security Response Center (MSRC) CSAF](/onprem/processors/msrc-csaf-processor/)<br>`msrc-csaf-processor` | `0 16 * * *` | `30 19 * * *` | 0.25 vCPU, 512 MiB | 90 | none | none |
@@ -161,12 +161,12 @@ Credentials are those a task cannot run without; a task missing one is applied s
 
 | Processor | Published | Recommended | CPU, memory | Minutes | Credentials | Raw endpoint |
 |---|---|---|---|---|---|---|
-| [CISA Known Exploited Vulnerabilities catalogue](/onprem/processors/cisa-kev-json-processor/)<br>`cisa-kev-json-processor` | `30 1 * * *` | `30 */6 * * *` | 0.25 vCPU, 512 MiB | 60 | none | none |
-| [ENISA EU Known Exploited Vulnerabilities catalogue](/onprem/processors/eukev-json-processor/)<br>`eukev-json-processor` | `30 8 * * *` | `30 */6 * * *` | 0.25 vCPU, 512 MiB | 60 | none | none |
+| [CISA Known Exploited Vulnerabilities catalogue](/onprem/processors/cisa-kev-json-processor/)<br>`cisa-kev-json-processor` | `30 1 * * *` | `30 1 * * *` | 0.25 vCPU, 512 MiB | 60 | none | none |
+| [ENISA EU Known Exploited Vulnerabilities catalogue](/onprem/processors/eukev-json-processor/)<br>`eukev-json-processor` | `30 8 * * *` | `30 8 * * *` | 0.25 vCPU, 512 MiB | 60 | none | none |
 | [VulnCheck KEV](/onprem/processors/vulncheck-kev-json-processor/)<br>`vulncheck-kev-json-processor` | `0 */6 * * *` | `0 */6 * * *` | 0.25 vCPU, 1 GiB | 60 | `VULNCHECK_TOKEN` | none |
 | [Vulnesis KEV catalogue (derived)](/onprem/processors/vulnetix-kev-processor/)<br>`vulnetix-kev-processor` | `30 10 * * *` | `30 10 * * *` | 0.5 vCPU, 1 GiB | 45 | none | none |
 | [CrowdSec honeypot sightings](/onprem/processors/crowdsec-json-processor/)<br>`crowdsec-json-processor` | `30 20 * * *` | `30 20 * * *` | 0.25 vCPU, 512 MiB | 60 | `CROWDSEC_APIKEY` | none |
-| [Shadowserver honeypot exploitation dashboard](/onprem/processors/shadowserver-dashboard-processor/)<br>`shadowserver-dashboard-processor` | `5 */6 * * *` | `5 */12 * * *` | 0.25 vCPU, 512 MiB | 30 | none | none |
+| [Shadowserver honeypot exploitation dashboard](/onprem/processors/shadowserver-dashboard-processor/)<br>`shadowserver-dashboard-processor` | `5 */6 * * *` | `5 */6 * * *` | 0.25 vCPU, 512 MiB | 30 | none | none |
 | [Google Project Zero 0-day in the wild tracker](/onprem/processors/gpz-0day-itw-gsheet-processor/)<br>`gpz-0day-itw-gsheet-processor` | `0 5 * * *` | `0 5 * * *` | 0.25 vCPU, 512 MiB | 15 | none | none |
 | [Malicious package registry exposure (deps.dev)](/onprem/processors/enrich-malware-exposure-fetch/)<br>`enrich-malware-exposure-fetch` | `0 * * * *` | `0 * * * *` | 0.25 vCPU, 512 MiB | 45 | none | none |
 | [Malware IOC STIX feed publisher](/onprem/processors/malscan-stix-processor/)<br>`malscan-stix-processor` | `0/15 * * * *` | `10 * * * *` | 0.25 vCPU, 512 MiB | 5 | none | none |
@@ -189,8 +189,8 @@ Credentials are those a task cannot run without; a task missing one is applied s
 | [Nuclei templates and Exploit-DB lookup](/onprem/processors/enrich-nuclei-fetch/)<br>`enrich-nuclei-fetch` | `0 * * * *` | `0 * * * *` | 0.5 vCPU, 1 GiB | 45 | none | `/v2/exploits/{exploitUuid}/archive` |
 | [Nmap NSE scripts on GitHub](/onprem/processors/enrich-nse-fetch/)<br>`enrich-nse-fetch` | `0 3 * * *` | `0 3 * * *` | 0.5 vCPU, 1 GiB | 50 | `GITHUB_APP_ID`, `APP_PRIVATE_KEY` | `/v2/exploits/{exploitUuid}/archive` |
 | [Exploit text embeddings](/onprem/processors/enrich-exploit-embed/)<br>`enrich-exploit-embed` | `*/30 * * * *` | `*/30 * * * *` | 0.25 vCPU, 512 MiB | 10 | none | none |
-| [HackerOne Hacktivity disclosed reports](/onprem/processors/hackerone-json-processor/)<br>`hackerone-json-processor` | `15 6 * * *` | `15 * * * *` | 0.25 vCPU, 512 MiB | 60 | none | none |
-| [Bugcrowd CrowdStream submissions and disclosures](/onprem/processors/bugcrowd-json-processor/)<br>`bugcrowd-json-processor` | `30 6 * * *` | `30 * * * *` | 0.25 vCPU, 512 MiB | 60 | none | none |
+| [HackerOne Hacktivity disclosed reports](/onprem/processors/hackerone-json-processor/)<br>`hackerone-json-processor` | `15 6 * * *` | `15 6 * * *` | 0.25 vCPU, 512 MiB | 60 | none | none |
+| [Bugcrowd CrowdStream submissions and disclosures](/onprem/processors/bugcrowd-json-processor/)<br>`bugcrowd-json-processor` | `30 6 * * *` | `30 6 * * *` | 0.25 vCPU, 512 MiB | 60 | none | none |
 | [Trend Micro Zero Day Initiative advisories](/onprem/processors/zdi-rss-processor/)<br>`zdi-rss-processor` | `0 */6 * * *` | `0 */6 * * *` | 0.25 vCPU, 512 MiB | 60 | none | none |
 
 ## Scoring, lifecycle and enrichment
@@ -200,8 +200,8 @@ Credentials are those a task cannot run without; a task missing one is applied s
 | [FIRST EPSS scores (API gap fill)](/onprem/processors/enrich-first-epss-json/)<br>`enrich-first-epss-json` | `0 * * * *` | `0 * * * *` | 0.25 vCPU, 512 MiB | 3 | none | none |
 | [FIRST EPSS daily score snapshots](/onprem/processors/epss-csv-backfill/)<br>`epss-csv-backfill` | `10 4 * * *` | `10 4 * * *` | 0.5 vCPU, 2 GiB | 60 | none | none |
 | [Coalition Exploit Scoring System (ESS)](/onprem/processors/enrich-coalition-cess-json/)<br>`enrich-coalition-cess-json` | `*/30 * * * *` | `*/30 * * * *` | 0.25 vCPU, 512 MiB | 15 | none | none |
-| [Vendor lifecycle pages (Virtuozzo, Scientific Linux)](/onprem/processors/eol-fetch-processor/)<br>`eol-fetch-processor` | `0 5 * * MON` | `0 5 * * *` | 0.25 vCPU, 512 MiB | 15 | none | none |
-| [endoflife.date product lifecycles](/onprem/processors/eol-json-processor/)<br>`eol-json-processor` | `0 3 * * *` | `0 * * * *` | 0.25 vCPU, 512 MiB | 30 | none | none |
+| [Vendor lifecycle pages (Virtuozzo, Scientific Linux)](/onprem/processors/eol-fetch-processor/)<br>`eol-fetch-processor` | `0 5 * * MON` | `0 5 * * MON` | 0.25 vCPU, 512 MiB | 15 | none | none |
+| [endoflife.date product lifecycles](/onprem/processors/eol-json-processor/)<br>`eol-json-processor` | `0 3 * * *` | `0 3 * * *` | 0.25 vCPU, 512 MiB | 30 | none | none |
 | [Google Open Source Insights (deps.dev) package enrichment](/onprem/processors/enrich-googleosi-json/)<br>`enrich-googleosi-json` | `*/15 * * * *` | `*/15 * * * *` | 0.25 vCPU, 512 MiB | 45 | `GITHUB_APP_ID`, `APP_PRIVATE_KEY` | none |
 | [Reference URL classification and exploit capture](/onprem/processors/enrich-references-fetch/)<br>`enrich-references-fetch` | `*/15 * * * *` | `*/15 * * * *` | 0.25 vCPU, 512 MiB | 45 | `GITHUB_APP_ID`, `APP_PRIVATE_KEY` | `/v2/exploits/{exploitUuid}/archive` |
 | [GitHub repository metadata](/onprem/processors/github-enrichment-processor/)<br>`github-enrichment-processor` | `*/15 * * * *` | `*/15 * * * *` | 0.25 vCPU, 512 MiB | 14 | `GITHUB_APP_ID`, `APP_PRIVATE_KEY` | none |

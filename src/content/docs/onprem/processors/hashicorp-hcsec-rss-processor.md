@@ -7,7 +7,7 @@ group: "Vendor security advisories"
 sources: ["processors.json@20b53560", "https://discuss.hashicorp.com/c/security-bulletins/52.rss"]
 checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
 updated: "16 Dec 2026"
-recommendedSchedule: "45 */6 * * *"
+recommendedSchedule: "0 17 * * *"
 rawEndpoint: "none"
 ---
 Imports recent HashiCorp security bulletins keyed on the CVE they fix, with HashiCorp's CVSS vector, and records whether the HashiCorp Cloud Platform (HCP) service and the self-managed product are affected.
@@ -59,8 +59,7 @@ The bulletins are HashiCorp content on its forum, under HashiCorp's website term
 - A bulletin with no CVE gets a minted `HCSEC-YYYY-NNNN` id and a GCVE issuance; the mint is reused on later runs.
 - When the primary id is a CVE, other CVEs in the same bulletin are not linked to it (co-listed CVEs are treated as a bundle, not aliases); the HCSEC and GHSA links stay.
 - CRIT staging is on in the published command: for each matched product, one record for the HCP managed service and one for the self-managed install.
-- A run within 24 hours of the last completed run exits without fetching. With a fixed daily cron only every second day does work, because each run starts slightly less than 24 hours after the previous one finished.
-- Every bulletin in the feed is written again on each real run: the unchanged-content check compares against the wrong id and never matches. The writes are idempotent, so this costs time, not correctness.
+- Every bulletin in the feed is written again on each run: the unchanged-content check compares against the wrong id and never matches. The writes are idempotent, so this costs time, not correctness.
 - Shortcoming: only the first CVSS vector in the text is kept, so a bulletin covering several CVEs with different scores carries one score for all.
 - Shortcoming: affected and fixed versions are prose; the API shows no version ranges for this source.
 
@@ -75,11 +74,11 @@ The bulletins are HashiCorp content on its forum, under HashiCorp's website term
 
 ## Scheduling
 
-Recommended `45 */6 * * *` (UTC). Because of the 24-hour gate, the published daily schedule only imports every second day; starting every six hours gives a real run about every 30 hours, and the starts in between exit after one database read. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler and keep runs from overlapping.
+Recommended `0 17 * * *` (UTC), the published schedule. HashiCorp publishes one or two bulletins a month, so daily is enough. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler and keep runs from overlapping.
 
 ## Hardware
 
-The published CPU and memory fit with room to spare. One feed request per real run, well under 1 MB. Writable `/tmp` only; nothing in `/data`. Database growth: one or two records a month.
+The published CPU and memory fit with room to spare. One feed request per run, well under 1 MB. Writable `/tmp` only; nothing in `/data`. Database growth: one or two records a month.
 
 ## Depends on and feeds
 

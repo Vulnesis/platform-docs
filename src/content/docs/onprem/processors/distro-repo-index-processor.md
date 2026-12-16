@@ -65,7 +65,7 @@ Repository indexes are public package metadata. No advisory text is stored. The 
 - Only binary packages are kept: no file lists, descriptions or dependencies.
 - Shortcoming: history starts at the first run. A build that left a repository before then is unknown.
 - Shortcoming: full RHEL repositories need an entitlement and are not read, only UBI. Arch Linux ARM and BellSoft Hardened Containers are not covered. Alpaquita lists musl and glibc repositories under one release, so a pick may name a build only the other libc has.
-- Shortcoming: advisories are still matched per distribution family, not per release; the response says so with `releaseScoped` false.
+- Advisories are matched per distribution family, not per release; the response says so with `releaseScoped` false.
 
 ## API endpoints
 

@@ -81,7 +81,7 @@ The published CPU and memory fit. Clones are small but there is one per changed 
 
 ## Depends on and feeds
 
-- Nothing must run first. The code runs without the GitHub App credentials (enrichment off), but onprem-k3s keeps the task suspended until they exist.
+- Nothing must run first. Without the GitHub App credentials the task runs and skips GitHub enrichment.
 - Feeds [malscan-stix-processor](/onprem/processors/malscan-stix-processor/) and [summary-processor](/onprem/processors/summary-processor/) (`/v2/malware-trends`).
 
 ## Use cases

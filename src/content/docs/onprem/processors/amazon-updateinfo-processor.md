@@ -72,7 +72,7 @@ The ALAS id, title and `severity` are not stored by this processor; [`alas-rss-p
 
 ## Scheduling
 
-Daily matches Amazon's release rhythm, and the published schedule is already right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. An unchanged release costs two small requests, so running more often costs little.
+Daily matches Amazon's release rhythm, and the published schedule is already right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. An unchanged release costs two small requests, so running more often costs little.
 
 ## Hardware
 

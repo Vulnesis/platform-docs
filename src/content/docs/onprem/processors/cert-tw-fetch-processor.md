@@ -62,7 +62,7 @@ The site states no licence for the notes; the Vulnesis licensing appendix lists 
 - Pagination stops after two consecutive listing pages whose notes are all stored. On an empty database every page is walked until the run's time budget ends, so the full history (about two thousand notes) takes several runs.
 - A score without a vector is labelled CVSS v2.0.
 - No affected product rows are written; "Affected Products" is free text appended to the description, in Chinese for both languages.
-- No AI calls are made, although the manifest passes AI settings to the task.
+- No AI calls are made.
 - Opinion: HTML scraping breaks silently when TWCERT changes its page layout; a run that stores nothing for weeks is the symptom.
 
 ## API endpoints

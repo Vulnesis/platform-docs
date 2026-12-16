@@ -61,7 +61,7 @@ CISA advisories are US government works and not subject to copyright in the Unit
 - Every vector in an advisory gets the advisory's single summary score when there is more than one vector, because the feed carries only the highest score.
 - An advisory is skipped when its URL was seen before and its feed id, title and publication date are unchanged; an edit that keeps those three is not picked up. Use the `--all` or `--force` flag to reprocess.
 - The upstream item, with its full HTML, is archived to the object store; a failed store is quarantined there instead.
-- No AI calls are made, although the manifest passes AI settings to the task.
+- No AI calls are made.
 - Weakness: per-CVE scores exist only on the full advisory page, so per-CVE severity from this source is approximate. KEV alerts carry no vectors, CWEs or products, only the CVE id and title.
 
 ## API endpoints

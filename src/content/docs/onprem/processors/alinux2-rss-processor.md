@@ -78,7 +78,7 @@ The feed is a public package-repository document with no licence statement, and 
 
 Recommended: `0 7 * * FRI` (weekly). The distribution is end of life and the feed rarely changes, so the published schedule is already right. Each run downloads the whole 5 MB document. Unchanged advisories are skipped, so extra runs cost bandwidth but no database work.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap: a run still in progress blocks the next.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap: a run still in progress blocks the next.
 
 ## Hardware
 

@@ -33,9 +33,9 @@ Current at vdb-manager `20b535608311`. The values change with each release: read
 
 ## Source
 
-The BDU is published by Russia's Federal Service for Technical and Export Control at [bdu.fstec.ru](https://bdu.fstec.ru/). The processor reads CIRCL's git mirror, [FSTEC-Dump](https://helga.circl.lu/vulnerability-lookup/FSTEC-Dump), which holds one JSON file per advisory (about 83,000, from 2011 on) with Russian field names and Russian text. The mirror has not committed since March 2026, so the data is currently frozen at that point.
+The BDU is published by Russia's Federal Service for Technical and Export Control at [bdu.fstec.ru](https://bdu.fstec.ru/). The processor reads CIRCL's git mirror, [FSTEC-Dump](https://helga.circl.lu/vulnerability-lookup/FSTEC-Dump), which holds one JSON file per advisory (about 83,000, from 2011 on) with Russian field names and Russian text. The mirror has not committed since March 2026, so the data is frozen at that point.
 
-Each run makes a shallow clone of the mirror into its scratch `/data` directory. The image also carries a copy of the mirror, but a scratch volume mounted on `/data` hides it, so expect a full clone every run. The only outbound host is `helga.circl.lu`.
+The scratch volume is the work directory. The first run starts from the copy of the mirror built into the image and then pulls; later runs pull. The only outbound host is `helga.circl.lu`.
 
 ## Licence and passthrough
 
@@ -77,11 +77,11 @@ The BDU is a Russian government publication; the [licensing appendix](/vdb-api/s
 
 ## Scheduling
 
-Recommended `0 4 * * WED` (UTC), the published schedule: the mirror is frozen, and an unchanged mirror exits after the clone. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap.
+Recommended `0 4 * * WED` (UTC), the published schedule: the mirror is frozen, and an unchanged mirror exits after the pull. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 
-The published CPU and memory fit steady-state runs. Writable `/tmp` and `/data` need room for a clone of about 83,000 small files. The first run writes every record and will not finish inside the published expected duration; because a truncated run is marked done, raise the expected duration (and the Job deadline) for the first run, or the database keeps only part of the BDU until the mirror next changes. It adds about 83,000 records.
+The published CPU and memory fit steady-state runs. Writable `/tmp` and the scratch volume need room for a working copy of about 83,000 small files. The first run writes every record and will not finish inside the published expected duration; because a truncated run is marked done, raise the expected duration (and the Job deadline) for the first run, or the database keeps only part of the BDU until the mirror next changes. It adds about 83,000 records.
 
 ## Depends on and feeds
 

@@ -60,7 +60,7 @@ PyPI metadata is published under the PyPI terms of use; package contents are lic
 - Versions your reviewers cleared as false positives are never flagged again. The project's declared author, maintainer and emails are never recorded as threat actors; an attribution pass links actors only on a substantive basis.
 - With a SystemOne endpoint configured, a decision model may drop a detection only when near-certain it is safe; without one (the on-prem default) every detection is kept.
 - Each record notes whether the project is also on conda-forge.
-- Opinion: a run that hits its time budget still moves its position to the end of the changelog it fetched, so projects it did not reach are skipped until they publish again. At the published size this is rare, but a slow database or a burst of releases loses coverage silently.
+- A run that hits its time budget keeps its position at the first project it did not reach and reports the run as truncated; the next run continues from there.
 - Opinion: `source` `pypi` is shared with the PyPA advisory database ingest. Filter on the `GCVE-110-PYPI-` prefix to see only this processor's records.
 
 ## API endpoints
@@ -74,7 +74,7 @@ PyPI metadata is published under the PyPI terms of use; package contents are lic
 
 ## Scheduling
 
-Keep the published schedule, `0/30 * * * *`: PyPI publishes all day and short runs keep each changelog slice small, which also limits the skip described above. Runs never overlap: a run still going blocks the next, and a run with no new serials does almost nothing. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
+Keep the published schedule, `0/30 * * * *`: PyPI publishes all day and short runs keep each changelog slice small. Runs never overlap: a run still going blocks the next, and a run with no new serials does almost nothing. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 ## Hardware
 
@@ -82,7 +82,7 @@ The published CPU and memory fit. Sdists are downloaded with a size bound into m
 
 ## Depends on and feeds
 
-- Nothing must run first. The code runs without the GitHub App credentials (enrichment off), but onprem-k3s keeps the task suspended until they exist.
+- Nothing must run first. Without the GitHub App credentials the task runs with GitHub enrichment off.
 - Feeds [malscan-stix-processor](/onprem/processors/malscan-stix-processor/) and [summary-processor](/onprem/processors/summary-processor/) (`/v2/malware-trends`). Complements [pypi-git-processor](/onprem/processors/pypi-git-processor/), which brings in PyPI vulnerability advisories.
 
 ## Use cases

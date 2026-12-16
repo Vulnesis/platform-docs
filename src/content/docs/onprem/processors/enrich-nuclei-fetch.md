@@ -60,7 +60,7 @@ Nuclei templates are MIT licensed; keep the copyright notice if you redistribute
 - Exploit-DB answers that are not JSON (such as a bot challenge page) are skipped silently, so a blocked egress path looks like "no exploit".
 - Exploit records that other processors already wrote for the CVE are linked to it as well.
 - Bodies are archived only when an object store bucket is configured; otherwise the record holds the URL alone.
-- Opinion: the `/v2/vuln/{identifier}/nuclei` route and the `nuclei` and `exploitdb` filters on `/v2/exploits` read template and Exploit-DB markers that this processor does not set, so on a fresh install they return nothing even when this processor has found templates. Use `/v2/exploits/{identifier}` instead.
+- The `/v2/vuln/{identifier}/nuclei` route and the `nuclei` and `exploitdb` filters on `/v2/exploits` read template and Exploit-DB markers that this processor does not set, so on a fresh install they return nothing even when this processor has found templates. Use `/v2/exploits/{identifier}` instead.
 - Opinion: path probing misses templates that ProjectDiscovery files under another protocol directory or renames.
 
 ## API endpoints

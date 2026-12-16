@@ -7,7 +7,7 @@ group: "Known exploited and threat activity"
 sources: ["processors.json@20b53560", "https://github.com/enisaeu/CNW"]
 checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
 updated: "16 Dec 2026"
-recommendedSchedule: "30 */6 * * *"
+recommendedSchedule: "30 8 * * *"
 rawEndpoint: "none"
 ---
 `eukev-json-processor` loads the European Union Agency for Cybersecurity (ENISA) list of known exploited vulnerabilities into the shared KEV store under the source `enisa`. It adds CVEs exploited against EU targets that CISA does not list.
@@ -54,7 +54,6 @@ Vulnesis lists ENISA EU KEV under CC-BY 4.0. Check the repository's own licence 
 
 ## Processing conditions and source shortcomings
 
-- Freshness gate: a run exits with no work if the last load finished less than the stored window ago. On a new install the window is 24 hours.
 - Each run upserts the whole list, keyed on CVE and source. Entries with no `cveID` are skipped.
 - ENISA's `-` placeholder and blank values become empty. A list or a string is accepted for `exploitationType`, `threatActorsExploiting` and `cwes`.
 - Dates are read as year-first (`2026/07/10`, `2026-07-10`) before day-first forms. An empty, `-` or `TBC` date keeps the stored date. On first insert it falls back to the run time.
@@ -75,9 +74,9 @@ Vulnesis lists ENISA EU KEV under CC-BY 4.0. Check the repository's own licence 
 
 ## Scheduling
 
-Recommended: `30 */6 * * *`. The published schedule is daily, and because the 24-hour freshness window is measured from the end of the previous run, every second daily run is skipped. With a six-hourly schedule, skipped runs cost one database read and the list refreshes about once a day, which is enough for an irregular list.
+Recommended: `30 8 * * *`, the published schedule. ENISA updates the list irregularly, so one refresh a day is enough.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

@@ -7,7 +7,7 @@ group: "Scoring, lifecycle and enrichment"
 sources: ["processors.json@20b53560", "https://endoflife.date/api/v1/products/full"]
 checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
 updated: "16 Dec 2026"
-recommendedSchedule: "0 * * * *"
+recommendedSchedule: "0 3 * * *"
 rawEndpoint: "none"
 ---
 This processor loads the whole endoflife.date catalogue in one request: every product, its release cycles with LTS, active support, end-of-life and extended support dates, and the purl and CPE identifiers used to match your components to a product.
@@ -58,7 +58,6 @@ The endoflife.date project publishes its content under the MIT licence; check th
 - Each product is written on its own; a product that fails to store is quarantined to the object store and the rest continue. The run then exits non-zero.
 - A product's releases and identifiers are replaced as a set on every run, so a release or identifier removed upstream disappears from the VDB.
 - The `is*` flags are stored as endoflife.date computed them on the day of the run; the API does not recompute them from the dates. A release that passes its `eolFrom` date reads as supported until the next successful run.
-- The processor skips its fetch when the previous successful run finished less than 24 hours earlier. Because that time is recorded at the end of a run, a daily schedule at the same time each day skips every second day. See Scheduling.
 - Opinion: matching depends on upstream identifiers. Many products carry only a generic purl (for example `pkg:generic/...`) or none, so an SBOM component that does not match an identifier gets no EOL answer even when the product is listed.
 - Opinion: release names are cycles such as `3.12` or `22`, not full versions; mapping a component version to a cycle is left to the consumer.
 
@@ -71,9 +70,9 @@ The endoflife.date project publishes its content under the MIT licence; check th
 
 ## Scheduling
 
-Recommended: `0 * * * *` (hourly). The catalogue changes a few times a week across all products, and the aim is a refresh about once a day so `isEol` flags stay at most a day stale. The published daily schedule fetches only every second day because of the 24-hour freshness skip described above. Running hourly works around it: the processor fetches at the first run 24 hours after the previous fetch finished (about every 25 hours), and every other run exits after one database read.
+Recommended: `0 3 * * *`, the published schedule. The catalogue changes a few times a week across all products, and a daily refresh keeps `isEol` flags at most a day stale.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. A skipped run costs one database read.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

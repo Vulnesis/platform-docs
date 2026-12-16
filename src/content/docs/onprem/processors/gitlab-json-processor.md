@@ -7,7 +7,7 @@ group: "Ecosystem advisory databases"
 sources: ["processors.json@20b53560", "https://gitlab.com/gitlab-org/cves"]
 checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
 updated: "16 Dec 2026"
-recommendedSchedule: "20 */6 * * *"
+recommendedSchedule: "0 8 * * *"
 rawEndpoint: "none"
 ---
 This processor imports the CVE records GitLab publishes for its own products (GitLab CE/EE, Runner and related components) and turns each one into cloud-resource (CRIT) records for GitLab.com and self-managed installs.
@@ -60,7 +60,6 @@ The repository does not carry a licence that the Vulnesis licensing appendix rec
 - Files without a CVE id are skipped. Files that fail to parse are quarantined and the run continues.
 - Each file's hash is compared with the stored one; unchanged records are not rewritten.
 - With `--emit-crit=true` (set in the published command), every record yields two CRIT records, `gitlab_saas` and `gitlab_self_managed`, both marked fixed. Mentions of Runner, Dedicated, Dependency Proxy or Container Registry add more. A record that matches no CRIT template is offered to AI CRIT inference instead.
-- The processor skips its run if the last completed run was less than 24 hours ago. With the published daily schedule, a run that starts a few minutes earlier than the previous one finished is skipped, so in practice it updates every second day.
 - The `gitlab` source name is shared with the [Gemnasium processor](/onprem/processors/gemnasium-git-processor/). For a CVE both know, whichever ran last owns the record's title, vector and raw payload.
 - No AI enrichment runs on these records.
 - The same records reach the VDB through MITRE's CVE list, so this source mostly adds a second, GitLab-tagged copy plus the CRIT records.
@@ -77,9 +76,9 @@ The repository does not carry a licence that the Vulnesis licensing appendix rec
 
 ## Scheduling
 
-Recommended: `20 */6 * * *`. Because of the 24-hour skip rule, running every six hours gives an update every 24 to 30 hours; skipped runs cost one database lookup. The published daily schedule is not right: it updates every other day. Runs never overlap; a run reaching its time budget stops cleanly and the next one resumes through the per-record hashes.
+Recommended: `0 8 * * *`, the published schedule. New records cluster around GitLab's twice-monthly patch releases, so daily is enough. Runs never overlap; a run reaching its time budget stops cleanly and the next one resumes through the per-record hashes.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 ## Hardware
 

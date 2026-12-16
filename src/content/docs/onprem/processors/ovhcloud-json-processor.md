@@ -53,11 +53,11 @@ Status pages are OVHcloud content under its website terms; no open licence is st
 ## Processing conditions and source shortcomings
 
 - An incident with no CVE id is ignored.
-- The reference is attached to every per-source record you already hold for the CVE. A CVE you do not hold yet is skipped; since each run re-reads the incident history, it is linked on a later run once the CVE exists.
+- The reference is attached to every per-source record you already hold for the CVE. A CVE you do not hold is skipped; since each run re-reads the incident history, it is linked on a later run once the CVE exists.
 - A run within 24 hours of the last completed run exits without fetching.
 - The same CVE in incidents on two status pages gives two references.
 - CRIT staging is on in the published command: one record per CVE and source record for the OVHcloud service the incident names. Incidents with no mapped product are offered to CRIT inference.
-- Every run inserts every reference again: duplicates are not detected, so each CVE record gains one more copy of the same OVHcloud link per run. Run this processor sparingly until that is fixed.
+- Every run inserts every reference again: duplicates are not detected, so each CVE record gains one more copy of the same OVHcloud link per run. Run this processor sparingly.
 - Shortcoming: incidents are operational notices, not advisories: no OVHcloud id, no score, no affected versions, and the CVE is often added in a later update rather than the title.
 
 ## API endpoints
@@ -70,7 +70,7 @@ Status pages are OVHcloud content under its website terms; no open licence is st
 
 ## Scheduling
 
-Recommended `0 6 * * THU` (UTC), the published schedule, and no more often: CVE incidents are rare, and every run adds duplicate references. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler and keep runs from overlapping.
+Recommended `0 6 * * THU` (UTC), the published schedule, and no more often: CVE incidents are rare, and every run adds duplicate references. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler and keep runs from overlapping.
 
 ## Hardware
 

@@ -58,7 +58,7 @@ conan-center-index is published under the MIT licence; the libraries the recipes
 - An advisory needs one piece of evidence, a known-bad owner, or two weaker signals together; reputation alone never publishes. Dual-use code execution without evidence becomes a vulnerability advisory (`GCVE-110-VULN-CONAN-`).
 - Versions your reviewers cleared as false positives are never flagged again. Commit authors and emails are never recorded as threat actors; an attribution pass links actors only on a substantive basis.
 - With a SystemOne endpoint configured, a decision model may drop a detection only when near-certain it is safe; without one (the on-prem default) every detection is kept.
-- The saved commit moves to the new head at the end of every run, even one cut short by its time budget, so recipes not reached are not revisited until they change again.
+- A run cut short by its time budget keeps its position at the first recipe it did not reach and reports the run as truncated; the next run continues from there.
 - Opinion: with the published setup each run starts from a fresh depth-1 clone, which has no history to compare against the saved commit. The first run enumerates the tree; later runs find no changed recipes. Keep the clone on a persistent volume with `--repo-dir` so pulls build up history.
 - Opinion: recipes are reviewed before merge, so malware here is unlikely; the value is coverage of the C and C++ supply chain in package lookups.
 
@@ -81,7 +81,7 @@ The published CPU and memory fit the clone and scan. The depth-1 checkout needs 
 
 ## Depends on and feeds
 
-- Nothing must run first. The code runs without the GitHub App credentials (enrichment off), but onprem-k3s keeps the task suspended until they exist.
+- Nothing must run first. Without the GitHub App credentials the task runs with GitHub enrichment off.
 - Feeds [malscan-stix-processor](/onprem/processors/malscan-stix-processor/) and [summary-processor](/onprem/processors/summary-processor/) (`/v2/malware-trends`).
 
 ## Use cases

@@ -59,7 +59,7 @@ CERT.LV publishes the feed without a stated licence; the [licensing appendix](/v
 - The record's advisory link is the original CERT/CC or CISA URL, not a cert.lv page.
 - An item is skipped when its link, title and publication date are unchanged since the last run. Use `--all` or `--force` to reprocess.
 - Impact and Solution text is kept only in the archived item, not in API descriptions or `solutions`.
-- The upstream item is archived to the object store. No AI calls are made, although the manifest passes AI settings.
+- The upstream item is archived to the object store. No AI calls are made.
 - Weakness: this feed adds little that is unique. The same notes arrive first-hand, with richer fields, from [certcc-json-processor](/onprem/processors/certcc-json-processor/) and [cert-us-rss-processor](/onprem/processors/cert-us-rss-processor/), so most CVEs gain a duplicate per-source record with the same text.
 
 ## API endpoints

@@ -78,7 +78,7 @@ Each PoC repository carries its own licence, and many carry none, which reserves
 
 ## Scheduling
 
-Recommended: `0 4 * * *`. Code search is slow under GitHub's rate limits, and new PoCs appearing within a day is enough for triage; the published schedule is right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. Each run walks all passes until it reaches its time budget; unchanged files are skipped by hash, so running more often mostly spends your GitHub App's rate limit.
+Recommended: `0 4 * * *`. Code search is slow under GitHub's rate limits, and new PoCs appearing within a day is enough for triage; the published schedule is right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. Each run walks all passes until it reaches its time budget; unchanged files are skipped by hash, so running more often mostly spends your GitHub App's rate limit.
 
 ## Hardware
 

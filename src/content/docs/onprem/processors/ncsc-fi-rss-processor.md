@@ -65,7 +65,7 @@ The Vulnesis licensing appendix lists NCSC-FI under vendor terms where redistrib
 - Alerts and notices always get a minted id, one per article URL, reused on later runs. Finnish and English editions are paired by URL; an English item with no Finnish partner becomes its own record.
 - An item is reprocessed only when its content hash changes.
 - Affected versions are cut from text such as "(Version 10.1.85 and earlier)" and stored as an upper bound including any trailing words, so the bound is often not a clean version string. Vendor names come from a short keyword list (Cisco, Fortinet, Ubiquiti and others) or, failing that, the first word of the product string.
-- Only the items currently in each feed are read; there is no back-catalogue fetch.
+- Only the items in each feed at run time are read; there is no back-catalogue fetch.
 - Sequence numbers for minted ids are continued for the current and previous year only.
 - No AI calls are made, although the manifest passes AI settings to the task.
 - Opinion: the summaries are free text in a stable layout; a layout change on the NCSC-FI side drops CVSS, CWE or products without any error.

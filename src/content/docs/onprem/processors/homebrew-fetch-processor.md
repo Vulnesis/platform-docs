@@ -82,7 +82,7 @@ The published CPU and memory fit. `/tmp` use is small. The first run fetches the
 
 ## Depends on and feeds
 
-- Nothing must run first. Tap discovery and enrichment need the GitHub App credentials; onprem-k3s keeps the task suspended until they exist.
+- Nothing must run first. Tap discovery and enrichment need the GitHub App credentials; without them the task runs and skips both.
 - Feeds [malscan-stix-processor](/onprem/processors/malscan-stix-processor/) and [summary-processor](/onprem/processors/summary-processor/) (`/v2/malware-trends`).
 
 ## Use cases

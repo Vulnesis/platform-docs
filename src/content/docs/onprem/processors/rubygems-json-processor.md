@@ -59,7 +59,7 @@ RubyGems.org data is published under its own terms of service; gem contents are 
 - Versions your reviewers cleared as false positives are never flagged again. Declared authors and emails are never recorded as threat actors; an attribution pass links actors only on a substantive basis.
 - With a SystemOne endpoint configured, a decision model may drop a detection only when near-certain it is safe; without one (the on-prem default) every detection is kept.
 - Opinion: the feeds hold only the latest 50 entries each and there is no change serial. Any version pushed out of both feeds between two runs is never seen; at an hourly interval a busy hour exceeds that easily.
-- Opinion: the saved position is the newest version processed, so versions a run did not reach before its time budget are skipped too.
+- A run that stops at its time budget keeps its position at the first version it did not reach and reports the run as truncated; the next run continues from there.
 
 ## API endpoints
 
@@ -80,7 +80,7 @@ The published CPU and memory fit. At most 100 gems are fetched per run, so netwo
 
 ## Depends on and feeds
 
-- Nothing must run first. The code runs without the GitHub App credentials (enrichment off), but onprem-k3s keeps the task suspended until they exist.
+- Nothing must run first. The GitHub App credentials are optional: without them the task runs and skips GitHub enrichment.
 - Feeds [malscan-stix-processor](/onprem/processors/malscan-stix-processor/) and [summary-processor](/onprem/processors/summary-processor/) (`/v2/malware-trends`).
 
 ## Use cases

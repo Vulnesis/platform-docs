@@ -35,7 +35,7 @@ Current at vdb-manager `20b535608311`. The values change with each release: read
 
 The Haskell Security Response Team publishes advisories in the `haskell/security-advisories` git repository: Markdown files with a TOML header (`[advisory]`, `[[affected]]`, `[[references]]`). The catalogue is small, tens of advisories, growing by a few a month.
 
-Each run makes a shallow clone into `/data` from `github.com` (the only outbound host). Hackage has no other authoritative advisory source.
+The repository comes from `github.com` (the only outbound host). The scratch volume is the work directory: the first run starts from the copy built into the image and then pulls, and later runs pull. Hackage has no other authoritative advisory source.
 
 ## Licence and passthrough
 
@@ -62,7 +62,7 @@ The Vulnesis licensing appendix lists the Haskell advisory database under Creati
 - Any fenced code block tagged with a programming language (including `haskell`) creates an exploit entry. This means "the advisory contains code", not a verified exploit.
 - Records keyed on an `HSEC-` id get a GCVE identifier.
 - No AI enrichment runs in this processor.
-- The repository head is recorded as done even when a run stops at its time limit or some files fail, so those files are retried only after the next upstream commit. With this volume a run rarely comes near the limit.
+- A run that stops at its time limit keeps its position at the first file it did not reach and reports the run as truncated; the next run continues from there.
 - Shortcoming: the TOML has no publication date, so it is taken from the file's first git commit. The clone is depth 1, so every file reports the latest commit's date. Where another source holds the same CVE the earlier date wins; HSEC-only records carry the date of the first import's latest commit, not the advisory's real date.
 - Shortcoming: version ranges are per package, not per declaration, so affected functions are bounded only by the package range.
 
@@ -76,11 +76,11 @@ The Vulnesis licensing appendix lists the Haskell advisory database under Creati
 
 ## Scheduling
 
-Recommended `0 4 * * *`. The published schedule runs weekly, which is enough for the volume but can hold a new advisory for six days; daily costs a shallow clone and an early exit when the repository head has not changed. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. When the head has changed, every advisory file is read and files whose content is unchanged are skipped.
+Recommended `0 4 * * *`. The published schedule runs weekly, which is enough for the volume but can hold a new advisory for six days; daily costs a pull and an early exit when the repository head has not changed. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. When the head has changed, every advisory file is read and files whose content is unchanged are skipped.
 
 ## Hardware
 
-CPU fits. Memory: at start-up the processor loads every CVE id held in your database (all sources) to link exploits, so memory grows with the VDB, not with this source. On a populated install raise memory to 1 GiB. Scratch use in `/data` is a few MB, network per run is one shallow clone, and database growth is tens of records.
+CPU fits. Memory: at start-up the processor loads every CVE id held in your database (all sources) to link exploits, so memory grows with the VDB, not with this source. On a populated install raise memory to 1 GiB. Scratch use is a few MB, network per run is one pull, and database growth is tens of records.
 
 ## Depends on and feeds
 

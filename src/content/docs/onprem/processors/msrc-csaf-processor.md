@@ -65,8 +65,8 @@ The documents are published by Microsoft under its website terms of use and carr
 - VEX statuses override the CSAF statuses for the same products; VEX remediations are added.
 - With the LLM gateway configured ([Bring your own AI](/onprem/components/ai/)), each changed advisory gets CWE, ATT&CK, affected-function and tree-sitter inference. Without it these fields stay empty.
 - CRIT records for Azure services are not produced on the published command; adding `--emit-crit=true` to the processor's arguments turns them on.
-- Shortcoming: CVE records reach MSRC content only through `x_aliases`, because the record is keyed on `msrc_CVE-...`. From vdb-api `eb3f16f` a `msrc_CVE-` id is found when sent in its stored case; an older API image upper-cases the prefix and does not find it, and `msrcPatches` in `/v2/vuln/{identifier}/advisories` stays empty for a CVE. The `/v2/msrc/...` routes work on both.
-- `csafUrl`, `vexUrl` and `manifestUrl` in the MSRC routes link the archived documents. From vdb-api `eb3f16f` with `PUBLIC_BASE_URL` set (onprem-k3s sets it), these links point at `/v2/archive-files/...` on your own API, served from your bucket; otherwise they name Vulnesis's hosted archive on vulnes.is.
+- The record is keyed on `msrc_CVE-...`, so CVE records reach MSRC content through `x_aliases`. A `msrc_CVE-` id is found by direct lookup when sent in its stored case.
+- `csafUrl`, `vexUrl` and `manifestUrl` in the MSRC routes link the archived documents. With `PUBLIC_BASE_URL` set (onprem-k3s sets it to your API hostname), these links point at `/v2/archive-files/...` on your own API, served from your bucket.
 - Shortcoming: affected products are Microsoft product names (for example "Windows Server 2022"), with KB build numbers rather than version ranges.
 
 ## API endpoints
@@ -75,11 +75,11 @@ The documents are published by Microsoft under its website terms of use and carr
 - [`/v2/vuln/{identifier}`](/vdb-api/reference/endpoints/): the CVE record lists the MSRC advisory in `x_aliases`.
 - With AI enrichment: `/v2/vuln/{identifier}/cwe-guidance`, `/attack-techniques` and `/tree-sitter` for the advisory.
 
-**Raw endpoint:** none: CSAF and VEX documents are archived to the object store but not served by your API (see the `vulnes.is` link issue above).
+**Raw endpoint:** none. CSAF and VEX documents are archived to the object store and reached through the archive links in the MSRC routes.
 
 ## Scheduling
 
-Recommended `30 19 * * *` (UTC): after the Patch Tuesday release, so a release lands the same day. The published 16:00 UTC run is before the release and picks it up a day late. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler and keep runs from overlapping. Because any change to `changes.csv` (most days) triggers a full re-download, each extra run costs about an hour of fetching; add an extra Tuesday evening run rather than hourly runs.
+Recommended `30 19 * * *` (UTC): after the Patch Tuesday release, so a release lands the same day. The published 16:00 UTC run is before the release and picks it up a day late. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler and keep runs from overlapping. Because any change to `changes.csv` (most days) triggers a full re-download, each extra run costs about an hour of fetching; add an extra Tuesday evening run rather than hourly runs.
 
 ## Hardware
 

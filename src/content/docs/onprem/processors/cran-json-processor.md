@@ -37,7 +37,7 @@ CRAN publishes source tarballs and accepts new releases every day, well under 20
 
 Outbound hosts: `crandb.r-pkg.org`, `cran.r-project.org`, `api.github.com`, `raw.githubusercontent.com` (a third-party known-bad indicator feed), and your decision endpoint if configured.
 
-`GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY` let it read the GitHub repository named in `URL` or `BugReports`, and attribute malware records. The code runs without them (skipping that enrichment), but the manifest marks them required, so onprem-k3s applies the task suspended until both are in its secrets.
+`GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY` let it read the GitHub repository named in `URL` or `BugReports`, and attribute malware records. Both are optional: without them the task runs and skips that enrichment.
 
 ## Licence and passthrough
 
@@ -59,7 +59,7 @@ Each package is under its own `License` and is scanned, not served. crandb state
 - Scanning covers `configure`, `configure.win`, `cleanup`, `src/Makevars` (run at install time), `DESCRIPTION`, `NAMESPACE` and `.R` files, bounded in size, plus a known-bad domain, IP and URL match.
 - A malware advisory needs factual evidence; weak signals alone never file one. A dual-use capability without evidence becomes a weakness advisory (`GCVE-110-VULN-CRAN-...`), unless OpenSSF lists that release as malicious.
 - A configured, switched-on decision endpoint may clear a detection it is nearly certain is benign; without one every detection is kept. Reviewer-cleared and Vulnesis-published versions are never filed. The declared `Maintainer`, author and emails are never recorded as threat actors.
-- The resume point is the newest release date seen. A run cut short, or more than 200 releases between runs (after downtime, say), leaves older releases unprocessed for good. History before the first run is not backfilled.
+- A run cut short keeps its position at the first release it did not reach and reports the run as truncated; the next run continues from there. More than 200 releases between runs (after downtime, say) leaves the older releases unprocessed. History before the first run is not backfilled.
 - Opinion: R packages with compiled code legitimately call `system()` in `configure`, so this ecosystem is prone to false positives. Use a decision endpoint or review new `GCVE-110-CRAN` records.
 
 ## API endpoints

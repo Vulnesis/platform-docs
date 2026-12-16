@@ -61,7 +61,7 @@ The API is public and needs no key, but Atlassian states no redistribution licen
 - No CVSS score is derived from the description by Vulnesis for this source, because Atlassian supplies one.
 - With `--emit-crit=true` (set in the published command), each CVE is matched to Atlassian products (Jira, Confluence, Bitbucket, Bamboo, Crowd, Fisheye) and a CRIT record is published; records with no match are queued for [CRIT inference](/onprem/processors/crit-inference-processor/).
 - Product versions are read only to find which products a CVE touches. The version strings and the per-version state Atlassian publishes are discarded, so affected rows name the product with no version range or fixed version. A product listed for a CVE under any state is recorded as affected.
-- Opinion: the per-version view is the main value of this source over the CVE record, and it does not reach the API today. Use Atlassian's tracking ticket (in `references`) for the fixed versions.
+- The per-version view does not reach the API. Use Atlassian's tracking ticket (in `references`) for the fixed versions.
 
 ## API endpoints
 
@@ -76,7 +76,7 @@ The API is public and needs no key, but Atlassian states no redistribution licen
 
 Recommended: `0 6 * * *` (daily, 06:00 UTC), the published schedule. One request a day catches out-of-band critical advisories within a day, and unchanged records are skipped, so running more often costs little but gains little.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. A run that reaches its time limit stops; the remaining records are picked up next run because skipping is per record.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run that reaches its time limit stops; the remaining records are picked up next run because skipping is per record.
 
 ## Hardware
 

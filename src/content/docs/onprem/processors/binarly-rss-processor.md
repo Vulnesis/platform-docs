@@ -74,7 +74,7 @@ The Vulnesis licensing appendix lists Binarly Advisory under vendor terms where 
 
 Recommended: `0 7 * * *` (daily, 07:00 UTC). One feed request per run, and advisories already stored are skipped, so daily runs cost almost nothing and shorten the delay for batches Binarly publishes mid-week. The published schedule (weekly, Wednesday) is safe but slower.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

@@ -39,7 +39,7 @@ Outbound host: `api.first.org` (HTTPS). The processor makes at most two small re
 
 ## Licence and passthrough
 
-FIRST offers EPSS free of charge and asks users to cite it; Vulnesis has not yet had redistribution confirmed by FIRST, so check FIRST's EPSS usage terms before you redistribute scores. The score, percentile, scoring date and model version are stored as FIRST published them, tagged as EPSS. If you pass API output on to others, keep the EPSS attribution with the scores.
+FIRST offers EPSS free of charge and asks users to cite it; check FIRST's EPSS usage terms before you redistribute scores. The score, percentile, scoring date and model version are stored as FIRST published them, tagged as EPSS. If you pass API output on to others, keep the EPSS attribution with the scores.
 
 ## Data mapping
 
@@ -73,7 +73,7 @@ FIRST offers EPSS free of charge and asks users to cite it; Vulnesis has not yet
 
 Recommended: `0 * * * *` (hourly). FIRST publishes new scores once a day, so more frequent runs only repeat the same lookup; the published schedule is already right. If you run [epss-csv-backfill](/onprem/processors/epss-csv-backfill/) daily, this processor is optional.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. A run with nothing to score exits after one database query, so extra runs cost very little.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run with nothing to score exits after one database query, so extra runs cost very little.
 
 ## Hardware
 

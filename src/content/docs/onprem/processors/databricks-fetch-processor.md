@@ -46,7 +46,7 @@ Knowledge Base articles are Databricks content under Databricks' website terms; 
 | Upstream field | API field | Route |
 |---|---|---|
 | CVE in the URL path, other `CVE-` ids in the body | `cveMetadata.cveId` (one record per CVE) | `/v2/vuln/{identifier}` |
-| `Bulletin ID: DB-YYYY-NN` | alias candidate | none today |
+| `Bulletin ID: DB-YYYY-NN` | alias candidate | none |
 | Article title | `containers.cna.title` | `/v2/vuln/{identifier}` |
 | Problem, Cause and Solution sections | `containers.cna.descriptions` | `/v2/vuln/{identifier}/advisories` |
 | `CVSSvN.N` table cell or prose vector | `containers.cna.metrics` (`cvssV3_1`) | `/v2/vuln/{identifier}` |
@@ -73,7 +73,7 @@ Knowledge Base articles are Databricks content under Databricks' website terms; 
 
 ## Scheduling
 
-Recommended `0 6 * * SAT` (UTC), the published schedule. With one or two bulletins a year, weekly is plenty. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler and keep runs from overlapping. Each run fetches the sitemap and only new bulletin pages, so extra runs cost one request each.
+Recommended `0 6 * * SAT` (UTC), the published schedule. With one or two bulletins a year, weekly is plenty. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler and keep runs from overlapping. Each run fetches the sitemap and only new bulletin pages, so extra runs cost one request each.
 
 ## Hardware
 

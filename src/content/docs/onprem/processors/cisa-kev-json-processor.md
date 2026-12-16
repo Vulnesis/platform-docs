@@ -7,7 +7,7 @@ group: "Known exploited and threat activity"
 sources: ["processors.json@20b53560", "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
 checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
 updated: "16 Dec 2026"
-recommendedSchedule: "30 */6 * * *"
+recommendedSchedule: "30 1 * * *"
 rawEndpoint: "none"
 ---
 `cisa-kev-json-processor` downloads the full CISA KEV catalogue on each run and stores one KEV entry per CVE under the source `CISA`. Every KEV-aware route and gate in your vdb-api depends on it.
@@ -56,7 +56,7 @@ The catalogue is a US government work, which Vulnesis lists as public domain (17
 
 ## Processing conditions and source shortcomings
 
-- Freshness gate: a run first checks when the catalogue was last loaded and exits with no work if that was less than the stored window ago. On a new install the window is 24 hours.
+- Freshness gate: a run first checks when the catalogue was last loaded and exits with no work if that was too recent. A daily schedule runs every day.
 - The whole catalogue is upserted on every run that passes the gate, in batches of 500. Each entry is keyed on CVE and source, so a re-run is safe. If one entry fails, only that entry is skipped, but the run then exits with an error.
 - Entries without a `cveID` are not archived.
 - Unparseable `dateAdded` or `dueDate` values fall back to the run time. CISA has not published such a date so far.
@@ -74,13 +74,13 @@ The catalogue is a US government work, which Vulnesis lists as public domain (17
 - `/v2/vuln/{identifier}/remediation-plan`: a KEV deadline with `source: "cisa-kev"`.
 - `/v2/exploits` (`inKev`) and the CLI's SCA enrichment KEV flags.
 
-**Raw endpoint:** none. Each entry is archived to the object store as JSON, but the API does not serve it. `GET /v2/raw/sources` lists `cisa-kev` as a bundle archive, but no processor writes that archive.
+**Raw endpoint:** none. Each entry is archived to the object store as JSON, but the API does not serve it. CISA KEV is a bundle source, so its records are not retrievable one at a time through the raw routes.
 
 ## Scheduling
 
-Recommended: `30 */6 * * *`. The published schedule is daily, and the freshness window is 24 hours, measured from the end of the previous run. The next daily start therefore falls inside the window and is skipped, so with the published schedule the catalogue refreshes only every second day. Running every six hours costs one database read on skipped runs and gives a refresh roughly once a day.
+Recommended: `30 1 * * *`, the published schedule. CISA changes the catalogue a few times a week, so a daily run keeps it current.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap: a run still in progress blocks the next.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap: a run still in progress blocks the next.
 
 ## Hardware
 

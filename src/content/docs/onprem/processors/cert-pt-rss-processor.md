@@ -60,7 +60,7 @@ CNCS states no redistribution licence for the feed; Vulnesis treats a public adv
 - One vector (the first on the page) is applied to every CVE in the alert. A score stated without a vector is stored with a severity computed from it.
 - CVE ids are read from the whole page, not only the article body, so ids in page furniture can be attached.
 - Co-listed CVEs are not recorded as aliases. Unchanged items (same id, date and title) are skipped; use `--all` or `--force` to reprocess.
-- The upstream item is archived to the object store. No AI calls are made, although the manifest passes AI settings.
+- The upstream item is archived to the object store. No AI calls are made.
 - Weakness: descriptions are Portuguese only, so the Vulnesis keyword-derived CVSS v4.0 rarely applies, and threat and malicious-code alerts have no product or version data at all.
 
 ## API endpoints

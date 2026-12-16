@@ -35,7 +35,7 @@ Current at vdb-manager `20b535608311`. The values change with each release: read
 
 The OCaml security team publishes advisories in the `ocaml/security-advisories` git repository as Markdown files carrying a block in their own key-value format (`id`, `published`, `modified`, `aliases`, `severity`, `affected`, `events`, `references`, `cwe`). It is not OSV. The catalogue holds tens of advisories and grows by a few a year.
 
-Each run makes a shallow clone into `/data` from `github.com`, the only outbound host.
+The repository comes from `github.com`, the only outbound host. The scratch volume is the work directory: the first run starts from the copy built into the image and then pulls, and later runs pull.
 
 ## Licence and passthrough
 
@@ -62,7 +62,7 @@ The Vulnesis licensing appendix lists the OCaml advisory database under Creative
 - `events` commit hashes become commit references, not ranges.
 - Any fenced code block tagged with a programming language creates an exploit entry: "the advisory contains code", not a verified exploit.
 - No AI enrichment runs in this processor.
-- The repository head is recorded as done even when a run stops at its time limit or some files fail, so those files are retried only after the next upstream commit. With this volume a run rarely comes near the limit.
+- A run that stops at its time limit keeps its position at the first file it did not reach and reports the run as truncated; the next run continues from there.
 - Shortcoming: `>` is stored as inclusive, so the boundary version itself is wrongly shown as affected; `!=` exclusions are lost. Opam versions are labelled `semver` although opam ordering differs.
 - Shortcoming: an advisory whose block cannot be parsed is skipped with a log line and no record.
 
@@ -80,7 +80,7 @@ Recommended `0 3 * * MON`, the published schedule: the source changes a few time
 
 ## Hardware
 
-CPU fits. Memory: at start-up the processor loads every CVE id in your database (all sources) to link exploits, so memory grows with the VDB, not with this source; on a populated install raise memory to 1 GiB. Scratch in `/data` is a few MB, network is one shallow clone, and database growth is tens of records.
+CPU fits. Memory: at start-up the processor loads every CVE id in your database (all sources) to link exploits, so memory grows with the VDB, not with this source; on a populated install raise memory to 1 GiB. Scratch disk is a few MB, network is one pull, and database growth is tens of records.
 
 ## Depends on and feeds
 

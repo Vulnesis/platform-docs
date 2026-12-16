@@ -72,7 +72,7 @@ Red Hat publishes its security data, including CSAF and VEX, under Creative Comm
 - `/v2/vuln/{identifier}` with an RHSA, RHBA or RHEA id returns the advisory record (`source` `redhat`); CVE ids reach it through aliases.
 - `/v2/vuln/{identifier}/fixes/distributions` lists `distro=redhat` entries from the errata references.
 - `/v2/vuln/{identifier}/remediation-plan` includes `redhatAdvisories` and `redhatFixAvailable`.
-- `/v2/redhat/archives` and `/v2/redhat/archive/{month}` list advisories per month. The `csafUrl` field links the CSAF document. From vdb-api `eb3f16f` with `PUBLIC_BASE_URL` set (onprem-k3s sets it), these links point at `/v2/archive-files/...` on your own API, served from your bucket; otherwise they name Vulnesis's hosted archive on vulnes.is.
+- `/v2/redhat/archives` and `/v2/redhat/archive/{month}` list advisories per month. The `csafUrl` field links the CSAF document. With `PUBLIC_BASE_URL` set (onprem-k3s sets it to your API hostname), these links point at `/v2/archive-files/...` on your own API, served from your bucket.
 
 **Raw endpoint:** none: upstream CSAF and VEX files are archived to the object store but not served by the API.
 

@@ -3,7 +3,7 @@ title: "Object store"
 description: "The S3-compatible bucket that holds archived upstream files, exploit content and CLI scan artifacts, and how the processors and the VDB API reach it."
 order: 2
 sources: ["onprem-k3s/deploy/garage", "onprem-k3s/scripts/s3", "onprem-k3s/deploy/processors/common.yaml", "onprem-k3s/deploy/vdb-api/vdb-api.yaml", "vdb-api /v2/raw routes"]
-checked: ["onprem-k3s@b85ba2a7", "vdb-api@9551ff24"]
+checked: ["onprem-k3s@b85ba2a7", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 ---
 The object store keeps what does not belong in Postgres: the upstream files the processors fetched, exploit and proof-of-concept files, and what the CLI uploads with scans. Any S3-compatible store works. The reference deployment runs Garage on one node.
@@ -22,24 +22,24 @@ The object store keeps what does not belong in Postgres: the upstream files the 
 
 | Content | Written by | Read through |
 |---|---|---|
-| Upstream files as fetched (advisory JSON, feed snapshots, bundle archives), for audit and replay | most processors | not served in the current release (see below) |
+| Upstream files as fetched (advisory JSON, feed snapshots, bundle archives), for audit and replay | most processors | the raw routes below, for four sources |
 | Exploit and proof-of-concept files | exploit processors | `GET /v2/exploits/{exploitUuid}/archive` and its `/meta` |
 | Files that failed to parse (quarantine) | processors | not served; for your own inspection |
 | CLI scan artifacts (SARIF, insight graphs, API specs, reachability and SCA caches) | the VDB API, from `/v2/cli.*` calls | the CLI and the API |
 
 ### Raw routes
 
-The API defines `GET /v2/raw/{source}/{cveId}` to return an upstream record as fetched, for MITRE CVE, GHSA, OSV and EUVD, and `GET /v2/raw/sources` to list those and the NVD, VulnCheck and CISA KEV bundle archives (Business plan or above). From vdb-api `eb3f16f` the per-record routes work as follows:
+The API defines `GET /v2/raw/{source}/{cveId}` to return an upstream record as fetched, for MITRE CVE, GHSA, OSV and EUVD, and `GET /v2/raw/sources` to list those and the NVD, VulnCheck and CISA KEV bundle archives (Business plan or above). The per-record routes:
 
 | Source | Request by | Works for |
 |---|---|---|
 | `mitre-cve` | CVE id | every MITRE record already loaded |
 | `osv` | the advisory's own id | every archived OSV record |
-| `ghsa` | GHSA id, or a CVE aliased to one | no records yet: it needs a processor change that arrives with the next published manifest |
-| `euvd` | EUVD id, or a CVE aliased to one | the same |
+| `ghsa` | GHSA id, or a CVE aliased to one | every advisory the processor has stored |
+| `euvd` | EUVD id, or a CVE aliased to one | every record the processor has stored |
 | `nist-nvd`, `vulncheck-nvd`, `vulncheck-kev`, `cisa-kev` | not retrievable per record (400) | listed only; nothing writes these bundle archives self-hosted |
 
-`/v2/raw/sources` reports whether each source is available. The newest archived version of a record is returned. An API image older than that commit answers 404 for every source. Each processor page states what it archives.
+`/v2/raw/sources` reports whether each source is available. The newest archived version of a record is returned. Each processor page states what it archives.
 
 ## Reference deployment
 

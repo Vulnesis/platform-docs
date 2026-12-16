@@ -76,7 +76,7 @@ Apollo does not state a data licence. The advisory text is largely derived from 
 
 ## Scheduling
 
-Daily at `30 14 * * *` UTC suits Rocky's cadence of a few advisories a day, and the published schedule is already right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. Unchanged advisories are skipped after download, so a run always fetches the pages it reads; running more often adds API traffic but little database work.
+Daily at `30 14 * * *` UTC suits Rocky's cadence of a few advisories a day, and the published schedule is already right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. Unchanged advisories are skipped after download, so a run always fetches the pages it reads; running more often adds API traffic but little database work.
 
 ## Hardware
 

@@ -35,7 +35,7 @@ Current at vdb-manager `20b535608311`. The values change with each release: read
 
 The Drupal Security Team publishes its advisories as OSV JSON in the `drupal-advisory-database` git repository, one `DRUPAL-*` file per advisory, with Packagist package names (`drupal/...`). Drupal releases security advisories on Wednesdays as a rule, several most weeks across contributed modules.
 
-Each run makes a shallow clone into `/data` from `github.com`. With AI enrichment configured, it also calls your `AI_GATEWAY_URL` host.
+The scratch volume is the work directory: the first run starts from the repository built into the image and then pulls from `github.com`, and later runs pull. With AI enrichment configured, it also calls your `AI_GATEWAY_URL` host.
 
 ## Licence and passthrough
 
@@ -75,11 +75,11 @@ The advisory text is the Drupal Security Team's; the Vulnesis licensing appendix
 
 ## Scheduling
 
-Recommended `0 4 * * *`. The published schedule runs weekly on Tuesday, the day before Drupal's usual release day, so a Wednesday advisory waits six days. Daily costs a shallow clone and an early exit when the repository head has not changed. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. When the head has changed, unchanged files are skipped; a run that hits its time limit or has file errors leaves the head unrecorded so the next run retries.
+Recommended `0 4 * * *`. The published schedule runs weekly on Tuesday, the day before Drupal's usual release day, so a Wednesday advisory waits six days. Daily costs a pull and an early exit when the repository head has not changed. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. When the head has changed, unchanged files are skipped; a run that hits its time limit or has file errors leaves the head unrecorded so the next run retries.
 
 ## Hardware
 
-The published CPU and memory fit. Scratch in `/data` is the shallow clone, tens of MB at most. The first run stores the whole catalogue; later runs store only changed files. With AI on, the run also waits on the gateway, which can lengthen it.
+The published CPU and memory fit. Scratch is the working copy, tens of MB at most. The first run stores the whole catalogue; later runs store only changed files. With AI on, the run also waits on the gateway, which can lengthen it.
 
 ## Depends on and feeds
 

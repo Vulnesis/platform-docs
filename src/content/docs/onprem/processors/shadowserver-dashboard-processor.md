@@ -7,7 +7,7 @@ group: "Known exploited and threat activity"
 sources: ["processors.json@20b53560", "https://dashboard.shadowserver.org/statistics/honeypot/vulnerability/"]
 checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
 updated: "16 Dec 2026"
-recommendedSchedule: "5 */12 * * *"
+recommendedSchedule: "5 */6 * * *"
 rawEndpoint: "none"
 ---
 This processor reads the Shadowserver Foundation's public honeypot dashboard and records how many hosts were seen exploiting each vulnerability, which gives your VDB a measure of active, broad exploitation.
@@ -35,7 +35,7 @@ Current at vdb-manager `20b535608311`. The values change with each release: read
 
 The [Shadowserver Foundation](https://dashboard.shadowserver.org/statistics/honeypot/vulnerability/) runs a global honeypot sensor network and tags attacks with the vulnerability exploited. Its public dashboard publishes daily rankings of the most exploited vulnerabilities, statistical spikes, daily time series, and per-country and per-vendor tables. The processor reads the dashboard's public HTML panels (no API, no account); the partner API is not used. The data is daily: each day's ranking covers the previous day. Volume is a few hundred tagged vulnerabilities per window.
 
-Outbound host: `dashboard.shadowserver.org`. That host has been seen dropping traffic from some cloud provider ranges. If your egress is blocked, set the optional `SHADOWSERVER_PROXY_URL` and `SHADOWSERVER_PROXY_TOKEN` to a proxy you run; the processor uses it only when both are set, only over https, and sends the token in an `X-Vulnetix-Proxy-Token` header with the upstream URL in a `u` query parameter. Without them it goes direct. No git clone.
+Outbound host: `dashboard.shadowserver.org`. No git clone.
 
 ## Licence and passthrough
 
@@ -60,7 +60,6 @@ Shadowserver's terms restrict redistribution and resale of its data; read the Fo
 - Detail popups are fetched for at most 75 vulnerabilities per run.
 - Tags that are not CVEs (Exploit-DB, CNVD, Microsoft bulletin, ZDI ids, free text) are classified and kept; only CVE tags join to CVE records.
 - Re-runs refresh the same day's counts instead of adding rows.
-- A run skips itself when the previous completed run finished less than 6 hours earlier.
 - Raw panel responses are archived to the object store; failed fetches are quarantined there.
 - Opinion: the source is a scraped dashboard, not an API, so layout changes upstream can silently empty a panel. The ranking only shows the top vulnerabilities of each day; a CVE exploited at low volume never appears, so absence means "not in the top list", not "not exploited".
 
@@ -75,7 +74,7 @@ Shadowserver's terms restrict redistribution and resale of its data; read the Fo
 
 ## Scheduling
 
-Upstream publishes once a day. The published schedule runs every 6 hours, but because the 6-hour freshness check is measured from the end of the previous run, every second run skips itself, so the processor really works about every 12 hours. `5 */12 * * *` states that plainly; daily would also be enough. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap, and skipped runs cost one database read.
+Recommended: `5 */6 * * *`, the published schedule. Upstream publishes once a day, and a re-run refreshes the same day's counts, so four runs a day pick up each new day within hours; daily would also be enough. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

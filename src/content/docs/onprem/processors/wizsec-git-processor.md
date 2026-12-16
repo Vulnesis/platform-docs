@@ -35,7 +35,7 @@ Current at vdb-manager `20b535608311`. The values change with each release: read
 
 Wiz maintains the database as YAML files in the [wiz-sec/open-cvdb](https://github.com/wiz-sec/open-cvdb) GitHub repository, published at [cloudvulndb.org](https://www.cloudvulndb.org). It holds about 280 advisories and gains a few a month. Each file has a title, slug, affected platforms and services, severity, CVE ids where they exist, summary, remediation, detection notes and references.
 
-Each run makes a shallow clone into its scratch `/data` directory. The image also carries a copy, but a scratch volume mounted on `/data` hides it, so expect a clone every run. Outbound host: `github.com`.
+The scratch volume is the work directory: the first run starts from the repository built into the image and then pulls; later runs pull. Outbound host: `github.com`.
 
 ## Licence and passthrough
 
@@ -75,11 +75,11 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists the Open Cloud Vulne
 
 ## Scheduling
 
-Recommended `0 3 * * THU` (UTC), the published weekly schedule, matches the repository's pace. An unchanged repository exits after the clone, so running more often costs little. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap.
+Recommended `0 3 * * THU` (UTC), the published weekly schedule, matches the repository's pace. An unchanged repository exits after the pull, so running more often costs little. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 
-The published CPU and memory fit. `/tmp` and `/data` must be writable; the clone is tens of megabytes. The first run stores about 280 records; later runs touch a handful.
+The published CPU and memory fit. `/tmp` and the scratch volume must be writable; the working copy is tens of megabytes. The first run stores about 280 records; later runs touch a handful.
 
 ## Depends on and feeds
 

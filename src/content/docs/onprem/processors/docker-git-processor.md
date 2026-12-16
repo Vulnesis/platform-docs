@@ -35,7 +35,7 @@ Current at vdb-manager `20b535608311`. The values change with each release: read
 
 Docker publishes the `docker-hardened-images/advisories` git repository with two directories: `osv/`, one OSV 1.5 JSON file per package and CVE (`osv/<package>/CVE-....json`), and `vex/`, OpenVEX statements per image. This processor reads `osv/` only; [Docker VEX enrichment](/onprem/processors/enrich-docker-vex/) reads `vex/`. The repository is small (about 5 MB, around a thousand OSV files) and changes daily.
 
-Each run makes a shallow clone into `/data` from `github.com`. With AI enrichment configured, it also calls your `AI_GATEWAY_URL` host.
+The scratch volume is the work directory: the first run starts from the repository built into the image and then pulls from `github.com`, and later runs pull. With AI enrichment configured, it also calls your `AI_GATEWAY_URL` host.
 
 ## Licence and passthrough
 
@@ -77,7 +77,7 @@ Recommended `0 5 * * *`, the published schedule: the repository changes daily, a
 
 ## Hardware
 
-The published CPU and memory fit; a full run of the whole repository takes minutes. Scratch in `/data` is the shallow clone, about 5 MB. Because one CVE can come from several files, some unchanged files are re-stored on every run where the head changed; the cost is small at this size. Database growth is around a thousand records.
+The published CPU and memory fit; a full run of the whole repository takes minutes. Scratch is the working copy, about 5 MB. Because one CVE can come from several files, some unchanged files are re-stored on every run where the head changed; the cost is small at this size. Database growth is around a thousand records.
 
 ## Depends on and feeds
 

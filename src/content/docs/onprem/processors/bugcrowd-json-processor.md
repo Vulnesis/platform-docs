@@ -7,7 +7,7 @@ group: "Exploits and detection content"
 sources: ["processors.json@20b53560", "https://bugcrowd.com/crowdstream"]
 checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
 updated: "16 Dec 2026"
-recommendedSchedule: "30 * * * *"
+recommendedSchedule: "30 6 * * *"
 rawEndpoint: "none"
 ---
 This processor imports Bugcrowd's public CrowdStream activity feed. Every submission becomes a `BUGCROWD-<year>-<uuid>` record, a bug bounty entry and an exploit record. For disclosed submissions it also reads the public report page and links the CVE ids and CWEs it finds there.
@@ -65,7 +65,7 @@ Under Bugcrowd's Standard Disclosure Terms, researchers assign report rights to 
 - Every upstream record is archived to the object store when a bucket is configured.
 - Bug bounty entries are matched to a CVE by text, so a lookup for `CVE-2024-1234` can also return entries that name `CVE-2024-12345`.
 - Opinion: CVE ids are taken from anywhere on the report page, so a report that cites a related CVE in its write-up is linked to it too.
-- Opinion: most records are undisclosed submissions with a programme name, a target and a priority; they show bug bounty activity, not vulnerability detail. The freshness check also waits 24 hours from the end of the previous run, so a daily schedule runs every second day.
+- Opinion: most records are undisclosed submissions with a programme name, a target and a priority; they show bug bounty activity, not vulnerability detail.
 
 ## API endpoints
 
@@ -76,7 +76,7 @@ Under Bugcrowd's Standard Disclosure Terms, researchers assign report rights to 
 
 ## Scheduling
 
-Hourly at minute 30. The 24-hour freshness check turns that into one real run roughly every 25 hours; the other runs exit after one query. The published daily schedule fetches only every second day, which still fits inside the seven-day window but delays new activity. Runs never overlap (Kubernetes `Forbid`). To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
+Recommended `30 6 * * *`, the published daily schedule: the global feed covers seven days, so one run a day reads every entry. Runs never overlap (Kubernetes `Forbid`). To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 ## Hardware
 

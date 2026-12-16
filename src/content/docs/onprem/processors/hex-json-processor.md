@@ -38,7 +38,7 @@ Current at vdb-manager `20b535608311`. The values change with each release: read
 
 Outbound hosts: `hex.pm`, `repo.hex.pm`, `api.github.com`, `raw.githubusercontent.com` (a third-party known-bad indicator feed), and your decision endpoint if configured.
 
-`GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY` let it read the package's linked GitHub repository, contributors and licence, and attribute malware records. The code runs without them (skipping that enrichment), but the manifest marks them required, so onprem-k3s applies the task suspended until both are in its secrets.
+`GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY` let it read the package's linked GitHub repository, contributors and licence, and attribute malware records. Both are optional: without them the task runs and skips that enrichment.
 
 ## Licence and passthrough
 
@@ -60,7 +60,7 @@ Metadata comes from Hex.pm under its terms of service; check the publisher's ter
 - Scanning covers `mix.exs` (run at compile time) and `.ex`, `.exs` and `.erl` sources, bounded in size, plus a known-bad domain, IP and URL match.
 - A malware advisory needs factual evidence (command execution, evaluating decoded data, secret exfiltration); weak signals alone never file one. A dual-use capability without evidence becomes a weakness advisory (`GCVE-110-VULN-HEX-...`), unless OpenSSF lists that release as malicious.
 - A configured, switched-on decision endpoint may clear a detection it is nearly certain is benign; without one every detection is kept. Reviewer-cleared and Vulnesis-published versions are never filed. Declared maintainers are never recorded as threat actors.
-- The resume point is the newest `updated_at` seen, so a run cut short leaves the older part of its window unprocessed for good. On an empty database the first run walks the package list until its time limit and the rest is never revisited: expect only recently updated packages after a fresh install.
+- A run cut short keeps its position at the first package it did not reach and reports the run as truncated; the next run continues from there.
 - Opinion: Elixir builds legitimately run commands from `mix.exs` (native compilers, asset builds), so expect false positives without a decision endpoint.
 
 ## API endpoints

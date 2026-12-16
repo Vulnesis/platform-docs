@@ -84,7 +84,7 @@ See the [endpoint reference](/vdb-api/reference/endpoints/).
 
 Recommended: `0 13 * * *` (daily). NCSC-NL publishes a few advisories a week, so daily is enough, and the published schedule is already right. Do not run it more often: every index change downloads all advisories again at about two a second, which takes close to the whole time budget.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

@@ -58,7 +58,7 @@ Package indexes and aports recipes are published by the Alpine Linux project und
 - An advisory needs one piece of evidence, a known-bad owner, or two weaker signals together; reputation alone never publishes. Dual-use code execution without evidence becomes a vulnerability advisory (`GCVE-110-VULN-APK-`).
 - Versions your reviewers cleared as false positives are never flagged again. Maintainers and emails are never recorded as threat actors; an attribution pass links actors only on a substantive basis.
 - With a SystemOne endpoint configured, a decision model may drop a detection only when near-certain it is safe; without one (the on-prem default) every detection is kept.
-- Opinion: the saved build time is the newest in the whole index, set before scanning. A run cut short by its time budget, or one where a repository index failed to download, skips the packages it did not reach until they are rebuilt.
+- A run cut short by its time budget keeps its position at the first package it did not reach and reports the run as truncated; the next run continues from there.
 - Opinion: only `edge` on `x86_64` is read. Packages that exist only on stable branches or other architectures are not tracked, and the recipe on `master` may differ from the one a stable build used.
 
 ## API endpoints
@@ -72,15 +72,15 @@ Package indexes and aports recipes are published by the Alpine Linux project und
 
 ## Scheduling
 
-Keep the published hourly schedule, `15 * * * *`. Each run downloads both indexes in full (a few megabytes) and then fetches only new builds, so frequent runs keep each batch small, which also limits the skip above. Runs never overlap: a run still going blocks the next. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
+Keep the published hourly schedule, `15 * * * *`. Each run downloads both indexes in full (a few megabytes) and then fetches only new builds, so frequent runs keep each batch small. Runs never overlap: a run still going blocks the next. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 ## Hardware
 
-The published CPU and memory fit; the indexes are parsed in memory. `/tmp` use is small and network volume is a few megabytes plus one small recipe per new build. The first run starts 72 hours before now, which after a large edge rebuild can be thousands of packages; whatever the run does not reach in its budget is skipped, as described above. Growth is one package-version record per new build plus rare advisories.
+The published CPU and memory fit; the indexes are parsed in memory. `/tmp` use is small and network volume is a few megabytes plus one small recipe per new build. The first run starts 72 hours before now, which after a large edge rebuild can be thousands of packages; whatever the run does not reach in its budget is picked up by the next run. Growth is one package-version record per new build plus rare advisories.
 
 ## Depends on and feeds
 
-- Nothing must run first. The code runs without the GitHub App credentials (enrichment off), but onprem-k3s keeps the task suspended until they exist.
+- Nothing must run first. Without the GitHub App credentials the task runs and skips GitHub enrichment.
 - Feeds [malscan-stix-processor](/onprem/processors/malscan-stix-processor/) and [summary-processor](/onprem/processors/summary-processor/) (`/v2/malware-trends`).
 
 ## Use cases

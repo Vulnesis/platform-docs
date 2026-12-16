@@ -35,7 +35,7 @@ Current at vdb-manager `20b535608311`. The values change with each release: read
 
 Google publishes [oss-fuzz-vulns](https://github.com/google/oss-fuzz-vulns) as a git repository of OSV-format YAML files named `OSV-YYYY-NNN.yaml`, one folder per fuzzed project. Records are filed automatically when a fuzzer crash is fixed and its impact is confirmed, so the repository changes most days. It holds a few thousand advisories.
 
-Each run makes a shallow clone over HTTPS from `github.com` into the scratch `/data` volume. Allow `github.com`, plus your AI gateway host if you configure one.
+The scratch volume is the work directory: the first run starts from the repository built into the image and then pulls over HTTPS from `github.com`; later runs pull. Allow `github.com`, plus your AI gateway host if you configure one.
 
 ## Licence and passthrough
 
@@ -75,13 +75,13 @@ The Vulnesis licensing appendix lists OSS-Fuzz as CC0 open data; check the licen
 
 ## Scheduling
 
-Recommended: `0 4 * * *`. Upstream adds records most days, so the published weekly Thursday schedule leaves up to a week of lag. Daily runs are cheap: an unchanged HEAD exits after a clone, and a changed one writes only new or edited files. Runs never overlap.
+Recommended: `0 4 * * *`. Upstream adds records most days, so the published weekly Thursday schedule leaves up to a week of lag. Daily runs are cheap: an unchanged HEAD exits after a pull, and a changed one writes only new or edited files. Runs never overlap.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 ## Hardware
 
-The published CPU and memory fit. `/data` needs a few hundred megabytes for the clone and `/tmp` must be writable. The first run writes a few thousand records; later runs write a handful. AI inference, when enabled, dominates run time.
+The published CPU and memory fit. The scratch volume needs a few hundred megabytes for the working copy and `/tmp` must be writable. The first run writes a few thousand records; later runs write a handful. AI inference, when enabled, dominates run time.
 
 ## Depends on and feeds
 

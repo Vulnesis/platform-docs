@@ -35,7 +35,7 @@ Current at vdb-manager `20b535608311`. The values change with each release: read
 
 Anchore publishes [anchore/cve-data-enrichment](https://github.com/anchore/cve-data-enrichment), a git repository with one JSON file per CVE under `data/anchore/{year}/`. Each file has an `additionalMetadata` block (CVE id, description, references, upstream dates) and an `adp` block with affected products, CPEs and version ranges. It is not a CVE JSON 5 record. The repository holds about 20,000 files (about 90 MB) and changes most days.
 
-Outbound host: `github.com` (HTTPS git). The processor clones a shallow copy into `/data` at the start of every run; the image carries no data.
+Outbound host: `github.com` (HTTPS git). The scratch volume is the work directory: the first run clones a shallow copy and later runs pull. The image carries no data.
 
 ## Licence and passthrough
 
@@ -74,13 +74,13 @@ The repository is published openly on GitHub; the Vulnesis licensing appendix li
 
 ## Scheduling
 
-Recommended: `0 7 * * *`, the published schedule. The repository changes about daily; an unchanged head exits within seconds of the clone, so running more often costs one shallow clone per run.
+Recommended: `0 7 * * *`, the published schedule. The repository changes about daily; an unchanged head exits within seconds of the pull, so running more often costs one pull per run.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 
-The published CPU and memory fit. `/data` must be writable and hold the clone, about 100 MB; `/tmp` must be writable. Each run downloads the shallow clone (tens of MB). The first run stores about 20,000 records; later runs touch tens to hundreds.
+The published CPU and memory fit. The scratch volume must be writable and hold the working copy, about 100 MB; `/tmp` must be writable. The first run downloads the shallow clone (tens of MB). The first run stores about 20,000 records; later runs touch tens to hundreds.
 
 ## Depends on and feeds
 

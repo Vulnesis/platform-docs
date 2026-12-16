@@ -7,7 +7,7 @@ group: "Scoring, lifecycle and enrichment"
 sources: ["processors.json@20b53560", "https://www.virtuozzo.com/server-docs/product-lifecycle-policy/", "https://scientificlinux.org/"]
 checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
 updated: "16 Dec 2026"
-recommendedSchedule: "0 5 * * *"
+recommendedSchedule: "0 5 * * MON"
 rawEndpoint: "none"
 ---
 This processor reads lifecycle tables from vendor web pages for products missing from endoflife.date and stores them in the same shape as [eol-json-processor](/onprem/processors/eol-json-processor/) data, so the EOL routes answer for them too.
@@ -62,7 +62,6 @@ These are vendor web pages with no stated data licence; dates and product names 
 - The Windows and non-Windows rows for Parallels Virtual Automation are merged into one product, with the platform recorded on the Windows releases.
 - `is*` flags are computed from the dates on the day of the fetch.
 - Each product's releases are replaced as a set on every fetch. A scrape that fails for one vendor is recorded and the other vendor still runs; the run then exits non-zero.
-- The processor fetches only when the previous successful fetch finished at least 7 days earlier. Because that time is recorded at the end of a run, the published weekly schedule skips every second week.
 - Opinion: no purl or CPE identifiers are produced, so these products are found by name through `/v2/eol/products` but are not matched to SBOM components by identifier.
 - Opinion: HTML scraping breaks silently when a vendor redesigns the page; watch for non-zero exits.
 
@@ -75,9 +74,9 @@ These are vendor web pages with no stated data licence; dates and product names 
 
 ## Scheduling
 
-Recommended: `0 5 * * *` (daily). The 7-day freshness skip turns a daily schedule into a fetch about every 8 days, with the other runs exiting after one database read. The published weekly schedule effectively fetches every 14 days.
+Recommended: `0 5 * * MON` (weekly), the published schedule. Both pages change a few times a year at most, so weekly is enough.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. To force a fetch inside the 7-day window, run the image once with the `--force` argument.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. To force a fetch sooner than a week after the last one, run the image once with the `--force` argument.
 
 ## Hardware
 

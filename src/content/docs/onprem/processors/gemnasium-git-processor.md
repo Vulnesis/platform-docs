@@ -35,7 +35,7 @@ Current at vdb-manager `20b535608311`. The values change with each release: read
 
 GitLab publishes [gemnasium-db](https://gitlab.com/gitlab-org/security-products/gemnasium-db) as a git repository of YAML files, one per advisory per package, under `ecosystem/package/` folders. It covers npm, PyPI, Maven, Go, RubyGems, NuGet, Packagist, Conan, crates.io, Pub and Swift. It changes daily and holds tens of thousands of advisories (about 38,000 in the reference database).
 
-Each run makes a shallow clone over HTTPS from `gitlab.com` into the scratch `/data` volume. Allow `gitlab.com` on your egress list.
+The scratch volume is the work directory: the first run starts from the repository built into the image and then pulls over HTTPS from `gitlab.com`, and later runs pull. Allow `gitlab.com` on your egress list.
 
 ## Licence and passthrough
 
@@ -64,7 +64,7 @@ gemnasium-db is published under GitLab's own terms, and GitLab offers a delayed 
 - Advisories marked CWE-506 or titled as malicious or compromised packages are stored flagged as malicious and passed to threat-actor attribution.
 - An unchanged repository HEAD exits early; otherwise only files whose content changed are written. Advisories deleted upstream stay in the VDB.
 - No AI enrichment runs here.
-- A run stopped by its time budget still records the repository as processed. Files it did not reach are picked up only when upstream changes again.
+- A run stopped by its time budget keeps its position at the first file it did not reach and reports the run as truncated; the next run continues from there.
 - One file per package per advisory means a multi-package vulnerability arrives as many files; they are merged under one CVE id, so per-package provenance depends on the package name.
 - Range strings are hand-written and occasionally use syntax the parser does not know; those advisories appear with no version range.
 
@@ -78,13 +78,13 @@ gemnasium-db is published under GitLab's own terms, and GitLab offers a delayed 
 
 ## Scheduling
 
-Recommended: `0 3 * * *`. Upstream changes daily; the published schedule is right. An unchanged HEAD costs a clone and a lookup; a changed HEAD re-hashes every file but writes only changed ones. Runs never overlap.
+Recommended: `0 3 * * *`. Upstream changes daily; the published schedule is right. An unchanged HEAD costs a pull and a lookup; a changed HEAD re-hashes every file but writes only changed ones. Runs never overlap.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. If the first run stops at its time budget, trigger one manual run with a longer expected duration so the whole repository is stored.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 ## Hardware
 
-The published CPU and memory fit. `/data` needs a few hundred megabytes for the clone and `/tmp` must be writable. Each run downloads the full shallow clone. The first run writes tens of thousands of records and is the one most likely to hit the time budget; later runs are short.
+The published CPU and memory fit. The scratch volume needs a few hundred megabytes for the working copy and `/tmp` must be writable. The first run writes tens of thousands of records and is the one most likely to hit the time budget; later runs are short.
 
 ## Depends on and feeds
 

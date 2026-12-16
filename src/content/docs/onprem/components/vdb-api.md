@@ -3,7 +3,7 @@ title: "VDB API"
 description: "The vdb-api image: its environment, health checks, resources, organization keys, and which processors each group of routes needs."
 order: 3
 sources: ["onprem-k3s/deploy/vdb-api/vdb-api.yaml", "onprem-k3s/scripts/org", "onprem-k3s/docs/operator-manual.md", "vdb-api GET /v2/spec"]
-checked: ["onprem-k3s@b85ba2a7", "vdb-api@9551ff24"]
+checked: ["onprem-k3s@b85ba2a7", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 ---
 The VDB API serves the database over HTTPS with the same routes, parameters and plan gates as the hosted API at `api-vdb.vulnes.is`. The [endpoint reference](/vdb-api/reference/endpoints/) applies to your install; your own `GET /v2/spec` is the authoritative list for the version you run.
@@ -61,14 +61,14 @@ A route answers from whatever the enabled processors have written; with a source
 | `/kev`, `/vulnetix-kev`, `/iocs`, `/sightings`, `/malware/*`, `/threat-actors` | [Known exploited and threat activity](/onprem/reference/processor-catalogue/#known-exploited-and-threat-activity) |
 | `/exploits*`, `/snort-rules`, `/yara-rules`, `/nuclei`, `/virtual-patches`, `/countermeasures` | [Exploits and detection content](/onprem/reference/processor-catalogue/#exploits-and-detection-content) (defences also need [AI](/onprem/components/ai/)) |
 | `/triage`, EPSS and CESS fields, `/eol/*`, `/scorecard` | [Scoring, lifecycle and enrichment](/onprem/reference/processor-catalogue/#scoring-lifecycle-and-enrichment) |
-| `/summary`, trends, `/malware-campaigns`, every vendor `/archives` list, `/msrc/patch-tuesdays` | [summary-processor](/onprem/processors/summary-processor/): these answer 503 until it has run once. In onprem-k3s, `just proc apply` starts it once when it has never succeeded; with your own tooling, run it by hand after a fresh install or restore |
-| `/raw/*` | defined for MITRE CVE, GHSA, OSV and EUVD, but empty in the current release (see [Object store](/onprem/components/object-store/#raw-routes)) |
+| `/summary`, trends, `/malware-campaigns`, every vendor `/archives` list, `/msrc/patch-tuesdays` | [summary-processor](/onprem/processors/summary-processor/): these answer 503 until it has run once. In onprem-k3s, `just proc apply` starts it once when it has never succeeded; with your own tooling, run it once after a fresh install or restore |
+| `/raw/*` | the MITRE CVE, GHSA, OSV and EUVD processors (see [Object store](/onprem/components/object-store/#raw-routes)) |
 
-Each processor page lists its exact routes. Four derived processors (cve-dashboard-facts, org-stats, insights-org-graph, surface-liveness) write data that only the hosted Resolve Platform reads; no route of the VDB API serves it, so leave them off unless you query the database yourself.
+Each processor page lists its exact routes.
 
-`PUBLIC_BASE_URL` is the address clients use for your API; onprem-k3s sets it to your API hostname. From vdb-api `eb3f16f`, with it set, `/v2/info` links to your own `/v2/vuln/{id}` and `/v2/raw/{source}/{id}`, and the document links in the `/redhat`, `/msrc` and `/broadcom` archives point at `/v2/archive-files/...` on your install, which serves those documents from your bucket with the same API key. Unset, those links name the hosted `vulnes.is` domain. A few other fields still name Vulnesis hosts: the contact field of the indicator routes, a specification URL in fix data, and console links in defence routes.
+`PUBLIC_BASE_URL` is the address clients use for your API; onprem-k3s sets it to your API hostname. With it set, `/v2/info` links to your own `/v2/vuln/{id}` and `/v2/raw/{source}/{id}`, and the document links in the `/redhat`, `/msrc` and `/broadcom` archives point at `/v2/archive-files/...` on your install, which serves those documents from your bucket with the same API key. Unset, those links name the hosted `vulnes.is` domain.
 
-Identifiers are matched as stored. From vdb-api `eb3f16f`, CVE and GHSA ids and a fixed list of upper-case families (such as PYSEC, RUSTSEC, RHSA) are normalised; every other id, such as `cisco-sa-...` or `msrc_CVE-...`, must be sent in its stored case and is then found.
+Identifiers are matched as stored. CVE and GHSA ids and a fixed list of upper-case families (such as PYSEC, RUSTSEC, RHSA) are normalised; every other id, such as `cisco-sa-...` or `msrc_CVE-...`, must be sent in its stored case and is then found.
 
 ## Pointing the CLI at it
 

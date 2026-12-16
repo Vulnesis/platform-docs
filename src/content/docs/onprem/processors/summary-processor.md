@@ -77,7 +77,7 @@ No upstream content is added. The figures are Vulnesis-derived counts over data 
 
 ## Scheduling
 
-Recommended `0 10 * * *`, the published schedule: daily, after the overnight ingest. Statistics are daily by design; running more often within one UTC day only fills gaps. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. After a fresh install or restore, run it once by hand so the routes above stop answering `503`.
+Recommended `0 10 * * *`, the published schedule: daily, after the overnight ingest. Statistics are daily by design; running more often within one UTC day only fills gaps. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. In your own orchestration, run it once after a fresh install or restore so the routes above stop answering `503`.
 
 ## Hardware
 

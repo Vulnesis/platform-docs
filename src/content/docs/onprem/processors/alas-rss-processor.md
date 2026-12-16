@@ -81,7 +81,7 @@ ALAS is public. The [licensing appendix](/vdb-api/sources/licensing/) lists Amaz
 
 Recommended: `0 */6 * * *`. ALAS publishes several times a week, and four runs a day keep you within hours. The published schedule is already right. Unchanged items are skipped by hash, so a run costs three small downloads.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap: a run still in progress blocks the next.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap: a run still in progress blocks the next.
 
 ## Hardware
 

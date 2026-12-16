@@ -79,7 +79,7 @@ See the [endpoint reference](/vdb-api/reference/endpoints/).
 
 Recommended: `30 13 * * *` (daily). BSI publishes several advisories a day, but they restate vendor advisories that other sources carry sooner, so daily is enough. The published schedule is already right. Running more often costs little when the index has not changed, but any change to the index means fetching every advisory again (at most five requests a second), which takes most of an hour.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. A run that hits its time budget stops fetching and leaves the index unmarked, so the next run continues.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run that hits its time budget stops fetching and leaves the index unmarked, so the next run continues.
 
 ## Hardware
 

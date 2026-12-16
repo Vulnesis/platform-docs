@@ -55,7 +55,7 @@ ENISA permits reuse of its published content with acknowledgement of the source;
 - Each run reads the records updated from 24 hours before the previous completed run up to today. The window never reaches back more than 7 days, and a first run covers only the last 7 days. A fresh install therefore does not load the whole EUVD catalogue unless the database was seeded with a database ingest; no full-catalogue task ships in the manifest.
 - A run cut short by its soft deadline saves its position and the next run continues the same window backward; the window only advances when a run finishes it.
 - When a record lists more than one CVE in `aliases`, it is a bundle of co-listed CVEs, not one vulnerability with many names, so all its CVE aliases are dropped. GHSA, PWNO and EUVD aliases are kept.
-- For each CVE alias, an empty placeholder CVE record is created if none exists yet, to be filled by [MITRE CVE](/onprem/processors/mitre-cve-json-processor/).
+- For each CVE alias, an empty placeholder CVE record is created if none exists, to be filled by [MITRE CVE](/onprem/processors/mitre-cve-json-processor/).
 - `description`, `baseScore` and `baseScoreVersion` are read and discarded. Each record is always stored as `PUBLISHED`.
 - Five consecutive search failures end the run without advancing the window. No AI is used.
 - Opinion: the search API has no title and no CWE, product or reference fields worth mapping, so EUVD records in the API are thin: an id, dates and aliases.
@@ -67,7 +67,7 @@ ENISA permits reuse of its published content with acknowledgement of the source;
 - `/v2/info/{identifier}`: `sources[].name` `euvd` and the `aliases` that connect the EUVD id to CVE and GHSA ids. Every route that accepts an advisory id resolves an `EUVD-` id through these aliases.
 - `/v2/search/vulns`: search by EUVD id.
 
-**Raw endpoint:** `/v2/raw/euvd/{cveId}` (Business plan or above) takes an EUVD id or a CVE aliased to one. It finds nothing for records this processor loads until the processor change in the next published manifest, which records each archived file where the route looks; records loaded before then are found once the processor next stores them. Each record is archived to your object store either way.
+**Raw endpoint:** `/v2/raw/euvd/{cveId}` (Business plan or above) takes an EUVD id or a CVE aliased to one and returns a record once this processor has stored it.
 
 ## Scheduling
 
