@@ -2,8 +2,8 @@
 title: "Processors"
 description: "How processor images run: processors.json, the runtime contract, credentials and suspension, deadlines, choosing a subset and its dependencies."
 order: 4
-sources: ["processors.json@20b53560", "onprem-k3s/scripts/processors", "onprem-k3s/deploy/processors/common.yaml", "onprem-k3s/secrets.tsv", "vdb-manager/scripts/processors-manifest/exclude.tsv"]
-checked: ["onprem-k3s@b85ba2a7", "vdb-manager@22732d1a"]
+sources: ["processors.json@de8b4e39", "onprem-k3s/scripts/processors", "onprem-k3s/deploy/processors/common.yaml", "onprem-k3s/secrets.tsv", "vdb-manager/scripts/processors-manifest/exclude.tsv"]
+checked: ["onprem-k3s@b85ba2a7", "vdb-manager@de8b4e39"]
 updated: "16 Dec 2026"
 ---
 A processor is a short-lived job that fetches one source, maps it into the database and exits. Each has its own image and runs on a schedule. They are independent: run all of them, or only those your use needs.

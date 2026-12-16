@@ -4,8 +4,8 @@ nav: "CrowdSec"
 description: "Loads attacker IP sightings per CVE from CrowdSec's public feeds and its CTI API, with reputation, behaviours and ATT&CK techniques."
 order: 705
 group: "Known exploited and threat activity"
-sources: ["processors.json@20b53560", "https://cti.api.crowdsec.net/v2/smoke/search"]
-checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
+sources: ["processors.json@de8b4e39", "https://cti.api.crowdsec.net/v2/smoke/search"]
+checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "30 20 * * *"
 rawEndpoint: "none"
@@ -24,11 +24,11 @@ This processor records which IP addresses CrowdSec's sensor network has seen exp
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | `CROWDSEC_APIKEY` |
-| Optional credentials | none |
+| Optional credentials | `AI_GATEWAY_TOKEN` |
 | AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `20b535608311`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

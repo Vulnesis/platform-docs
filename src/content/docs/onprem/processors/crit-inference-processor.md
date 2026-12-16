@@ -4,8 +4,8 @@ nav: "CRIT inference"
 description: "Uses your AI gateway to derive CRIT cloud-resource records for vendor advisories that the deterministic mappers could not attribute."
 order: 913
 group: "Scoring, lifecycle and enrichment"
-sources: ["processors.json@20b53560"]
-checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
+sources: ["processors.json@de8b4e39"]
+checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "30 */6 * * *"
 rawEndpoint: "none"
@@ -24,11 +24,11 @@ This processor drains a queue of cloud vendor advisories that name a cloud provi
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | none |
+| Optional credentials | `AI_GATEWAY_TOKEN` |
 | AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `20b535608311`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

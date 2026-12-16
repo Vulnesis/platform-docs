@@ -3,8 +3,8 @@ title: "Bring your own AI"
 nav: "AI"
 description: "Connect your own LLM gateway, SystemOne decision models and embeddings to the processors: protocols, keys, models, what each use adds and what leaves."
 order: 5
-sources: ["processors.json@20b53560", "onprem-k3s/docs/ai-gateway.md", "onprem-k3s/secrets.tsv", "onprem-k3s/config/example.env"]
-checked: ["vdb-manager@b384562d", "onprem-k3s@a0d507d"]
+sources: ["processors.json@de8b4e39", "onprem-k3s/docs/ai-gateway.md", "onprem-k3s/secrets.tsv", "onprem-k3s/config/example.env"]
+checked: ["vdb-manager@de8b4e39", "onprem-k3s@a0d507d"]
 updated: "16 Dec 2026"
 ---
 AI is optional and off by default. Without it, every processor still imports its source; AI adds inferred fields on top (weaknesses, ATT&CK techniques, affected versions, detection content, cloud resource mappings) and guards one heuristic. Vulnesis-hosted AI is never used on a self-hosted install: you point the processors at a gateway you run. The VDB API makes no AI calls.

@@ -4,8 +4,8 @@ nav: "GitLab CVEs"
 description: "Imports the CVE records GitLab issues as a CNA for GitLab itself, and builds CRIT records for GitLab.com and self-managed instances."
 order: 202
 group: "Ecosystem advisory databases"
-sources: ["processors.json@20b53560", "https://gitlab.com/gitlab-org/cves"]
-checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
+sources: ["processors.json@de8b4e39", "https://gitlab.com/gitlab-org/cves"]
+checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "0 8 * * *"
 rawEndpoint: "none"
@@ -24,11 +24,11 @@ This processor imports the CVE records GitLab publishes for its own products (Gi
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | none |
+| Optional credentials | `AI_GATEWAY_TOKEN` |
 | AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `20b535608311`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

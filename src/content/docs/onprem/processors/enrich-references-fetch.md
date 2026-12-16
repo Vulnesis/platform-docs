@@ -4,8 +4,8 @@ nav: "Reference enrichment"
 description: "Classifies stored reference URLs as exploit, sighting, fix, advisory or discussion and archives Exploit-DB and GitHub PoC bodies."
 order: 907
 group: "Scoring, lifecycle and enrichment"
-sources: ["processors.json@20b53560", "https://www.exploit-db.com"]
-checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
+sources: ["processors.json@de8b4e39", "https://www.exploit-db.com"]
+checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "*/15 * * * *"
 rawEndpoint: "`/v2/exploits/{exploitUuid}/archive`"
@@ -23,12 +23,12 @@ This processor walks the reference URLs that other processors already stored for
 | Published schedule | `*/15 * * * *` UTC, every 15 minutes |
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 45 min expected; stopped after 180 min |
-| Required credentials | `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
-| Optional credentials | none |
+| Required credentials | none |
+| Optional credentials | `AI_GATEWAY_TOKEN`, `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
 | AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `20b535608311`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

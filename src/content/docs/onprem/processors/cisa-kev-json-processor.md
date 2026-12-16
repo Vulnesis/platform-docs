@@ -4,8 +4,8 @@ nav: "CISA KEV"
 description: "Loads the CISA Known Exploited Vulnerabilities catalogue into the VDB as KEV entries with source CISA, required actions and due dates."
 order: 701
 group: "Known exploited and threat activity"
-sources: ["processors.json@20b53560", "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
-checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
+sources: ["processors.json@de8b4e39", "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "30 1 * * *"
 rawEndpoint: "none"
@@ -24,11 +24,11 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | none |
+| Optional credentials | `AI_GATEWAY_TOKEN` |
 | AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `20b535608311`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

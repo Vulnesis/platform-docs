@@ -4,8 +4,8 @@ nav: "Microsoft MSRC"
 description: "Imports Microsoft's per-CVE CSAF and VEX advisories: CVSS, CWE, affected products, KB articles, exploitation status and Patch Tuesday grouping."
 order: 520
 group: "Vendor security advisories"
-sources: ["processors.json@20b53560", "https://msrc.microsoft.com/csaf/advisories/changes.csv"]
-checked: ["vdb-manager@22732d1a", "vdb-api@eb3f16f"]
+sources: ["processors.json@de8b4e39", "https://msrc.microsoft.com/csaf/advisories/changes.csv"]
+checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "30 19 * * *"
 rawEndpoint: "none"
@@ -24,11 +24,11 @@ Imports every Microsoft security advisory from MSRC's CSAF feed, including the K
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 90 min expected; stopped after 360 min |
 | Required credentials | none |
-| Optional credentials | none |
+| Optional credentials | `AI_GATEWAY_TOKEN` |
 | AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `20b535608311`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

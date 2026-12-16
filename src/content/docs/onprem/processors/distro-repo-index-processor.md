@@ -4,8 +4,8 @@ nav: "Distro repo index"
 description: "Which binary package versions each Linux distribution release carries, per repository and architecture, read from the package repositories."
 order: 316
 group: "Linux distributions"
-sources: ["processors.json@20b53560", "https://dl-cdn.alpinelinux.org/alpine/"]
-checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
+sources: ["processors.json@de8b4e39", "https://dl-cdn.alpinelinux.org/alpine/"]
+checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "23 */6 * * *"
 rawEndpoint: "none"
@@ -24,11 +24,11 @@ rawEndpoint: "none"
 | CPU and memory | 1 vCPU, 2 GiB (request and limit) |
 | Run time | about 120 min expected; stopped after 480 min |
 | Required credentials | none |
-| Optional credentials | none |
+| Optional credentials | `AI_GATEWAY_TOKEN` |
 | AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `20b535608311`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

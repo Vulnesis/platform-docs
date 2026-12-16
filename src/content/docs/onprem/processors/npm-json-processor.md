@@ -4,8 +4,8 @@ nav: "npm"
 description: "Follows the npm change feed, records each changed package's latest version and publishes malware advisories for packages with malicious install-time code."
 order: 405
 group: "Package registries"
-sources: ["processors.json@20b53560", "https://replicate.npmjs.com/_changes"]
-checked: ["vdb-manager@22732d1a", "vdb-api@eb3f16f"]
+sources: ["processors.json@de8b4e39", "https://replicate.npmjs.com/_changes"]
+checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "0/30 * * * *"
 rawEndpoint: "none"
@@ -23,12 +23,12 @@ This processor follows the npm registry's change feed, records the latest versio
 | Published schedule | `0/30 * * * *` UTC, every 30 minutes |
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 25 min expected; stopped after 100 min |
-| Required credentials | `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
-| Optional credentials | none |
+| Required credentials | none |
+| Optional credentials | `AI_GATEWAY_TOKEN`, `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
 | AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `20b535608311`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

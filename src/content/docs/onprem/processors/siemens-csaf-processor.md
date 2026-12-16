@@ -4,8 +4,8 @@ nav: "Siemens"
 description: "Siemens ProductCERT security advisories (SSA-) from the TLP:WHITE CSAF 2.0 feed, with CVEs, CVSS vectors, CWEs, products and fix references."
 order: 529
 group: "Vendor security advisories"
-sources: ["processors.json@20b53560", "https://cert-portal.siemens.com/productcert/csaf/ssa-feed-tlp-white.json"]
-checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
+sources: ["processors.json@de8b4e39", "https://cert-portal.siemens.com/productcert/csaf/ssa-feed-tlp-white.json"]
+checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "0 3 * * *"
 rawEndpoint: "none"
@@ -24,11 +24,11 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | none |
+| Optional credentials | `AI_GATEWAY_TOKEN` |
 | AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `20b535608311`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

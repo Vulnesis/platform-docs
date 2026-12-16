@@ -2,8 +2,8 @@
 title: "Hardware"
 description: "Host, disk and memory requirements for the self-hosted data platform, and the processor load from the published schedules."
 order: 4
-sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/config/example.env", "onprem-k3s/deploy/vdb-api/vdb-api.yaml", "processors.json@20b53560"]
-checked: ["onprem-k3s@b85ba2a7", "vdb-manager@22732d1a"]
+sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/config/example.env", "onprem-k3s/deploy/vdb-api/vdb-api.yaml", "processors.json@de8b4e39"]
+checked: ["onprem-k3s@b85ba2a7", "vdb-manager@de8b4e39"]
 updated: "16 Dec 2026"
 ---
 ## Requirements
@@ -35,18 +35,18 @@ The defaults suit the 16 GB minimum host and a subset of processors. For all pro
 ## Processor load
 
 <!-- processors-json:generated -->
-All 161 enabled processors on their published schedules. These are upper bounds: they assume every run takes its full expected time, while most runs finish early because their source has not changed.
+All 160 enabled processors on their published schedules. These are upper bounds: they assume every run takes its full expected time, while most runs finish early because their source has not changed.
 
 | Measure | Value |
 |---|---|
-| Runs per day | 1246 |
-| CPU time per day, at most | 207.7 vCPU-hours (8.7 vCPU on average) |
-| Peak concurrent CPU requests | 15.5 vCPU (Sunday 06:05 UTC) |
+| Runs per day | 1242 |
+| CPU time per day, at most | 207.1 vCPU-hours (8.6 vCPU on average) |
+| Peak concurrent CPU requests | 15 vCPU (Sunday 06:05 UTC) |
 | CPU requests at the 95th percentile minute | 12 vCPU |
 | Peak concurrent memory requests | 35.5 GiB |
 | Largest single task | 1 vCPU, 7 GiB |
 
-Current at vdb-manager `20b535608311`; computed from the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) by the docs generator. A processor budget below the peak is safe: runs that do not fit wait for capacity, as long as the budget is at least the largest single task.
+Current at vdb-manager `de8b4e39a968`; computed from the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) by the docs generator. A processor budget below the peak is safe: runs that do not fit wait for capacity, as long as the budget is at least the largest single task.
 <!-- /processors-json:generated -->
 
 Each processor runs with its CPU and memory as both request and limit, so the quota (`PROCESSORS_CPU`, `PROCESSORS_MEMORY` in onprem-k3s, or your own scheduler's limits) decides how many run at once. Runs that would exceed it wait until capacity frees, up to each run's deadline. The quota must be at least the largest single task, or that task never starts.

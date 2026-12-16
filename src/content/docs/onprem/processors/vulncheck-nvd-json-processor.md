@@ -4,8 +4,8 @@ nav: "VulnCheck NVD++"
 description: "Loads VulnCheck's NVD 2.0 backup, NVD records with VulnCheck's backfilled CVSS and CPE data, as a second NVD opinion per CVE."
 order: 104
 group: "Vulnerability records"
-sources: ["processors.json@20b53560", "https://api.vulncheck.com/v3/backup/nist-nvd2"]
-checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
+sources: ["processors.json@de8b4e39", "https://api.vulncheck.com/v3/backup/nist-nvd2"]
+checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "30 8 * * *"
 rawEndpoint: "none"
@@ -24,11 +24,11 @@ This processor downloads VulnCheck's NVD 2.0 backup and stores every changed CVE
 | CPU and memory | 1 vCPU, 3 GiB (request and limit) |
 | Run time | about 300 min expected; stopped after 1200 min |
 | Required credentials | `VULNCHECK_TOKEN` |
-| Optional credentials | none |
+| Optional credentials | `AI_GATEWAY_TOKEN` |
 | AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `20b535608311`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

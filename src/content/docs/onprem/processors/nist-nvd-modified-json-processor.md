@@ -4,8 +4,8 @@ nav: "NVD modified"
 description: "Fetches CVEs NVD changed since the last run, keeping NVD scores, CWEs, references and CPE configurations current."
 order: 102
 group: "Vulnerability records"
-sources: ["processors.json@20b53560", "https://nvd.nist.gov/developers/vulnerabilities"]
-checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
+sources: ["processors.json@de8b4e39", "https://nvd.nist.gov/developers/vulnerabilities"]
+checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "30 3/6 * * *"
 rawEndpoint: "none"
@@ -24,11 +24,11 @@ This processor keeps NVD records current. NVD adds its analysis (CVSS, CPE confi
 | CPU and memory | 0.25 vCPU, 1 GiB (request and limit) |
 | Run time | about 165 min expected; stopped after 660 min |
 | Required credentials | `NIST_API_KEY` |
-| Optional credentials | none |
+| Optional credentials | `AI_GATEWAY_TOKEN` |
 | AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `20b535608311`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

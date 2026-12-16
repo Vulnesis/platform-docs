@@ -4,8 +4,8 @@ nav: "Go modules"
 description: "Scans every newly published Go module version for malicious code and records Go package versions and Vulnesis-authored malware advisories."
 order: 415
 group: "Package registries"
-sources: ["processors.json@20b53560", "https://index.golang.org/index"]
-checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
+sources: ["processors.json@de8b4e39", "https://index.golang.org/index"]
+checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "30 * * * *"
 rawEndpoint: "none"
@@ -23,12 +23,12 @@ This processor follows the public Go module index, records each newly published 
 | Published schedule | `30 * * * *` UTC, hourly at :30 |
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 55 min expected; stopped after 220 min |
-| Required credentials | `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
-| Optional credentials | none |
+| Required credentials | none |
+| Optional credentials | `AI_GATEWAY_TOKEN`, `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
 | AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `20b535608311`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
