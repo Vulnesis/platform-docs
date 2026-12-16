@@ -76,7 +76,7 @@ Each archive entry is a CVE JSON 5 record with Vulnesis extension fields for KEV
 
 ## Scheduling
 
-Recommended `0 2 * * *`: once a day, after your main record processors. The published schedule is already right, and the 24-hour `modified` window assumes a daily run. To change it, edit the schedule where your fork of onprem-k3s renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches a task off), or set it in your own scheduler. Runs never overlap. Running more often rebuilds the large prefixes each time, because almost every day something in `CVE` changes; it costs a lot.
+Recommended `0 2 * * *`: once a day, after your main record processors. The published schedule is already right, and the 24-hour `modified` window assumes a daily run. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. Running more often rebuilds the large prefixes each time, because almost every day something in `CVE` changes; it costs a lot.
 
 ## Hardware
 

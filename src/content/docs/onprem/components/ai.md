@@ -3,8 +3,8 @@ title: "Bring your own AI"
 nav: "AI"
 description: "Connect your own LLM gateway, SystemOne decision models and embeddings to the processors: protocols, keys, models, what each use adds and what leaves."
 order: 5
-sources: ["processors.json@20b53560", "onprem-k3s/secrets.tsv", "onprem-k3s/config/example.env", "onprem-k3s/deploy/processors/common.yaml"]
-checked: ["vdb-manager@b384562d", "onprem-k3s@b85ba2a7"]
+sources: ["processors.json@20b53560", "onprem-k3s/docs/ai-gateway.md", "onprem-k3s/secrets.tsv", "onprem-k3s/config/example.env"]
+checked: ["vdb-manager@b384562d", "onprem-k3s@a0d507d"]
 updated: "16 Dec 2026"
 ---
 AI is optional and off by default. Without it, every processor still imports its source; AI adds inferred fields on top (weaknesses, ATT&CK techniques, affected versions, detection content, cloud resource mappings) and guards one heuristic. Vulnesis-hosted AI is never used on a self-hosted install: you point the processors at a gateway you run. The VDB API makes no AI calls.
@@ -21,25 +21,25 @@ The processors expect an OpenAI-compatible gateway, such as agentgateway, LiteLL
 
 Set the ones you want; leave the rest empty. Every URL must be HTTPS, except that plain HTTP is accepted for a host that cannot be public: loopback, a private or link-local address, a single-label name, or a name ending in `.svc`, `.cluster.local`, `.internal` or `.local`. URLs with embedded credentials are refused.
 
-In onprem-k3s set them as `onprem.processors.ai.*` (NixOS) or `AI_GATEWAY_URL`, `SYSTEMONE_URL` and `EMBED_URL` in the config, and the keys in the secrets file. Every processor receives all three.
+In onprem-k3s set them in the config (or as `onprem.processors.ai.*` on NixOS): `AI_GATEWAY_URL` and `AI_GATEWAY_AUTH_HEADER`, `EMBED_URL` and `EMBED_MODEL`, `SYSTEMONE_URL` and `SYSTEMONE_MODEL`, `TYPESAFE_URL` and `JEV_TYPESAFE_MODEL`. The keys go in the secrets file. A task receives only the settings `processors.json` lists for it, so a registry processor that only asks the decision model never sees `EMBED_URL`. onprem-k3s does not install a gateway.
 
 ## LLM gateway
 
 - `AI_GATEWAY_URL` alone turns LLM enrichment on.
 - `AI_GATEWAY_TOKEN` is optional. When set it is sent as `Authorization: Bearer <token>`; `AI_GATEWAY_AUTH_HEADER` names another header. With no token, no credential is sent.
 - Provider keys are never sent to your gateway. Configure them on the gateway itself.
-- **Models** are chosen per activity by settings in the database, re-read every 5 minutes, not by environment variables. Ids are sent in provider-qualified form, such as `moonshotai/kimi-k2.6`, which is the name your gateway must route. The install starts with ids in Workers AI form; a leading `@cf/`, `@hf/` or `workers-ai/` is removed before the request, so `@cf/moonshotai/kimi-k2.6` reaches your gateway as `moonshotai/kimi-k2.6`.
+- **Models** are chosen per activity by settings in the database, re-read every 5 minutes, not by environment variables. Ids are sent in provider-qualified form, such as `moonshotai/kimi-k2.6`, which is the name your gateway must route. An id written in Workers AI form has its leading `@cf/`, `@hf/` or `workers-ai/` removed before the request, so `@cf/moonshotai/kimi-k2.6` reaches your gateway as `moonshotai/kimi-k2.6`.
 
-| Activity | Starting model, as your gateway sees it |
+| Activity | Starting model |
 |---|---|
 | CWE, ATT&CK, affected versions, Snort rules | `nvidia/nemotron-3-120b-a12b` |
 | GitHub proof-of-concept extraction, tree-sitter detection queries | `moonshotai/kimi-k2.6` |
 | Exploit defence triage | `qwen/qwen3.8-27b` |
 | Defence authoring | `moonshotai/kimi-k2.7-code` |
 | Defence repair | `zai-org/glm-5.3` |
-| Cloud resource (CRIT) inference | none seeded: crit-inference-processor reports no work and leaves its queue pending until one is set |
+| Cloud resource (CRIT) inference | `deepseek/deepseek-v4-flash-0731` |
 
-  Route these names on your gateway to models you run, or change the settings. onprem-k3s has no command to change them yet; ask Vulnesis support for the statement for your release.
+  Your gateway must serve each id an enabled activity names, or you point the activity at a model you do serve. In onprem-k3s, `just models` lists every activity, `just models set ACTIVITY MODEL` changes one, and `just models on` or `off ACTIVITY` switches it; a change needs no restart. onprem-k3s seeds the ids in provider-qualified form, and renames any Workers AI ids that arrive with a seeded database. With no enabled CRIT model, crit-inference-processor reports no work and leaves its queue pending.
 
 - `AIENRICH_RATE_PER_MIN` paces requests and `AIENRICH_REASONING_EFFORT` limits reasoning tokens. A 429 is retried up to 8 times.
 - A Cloudflare AI Gateway URL (`gateway.ai.cloudflare.com`) is the one special case: the token goes in `cf-aig-authorization`, Workers AI ids keep a `workers-ai/` prefix, and `AI_MODELS_API_KEY_<PROVIDER>` is forwarded as the provider key.
@@ -51,7 +51,7 @@ SystemOne is a protocol for models that score yes/no statements and never genera
 - `SYSTEMONE_URL` is your decision endpoint; the request goes to `/v1/systemone`. Redirects are refused.
 - `SYSTEMONE_API_KEY` is sent as `Authorization: Bearer`; `SYSTEMONE_AUTH_HEADER` overrides the header name. When `SYSTEMONE_URL` is on the same host and port as `AI_GATEWAY_URL` and no key is set, the gateway token is used, and no credential is needed if the gateway checks none.
 - `SYSTEMONE_MODEL` names the model in the request; `SYSTEMONE_MAX_QUESTIONS` caps propositions per request (64).
-- **TypeSafe Jev** is the fallback, tried after your endpoint: `TYPESAFE_URL` (default `https://api.typesafe.ai`), model `JEV_TYPESAFE_MODEL`, key `TYPESAFE_API_KEY`. If `TYPESAFE_URL` points at your gateway's host, the gateway holds the TypeSafe key and the gateway token is sent. One gateway can serve both the primary and the fallback on the same route, told apart by model name. The thresholds are calibrated for Jev `jev-1.13.0`: answers from another fallback model are recorded but not acted on. Your primary endpoint's answers are acted on whatever its model. onprem-k3s's `secrets.tsv` does not list `TYPESAFE_API_KEY` yet, so add the row to your fork to use it.
+- **TypeSafe Jev** is the fallback, tried after your endpoint: `TYPESAFE_URL` (default `https://api.typesafe.ai`), model `JEV_TYPESAFE_MODEL`, key `TYPESAFE_API_KEY`. If `TYPESAFE_URL` points at your gateway's host, the gateway holds the TypeSafe key and the gateway token is sent. One gateway can serve both the primary and the fallback on the same route, told apart by model name. The thresholds are calibrated for Jev `jev-1.13.0`: answers from another fallback model are recorded but not acted on. Your primary endpoint's answers are acted on whatever its model.
 - `JEV_MODE=enforce` (default) acts on decisions; any other value records them only.
 
 ## Embeddings
@@ -62,7 +62,9 @@ Only enrich-exploit-embed uses embeddings, and the API does not serve them. Thei
 
 ## Credentials
 
-All four AI credentials are optional: `AI_GATEWAY_TOKEN`, `SYSTEMONE_API_KEY`, `TYPESAFE_API_KEY` and `EMBED_API_KEY`. A credential is only ever sent to the host it belongs to; the gateway token goes only to the gateway's own host and port.
+All four AI credentials are optional: `AI_GATEWAY_TOKEN`, `SYSTEMONE_API_KEY`, `TYPESAFE_API_KEY` and `EMBED_API_KEY`. A credential is only ever sent to the host it belongs to; the gateway token goes only to the gateway's own host and port. `EMBED_API_KEY`, `SYSTEMONE_API_KEY` and `TYPESAFE_API_KEY` are needed only for an endpoint on another host than the gateway.
+
+In onprem-k3s all four go in the secrets file. If yours still has a `CF_AIG_TOKEN` line from an earlier release, rename it `AI_GATEWAY_TOKEN`; the token is supplied to the processors under both names, so the currently published images still find it.
 
 ## What each use adds
 
@@ -106,5 +108,5 @@ The processor pages are generated from a pinned [processors.json](https://vulnes
 | URLs | HTTPS only, with plain HTTP on loopback alone. |
 | Embeddings | `EMBED_URL` takes the Workers AI run format (a `text` array in, `result.data` out). `EMBED_API_KEY` is required and is filled from the `SYSTEMONE_API_KEY` credential. |
 | SystemOne and Jev | Each needs its own key; neither inherits the gateway token. |
-| CRIT inference | With no model set, crit-inference-processor reports an error for each candidate. |
+| CRIT inference | With no enabled model, crit-inference-processor reports an error for each candidate. onprem-k3s seeds one, so this arises only if you switch it off. |
 | `GO_MALWARE_GATE_MODEL` | Listed in the manifest for the registry processors, and used for nothing but a log line. It is removed in the next manifest. |

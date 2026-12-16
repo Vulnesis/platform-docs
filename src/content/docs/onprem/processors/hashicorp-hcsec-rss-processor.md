@@ -75,7 +75,7 @@ The bulletins are HashiCorp content on its forum, under HashiCorp's website term
 
 ## Scheduling
 
-Recommended `45 */6 * * *` (UTC). Because of the 24-hour gate, the published daily schedule only imports every second day; starting every six hours gives a real run about every 30 hours, and the starts in between exit after one database read. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs from `processors.json`; onprem-k3s has no per-task schedule setting, and `PROCESSORS_DISABLED` only switches tasks off. In your own orchestration, set it in your scheduler and keep runs from overlapping.
+Recommended `45 */6 * * *` (UTC). Because of the 24-hour gate, the published daily schedule only imports every second day; starting every six hours gives a real run about every 30 hours, and the starts in between exit after one database read. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler and keep runs from overlapping.
 
 ## Hardware
 

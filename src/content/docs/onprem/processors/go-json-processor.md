@@ -75,7 +75,7 @@ The index and proxy are Google services under the Go module mirror's terms; modu
 
 ## Scheduling
 
-Recommended `30 * * * *`, the published schedule: the index never stops moving and each run is time-boxed, so hourly keeps the lag bounded. To change it, edit it where your fork of onprem-k3s renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or set it in your own scheduler. Runs never overlap. Running more often costs little: each run does a bounded amount of work from the cursor.
+Recommended `30 * * * *`, the published schedule: the index never stops moving and each run is time-boxed, so hourly keeps the lag bounded. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. Running more often costs little: each run does a bounded amount of work from the cursor.
 
 ## Hardware
 

@@ -75,7 +75,7 @@ The group `name` (AVG id), `severity`, `type`, `ticket` and `advisories` (ASA id
 
 ## Scheduling
 
-Daily is enough for a tracker updated by hand, and the published schedule is already right. To change it in your fork of onprem-k3s, edit the schedule where the fork renders the processor CronJobs; `PROCESSORS_DISABLED` only switches tasks off. In your own orchestration, set it in your scheduler. Runs never overlap. An unchanged feed ends the run after one download, so running more often costs little.
+Daily is enough for a tracker updated by hand, and the published schedule is already right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. An unchanged feed ends the run after one download, so running more often costs little.
 
 ## Hardware
 

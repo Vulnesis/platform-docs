@@ -70,7 +70,7 @@ Blog posts are Fastly content under its website terms. Only the post title and U
 
 ## Scheduling
 
-Recommended `0 6 * * TUE` (UTC), the published schedule. A few posts a year, so weekly is enough. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs from `processors.json`; onprem-k3s has no per-task schedule setting, and `PROCESSORS_DISABLED` only switches tasks off. In your own orchestration, set it in your scheduler and keep runs from overlapping. Every real run re-fetches every listing page and post, so running more often than weekly mostly adds load on Fastly's site.
+Recommended `0 6 * * TUE` (UTC), the published schedule. A few posts a year, so weekly is enough. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler and keep runs from overlapping. Every real run re-fetches every listing page and post, so running more often than weekly mostly adds load on Fastly's site.
 
 ## Hardware
 

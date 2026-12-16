@@ -73,7 +73,7 @@ Packagist metadata is published under Packagist's terms; package code is license
 
 ## Scheduling
 
-Keep the published hourly schedule, `20 * * * *`. The feed is incremental and a run with nothing new ends quickly, so running more often costs little but also gains little. Runs never overlap: a run still going blocks the next. To change it, edit the schedule where your fork of onprem-k3s renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or set it in your own scheduler.
+Keep the published hourly schedule, `20 * * * *`. The feed is incremental and a run with nothing new ends quickly, so running more often costs little but also gains little. Runs never overlap: a run still going blocks the next. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 ## Hardware
 

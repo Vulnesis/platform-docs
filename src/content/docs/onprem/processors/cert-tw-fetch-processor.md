@@ -76,7 +76,7 @@ The site states no licence for the notes; the Vulnesis licensing appendix lists 
 
 ## Scheduling
 
-Recommended: `0 10 * * *` (UTC), 18:00 in Taiwan, after the day's notes are posted. The published schedule runs at 14:00 Taiwan time and can miss notes posted that afternoon until the next day; either is acceptable for a source this small. To change it, edit the schedule where your fork of onprem-k3s renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or set it in your own scheduler. Runs never overlap. An incremental run reads two or three listing pages and stops, so running more often costs little.
+Recommended: `0 10 * * *` (UTC), 18:00 in Taiwan, after the day's notes are posted. The published schedule runs at 14:00 Taiwan time and can miss notes posted that afternoon until the next day; either is acceptable for a source this small. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. An incremental run reads two or three listing pages and stops, so running more often costs little.
 
 ## Hardware
 

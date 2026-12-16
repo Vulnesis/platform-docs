@@ -76,7 +76,7 @@ Repository indexes are public package metadata. No advisory text is stored. The 
 
 ## Scheduling
 
-Recommended `23 */6 * * *`, the published schedule: distributions publish updates through the day, and an unchanged repository is one conditional request, so frequent runs are cheap. To change it, edit the schedule where your fork of onprem-k3s renders the processor CronJobs (it has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or in your own scheduler. Runs never overlap. A run that reaches its time budget stops and the remaining repositories are read next time.
+Recommended `23 */6 * * *`, the published schedule: distributions publish updates through the day, and an unchanged repository is one conditional request, so frequent runs are cheap. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run that reaches its time budget stops and the remaining repositories are read next time.
 
 ## Hardware
 

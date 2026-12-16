@@ -76,7 +76,7 @@ The Vulnesis licensing appendix lists the OCaml advisory database under Creative
 
 ## Scheduling
 
-Recommended `0 3 * * MON`, the published schedule: the source changes a few times a year, so weekly is enough. Daily is cheap if you want it, because an unchanged repository head exits early. To change it, edit it where your fork of onprem-k3s renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or set it in your own scheduler. Runs never overlap. When the head has changed, files whose content is unchanged are skipped.
+Recommended `0 3 * * MON`, the published schedule: the source changes a few times a year, so weekly is enough. Daily is cheap if you want it, because an unchanged repository head exits early. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. When the head has changed, files whose content is unchanged are skipped.
 
 ## Hardware
 

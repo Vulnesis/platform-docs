@@ -73,7 +73,7 @@ The [licensing appendix](/vdb-api/sources/licensing/) places SICK PSIRT under "i
 
 ## Scheduling
 
-Recommended: `0 7 * * *`. Unchanged entries are skipped and a run is one feed request plus a CSAF fetch per changed advisory, so daily polling is nearly free and shortens the gap after an OT advisory; the weekly published schedule also works. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, set it in your scheduler. Runs never overlap.
+Recommended: `0 7 * * *`. Unchanged entries are skipped and a run is one feed request plus a CSAF fetch per changed advisory, so daily polling is nearly free and shortens the gap after an OT advisory; the weekly published schedule also works. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

@@ -79,7 +79,7 @@ VulnCheck KEV is covered by VulnCheck's own terms, which your account accepts. V
 
 Recommended: `0 */6 * * *`, the published schedule. The index changes several times a day, and when nothing has changed a run costs the download (about five pages) and a hash comparison. Running more often adds API calls against your VulnCheck quota.
 
-To change the schedule in a fork of onprem-k3s, edit it where your fork renders the processor CronJobs. onprem-k3s has no per-task schedule, and `PROCESSORS_DISABLED` only turns tasks off. In your own orchestration, set it in your scheduler. Runs never overlap. A run stops starting new work near its expected duration and finishes on the next run.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. A run stops starting new work near its expected duration and finishes on the next run.
 
 ## Hardware
 

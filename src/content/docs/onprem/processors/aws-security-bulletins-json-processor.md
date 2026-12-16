@@ -76,7 +76,7 @@ The bulletins are published on aws.amazon.com under the AWS Site Terms; no redis
 
 Recommended: `0 13 * * *` (daily, 13:00 UTC), the published schedule. AWS publishes during US business hours and a daily run catches a bulletin within a day. Each run fetches every bulletin page (about 160 small pages, four at a time), so running hourly would multiply that for little benefit.
 
-To change it in a fork of onprem-k3s, edit the schedule where your fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler. Runs never overlap.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

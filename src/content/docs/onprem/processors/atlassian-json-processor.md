@@ -76,7 +76,7 @@ The API is public and needs no key, but Atlassian states no redistribution licen
 
 Recommended: `0 6 * * *` (daily, 06:00 UTC), the published schedule. One request a day catches out-of-band critical advisories within a day, and unchanged records are skipped, so running more often costs little but gains little.
 
-To change it in a fork of onprem-k3s, edit the schedule where your fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler. Runs never overlap. A run that reaches its time limit stops; the remaining records are picked up next run because skipping is per record.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. A run that reaches its time limit stops; the remaining records are picked up next run because skipping is per record.
 
 ## Hardware
 

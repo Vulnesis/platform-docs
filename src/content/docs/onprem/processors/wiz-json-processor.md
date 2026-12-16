@@ -74,7 +74,7 @@ The pages are subject to Wiz's website terms; the [licensing appendix](/vdb-api/
 
 ## Scheduling
 
-Recommended `0 */6 * * *` (UTC), the published schedule. Each run is a bounded slice of a sweep over every CVE and GHSA in your database, so more frequent runs finish the first sweep sooner at the cost of more requests to Wiz. In a fork of onprem-k3s, change it where your fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler. Runs never overlap.
+Recommended `0 */6 * * *` (UTC), the published schedule. Each run is a bounded slice of a sweep over every CVE and GHSA in your database, so more frequent runs finish the first sweep sooner at the cost of more requests to Wiz. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

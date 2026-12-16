@@ -74,7 +74,7 @@ The documents are Open-Xchange content. The Vulnesis [licensing appendix](/vdb-a
 
 ## Scheduling
 
-Recommended `0 3 * * SAT` (UTC), the published schedule; a few advisories a year need no more. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs from `processors.json`; onprem-k3s has no per-task schedule setting, and `PROCESSORS_DISABLED` only switches tasks off. In your own orchestration, set it in your scheduler and keep runs from overlapping. An unchanged index costs one small request, so daily runs would be cheap.
+Recommended `0 3 * * SAT` (UTC), the published schedule; a few advisories a year need no more. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler and keep runs from overlapping. An unchanged index costs one small request, so daily runs would be cheap.
 
 ## Hardware
 

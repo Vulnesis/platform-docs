@@ -69,7 +69,7 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists ACSC under CC BY 4.0
 
 ## Scheduling
 
-Recommended: `30 3,15 * * *`. The window is tiny, so polling twice a day lowers the chance of missing a short-lived alert; a run is one request and stored alerts are skipped. The published once-a-day schedule works but leaves a larger gap. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, set it in your scheduler. Runs never overlap.
+Recommended: `30 3,15 * * *`. The window is tiny, so polling twice a day lowers the chance of missing a short-lived alert; a run is one request and stored alerts are skipped. The published once-a-day schedule works but leaves a larger gap. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

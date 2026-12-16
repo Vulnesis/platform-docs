@@ -76,7 +76,7 @@ Coalition publishes ESS free to view; it does not state an open data licence, an
 
 Recommended: `*/30 * * * *`. Throughput is 50 CVEs per run, so the schedule sets how fast the corpus is covered; the published schedule is a reasonable balance against load on Coalition's free API. Running every 10 minutes triples coverage speed; do so only if Coalition's terms allow that request rate.
 
-To change it in a fork of onprem-k3s, edit the schedule where your fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler. Runs never overlap. There is no early exit: every run spends up to 50 requests, because it always has CVEs to refresh.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. There is no early exit: every run spends up to 50 requests, because it always has CVEs to refresh.
 
 ## Hardware
 

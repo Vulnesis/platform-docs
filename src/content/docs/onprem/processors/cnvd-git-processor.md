@@ -74,7 +74,7 @@ CNVD content is proprietary to its publisher and CNVD's terms prohibit bulk expo
 
 ## Scheduling
 
-Recommended `0 3 * * *` (UTC). Because a run only does work once the newest upstream commit is more than three days old, daily runs pick that window up sooner than the published weekly schedule. An unchanged mirror exits right after the clone, so the extra runs cost one clone each. In a fork of onprem-k3s, change the schedule where your fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler. Runs never overlap: a run still going blocks the next.
+Recommended `0 3 * * *` (UTC). Because a run only does work once the newest upstream commit is more than three days old, daily runs pick that window up sooner than the published weekly schedule. An unchanged mirror exits right after the clone, so the extra runs cost one clone each. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap: a run still going blocks the next.
 
 ## Hardware
 

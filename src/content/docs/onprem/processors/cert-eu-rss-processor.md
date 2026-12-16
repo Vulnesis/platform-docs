@@ -74,7 +74,7 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists CERT-EU under CC BY 
 
 ## Scheduling
 
-Recommended: `0 6 * * *`, the published schedule. A few advisories a month against a 10-item window leaves ample margin; a run is one request when nothing changed. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, set it in your scheduler. Runs never overlap.
+Recommended: `0 6 * * *`, the published schedule. A few advisories a month against a 10-item window leaves ample margin; a run is one request when nothing changed. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

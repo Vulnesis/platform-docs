@@ -80,7 +80,7 @@ CrowdSec data is not open data. The CTI API needs a CrowdSec account and an API 
 
 ## Scheduling
 
-Once a day, because the CTI quota is daily: more runs only meet rate limits and spend the quota on retries. The published schedule is right. To change it, edit the schedule where your onprem-k3s fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or set it in your own scheduler. Runs never overlap. If you hold a paid CrowdSec plan with a larger quota, the 50-success cap still applies per run.
+Once a day, because the CTI quota is daily: more runs only meet rate limits and spend the quota on retries. The published schedule is right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. If you hold a paid CrowdSec plan with a larger quota, the 50-success cap still applies per run.
 
 ## Hardware
 

@@ -75,7 +75,7 @@ GitHub repository advisories, blog posts and changelog entries are Cloudflare co
 
 ## Scheduling
 
-Recommended `0 12 * * *` (UTC), the published schedule. Upstream changes a few times a month, so daily is ample and weekly would also do. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs from `processors.json`; onprem-k3s has no per-task schedule setting, and `PROCESSORS_DISABLED` only switches tasks off. In your own orchestration, set it in your scheduler and do not let runs overlap (onprem-k3s forbids it). Every run re-reads all three surfaces but writes only changed records, so a run costs a few dozen requests.
+Recommended `0 12 * * *` (UTC), the published schedule. Upstream changes a few times a month, so daily is ample and weekly would also do. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler and do not let runs overlap (onprem-k3s forbids it). Every run re-reads all three surfaces but writes only changed records, so a run costs a few dozen requests.
 
 ## Hardware
 

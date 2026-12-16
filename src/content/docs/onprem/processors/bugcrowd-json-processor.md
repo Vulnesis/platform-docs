@@ -76,7 +76,7 @@ Under Bugcrowd's Standard Disclosure Terms, researchers assign report rights to 
 
 ## Scheduling
 
-Hourly at minute 30. The 24-hour freshness check turns that into one real run roughly every 25 hours; the other runs exit after one query. The published daily schedule fetches only every second day, which still fits inside the seven-day window but delays new activity. Runs never overlap (Kubernetes `Forbid`). To change the schedule, edit it where your onprem-k3s fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or in your own scheduler.
+Hourly at minute 30. The 24-hour freshness check turns that into one real run roughly every 25 hours; the other runs exit after one query. The published daily schedule fetches only every second day, which still fits inside the seven-day window but delays new activity. Runs never overlap (Kubernetes `Forbid`). To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 ## Hardware
 

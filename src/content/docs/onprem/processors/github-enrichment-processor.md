@@ -72,7 +72,7 @@ Releases, issues, pull requests, workflow runs, check runs and deployments are s
 
 ## Scheduling
 
-Every 15 minutes, as published. The queue drains at the batch size per run, and the quota guard protects the hourly GitHub limit, so frequent small runs work better than rare large ones. Raise `GITHUB_ENRICH_BATCH` rather than the frequency if your queue grows, watching the App's 5,000 calls per hour. To change the schedule, edit it where your onprem-k3s fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or in your own scheduler. Runs never overlap; an empty queue exits quickly.
+Every 15 minutes, as published. The queue drains at the batch size per run, and the quota guard protects the hourly GitHub limit, so frequent small runs work better than rare large ones. Raise `GITHUB_ENRICH_BATCH` rather than the frequency if your queue grows, watching the App's 5,000 calls per hour. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap; an empty queue exits quickly.
 
 ## Hardware
 

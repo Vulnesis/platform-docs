@@ -73,7 +73,7 @@ The articles are Confluent support content under Confluent's website terms; no o
 
 ## Scheduling
 
-Recommended `0 5 * * THU` (UTC), the published schedule: with a handful of advisories a year, weekly is enough. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs from `processors.json`; onprem-k3s has no per-task schedule setting, and `PROCESSORS_DISABLED` only switches tasks off. In your own orchestration, set it in your scheduler and keep runs from overlapping. A run inside 24 hours of the last one exits immediately, so running more often than daily achieves nothing.
+Recommended `0 5 * * THU` (UTC), the published schedule: with a handful of advisories a year, weekly is enough. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler and keep runs from overlapping. A run inside 24 hours of the last one exits immediately, so running more often than daily achieves nothing.
 
 ## Hardware
 

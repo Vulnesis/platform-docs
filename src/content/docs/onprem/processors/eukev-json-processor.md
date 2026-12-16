@@ -77,7 +77,7 @@ Vulnesis lists ENISA EU KEV under CC-BY 4.0. Check the repository's own licence 
 
 Recommended: `30 */6 * * *`. The published schedule is daily, and because the 24-hour freshness window is measured from the end of the previous run, every second daily run is skipped. With a six-hourly schedule, skipped runs cost one database read and the list refreshes about once a day, which is enough for an irregular list.
 
-To change the schedule in a fork of onprem-k3s, edit it where your fork renders the processor CronJobs. onprem-k3s has no per-task schedule, and `PROCESSORS_DISABLED` only turns tasks off. In your own orchestration, set it in your scheduler. Runs never overlap.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

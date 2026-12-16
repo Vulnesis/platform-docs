@@ -73,7 +73,7 @@ Maven Central content is under Sonatype's repository terms, which discourage hea
 
 ## Scheduling
 
-The published hourly schedule cannot keep up with a busy Maven Central under the 1,000-coordinate cap; every 20 minutes loses less, and since runs never overlap, a run still going only delays the next. A run with nothing new makes one request and exits. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (there is no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, in your scheduler.
+The published hourly schedule cannot keep up with a busy Maven Central under the 1,000-coordinate cap; every 20 minutes loses less, and since runs never overlap, a run still going only delays the next. A run with nothing new makes one request and exits. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 ## Hardware
 

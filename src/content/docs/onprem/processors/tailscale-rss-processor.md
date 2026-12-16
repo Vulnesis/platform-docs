@@ -71,7 +71,7 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists Tailscale among vend
 
 ## Scheduling
 
-Recommended: `0 6 * * SUN`, the published schedule, given two or three bulletins a quarter. A daily run is also cheap (one request) if you run Tailscale widely and want same-day notice; anything faster than daily is ignored by the 24-hour gate. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, set it in your scheduler. Runs never overlap.
+Recommended: `0 6 * * SUN`, the published schedule, given two or three bulletins a quarter. A daily run is also cheap (one request) if you run Tailscale widely and want same-day notice; anything faster than daily is ignored by the 24-hour gate. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

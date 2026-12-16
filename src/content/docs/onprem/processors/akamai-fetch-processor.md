@@ -77,7 +77,7 @@ No redistribution licence is stated for Akamai's blog, and the source is not lis
 
 Recommended: `0 5 * * 0` (Sunday 05:00 UTC), the published schedule. Akamai publishes a handful of advisories a year, and each run re-fetches every known page at six-second spacing, so more frequent runs add load on Akamai's edge for no gain.
 
-To change it in a fork of onprem-k3s, edit the schedule where your fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler. Runs never overlap.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

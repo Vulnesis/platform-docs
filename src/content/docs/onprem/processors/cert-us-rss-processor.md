@@ -76,7 +76,7 @@ CISA advisories are US government works and not subject to copyright in the Unit
 
 ## Scheduling
 
-Recommended `0 5,17 * * *`: CISA publishes during US working hours and the feed window is short, so two runs a day keep same-day advisories without risk of an item scrolling out. The published schedule is daily, which is enough unless CISA publishes more than about 30 items between runs. In a fork of onprem-k3s, change the schedule where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, set it in your scheduler. Runs never overlap. A run with no new items finishes in seconds, so extra runs cost almost nothing.
+Recommended `0 5,17 * * *`: CISA publishes during US working hours and the feed window is short, so two runs a day keep same-day advisories without risk of an item scrolling out. The published schedule is daily, which is enough unless CISA publishes more than about 30 items between runs. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run with no new items finishes in seconds, so extra runs cost almost nothing.
 
 ## Hardware
 

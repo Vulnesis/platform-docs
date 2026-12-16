@@ -73,7 +73,7 @@ ZDI publishes no explicit licence for its advisories or feed; check Trend Micro'
 
 ## Scheduling
 
-Every six hours, as published; ZDI publishes in daily batches, and unchanged feeds exit after a single download. Runs never overlap (Kubernetes `Forbid`). Running hourly costs one small download per run. To change the schedule, edit it where your onprem-k3s fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or in your own scheduler.
+Every six hours, as published; ZDI publishes in daily batches, and unchanged feeds exit after a single download. Runs never overlap (Kubernetes `Forbid`). Running hourly costs one small download per run. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 Scheduled runs never load earlier years. For history, run the same image once as a one-off job with `--start-year 2005` (add `--force` to reprocess unchanged feeds). In early January, a one-off run with `--start-year` set to the previous year picks up advisories published or edited after that year's last scheduled run.
 

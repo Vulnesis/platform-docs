@@ -73,7 +73,7 @@ The catalogue is Vulnesis-derived content: the qualifying rule, the `reasons` la
 
 ## Scheduling
 
-Daily is right: the inputs change daily and due dates are counted in days. The published schedule is already suitable; run it after the sensor and rule processors of the day. A run within 23 hours of the last completed run exits early, so extra runs cost almost nothing. To change it, edit the schedule where your onprem-k3s fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or set it in your own scheduler. Runs never overlap. A run that hits its time limit saves its position and leaves existing entries untouched.
+Daily is right: the inputs change daily and due dates are counted in days. The published schedule is already suitable; run it after the sensor and rule processors of the day. A run within 23 hours of the last completed run exits early, so extra runs cost almost nothing. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run that hits its time limit saves its position and leaves existing entries untouched.
 
 ## Hardware
 

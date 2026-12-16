@@ -79,7 +79,7 @@ The documents are published by Microsoft under its website terms of use and carr
 
 ## Scheduling
 
-Recommended `30 19 * * *` (UTC): after the Patch Tuesday release, so a release lands the same day. The published 16:00 UTC run is before the release and picks it up a day late. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs from `processors.json`; onprem-k3s has no per-task schedule setting, and `PROCESSORS_DISABLED` only switches tasks off. In your own orchestration, set it in your scheduler and keep runs from overlapping. Because any change to `changes.csv` (most days) triggers a full re-download, each extra run costs about an hour of fetching; add an extra Tuesday evening run rather than hourly runs.
+Recommended `30 19 * * *` (UTC): after the Patch Tuesday release, so a release lands the same day. The published 16:00 UTC run is before the release and picks it up a day late. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler and keep runs from overlapping. Because any change to `changes.csv` (most days) triggers a full re-download, each extra run costs about an hour of fetching; add an extra Tuesday evening run rather than hourly runs.
 
 ## Hardware
 

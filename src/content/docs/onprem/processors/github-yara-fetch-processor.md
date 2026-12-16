@@ -77,7 +77,7 @@ Each repository carries its own licence, and many carry none, which means all ri
 
 ## Scheduling
 
-Recommended `0 6 * * *`: daily, and the published schedule is already right. GitHub's code search rate limit sets the pace, so more frequent runs mostly wait. To change it, edit the schedule where your fork of onprem-k3s renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or set it in your own scheduler. Runs never overlap, and a database lock also stops a second copy. A run stops cleanly about ten minutes before its expected duration; the next run picks up because unchanged files are recognised.
+Recommended `0 6 * * *`: daily, and the published schedule is already right. GitHub's code search rate limit sets the pace, so more frequent runs mostly wait. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap, and a database lock also stops a second copy. A run stops cleanly about ten minutes before its expected duration; the next run picks up because unchanged files are recognised.
 
 ## Hardware
 

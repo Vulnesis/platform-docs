@@ -82,7 +82,7 @@ The repository places its content in the public domain under CC0 1.0, so there a
 
 Recommended: `0 4 * * *`. Upstream changes a few times a week; the published daily schedule is right. An unchanged HEAD exits after a clone. Runs never overlap. Before the first batch the processor loads every known CVE id, which adds a minute or more on a large database.
 
-To change it in a fork of onprem-k3s, edit where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler.
 
 ## Hardware
 

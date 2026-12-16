@@ -73,7 +73,7 @@ Nuclei templates are MIT licensed; keep the copyright notice if you redistribute
 
 ## Scheduling
 
-Hourly, as published. New Nuclei templates land several times a week and the queue reaches new CVE ids first. A lock makes a second run exit at once if another started less than eight minutes earlier, and Kubernetes `Forbid` stops overlapping jobs. Each run stops at its time budget, so running more often mainly raises request volume to GitHub and Exploit-DB. To change the schedule, edit it where your onprem-k3s fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or in your own scheduler.
+Hourly, as published. New Nuclei templates land several times a week and the queue reaches new CVE ids first. A lock makes a second run exit at once if another started less than eight minutes earlier, and Kubernetes `Forbid` stops overlapping jobs. Each run stops at its time budget, so running more often mainly raises request volume to GitHub and Exploit-DB. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 ## Hardware
 

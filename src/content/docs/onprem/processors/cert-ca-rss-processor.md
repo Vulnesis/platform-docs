@@ -73,7 +73,7 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists CCCS under the Open 
 
 ## Scheduling
 
-Recommended: `0 6 * * *`, the published schedule. A 40-entry window holds about a week of advisories, so daily polling keeps up; a run is two requests and unchanged entries are skipped. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, set it in your scheduler. Runs never overlap.
+Recommended: `0 6 * * *`, the published schedule. A 40-entry window holds about a week of advisories, so daily polling keeps up; a run is two requests and unchanged entries are skipped. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

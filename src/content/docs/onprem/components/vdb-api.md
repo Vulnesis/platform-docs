@@ -40,9 +40,13 @@ Leave the hosted-only settings unset; each falls back on its own: KMS signing an
 Keys are issued on your install and never involve Vulnesis. In onprem-k3s:
 
 - `just org-add NAME [plan]` creates an organization (plan `enterprise` unless given: `community`, `pro`, `business` or `enterprise`).
-- `just org-key create ORG_UUID` prints the secret and API key once; `rotate` replaces it (the old one stops within a minute); `revoke` removes it; `just org-list` lists organizations and plans.
+- `just org-key create ORG_UUID` prints the secret and API key once; `rotate` replaces it (the old one stops within a minute); `revoke` removes it; `just org-list` lists organizations, their members and plans.
+- `just member-add ORG_UUID NAME` adds a member: a principal of the organization with its own UUID and key, so one client can be revoked without touching the others.
+- `just auth-keys` (optional, before any key is issued) generates `AUTH_LOCAL_KEY` and `JWT_SECRET` with OpenSSL on your machine; otherwise the host generates them.
 
-Clients send `Authorization: ApiKey ORG_UUID:API_KEY`, or sign with SigV4 using the organization UUID as the access key. Authentik tokens are not accepted. The plan decides gated fields and routes exactly as on the hosted API.
+[Administrator tools](/onprem/administer/administrator-tools/) walks through these in order.
+
+Clients send `Authorization: ApiKey UUID:API_KEY`, or sign with SigV4 using the organization's or member's UUID as the access key. Authentik tokens are not accepted. The plan decides gated fields and routes exactly as on the hosted API.
 
 ## Which routes need which processors
 

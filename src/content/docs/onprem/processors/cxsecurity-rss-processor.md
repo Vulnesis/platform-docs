@@ -76,7 +76,7 @@ CXSecurity states no redistribution licence for its feeds or pages; the Vulnesis
 
 ## Scheduling
 
-Recommended: `40 9 * * *`. The feeds cover more than a day of postings, so a daily run misses nothing; the published schedule is right. To change it in a fork of onprem-k3s, edit where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler. Runs never overlap. Items already stored are skipped before any page fetch, so extra runs cost three feed downloads. Do not run it much more often than daily: frequent fetching makes the reCAPTCHA challenge more likely.
+Recommended: `40 9 * * *`. The feeds cover more than a day of postings, so a daily run misses nothing; the published schedule is right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. Items already stored are skipped before any page fetch, so extra runs cost three feed downloads. Do not run it much more often than daily: frequent fetching makes the reCAPTCHA challenge more likely.
 
 ## Hardware
 

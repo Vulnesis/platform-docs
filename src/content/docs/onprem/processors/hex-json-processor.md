@@ -74,7 +74,7 @@ Metadata comes from Hex.pm under its terms of service; check the publisher's ter
 
 ## Scheduling
 
-Hourly suits a registry this size; the published schedule is right. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (there is no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, in your scheduler. Runs never overlap, and a run stops at the first page with nothing new, so a quiet hour costs one request and more frequent runs are cheap.
+Hourly suits a registry this size; the published schedule is right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap, and a run stops at the first page with nothing new, so a quiet hour costs one request and more frequent runs are cheap.
 
 ## Hardware
 

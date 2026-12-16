@@ -75,7 +75,7 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists the Open Cloud Vulne
 
 ## Scheduling
 
-Recommended `0 3 * * THU` (UTC), the published weekly schedule, matches the repository's pace. An unchanged repository exits after the clone, so running more often costs little. In a fork of onprem-k3s, change it where your fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler. Runs never overlap.
+Recommended `0 3 * * THU` (UTC), the published weekly schedule, matches the repository's pace. An unchanged repository exits after the clone, so running more often costs little. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

@@ -73,7 +73,7 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists SAP under restricted
 
 ## Scheduling
 
-Recommended: `0 16 * * TUE`, the published schedule. It catches Patch Day on the afternoon it is released and any out-of-band notes SAP adds to the month's page during later weeks. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, set it in your scheduler. For the one-off history load, run the same image once with the argument `--mode=backfill` and `--emit-crit=true`. Runs never overlap. Unchanged notes are skipped, so extra runs cost one page request each.
+Recommended: `0 16 * * TUE`, the published schedule. It catches Patch Day on the afternoon it is released and any out-of-band notes SAP adds to the month's page during later weeks. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. For the one-off history load, run the same image once with the argument `--mode=backfill` and `--emit-crit=true`. Runs never overlap. Unchanged notes are skipped, so extra runs cost one page request each.
 
 ## Hardware
 

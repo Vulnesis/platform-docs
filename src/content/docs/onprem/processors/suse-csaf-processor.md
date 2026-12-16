@@ -76,7 +76,7 @@ SUSE marks its CSAF documents TLP:WHITE with a SUSE copyright notice and publish
 
 ## Scheduling
 
-Every six hours, `30 */6 * * *` UTC, is recommended. A run stops starting fetches shortly before its expected duration and covers a few thousand advisories, so the first load takes many runs. The published daily schedule is enough once the backlog is cleared. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (`PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, set it in your scheduler. Runs never overlap. With nothing changed upstream a run exits after reading the index.
+Every six hours, `30 */6 * * *` UTC, is recommended. A run stops starting fetches shortly before its expected duration and covers a few thousand advisories, so the first load takes many runs. The published daily schedule is enough once the backlog is cleared. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. With nothing changed upstream a run exits after reading the index.
 
 ## Hardware
 

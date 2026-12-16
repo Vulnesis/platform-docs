@@ -76,7 +76,7 @@ The Vulnesis licensing appendix lists the Haskell advisory database under Creati
 
 ## Scheduling
 
-Recommended `0 4 * * *`. The published schedule runs weekly, which is enough for the volume but can hold a new advisory for six days; daily costs a shallow clone and an early exit when the repository head has not changed. To change it, edit it where your fork of onprem-k3s renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or set it in your own scheduler. Runs never overlap. When the head has changed, every advisory file is read and files whose content is unchanged are skipped.
+Recommended `0 4 * * *`. The published schedule runs weekly, which is enough for the volume but can hold a new advisory for six days; daily costs a shallow clone and an early exit when the repository head has not changed. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. When the head has changed, every advisory file is read and files whose content is unchanged are skipped.
 
 ## Hardware
 

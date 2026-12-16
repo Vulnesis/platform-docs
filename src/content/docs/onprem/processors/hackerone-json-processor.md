@@ -78,7 +78,7 @@ Report content belongs to the reporting researcher under HackerOne's Finder term
 
 ## Scheduling
 
-Hourly at minute 15. Because of the 24-hour freshness check, an hourly schedule gives one real run roughly every 25 hours, and the other runs exit after one query. The published daily schedule fetches only every second day. Runs never overlap (Kubernetes `Forbid`). To change the schedule, edit it where your onprem-k3s fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or in your own scheduler.
+Hourly at minute 15. Because of the 24-hour freshness check, an hourly schedule gives one real run roughly every 25 hours, and the other runs exit after one query. The published daily schedule fetches only every second day. Runs never overlap (Kubernetes `Forbid`). To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 ## Hardware
 

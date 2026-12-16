@@ -70,7 +70,7 @@ Zoom is not listed in the [licensing appendix](/vdb-api/sources/licensing/) and 
 
 ## Scheduling
 
-Recommended: `0 6 * * WED`, the published schedule: it runs the day after Zoom's usual Tuesday release. Faster than daily has no effect because of the 24-hour gate. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, set it in your scheduler. Runs never overlap. Each run refetches every bulletin page, so do not raise the frequency without need.
+Recommended: `0 6 * * WED`, the published schedule: it runs the day after Zoom's usual Tuesday release. Faster than daily has no effect because of the 24-hour gate. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. Each run refetches every bulletin page, so do not raise the frequency without need.
 
 ## Hardware
 

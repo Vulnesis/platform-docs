@@ -75,7 +75,7 @@ The Vulnesis licensing appendix lists Bitnami advisories under Apache 2.0; keep 
 
 ## Scheduling
 
-Recommended `30 5 * * *`, the published schedule: the repository changes most days and a daily run keeps fixes current. To change it, edit it where your fork of onprem-k3s renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or set it in your own scheduler. Runs never overlap. An unchanged repository head exits early; otherwise unchanged files are skipped, and a run that hits its time limit or has file errors leaves the head unrecorded so the next run retries.
+Recommended `30 5 * * *`, the published schedule: the repository changes most days and a daily run keeps fixes current. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. An unchanged repository head exits early; otherwise unchanged files are skipped, and a run that hits its time limit or has file errors leaves the head unrecorded so the next run retries.
 
 ## Hardware
 

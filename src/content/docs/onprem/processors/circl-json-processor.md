@@ -76,7 +76,7 @@ Sighting `type` maps to `category`: `exploited` to `weaponised`, `seen` to `soci
 
 ## Scheduling
 
-Recommended `0 1 * * *`: the update list is read from a saved cursor, so a daily run sees every change. The published schedule is already right. To change it, edit the schedule where your fork of onprem-k3s renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches a task off), or set it in your own scheduler. Runs never overlap. A run stopped by its soft deadline saves its page and the next run continues. Running more often costs one request per changed record and moves the missing and rotation phases faster.
+Recommended `0 1 * * *`: the update list is read from a saved cursor, so a daily run sees every change. The published schedule is already right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run stopped by its soft deadline saves its page and the next run continues. Running more often costs one request per changed record and moves the missing and rotation phases faster.
 
 ## Hardware
 

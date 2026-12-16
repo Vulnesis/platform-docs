@@ -37,5 +37,5 @@ A full database is about 1.2 TB and grows every day. The largest contributors ar
 
 ## Seeding and backups
 
-- **Seeding.** A new install can copy every table from an existing vdb database instead of waiting for the processors (operator manual, "Seeding the database from an existing one"). Processors stay suspended while it runs.
+- **Seeding.** A new install can copy every table from an existing vdb database instead of waiting for the processors ([Administrator tools](/onprem/administer/administrator-tools/), step 2). Processors stay suspended while it runs. The ingest ends with a scrub that removes the source's customer data (organizations, members, findings, uploads, private repositories) in one checked transaction, and refuses a database that already holds organizations issued on your host.
 - **Backups.** The reference deployment configures none. Add CloudNativePG's backup to an S3 bucket you control, or regular `pg_dump` runs, and back up the generated credentials (database roles, object store keys, `JWT_SECRET`, `AUTH_LOCAL_KEY`) with them: a new `AUTH_LOCAL_KEY` invalidates every issued API key.

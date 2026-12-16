@@ -80,7 +80,7 @@ None of these sources is listed in the Vulnesis licensing appendix. The VMware r
 
 Recommended: `0 3 * * 0` (Sunday 03:00 UTC), the published schedule. The VMware repository changes a few times a month and each run re-reads two years of Ubuntu notices and all release lists, so weekly is the right cost.
 
-To change it in a fork of onprem-k3s, edit the schedule where your fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler. Runs never overlap.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

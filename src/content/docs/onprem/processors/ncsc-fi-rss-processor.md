@@ -83,7 +83,7 @@ The Vulnesis licensing appendix lists NCSC-FI under vendor terms where redistrib
 
 ## Scheduling
 
-Recommended: `0 6,18 * * *` (UTC). The summary feed is short and rolls daily, so two runs a day keep items from scrolling out unseen; the published daily schedule usually suffices. To change it, edit the schedule where your fork of onprem-k3s renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or set it in your own scheduler. Runs never overlap. Unchanged items are skipped after five small downloads, so extra runs cost little.
+Recommended: `0 6,18 * * *` (UTC). The summary feed is short and rolls daily, so two runs a day keep items from scrolling out unseen; the published daily schedule usually suffices. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. Unchanged items are skipped after five small downloads, so extra runs cost little.
 
 ## Hardware
 

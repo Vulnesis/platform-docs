@@ -74,7 +74,7 @@ ACN does not state a redistribution licence for the feed; Vulnesis treats it as 
 
 ## Scheduling
 
-Recommended `0 6 * * *`: with a 50-item window and a few bulletins a day, daily runs miss nothing. The published schedule is right. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (`PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, set it in your scheduler. Runs never overlap. Each run refetches about 50 pages, so running much more often adds load on ACN for little gain.
+Recommended `0 6 * * *`: with a 50-item window and a few bulletins a day, daily runs miss nothing. The published schedule is right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. Each run refetches about 50 pages, so running much more often adds load on ACN for little gain.
 
 ## Hardware
 

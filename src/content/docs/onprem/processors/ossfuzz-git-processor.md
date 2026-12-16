@@ -77,7 +77,7 @@ The Vulnesis licensing appendix lists OSS-Fuzz as CC0 open data; check the licen
 
 Recommended: `0 4 * * *`. Upstream adds records most days, so the published weekly Thursday schedule leaves up to a week of lag. Daily runs are cheap: an unchanged HEAD exits after a clone, and a changed one writes only new or edited files. Runs never overlap.
 
-To change it in a fork of onprem-k3s, edit where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler.
 
 ## Hardware
 

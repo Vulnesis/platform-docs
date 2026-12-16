@@ -74,7 +74,7 @@ CNCS states no redistribution licence for the feed; Vulnesis treats a public adv
 
 ## Scheduling
 
-Recommended `0 6 * * *`: a few alerts a week, and a long feed window. The published schedule is right. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (`PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, set it in your scheduler. Runs never overlap. A run with nothing new downloads only the feed; pages are fetched only for new or changed alerts, so extra runs are cheap.
+Recommended `0 6 * * *`: a few alerts a week, and a long feed window. The published schedule is right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run with nothing new downloads only the feed; pages are fetched only for new or changed alerts, so extra runs are cheap.
 
 ## Hardware
 

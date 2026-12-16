@@ -74,7 +74,7 @@ The counts are stored for dashboards and not returned by any vdb-api route.
 
 ## Scheduling
 
-Recommended `20 * * * *` if you keep it: hourly, after the hourly [dashboard facts](/onprem/processors/cve-dashboard-facts-processor/) run. The published schedule runs every 15 minutes, which mostly recomputes counts that have not changed. If you do not use the counts, switch both processors off with `PROCESSORS_DISABLED`. To change the schedule, edit it where your fork of onprem-k3s renders the processor CronJobs (onprem-k3s has no per-task schedule setting), or set it in your own scheduler. Runs never overlap; the processor also holds a database session lock. Every run recomputes each selected organisation in full, so frequency costs database time linearly.
+Recommended `20 * * * *` if you keep it: hourly, after the hourly [dashboard facts](/onprem/processors/cve-dashboard-facts-processor/) run. The published schedule runs every 15 minutes, which mostly recomputes counts that have not changed. If you do not use the counts, switch both processors off with `PROCESSORS_DISABLED`. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap; the processor also holds a database session lock. Every run recomputes each selected organisation in full, so frequency costs database time linearly.
 
 ## Hardware
 

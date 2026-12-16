@@ -76,7 +76,7 @@ The alerts are MongoDB content under MongoDB's website terms; no open licence is
 
 ## Scheduling
 
-Recommended `0 6 * * 0` (UTC, Sunday), the published schedule. MongoDB releases in batches every month or two, so weekly is enough. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs from `processors.json`; onprem-k3s has no per-task schedule setting, and `PROCESSORS_DISABLED` only switches tasks off. In your own orchestration, set it in your scheduler and keep runs from overlapping. Each run is one feed request and writes only changed items, so running daily would cost little.
+Recommended `0 6 * * 0` (UTC, Sunday), the published schedule. MongoDB releases in batches every month or two, so weekly is enough. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler and keep runs from overlapping. Each run is one feed request and writes only changed items, so running daily would cost little.
 
 ## Hardware
 

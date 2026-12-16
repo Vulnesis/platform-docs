@@ -70,7 +70,7 @@ The advisories repository is published under Apache 2.0; keep the licence notice
 
 ## Scheduling
 
-Daily, 30 minutes after Docker advisories, as published: VEX statements are only written for CVEs that processor has loaded, so it must finish first. Upstream changes a few times a week, so daily is enough. To change the schedule, edit it where your onprem-k3s fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or in your own scheduler, keeping it after `docker-git-processor`. Runs never overlap. An unchanged repository costs one shallow clone and an early exit.
+Daily, 30 minutes after Docker advisories, as published: VEX statements are only written for CVEs that processor has loaded, so it must finish first. Upstream changes a few times a week, so daily is enough. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler, keeping it after `docker-git-processor`. Runs never overlap. An unchanged repository costs one shallow clone and an early exit.
 
 ## Hardware
 

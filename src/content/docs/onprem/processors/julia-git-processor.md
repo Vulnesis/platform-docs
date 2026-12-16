@@ -78,7 +78,7 @@ The General registry metadata is published under the MIT licence; check the repo
 
 Recommended: `45 2 * * *` (daily). This is the published schedule. Running more often catches a malicious version sooner, but each run spends GitHub API budget on every changed package. Hourly runs share that budget with other GitHub-using processors on the same App.
 
-To change it in a fork of onprem-k3s, edit where your fork renders the processor CronJobs. onprem-k3s has no per-task schedule setting, and `PROCESSORS_DISABLED` only switches tasks off. In your own orchestration, set it in your scheduler. Runs never overlap: a run still in progress blocks the next.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap: a run still in progress blocks the next.
 
 ## Hardware
 

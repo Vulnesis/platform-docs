@@ -70,7 +70,7 @@ Model listings are governed by each provider's API terms. Listing requests use y
 
 ## Scheduling
 
-The published schedule is hourly. Every six hours is enough on a self-hosted install: model launches are infrequent, and the AI Firewall gateway that enforces this policy is not part of the self-hosted stack, so freshness matters only when someone edits policy. If you do not use AI Firewall policy at all, switch the task off with `PROCESSORS_DISABLED`. To change the schedule, edit it where your onprem-k3s fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting), or in your own scheduler. Runs never overlap. Each run fetches every listing in full.
+The published schedule is hourly. Every six hours is enough on a self-hosted install: model launches are infrequent, and the AI Firewall gateway that enforces this policy is not part of the self-hosted stack, so freshness matters only when someone edits policy. If you do not use AI Firewall policy at all, switch the task off with `PROCESSORS_DISABLED`. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. Each run fetches every listing in full.
 
 ## Hardware
 

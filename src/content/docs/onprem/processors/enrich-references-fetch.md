@@ -77,7 +77,7 @@ Reference URLs and the labels on them are passed through, tagged with the source
 
 ## Scheduling
 
-Every 15 minutes, as published. Each run takes 50 vulnerabilities, newest unprocessed first, so a new CVE is reached within a few runs. A lock makes a run exit at once if another started less than eight minutes earlier, and claimed vulnerabilities are not served twice. To change the schedule, edit it where your onprem-k3s fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or in your own scheduler. Running more often speeds up the first full pass but multiplies GitHub and Exploit-DB requests.
+Every 15 minutes, as published. Each run takes 50 vulnerabilities, newest unprocessed first, so a new CVE is reached within a few runs. A lock makes a run exit at once if another started less than eight minutes earlier, and claimed vulnerabilities are not served twice. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Running more often speeds up the first full pass but multiplies GitHub and Exploit-DB requests.
 
 ## Hardware
 

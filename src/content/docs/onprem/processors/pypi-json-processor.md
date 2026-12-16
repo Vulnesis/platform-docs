@@ -74,7 +74,7 @@ PyPI metadata is published under the PyPI terms of use; package contents are lic
 
 ## Scheduling
 
-Keep the published schedule, `0/30 * * * *`: PyPI publishes all day and short runs keep each changelog slice small, which also limits the skip described above. Runs never overlap: a run still going blocks the next, and a run with no new serials does almost nothing. To change it, edit the schedule where your fork of onprem-k3s renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or set it in your own scheduler.
+Keep the published schedule, `0/30 * * * *`: PyPI publishes all day and short runs keep each changelog slice small, which also limits the skip described above. Runs never overlap: a run still going blocks the next, and a run with no new serials does almost nothing. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 ## Hardware
 

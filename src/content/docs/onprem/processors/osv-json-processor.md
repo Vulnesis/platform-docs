@@ -83,7 +83,7 @@ OSV.dev data keeps the licence of each contributing database: for example GHSA, 
 
 Recommended: `30 12 * * *`, the published schedule. OSV changes continuously, but every run downloads every ecosystem archive (several GB) before it can tell what changed, so more frequent runs cost real bandwidth. During the first days, while the processor catches up through its rotation, you can run it every few hours and return to daily afterwards.
 
-In a fork of onprem-k3s, change the schedule where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler. Runs never overlap.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

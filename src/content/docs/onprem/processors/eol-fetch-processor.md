@@ -77,7 +77,7 @@ These are vendor web pages with no stated data licence; dates and product names 
 
 Recommended: `0 5 * * *` (daily). The 7-day freshness skip turns a daily schedule into a fetch about every 8 days, with the other runs exiting after one database read. The published weekly schedule effectively fetches every 14 days.
 
-To change it in a fork of onprem-k3s, edit the schedule where your fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler. Runs never overlap. To force a fetch inside the 7-day window, run the image once with the `--force` argument.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. To force a fetch inside the 7-day window, run the image once with the `--force` argument.
 
 ## Hardware
 

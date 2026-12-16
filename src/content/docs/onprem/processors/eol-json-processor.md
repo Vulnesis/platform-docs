@@ -73,7 +73,7 @@ The endoflife.date project publishes its content under the MIT licence; check th
 
 Recommended: `0 * * * *` (hourly). The catalogue changes a few times a week across all products, and the aim is a refresh about once a day so `isEol` flags stay at most a day stale. The published daily schedule fetches only every second day because of the 24-hour freshness skip described above. Running hourly works around it: the processor fetches at the first run 24 hours after the previous fetch finished (about every 25 hours), and every other run exits after one database read.
 
-To change it in a fork of onprem-k3s, edit the schedule where your fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler. Runs never overlap. A skipped run costs one database read.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. A skipped run costs one database read.
 
 ## Hardware
 

@@ -75,7 +75,7 @@ The API needs an account and token, and its use is governed by OpenSourceMalware
 
 ## Scheduling
 
-Recommended: `15 */2 * * *`. Each run covers only the latest 100 reports per category, so running every two hours keeps bursts from slipping past. The published schedule (daily) can miss reports during busy periods. To change it in a fork of onprem-k3s, edit where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler. Runs never overlap, and a run within an hour of the last one exits at once, so running more often costs 13 API calls per run.
+Recommended: `15 */2 * * *`. Each run covers only the latest 100 reports per category, so running every two hours keeps bursts from slipping past. The published schedule (daily) can miss reports during busy periods. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap, and a run within an hour of the last one exits at once, so running more often costs 13 API calls per run.
 
 ## Hardware
 

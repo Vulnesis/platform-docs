@@ -77,7 +77,7 @@ The repository is licensed CC BY-SA 4.0. Attribution to Canonical is required, a
 
 ## Scheduling
 
-Recommended `30 3 * * *`: one run a day catches the day's notices, and the published schedule is already right. Each run clones the whole repository before it checks whether anything changed, so running more often costs a full download each time. To change it, edit the schedule where your fork of onprem-k3s renders the processor CronJobs (it has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or in your own scheduler. Runs never overlap. An unchanged repository exits after the clone.
+Recommended `30 3 * * *`: one run a day catches the day's notices, and the published schedule is already right. Each run clones the whole repository before it checks whether anything changed, so running more often costs a full download each time. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. An unchanged repository exits after the clone.
 
 ## Hardware
 

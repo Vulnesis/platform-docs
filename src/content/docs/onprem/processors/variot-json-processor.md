@@ -80,7 +80,7 @@ VARIoT data is published under CC BY-NC-SA 4.0: attribution is required, commerc
 
 Recommended: `0 6,18 * * *`. VARIoT changes daily, and the 25-hour window means a single daily run that fails or is skipped loses a day; two runs give overlap at little cost, since a run fetches only one day of changes. The published schedule runs once a day.
 
-To change it in a fork of onprem-k3s, edit the schedule where your fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler. Runs never overlap: a run still going blocks the next.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap: a run still going blocks the next.
 
 ## Hardware
 

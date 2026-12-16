@@ -72,7 +72,7 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists CERT.at among source
 
 ## Scheduling
 
-Recommended: `0 6 * * *`, the published schedule. With an 18-item window and a few warnings a week, a daily run will not miss items; a run is one request and unchanged warnings are skipped. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, set it in your scheduler. Runs never overlap.
+Recommended: `0 6 * * *`, the published schedule. With an 18-item window and a few warnings a week, a daily run will not miss items; a run is one request and unchanged warnings are skipped. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

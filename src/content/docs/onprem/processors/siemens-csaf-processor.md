@@ -74,7 +74,7 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists Siemens CSAF under r
 
 ## Scheduling
 
-Recommended: `0 3 * * *`. An unchanged index costs one request, so daily runs are cheap and pick up Patch Day releases and revisions within a day; the weekly published schedule lags by up to six days. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, set it in your scheduler. Runs never overlap. A run that stops at its time budget still records the index as seen, so the remaining advisories wait until Siemens next changes the index; a daily schedule keeps that wait short.
+Recommended: `0 3 * * *`. An unchanged index costs one request, so daily runs are cheap and pick up Patch Day releases and revisions within a day; the weekly published schedule lags by up to six days. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run that stops at its time budget still records the index as seen, so the remaining advisories wait until Siemens next changes the index; a daily schedule keeps that wait short.
 
 ## Hardware
 

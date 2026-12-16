@@ -80,7 +80,7 @@ gemnasium-db is published under GitLab's own terms, and GitLab offers a delayed 
 
 Recommended: `0 3 * * *`. Upstream changes daily; the published schedule is right. An unchanged HEAD costs a clone and a lookup; a changed HEAD re-hashes every file but writes only changed ones. Runs never overlap.
 
-To change it in a fork of onprem-k3s, edit where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler. If the first run stops at its time budget, trigger one manual run with a longer expected duration so the whole repository is stored.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. If the first run stops at its time budget, trigger one manual run with a longer expected duration so the whole repository is stored.
 
 ## Hardware
 

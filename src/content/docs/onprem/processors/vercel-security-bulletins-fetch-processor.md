@@ -71,7 +71,7 @@ Vercel is not listed in the [licensing appendix](/vdb-api/sources/licensing/) an
 
 ## Scheduling
 
-Recommended: `0 5 * * *`. Bulletins are incident-driven and often urgent, and a run is a few small page fetches, so daily is cheap; the weekly published schedule can be six days late. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, set it in your scheduler. Runs never overlap.
+Recommended: `0 5 * * *`. Bulletins are incident-driven and often urgent, and a run is a few small page fetches, so daily is cheap; the weekly published schedule can be six days late. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

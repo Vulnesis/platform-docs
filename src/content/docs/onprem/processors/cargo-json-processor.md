@@ -73,7 +73,7 @@ Metadata comes under the crates.io terms of use and data access policy (identify
 
 ## Scheduling
 
-Hourly suits a continuously changing registry; the published schedule is right. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (there is no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, in your scheduler.
+Hourly suits a continuously changing registry; the published schedule is right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 Runs never overlap. Each run stops shortly before its expected duration and records the update-time ranges it did not reach; the next run takes new crates first, then those gaps, so nothing is lost and running more often only reduces lag. On an empty database the first runs walk the whole registry, which takes days of hourly runs at the rate limit.
 

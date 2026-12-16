@@ -72,7 +72,7 @@ Alpine does not state a licence on the secdb feeds; the Vulnesis licensing appen
 
 ## Scheduling
 
-Daily is enough for feeds that change when maintainers record fixes, and the published schedule is already right. To change it in your fork of onprem-k3s, edit the schedule where the fork renders the processor CronJobs; `PROCESSORS_DISABLED` only switches tasks off. In your own orchestration, set it in your scheduler. Runs never overlap. Every run downloads all feeds to hash them, but unchanged feeds cost nothing more, so running more often costs little.
+Daily is enough for feeds that change when maintainers record fixes, and the published schedule is already right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. Every run downloads all feeds to hash them, but unchanged feeds cost nothing more, so running more often costs little.
 
 ## Hardware
 

@@ -75,7 +75,7 @@ The feed and errata pages are Red Hat content under Red Hat's website terms; Red
 
 ## Scheduling
 
-Every six hours, `0 */6 * * *` UTC, suits the rolling window; the published schedule is right. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (`PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, set it in your scheduler. Runs never overlap. Stored items are skipped before any page fetch, so running hourly costs little. Do not run less than daily or errata can leave the window unseen.
+Every six hours, `0 */6 * * *` UTC, suits the rolling window; the published schedule is right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. Stored items are skipped before any page fetch, so running hourly costs little. Do not run less than daily or errata can leave the window unseen.
 
 ## Hardware
 

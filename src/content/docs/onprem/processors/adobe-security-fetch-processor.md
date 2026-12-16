@@ -77,7 +77,7 @@ Adobe's bulletins are published on its website under Adobe's general terms of us
 
 Recommended: `0 6 * * 3` (Wednesday 06:00 UTC), the morning after Adobe's release day. The published schedule runs on Monday, which leaves a Patch Tuesday bulletin unseen for six days. Every run downloads all bulletin pages, so a daily schedule costs roughly 800 page fetches a day; weekly after release day is the better trade.
 
-To change it in a fork of onprem-k3s, edit the schedule where your fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler. Runs never overlap. A run that reaches its time limit stops cleanly and the next run starts again from the top of the index.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. A run that reaches its time limit stops cleanly and the next run starts again from the top of the index.
 
 ## Hardware
 

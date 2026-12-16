@@ -74,7 +74,7 @@ The posts are HashiCorp content on its forum, under HashiCorp's website terms; n
 
 ## Scheduling
 
-Recommended `0 5 * * FRI` (UTC), the published schedule. One or two bulletins a month, and the HCSEC RSS processor covers recent ones daily, so weekly is enough here. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs from `processors.json`; onprem-k3s has no per-task schedule setting, and `PROCESSORS_DISABLED` only switches tasks off. In your own orchestration, set it in your scheduler and keep runs from overlapping. Each real run fetches about 200 topics, so daily runs would multiply that traffic for little gain.
+Recommended `0 5 * * FRI` (UTC), the published schedule. One or two bulletins a month, and the HCSEC RSS processor covers recent ones daily, so weekly is enough here. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler and keep runs from overlapping. Each real run fetches about 200 topics, so daily runs would multiply that traffic for little gain.
 
 ## Hardware
 

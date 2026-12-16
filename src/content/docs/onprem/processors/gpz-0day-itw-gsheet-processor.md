@@ -71,7 +71,7 @@ The sheet is published openly with no stated licence; treat it as Google content
 
 ## Scheduling
 
-Daily is more than enough for a sheet that changes a few times a month, and unchanged content exits after one download, so the published schedule is right and costs almost nothing. To change it, edit the schedule where your onprem-k3s fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or set it in your own scheduler. Runs never overlap.
+Daily is more than enough for a sheet that changes a few times a month, and unchanged content exits after one download, so the published schedule is right and costs almost nothing. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

@@ -23,17 +23,20 @@ onprem-k3s is the reference deployment: one host running k3s, CloudNativePG, Gar
 | Registry credential | `REGISTRY_USERNAME`, and `REGISTRY_PASSWORD` in the secrets file | See [Access](/onprem/get-started/access/) |
 | Image versions | `VDB_API_TAG`, `PROCESSORS_TAG` | Pin to commits for repeatable deployments; `main` follows releases |
 | Processor selection | `onprem.processors.disabled` / `PROCESSORS_DISABLED` | Space-separated task names not to schedule |
+| Processor schedules | `onprem.processors.schedules` / `PROCESSORS_SCHEDULES` | Your own cron for named tasks, `TASK=CRON` separated by semicolons; the rest keep the published schedule |
 | Processor budget | `PROCESSORS_CPU`, `PROCESSORS_MEMORY` | A quota for all processor pods together; runs that do not fit wait |
 | Source credentials | the secrets file (`secrets.tsv` lists every key) | A task missing a required key is applied suspended |
-| AI | `processors.ai.*` / `AI_GATEWAY_URL`, `SYSTEMONE_URL`, `EMBED_URL`, and keys | Optional; see [AI](/onprem/components/ai/) |
+| AI | `processors.ai.*` / `AI_GATEWAY_URL`, `SYSTEMONE_URL`, `EMBED_URL` and their companions, and keys | Optional; see [AI](/onprem/components/ai/) |
 
 Every option and its default is in the fork's `config/example.env` and `nix/modules/default.nix`; the component versions are in `versions.env`. Those files are authoritative for your release.
 
 ### What the fork does not offer yet
 
-- **Per-task schedules and resources.** CronJobs take the schedule, CPU and memory from `processors.json` as published. `PROCESSORS_DISABLED` only switches tasks off. To run a task on the schedule its page recommends, or with more memory, change the fork's processor rendering (`scripts/processors`) to apply your own values, and keep that change when you merge upstream releases.
+- **Per-task resources.** CronJobs take CPU and memory from `processors.json` as published. To give a task more memory, change the fork's processor rendering (`scripts/processors`) and keep that change when you merge upstream releases. Schedules need no fork change: set `PROCESSORS_SCHEDULES`.
 - **Backups.** No database or object store backup is configured. Add one (CloudNativePG's backup to an S3 bucket you control, or your own tooling) before you rely on the data.
 - **More than one host.** The reference is single-node.
+
+Once the stack is up, [Administrator tools](/onprem/administer/administrator-tools/) lists the commands for secrets, seeding, organizations, keys, processors and AI models in order.
 
 ### Keeping the fork current
 

@@ -78,7 +78,7 @@ The Vulnesis licensing appendix lists JVN under "redistribution restrictions app
 
 ## Scheduling
 
-Recommended: `30 10 * * *` (UTC). JVN publishes during Japanese business hours (about 00:00 to 09:00 UTC), so a run at 10:30 UTC picks up the day's entries; the published schedule is already right. To change it, edit the schedule where your fork of onprem-k3s renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or set it in your own scheduler. Runs never overlap. A run against unchanged feeds exits after the download; a changed feed rewrites the whole current-year set, so running more often than daily costs a full rewrite each time JVN edits anything.
+Recommended: `30 10 * * *` (UTC). JVN publishes during Japanese business hours (about 00:00 to 09:00 UTC), so a run at 10:30 UTC picks up the day's entries; the published schedule is already right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run against unchanged feeds exits after the download; a changed feed rewrites the whole current-year set, so running more often than daily costs a full rewrite each time JVN edits anything.
 
 ## Hardware
 

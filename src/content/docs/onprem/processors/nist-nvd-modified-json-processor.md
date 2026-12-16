@@ -72,7 +72,7 @@ NVD data is a US government work and is not subject to copyright. NVD asks users
 
 ## Scheduling
 
-Recommended: `30 3/6 * * *`, the published schedule, offset three hours from NVD recent so the two do not hit the NVD rate limit together. The window is anchored on the last run, so running more often just makes each window smaller. Do not leave it off for more than seven days, or the changes in between are lost. To change it, edit the schedule where your fork of onprem-k3s renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or set it in your own scheduler. Runs never overlap.
+Recommended: `30 3/6 * * *`, the published schedule, offset three hours from NVD recent so the two do not hit the NVD rate limit together. The window is anchored on the last run, so running more often just makes each window smaller. Do not leave it off for more than seven days, or the changes in between are lost. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

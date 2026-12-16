@@ -80,7 +80,7 @@ See the [endpoint reference](/vdb-api/reference/endpoints/).
 
 Recommended: `30 6 * * *` (daily). CERT/CC publishes a few notes a month and the processor refuses to run twice within 24 hours, so the published schedule is right and more frequent runs exit at once. To reduce the month-boundary gap, a daily time late in the UTC day (for example `30 23 * * *`) catches more of the month's last day.
 
-To change it in a fork of onprem-k3s, edit the schedule where your fork renders the processor CronJobs; onprem-k3s has no per-task schedule setting, and `PROCESSORS_DISABLED` only switches tasks off. In your own orchestration, set it in your scheduler. Runs never overlap.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

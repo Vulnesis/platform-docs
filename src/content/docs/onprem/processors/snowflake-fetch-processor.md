@@ -75,7 +75,7 @@ Snowflake is not listed in the [licensing appendix](/vdb-api/sources/licensing/)
 
 ## Scheduling
 
-Recommended: `0 6 * * MON`, the published schedule. One or two bulletins a quarter do not justify more, and the 24-hour freshness gate makes anything faster than daily a no-op. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, set it in your scheduler. Runs never overlap.
+Recommended: `0 6 * * MON`, the published schedule. One or two bulletins a quarter do not justify more, and the 24-hour freshness gate makes anything faster than daily a no-op. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

@@ -79,7 +79,7 @@ The repository does not carry a licence that the Vulnesis licensing appendix rec
 
 Recommended: `20 */6 * * *`. Because of the 24-hour skip rule, running every six hours gives an update every 24 to 30 hours; skipped runs cost one database lookup. The published daily schedule is not right: it updates every other day. Runs never overlap; a run reaching its time budget stops cleanly and the next one resumes through the per-record hashes.
 
-To change it in a fork of onprem-k3s, edit where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler.
 
 ## Hardware
 

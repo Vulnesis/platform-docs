@@ -76,7 +76,7 @@ CPU documents are Oracle content under Oracle's website terms of use; no open li
 
 ## Scheduling
 
-Recommended `0 14 * * WED` (UTC): the morning after the third-Tuesday release, so a new CPU lands within a day. The published Sunday run picks it up five days later. Oracle also publishes out-of-band Security Alerts, which this processor does not read. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs from `processors.json`; onprem-k3s has no per-task schedule setting, and `PROCESSORS_DISABLED` only switches tasks off. In your own orchestration, set it in your scheduler and keep runs from overlapping. Every run re-downloads every CPU from 2022 to check its hash; only changed CPUs are written.
+Recommended `0 14 * * WED` (UTC): the morning after the third-Tuesday release, so a new CPU lands within a day. The published Sunday run picks it up five days later. Oracle also publishes out-of-band Security Alerts, which this processor does not read. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler and keep runs from overlapping. Every run re-downloads every CPU from 2022 to check its hash; only changed CPUs are written.
 
 ## Hardware
 

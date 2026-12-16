@@ -76,7 +76,7 @@ Vulnrichment is a US government work and is published under CC0 1.0: no restrict
 
 Recommended: `0 6 * * *`, the published schedule. CISA changes the repository many times a day, so the head almost never matches and each run clones and walks the recent changes; twice a day is reasonable if you want SSVC sooner, at the cost of one more full clone.
 
-In a fork of onprem-k3s, change the schedule where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler. Runs never overlap: a run still going blocks the next.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap: a run still going blocks the next.
 
 ## Hardware
 

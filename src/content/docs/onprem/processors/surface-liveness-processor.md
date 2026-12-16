@@ -69,7 +69,7 @@ No third-party content is collected; only the HTTP status, any `WWW-Authenticate
 
 ## Scheduling
 
-Recommended `0 */6 * * *`, the published schedule, if you have elements to probe: endpoints change state slowly, and four checks a day bound the traffic to your hosts. Otherwise switch it off with `PROCESSORS_DISABLED`; it does nothing on a standard self-hosted install. To change the schedule, edit it where your fork of onprem-k3s renders the processor CronJobs (onprem-k3s has no per-task schedule setting), or set it in your own scheduler. Runs never overlap; the processor also takes a short database lock. Every run probes every eligible element again, so frequency multiplies the requests your hosts receive.
+Recommended `0 */6 * * *`, the published schedule, if you have elements to probe: endpoints change state slowly, and four checks a day bound the traffic to your hosts. Otherwise switch it off with `PROCESSORS_DISABLED`; it does nothing on a standard self-hosted install. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap; the processor also takes a short database lock. Every run probes every eligible element again, so frequency multiplies the requests your hosts receive.
 
 ## Hardware
 

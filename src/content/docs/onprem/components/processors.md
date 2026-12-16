@@ -46,7 +46,7 @@ It is published only once every image it names can be pulled. It is the authorit
 | Network | outbound HTTPS to the source (each page lists its hosts) and to your AI endpoints if set |
 | TLS trust | the images carry the public CA bundle |
 
-In onprem-k3s, `just proc apply` renders one CronJob per enabled task with exactly this contract (`concurrencyPolicy: Forbid`, no retries, deadline as above), `just proc status` shows every task's schedule, state and last success, and `just proc run TASK` starts one now.
+In onprem-k3s, `just proc apply` renders one CronJob per enabled task with exactly this contract (`concurrencyPolicy: Forbid`, no retries, deadline as above), `just proc status` shows every task's schedule, state and last success, and `just proc run TASK` starts one now. `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS) replaces the published schedule for the tasks you name, written `TASK=CRON` in five-field UTC cron and separated by semicolons; `just proc status` then shows your schedule beside the published one. An invalid cron stops the apply.
 
 ## Credentials and suspension
 

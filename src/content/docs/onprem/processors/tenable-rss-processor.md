@@ -69,7 +69,7 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists Tenable under commer
 
 ## Scheduling
 
-Recommended: `0 */6 * * *`. The feeds are short rolling windows over a high-volume stream, so the daily published schedule risks missing items; a run is two requests and unchanged items are skipped, so four runs a day cost little. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, set it in your scheduler. Runs never overlap.
+Recommended: `0 */6 * * *`. The feeds are short rolling windows over a high-volume stream, so the daily published schedule risks missing items; a run is two requests and unchanged items are skipped, so four runs a day cost little. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

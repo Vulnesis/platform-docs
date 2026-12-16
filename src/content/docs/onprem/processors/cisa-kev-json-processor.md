@@ -80,7 +80,7 @@ The catalogue is a US government work, which Vulnesis lists as public domain (17
 
 Recommended: `30 */6 * * *`. The published schedule is daily, and the freshness window is 24 hours, measured from the end of the previous run. The next daily start therefore falls inside the window and is skipped, so with the published schedule the catalogue refreshes only every second day. Running every six hours costs one database read on skipped runs and gives a refresh roughly once a day.
 
-To change the schedule in a fork of onprem-k3s, edit it where your fork renders the processor CronJobs. onprem-k3s has no per-task schedule setting, and `PROCESSORS_DISABLED` only turns tasks off. In your own orchestration, set it in your scheduler. Runs never overlap: a run still in progress blocks the next.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap: a run still in progress blocks the next.
 
 ## Hardware
 

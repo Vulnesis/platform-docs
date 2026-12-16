@@ -75,7 +75,7 @@ Shadowserver's terms restrict redistribution and resale of its data; read the Fo
 
 ## Scheduling
 
-Upstream publishes once a day. The published schedule runs every 6 hours, but because the 6-hour freshness check is measured from the end of the previous run, every second run skips itself, so the processor really works about every 12 hours. `5 */12 * * *` states that plainly; daily would also be enough. To change it, edit the schedule where your onprem-k3s fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or set it in your own scheduler. Runs never overlap, and skipped runs cost one database read.
+Upstream publishes once a day. The published schedule runs every 6 hours, but because the 6-hour freshness check is measured from the end of the previous run, every second run skips itself, so the processor really works about every 12 hours. `5 */12 * * *` states that plainly; daily would also be enough. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap, and skipped runs cost one database read.
 
 ## Hardware
 

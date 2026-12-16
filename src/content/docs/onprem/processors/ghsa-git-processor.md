@@ -80,7 +80,7 @@ The database is published under CC-BY 4.0: redistribution is permitted with attr
 
 Recommended: `30 */6 * * *`. Upstream changes many times a day; the published daily schedule works if a day of lag is acceptable. A changed HEAD costs a full clone, a hash of every file and a load of all stored hashes (minutes on a large database), so running more often than every few hours is wasteful. Runs never overlap. A run stopped by its time budget leaves the repository marker unset, so the next run continues.
 
-The first load is slow: about one second per advisory was measured against a remote database, over 100 hours for the full set, and each run stops before its expected duration. For the first load, run it hourly or raise its expected duration (which sets both the internal budget and the Kubernetes deadline). In a fork of onprem-k3s, change the schedule where the fork renders the processor CronJobs (there is no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler.
+The first load is slow: about one second per advisory was measured against a remote database, over 100 hours for the full set, and each run stops before its expected duration. For the first load, run it hourly or raise its expected duration (which sets both the internal budget and the Kubernetes deadline). To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler.
 
 ## Hardware
 

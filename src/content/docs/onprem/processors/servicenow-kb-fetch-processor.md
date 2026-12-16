@@ -71,7 +71,7 @@ ServiceNow is not listed in the [licensing appendix](/vdb-api/sources/licensing/
 
 ## Scheduling
 
-Recommended: `0 6 * * FRI`, the published schedule. ServiceNow publishes about one advisory a month, so a weekly run is timely enough. Every run refetches all linked articles (a few dozen requests), so running daily is possible but adds load on ServiceNow for little gain. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, set it in your scheduler. Runs never overlap.
+Recommended: `0 6 * * FRI`, the published schedule. ServiceNow publishes about one advisory a month, so a weekly run is timely enough. Every run refetches all linked articles (a few dozen requests), so running daily is possible but adds load on ServiceNow for little gain. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

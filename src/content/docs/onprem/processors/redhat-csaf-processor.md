@@ -78,7 +78,7 @@ Red Hat publishes its security data, including CSAF and VEX, under Creative Comm
 
 ## Scheduling
 
-Daily at `30 13 * * *` UTC matches Red Hat's working-day cadence; the published schedule is right. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (`PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, set it in your scheduler. Runs never overlap. A run stops starting fetches shortly before its expected duration, and unchanged trees exit early, so extra runs cost little.
+Daily at `30 13 * * *` UTC matches Red Hat's working-day cadence; the published schedule is right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run stops starting fetches shortly before its expected duration, and unchanged trees exit early, so extra runs cost little.
 
 ## Hardware
 

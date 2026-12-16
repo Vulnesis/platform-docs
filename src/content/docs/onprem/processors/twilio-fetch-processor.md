@@ -73,7 +73,7 @@ Twilio is not listed in the [licensing appendix](/vdb-api/sources/licensing/), a
 
 ## Scheduling
 
-Recommended: `0 5 * * TUE`, the published schedule. Twilio posts security updates rarely, and an unchanged run ends after two requests. Daily runs are harmless if you depend heavily on Twilio. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, set it in your scheduler. Runs never overlap.
+Recommended: `0 5 * * TUE`, the published schedule. Twilio posts security updates rarely, and an unchanged run ends after two requests. Daily runs are harmless if you depend heavily on Twilio. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

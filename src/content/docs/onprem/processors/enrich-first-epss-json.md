@@ -73,7 +73,7 @@ FIRST offers EPSS free of charge and asks users to cite it; Vulnesis has not yet
 
 Recommended: `0 * * * *` (hourly). FIRST publishes new scores once a day, so more frequent runs only repeat the same lookup; the published schedule is already right. If you run [epss-csv-backfill](/onprem/processors/epss-csv-backfill/) daily, this processor is optional.
 
-To change it in a fork of onprem-k3s, edit the schedule where your fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler. Runs never overlap. A run with nothing to score exits after one database query, so extra runs cost very little.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. A run with nothing to score exits after one database query, so extra runs cost very little.
 
 ## Hardware
 

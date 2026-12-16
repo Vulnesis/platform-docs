@@ -69,7 +69,7 @@ The results are stored as organisation-scoped insight metrics with evidence, and
 
 ## Scheduling
 
-Recommended `40 2 * * *` if you keep it: analyze uploads are occasional, and nothing on a self-hosted install reads the result, so daily is enough. The published schedule is hourly. If you do not query it, switch it off with `PROCESSORS_DISABLED`. To change the schedule, edit it where your fork of onprem-k3s renders the processor CronJobs (onprem-k3s has no per-task schedule setting), or set it in your own scheduler. Runs never overlap. With no analyze uploads it exits after one query; otherwise every run recomputes every organisation in full.
+Recommended `40 2 * * *` if you keep it: analyze uploads are occasional, and nothing on a self-hosted install reads the result, so daily is enough. The published schedule is hourly. If you do not query it, switch it off with `PROCESSORS_DISABLED`. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. With no analyze uploads it exits after one query; otherwise every run recomputes every organisation in full.
 
 ## Hardware
 

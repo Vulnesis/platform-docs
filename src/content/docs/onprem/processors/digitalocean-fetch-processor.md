@@ -70,7 +70,7 @@ Blog posts are DigitalOcean content under its website terms. Only the post title
 
 ## Scheduling
 
-Recommended `0 5 * * WED` (UTC), the published schedule; a few posts a year do not justify more. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs from `processors.json`; onprem-k3s has no per-task schedule setting, and `PROCESSORS_DISABLED` only switches tasks off. In your own orchestration, set it in your scheduler and keep runs from overlapping. Runs inside 24 hours of the previous one exit at once.
+Recommended `0 5 * * WED` (UTC), the published schedule; a few posts a year do not justify more. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler and keep runs from overlapping. Runs inside 24 hours of the previous one exit at once.
 
 ## Hardware
 

@@ -78,7 +78,7 @@ The database is published under CC-BY 4.0: redistribution is permitted with attr
 
 Recommended: `0 6 * * *`. Upstream changes a few times a week; the published daily schedule is right. An unchanged HEAD exits after a clone; a changed one writes only edited files. Runs never overlap.
 
-To change it in a fork of onprem-k3s, edit where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler.
 
 ## Hardware
 

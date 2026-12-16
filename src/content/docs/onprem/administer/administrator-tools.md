@@ -1,0 +1,106 @@
+---
+title: "Administrator tools"
+nav: "Administrator tools"
+description: "The onprem-k3s commands to run after the stack is up, in order: secrets, seeding and scrubbing, organizations, keys, processors and AI models."
+order: 1
+sources: ["onprem-k3s/docs/administrator-tools.md", "onprem-k3s/docs/operator-manual.md", "onprem-k3s/README.md"]
+checked: ["onprem-k3s@a0d507d"]
+updated: "16 Dec 2026"
+---
+These are the onprem-k3s commands an administrator runs once the stack is up, in the order to run them. Each is a `just` recipe run from your workstation against the host. None of them calls a Vulnesis service.
+
+The path assumes every organization is on the `enterprise` plan, that keys are generated on the command line or by the host, and that secrets live in Kubernetes Secrets and in Postgres on the host. There is no external secret manager or identity provider. If you run the images in your own platform with your own secret store, you do not need these recipes; you provision the same secrets and records your own way.
+
+| Step | Command | Needed |
+|---|---|---|
+| 1 | `just auth-keys` | optional, once |
+| 2 | `just db-ingest start`, `just db-scrub` | only when starting from a copy of a database |
+| 3 | `just org-add` | yes |
+| 4 | `just member-add` | optional |
+| 5 | `just org-key create` | yes |
+| 6 | `just org-list`, `just verify api` | yes |
+| 7 | `just proc apply`, `just models` | yes |
+| 8 | `just org-key rotate`, `just org-key revoke`, backup | as needed |
+
+## 1. Generate the API's own secrets
+
+The VDB API has two secrets of its own: `AUTH_LOCAL_KEY`, which seals every organization's key in the database, and `JWT_SECRET`, which signs session tokens. The host generates both the first time `just up` runs, so this step is optional.
+
+Run `just auth-keys` when you want them generated with OpenSSL on your own machine, for example to keep a copy in key escrow. It writes both to the host's secrets file, copies them into the API's Kubernetes Secret and restarts the API. It refuses once any API key has been issued, because a new sealing key makes every issued key fail.
+
+## 2. Seed the database and remove the source's customer data
+
+Skip this step for an empty database that the processors fill themselves.
+
+To start from a copy of an existing vdb database, store its connection string as `DB_INGEST_SOURCE_URL` with `just secret-add`, then run `just db-ingest start` and follow it with `just db-ingest status` until it reports complete. The processors stay suspended while it runs. The ingest's last step runs the scrub by itself, so a finished ingest never leaves another company's organizations, members, findings or uploads on your host. `just db-scrub dry-run` afterwards shows every customer data set at zero rows.
+
+What the scrub does:
+
+| Class | Data | What happens |
+|---|---|---|
+| Customer | organizations, members, subscriptions, findings, triage, suppressions, scans, SBOM and SARIF uploads, containers, cloud resources, insights, firewall settings, access logs | emptied |
+| Mixed | source repositories and their GitHub data, dependencies, stored files and links, AI call logs, malware indicators, the AI catalogue, triage policies, licences | only customer rows and fields are removed, by the rules below |
+| Kept | advisories, affected products, metrics, exploits, KEV, EPSS, malware intelligence, registries, EOL, rules, feed ledgers | never written |
+
+The rules for mixed data:
+
+- **Repositories.** Public repositories stay. Private, internal and unknown-visibility repositories go, with their branches, runs, issues, pull requests, releases and dependencies. On the public ones, the record of which customer connected or scanned them is cleared.
+- **Dependencies.** Every record stays. Links to a customer SBOM and customer review notes are cleared.
+- **Stored files and links.** Customer uploads go. The processors' own advisory, exploit and rule files stay.
+- **AI call logs.** Calls made for advisory enrichment stay. Chat, calls made for an organization, and unknown activities go.
+- **Malware indicators.** Indicators from a customer's scan, or managed by a customer, go. Feed indicators stay.
+- **AI catalogue, triage policies, licences.** Entries a customer defined go. The built-in ones stay.
+
+The scrub is one transaction that proves its own result before it commits: every customer data set is empty, no kept record still points at a removed one, and no mixed rule still matches. A failed check rolls everything back, and the ingest stops with the processors still suspended.
+
+The scrub refuses to run on a database that already holds organizations issued on this host, which is why it comes before step 3. `just db-ingest start` refuses for the same reason unless you set `FORCE=1`, which replaces them.
+
+An ingest does not copy files from the source's object storage. Kept records that name a file, such as an exploit's archive, keep the name without the file. After the scrub, the AI model settings are reset to the form described in [Bring your own AI](/onprem/components/ai/).
+
+## 3. Create the organization
+
+`just org-add "Example Corp"` prints the organization's UUID. The plan is `enterprise` unless you name another as a second argument.
+
+## 4. Add members
+
+A member is a principal of the organization with its own UUID and its own key: a person, a team or a CI pipeline. `just member-add ORG_UUID NAME` prints the member's UUID. What a member uploads belongs to the organization, every member reads the same data, and a member has the organization's plan. A member cannot have members.
+
+One key for the whole organization is enough to start. Add members when you want to revoke one client without touching the others.
+
+## 5. Issue API keys
+
+`just org-key create UUID`, for the organization and for each member, prints the secret and the API key once. Neither is stored in plain text, so a lost key is rotated, not recovered.
+
+Clients send `Authorization: ApiKey UUID:API_KEY`, or sign with SigV4 using the UUID as the access key and the secret. For the Vulnesis CLI, run `vulnesis auth login` with `--base-url` set to your API's URL, `--org-id` and `--api-key`.
+
+## 6. Check
+
+`just org-list` shows organizations, their members, plans and when each key was issued. `just verify api` checks the API over HTTPS by name. Then make one real request with a key, for example to `/v2/vuln/CVE-2021-44228/affected`.
+
+## 7. Turn the processors on
+
+The processors are suspended during an ingest and stay suspended until you apply them.
+
+| Command | Does |
+|---|---|
+| `just proc apply` | fetches `processors.json` and applies the scheduled jobs |
+| `just proc status` | shows every task's schedule, state and last success; a schedule you overrode is shown beside the published one |
+| `just proc run TASK` | starts one task now |
+| `just models` | lists every AI activity, on or off, with its model |
+| `just models set ACTIVITY MODEL` | points an activity at another model |
+| `just models on ACTIVITY`, `just models off ACTIVITY` | switches an activity |
+
+The settings that are yours to choose, applied with `just up processors` or `just nixos-switch`:
+
+| Setting | NixOS option | What |
+|---|---|---|
+| `PROCESSORS_DISABLED` | `onprem.processors.disabled` | task names not to schedule |
+| `PROCESSORS_SCHEDULES` | `onprem.processors.schedules` | your own five-field cron, in UTC, for named tasks, written `TASK=CRON` and separated by semicolons. An invalid cron stops the apply; an unknown task name only warns. |
+| `PROCESSORS_CPU`, `PROCESSORS_MEMORY` | `onprem.processors.cpu`, `onprem.processors.memory` | what all processor runs together may use |
+| `AI_GATEWAY_URL` and the other AI settings | `onprem.processors.ai.*` | your own AI gateway; see [Bring your own AI](/onprem/components/ai/) |
+
+## 8. Rotate, revoke and back up
+
+`just org-key rotate UUID` issues a new key; the old one stops within a minute. `just org-key revoke UUID` removes the key, so the organization or member can no longer call the API.
+
+Back up `AUTH_LOCAL_KEY` with the database. A database restored without it cannot open any organization's key, and every key then has to be rotated.

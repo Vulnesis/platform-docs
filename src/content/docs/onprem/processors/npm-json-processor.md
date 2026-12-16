@@ -76,7 +76,7 @@ Registry metadata is published under npm's terms of use; package contents are li
 
 ## Scheduling
 
-Keep the published schedule, `0/30 * * * *`. Each run uses its whole budget, so running more often adds throughput and running less often adds lag. Runs never overlap: a run still going blocks the next. To change it, edit the schedule where your fork of onprem-k3s renders the processor CronJobs (`PROCESSORS_DISABLED` only switches tasks off), or set it in your own scheduler.
+Keep the published schedule, `0/30 * * * *`. Each run uses its whole budget, so running more often adds throughput and running less often adds lag. Runs never overlap: a run still going blocks the next. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 ## Hardware
 

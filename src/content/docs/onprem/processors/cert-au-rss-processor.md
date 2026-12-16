@@ -72,7 +72,7 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists AUSCERT as membershi
 
 ## Scheduling
 
-Recommended: `0 6,18 * * *`. At dozens of bulletins a day, a 100-item window spans only two to four days, so a second daily run protects against a missed run or a busy day; a run is one request and stored bulletins are skipped. The published once-daily schedule works while nothing fails. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, set it in your scheduler. Runs never overlap.
+Recommended: `0 6,18 * * *`. At dozens of bulletins a day, a 100-item window spans only two to four days, so a second daily run protects against a missed run or a busy day; a run is one request and stored bulletins are skipped. The published once-daily schedule works while nothing fails. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

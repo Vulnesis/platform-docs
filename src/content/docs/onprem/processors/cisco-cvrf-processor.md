@@ -78,7 +78,7 @@ Advisory text, scores and product names are served as published, tagged `cisco`.
 
 ## Scheduling
 
-Recommended `20 18 * * *` (UTC): Cisco publishes during US business hours, so an evening UTC run picks up the same day's advisories. The published schedule (morning UTC) works but lands most advisories a day late. In a fork of onprem-k3s, change the schedule where the fork renders the processor CronJobs from `processors.json`; onprem-k3s has no per-task schedule setting, and `PROCESSORS_DISABLED` only switches tasks off. In your own orchestration, set it in your scheduler. Runs never overlap in onprem-k3s; enforce the same in your own scheduler. An unchanged listing costs one request, but any change triggers a full re-download, so running much more often than daily mostly adds traffic.
+Recommended `20 18 * * *` (UTC): Cisco publishes during US business hours, so an evening UTC run picks up the same day's advisories. The published schedule (morning UTC) works but lands most advisories a day late. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap in onprem-k3s; enforce the same in your own scheduler. An unchanged listing costs one request, but any change triggers a full re-download, so running much more often than daily mostly adds traffic.
 
 ## Hardware
 

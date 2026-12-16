@@ -70,7 +70,7 @@ The output is files, not API fields. Each run writes, under the `malscan-stix/` 
 
 ## Scheduling
 
-The published schedule runs every 15 minutes, matching how fast the hosted service republishes its public feed. On a self-hosted install nothing inside the stack reads these feeds (the registry malware scanners deliberately do not load Vulnesis's own index), so hourly is enough unless you push the feeds into a firewall or DNS filter that needs fresher data. To change it, edit the schedule where your onprem-k3s fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or set it in your own scheduler. Runs never overlap. Every run rebuilds all feeds in full, so cost grows with the indicator count, not with what changed.
+The published schedule runs every 15 minutes, matching how fast the hosted service republishes its public feed. On a self-hosted install nothing inside the stack reads these feeds (the registry malware scanners deliberately do not load Vulnesis's own index), so hourly is enough unless you push the feeds into a firewall or DNS filter that needs fresher data. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. Every run rebuilds all feeds in full, so cost grows with the indicator count, not with what changed.
 
 ## Hardware
 

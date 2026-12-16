@@ -68,7 +68,7 @@ The output is a CSV list in the object store, not an API response. Columns, from
 
 ## Scheduling
 
-Daily, as published. Stars and push dates change slowly and the input is refreshed by GitHub enrichment throughout the day, so more frequent runs change little. To change the schedule, edit it where your onprem-k3s fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or in your own scheduler. Runs never overlap. Each run is a full rebuild with one bounded query, so cost is the same whether anything changed or not.
+Daily, as published. Stars and push dates change slowly and the input is refreshed by GitHub enrichment throughout the day, so more frequent runs change little. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. Each run is a full rebuild with one bounded query, so cost is the same whether anything changed or not.
 
 ## Hardware
 

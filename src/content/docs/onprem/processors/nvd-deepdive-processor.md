@@ -77,7 +77,7 @@ The response holds `generatedAt`, an `allTime` bucket, `yearly` buckets and the 
 
 ## Scheduling
 
-Recommended: `0 */4 * * *`. The 24-hour freshness check makes the published daily schedule refresh the figures only every other day. Running every four hours costs a quick no-op check on most runs and refreshes the figures about once every 24 to 28 hours. If you keep a daily schedule, expect a 48-hour refresh. To change it, edit the schedule where your fork of onprem-k3s renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or set it in your own scheduler. Runs never overlap.
+Recommended: `0 */4 * * *`. The 24-hour freshness check makes the published daily schedule refresh the figures only every other day. Running every four hours costs a quick no-op check on most runs and refreshes the figures about once every 24 to 28 hours. If you keep a daily schedule, expect a 48-hour refresh. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

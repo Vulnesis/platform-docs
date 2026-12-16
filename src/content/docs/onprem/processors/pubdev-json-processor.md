@@ -73,7 +73,7 @@ pub.dev content is published under the pub.dev terms of service; package code is
 
 ## Scheduling
 
-Keep the published hourly schedule, `5 * * * *`. Hourly volume is small, so runs normally finish well inside their budget and the skip above does not occur. Every run re-scans at least the first listing page, archives included, even when nothing is new, so running more often adds that fixed cost each time. Runs never overlap: a run still going blocks the next. To change it, edit the schedule where your fork of onprem-k3s renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or set it in your own scheduler.
+Keep the published hourly schedule, `5 * * * *`. Hourly volume is small, so runs normally finish well inside their budget and the skip above does not occur. Every run re-scans at least the first listing page, archives included, even when nothing is new, so running more often adds that fixed cost each time. Runs never overlap: a run still going blocks the next. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 ## Hardware
 

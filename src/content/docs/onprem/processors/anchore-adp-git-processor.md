@@ -76,7 +76,7 @@ The repository is published openly on GitHub; the Vulnesis licensing appendix li
 
 Recommended: `0 7 * * *`, the published schedule. The repository changes about daily; an unchanged head exits within seconds of the clone, so running more often costs one shallow clone per run.
 
-In a fork of onprem-k3s, change the schedule where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler. Runs never overlap.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

@@ -70,7 +70,7 @@ Status pages are OVHcloud content under its website terms; no open licence is st
 
 ## Scheduling
 
-Recommended `0 6 * * THU` (UTC), the published schedule, and no more often: CVE incidents are rare, and every run adds duplicate references. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs from `processors.json`; onprem-k3s has no per-task schedule setting, and `PROCESSORS_DISABLED` only switches tasks off. In your own orchestration, set it in your scheduler and keep runs from overlapping.
+Recommended `0 6 * * THU` (UTC), the published schedule, and no more often: CVE incidents are rare, and every run adds duplicate references. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler and keep runs from overlapping.
 
 ## Hardware
 

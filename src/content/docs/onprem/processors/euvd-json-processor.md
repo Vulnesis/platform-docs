@@ -71,7 +71,7 @@ ENISA permits reuse of its published content with acknowledgement of the source;
 
 ## Scheduling
 
-Recommended `0 3 * * *`: EUVD changes daily, and the 24-hour overlap means one run a day loses nothing. The published schedule is already right. Keep the gap between runs well under 7 days: after a longer outage, changes older than 7 days are never read. To change it, edit the schedule where your fork of onprem-k3s renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches a task off), or set it in your own scheduler. Runs never overlap. Running more often re-reads the overlap each time and costs little.
+Recommended `0 3 * * *`: EUVD changes daily, and the 24-hour overlap means one run a day loses nothing. The published schedule is already right. Keep the gap between runs well under 7 days: after a longer outage, changes older than 7 days are never read. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. Running more often re-reads the overlap each time and costs little.
 
 ## Hardware
 

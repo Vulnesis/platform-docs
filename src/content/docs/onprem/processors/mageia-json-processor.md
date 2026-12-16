@@ -78,7 +78,7 @@ Mageia does not state a redistribution licence for the advisory files; check the
 
 ## Scheduling
 
-Recommended `0 */6 * * *`. The published weekly schedule only sees advisories modified in the 48 hours before each run and loses the other five days. The 24-hour freshness check also skips a daily run that starts a few minutes short of 24 hours after the last one finished. Running every six hours makes a real run happen every 24 to 30 hours, inside the 48-hour window; the skipped runs cost one database query. To change it, edit the schedule where your fork of onprem-k3s renders the processor CronJobs (it has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or in your own scheduler. Runs never overlap.
+Recommended `0 */6 * * *`. The published weekly schedule only sees advisories modified in the 48 hours before each run and loses the other five days. The 24-hour freshness check also skips a daily run that starts a few minutes short of 24 hours after the last one finished. Running every six hours makes a real run happen every 24 to 30 hours, inside the 48-hour window; the skipped runs cost one database query. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 A fresh install loads only the last 48 hours. To load history, run the image once with the `--backfill` argument, for example as a one-off Job copied from the CronJob with that argument added. Rerunning it is safe: stored advisories are skipped.
 

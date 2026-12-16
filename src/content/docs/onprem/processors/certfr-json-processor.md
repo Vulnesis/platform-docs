@@ -80,7 +80,7 @@ See the [endpoint reference](/vdb-api/reference/endpoints/).
 
 Recommended: `0 1 * * *` (daily). CERT-FR publishes avis on working days; daily is enough, and the published schedule is already right. Running more often is not cheap: every run re-downloads the full indexes and every advisory in them at up to five requests a second.
 
-To change it in a fork of onprem-k3s, edit the schedule where your fork renders the processor CronJobs; onprem-k3s has no per-task schedule setting, and `PROCESSORS_DISABLED` only switches tasks off. In your own orchestration, set it in your scheduler. Runs never overlap. A run that reaches its time budget stops fetching; unchanged and unreached advisories are both picked up on the next run.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. A run that reaches its time budget stops fetching; unchanged and unreached advisories are both picked up on the next run.
 
 ## Hardware
 

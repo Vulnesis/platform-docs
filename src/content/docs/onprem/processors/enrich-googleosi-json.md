@@ -78,7 +78,7 @@ vdb-api also calls `api.deps.dev` itself when a package search finds nothing loc
 
 Recommended: `*/15 * * * *`, the published schedule. Throughput is one package per run, so frequency sets coverage; a run on a package with many versions can take most of its budget, and the next tick waits. Running every 5 minutes triples throughput; with GitHub credentials configured the rate limits allow it.
 
-To change it in a fork of onprem-k3s, edit the schedule where your fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler. Runs never overlap. There is no early exit: every run always has a package to refresh.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. There is no early exit: every run always has a package to refresh.
 
 ## Hardware
 

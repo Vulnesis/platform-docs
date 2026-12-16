@@ -74,7 +74,7 @@ Each script keeps the licence of the repository it came from, which is often non
 
 ## Scheduling
 
-Daily at 03:00 UTC, as published. NSE scripts appear slowly and incremental runs stop each query at the first known file, so a daily pass catches everything new. A lock makes a second run exit at once if another started less than eight minutes earlier, and Kubernetes `Forbid` stops overlapping jobs. Running more often costs around 140 search calls per run against GitHub's code search limit for little gain. To change the schedule, edit it where your onprem-k3s fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or in your own scheduler.
+Daily at 03:00 UTC, as published. NSE scripts appear slowly and incremental runs stop each query at the first known file, so a daily pass catches everything new. A lock makes a second run exit at once if another started less than eight minutes earlier, and Kubernetes `Forbid` stops overlapping jobs. Running more often costs around 140 search calls per run against GitHub's code search limit for little gain. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 ## Hardware
 

@@ -70,7 +70,7 @@ Tencent Blade is not listed in the [licensing appendix](/vdb-api/sources/licensi
 
 ## Scheduling
 
-Recommended: `0 4 * * SUN`, the published schedule. The source is effectively static and the archive crawls it rarely, so weekly is more than enough; monthly would also do. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, set it in your scheduler. Runs never overlap. You can also switch the task off with `PROCESSORS_DISABLED` once it has run once.
+Recommended: `0 4 * * SUN`, the published schedule. The source is effectively static and the archive crawls it rarely, so weekly is more than enough; monthly would also do. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. You can also switch the task off with `PROCESSORS_DISABLED` once it has run once.
 
 ## Hardware
 

@@ -73,7 +73,7 @@ The Vulnesis licensing appendix lists Docker Hardened Images data under Apache 2
 
 ## Scheduling
 
-Recommended `0 5 * * *`, the published schedule: the repository changes daily, and this run must finish before [Docker VEX enrichment](/onprem/processors/enrich-docker-vex/) at its published 05:30 UTC, because VEX statements attach only to records that exist. If you move one, move both and keep the gap. To change it, edit it where your fork of onprem-k3s renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off), or set it in your own scheduler. Runs never overlap. An unchanged repository head exits early.
+Recommended `0 5 * * *`, the published schedule: the repository changes daily, and this run must finish before [Docker VEX enrichment](/onprem/processors/enrich-docker-vex/) at its published 05:30 UTC, because VEX statements attach only to records that exist. If you move one, move both and keep the gap. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. An unchanged repository head exits early.
 
 ## Hardware
 

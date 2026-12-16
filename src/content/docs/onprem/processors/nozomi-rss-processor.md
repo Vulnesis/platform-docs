@@ -71,7 +71,7 @@ The feed states no licence. The Vulnesis [licensing appendix](/vdb-api/sources/l
 
 ## Scheduling
 
-Recommended `0 7 * * MON` (UTC), the published schedule; one or two advisories a month need no more. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs from `processors.json`; onprem-k3s has no per-task schedule setting, and `PROCESSORS_DISABLED` only switches tasks off. In your own orchestration, set it in your scheduler and keep runs from overlapping. Each run is one feed request and writes only changed advisories, so daily runs cost almost nothing.
+Recommended `0 7 * * MON` (UTC), the published schedule; one or two advisories a month need no more. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler and keep runs from overlapping. Each run is one feed request and writes only changed advisories, so daily runs cost almost nothing.
 
 ## Hardware
 

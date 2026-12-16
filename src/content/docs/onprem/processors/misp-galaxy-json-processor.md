@@ -69,7 +69,7 @@ The misp-galaxy repository states that its JSON files are dual-licensed under CC
 
 ## Scheduling
 
-Recommended: `30 3 * * *`. Upstream changes a few times a month, so daily is ample; the published schedule is right. To change it in a fork of onprem-k3s, edit where the fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler. Runs never overlap. An unchanged file costs one download (a few megabytes) and exits.
+Recommended: `30 3 * * *`. Upstream changes a few times a month, so daily is ample; the published schedule is right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. An unchanged file costs one download (a few megabytes) and exits.
 
 ## Hardware
 

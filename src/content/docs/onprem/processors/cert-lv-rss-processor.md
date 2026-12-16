@@ -73,7 +73,7 @@ CERT.LV publishes the feed without a stated licence; the [licensing appendix](/v
 
 ## Scheduling
 
-Recommended `0 6 * * *`: the feed changes a few times a week and holds about 15 items, so a daily run misses nothing. The published schedule is right. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (`PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, set it in your scheduler. Runs never overlap. A run with nothing new finishes once the feed downloads. If you already run certcc-json-processor and cert-us-rss-processor, you can switch this task off with `PROCESSORS_DISABLED` and lose little.
+Recommended `0 6 * * *`: the feed changes a few times a week and holds about 15 items, so a daily run misses nothing. The published schedule is right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run with nothing new finishes once the feed downloads. If you already run certcc-json-processor and cert-us-rss-processor, you can switch this task off with `PROCESSORS_DISABLED` and lose little.
 
 ## Hardware
 

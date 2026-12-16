@@ -73,7 +73,7 @@ Google Cloud documentation is generally published under the Creative Commons Att
 
 ## Scheduling
 
-Recommended `30 12 * * *` (UTC), the published schedule. Bulletins arrive several times a month and GKE customers act on them quickly, so daily is right. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs from `processors.json`; onprem-k3s has no per-task schedule setting, and `PROCESSORS_DISABLED` only switches tasks off. In your own orchestration, set it in your scheduler and keep runs from overlapping. Each run fetches the three feeds (a few hundred KB) and writes only changed bulletins, so twice daily would also be cheap.
+Recommended `30 12 * * *` (UTC), the published schedule. Bulletins arrive several times a month and GKE customers act on them quickly, so daily is right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler and keep runs from overlapping. Each run fetches the three feeds (a few hundred KB) and writes only changed bulletins, so twice daily would also be cheap.
 
 ## Hardware
 

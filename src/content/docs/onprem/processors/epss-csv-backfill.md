@@ -73,7 +73,7 @@ FIRST offers EPSS free of charge and asks users to cite it; Vulnesis has not yet
 
 Recommended: `10 4 * * *` (daily). Upstream publishes one file a day, and the three-day window catches a file that was late on the previous run; the published schedule is already right.
 
-To change it in a fork of onprem-k3s, edit the schedule where your fork renders the processor CronJobs (onprem-k3s has no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off). In your own orchestration, set it in your scheduler. Runs never overlap. Days already complete are skipped after a count query, so a second run on the same day downloads three files and imports nothing.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler. Runs never overlap. Days already complete are skipped after a count query, so a second run on the same day downloads three files and imports nothing.
 
 To load history on a new installation, run the image once with a larger window, for example `--fetch-days=365`, as the container arguments of a one-off job. Each day imported adds about 300,000 rows.
 

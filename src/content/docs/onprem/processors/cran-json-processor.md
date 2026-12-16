@@ -73,7 +73,7 @@ Each package is under its own `License` and is scanned, not served. crandb state
 
 ## Scheduling
 
-Hourly keeps each run well inside the 200-release window; the published schedule is right. Do not run less often than every few hours. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (there is no per-task schedule setting; `PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, in your scheduler. Runs never overlap, and a run with nothing new makes one feed request and exits.
+Hourly keeps each run well inside the 200-release window; the published schedule is right. Do not run less often than every few hours. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap, and a run with nothing new makes one feed request and exits.
 
 ## Hardware
 

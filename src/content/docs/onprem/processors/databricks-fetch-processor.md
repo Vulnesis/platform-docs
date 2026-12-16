@@ -73,7 +73,7 @@ Knowledge Base articles are Databricks content under Databricks' website terms; 
 
 ## Scheduling
 
-Recommended `0 6 * * SAT` (UTC), the published schedule. With one or two bulletins a year, weekly is plenty. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs from `processors.json`; onprem-k3s has no per-task schedule setting, and `PROCESSORS_DISABLED` only switches tasks off. In your own orchestration, set it in your scheduler and keep runs from overlapping. Each run fetches the sitemap and only new bulletin pages, so extra runs cost one request each.
+Recommended `0 6 * * SAT` (UTC), the published schedule. With one or two bulletins a year, weekly is plenty. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. In your own orchestration, set it in your scheduler and keep runs from overlapping. Each run fetches the sitemap and only new bulletin pages, so extra runs cost one request each.
 
 ## Hardware
 

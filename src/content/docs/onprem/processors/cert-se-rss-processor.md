@@ -72,7 +72,7 @@ CERT-SE states no redistribution licence for the feed; Vulnesis treats a public 
 
 ## Scheduling
 
-Recommended `0 6,18 * * *`: the feed keeps only 10 entries, so two runs a day guard against items scrolling out. The published schedule is daily, which is usually enough. In a fork of onprem-k3s, change it where the fork renders the processor CronJobs (`PROCESSORS_DISABLED` only switches tasks off); in your own orchestration, set it in your scheduler. Runs never overlap, and a run with nothing new ends after one small download, so extra runs cost almost nothing.
+Recommended `0 6,18 * * *`: the feed keeps only 10 entries, so two runs a day guard against items scrolling out. The published schedule is daily, which is usually enough. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap, and a run with nothing new ends after one small download, so extra runs cost almost nothing.
 
 ## Hardware
 
