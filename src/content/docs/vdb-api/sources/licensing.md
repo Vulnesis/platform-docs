@@ -5,7 +5,7 @@ description: "Redistribution terms for each intelligence source aggregated by th
 order: 20
 sources: [vdb-site/website/content/licensing/_index.md]
 checked: [vdb-site@9a1f96b]
-updated: 24 Nov 2026
+updated: 16 Dec 2026
 ---
 The Vulnesis Vulnerability Database aggregates data from 150+ upstream sources. Each record is served with its origin tagged, and the upstream source's licence terms apply to that record's content. This appendix groups sources by their redistribution terms.
 
@@ -39,11 +39,11 @@ Creative Commons Attribution licences. Redistribution permitted with attribution
 - [deps.dev Packages](/vdb-api/sources/ecosystem-patch-intelligence/) (CC-BY 4.0)
 - [Python PSF Advisory Database](/vdb-api/sources/ecosystem-patch-intelligence/) (CC-BY 4.0)
 - [Go Advisory (OSV)](/vdb-api/sources/ecosystem-patch-intelligence/)
-- [RustSec Advisory](/vdb-api/sources/ecosystem-patch-intelligence/)
 - [PyPI Advisory](/vdb-api/sources/ecosystem-patch-intelligence/)
 - [Haskell Advisory](/vdb-api/sources/ecosystem-patch-intelligence/)
 - [OCaml Advisory](/vdb-api/sources/ecosystem-patch-intelligence/)
 - [RConsortium Advisory](/vdb-api/sources/ecosystem-patch-intelligence/)
+- [Canonical/Ubuntu Advisory](/vdb-api/sources/ecosystem-patch-intelligence/) (CC BY-SA 4.0: attribution to Canonical, and adapted material carries the same licence)
 - [Global Security Database](/vdb-api/sources/ecosystem-patch-intelligence/)
 
 ## CC0 and open data
@@ -51,6 +51,7 @@ Creative Commons Attribution licences. Redistribution permitted with attribution
 Public domain dedication or equivalent open data terms. No restrictions on redistribution.
 
 - [OSS-Fuzz Advisory](/vdb-api/sources/ecosystem-patch-intelligence/)
+- [RustSec Advisory](/vdb-api/sources/ecosystem-patch-intelligence/) (CC0 1.0; advisories RustSec imports from GHSA are CC-BY 4.0 and say so in their `license` field)
 - [OpenSSF Malicious Packages](/vdb-api/sources/supply-chain-protection/)
 - [VulnCheck Community](/vdb-api/sources/vulnerability-intelligence/)
 
@@ -101,7 +102,6 @@ Vendor-published advisories where redistribution is permitted or implied through
 - [CERT-LV](/vdb-api/sources/government-cyber-defence/)
 - [CERT-CA](/vdb-api/sources/government-cyber-defence/) (Open Government Licence, Canada)
 - [NCSC-FI](/vdb-api/sources/government-cyber-defence/)
-- [Canonical/Ubuntu Advisory](/vdb-api/sources/ecosystem-patch-intelligence/)
 - [Debian Security Advisories](/vdb-api/sources/ecosystem-patch-intelligence/)
 - [Alpine SecDB](/vdb-api/sources/ecosystem-patch-intelligence/)
 - [AlmaLinux Advisory](/vdb-api/sources/ecosystem-patch-intelligence/)
@@ -153,7 +153,6 @@ Sources requiring paid subscription, membership, or commercial licence agreement
 - [CrowdSec](/vdb-api/sources/supply-chain-protection/)
 - [Tenable Security Advisories](/vdb-api/sources/vendor-product-security/)
 - [WPScan](/vdb-api/sources/exploit-intelligence/): Vulnerability database; non-commercial API free (25 req/day); commercial use requires paid licence
-- [AusCERT](/vdb-api/sources/government-cyber-defence/): Membership-based; advisory access restricted to members
 
 ## Third-party scores, attributed
 
@@ -203,6 +202,7 @@ Sources published via RSS feeds or public web pages without explicit redistribut
 - [CERT-TW](/vdb-api/sources/government-cyber-defence/)
 - [Android Security Bulletins](/vdb-api/sources/ecosystem-patch-intelligence/): Google/AOSP content licence; bulletin text terms not explicitly stated
 - [Linux Kernel CVE](/vdb-api/sources/ecosystem-patch-intelligence/): Linux CNA; no explicit data redistribution licence stated
+- [AusCERT](/vdb-api/sources/government-cyber-defence/): terms unconfirmed. The bulletin feed we read is public, but full bulletins on the AusCERT portal are for members, and AusCERT publishes no reuse licence that we could find (checked 16 Dec 2026). Treat redistribution as restricted until AusCERT confirms otherwise
 
 <p><em>OSV ecosystem package-level advisories (npm, Maven, NuGet, crates.io, Hex, Packagist, Pub, RubyGems, SwiftURL, R CRAN/Bioconductor, curl, git, GitHub Actions, and others) follow the terms of their upstream advisory database, typically GHSA (CC-BY 4.0) or Google OSV (Apache 2.0).</em></p>
 
