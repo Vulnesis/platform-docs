@@ -76,7 +76,7 @@ Disable tasks you do not need (`PROCESSORS_DISABLED` in onprem-k3s, or simply do
 - **Vulnerability records first.** Advisory, enrichment and scoring processors attach to records; MITRE CVE and NVD are the base most others link to.
 - **Package registries before malware and Safe Harbour.** The registry processors record package versions; malicious-package reports, Safe Harbour picks and `/v2/cli.sca` matching need them.
 - **Enrichers after their inputs.** EPSS, references, Nuclei, exploit relinking and AI enrichment add to what the other processors wrote.
-- **Derived processors last.** summary-processor feeds the trend and archive-list routes and must run once before they answer. cve-dashboard-facts, org-stats, insights-org-graph and surface-liveness feed only the hosted Resolve Platform: drop them.
+- **Derived processors last.** summary-processor feeds the trend and archive-list routes and must run once before they answer; `just proc apply` in onprem-k3s starts that first run for you. cve-dashboard-facts, org-stats, insights-org-graph and surface-liveness feed only the hosted Resolve Platform: drop them.
 
 Each processor page has a "Depends on and feeds" section. The [catalogue](/onprem/reference/processor-catalogue/) lists all of them by group.
 

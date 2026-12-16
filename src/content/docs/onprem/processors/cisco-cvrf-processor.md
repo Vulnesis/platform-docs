@@ -5,7 +5,7 @@ description: "Imports Cisco PSIRT advisories (cisco-sa-*) from Cisco's CVRF docu
 order: 508
 group: "Vendor security advisories"
 sources: ["processors.json@20b53560", "https://sec.cloudapps.cisco.com/security/center/cvrfListing.x"]
-checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
+checked: ["vdb-manager@22732d1a", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "20 18 * * *"
 rawEndpoint: "none"
@@ -72,7 +72,7 @@ Advisory text, scores and product names are served as published, tagged `cisco`.
 
 - [`/v2/cisco/archives` and `/v2/cisco/archive/{month}`](/vdb-api/reference/endpoints/) list the advisories by month.
 - [`/v2/vuln/{identifier}`](/vdb-api/reference/endpoints/): the CVE record lists the `cisco-sa-*` advisory in `x_aliases`; the advisory's own record carries `x_dataSource` `cisco`.
-- Looking a `cisco-sa-*` id up directly in [`/v2/vuln/{identifier}`](/vdb-api/reference/endpoints/), `/affected` or `/advisories` is not reliable today: the API upper-cases the id prefix before the lookup and Cisco ids are stored in lower case. Use the archive routes or follow the alias from the CVE.
+- From vdb-api `eb3f16f`, a `cisco-sa-*` id is found by [`/v2/vuln/{identifier}`](/vdb-api/reference/endpoints/), `/affected` and `/advisories` when sent in its stored lower case. An older API image upper-cases the prefix and does not find it.
 
 **Raw endpoint:** none: upstream XML documents are archived to the object store but not served by the API.
 

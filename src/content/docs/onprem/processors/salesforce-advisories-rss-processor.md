@@ -5,7 +5,7 @@ description: "Salesforce, Tableau, MuleSoft, Slack and Heroku security advisorie
 order: 525
 group: "Vendor security advisories"
 sources: ["processors.json@20b53560", "https://security.salesforce.com/security-advisories/rss"]
-checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
+checked: ["vdb-manager@22732d1a", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "0 5 * * *"
 rawEndpoint: "none"
@@ -60,7 +60,7 @@ Salesforce's advisories are public but carry no stated redistribution licence, a
 - The CVSS score quoted in the body is not stored as a metric. It is only used for cloud resource attribution.
 - Analytics and asset CDN links are dropped from references.
 - Cloud resource (CRIT) records are only produced when the task runs with `--emit-crit=true`. The published task does not pass it, so a default install writes none.
-- Opinion: the feed has no affected versions and no structured product field, so the API shows no affected products for these records. The lowercase slug ids (`tableau-...`, `status-...`) do not survive the API's identifier normalisation, which upper-cases the part before the first dash, so those records are reachable through search and aliases but not by direct lookup.
+- Opinion: the feed has no affected versions and no structured product field, so the API shows no affected products for these records. The lowercase slug ids (`tableau-...`, `status-...`) are found by direct lookup from vdb-api `eb3f16f`, sent in their stored case; an older API image reaches them only through search and aliases.
 
 ## API endpoints
 

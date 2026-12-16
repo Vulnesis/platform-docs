@@ -68,7 +68,7 @@ No upstream content is added. The figures are Vulnesis-derived counts over data 
 ## API endpoints
 
 - `/v2/summary` (and `/v1/summary`).
-- `/v2/vendor-trends`, `/v2/exploit-trends`, `/v2/malware-trends`, `/v2/malware-campaigns`: `503` before the first run.
+- `/v2/vendor-trends`, `/v2/exploit-trends`, `/v2/malware-trends`, `/v2/malware-campaigns`: `503` before the first run. In onprem-k3s, `just proc apply` starts that first run when the task has never succeeded, including after a database ingest; the routes answer once it finishes.
 - `/v2/packages/stats`.
 - `/v2/{vendor}/archives` for every vendor archive, and `/v2/msrc/patch-tuesdays`: `503` before the first run. `/v2/redhat/archive/{month}` and `/v2/google/archive/{month}` also read the snapshot, and Broadcom's partly.
 - `/v2/ai-discovered-vulns-outcomes`, `/v2/ai-assisted-exploits-outcomes`.

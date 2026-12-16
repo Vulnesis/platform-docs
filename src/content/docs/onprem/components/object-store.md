@@ -29,7 +29,17 @@ The object store keeps what does not belong in Postgres: the upstream files the 
 
 ### Raw routes
 
-The API defines `GET /v2/raw/{source}/{cveId}` to return an upstream record as fetched, for MITRE CVE, GHSA, OSV and EUVD, and `GET /v2/raw/sources` to list those and the NVD, VulnCheck and CISA KEV bundle archives (Business plan or above). In the release these pages describe, the processors archive their files to the bucket but do not record them where these routes look, so per-record requests answer 404 and the listed counts stay at zero. Each processor page states what it archives. Until this changes, read the archived files from the bucket directly.
+The API defines `GET /v2/raw/{source}/{cveId}` to return an upstream record as fetched, for MITRE CVE, GHSA, OSV and EUVD, and `GET /v2/raw/sources` to list those and the NVD, VulnCheck and CISA KEV bundle archives (Business plan or above). From vdb-api `eb3f16f` the per-record routes work as follows:
+
+| Source | Request by | Works for |
+|---|---|---|
+| `mitre-cve` | CVE id | every MITRE record already loaded |
+| `osv` | the advisory's own id | every archived OSV record |
+| `ghsa` | GHSA id, or a CVE aliased to one | no records yet: it needs a processor change that arrives with the next published manifest |
+| `euvd` | EUVD id, or a CVE aliased to one | the same |
+| `nist-nvd`, `vulncheck-nvd`, `vulncheck-kev`, `cisa-kev` | not retrievable per record (400) | listed only; nothing writes these bundle archives self-hosted |
+
+`/v2/raw/sources` reports whether each source is available. The newest archived version of a record is returned. An API image older than that commit answers 404 for every source. Each processor page states what it archives.
 
 ## Reference deployment
 

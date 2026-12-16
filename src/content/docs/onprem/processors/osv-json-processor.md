@@ -5,7 +5,7 @@ description: "Every OSV.dev ecosystem's advisories, with package names, version 
 order: 109
 group: "Vulnerability records"
 sources: ["processors.json@20b53560", "https://osv.dev/"]
-checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
+checked: ["vdb-manager@22732d1a", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "30 12 * * *"
 rawEndpoint: "`/v2/raw/osv/{cveId}`"
@@ -77,7 +77,7 @@ OSV.dev data keeps the licence of each contributing database: for example GHSA, 
 - `/v2/cli.sca`: OSV ranges are used in SCA matching for `vulnesis scan`.
 - `/v2/vuln/{identifier}/cwe-guidance`, `/attack-techniques`, `/tree-sitter`: AI-derived data when AI is on.
 
-**Raw endpoint:** `/v2/raw/osv/{cveId}` takes the OSV id (Business plan or above). In vdb-api 9551ff24 its lookup expects a folder in the stored file name and OSV archive entries have none, so it answers 404; the files are archived to the object store under `osv/files/`.
+**Raw endpoint:** `/v2/raw/osv/{cveId}` takes the OSV advisory's own id (Business plan or above) and returns the archived record from vdb-api `eb3f16f`. An older API image answers 404. The files are archived to the object store under `osv/files/`.
 
 ## Scheduling
 

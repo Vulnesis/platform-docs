@@ -37,7 +37,7 @@ Credentials are those a task cannot run without; a task missing one is applied s
 
 | Processor | Published | Recommended | CPU, memory | Minutes | Credentials | Raw endpoint |
 |---|---|---|---|---|---|---|
-| [GitHub Advisory Database](/onprem/processors/ghsa-git-processor/)<br>`ghsa-git-processor` | `30 4 * * *` | `30 */6 * * *` | 0.5 vCPU, 2 GiB | 60 | none | none |
+| [GitHub Advisory Database](/onprem/processors/ghsa-git-processor/)<br>`ghsa-git-processor` | `30 4 * * *` | `30 */6 * * *` | 0.5 vCPU, 2 GiB | 60 | none | `/v2/raw/ghsa/{cveId}` |
 | [GitLab CVE records](/onprem/processors/gitlab-json-processor/)<br>`gitlab-json-processor` | `0 8 * * *` | `20 */6 * * *` | 0.5 vCPU, 1 GiB | 30 | none | none |
 | [GitLab Gemnasium advisory database](/onprem/processors/gemnasium-git-processor/)<br>`gemnasium-git-processor` | `0 3 * * *` | `0 3 * * *` | 0.25 vCPU, 512 MiB | 45 | none | none |
 | [OSS-Fuzz vulnerability database](/onprem/processors/ossfuzz-git-processor/)<br>`ossfuzz-git-processor` | `0 4 * * THU` | `0 4 * * *` | 0.25 vCPU, 512 MiB | 45 | none | none |

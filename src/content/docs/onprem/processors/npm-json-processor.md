@@ -5,7 +5,7 @@ description: "Follows the npm change feed, records each changed package's latest
 order: 405
 group: "Package registries"
 sources: ["processors.json@20b53560", "https://replicate.npmjs.com/_changes"]
-checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
+checked: ["vdb-manager@22732d1a", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "0/30 * * * *"
 rawEndpoint: "none"
@@ -70,7 +70,7 @@ Registry metadata is published under npm's terms of use; package contents are li
 - `/v2/vuln/{identifier}` for `GCVE-110-NPM-*` and `GCVE-110-VULN-NPM-*`, `source` `npm`; listed in `/v2/gcve/{year}/{month}`.
 - `/v2/cli.sca` flags a malicious dependency through the package-version link.
 - `/v2/packages/search`, `/v2/ecosystems` counts, Safe Harbour data in `/v2/packages/safety-matrix`.
-- `/v2/malware/{ecosystem}/{package}` with `npm` does not currently return these advisories: the route filters on a different registry address from the one this processor records.
+- `/v2/malware/{ecosystem}/{package}` with `npm` returns these advisories from vdb-api `eb3f16f`. An older API image filters on a different registry address and does not.
 
 **Raw endpoint:** none: the scanned scripts and sources are archived to the object store but not served by the API.
 

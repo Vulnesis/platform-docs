@@ -39,7 +39,7 @@ Each run makes a shallow clone over HTTPS from `github.com` into the scratch `/d
 
 ## Licence and passthrough
 
-The repository places its content in the public domain under CC0 1.0, so there are no attribution duties (the Vulnesis licensing appendix groups it with CC-BY sources; the repository's terms are the authority). Advisory content is served as published, tagged with source `rustsec`; references carry `referenceSource` `RustSec`. CWE ids derived from `categories` and `keywords`, the derived CVSS v4 metric and the proof-of-concept classification are Vulnesis-derived.
+The repository places its content in the public domain under CC0 1.0, so there are no attribution duties; advisories it imports from GHSA are CC-BY 4.0 and say so in their licence field. Advisory content is served as published, tagged with source `rustsec`; references carry `referenceSource` `RustSec`. CWE ids derived from `categories` and `keywords`, the derived CVSS v4 metric and the proof-of-concept classification are Vulnesis-derived.
 
 ## Data mapping
 

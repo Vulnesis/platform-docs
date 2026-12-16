@@ -5,10 +5,10 @@ description: "Imports every GitHub Security Advisory (reviewed and unreviewed) w
 order: 201
 group: "Ecosystem advisory databases"
 sources: ["processors.json@20b53560", "https://github.com/github/advisory-database"]
-checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
+checked: ["vdb-manager@22732d1a", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "30 */6 * * *"
-rawEndpoint: "none"
+rawEndpoint: "`/v2/raw/ghsa/{cveId}`"
 ---
 This processor loads the GitHub Advisory Database, the largest source of package-level affected and fixed versions in the VDB. Without it, lockfile matching for most language ecosystems depends on the smaller OSV-format databases.
 
@@ -74,7 +74,7 @@ The database is published under CC-BY 4.0: redistribution is permitted with attr
 - `/v2/vuln/{identifier}/exploits`: proof-of-concept links from the AI pass.
 - `/v2/search/vulns`, `/v2/packages/search`, `/v2/{package}/vulns` and `/v2/cli.sca`: package and version matching.
 
-**Raw endpoint:** none. `/v2/raw/ghsa/{cveId}` is listed but no processor fills it; advisory files are archived to the object store but not served by the API.
+**Raw endpoint:** `/v2/raw/ghsa/{cveId}` (Business plan or above) takes a GHSA id or a CVE aliased to one. It finds nothing until the processor change in the next published manifest, which records each archived file where the route looks; advisories loaded before then are found once the processor next stores them. Advisory files are archived to the object store either way.
 
 ## Scheduling
 

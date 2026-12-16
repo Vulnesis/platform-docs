@@ -5,7 +5,7 @@ description: "Loads ENISA EUVD records and the links between EUVD ids and their 
 order: 105
 group: "Vulnerability records"
 sources: ["processors.json@20b53560", "https://euvd.enisa.europa.eu/"]
-checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
+checked: ["vdb-manager@22732d1a", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "0 3 * * *"
 rawEndpoint: "`/v2/raw/euvd/{cveId}`"
@@ -67,7 +67,7 @@ ENISA permits reuse of its published content with acknowledgement of the source;
 - `/v2/info/{identifier}`: `sources[].name` `euvd` and the `aliases` that connect the EUVD id to CVE and GHSA ids. Every route that accepts an advisory id resolves an `EUVD-` id through these aliases.
 - `/v2/search/vulns`: search by EUVD id.
 
-**Raw endpoint:** `/v2/raw/euvd/{cveId}` is in the catalogue (Business plan or above), but it serves only files recorded in a tracker this processor does not fill, so on a self-hosted install it finds nothing for records this processor loads. Each record is archived to your object store, but no route serves it.
+**Raw endpoint:** `/v2/raw/euvd/{cveId}` (Business plan or above) takes an EUVD id or a CVE aliased to one. It finds nothing for records this processor loads until the processor change in the next published manifest, which records each archived file where the route looks; records loaded before then are found once the processor next stores them. Each record is archived to your object store either way.
 
 ## Scheduling
 

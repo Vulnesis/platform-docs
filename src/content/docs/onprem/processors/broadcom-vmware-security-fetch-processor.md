@@ -5,7 +5,7 @@ description: "Loads VMware Security Advisories (VMSA) from VMware's public GitHu
 order: 507
 group: "Vendor security advisories"
 sources: ["processors.json@20b53560", "https://github.com/vmware/vcf-security-and-compliance-guidelines"]
-checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
+checked: ["vdb-manager@22732d1a", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "0 3 * * 0"
 rawEndpoint: "none"
@@ -71,7 +71,7 @@ None of these sources is listed in the Vulnesis licensing appendix. The VMware r
 
 - `/v2/vuln/{identifier}`, `/v2/info/{identifier}`: per-source record `broadcom-vmware`, with the VMSA id in `aliases`.
 - `/v2/vuln/{identifier}/affected`: VMware, stemcell and buildpack rows.
-- `/v2/broadcom/archives` and `/v2/broadcom/archive/{month}`: VMSA advisories by month beside Bitnami advisories. The `csafUrl` field there points at Vulnesis's hosted copy on vulnes.is, not at your object store.
+- `/v2/broadcom/archives` and `/v2/broadcom/archive/{month}`: VMSA advisories by month beside Bitnami advisories. The `csafUrl` field there links the CSAF document. From vdb-api `eb3f16f` with `PUBLIC_BASE_URL` set (onprem-k3s sets it), these links point at `/v2/archive-files/...` on your own API, served from your bucket; otherwise they name Vulnesis's hosted archive on vulnes.is.
 - `/v2/crit/lookup` and `/v2/crit/lookup/{provider}/{service}/{resource_type}` with provider `vmware`.
 
 **Raw endpoint:** none: advisory records are archived to the object store but not served by the API.

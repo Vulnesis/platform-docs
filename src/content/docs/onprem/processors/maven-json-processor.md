@@ -5,7 +5,7 @@ description: "Tracks newly published Maven Central artifacts, records their vers
 order: 404
 group: "Package registries"
 sources: ["processors.json@20b53560", "https://search.maven.org/solrsearch/select"]
-checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
+checked: ["vdb-manager@22732d1a", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "5,25,45 * * * *"
 rawEndpoint: "none"
@@ -61,7 +61,7 @@ Maven Central content is under Sonatype's repository terms, which discourage hea
 - A malware advisory needs factual evidence; weak signals alone never file one. A dual-use capability without evidence becomes a weakness advisory (`GCVE-110-VULN-MAVEN-...`), unless OpenSSF lists that release as malicious.
 - A configured, switched-on decision endpoint may clear a detection it is nearly certain is benign; without one every detection is kept. Reviewer-cleared and Vulnesis-published versions are never filed. Declared publishers are never recorded as threat actors.
 - Opinion: `search.maven.org` is Sonatype's legacy search index, and Vulnesis observed it stop receiving new artifacts in mid-2026. When it is stale, runs record nothing; check that runs report a non-zero `scanned` count.
-- Opinion: `/v2/malware/maven/{package}` matches a different repository URL from the one this processor records, so these advisories do not appear there; use the advisory id or `cli.sca`.
+- `/v2/malware/maven/{package}` returns these advisories from vdb-api `eb3f16f`. An older API image matches a different repository URL and does not; use the advisory id or `cli.sca` there.
 
 ## API endpoints
 

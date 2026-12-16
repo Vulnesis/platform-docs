@@ -39,7 +39,7 @@ Outbound host: `portal.auscert.org.au`. One request per run. No scratch files.
 
 ## Licence and passthrough
 
-The [licensing appendix](/vdb-api/sources/licensing/) lists AUSCERT as membership-based. The bulletin feed read here is public, but AUSCERT's bulletins carry its own terms: check the publisher's terms before redistributing bulletin text. Content is served as published, tagged `cert-au`. Vulnesis-derived parts: the severity band computed from the score, and a CVSS v4.0 vector computed from the bulletin text. Each bulletin's original vendor advisory is kept as a reference so you can cite the vendor directly.
+AUSCERT publishes no reuse licence that Vulnesis could find, so the [licensing appendix](/vdb-api/sources/licensing/) lists its terms as unconfirmed. The bulletin feed read here is public and full bulletins on its portal are for members: ask AUSCERT before redistributing bulletin text. Content is served as published, tagged `cert-au`. Vulnesis-derived parts: the severity band computed from the score, and a CVSS v4.0 vector computed from the bulletin text. Each bulletin's original vendor advisory is kept as a reference so you can cite the vendor directly.
 
 ## Data mapping
 

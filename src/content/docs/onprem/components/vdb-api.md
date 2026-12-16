@@ -61,12 +61,14 @@ A route answers from whatever the enabled processors have written; with a source
 | `/kev`, `/vulnetix-kev`, `/iocs`, `/sightings`, `/malware/*`, `/threat-actors` | [Known exploited and threat activity](/onprem/reference/processor-catalogue/#known-exploited-and-threat-activity) |
 | `/exploits*`, `/snort-rules`, `/yara-rules`, `/nuclei`, `/virtual-patches`, `/countermeasures` | [Exploits and detection content](/onprem/reference/processor-catalogue/#exploits-and-detection-content) (defences also need [AI](/onprem/components/ai/)) |
 | `/triage`, EPSS and CESS fields, `/eol/*`, `/scorecard` | [Scoring, lifecycle and enrichment](/onprem/reference/processor-catalogue/#scoring-lifecycle-and-enrichment) |
-| `/summary`, trends, `/malware-campaigns`, every vendor `/archives` list, `/msrc/patch-tuesdays` | [summary-processor](/onprem/processors/summary-processor/): these answer 503 until it has run once, so run it by hand after a fresh install or restore |
+| `/summary`, trends, `/malware-campaigns`, every vendor `/archives` list, `/msrc/patch-tuesdays` | [summary-processor](/onprem/processors/summary-processor/): these answer 503 until it has run once. In onprem-k3s, `just proc apply` starts it once when it has never succeeded; with your own tooling, run it by hand after a fresh install or restore |
 | `/raw/*` | defined for MITRE CVE, GHSA, OSV and EUVD, but empty in the current release (see [Object store](/onprem/components/object-store/#raw-routes)) |
 
 Each processor page lists its exact routes. Four derived processors (cve-dashboard-facts, org-stats, insights-org-graph, surface-liveness) write data that only the hosted Resolve Platform reads; no route of the VDB API serves it, so leave them off unless you query the database yourself.
 
-Some vendor archive routes (`/msrc`, `/redhat`, `/broadcom` monthly archives) and `/v2/info` build file links on the hosted `vulnes.is` domain rather than your object store; treat those links as pointers to the public copies.
+`PUBLIC_BASE_URL` is the address clients use for your API; onprem-k3s sets it to your API hostname. From vdb-api `eb3f16f`, with it set, `/v2/info` links to your own `/v2/vuln/{id}` and `/v2/raw/{source}/{id}`, and the document links in the `/redhat`, `/msrc` and `/broadcom` archives point at `/v2/archive-files/...` on your install, which serves those documents from your bucket with the same API key. Unset, those links name the hosted `vulnes.is` domain. A few other fields still name Vulnesis hosts: the contact field of the indicator routes, a specification URL in fix data, and console links in defence routes.
+
+Identifiers are matched as stored. From vdb-api `eb3f16f`, CVE and GHSA ids and a fixed list of upper-case families (such as PYSEC, RUSTSEC, RHSA) are normalised; every other id, such as `cisco-sa-...` or `msrc_CVE-...`, must be sent in its stored case and is then found.
 
 ## Pointing the CLI at it
 

@@ -5,7 +5,7 @@ description: "Imports Microsoft's per-CVE CSAF and VEX advisories: CVSS, CWE, af
 order: 520
 group: "Vendor security advisories"
 sources: ["processors.json@20b53560", "https://msrc.microsoft.com/csaf/advisories/changes.csv"]
-checked: ["vdb-manager@22732d1a", "vdb-api@9551ff24"]
+checked: ["vdb-manager@22732d1a", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "30 19 * * *"
 rawEndpoint: "none"
@@ -65,8 +65,8 @@ The documents are published by Microsoft under its website terms of use and carr
 - VEX statuses override the CSAF statuses for the same products; VEX remediations are added.
 - With the LLM gateway configured ([Bring your own AI](/onprem/components/ai/)), each changed advisory gets CWE, ATT&CK, affected-function and tree-sitter inference. Without it these fields stay empty.
 - CRIT records for Azure services are not produced on the published command; adding `--emit-crit=true` to the processor's arguments turns them on.
-- Shortcoming: CVE records reach MSRC content only through `x_aliases`, because the record is keyed on `msrc_CVE-...`. The API upper-cases the prefix of an id before looking it up, so a direct lookup of a `msrc_CVE-` id does not find it, and `msrcPatches` in `/v2/vuln/{identifier}/advisories` stays empty for a CVE. Use the `/v2/msrc/...` routes.
-- Shortcoming: `csafUrl`, `vexUrl` and `manifestUrl` in the MSRC routes point at Vulnesis's public archive on `vulnes.is`, not at your own object store.
+- Shortcoming: CVE records reach MSRC content only through `x_aliases`, because the record is keyed on `msrc_CVE-...`. From vdb-api `eb3f16f` a `msrc_CVE-` id is found when sent in its stored case; an older API image upper-cases the prefix and does not find it, and `msrcPatches` in `/v2/vuln/{identifier}/advisories` stays empty for a CVE. The `/v2/msrc/...` routes work on both.
+- `csafUrl`, `vexUrl` and `manifestUrl` in the MSRC routes link the archived documents. From vdb-api `eb3f16f` with `PUBLIC_BASE_URL` set (onprem-k3s sets it), these links point at `/v2/archive-files/...` on your own API, served from your bucket; otherwise they name Vulnesis's hosted archive on vulnes.is.
 - Shortcoming: affected products are Microsoft product names (for example "Windows Server 2022"), with KB build numbers rather than version ranges.
 
 ## API endpoints
