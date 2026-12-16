@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -58,7 +58,7 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists ACSC under CC BY 4.0
 - An alert is identified by its URL. An alert already stored is skipped, even if ACSC edits it; `--all` reprocesses every item in the window in place and keeps existing identifiers.
 - The sequence number continues from the highest issued for the alert's publication year.
 - An alert whose `<pubDate>` cannot be parsed is not stored: it is set aside in the object store and the run reports an error, so no identifier is minted for a wrong year.
-- Opinion: because the feed is a two-or-three item window, an alert that appears and disappears between runs is lost for good, and there is no archive to backfill from. Alerts are prose: no products, versions or scores are stored, so the value is the CVE link and the fact that a national agency raised it.
+- Because the feed is a two-or-three item window, an alert that appears and disappears between runs is lost for good, and there is no archive to backfill from. Alerts are prose: no products, versions or scores are stored, so the value is the CVE link and the fact that a national agency raised it.
 
 ## API endpoints
 
@@ -73,7 +73,7 @@ Recommended: `30 3,15 * * *`. The window is tiny, so polling twice a day lowers 
 
 ## Hardware
 
-The published CPU and memory are ample. Network per run is one small XML file. No writes to `/tmp` or `/data`. The source adds a few dozen records a year. If your egress goes through a proxy, allow long response times to `www.cyber.gov.au`.
+The published CPU and memory are ample. Network per run is one small XML file. No scratch disk is used. The source adds a few dozen records a year. If your egress goes through a proxy, allow long response times to `www.cyber.gov.au`.
 
 ## Depends on and feeds
 

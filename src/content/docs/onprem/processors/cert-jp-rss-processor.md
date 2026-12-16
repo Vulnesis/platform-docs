@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -63,8 +63,8 @@ The Vulnesis licensing appendix lists JVN under "redistribution restrictions app
 - The processor records a hash of each English and Japanese feed pair and skips the pair when neither changed. When either changed, every entry in that feed is stored again, because the per-entry hash is the feed hash.
 - CVSS entries other than versions 2.0, 3.0 and 3.1 are dropped. CWE labels in `sec:references` and non-CVE references are not stored.
 - No AI calls are made, although the manifest passes AI settings to the task.
-- Opinion: `sec:cpe` gives vendor and product only, so `affected` entries from this source have no version ranges and cannot drive a fix lookup.
-- Opinion: many JVN entries restate an upstream CVE, so the value here is mostly the Japanese text and JVN's own CVSS, not new vulnerabilities.
+- `sec:cpe` gives vendor and product only, so `affected` entries from this source have no version ranges and cannot drive a fix lookup.
+- Many JVN entries restate an upstream CVE, so the value here is mostly the Japanese text and JVN's own CVSS, not new vulnerabilities.
 
 ## API endpoints
 

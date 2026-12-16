@@ -24,8 +24,8 @@ This processor fetches nothing from the internet. It reads the exploitation evid
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 45 min expected; stopped after 180 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -61,7 +61,7 @@ The catalogue is Vulnesis-derived content: the qualifying rule, the `reasons` la
 - Exploits, rules and templates alone never qualify a CVE. `critical_cvss` appears in `reasons` for context only and admits nothing.
 - After a complete run, entries that no longer qualify are removed. The removal is refused if the run was cut short, a write failed, or it would drop more than half the catalogue, which protects against a missing input processor emptying the list.
 - Once CISA or ENISA lists a CVE, the API stops serving the Vulnesis entry for it.
-- Opinion: the catalogue is only as broad as the evidence processors you run. Without CrowdSec, Shadowserver or CIRCL most sensor paths are empty and the list will be short. `reasons` labels all evidence present, not the rule that admitted the CVE, so do not present it as "why listed".
+- The catalogue is only as broad as the evidence processors you run. Without CrowdSec, Shadowserver or CIRCL most sensor paths are empty and the list will be short. `reasons` labels all evidence present, not the rule that admitted the CVE, so do not present it as "why listed".
 
 ## API endpoints
 

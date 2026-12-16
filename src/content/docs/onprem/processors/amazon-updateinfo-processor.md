@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 120 min expected; stopped after 480 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -59,8 +59,8 @@ The ALAS id, title and `severity` are not stored by this processor; [`alas-rss-p
 - Each (CVE, package) is rewritten as a unit, so a fix that moves replaces the old range. Pairs whose stored range already matches are skipped.
 - A CVE no source holds yet gets an empty placeholder under MITRE for that processor to fill.
 - A release whose checksum is unchanged is skipped after two small requests. A body that is not gzip XML with advisories fails that release only. A truncated run is not marked done, and the next run skips what it already wrote.
-- Shortcoming: AL2023 non-core repositories, `amazon-linux-extras` topics and Amazon Linux 1 are not covered. CVEs Amazon has not fixed have no row, so they are matched on upstream versions.
-- Shortcoming: the kernel dominates (each kernel CVE lists about 25 sub-packages), so per-CVE answers can be long.
+- AL2023 non-core repositories, `amazon-linux-extras` topics and Amazon Linux 1 are not covered. CVEs Amazon has not fixed have no row, so they are matched on upstream versions.
+- The kernel dominates (each kernel CVE lists about 25 sub-packages), so per-CVE answers can be long.
 
 ## API endpoints
 

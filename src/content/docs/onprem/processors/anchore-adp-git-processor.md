@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 45 min expected; stopped after 180 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -61,8 +61,8 @@ The repository is published openly on GitHub; the Vulnesis licensing appendix li
 - A missing `datePublished` falls back to `dateUpdated`, then to the year in the CVE id.
 - The title is the description cut to 500 characters.
 - No AI enrichment runs on these records.
-- Opinion: Anchore gives no scores, CWE or CNA container, only applicability data, so the record is useful alongside the CVE record, not on its own.
-- Opinion: coverage is selective: Anchore enriches CVEs relevant to its scanners, mostly open source and container content, not every CVE.
+- Anchore gives no scores, CWE or CNA container, only applicability data, so the record is useful alongside the CVE record, not on its own.
+- Coverage is selective: Anchore enriches CVEs relevant to its scanners, mostly open source and container content, not every CVE.
 
 ## API endpoints
 

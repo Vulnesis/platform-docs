@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -62,8 +62,8 @@ The catalogue is a US government work, which Vulnesis lists as public domain (17
 - Unparseable `dateAdded` or `dueDate` values fall back to the run time. CISA has not published such a date so far.
 - Entries CISA removes from the catalogue are not deleted.
 - The catalogue's `catalogVersion` and `dateReleased` are stored with each entry but not returned.
-- Shortcoming: CISA's scope is US federal systems, so many exploited CVEs never appear, and due dates are a federal deadline, not a measure of risk. Use [VulnCheck KEV](/onprem/processors/vulncheck-kev-json-processor/) and [ENISA EU KEV](/onprem/processors/eukev-json-processor/) for wider coverage.
-- Shortcoming: `vendorProject` and `product` are free text, not CPEs, so vendor and product filters on `/v2/kev` match text, not inventory.
+- CISA's scope is US federal systems, so many exploited CVEs never appear, and due dates are a federal deadline, not a measure of risk. Use [VulnCheck KEV](/onprem/processors/vulncheck-kev-json-processor/) and [ENISA EU KEV](/onprem/processors/eukev-json-processor/) for wider coverage.
+- `vendorProject` and `product` are free text, not CPEs, so vendor and product filters on `/v2/kev` match text, not inventory.
 
 ## API endpoints
 

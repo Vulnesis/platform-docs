@@ -24,8 +24,8 @@ This processor fetches nothing from the internet. It reads the NVD records alrea
 | CPU and memory | 0.25 vCPU, 1 GiB (request and limit) |
 | Run time | about 45 min expected; stopped after 180 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -66,7 +66,7 @@ The response holds `generatedAt`, an `allTime` bucket, `yearly` buckets and the 
 - The query has a 30-minute limit; on timeout the run fails and the previous figures stay in place.
 - `missingCisaAdp`, `noPackageName`, `noProgramTarget`, `noRepo` and `noPlatforms` read close to 100% by construction: NVD records do not carry those CVE JSON 5 fields, and the NVD processors store no CISA ADP container for them.
 - No AI inference runs.
-- Opinion: the figures describe your database, so on a fresh install without a seeded history they cover only the NVD records fetched since the processors started, and the yearly series is not comparable with the hosted figures.
+- The figures describe your database, so on a fresh install without a seeded history they cover only the NVD records fetched since the processors started, and the yearly series is not comparable with the hosted figures.
 
 ## API endpoints
 

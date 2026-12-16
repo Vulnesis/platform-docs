@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -62,7 +62,7 @@ Adobe's bulletins are published on its website under Adobe's general terms of us
 - The affected version is kept as Adobe's free text (for example "24.001.20604 and earlier"). The Solution table's updated version is not mapped, so no fixed version is recorded.
 - CVSS and CWE are written only when the page's vulnerability table yields them.
 - With `--emit-crit=true` (set in the published command), each CVE is mapped to an Adobe service by keywords in the product and title (Acrobat, Commerce, Experience Manager, ColdFusion, Experience Cloud; anything else falls back to Creative Cloud) and a CRIT record is published. Bulletins the keyword map cannot place but that mention a known product are queued for [CRIT inference](/onprem/processors/crit-inference-processor/).
-- Opinion: the source is HTML, so an Adobe layout change can silently shrink the parsed set, and free-text versions cannot be compared by machine.
+- The source is HTML, so an Adobe layout change can silently shrink the parsed set, and free-text versions cannot be compared by machine.
 
 ## API endpoints
 

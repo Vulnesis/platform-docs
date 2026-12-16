@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -76,7 +76,7 @@ Recommended `0 6,18 * * *`: the feed keeps only 10 entries, so two runs a day gu
 
 ## Hardware
 
-Published CPU and memory are far more than needed. No `/data` use; `/tmp` must be writable. Network per run is one feed of tens of kilobytes. Growth is a few records a week. A first run only sees the current 10 items; there is no history to backfill.
+Published CPU and memory are far more than needed. `/tmp` must be writable. Network per run is one feed of tens of kilobytes. Growth is a few records a week. A first run only sees the current 10 items; there is no history to backfill.
 
 ## Depends on and feeds
 

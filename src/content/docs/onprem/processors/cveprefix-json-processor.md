@@ -24,8 +24,8 @@ This processor fetches nothing from outside. It reads the records the other proc
 | CPU and memory | 1 vCPU, 6 GiB (request and limit) |
 | Run time | about 120 min expected; stopped after 480 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -64,8 +64,8 @@ Each archive entry is a CVE JSON 5 record with Vulnesis extension fields for KEV
 - Built records are cached on local scratch so a prefix interrupted mid-run need not rebuild them. Under Kubernetes the scratch volume is deleted with the pod, so this resume does not survive between runs.
 - Once the soft deadline passes, no new prefix is started; the remaining prefixes are exported next run.
 - If the per-record upload queue is full, that record's single-file JSON is skipped and the run still succeeds; the archives remain complete. A prefix that fails is logged and skipped and the run still reports success.
-- Opinion: prefixes are taken from the id text, so the set of archives follows whatever id schemes your enabled processors store. Expect some small, oddly named prefixes.
-- Opinion: the daily `modified` archive is a 24-hour window, so a consumer that misses a day must re-read the full archive.
+- Prefixes are taken from the id text, so the set of archives follows whatever id schemes your enabled processors store. Expect some small, oddly named prefixes.
+- The daily `modified` archive is a 24-hour window, so a consumer that misses a day must re-read the full archive.
 
 ## API endpoints
 

@@ -24,8 +24,8 @@ Imports Confluent's security advisories, which say how upstream Apache Kafka CVE
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 15 min expected; stopped after 60 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -58,9 +58,9 @@ The articles are Confluent support content under Confluent's website terms; no o
 - Each article is hashed. Unchanged articles are skipped; a run within 24 hours of the last completed run exits without fetching.
 - An advisory with no CVE in its title or body gets a minted `CONFSA-YYYY-NNNN` id and a GCVE issuance. The mint is remembered against the CONFSA id, so later runs reuse it.
 - CRIT staging is on in the published command. One CRIT record is staged per Confluent product the text names: Confluent Cloud is marked provider-fixed and automatic, Confluent Platform as a customer version update. Articles naming no product are offered to CRIT inference instead.
-- Shortcoming: many CONFSAs name their CVE only inside a linked NVD URL, which the extractor does not read, so most advisories end up under a minted id rather than the CVE.
-- Shortcoming: the CVSS vector and the fixed Confluent Platform versions in the article are parsed but not stored as metrics or affected versions; the API shows no score and no fixed version for this source.
-- Shortcoming: an article with no `created_at` gets publication date 0.
+- Many CONFSAs name their CVE only inside a linked NVD URL, which the extractor does not read, so most advisories end up under a minted id rather than the CVE.
+- The CVSS vector and the fixed Confluent Platform versions in the article are parsed but not stored as metrics or affected versions; the API shows no score and no fixed version for this source.
+- An article with no `created_at` gets publication date 0.
 
 ## API endpoints
 
@@ -77,7 +77,7 @@ Recommended `0 5 * * THU` (UTC), the published schedule: with a handful of advis
 
 ## Hardware
 
-The published CPU and memory fit with room to spare. One or two listing pages per run, well under 1 MB. Writable `/tmp` only; nothing in `/data`. CRIT staging writes small JSON objects to your object store. Database growth: tens of records.
+The published CPU and memory fit with room to spare. One or two listing pages per run, well under 1 MB. Writable `/tmp` only. CRIT staging writes small JSON objects to your object store. Database growth: tens of records.
 
 ## Depends on and feeds
 

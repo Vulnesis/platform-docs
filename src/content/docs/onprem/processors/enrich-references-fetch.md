@@ -24,8 +24,8 @@ This processor walks the reference URLs that other processors already stored for
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 45 min expected; stopped after 180 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN`, `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -43,7 +43,7 @@ Each run takes 50 vulnerabilities: ones never processed first (newest `CVE-` ide
 
 ## Licence and passthrough
 
-Reference URLs and the labels on them are passed through, tagged with the source that supplied the reference. The classification (`type`, `referenceSource`) is Vulnesis-derived. Archived bodies keep their authors' terms: Exploit-DB's website terms prohibit reproducing its content without written permission, and GitHub code carries each repository's own licence (often none). GitHub calls use your own GitHub App (`GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY`) under GitHub's terms. If you redistribute API output, exclude archived exploit bodies unless you hold the rights.
+Reference URLs and the labels on them are passed through, tagged with the source that supplied the reference. The classification (`type`, `referenceSource`) is Vulnesis-derived. Archived bodies keep their authors' terms: Exploit-DB's website terms prohibit reproducing its content without written permission, and GitHub code carries each repository's own licence (often none). GitHub calls use your own GitHub App (`GITHUB_APP_ID`, `APP_PRIVATE_KEY`) under GitHub's terms. If you redistribute API output, exclude archived exploit bodies unless you hold the rights.
 
 ## Data mapping
 
@@ -65,8 +65,8 @@ Reference URLs and the labels on them are passed through, tagged with the source
 - GitHub repositories whose name contains exploit, poc or cve, plus nuclei-templates and PoC-in-GitHub, are treated as exploits. Only links to a single file or a gist are downloaded and archived.
 - Without a GitHub token, links are still labelled but commit, pull request and gist lookups and gist titles are skipped.
 - Bodies are archived only when an object store bucket is configured. A failed fetch is logged and retried on the next refresh pass.
-- Opinion: the repository-name rule is coarse. A repository called "cve-tracker" is labelled an exploit, and a real PoC in a neutrally named repository is missed unless the link points at a file.
-- Opinion: most exploit records created here carry nothing but a URL. Counting them as exploit evidence overstates maturity compared with archived PoC code.
+- The repository-name rule is coarse. A repository called "cve-tracker" is labelled an exploit, and a real PoC in a neutrally named repository is missed unless the link points at a file.
+- Most exploit records created here carry nothing but a URL. Counting them as exploit evidence overstates maturity compared with archived PoC code.
 
 ## API endpoints
 

@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 15 min expected; stopped after 60 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -62,7 +62,7 @@ Snowflake is not listed in the [licensing appendix](/vdb-api/sources/licensing/)
 - The CPE string is stored in the affected entry's package URL field, not as a CPE, and no ecosystem is set, so registry fix lookups do not match these records.
 - The published task passes `--emit-crit=true`: each bulletin also produces a cloud resource (CRIT) record under provider `snowflake`. Bulletins describe client drivers, so these attributions are coarse.
 - A failed bulletin fetch is not retried in the run; the run reports failure only when nothing was stored or failures exceed a set share of the bulletins tried. The listing's first page failing ends the run.
-- Opinion: the HTML is regex-scraped from a CMS layout; a Snowflake redesign will silently drop fields rather than fail. Only one version range per bulletin is captured.
+- The HTML is regex-scraped from a CMS layout; a Snowflake redesign will silently drop fields rather than fail. Only one version range per bulletin is captured.
 
 ## API endpoints
 
@@ -79,7 +79,7 @@ Recommended: `0 6 * * MON`, the published schedule. One or two bulletins a quart
 
 ## Hardware
 
-The published CPU and memory are ample. Each run downloads the listing pages and every bulletin page, about a megabyte. No writes to `/tmp` or `/data`. The source adds a few dozen records.
+The published CPU and memory are ample. Each run downloads the listing pages and every bulletin page, about a megabyte. No scratch disk is used. The source adds a few dozen records.
 
 ## Depends on and feeds
 

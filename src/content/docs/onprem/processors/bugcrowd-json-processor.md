@@ -24,8 +24,8 @@ This processor imports Bugcrowd's public CrowdStream activity feed. Every submis
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -64,8 +64,8 @@ Under Bugcrowd's Standard Disclosure Terms, researchers assign report rights to 
 - Each CVE id found on a report page gets a minimal placeholder record if it is not yet in your VDB.
 - Every upstream record is archived to the object store when a bucket is configured.
 - Bug bounty entries are matched to a CVE by text, so a lookup for `CVE-2024-1234` can also return entries that name `CVE-2024-12345`.
-- Opinion: CVE ids are taken from anywhere on the report page, so a report that cites a related CVE in its write-up is linked to it too.
-- Opinion: most records are undisclosed submissions with a programme name, a target and a priority; they show bug bounty activity, not vulnerability detail.
+- CVE ids are taken from anywhere on the report page, so a report that cites a related CVE in its write-up is linked to it too.
+- Most records are undisclosed submissions with a programme name, a target and a priority; they show bug bounty activity, not vulnerability detail.
 
 ## API endpoints
 

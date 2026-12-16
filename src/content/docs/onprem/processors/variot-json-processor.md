@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | `VARIOT_API_TOKEN` |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -65,8 +65,8 @@ VARIoT data is published under CC BY-NC-SA 4.0: attribution is required, commerc
 - A CVSS entry without a severity gets one computed from its base score.
 - Exploit entries are stored with their CVE links and affected products (vendor, model, version). The exploit body is not kept, only its hash, so there is no archived file to download.
 - Exploit links to CVEs not yet in your database are still written; run `exploit-cve-relink-processor` to repair links that failed.
-- Opinion: VARIoT's affected entries give a vendor, a model and a free-text version. The processor keeps only vendor and model on the vulnerability record, so `/affected` shows products with no version ranges.
-- Opinion: most content is copied from other national databases, so descriptions and scores often duplicate the NVD and JVN records already in the VDB.
+- VARIoT's affected entries give a vendor, a model and a free-text version. The processor keeps only vendor and model on the vulnerability record, so `/affected` shows products with no version ranges.
+- Most content is copied from other national databases, so descriptions and scores often duplicate the NVD and JVN records already in the VDB.
 
 ## API endpoints
 

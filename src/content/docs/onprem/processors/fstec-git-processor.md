@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 1 GiB (request and limit) |
 | Run time | about 45 min expected; stopped after 180 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -64,8 +64,8 @@ The BDU is a Russian government publication; the [licensing appendix](/vdb-api/s
 - Files whose content hash is unchanged are skipped. Each file is written in its own transaction with up to three attempts.
 - If the mirror's commit equals the one last processed, the run exits at once. The run stops at its soft deadline and still records the commit as processed, so a truncated run is not resumed until the mirror changes.
 - No AI enrichment runs for this source.
-- Shortcoming: `Версия ПО` (affected versions) and `Наличие эксплойта` (exploit availability) are not mapped, so BDU rows carry vendor and product with no version ranges and never match a package version in a scan.
-- Shortcoming: all text is Russian, and the mirror is the only path in, so the feed is only as fresh as CIRCL's copy.
+- `Версия ПО` (affected versions) and `Наличие эксплойта` (exploit availability) are not mapped, so BDU rows carry vendor and product with no version ranges and never match a package version in a scan.
+- All text is Russian, and the mirror is the only path in, so the feed is only as fresh as CIRCL's copy.
 
 ## API endpoints
 

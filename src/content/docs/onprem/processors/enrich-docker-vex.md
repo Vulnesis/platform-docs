@@ -24,8 +24,8 @@ This processor reads Docker's OpenVEX documents for its Hardened Images and reco
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 20 min expected; stopped after 80 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -57,8 +57,8 @@ The advisories repository is published under Apache 2.0; keep the licence notice
 - `justification` on `not_affected` statements is read but not stored, so the API shows that an image is unaffected but not why.
 - The repository head is recorded after a successful run. If it has not moved, the next run exits at once. Otherwise only files changed in the last three days are processed (all files on the first run).
 - Documents that hit a database lock are retried once after the rest of the run; a document that still fails makes the run exit non-zero.
-- Opinion: VEX statements name the image, not a version or digest, so the API's affected entry says "this image" without telling you which build the assessment covers.
-- Opinion: `fixed` and `not_affected` collapse to the same `unaffected` status, which loses the difference between "never vulnerable" and "patched in a newer build".
+- VEX statements name the image, not a version or digest, so the API's affected entry says "this image" without telling you which build the assessment covers.
+- `fixed` and `not_affected` collapse to the same `unaffected` status, which loses the difference between "never vulnerable" and "patched in a newer build".
 
 ## API endpoints
 

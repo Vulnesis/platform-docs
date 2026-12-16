@@ -4,10 +4,10 @@ nav: "Administrator tools"
 description: "The onprem-k3s commands to run after the stack is up, in order: secrets, seeding and scrubbing, organizations, keys, processors and AI models."
 order: 1
 sources: ["onprem-k3s/docs/administrator-tools.md", "onprem-k3s/docs/operator-manual.md", "onprem-k3s/README.md"]
-checked: ["onprem-k3s@a0d507d"]
+checked: ["onprem-k3s@a194b46"]
 updated: "16 Dec 2026"
 ---
-These are the onprem-k3s commands an administrator runs once the stack is up, in the order to run them. Each is a `just` recipe run from your workstation against the host. None of them calls a Vulnesis service.
+These are the onprem-k3s commands an administrator runs once the stack is up, in the order to run them. [Install](/onprem/install/overview/) puts them in the full path from an empty machine: seeding is [step 6](/onprem/install/6-seed/), organizations and keys are [step 7](/onprem/install/7-organisation/), and credentials, processors and checks are [step 8](/onprem/install/8-dns-and-checks/). Each is a `just` recipe run from your workstation against the host. None of them calls a Vulnesis service.
 
 The path assumes every organization is on the `enterprise` plan, that keys are generated on the command line or by the host, and that secrets live in Kubernetes Secrets and in Postgres on the host. There is no external secret manager or identity provider. If you run the images in your own platform with your own secret store, you do not need these recipes; you provision the same secrets and records your own way.
 
@@ -96,7 +96,8 @@ The settings that are yours to choose, applied with `just up processors` or `jus
 |---|---|---|
 | `PROCESSORS_DISABLED` | `onprem.processors.disabled` | task names not to schedule |
 | `PROCESSORS_SCHEDULES` | `onprem.processors.schedules` | your own five-field cron, in UTC, for named tasks, written `TASK=CRON` and separated by semicolons. An invalid cron stops the apply; an unknown task name only warns. |
-| `PROCESSORS_CPU`, `PROCESSORS_MEMORY` | `onprem.processors.cpu`, `onprem.processors.memory` | what all processor runs together may use |
+| `PROCESSORS_CPU`, `PROCESSORS_MEMORY` | `onprem.processors.cpu`, `onprem.processors.memory` | what all processor runs together may use: 4 CPU and 12 GiB by default; the largest task alone needs 7 GiB |
+| `PROCESSORS_WRITE_STATEMENT_TIMEOUT` | `onprem.processors.writeStatementTimeout` | a longer limit for one processor write statement, such as `20min`, for Postgres on slow storage. Empty keeps 180 seconds |
 | `AI_GATEWAY_URL` and the other AI settings | `onprem.processors.ai.*` | your own AI gateway; see [Bring your own AI](/onprem/components/ai/) |
 
 ## 8. Rotate, revoke and back up

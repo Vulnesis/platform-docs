@@ -24,8 +24,8 @@ This processor downloads community Suricata rule files from GitHub, keeps the ru
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 15 min expected; stopped after 60 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -40,7 +40,7 @@ Two GitHub repositories publish Suricata rules, whose syntax the Snort 2.x parse
 
 The URL list is built from the current year on each run, so a new year's file is picked up without an image update. Both repositories change occasionally, a few times a month at most. Volume is under a thousand vulnerability-bearing rules.
 
-Outbound host: `raw.githubusercontent.com` over HTTPS. About 37 small files per run, no credential, nothing cloned to `/data`.
+Outbound host: `raw.githubusercontent.com` over HTTPS. About 37 small files per run, no credential, nothing cloned to the scratch volume.
 
 ## Licence and passthrough
 
@@ -67,8 +67,8 @@ The rule text is served as published, tagged `community-suricata`. Neither repos
 - CVE references get an empty per-source vulnerability record tagged `community-suricata` so the link can be stored, and an exploit link. CNVD and GHSA ids are linked to the rule only, so a CNVD-only rule appears in the Snort rule routes but not in the exploit routes.
 - A rule id already stored is skipped on later runs, so upstream revisions and deletions are not reflected.
 - Unlike the Snort sibling, a run where every download fails finishes without an error and stores nothing. Watch the run logs for fetch failures.
-- Shortcoming: the daffainfo rules are mostly simple HTTP URI matches written per CVE, without `metadata`, so `confidence`, `signatureSeverity` and MITRE ids are usually empty and false positive rates are not stated.
-- Shortcoming: the CNVD series links to identifiers that often have no English description elsewhere in the database unless the CNVD processor runs.
+- The daffainfo rules are mostly simple HTTP URI matches written per CVE, without `metadata`, so `confidence`, `signatureSeverity` and MITRE ids are usually empty and false positive rates are not stated.
+- The CNVD series links to identifiers that often have no English description elsewhere in the database unless the CNVD processor runs.
 
 ## API endpoints
 
@@ -86,7 +86,7 @@ Recommended `0 10 * * 1`: weekly matches how often the repositories change. The 
 
 ## Hardware
 
-The published CPU and memory fit with room to spare. Writable `/tmp` is enough; `/data` is unused. Network per run is a few megabytes at most. The first run stores several hundred rules; later runs store only new ones.
+The published CPU and memory fit with room to spare. Writable `/tmp` is enough. Network per run is a few megabytes at most. The first run stores several hundred rules; later runs store only new ones.
 
 ## Depends on and feeds
 

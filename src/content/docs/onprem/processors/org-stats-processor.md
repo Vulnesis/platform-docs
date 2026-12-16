@@ -24,8 +24,8 @@ This processor fetches nothing. For each organisation with findings it counts op
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 40 min expected; stopped after 160 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -63,8 +63,8 @@ The counts are stored for dashboards and not returned by any vdb-api route.
 - An organisation is skipped until every one of its findings has a fresh fact from [dashboard facts](/onprem/processors/cve-dashboard-facts-processor/). Until then the run reports no work and names the organisation in its log.
 - Findings with no repository count in the organisation total but get no repository entry.
 - A lighter copy of each payload is also stored with the catalogue-dependent counts (fixable, unfixable, exploitable) zeroed.
-- Shortcoming: the coverage gate is all-or-nothing. A large estate whose facts cannot all be fresh at once (see the dashboard facts page) never gets statistics.
-- Shortcoming: the EOL match compares version prefixes by text, so packages whose version scheme differs from the release cycle name are missed.
+- The coverage gate is all-or-nothing. A large estate whose facts cannot all be fresh at once (see the dashboard facts page) never gets statistics.
+- The EOL match compares version prefixes by text, so packages whose version scheme differs from the release cycle name are missed.
 
 ## API endpoints
 

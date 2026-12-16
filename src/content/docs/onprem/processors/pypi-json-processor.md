@@ -24,8 +24,8 @@ This processor follows PyPI's changelog, records the latest release of every pro
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 25 min expected; stopped after 100 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN`, `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -61,7 +61,7 @@ PyPI metadata is published under the PyPI terms of use; package contents are lic
 - With a SystemOne endpoint configured, a decision model may drop a detection only when near-certain it is safe; without one (the on-prem default) every detection is kept.
 - Each record notes whether the project is also on conda-forge.
 - A run that hits its time budget keeps its position at the first project it did not reach and reports the run as truncated; the next run continues from there.
-- Opinion: `source` `pypi` is shared with the PyPA advisory database ingest. Filter on the `GCVE-110-PYPI-` prefix to see only this processor's records.
+- `source` `pypi` is shared with the PyPA advisory database ingest. Filter on the `GCVE-110-PYPI-` prefix to see only this processor's records.
 
 ## API endpoints
 

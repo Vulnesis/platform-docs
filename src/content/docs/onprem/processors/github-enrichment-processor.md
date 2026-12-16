@@ -24,8 +24,8 @@ This processor works through a queue of GitHub repositories your VDB knows about
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 14 min expected; stopped after 60 min |
 | Required credentials | `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
-| Optional credentials | `AI_GATEWAY_TOKEN`, `GITHUB_APP_ACCOUNT` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | `GITHUB_APP_ACCOUNT` |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -39,7 +39,7 @@ Each run takes the batch size set by `GITHUB_ENRICH_BATCH` (1 to 100; the publis
 
 ## Licence and passthrough
 
-Repository metadata comes from GitHub under GitHub's terms of service and API terms, authenticated as your GitHub App (`GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY`). OpenSSF Scorecard results are published under CDLA Permissive 2.0. Both are stored as fetched, tagged with their source; nothing here is Vulnesis-derived except the queue state. If you redistribute API output, the Scorecard attribution applies and GitHub's terms govern repository data.
+Repository metadata comes from GitHub under GitHub's terms of service and API terms, authenticated as your GitHub App (`GITHUB_APP_ID`, `APP_PRIVATE_KEY`). OpenSSF Scorecard results are published under CDLA Permissive 2.0. Both are stored as fetched, tagged with their source; nothing here is Vulnesis-derived except the queue state. If you redistribute API output, the Scorecard attribution applies and GitHub's terms govern repository data.
 
 ## Data mapping
 
@@ -60,8 +60,8 @@ Releases, issues, pull requests, workflow runs, check runs and deployments are s
 - Only a failed repository fetch fails that repository. Sub-resources such as releases or workflows are best effort.
 - The batch stops early when the GitHub App installation's remaining hourly quota falls under a floor (at least 500 calls, more where a Software Factory reserve is configured), so other GitHub-calling processors are not starved.
 - Endpoints that need admin or push rights (collaborators, webhooks, security alerts) are not fetched.
-- Opinion: only the newest page of issues, pull requests and workflow runs is kept, so activity history is a recent snapshot, not a full record.
-- Opinion: Scorecard has results only for repositories the OpenSSF project scans; many small repositories have none.
+- Only the newest page of issues, pull requests and workflow runs is kept, so activity history is a recent snapshot, not a full record.
+- Scorecard has results only for repositories the OpenSSF project scans; many small repositories have none.
 
 ## API endpoints
 

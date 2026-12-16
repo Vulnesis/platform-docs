@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -59,9 +59,9 @@ Gentoo publishes no explicit redistribution licence for Bugzilla bug content; ch
 - The year in the identifier is the current year at run time, not the bug's creation year. A bug created on 31 December and read on 1 January gets the next year's id, and a later backfill would store it again under its real year.
 - The version in the title is kept only in the stored raw record; no affected version range is written. Status and resolution do not change the record state, which is always `PUBLISHED`.
 - Nothing is sent to AI.
-- Shortcoming: this is a bug tracker, not Gentoo's GLSA advisories. There are no fixed versions, and the version in the title is free text.
-- Shortcoming: CVE ids appear in titles only sometimes, so many records cannot be joined to a CVE.
-- Shortcoming: the feed covers bugs created in the last day only. Later edits to an older bug are not seen.
+- This is a bug tracker, not Gentoo's GLSA advisories. There are no fixed versions, and the version in the title is free text.
+- CVE ids appear in titles only sometimes, so many records cannot be joined to a CVE.
+- The feed covers bugs created in the last day only. Later edits to an older bug are not seen.
 
 ## API endpoints
 
@@ -85,7 +85,7 @@ The published CPU and memory fit with room to spare. A scheduled run downloads a
 
 ## Depends on and feeds
 
-No prerequisites. CVE aliases join these records to CVE data from [NVD](/onprem/processors/nist-nvd-recent-json-processor/). [gcve-github-publisher](/onprem/processors/gcve-github-publisher/) and [gcve-review-sweeper](/onprem/processors/gcve-review-sweeper/) act on the GCVE issuances it writes.
+No prerequisites. CVE aliases join these records to CVE data from [NVD](/onprem/processors/nist-nvd-recent-json-processor/).
 
 ## Use cases
 

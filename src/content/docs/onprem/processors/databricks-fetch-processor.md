@@ -24,8 +24,8 @@ Imports Databricks' first-party security bulletins for proprietary components su
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 20 min expected; stopped after 80 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -33,7 +33,7 @@ Current at vdb-manager `de8b4e39a968`. The values change with each release: read
 
 ## Source
 
-Databricks publishes security bulletins as Knowledge Base articles, with no feed or API. The processor reads `kb.databricks.com/sitemap.xml`, keeps URLs whose path matches `security-bulletin-...-cve-YYYY-NNNN`, and scrapes each article's HTML: the header prelude (`Bulletin ID: DB-YYYY-NN`, publication date), the Problem, Cause and Solution sections, and the table holding CVE, affected versions, fixed versions and CVSS. Volume is very low: one or two bulletins a year, one live bulletin at the time of writing.
+Databricks publishes security bulletins as Knowledge Base articles, with no feed or API. The processor reads `kb.databricks.com/sitemap.xml`, keeps URLs whose path matches `security-bulletin-...-cve-YYYY-NNNN`, and scrapes each article's HTML: the header prelude (`Bulletin ID: DB-YYYY-NN`, publication date), the Problem, Cause and Solution sections, and the table holding CVE, affected versions, fixed versions and CVSS. Volume is very low: one or two bulletins a year.
 
 Outbound host: `kb.databricks.com`. Nothing is cloned. Open-source Databricks projects (MLflow, Delta and others) come through GitHub advisories instead.
 
@@ -60,8 +60,8 @@ Knowledge Base articles are Databricks content under Databricks' website terms; 
 - A multi-CVE bulletin produces one record per CVE. The CVEs are not linked to each other as aliases (co-listed CVEs are treated as a bundle).
 - A bulletin URL already stored is skipped. The processor does not re-read an article after its first import, so a later edit by Databricks is not picked up.
 - A page that parses but yields no CVE is set aside as a parse error.
-- Shortcoming: affected and fixed versions are free text copied from the table, not structured ranges, so they display but do not drive version matching.
-- Shortcoming: the Databricks bulletin id is not linked to anything, because no source publishes records under it.
+- Affected and fixed versions are free text copied from the table, not structured ranges, so they display but do not drive version matching.
+- The Databricks bulletin id is not linked to anything, because no source publishes records under it.
 
 ## API endpoints
 
@@ -77,7 +77,7 @@ Recommended `0 6 * * SAT` (UTC), the published schedule. With one or two bulleti
 
 ## Hardware
 
-The published CPU and memory fit easily. Network per run is the sitemap (around 1,000 URLs) plus any new article. Writable `/tmp` only; nothing in `/data`. Database growth: a handful of records.
+The published CPU and memory fit easily. Network per run is the sitemap (around 1,000 URLs) plus any new article. Writable `/tmp` only. Database growth: a handful of records.
 
 ## Depends on and feeds
 

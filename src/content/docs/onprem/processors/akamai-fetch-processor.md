@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 15 min expected; stopped after 60 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -62,8 +62,8 @@ No redistribution licence is stated for Akamai's blog, and the source is not lis
 - A CVSS metric is written only when a vector appears in the page; most posts state only a severity word.
 - Every extra CVE mentioned in the body is offered as an alias, but CVE-to-CVE aliases from one page are suppressed; the `akamai-<slug>` alias is kept and appears as its own placeholder id.
 - When the LLM gateway is configured ([Bring your own AI](/onprem/components/ai/)), stored records are passed to AI enrichment (CWE, ATT&CK and affected versions; see the AI notes for the platform). Without it the step is skipped.
-- Opinion: discovery is bounded. The built-in list holds two pages and newly found pages are not remembered between runs, so an advisory not linked from those pages is never collected. Expect partial coverage of Akamai's advisories.
-- Opinion: if Akamai changes its bot rules, every fetch fails with 403 and the run records nothing new.
+- Discovery is bounded. The built-in list holds two pages and newly found pages are not remembered between runs, so an advisory not linked from those pages is never collected. Expect partial coverage of Akamai's advisories.
+- If Akamai changes its bot rules, every fetch fails with 403 and the run records nothing new.
 
 ## API endpoints
 

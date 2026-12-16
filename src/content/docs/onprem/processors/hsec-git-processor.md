@@ -24,8 +24,8 @@ This processor imports the Haskell Security Response Team's `HSEC-*` advisories,
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 45 min expected; stopped after 180 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -63,8 +63,8 @@ The Vulnesis licensing appendix lists the Haskell advisory database under Creati
 - Records keyed on an `HSEC-` id get a GCVE identifier.
 - No AI enrichment runs in this processor.
 - A run that stops at its time limit keeps its position at the first file it did not reach and reports the run as truncated; the next run continues from there.
-- Shortcoming: the TOML has no publication date, so it is taken from the file's first git commit. The clone is depth 1, so every file reports the latest commit's date. Where another source holds the same CVE the earlier date wins; HSEC-only records carry the date of the first import's latest commit, not the advisory's real date.
-- Shortcoming: version ranges are per package, not per declaration, so affected functions are bounded only by the package range.
+- The TOML has no publication date, so it is taken from the file's first git commit. The clone is depth 1, so every file reports the latest commit's date. Where another source holds the same CVE the earlier date wins; HSEC-only records carry the date of the first import's latest commit, not the advisory's real date.
+- Version ranges are per package, not per declaration, so affected functions are bounded only by the package range.
 
 ## API endpoints
 

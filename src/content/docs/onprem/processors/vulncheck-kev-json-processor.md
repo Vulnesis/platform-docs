@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 1 GiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | `VULNCHECK_TOKEN` |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -62,8 +62,8 @@ VulnCheck KEV is covered by VulnCheck's own terms, which your account accepts. V
 - A record is keyed by vendor, product and vulnerability name, not by CVE. One record can name several CVEs or none.
 - A CVE is linked only if some other processor has already stored that CVE. Links that were missed are added on a later run that writes, which happens only after the index changes.
 - Upstream `dueDate`, `cisa_date_added` and `updated_at` are not stored, so VulnCheck rows have no due date.
-- Shortcoming: VulnCheck adds many records that CISA has not confirmed, and some cite only a single public report. Weight `reportedExploitations` by its sources.
-- Shortcoming: `/v2/triage` reads only the CISA, ENISA and Vulnetix catalogues. `kevSource=vulncheck` matches nothing there, and `inKev` ignores VulnCheck.
+- VulnCheck adds many records that CISA has not confirmed, and some cite only a single public report. Weight `reportedExploitations` by its sources.
+- `/v2/triage` reads only the CISA, ENISA and Vulnetix catalogues. `kevSource=vulncheck` matches nothing there, and `inKev` ignores VulnCheck.
 
 ## API endpoints
 

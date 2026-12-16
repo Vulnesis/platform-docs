@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | `OSM_API_TOKEN` |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -61,8 +61,8 @@ The API needs an account and token, and its use is governed by OpenSourceMalware
 - Packages published by Vulnesis itself, and package versions cleared as false positives, are skipped before an id is minted.
 - A run within an hour of the last successful run exits without fetching.
 - After ingest, up to 150 unattributed threats per run go through threat-actor attribution. A compromised maintainer is recorded as the victim; a repository the package merely claims to be is kept as the impersonation trap, never as the actor.
-- Opinion: each run sees only the latest 100 reports per category, with no paging. A burst of more than 100 reports in one category between runs is partly missed, so run frequency decides completeness.
-- Opinion: severity has three effective levels, so the derived CVSS score says little beyond "malicious". `version_info` is free text and often names one version or none.
+- Each run sees only the latest 100 reports per category, with no paging. A burst of more than 100 reports in one category between runs is partly missed, so run frequency decides completeness.
+- Severity has three effective levels, so the derived CVSS score says little beyond "malicious". `version_info` is free text and often names one version or none.
 
 ## API endpoints
 

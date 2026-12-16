@@ -24,8 +24,8 @@ Imports Google Cloud's security bulletins, including the GKE and Compute Engine 
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -58,9 +58,9 @@ Google Cloud documentation is generally published under the Creative Commons Att
 - A bulletin seen in the unified feed is not processed again from the product feeds.
 - Every distinct `CVE-` and `GHSA-` id in the body becomes an alias, so one bulletin can link to dozens of CVEs.
 - CRIT records are not produced on the published command. Adding `--emit-crit=true` to the processor's arguments stages CRIT records per CVE and matched Google Cloud service (GKE bulletins resolve best). Products without a CRIT dictionary entry (App Engine, GDC, GKE on other clouds) are logged and skipped.
-- Shortcoming: the severity is a single word for the whole bulletin, kept in the title only. No CVSS score is stored, and no per-CVE severity exists upstream.
+- The severity is a single word for the whole bulletin, kept in the title only. No CVSS score is stored, and no per-CVE severity exists upstream.
 - The description is the bulletin body as Google publishes it in the feed, HTML markup included; strip tags before showing it as plain text.
-- Shortcoming: fixed versions (GKE node versions, Container-Optimized OS images) are prose in the body, not structured, so they do not appear in affected or fix routes.
+- Fixed versions (GKE node versions, Container-Optimized OS images) are prose in the body, not structured, so they do not appear in affected or fix routes.
 
 ## API endpoints
 
@@ -77,7 +77,7 @@ Recommended `30 12 * * *` (UTC), the published schedule. Bulletins arrive severa
 
 ## Hardware
 
-The published CPU and memory fit with room to spare. Network per run is about 350 KB. Writable `/tmp` only; nothing in `/data`. The first run imports the full history the feeds carry (hundreds of bulletins); database growth afterwards is tens of records a month plus alias and reference rows.
+The published CPU and memory fit with room to spare. Network per run is about 350 KB. Writable `/tmp` only. The first run imports the full history the feeds carry (hundreds of bulletins); database growth afterwards is tens of records a month plus alias and reference rows.
 
 ## Depends on and feeds
 

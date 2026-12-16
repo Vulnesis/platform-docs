@@ -24,8 +24,8 @@ This processor searches public GitHub code for Nmap Scripting Engine (`.nse`) fi
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 50 min expected; stopped after 200 min |
 | Required credentials | `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
-| Optional credentials | `AI_GATEWAY_TOKEN`, `GITHUB_APP_ACCOUNT` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | `GITHUB_APP_ACCOUNT` |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -60,8 +60,8 @@ Each script keeps the licence of the repository it came from, which is often non
 - Every record gets `type` `exploit`, `poc.platform` `network` and `poc.category` `exploit`.
 - A CVE id not yet in your VDB gets a minimal reserved record so the link is kept; the [MITRE CVE processor](/onprem/processors/mitre-cve-json-processor/) fills it in when the CVE is published.
 - GitHub rate limits pause the run until the limit resets rather than failing it.
-- Opinion: copies of one script in several repositories become separate exploit records, so a CVE can show many near-identical NSE entries.
-- Opinion: a script that merely mentions a CVE in a comment is linked the same way as one that exploits it. The text match cannot tell a check from an exploit.
+- Copies of one script in several repositories become separate exploit records, so a CVE can show many near-identical NSE entries.
+- A script that merely mentions a CVE in a comment is linked the same way as one that exploits it. The text match cannot tell a check from an exploit.
 
 ## API endpoints
 

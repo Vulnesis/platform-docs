@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 45 min expected; stopped after 180 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -61,8 +61,8 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists the Open Cloud Vulne
 - Files whose content hash is unchanged are skipped; an unchanged repository commit ends the run at once. The commit is recorded as processed only when the run had no errors.
 - The task runs with `--emit-crit=true`. Advisories that name a provider, service and resource type are staged as CRIT candidates in the object store; this processor does not publish them itself. Others are offered to [crit-inference-processor](/onprem/processors/crit-inference-processor/).
 - No AI enrichment runs in this processor. A Vulnesis CVSS v4 score is derived from the description text.
-- Shortcoming: the advisory's own `severity` and `piercingIndexVector` are kept only in the stored raw record, not in `metrics`, so severity in the API comes from the derived score.
-- Shortcoming: `affectedServices` are free text and versionless; matching is by provider and service, not version. Many entries are `Stub` or `Draft` (`entryStatus`), which is not filtered.
+- The advisory's own `severity` and `piercingIndexVector` are kept only in the stored raw record, not in `metrics`, so severity in the API comes from the derived score.
+- `affectedServices` are free text and versionless; matching is by provider and service, not version. Many entries are `Stub` or `Draft` (`entryStatus`), which is not filtered.
 
 ## API endpoints
 

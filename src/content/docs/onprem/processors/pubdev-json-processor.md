@@ -24,8 +24,8 @@ This processor walks pub.dev's package listing newest first, records the latest 
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 25 min expected; stopped after 100 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN`, `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -60,7 +60,7 @@ pub.dev content is published under the pub.dev terms of service; package code is
 - Versions your reviewers cleared as false positives are never flagged again. Declared publishers and emails are never recorded as threat actors; an attribution pass links actors only on a substantive basis.
 - With a SystemOne endpoint configured, a decision model may drop a detection only when near-certain it is safe; without one (the on-prem default) every detection is kept.
 - A run that stops at its time budget keeps its position at the first release it did not reach and reports the run as truncated; the next run continues from there.
-- Opinion: the listing exposes no change serial, only publish times, so a release published with a backdated time would never be seen.
+- The listing exposes no change serial, only publish times, so a release published with a backdated time would never be seen.
 
 ## API endpoints
 

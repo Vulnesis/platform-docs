@@ -24,8 +24,8 @@ This processor loads the whole endoflife.date catalogue in one request: every pr
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -35,7 +35,7 @@ Current at vdb-manager `de8b4e39a968`. The values change with each release: read
 
 [endoflife.date](https://endoflife.date/) is a community project that documents support lifecycles for languages, frameworks, databases, operating systems and appliances (several hundred products). Its v1 API serves the full catalogue as a single JSON document at [`/api/v1/products/full`](https://endoflife.date/api/v1/products/full). Contributors update it continuously as vendors announce releases and dates; individual products change a few times a year.
 
-Outbound host: `endoflife.date` (HTTPS), one request per run, a few megabytes. Nothing is cloned or written to `/data`.
+Outbound host: `endoflife.date` (HTTPS), one request per run, a few megabytes. Nothing is cloned or written to the scratch volume.
 
 ## Licence and passthrough
 
@@ -58,8 +58,8 @@ The endoflife.date project publishes its content under the MIT licence; check th
 - Each product is written on its own; a product that fails to store is quarantined to the object store and the rest continue. The run then exits non-zero.
 - A product's releases and identifiers are replaced as a set on every run, so a release or identifier removed upstream disappears from the VDB.
 - The `is*` flags are stored as endoflife.date computed them on the day of the run; the API does not recompute them from the dates. A release that passes its `eolFrom` date reads as supported until the next successful run.
-- Opinion: matching depends on upstream identifiers. Many products carry only a generic purl (for example `pkg:generic/...`) or none, so an SBOM component that does not match an identifier gets no EOL answer even when the product is listed.
-- Opinion: release names are cycles such as `3.12` or `22`, not full versions; mapping a component version to a cycle is left to the consumer.
+- Matching depends on upstream identifiers. Many products carry only a generic purl (for example `pkg:generic/...`) or none, so an SBOM component that does not match an identifier gets no EOL answer even when the product is listed.
+- Release names are cycles such as `3.12` or `22`, not full versions; mapping a component version to a cycle is left to the consumer.
 
 ## API endpoints
 

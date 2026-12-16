@@ -3,10 +3,12 @@ title: "Processors"
 description: "How processor images run: processors.json, the runtime contract, credentials and suspension, deadlines, choosing a subset and its dependencies."
 order: 4
 sources: ["processors.json@de8b4e39", "onprem-k3s/scripts/processors", "onprem-k3s/deploy/processors/common.yaml", "onprem-k3s/secrets.tsv", "vdb-manager/scripts/processors-manifest/exclude.tsv"]
-checked: ["onprem-k3s@b85ba2a7", "vdb-manager@de8b4e39"]
+checked: ["onprem-k3s@a194b46", "vdb-manager@de8b4e39"]
 updated: "16 Dec 2026"
 ---
 A processor is a short-lived job that fetches one source, maps it into the database and exits. Each has its own image and runs on a schedule. They are independent: run all of them, or only those your use needs.
+
+Scheduled in [install step 5](/onprem/install/5-provision/), with credentials and status in [step 8](/onprem/install/8-dns-and-checks/); first loads are in [Backfill](/onprem/install/backfill/). Settings: [Customisation](/onprem/administer/customisation/#processors). Outbound hosts: [Runtime traffic](/onprem/networking/runtime-traffic/#outbound).
 
 ## processors.json
 
@@ -20,7 +22,7 @@ It is published only once every image it names can be pulled. It is the authorit
 | Field | Meaning |
 |---|---|
 | `name` | the task, and the page name under [Processors](/onprem/reference/processor-catalogue/) |
-| `enabled` | false for tasks that cannot run outside the Vulnesis SaaS; never run them |
+| `enabled` | run only the tasks marked true |
 | `image` | `go-processors:<task>-<commit>`, relative to your registry |
 | `schedule` | cron, UTC |
 | `command` | the container command; when it begins with a flag, it is arguments to the image's entrypoint |
@@ -41,6 +43,7 @@ It is published only once every image it names can be pulled. It is the authorit
 | Object store | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION`, checksum settings (see [Object store](/onprem/components/object-store/)) |
 | Deadlines | `EXPECTED_DURATION_MINUTES` = `expectedMinutes`: the processor stops taking new work near it and exits cleanly. Kill it if it runs past 4 times that, with a floor of 60 minutes |
 | Memory | `GOMEMLIMIT` at 80% of `memoryMiB` keeps the runtime under its limit |
+| Write timeout | `WRITE_STATEMENT_TIMEOUT`: the limit for one write statement, 180 seconds unless set; a number with `ms`, `s`, `min` or `h` |
 | Overlap | never run two of the same task at once; skip a start while one is running |
 | Retries | none; the next scheduled run resumes |
 | Network | outbound HTTPS to the source (each page lists its hosts) and to your AI endpoints if set |
@@ -59,7 +62,7 @@ Most processors need no credential. Some sources require a key or account of you
 | `CROWDSEC_APIKEY` | CrowdSec CTI |
 | `VARIOT_API_TOKEN` | VARIoT |
 | `OSM_API_TOKEN` | OpenSourceMalware |
-| `GITHUB_APP_ID`, `APP_PRIVATE_KEY` | a GitHub App of yours, for processors that read GitHub at volume. Optional for most tasks, which skip GitHub enrichment without it; required by github-enrichment-processor, github-poc-processor, github-yara-fetch-processor and enrich-nse-fetch. `GITHUB_APP_ACCOUNT` names the account the App is installed on, and is not needed when the App has one installation |
+| `GITHUB_APP_ID`, `APP_PRIVATE_KEY` | a GitHub App of yours (the task receives the key as `GITHUB_APP_PRIVATE_KEY`), for processors that read GitHub at volume. Optional for most tasks, which skip GitHub enrichment without it; required by github-enrichment-processor, github-poc-processor, github-yara-fetch-processor and enrich-nse-fetch. `GITHUB_APP_ACCOUNT` names the account the App is installed on, and is not needed when the App has one installation |
 | AI keys | optional, see [AI](/onprem/components/ai/) |
 
 The catalogue shows which tasks require which. A task whose required credential is missing cannot do its work: onprem-k3s applies it suspended and `just proc status` names the missing keys; add them to the secrets file, `just secrets-sync`, then `just proc apply`. The current key list is the fork's `secrets.tsv`.
@@ -79,6 +82,6 @@ Disable tasks you do not need (`PROCESSORS_DISABLED` in onprem-k3s, or simply do
 
 Each processor page has a "Depends on and feeds" section. The [catalogue](/onprem/reference/processor-catalogue/) lists all of them by group.
 
-## Not available self-hosted
+## Disabled tasks
 
-These are in `processors.json` with `enabled: false`: the AI proof-of-concept sandbox and its runner, and the OCI registry crawler (they start other tasks through the SaaS's own scheduler); registry SBOM publishing and tenant repository scanning (they act for Vulnesis itself, with Vulnesis keys); and GCVE publishing.
+`just proc apply` leaves out every task with `enabled: false` in `processors.json`. Do not schedule them yourself.

@@ -24,8 +24,8 @@ rawEndpoint: "`/v2/exploits/{exploitUuid}/archive`"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -63,8 +63,8 @@ CXSecurity states no redistribution licence for its feeds or pages; the Vulnesis
 - A CVSS metric is stored only when a real vector is found in the headers; its version comes from the vector prefix.
 - Already-stored WLB ids are skipped. Exploits link only to CVEs already in your database.
 - When the site answers with its reCAPTCHA challenge instead of the page, the item is not stored and is retried; entries stored earlier with the challenge page instead of the exploit are re-fetched on each run until repaired.
-- Opinion: affected product data is weak. The vendor is the raw homepage URL and the product is a trimmed title, so do not match on them.
-- Opinion: CVE ids are pattern-matched from the whole body, so an exploit that mentions an unrelated CVE is linked to it too.
+- Affected product data is weak. The vendor is the raw homepage URL and the product is a trimmed title, so do not match on them.
+- CVE ids are pattern-matched from the whole body, so an exploit that mentions an unrelated CVE is linked to it too.
 
 ## API endpoints
 

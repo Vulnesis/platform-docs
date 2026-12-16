@@ -24,8 +24,8 @@ This processor asks Coalition's Exploit Scoring System about each CVE in your VD
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 15 min expected; stopped after 60 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -35,7 +35,7 @@ Current at vdb-manager `de8b4e39a968`. The values change with each release: read
 
 Coalition, Inc. (a cyber insurer) runs the [Exploit Scoring System](https://ess.coalitioninc.com/), which scores the probability that a CVE is used in attacks and publishes per-CVE data: description, CVSS, an EPSS figure, Exploit-DB and Metasploit exploit counts, GitHub repository counts, social media mentions, and visibility flags (CISA KEV, Coalition honeypots, Exploit-DB, Metasploit). The processor reads its JSON API one CVE per request. Coalition's update cadence is not documented upstream.
 
-Outbound host: `ess-api.coalitioninc.com` (HTTPS), up to 50 requests per run, no key. Nothing is written to `/data`.
+Outbound host: `ess-api.coalitioninc.com` (HTTPS), up to 50 requests per run, no key. Nothing is written to the scratch volume.
 
 ## Licence and passthrough
 
@@ -61,8 +61,8 @@ Coalition publishes ESS free to view; it does not state an open data licence. Ch
 - Coalition's own `epss`, repository counts and mention counts are not stored.
 - One score per CVE per day: a second fetch on the same day overwrites it.
 - Each run stops at its time budget and exits when another run began less than 8 minutes earlier.
-- Opinion: at 50 CVEs per run the first pass over a full CVE corpus (about 300,000 ids) takes months, and each CVE is then refreshed only once per cycle, so `x_cess.date` can be months old. Treat CESS as a slow-moving second opinion beside EPSS, not a daily signal.
-- Opinion: the appended "[Coalition visibility: ...]" text mixes data into the description, so search on description text will match those tags.
+- At 50 CVEs per run the first pass over a full CVE corpus (about 300,000 ids) takes months, and each CVE is then refreshed only once per cycle, so `x_cess.date` can be months old. Treat CESS as a slow-moving second opinion beside EPSS, not a daily signal.
+- The appended "[Coalition visibility: ...]" text mixes data into the description, so search on description text will match those tags.
 
 ## API endpoints
 

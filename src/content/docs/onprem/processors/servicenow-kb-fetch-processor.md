@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -59,7 +59,7 @@ ServiceNow is not listed in the [licensing appendix](/vdb-api/sources/licensing/
 - Links in the body are kept as references after removing analytics and asset hosts; cve.org, NVD and GHSA links are typed as advisories, release and patch links as patches.
 - Release-family fix tables and the CVSS score are parsed but not stored as affected versions or metrics.
 - Cloud resource (CRIT) records are produced only with `--emit-crit=true`. The published task does not pass it, so a default install writes none.
-- Opinion: ServiceNow states fixes as release family plus patch name, which is not a version range; the API shows these advisories without affected products or fixed versions, so use the description text. The index page is the only discovery path: an advisory ServiceNow does not link there is never found.
+- ServiceNow states fixes as release family plus patch name, which is not a version range; the API shows these advisories without affected products or fixed versions, so use the description text. The index page is the only discovery path: an advisory ServiceNow does not link there is never found.
 
 ## API endpoints
 
@@ -75,7 +75,7 @@ Recommended: `0 6 * * FRI`, the published schedule. ServiceNow publishes about o
 
 ## Hardware
 
-The published CPU and memory are ample. Network per run is a few dozen HTML pages, under a few megabytes. No writes to `/tmp` or `/data`. The source holds a few dozen records. First and later runs both take under a minute.
+The published CPU and memory are ample. Network per run is a few dozen HTML pages, under a few megabytes. No scratch disk is used. The source holds a few dozen records. First and later runs both take under a minute.
 
 ## Depends on and feeds
 

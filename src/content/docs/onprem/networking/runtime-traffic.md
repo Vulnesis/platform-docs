@@ -1,0 +1,60 @@
+---
+title: "Runtime traffic"
+nav: "Runtime traffic"
+description: "What reaches the install and what it reaches while it runs: API and Postgres access ranges, TLS, and the outbound hosts for an egress allow-list."
+order: 3
+sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/nix/modules/host.nix", "onprem-k3s/versions.env"]
+checked: ["onprem-k3s@a194b46"]
+updated: "17 Dec 2026"
+---
+At runtime, clients connect inbound to the API and optionally to Postgres, and the host connects outbound to fetch images and data.
+
+## Inbound
+
+| Service | Port | Who may connect | Setting |
+|---|---|---|---|
+| VDB API | 443, and 80 for validation and redirect | `any`, or the ranges you list | `onprem.api.httpAllow` / `HTTP_ALLOW` |
+| Postgres primary and read-only pool | 5432 | nobody, until you list ranges | `onprem.db.allow` / `DB_ALLOW` |
+
+- Ranges are CIDRs of either address family. With IPv6 on, include an IPv6 range unless the value is `any`.
+- `acme` certificates need `httpAllow` set to `any`, because the certificate authority validates over port 80 from the internet.
+- TLS ends at the gateway on the host, which routes by the name the client asks for. Postgres clients need a client library that sends the server name, which PostgreSQL 14 and later do.
+- The ranges are enforced at the gateway's load balancer.
+
+Give Postgres access only to the networks that need SQL, such as an analytics host. API clients need 443 alone.
+
+## Outbound
+
+The host and its pods connect outbound over HTTPS, and use your network's DNS and time servers.
+
+| Destination | When | Why |
+|---|---|---|
+| `packages.vulnes.is`, or your own registry | install, upgrade, and whenever an image is pulled again after the weekly clean-up | the VDB API and processor images |
+| The manifest URL (`vulnes.is` by default) | install, upgrade, and every 6 hours on NixOS | `processors.json` |
+| `docker.io`, `ghcr.io`, `github.com`, `k3s.io` and the other public sources of the platform components | install, upgrade and `just verify` | k3s, CloudNativePG and Postgres, Garage, cert-manager, Headlamp, and the small images the checks run |
+| `cache.nixos.org` and `github.com` | each build of a NixOS host | system packages |
+| `acme-v02.api.letsencrypt.org` | certificate issue and renewal, with `acme` | certificates |
+| `checkip.amazonaws.com` | `just dns`, when `onprem.publicIPv4` is unset | detecting your public address |
+| Each enabled processor's source hosts | on each processor's schedule | the data |
+| Your AI endpoints | when configured | [AI](/onprem/components/ai/) |
+| The seeding source, Postgres over TLS | during [seeding](/onprem/install/6-seed/) only | the database copy |
+
+Once installed, the image and manifest pulls are the only connections to Vulnesis. The API and processors send no telemetry.
+
+### Building an egress allow-list
+
+1. Start with the rows above that apply to your install.
+2. Add the outbound hosts from the page of each processor you enable. Each page lists them under **Source**.
+3. Disable the processors whose sources you do not allow, with `onprem.processors.disabled` / `PROCESSORS_DISABLED`, so they do not fail on every run.
+
+Allow by host name where your firewall can. Many sources are served from content networks whose addresses change.
+
+### Mirrored and offline installs
+
+Point `onprem.images.registry` / `REGISTRY` at your mirror and `onprem.images.processorsManifestUrl` / `PROCESSORS_MANIFEST_URL` at your own copy of the manifest. The host then makes no connection to Vulnesis. Processors still need their sources: an install with no route to a source keeps the data it had from seeding.
+
+## Related
+
+- [Networking overview](/onprem/networking/overview/): the full port table.
+- [VDB API](/onprem/components/vdb-api/) and [PostgreSQL](/onprem/components/postgresql/): the services behind these ports.
+- [Processor catalogue](/onprem/reference/processor-catalogue/): every processor and its source.

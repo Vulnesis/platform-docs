@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -62,7 +62,7 @@ The [licensing appendix](/vdb-api/sources/licensing/) records Carnegie Mellon's 
 - Only CVSS v2 base vectors are kept; CVSS v3 vectors in the same field are dropped. CERT/CC's own CAM and VRDA assessments and the temporal and environmental CVSS values are stored, but the API does not return them.
 - No CWE and no affected products are recorded, and no Vulnesis-derived score is added.
 - CVE aliases link to CVE records only if those exist when the note is stored. Each note also gets a GCVE issuance.
-- Opinion: notes are long, well-written English prose and useful context, but the structured fields are sparse, and the month-only fetch makes coverage depend on the install date.
+- Notes are long, well-written English prose and useful context, but the structured fields are sparse, and the month-only fetch makes coverage depend on the install date.
 
 ## API endpoints
 
@@ -89,7 +89,6 @@ The published CPU and memory are generous: a run makes one request and stores a 
 ## Depends on and feeds
 
 - Run [MITRE CVE](/onprem/processors/mitre-cve-json-processor/) and [NVD](/onprem/processors/nist-nvd-recent-json-processor/) first, so the alias links to CVE records form.
-- Its GCVE issuances enter the queue filled by [gcve-review-sweeper](/onprem/processors/gcve-review-sweeper/).
 
 ## Use cases
 

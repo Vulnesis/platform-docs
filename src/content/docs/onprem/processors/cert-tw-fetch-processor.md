@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -63,7 +63,7 @@ The site states no licence for the notes; the Vulnesis licensing appendix lists 
 - A score without a vector is labelled CVSS v2.0.
 - No affected product rows are written; "Affected Products" is free text appended to the description, in Chinese for both languages.
 - No AI calls are made.
-- Opinion: HTML scraping breaks silently when TWCERT changes its page layout; a run that stores nothing for weeks is the symptom.
+- HTML scraping breaks silently when TWCERT changes its page layout; a run that stores nothing for weeks is the symptom.
 
 ## API endpoints
 

@@ -24,8 +24,8 @@ This processor imports the Drupal Security Team's advisories for Drupal core and
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 45 min expected; stopped after 180 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -62,8 +62,8 @@ The advisory text is the Drupal Security Team's; the Vulnesis licensing appendix
 - Records that look like malicious-package advisories are skipped.
 - With AI configured, each stored record goes through CWE and ATT&CK inference, affected-function extraction and tree-sitter query generation after its batch commits; with AI off, those fields stay empty.
 - Ranges and packages are added or updated, never deleted: a package or range that upstream later removes stays in your VDB.
-- Shortcoming: upstream carries no CVSS vectors, so the only score on Drupal-only advisories is the Vulnesis-derived v4.0 vector.
-- Shortcoming: CVEs are often assigned weeks after the advisory. Until then the record lives under its Drupal id, and when a CVE alias is added a new record keyed on the CVE appears; the Drupal-keyed record is not removed.
+- Upstream carries no CVSS vectors, so the only score on Drupal-only advisories is the Vulnesis-derived v4.0 vector.
+- CVEs are often assigned weeks after the advisory. Until then the record lives under its Drupal id, and when a CVE alias is added a new record keyed on the CVE appears; the Drupal-keyed record is not removed.
 
 ## API endpoints
 

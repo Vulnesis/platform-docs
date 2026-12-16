@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -62,8 +62,8 @@ SUSE marks its CSAF documents TLP:WHITE with a SUSE copyright notice and publish
 - An advisory whose URL answers 403, 404 or 410 is stored as a placeholder with state `DEFERRED`.
 - The processor uses `changes.csv` to fetch only advisories that are new or changed since its last fetch, so in-place revisions are picked up. If `changes.csv` is unavailable it falls back to skipping every advisory already stored, and revisions are missed for that run.
 - The index hash is recorded only after a complete pass, so a run cut short by its time limit leaves the remaining advisories due for the next run.
-- Shortcoming: affected products carry no version fields. The fixed package build is embedded in the product name (package, version and SUSE product), and `product_status.fixed` is not read.
-- Shortcoming: several advisories often list the same CVE (one per product line), but there is one `suse` record per CVE, so the most recently stored advisory's products and references are the ones you see.
+- Affected products carry no version fields. The fixed package build is embedded in the product name (package, version and SUSE product), and `product_status.fixed` is not read.
+- Several advisories often list the same CVE (one per product line), but there is one `suse` record per CVE, so the most recently stored advisory's products and references are the ones you see.
 
 ## API endpoints
 

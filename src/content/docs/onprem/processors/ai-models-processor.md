@@ -24,8 +24,8 @@ This processor asks each enabled AI provider which models it serves and updates 
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -58,8 +58,8 @@ Model listings are governed by each provider's API terms. Listing requests use y
 - Listings that paginate with `has_more` and `last_id` (Anthropic) are followed page by page.
 - Without a key, OpenAI, Groq, Mistral, DeepSeek, xAI, Together and Fireworks answer 401; those providers are skipped with a warning naming the missing key. OpenRouter needs no key. Keys are sent in the header form stored for each provider (Bearer for most, `x-api-key` for Anthropic).
 - One provider failing does not stop the others. The run exits non-zero only when every provider failed, so a provider that fails every run shows only in the task logs.
-- Opinion: provider listings carry no deprecation notice. A retired model simply disappears and is marked inactive on the next run, so a policy rule naming it stops matching without warning.
-- Opinion: listings are the only input. Capabilities, context limits and pricing differ in shape per provider and are kept only as raw metadata, not normalised fields.
+- Provider listings carry no deprecation notice. A retired model simply disappears and is marked inactive on the next run, so a policy rule naming it stops matching without warning.
+- Listings are the only input. Capabilities, context limits and pricing differ in shape per provider and are kept only as raw metadata, not normalised fields.
 
 ## API endpoints
 

@@ -1,0 +1,56 @@
+---
+title: "Networking"
+nav: "Overview"
+description: "The three network planes of a self-hosted install: runtime, management and break glass, with every port, direction and default state."
+order: 1
+sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/nix/modules/host.nix", "onprem-k3s/nix/modules/wireguard.nix"]
+checked: ["onprem-k3s@a194b46", "onprem-k3s@0c250bb"]
+updated: "17 Dec 2026"
+---
+Traffic to and from the host falls into three planes. Keeping them separate means an outage in one does not lock you out of the others.
+
+## The three planes
+
+| Plane | Purpose | Who starts the connection | Default |
+|---|---|---|---|
+| [Runtime](/onprem/networking/runtime-traffic/) | clients call the API; processors fetch from their sources | clients inbound, the host outbound | API open to the ranges you allow; Postgres closed |
+| [Management](/onprem/networking/management-plane/) | administrators run commands and open dashboards | your workstation, over SSH | SSH open, keys only |
+| [Break glass](/onprem/networking/break-glass/) | reach the host from off-site, or when the normal path is down | your workstation, over WireGuard, or the machine's console | off until enabled |
+
+[DNS](/onprem/networking/dns/) serves the runtime plane. The management and break-glass planes work without it.
+
+## Ports
+
+| Port | Direction | Plane | Use | State |
+|---|---|---|---|---|
+| 22 TCP | in | management | SSH | open; key only, operator user only |
+| 80 TCP | in | runtime | certificate validation, redirect to HTTPS | open to `onprem.api.httpAllow` / `HTTP_ALLOW` |
+| 443 TCP | in | runtime | the VDB API | open to the same ranges |
+| 5432 TCP | in | runtime | Postgres over TLS | closed unless `onprem.db.allow` / `DB_ALLOW` lists ranges |
+| 51820 UDP | in | break glass | WireGuard | closed unless `onprem.wireguard.enable` is set |
+| 6443 TCP | none | management | the Kubernetes API | closed to the network; reached through SSH |
+| 19999 TCP | loopback | management | Netdata | host only; reached by SSH tunnel |
+| 443 TCP | out | runtime | registry, manifest, certificate authority, data sources, your AI endpoints | must be allowed |
+| 8099 TCP | host to workstation | management | the first-boot SSH key page | only during [install step 4](/onprem/install/4-host/) |
+
+Behind NAT, forward 80 and 443 to the host for the API, and 51820 UDP for WireGuard. Forward 5432 only if you open Postgres to outside networks.
+
+## Address ranges the cluster uses
+
+| Range | Use |
+|---|---|
+| `10.42.0.0/16` | pods |
+| `10.43.0.0/16` | services |
+| `fd42::/56`, `fd43::/112` | pods and services, with IPv6 on |
+| `10.77.0.0/24` | the WireGuard tunnel, unless you set another |
+
+Your LAN, your VPNs and the WireGuard tunnel must not overlap the pod and service ranges.
+
+## IPv4 or dual stack
+
+A NixOS host is IPv4-only unless `onprem.ipv6` is true. On other Linux, `IPV6` is `auto`: dual stack when the host has a global IPv6 address. The choice is fixed when the cluster is created. Dual stack needs a global IPv6 address on the host, and an IPv6 range in `httpAllow` unless it is `any`. Run `just verify host` and `just verify-from-here` before you publish an AAAA record.
+
+## Related
+
+- [Install step 8](/onprem/install/8-dns-and-checks/): the checks that prove each plane.
+- [Customisation](/onprem/administer/customisation/#domain-tls-and-access): every network setting.

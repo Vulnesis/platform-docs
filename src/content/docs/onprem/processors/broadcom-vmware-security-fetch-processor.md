@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 90 min expected; stopped after 360 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -65,7 +65,7 @@ None of these sources is listed in the Vulnesis licensing appendix. The VMware r
 - No CVSS score or CWE is read from the pages, and no score is derived from the text, because the text is advisory-level rather than per CVE.
 - Tanzu rows never create a vulnerability record of their own. They are attached only to CVEs that already have a VMSA record from this processor, so stemcell and buildpack CVEs that VMware's repository does not cover are dropped.
 - CRIT: VMware services are matched from the text; buildpacks are marked "rolling replace", stemcells "rebuild and redeploy", everything else "version update". Unmatched advisories are queued for [CRIT inference](/onprem/processors/crit-inference-processor/).
-- Opinion: coverage is the main weakness. The repository is a curated subset and buildpack release notes rarely name CVEs, so expect gaps against Broadcom's full VMSA list.
+- Coverage is the main weakness. The repository is a curated subset and buildpack release notes rarely name CVEs, so expect gaps against Broadcom's full VMSA list.
 
 ## API endpoints
 

@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 1 vCPU, 7 GiB (request and limit) |
 | Run time | about 120 min expected; stopped after 480 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -63,8 +63,8 @@ The repository is licensed CC BY-SA 4.0. Attribution to Canonical is required, a
 - Withdrawn notices are stored with state `REJECTED`.
 - With the LLM gateway configured ([Bring your own AI](/onprem/components/ai/)), stored notices are sent for CWE, ATT&CK and affected-version inference.
 - If any file fails, the repository position is not saved, so the next run walks the repository again.
-- Shortcoming: in a recent sample, about seven in ten notices listed no CVE in `upstream[]` at all, so many USN records have no machine-readable CVE link.
-- Shortcoming: versions are deb versions per release and only meaningful with the release in `vendor`; there is no single cross-release range.
+- In a recent sample, about seven in ten notices listed no CVE in `upstream[]` at all, so many USN records have no machine-readable CVE link.
+- Versions are deb versions per release and only meaningful with the release in `vendor`; there is no single cross-release range.
 
 ## API endpoints
 

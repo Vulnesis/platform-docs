@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -58,7 +58,7 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists Tenable under commer
 - An item is rewritten only when its link, date or description changes, so a CVE revised by Tenable is updated in place.
 - The two feeds are walked in turn; a feed that fails to download is recorded as an error and the other is still processed.
 - Only a severity label (critical, high, medium, low) is stored. No CVSS vector or score is stored for this source.
-- Opinion: the feeds are rolling windows, not a catalogue. Anything that enters and leaves a window between two runs is never seen, and there is no way to backfill older Tenable pages. The description is largely the CVE text itself, so the useful signal is Tenable's severity where it differs from the CNA's.
+- The feeds are rolling windows, not a catalogue. Anything that enters and leaves a window between two runs is never seen, and there is no way to backfill older Tenable pages. The description is largely the CVE text itself, so the useful signal is Tenable's severity where it differs from the CNA's.
 
 ## API endpoints
 
@@ -73,7 +73,7 @@ Recommended: `0 */6 * * *`. The feeds are short rolling windows over a high-volu
 
 ## Hardware
 
-The published CPU and memory are ample. Network per run is two XML files. No writes to `/tmp` or `/data`. Records accumulate over time; a long-running install reaches tens of thousands of `TNCVE-` records. Each run takes seconds to a few minutes.
+The published CPU and memory are ample. Network per run is two XML files. No scratch disk is used. Records accumulate over time; a long-running install reaches tens of thousands of `TNCVE-` records. Each run takes seconds to a few minutes.
 
 ## Depends on and feeds
 

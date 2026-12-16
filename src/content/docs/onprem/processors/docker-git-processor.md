@@ -24,8 +24,8 @@ This processor imports the OSV advisories Docker publishes for the packages ship
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -61,8 +61,8 @@ The Vulnesis licensing appendix lists Docker Hardened Images data under Apache 2
 - With AI configured, each stored record goes through CWE and ATT&CK inference, affected-function extraction and tree-sitter query generation after its batch commits; with AI off, those fields stay empty.
 - Ranges and packages are added or updated, never deleted.
 - The repository head is recorded as done even when some files failed to store; those files are retried only after the next upstream commit. A run cut short by its time limit does not record the head.
-- Shortcoming: the `DHI` ecosystem has no registry URL in the VDB, so these entries carry an empty `collectionURL` and no ecosystem on `/fixes/registry`; filter by package name, not by ecosystem.
-- Shortcoming: `database_specific.source_package` (the file or upstream package that carries the flaw, such as a DLL) is kept only in the stored raw record, not as an API field.
+- The `DHI` ecosystem has no registry URL in the VDB, so these entries carry an empty `collectionURL` and no ecosystem on `/fixes/registry`; filter by package name, not by ecosystem.
+- `database_specific.source_package` (the file or upstream package that carries the flaw, such as a DLL) is kept only in the stored raw record, not as an API field.
 
 ## API endpoints
 

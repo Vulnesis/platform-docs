@@ -24,8 +24,8 @@ Imports Oracle's quarterly Critical Patch Updates (CPU), one record per Oracle b
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -63,8 +63,8 @@ CPU documents are Oracle content under Oracle's website terms of use; no open li
 - CVE to `OSA-` links are stored with the CVE as primary, so a CVE record lists the Oracle bug ids in `x_aliases`. Secondary bug ids that are not the primary of any vulnerability get bare placeholder records under `oracle`.
 - CRIT staging is on in the published command: one record per CVE, matched Oracle Cloud or SaaS service and CSAF status (`fixed`, `affected`, `not_affected`). On-premises products (Database, WebLogic, Java SE, Solaris, Oracle Linux, MySQL) produce no CRIT record.
 - CPUs before April 2022 (HTML only) are not imported on the published command.
-- Shortcoming: affected and fixed entries are product names as Oracle names them in the CSAF product tree, often with versions embedded, not structured version ranges, so they display but do not drive version matching.
-- Shortcoming: the publication date is the CPU's latest revision date, so a CPU revised weeks later moves all its vulnerabilities' dates.
+- Affected and fixed entries are product names as Oracle names them in the CSAF product tree, often with versions embedded, not structured version ranges, so they display but do not drive version matching.
+- The publication date is the CPU's latest revision date, so a CPU revised weeks later moves all its vulnerabilities' dates.
 
 ## API endpoints
 
@@ -80,7 +80,7 @@ Recommended `0 14 * * WED` (UTC): the morning after the third-Tuesday release, s
 
 ## Hardware
 
-The published CPU and memory (larger than most vendor processors) fit; each CPU's CSAF document covers hundreds of vulnerabilities and is parsed whole. Network per run is the HTML and CSAF of every CPU since 2022, tens of MB. Writable `/tmp` only; nothing in `/data`. The first run writes a few thousand vulnerability records plus product and alias rows; each new CPU adds several hundred.
+The published CPU and memory (larger than most vendor processors) fit; each CPU's CSAF document covers hundreds of vulnerabilities and is parsed whole. Network per run is the HTML and CSAF of every CPU since 2022, tens of MB. Writable `/tmp` only. The first run writes a few thousand vulnerability records plus product and alias rows; each new CPU adds several hundred.
 
 ## Depends on and feeds
 

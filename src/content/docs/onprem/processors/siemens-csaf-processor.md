@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -62,7 +62,7 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists Siemens CSAF under r
 - All vulnerabilities in one advisory are merged into the single SSA record; each CVE becomes an alias, so several SSAs can point at the same CVE.
 - Remediations of category `vendor_fix` or patch become patch references; external references with exploit or PoC in the URL become exploit references.
 - An advisory that answers 404 or 410 is stored as a placeholder in state `DEFERRED` with only its id and URL, and is retried after 30 days. A 404 never overwrites an advisory already stored with content.
-- Opinion: affected products are names only; Siemens' version ranges in the product tree are not mapped, so the API cannot test a firmware version. Expect many `DEFERRED` records with no title: that is Siemens withdrawing documents from anonymous access, not data loss on your side.
+- Affected products are names only; Siemens' version ranges in the product tree are not mapped, so the API cannot test a firmware version. Expect many `DEFERRED` records with no title: that is Siemens withdrawing documents from anonymous access, not data loss on your side.
 
 ## API endpoints
 
@@ -78,7 +78,7 @@ Recommended: `0 3 * * *`. An unchanged index costs one request, so daily runs ar
 
 ## Hardware
 
-The published CPU and memory fit. The first run fetches several hundred CSAF documents (tens of megabytes) and, with the portal's pacing, can take most of an hour or stop at its budget and continue on later runs. Incremental runs fetch only changed documents. No writes to `/tmp` or `/data`. The source adds about 900 records.
+The published CPU and memory fit. The first run fetches several hundred CSAF documents (tens of megabytes) and, with the portal's pacing, can take most of an hour or stop at its budget and continue on later runs. Incremental runs fetch only changed documents. No scratch disk is used. The source adds about 900 records.
 
 ## Depends on and feeds
 

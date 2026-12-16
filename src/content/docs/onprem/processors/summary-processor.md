@@ -24,8 +24,8 @@ This processor fetches nothing. Once a day it counts and aggregates what the oth
 | CPU and memory | 0.25 vCPU, 2 GiB (request and limit) |
 | Run time | about 180 min expected; stopped after 720 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -62,8 +62,8 @@ No upstream content is added. The figures are Vulnesis-derived counts over data 
 - Each statistic is independent and retried once. One that fails or times out is skipped and the API keeps serving the previous day's value with no error shown. Partial staleness, not a failed run, is the usual symptom.
 - Runs stop starting new statistics at the expected-duration deadline; the rest are filled by a rerun that day or by the next day's run.
 - Vendor archive snapshots keep only the current day; older days are pruned. Other statistics keep one row per day, which is the history behind the trend charts.
-- Shortcoming: on a large database several aggregates take minutes; `READ_STATEMENT_TIMEOUT` is raised in the published environment for that reason. Lowering it makes those statistics silently stale.
-- Shortcoming: a statistic that stops advancing usually means its source processor stopped, not this one; check the source's freshness first.
+- On a large database several aggregates take minutes; `READ_STATEMENT_TIMEOUT` is raised in the published environment for that reason. Lowering it makes those statistics silently stale.
+- A statistic that stops advancing usually means its source processor stopped, not this one; check the source's freshness first.
 
 ## API endpoints
 

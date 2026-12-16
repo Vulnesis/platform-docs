@@ -24,8 +24,8 @@ This processor takes one package per run, asks Google's Open Source Insights ser
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 45 min expected; stopped after 180 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN`, `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -35,7 +35,7 @@ Current at vdb-manager `de8b4e39a968`. The values change with each release: read
 
 [deps.dev](https://deps.dev/) (Open Source Insights) is run by Google. Its [v3 JSON API](https://docs.deps.dev/api/v3/) describes packages in npm, PyPI, Go, Maven, Cargo, NuGet and other registries: versions with publish dates, licences, links (homepage, source repository), registries, SLSA provenance and attestations, and resolved dependency graphs. Google refreshes it continuously from the registries. No key is needed.
 
-Outbound hosts (HTTPS): `api.deps.dev`; `api.github.com` for repository, branch, contributor and language details; `api.securityscorecards.dev` for Scorecard results. Nothing is cloned or written to `/data`.
+Outbound hosts (HTTPS): `api.deps.dev`; `api.github.com` for repository, branch, contributor and language details; `api.securityscorecards.dev` for Scorecard results. Nothing is cloned or written to the scratch volume.
 
 GitHub credentials are used when present: a GitHub App (`GITHUB_APP_ID` with its private key) or a token in `GITHUB_PAT` or `GITHUB_TOKEN`. Without them the GitHub calls run anonymously and hit GitHub's low unauthenticated rate limit quickly. An App ID without its key, or the reverse, stops the run.
 
@@ -61,8 +61,8 @@ Dependency graph nodes, registry URLs, attestations, and GitHub branches, contri
 - Every version is enriched, and each version's dependency graph is walked to depth 3. A dependency version enriched within the previous 12 hours is not fetched again.
 - Only the first GitHub link is followed for repository data and Scorecard.
 - Publish dates and source repository are written only onto package versions the registry processors already hold; new values never blank existing ones. Versions deps.dev reports that the VDB does not hold are not added.
-- Opinion: one package per run is about 96 packages a day at the published schedule. The vulnerable-package queue keeps up, but the registry backlog (millions of packages on a full install) will not be covered in any useful time; expect provenance and Scorecard for a small fraction of packages.
-- Opinion: deps.dev SLSA provenance is sparse in practice, so `hasProvenance` is false for most packages; false means "none recorded", not "unsigned".
+- One package per run is about 96 packages a day at the published schedule. The vulnerable-package queue keeps up, but the registry backlog (millions of packages on a full install) will not be covered in any useful time; expect provenance and Scorecard for a small fraction of packages.
+- Deps.dev SLSA provenance is sparse in practice, so `hasProvenance` is false for most packages; false means "none recorded", not "unsigned".
 
 ## API endpoints
 

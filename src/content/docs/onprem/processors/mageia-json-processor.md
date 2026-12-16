@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -63,8 +63,8 @@ Mageia does not state a redistribution licence for the advisory files; check the
 - A run exits early when the previous run finished less than 24 hours ago.
 - `fixed` becomes an unaffected version and `introduced` an affected one. The release number in `ecosystem` is not kept on the version; when Mageia gives a purl it is stored as the `collectionURL`.
 - Nothing is sent to AI.
-- Shortcoming: Mageia's ids repeat across advisory types (`MGASA-2014-0121` and `MGAA-2014-0121`), which is why bug-fix advisories are excluded.
-- Shortcoming: because the release is only in the ecosystem string, a fixed version for Mageia 8 and one for Mageia 9 sit side by side under one package. Read `collectionURL` to tell them apart.
+- Mageia's ids repeat across advisory types (`MGASA-2014-0121` and `MGAA-2014-0121`), which is why bug-fix advisories are excluded.
+- Because the release is only in the ecosystem string, a fixed version for Mageia 8 and one for Mageia 9 sit side by side under one package. Read `collectionURL` to tell them apart.
 
 ## API endpoints
 
@@ -88,7 +88,7 @@ The published CPU and memory fit. A scheduled run downloads the index (a few MB)
 
 ## Depends on and feeds
 
-No prerequisites. CVE aliases join these records to CVE data from [NVD](/onprem/processors/nist-nvd-recent-json-processor/) and [OSV](/onprem/processors/osv-json-processor/). [gcve-github-publisher](/onprem/processors/gcve-github-publisher/) and [gcve-review-sweeper](/onprem/processors/gcve-review-sweeper/) act on the GCVE issuances it writes.
+No prerequisites. CVE aliases join these records to CVE data from [NVD](/onprem/processors/nist-nvd-recent-json-processor/) and [OSV](/onprem/processors/osv-json-processor/).
 
 ## Use cases
 

@@ -24,8 +24,8 @@ This processor ranks the public GitHub repositories already in your VDB by recen
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 15 min expected; stopped after 60 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -57,8 +57,8 @@ The output is a CSV list in the object store, not an API response. Columns, from
 - Nothing is ever removed. Every repository already on the list is refreshed from the database each run, and the whole list is re-sorted, so it only grows.
 - One dated snapshot of the list is kept per day for audit; a failed snapshot write does not fail the run.
 - The run fails if no object store bucket is configured, because the list has nowhere to go.
-- Opinion: the candidate pool is only as wide as the repositories your VDB has discovered. On a self-hosted install that is the repositories behind your scanned projects and enriched packages, not GitHub as a whole, so the list reflects your estate more than the ecosystem.
-- Opinion: stars measure popularity, not security relevance; a widely starred but rarely patched project can rank above a security-critical library.
+- The candidate pool is only as wide as the repositories your VDB has discovered. On a self-hosted install that is the repositories behind your scanned projects and enriched packages, not GitHub as a whole, so the list reflects your estate more than the ecosystem.
+- Stars measure popularity, not security relevance; a widely starred but rarely patched project can rank above a security-critical library.
 
 ## API endpoints
 

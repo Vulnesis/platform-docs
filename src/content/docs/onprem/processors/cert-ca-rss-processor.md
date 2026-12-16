@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -60,7 +60,7 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists CCCS under the Open 
 - An advisory is reprocessed only when its id, title or `updated` value changes.
 - An advisory naming several CVEs creates one record per CVE, each carrying the whole advisory's products and text. CVEs from the same advisory are not aliased to each other.
 - Advisories without any CVE are kept under a minted `CERTCA-` id derived from the serial number.
-- Opinion: these advisories are mostly pointers to vendor releases, so the product list covers every product in the release, not only those affected by a given CVE. The occasional score is whatever "CVSS" number appears in the text, without a vector.
+- These advisories are mostly pointers to vendor releases, so the product list covers every product in the release, not only those affected by a given CVE. The occasional score is whatever "CVSS" number appears in the text, without a vector.
 
 ## API endpoints
 
@@ -77,7 +77,7 @@ Recommended: `0 6 * * *`, the published schedule. A 40-entry window holds about 
 
 ## Hardware
 
-The published CPU and memory are ample. Network per run is two small XML files. No writes to `/tmp` or `/data`. The source adds thousands of CVE records a year, because each advisory fans out to every CVE it lists.
+The published CPU and memory are ample. Network per run is two small XML files. No scratch disk is used. The source adds thousands of CVE records a year, because each advisory fans out to every CVE it lists.
 
 ## Depends on and feeds
 

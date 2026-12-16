@@ -24,8 +24,8 @@ This processor reads lifecycle tables from vendor web pages for products missing
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 15 min expected; stopped after 60 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -38,7 +38,7 @@ Two vendor pages are scraped as HTML:
 - [Virtuozzo product lifecycle policy](https://www.virtuozzo.com/server-docs/product-lifecycle-policy/): one table row per product version with end of maintenance and end of life dates, covering Virtuozzo Server and Hybrid Server, Automator, Power Panel, Hybrid Workspace, Control Center, Management Console, and legacy Parallels products (RAS, Virtuozzo Containers, Server Bare Metal, Virtual Automation, Management Console for Containers, Infrastructure Manager).
 - [Scientific Linux](https://scientificlinux.org/): the home page's end-of-life announcement for Scientific Linux 7. Releases 5, 6 and 7, their release dates and final point releases are fixed in the processor; only the SL7 end-of-life date is read from the page. The distribution is discontinued, so this rarely changes.
 
-Both pages change a few times a year at most. Outbound hosts: `www.virtuozzo.com` and `scientificlinux.org` (HTTPS), one request each per fetch. Nothing is written to `/data`.
+Both pages change a few times a year at most. Outbound hosts: `www.virtuozzo.com` and `scientificlinux.org` (HTTPS), one request each per fetch. Nothing is written to the scratch volume.
 
 ## Licence and passthrough
 
@@ -62,8 +62,8 @@ These are vendor web pages with no stated data licence; dates and product names 
 - The Windows and non-Windows rows for Parallels Virtual Automation are merged into one product, with the platform recorded on the Windows releases.
 - `is*` flags are computed from the dates on the day of the fetch.
 - Each product's releases are replaced as a set on every fetch. A scrape that fails for one vendor is recorded and the other vendor still runs; the run then exits non-zero.
-- Opinion: no purl or CPE identifiers are produced, so these products are found by name through `/v2/eol/products` but are not matched to SBOM components by identifier.
-- Opinion: HTML scraping breaks silently when a vendor redesigns the page; watch for non-zero exits.
+- No purl or CPE identifiers are produced, so these products are found by name through `/v2/eol/products` but are not matched to SBOM components by identifier.
+- HTML scraping breaks silently when a vendor redesigns the page; watch for non-zero exits.
 
 ## API endpoints
 

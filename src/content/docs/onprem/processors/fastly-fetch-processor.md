@@ -24,8 +24,8 @@ Adds a reference to Fastly's security commentary on CVE records you already hold
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 15 min expected; stopped after 60 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -57,8 +57,8 @@ Blog posts are Fastly content under its website terms. Only the post title and U
 - An identical reference is never inserted twice, so re-runs add nothing.
 - A run within 24 hours of the last completed run exits without fetching.
 - CRIT staging is on in the published command: one record per CVE, source record and named Fastly service the CRIT dictionary resolves. Posts with no mapped product but a recognisable service token are offered to CRIT inference.
-- Shortcoming: posts are commentary, not advisories: no Fastly id, score or version data, and the product mapping is keyword-based.
-- Shortcoming: the scraper depends on the blog's markup; a redesign can silently return no posts.
+- Posts are commentary, not advisories: no Fastly id, score or version data, and the product mapping is keyword-based.
+- The scraper depends on the blog's markup; a redesign can silently return no posts.
 
 ## API endpoints
 
@@ -74,7 +74,7 @@ Recommended `0 6 * * TUE` (UTC), the published schedule. A few posts a year, so 
 
 ## Hardware
 
-The published CPU and memory fit with room to spare. Network per run is every listing page plus every security post, fetched one per second, which is what sets the run time. Writable `/tmp` only; nothing in `/data`. Database growth: references in the hundreds to low thousands, because each post is linked to every source record of each CVE it names.
+The published CPU and memory fit with room to spare. Network per run is every listing page plus every security post, fetched one per second, which is what sets the run time. Writable `/tmp` only. Database growth: references in the hundreds to low thousands, because each post is linked to every source record of each CVE it names.
 
 ## Depends on and feeds
 

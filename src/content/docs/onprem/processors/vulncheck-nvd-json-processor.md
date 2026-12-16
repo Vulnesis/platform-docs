@@ -24,8 +24,8 @@ This processor downloads VulnCheck's NVD 2.0 backup and stores every changed CVE
 | CPU and memory | 1 vCPU, 3 GiB (request and limit) |
 | Run time | about 300 min expected; stopped after 1200 min |
 | Required credentials | `VULNCHECK_TOKEN` |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -61,8 +61,8 @@ NVD content is a US government work. The VulnCheck additions and the backup serv
 - Only CPE matches marked vulnerable are kept; platform-only CPEs ("running on") and the AND/OR structure of NVD configurations are dropped, so vendor and product are taken from each vulnerable CPE alone. Each update replaces the record's earlier version ranges.
 - A record is stored as `REJECTED` when NVD marks it so; it is not deleted.
 - When AI is configured, CWE and ATT&CK inference, affected-routine and tree-sitter enrichment run once after ingest, stopping at the run's soft deadline. Without AI, records are stored and those fields stay empty.
-- Opinion: the backup is all-or-nothing. There is no incremental feed, so every run downloads the full archive even when a few hundred records changed.
-- Opinion: VulnCheck restates NVD. Where neither filled a field, both records are empty, and the two records will often disagree only on CPE detail.
+- The backup is all-or-nothing. There is no incremental feed, so every run downloads the full archive even when a few hundred records changed.
+- VulnCheck restates NVD. Where neither filled a field, both records are empty, and the two records will often disagree only on CPE detail.
 
 ## API endpoints
 

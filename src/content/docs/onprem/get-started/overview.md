@@ -4,7 +4,7 @@ nav: "Overview"
 description: "Run the Vulnesis vulnerability database on your own Kubernetes: Postgres with an object store, the VDB API, and the processors you choose."
 order: 1
 sources: ["onprem-k3s/README.md", "onprem-k3s/docs/operator-manual.md", "processors.json@de8b4e39"]
-checked: ["onprem-k3s@b85ba2a7", "vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
+checked: ["onprem-k3s@a194b46", "vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 ---
 The self-hosted data platform is the Vulnesis Vulnerability Database running in your own infrastructure. Processors fetch public vulnerability, exploit, package and threat data from its publishers and write it to Postgres and an S3 object store. The VDB API serves that data on a domain you choose, to API keys you issue. Vulnesis supplies container images and a list of processors; you run them, schedule them and own the data. Nothing at runtime calls a Vulnesis service.
@@ -23,7 +23,7 @@ The images are served from `packages.vulnes.is/vulnesis` to organizations that h
 | An S3 object store (Garage in the reference deployment) for archived upstream files, exploits and detection content | Package Firewall, AI Firewall gateway, Software Factory, Guardian SIEM |
 | The VDB API image, with local organization API keys | An identity provider: keys are issued and checked by the VDB API itself |
 | One image per processor, and `processors.json`, the published list of tasks, schedules and resources | Vulnesis-hosted AI: AI features use [your own endpoints](/onprem/components/ai/), or stay off |
-| The onprem-k3s reference deployment, which you fork and customise | Processors that act for the Vulnesis SaaS: registry SBOM publishing, tenant repository scanning, GCVE publishing, the AI proof-of-concept sandbox, OCI registry crawling |
+| The onprem-k3s reference deployment, which you fork and customise | Tasks marked `enabled: false` in the published manifest |
 | Optional bring-your-own AI for enrichment and decision models | Analytics, telemetry and any call home |
 
 ## What the data is for
@@ -41,6 +41,19 @@ The [VDB API endpoint reference](/vdb-api/reference/endpoints/) lists every rout
 
 - **CLI**: set `VULNESIS_API_URL` to your VDB API and `vulnesis scan` enriches its SCA findings from your data in one round trip (vulnerabilities, KEV, EPSS, reachability, Safe Harbour versions, end of life, malware), enforces build gates such as `--block-eol`, and `vulnesis vdb …` commands query every public route.
 - **Resolve Platform** (hosted only): the same data drives the Lookup console, Safe Harbour version picks, the Remediation Planner, KEV listings and exploit trends. The web app is not part of the self-hosted platform.
+
+## How to install
+
+1. [Clone and review the repository](/onprem/install/1-repository/), after sending Vulnesis your GitHub handles.
+2. [Customise it for your site](/onprem/install/2-customise/) in your own copy.
+3. [Get registry access](/onprem/install/3-registry/) from a Vulnesis admin.
+4. [Prepare the hardware and a NixOS host](/onprem/install/4-host/).
+5. [Provision the cluster](/onprem/install/5-provision/) from the Nix flake.
+6. [Seed the data](/onprem/install/6-seed/) with a Vulnesis admin (optional, and only at this stage), or [backfill with the processors](/onprem/install/backfill/).
+7. [Create your organization and keys](/onprem/install/7-organisation/).
+8. [Set up DNS, add source credentials and run the checks](/onprem/install/8-dns-and-checks/).
+
+The [install overview](/onprem/install/overview/) shows who does each step and what it depends on. [Networking](/onprem/networking/overview/) covers ports, DNS and remote administration, and [Observability](/onprem/administer/observability/) covers monitoring.
 
 ## Two ways to deploy
 

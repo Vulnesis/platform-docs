@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -65,7 +65,7 @@ NCSC-NL states that no rights can be derived from its advisories, and the [licen
 - Advisories answering 403, 404 or 410 are kept as `DEFERRED` placeholders.
 - Affected entries are names only, with versions inside the product text; there are no ranges or fixed versions.
 - Vulnesis derives a CVSS v4.0 vector from the description using English keyword rules, which suit Dutch text poorly, and the API labels it with source `ncsc-nl`.
-- Opinion: the advisory-per-record model fits how NCSC-NL publishes, but per-CVE questions need the alias step, and merged scores cannot be attributed to a single CVE.
+- The advisory-per-record model fits how NCSC-NL publishes, but per-CVE questions need the alias step, and merged scores cannot be attributed to a single CVE.
 
 ## API endpoints
 
@@ -93,7 +93,6 @@ The published CPU and memory fit; the work is sequential and network-bound. A wr
 ## Depends on and feeds
 
 - Run [MITRE CVE](/onprem/processors/mitre-cve-json-processor/) and [NVD](/onprem/processors/nist-nvd-recent-json-processor/) first, so the CVE records exist and the alias links form.
-- Its GCVE issuances enter the review queue filled by [gcve-review-sweeper](/onprem/processors/gcve-review-sweeper/).
 
 ## Use cases
 

@@ -24,8 +24,8 @@ This processor records every Homebrew formula and cask, plus formulae found in t
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 45 min expected; stopped after 180 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN`, `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -60,8 +60,8 @@ The homebrew-core and homebrew-cask repositories are published under the BSD 2-C
 - A re-flagged item reuses its existing advisory id instead of minting another.
 - Items your reviewers cleared as false positives are never flagged again. Tap owners, commit authors and embedded emails are never recorded as threat actors by the scan; an attribution pass links actors only on a substantive basis.
 - With a SystemOne endpoint configured, a decision model may drop a detection only when near-certain it is safe; without one (the on-prem default) every detection is kept.
-- Opinion: core and cask are curated, so real detections concentrate in third-party taps, which depend on GitHub search. Search returns a limited number of results per query, so a busy day can push taps out of reach.
-- Opinion: casks mostly download vendor binaries; the scan sees the cask's Ruby, not the binary.
+- Core and cask are curated, so real detections concentrate in third-party taps, which depend on GitHub search. Search returns a limited number of results per query, so a busy day can push taps out of reach.
+- Casks mostly download vendor binaries; the scan sees the cask's Ruby, not the binary.
 
 ## API endpoints
 

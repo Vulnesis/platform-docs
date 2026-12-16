@@ -24,8 +24,8 @@ Imports recent HashiCorp security bulletins keyed on the CVE they fix, with Hash
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 15 min expected; stopped after 60 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -60,8 +60,8 @@ The bulletins are HashiCorp content on its forum, under HashiCorp's website term
 - When the primary id is a CVE, other CVEs in the same bulletin are not linked to it (co-listed CVEs are treated as a bundle, not aliases); the HCSEC and GHSA links stay.
 - CRIT staging is on in the published command: for each matched product, one record for the HCP managed service and one for the self-managed install.
 - Every bulletin in the feed is written again on each run: the unchanged-content check compares against the wrong id and never matches. The writes are idempotent, so this costs time, not correctness.
-- Shortcoming: only the first CVSS vector in the text is kept, so a bulletin covering several CVEs with different scores carries one score for all.
-- Shortcoming: affected and fixed versions are prose; the API shows no version ranges for this source.
+- Only the first CVSS vector in the text is kept, so a bulletin covering several CVEs with different scores carries one score for all.
+- Affected and fixed versions are prose; the API shows no version ranges for this source.
 
 ## API endpoints
 
@@ -78,7 +78,7 @@ Recommended `0 17 * * *` (UTC), the published schedule. HashiCorp publishes one 
 
 ## Hardware
 
-The published CPU and memory fit with room to spare. One feed request per run, well under 1 MB. Writable `/tmp` only; nothing in `/data`. Database growth: one or two records a month.
+The published CPU and memory fit with room to spare. One feed request per run, well under 1 MB. Writable `/tmp` only. Database growth: one or two records a month.
 
 ## Depends on and feeds
 

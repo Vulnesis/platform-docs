@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -59,8 +59,8 @@ Vulnesis lists ENISA EU KEV under CC-BY 4.0. Check the repository's own licence 
 - Dates are read as year-first (`2026/07/10`, `2026-07-10`) before day-first forms. An empty, `-` or `TBC` date keeps the stored date. On first insert it falls back to the run time.
 - `euvdID` and `originSource` are read but not stored, so the entry does not link to the EUVD record.
 - Entries ENISA removes are not deleted.
-- Shortcoming: ENISA publishes no remediation deadline, so `dueDate` equals the report date. `/v2/vuln/{identifier}/kev` therefore shows every ENISA entry as `overdue: true` with a negative `daysUntilDue`, and `/v2/triage` `sort=kev-due` ranks them as long overdue. Do not read these as compliance deadlines.
-- Shortcoming: `knownRansomwareCampaignUse` holds threat-actor names for ENISA rows, not CISA's `Known` or `Unknown`, so filters that expect those two values miss these rows.
+- ENISA publishes no remediation deadline, so `dueDate` equals the report date. `/v2/vuln/{identifier}/kev` therefore shows every ENISA entry as `overdue: true` with a negative `daysUntilDue`, and `/v2/triage` `sort=kev-due` ranks them as long overdue. Do not read these as compliance deadlines.
+- `knownRansomwareCampaignUse` holds threat-actor names for ENISA rows, not CISA's `Known` or `Unknown`, so filters that expect those two values miss these rows.
 
 ## API endpoints
 

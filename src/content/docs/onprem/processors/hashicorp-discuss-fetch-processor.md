@@ -24,8 +24,8 @@ Imports every HashiCorp security bulletin ever posted, one record per `HCSEC-YYY
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 15 min expected; stopped after 60 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -61,9 +61,9 @@ The posts are HashiCorp content on its forum, under HashiCorp's website terms; n
 - A run within 24 hours of the last completed run exits without fetching.
 - The HCSEC id stays the primary id because HashiCorp often bundles several CVEs in one bulletin. For the same reason no score is derived from the bulletin text.
 - No CRIT records: the products are self-managed software, not cloud resources.
-- Shortcoming: CVSS vectors, affected versions and fixed versions are prose in the post, not stored as structured data; the API shows no score or version range for this source.
+- CVSS vectors, affected versions and fixed versions are prose in the post, not stored as structured data; the API shows no score or version range for this source.
 - The product (from the topic tags) is recorded with the bulletin but no per-record route returns it.
-- Shortcoming: a meta-bulletin that links to sub-bulletins is imported as its own record with the union of their CVEs.
+- A meta-bulletin that links to sub-bulletins is imported as its own record with the union of their CVEs.
 
 ## API endpoints
 
@@ -78,7 +78,7 @@ Recommended `0 5 * * FRI` (UTC), the published schedule. One or two bulletins a 
 
 ## Hardware
 
-The published CPU and memory fit with room to spare. Network per run is about 200 small JSON requests, a few MB. Writable `/tmp` only; nothing in `/data`. Database growth: about 200 records on the first run, one or two a month after.
+The published CPU and memory fit with room to spare. Network per run is about 200 small JSON requests, a few MB. Writable `/tmp` only. Database growth: about 200 records on the first run, one or two a month after.
 
 ## Depends on and feeds
 

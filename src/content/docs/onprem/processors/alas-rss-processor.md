@@ -24,8 +24,8 @@ This processor records every Amazon Linux security advisory (ALAS) that Amazon p
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -64,9 +64,9 @@ ALAS is public. The [licensing appendix](/vdb-api/sources/licensing/) lists Amaz
 - The processor keeps a hash of each item's link, date and description and skips unchanged items. Each feed is read independently, so one failing feed does not stop the others.
 - The RSS description is used only to find CVE ids and is not stored as a description.
 - The processor makes no AI calls. CRIT candidate staging exists but is off in the published command.
-- Shortcoming: the feed carries no fixed version and no CVSS vector, only a four-level severity. For the fixed RPM builds, run [Amazon Linux updateinfo](/onprem/processors/amazon-updateinfo-processor/).
-- Shortcoming: because the record is filed under the ALAS id, `/v2/vuln/{CVE}/fixes/distributions` does not list it for a CVE lookup. Query the ALAS id (it appears under `distro=amazon`), follow the CVE's `aliases`, or use `/v2/aws/archive/{month}`.
-- Shortcoming: the feeds are rolling windows. A new install only gets advisories still in the window, and older ALAS history is not backfilled.
+- The feed carries no fixed version and no CVSS vector, only a four-level severity. For the fixed RPM builds, run [Amazon Linux updateinfo](/onprem/processors/amazon-updateinfo-processor/).
+- Because the record is filed under the ALAS id, `/v2/vuln/{CVE}/fixes/distributions` does not list it for a CVE lookup. Query the ALAS id (it appears under `distro=amazon`), follow the CVE's `aliases`, or use `/v2/aws/archive/{month}`.
+- The feeds are rolling windows. A new install only gets advisories still in the window, and older ALAS history is not backfilled.
 
 ## API endpoints
 

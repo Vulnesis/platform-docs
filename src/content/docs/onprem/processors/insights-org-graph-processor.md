@@ -24,8 +24,8 @@ This processor fetches nothing. The CLI's analyze command uploads what each repo
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 20 min expected; stopped after 80 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -58,8 +58,8 @@ The results are stored as organisation-scoped insight metrics with evidence, and
 - A key consumed but provided by nobody in the organisation is an external dependency and forms no edge. A repository that consumes what it also provides forms no edge.
 - Orphaned is not "quiet": a repository is orphaned only when nobody who committed to it in the last year is still active elsewhere in the organisation.
 - An organisation whose load or write fails is logged and skipped; the others continue.
-- Shortcoming: the result is only as complete as the analyze uploads. Repositories never analysed, or analysed long ago, are absent or stale, and edges to them are missing.
-- Shortcoming: contributor matching depends on the identities in commit history; one person with several email addresses counts as several people, which inflates the bus factor.
+- The result is only as complete as the analyze uploads. Repositories never analysed, or analysed long ago, are absent or stale, and edges to them are missing.
+- Contributor matching depends on the identities in commit history; one person with several email addresses counts as several people, which inflates the bus factor.
 
 ## API endpoints
 

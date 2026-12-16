@@ -24,8 +24,8 @@ Imports IBM's security bulletins, which tell IBM customers which IBM product (Db
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -60,9 +60,9 @@ The bulletins are IBM content under IBM's website terms of use; no open licence 
 - One record per CVE under `ibm`. When a later bulletin names the same CVE, it replaces the earlier bulletin's title, product and link on that record.
 - CVEs listed in the same bulletin are not linked to each other: co-listed CVEs are treated as a bundle of separate bugs, not as aliases.
 - CRIT staging is on in the published command: product codes and names are matched to IBM services; cloud-managed ones are marked automatic, on-premises ones version updates. Bulletins with no mapped product are offered to CRIT inference.
-- Shortcoming: IBM's listing has no CVSS vector, only a severity word. The API therefore shows a fixed representative score with a null vector, which ranks all IBM "High" items equally.
-- Shortcoming: the description is the bulletin title only; the remediation text and fixed fix packs are on the IBM page, which is not fetched.
-- Shortcoming: history is limited to about six days. If the processor is down longer than that, the bulletins published in the gap are never imported.
+- IBM's listing has no CVSS vector, only a severity word. The API therefore shows a fixed representative score with a null vector, which ranks all IBM "High" items equally.
+- The description is the bulletin title only; the remediation text and fixed fix packs are on the IBM page, which is not fetched.
+- History is limited to about six days. If the processor is down longer than that, the bulletins published in the gap are never imported.
 
 ## API endpoints
 
@@ -79,7 +79,7 @@ Recommended `0 7 * * *` (UTC), the published schedule. Daily keeps five days of 
 
 ## Hardware
 
-The published CPU and memory fit. One listing request of a few hundred KB per run. Writable `/tmp` only; nothing in `/data`. Database growth is steady: a few hundred CVE records a week, tens of thousands a year. A new install starts with only the last six days.
+The published CPU and memory fit. One listing request of a few hundred KB per run. Writable `/tmp` only. Database growth is steady: a few hundred CVE records a week, tens of thousands a year. A new install starts with only the last six days.
 
 ## Depends on and feeds
 

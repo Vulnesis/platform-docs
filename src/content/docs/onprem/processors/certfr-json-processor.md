@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -63,7 +63,7 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists CERT-FR under vendor
 - Every run downloads every advisory in both indexes and skips storing those whose content has not changed. The index's `last_revision_date` is not used to avoid the download.
 - `affected_systems_content` (free-text version ranges) is not mapped, so there are no versions or fixed versions.
 - A run exits as failed if any single advisory fails to fetch or store.
-- Opinion: CERT-FR adds no CVSS or CWE of its own; its value is the French summary and the curated list of vendor bulletin links.
+- CERT-FR adds no CVSS or CWE of its own; its value is the French summary and the curated list of vendor bulletin links.
 
 ## API endpoints
 

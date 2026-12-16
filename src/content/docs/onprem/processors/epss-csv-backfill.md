@@ -24,8 +24,8 @@ This processor is the main source of EPSS scores in your VDB. Each run downloads
 | CPU and memory | 0.5 vCPU, 2 GiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -59,7 +59,7 @@ FIRST offers EPSS free of charge and asks users to cite it; check FIRST's EPSS u
 - Rows whose id does not start with `CVE-` or whose score is not a number are dropped. There is one score per CVE per day; re-importing a day overwrites it.
 - A file that fails to parse or store is copied to a quarantine area in the object store and the run exits non-zero after processing the remaining files.
 - No retention runs by default: every imported day stays in the database.
-- Opinion: EPSS is per CVE only, so advisories with no CVE id never receive a score. The model is retrained from time to time (`modelVersion` changes), and scores before and after a retrain are not directly comparable in the timeline.
+- EPSS is per CVE only, so advisories with no CVE id never receive a score. The model is retrained from time to time (`modelVersion` changes), and scores before and after a retrain are not directly comparable in the timeline.
 
 ## API endpoints
 

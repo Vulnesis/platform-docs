@@ -4,7 +4,7 @@ nav: "Access"
 description: "Who may pull the self-hosted images, how the Self-hosted licence is obtained, and what a failed image pull means."
 order: 2
 sources: ["onprem-k3s/README.md", "vdb-api /v2/raw routes"]
-checked: ["onprem-k3s@b85ba2a7"]
+checked: ["onprem-k3s@a194b46"]
 updated: "16 Dec 2026"
 ---
 ## The Self-hosted licence
@@ -25,7 +25,7 @@ The licence covers the images and `processors.json`. The data the processors col
 | Password | your organization key (the credential you use for packages.vulnes.is) |
 | Images | `vdb-api:<tag>`, and `go-processors:<task>-<vdb-manager commit>` for each task in `processors.json` |
 
-In a fork of onprem-k3s the username is `REGISTRY_USERNAME` in your config and the password is `REGISTRY_PASSWORD` in the host's secrets file; they become the pull secret for the API and processor namespaces.
+[Install step 3](/onprem/install/3-registry/) covers getting and setting the credential. In a fork of onprem-k3s the username is `REGISTRY_USERNAME` in your config and the password is `REGISTRY_PASSWORD` in the host's secrets file; they become the pull secret for the API and processor namespaces.
 
 | Pull response | Meaning |
 |---|---|

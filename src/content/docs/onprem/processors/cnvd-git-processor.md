@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 45 min expected; stopped after 180 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -61,8 +61,8 @@ CNVD content is proprietary to its publisher and CNVD's terms prohibit bulk expo
 - A run that stops at its soft deadline (about 10% before the expected duration) keeps its position at the first dump file it did not reach and reports the run as truncated; the next run continues from there.
 - When a previous run exists, only files changed in the last three days are read. On a fresh shallow clone the processor cannot diff history: if the newest upstream commit is under three days old the run finds no files and exits without work; otherwise it reads every file and relies on the content hash.
 - No AI enrichment runs for this source.
-- Shortcoming: CNVD publishes a Chinese severity label (`serverity`: 低, 中, 高, 超危) and no CVSS vector. The label is not carried into `metrics`, so CNVD records have no severity in the API, and the description-derived Vulnesis score, which matches English keywords, rarely fires on Chinese text.
-- Shortcoming: product names are free text with no version ranges, so CNVD rows never match a package version in a scan.
+- CNVD publishes a Chinese severity label (`serverity`: 低, 中, 高, 超危) and no CVSS vector. The label is not carried into `metrics`, so CNVD records have no severity in the API, and the description-derived Vulnesis score, which matches English keywords, rarely fires on Chinese text.
+- Product names are free text with no version ranges, so CNVD rows never match a package version in a scan.
 
 ## API endpoints
 

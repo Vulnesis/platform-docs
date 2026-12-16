@@ -24,8 +24,8 @@ This processor walks the CVEs already in your VDB and asks two places whether a 
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 45 min expected; stopped after 180 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -61,7 +61,7 @@ Nuclei templates are MIT licensed; keep the copyright notice if you redistribute
 - Exploit records that other processors already wrote for the CVE are linked to it as well.
 - Bodies are archived only when an object store bucket is configured; otherwise the record holds the URL alone.
 - The `/v2/vuln/{identifier}/nuclei` route and the `nuclei` and `exploitdb` filters on `/v2/exploits` read template and Exploit-DB markers that this processor does not set, so on a fresh install they return nothing even when this processor has found templates. Use `/v2/exploits/{identifier}` instead.
-- Opinion: path probing misses templates that ProjectDiscovery files under another protocol directory or renames.
+- Path probing misses templates that ProjectDiscovery files under another protocol directory or renames.
 
 ## API endpoints
 

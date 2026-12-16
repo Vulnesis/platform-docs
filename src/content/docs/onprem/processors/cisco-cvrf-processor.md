@@ -24,8 +24,8 @@ Imports every Cisco PSIRT security advisory into your VDB, keyed on the Cisco ad
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -65,8 +65,8 @@ Advisory text, scores and product names are served as published, tagged `cisco`.
 - Each CVE and each Cisco Bug ID becomes an alias. A Bug ID that no other source knows gets a bare placeholder record under `cisco` with no title and no date; exclude these when counting advisories.
 - Remediation text is stored as extra descriptions prefixed `[Remediation: <type>]`. Bug tracker links are tagged `issue`, fix and update URLs `patch`.
 - A CVSS v4.0 vector derived by keyword rules from the description is added to the metrics with `source` `cisco`, beside Cisco's own CVSS v3 score.
-- Shortcoming: affected products are product names with the version embedded (for example a release train), not version ranges, so they do not drive version matching.
-- Shortcoming: one advisory often covers many CVEs, and the record is keyed on the advisory, so a CVE query reaches Cisco content through `x_aliases` rather than inline.
+- Affected products are product names with the version embedded (for example a release train), not version ranges, so they do not drive version matching.
+- One advisory often covers many CVEs, and the record is keyed on the advisory, so a CVE query reaches Cisco content through `x_aliases` rather than inline.
 
 ## API endpoints
 
@@ -82,7 +82,7 @@ Recommended `20 18 * * *` (UTC): Cisco publishes during US business hours, so an
 
 ## Hardware
 
-The published CPU and memory fit. Advisories are processed one at a time with a short pause between requests. The first run downloads the whole archive (several thousand documents, tens to a few hundred MB) and may stop at its time budget; later runs continue from the stored hashes. Needs a writable `/tmp`; nothing is written to `/data`. Adds several thousand advisory records plus alias rows.
+The published CPU and memory fit. Advisories are processed one at a time with a short pause between requests. The first run downloads the whole archive (several thousand documents, tens to a few hundred MB) and may stop at its time budget; later runs continue from the stored hashes. Needs a writable `/tmp`; nothing is written to the scratch volume. Adds several thousand advisory records plus alias rows.
 
 ## Depends on and feeds
 

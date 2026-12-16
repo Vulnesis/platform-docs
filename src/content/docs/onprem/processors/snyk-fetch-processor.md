@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 120 min expected; stopped after 480 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -64,8 +64,8 @@ The pages are subject to Snyk's website terms; the [licensing appendix](/vdb-api
 - Records already stored are never fetched again, so later edits by Snyk (new CVE, changed ranges) are not picked up.
 - After ingest, malicious records not yet attributed go through threat-actor attribution. Set `MALWARE_ACTORS=false` to turn this off; `MALWARE_ACTOR_BATCH` sets the batch size (default 150).
 - No AI enrichment runs for this source.
-- Shortcoming: aliases, CWE ids, vectors and version ranges are taken from every matching string in the page data, not from named fields, so a page that mentions another vulnerability can add an alias or range that does not belong to the record.
-- Shortcoming: `disclosureTime` is stored as the update date, and `exploitMaturity` is read but not stored.
+- Aliases, CWE ids, vectors and version ranges are taken from every matching string in the page data, not from named fields, so a page that mentions another vulnerability can add an alias or range that does not belong to the record.
+- `disclosureTime` is stored as the update date, and `exploitMaturity` is read but not stored.
 
 ## API endpoints
 

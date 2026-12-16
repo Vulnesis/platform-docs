@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 1 GiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -61,8 +61,8 @@ Vulnrichment is a US government work and is published under CC0 1.0: no restrict
 - A run stops at its time budget. The head is recorded only after a full walk, so an unfinished run is continued by the next one.
 - A file that fails to parse or store is skipped and quarantined to the object store; the rest of the batch continues.
 - No AI enrichment runs on these records.
-- Opinion: the CNA container is a copy of the CVE list record, so the same descriptions and references appear twice per CVE; the value is in CISA's ADP container.
-- Opinion: CISA enriches recent CVEs selectively, so older CVEs and many low-profile ones have no SSVC decision.
+- The CNA container is a copy of the CVE list record, so the same descriptions and references appear twice per CVE; the value is in CISA's ADP container.
+- CISA enriches recent CVEs selectively, so older CVEs and many low-profile ones have no SSVC decision.
 
 ## API endpoints
 

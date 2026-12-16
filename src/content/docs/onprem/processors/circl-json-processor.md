@@ -24,8 +24,8 @@ This processor keeps a `circl` copy of each CVE from CIRCL's Vulnerability-Looku
 | CPU and memory | 0.25 vCPU, 1 GiB (request and limit) |
 | Run time | about 300 min expected; stopped after 1200 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -62,8 +62,8 @@ Sighting `type` maps to `category`: `exploited` to `weaponised`, `seen` to `soci
 - A linked record keyed by a CVE id is not stored (it would overwrite CIRCL's own copy); it only adds an alias. When a linked bulletin lists several CVEs, co-listed CVEs are not made aliases of each other.
 - Linked records in formats without a dedicated mapper (for example GSD, VARIoT, PYSEC) keep only top-level id, title, description and date, which those formats mostly lack.
 - Ten consecutive network errors end a phase. No AI is used.
-- Opinion: CIRCL is a mirror. Its copy of a CVE can keep version ranges the CNA has since corrected, so Safe Harbour picks (`/v2/packages/safety-matrix`) ignore `circl` ranges when another source states ranges for the CVE.
-- Opinion: linked advisories are stored under `circl`, not their publisher, so the same RHSA, SUSE or CNVD bulletin can appear twice.
+- CIRCL is a mirror. Its copy of a CVE can keep version ranges the CNA has since corrected, so Safe Harbour picks (`/v2/packages/safety-matrix`) ignore `circl` ranges when another source states ranges for the CVE.
+- Linked advisories are stored under `circl`, not their publisher, so the same RHSA, SUSE or CNVD bulletin can appear twice.
 
 ## API endpoints
 

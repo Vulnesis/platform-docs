@@ -4,7 +4,7 @@ nav: "AI"
 description: "Connect your own LLM gateway, SystemOne decision models and embeddings to the processors: protocols, keys, models, what each use adds and what leaves."
 order: 5
 sources: ["processors.json@de8b4e39", "onprem-k3s/docs/ai-gateway.md", "onprem-k3s/secrets.tsv", "onprem-k3s/config/example.env"]
-checked: ["vdb-manager@de8b4e39", "onprem-k3s@a0d507d"]
+checked: ["vdb-manager@de8b4e39", "onprem-k3s@a194b46"]
 updated: "16 Dec 2026"
 ---
 AI is optional and off by default. Without it, every processor still imports its source; AI adds inferred fields on top (weaknesses, ATT&CK techniques, affected versions, detection content, cloud resource mappings) and guards one heuristic. Vulnesis-hosted AI is never used on a self-hosted install: you point the processors at a gateway you run. The VDB API makes no AI calls.
@@ -15,11 +15,11 @@ The processors expect an OpenAI-compatible gateway, such as agentgateway, LiteLL
 |---|---|---|---|
 | LLM gateway | `AI_GATEWAY_URL` | `POST <base>/chat/completions` | generating inferred fields and detection content |
 | SystemOne | `SYSTEMONE_URL` | `POST /v1/systemone` | yes/no decisions that gate a heuristic |
-| Embeddings | `EMBED_URL` | `POST <base>/embeddings` | exploit similarity for the proof-of-concept pipeline |
+| Embeddings | `EMBED_URL` | `POST <base>/embeddings` | exploit similarity vectors, stored and not served |
 
 Set the ones you want; leave the rest empty. Every URL must be HTTPS, except that plain HTTP is accepted for a host that cannot be public: loopback, a private or link-local address, a single-label name, or a name ending in `.svc`, `.cluster.local`, `.internal` or `.local`. URLs with embedded credentials are refused.
 
-In onprem-k3s set them in the config (or as `onprem.processors.ai.*` on NixOS): `AI_GATEWAY_URL` and `AI_GATEWAY_AUTH_HEADER`, `EMBED_URL` and `EMBED_MODEL`, `SYSTEMONE_URL` and `SYSTEMONE_MODEL`, `TYPESAFE_URL` and `JEV_TYPESAFE_MODEL`. The keys go in the secrets file. A task receives only the settings `processors.json` lists for it, so a registry processor that only asks the decision model never sees `EMBED_URL`. onprem-k3s does not install a gateway.
+Every setting is listed in [Customisation](/onprem/administer/customisation/#ai). In onprem-k3s set them in the config (or as `onprem.processors.ai.*` on NixOS): `AI_GATEWAY_URL` and `AI_GATEWAY_AUTH_HEADER`, `EMBED_URL` and `EMBED_MODEL`, `SYSTEMONE_URL` and `SYSTEMONE_MODEL`, `TYPESAFE_URL` and `JEV_TYPESAFE_MODEL`. The keys go in the secrets file. A task receives only the settings `processors.json` lists for it, so a registry processor that only asks the decision model never sees `EMBED_URL`. onprem-k3s does not install a gateway.
 
 ## LLM gateway
 
@@ -56,7 +56,7 @@ SystemOne is a protocol for models that score yes/no statements and never genera
 
 `EMBED_URL` takes the OpenAI embeddings format: `model` and an `input` array in, `data[].embedding` out. Give the base URL (`/embeddings` is appended) or the full `/embeddings` URL, so it can equal `AI_GATEWAY_URL`. `EMBED_API_KEY` is its own credential, sent as Bearer; on the gateway's host with no key set, the gateway token is used. `EMBED_MODEL` defaults to `baai/bge-large-en-v1.5`. The vectors must have **1024 dimensions**: any other width stops the run with a permanent error.
 
-Only enrich-exploit-embed uses embeddings, and the API does not serve them. Leave `EMBED_URL` empty unless you use the vectors yourself.
+Only enrich-exploit-embed uses embeddings. It stores the vectors in your database and the API does not serve them. Leave `EMBED_URL` empty unless you use the vectors yourself.
 
 ## Credentials
 
@@ -73,7 +73,7 @@ In onprem-k3s all four go in the secrets file.
 | Defence chain | aienrich-defence-processor | validated virtual patches and countermeasures from real exploits | `/virtual-patches`, `/countermeasures`, `/defences/counts` | none produced |
 | Cloud resource inference | crit-inference-processor | CRIT records for advisories rules could not map, labelled `<source>:ai` | `/crit/lookup` | queue waits |
 | Malware false-positive gate | the package registry processors, PR diff exploits | removes a heuristic malicious-package detection only when the decision model is near-certain it is safe | fewer false `/malware` reports | every detection is kept |
-| Exploit embeddings | enrich-exploit-embed | similar-exploit examples for PoC extraction | not served | none written |
+| Exploit embeddings | enrich-exploit-embed | a similarity vector for each exploit record | not served | none written |
 
 ## Switches
 

@@ -24,8 +24,8 @@ Imports Open-Xchange's security advisories for OX App Suite and related products
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -61,8 +61,8 @@ The documents are Open-Xchange content. The Vulnesis [licensing appendix](/vdb-a
 - An index entry whose document answers 403, 404 or 410 is stored as a placeholder in state `DEFERRED`, with no title or text.
 - A CVSS v4.0 vector derived by keyword rules from the description is added beside Open-Xchange's CVSS v3 score.
 - No CRIT records: App Suite is customer-run software, not a cloud resource type.
-- Shortcoming: `first_fixed` product statuses and the CPE strings in the product tree are not stored, so the API lists affected products but not the release that fixes them, and the products do not match by CPE.
-- Shortcoming: the advisory id (`OXAS-ADV-...`) is not stored as an alias, so you cannot look a record up by it; search by CVE.
+- `first_fixed` product statuses and the CPE strings in the product tree are not stored, so the API lists affected products but not the release that fixes them, and the products do not match by CPE.
+- The advisory id (`OXAS-ADV-...`) is not stored as an alias, so you cannot look a record up by it; search by CVE.
 
 ## API endpoints
 
@@ -78,7 +78,7 @@ Recommended `0 3 * * SAT` (UTC), the published schedule; a few advisories a year
 
 ## Hardware
 
-The published CPU and memory fit with room to spare. Network per run is the index plus any changed advisories, well under 1 MB. Writable `/tmp` only; nothing in `/data`. Database growth: under a hundred records.
+The published CPU and memory fit with room to spare. Network per run is the index plus any changed advisories, well under 1 MB. Writable `/tmp` only. Database growth: under a hundred records.
 
 ## Depends on and feeds
 

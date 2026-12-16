@@ -24,8 +24,8 @@ rawEndpoint: "`/v2/exploits/{exploitUuid}/archive`"
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 90 min expected; stopped after 360 min |
 | Required credentials | `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
-| Optional credentials | `AI_GATEWAY_TOKEN`, `GITHUB_APP_ACCOUNT` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | `GITHUB_APP_ACCOUNT` |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -40,7 +40,7 @@ GitHub hosts most public proof-of-concept code. The processor runs four passes i
 3. GitHub repository search for repositories named or described with `CVE-<year>-` or `GHSA-` ids, years 2015 to next year.
 4. GitHub code search, sharded by year, id prefix and file extension so each query stays under GitHub's 1,000-result cap.
 
-Outbound hosts: `api.github.com` and `raw.githubusercontent.com`. Nothing is cloned. It needs a GitHub App of your own (`GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY`) installed on any account; onprem-k3s applies the task suspended until both are set. Code search is rate-limited by GitHub to 30 requests a minute, which sets the run length.
+Outbound hosts: `api.github.com` and `raw.githubusercontent.com`. Nothing is cloned. It needs a GitHub App of your own (`GITHUB_APP_ID`, `APP_PRIVATE_KEY`) installed on any account; onprem-k3s applies the task suspended until both are set. Code search is rate-limited by GitHub to 30 requests a minute, which sets the run length.
 
 ## Licence and passthrough
 
@@ -65,8 +65,8 @@ Each PoC repository carries its own licence, and many carry none, which reserves
 - Entries link only to vulnerabilities already in your database.
 - A lock stops a second run from starting while one is active, in addition to your scheduler's no-overlap rule.
 - When AI enrichment is configured, new exploits go through the shared AI passes (CWE and ATT&CK inference), and linked GHSA advisories get the GHSA proof-of-concept pass; work left at the time budget waits for the next run.
-- Opinion: GitHub PoC repositories are of very mixed quality. Many are placeholders, scanners or fakes that carry malware; treat `github-poc` entries as unverified until you inspect the file.
-- Opinion: repository-search and PoC-in-GitHub entries store only the repository link, not its contents, so they have no archive to download.
+- GitHub PoC repositories are of very mixed quality. Many are placeholders, scanners or fakes that carry malware; treat `github-poc` entries as unverified until you inspect the file.
+- Repository-search and PoC-in-GitHub entries store only the repository link, not its contents, so they have no archive to download.
 
 ## API endpoints
 

@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -60,7 +60,7 @@ Salesforce's advisories are public but carry no stated redistribution licence, a
 - The CVSS score quoted in the body is not stored as a metric. It is only used for cloud resource attribution.
 - Analytics and asset CDN links are dropped from references.
 - Cloud resource (CRIT) records are only produced when the task runs with `--emit-crit=true`. The published task does not pass it, so a default install writes none.
-- Opinion: the feed has no affected versions and no structured product field, so the API shows no affected products for these records. The lowercase slug ids (`tableau-...`, `status-...`) are found by direct lookup when sent in their stored case.
+- The feed has no affected versions and no structured product field, so the API shows no affected products for these records. The lowercase slug ids (`tableau-...`, `status-...`) are found by direct lookup when sent in their stored case.
 
 ## API endpoints
 
@@ -77,7 +77,7 @@ Recommended: `0 5 * * *`. A run is one feed request and unchanged items are skip
 
 ## Hardware
 
-The published CPU and memory are ample for a feed of this size; no extra headroom is needed. Network per run is one small XML download. The processor writes nothing to `/tmp` or `/data`. The source contributes about a hundred records in total. First and later runs take seconds.
+The published CPU and memory are ample for a feed of this size; no extra headroom is needed. Network per run is one small XML download. No scratch disk is used. The source contributes about a hundred records in total. First and later runs take seconds.
 
 ## Depends on and feeds
 

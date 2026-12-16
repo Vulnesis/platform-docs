@@ -24,8 +24,8 @@ This processor polls the RubyGems.org activity feeds, records every gem version 
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 25 min expected; stopped after 100 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN`, `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -58,7 +58,7 @@ RubyGems.org data is published under its own terms of service; gem contents are 
 - An advisory needs one piece of evidence (`eval` of decoded data, `system` or backtick execution, `Net::HTTP` exfiltration), a known-bad owner, or two weaker signals together; reputation alone never publishes. Dual-use code execution without evidence becomes a vulnerability advisory (`GCVE-110-VULN-GEM-`).
 - Versions your reviewers cleared as false positives are never flagged again. Declared authors and emails are never recorded as threat actors; an attribution pass links actors only on a substantive basis.
 - With a SystemOne endpoint configured, a decision model may drop a detection only when near-certain it is safe; without one (the on-prem default) every detection is kept.
-- Opinion: the feeds hold only the latest 50 entries each and there is no change serial. Any version pushed out of both feeds between two runs is never seen; at an hourly interval a busy hour exceeds that easily.
+- The feeds hold only the latest 50 entries each and there is no change serial. Any version pushed out of both feeds between two runs is never seen; at an hourly interval a busy hour exceeds that easily.
 - A run that stops at its time budget keeps its position at the first version it did not reach and reports the run as truncated; the next run continues from there.
 
 ## API endpoints

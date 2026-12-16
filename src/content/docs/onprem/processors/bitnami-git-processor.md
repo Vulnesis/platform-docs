@@ -24,8 +24,8 @@ This processor imports Bitnami's `BIT-*` advisories, which state which Bitnami-p
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 45 min expected; stopped after 180 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -62,8 +62,8 @@ The Vulnesis licensing appendix lists Bitnami advisories under Apache 2.0; keep 
 - A range with no fix is stored as affected from its `introduced` version onward (`lessThan` `*`). `withdrawn` advisories get state `REJECTED`. Malicious-package records are skipped.
 - With AI configured, each stored record goes through CWE and ATT&CK inference, affected-function extraction and tree-sitter query generation after its batch commits; with AI off, those fields stay empty.
 - Ranges and packages are added or updated, never deleted.
-- Shortcoming: component names are Bitnami's own (`wordpress`, `nginx`), not package-manager coordinates, so they match Bitnami images and charts, not the same software installed another way.
-- Shortcoming: a Bitnami advisory restates an upstream CVE; the description often repeats the NVD text, so expect duplicate wording across sources for one CVE.
+- Component names are Bitnami's own (`wordpress`, `nginx`), not package-manager coordinates, so they match Bitnami images and charts, not the same software installed another way.
+- A Bitnami advisory restates an upstream CVE; the description often repeats the NVD text, so expect duplicate wording across sources for one CVE.
 
 ## API endpoints
 

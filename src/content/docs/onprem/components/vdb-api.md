@@ -3,10 +3,12 @@ title: "VDB API"
 description: "The vdb-api image: its environment, health checks, resources, organization keys, and which processors each group of routes needs."
 order: 3
 sources: ["onprem-k3s/deploy/vdb-api/vdb-api.yaml", "onprem-k3s/scripts/org", "onprem-k3s/docs/operator-manual.md", "vdb-api GET /v2/spec"]
-checked: ["onprem-k3s@b85ba2a7", "vdb-api@eb3f16f"]
+checked: ["onprem-k3s@a194b46", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 ---
 The VDB API serves the database over HTTPS with the same routes, parameters and plan gates as the hosted API at `api-vdb.vulnes.is`. The [endpoint reference](/vdb-api/reference/endpoints/) applies to your install; your own `GET /v2/spec` is the authoritative list for the version you run.
+
+Set up in [install step 5](/onprem/install/5-provision/), with keys from [step 7](/onprem/install/7-organisation/) and names from [step 8](/onprem/install/8-dns-and-checks/). Settings: [Customisation](/onprem/administer/customisation/#domain-tls-and-access). Network: [Runtime traffic](/onprem/networking/runtime-traffic/).
 
 ## Image
 
@@ -28,7 +30,7 @@ It runs as uid 65532 with a read-only root filesystem and needs a writable `/tmp
 | `AUTH_BACKEND` | `local`: the API checks organization keys itself |
 | `AUTH_LOCAL_KEY` | 32 random bytes, hex. Seals every organization secret. Back it up: a new one invalidates every key |
 | `JWT_SECRET` | 32 random bytes, hex. Signs the 15-minute session tokens from `/v2/auth/token` |
-| `SNAPSHOT_BASE_URL` | `https://<your API hostname>`, so links the API writes point at your install |
+| `SNAPSHOT_BASE_URL`, `PUBLIC_BASE_URL` | `https://<your API hostname>`, so links the API writes point at your install |
 | `AI_FIREWALL_BASE_URL` | set and empty: no hosted AI Firewall gateway is advertised |
 | `SSL_CERT_FILE` | `/etc/ssl/certs/ca-certificates.crt`, the system bundle, for outbound TLS |
 | `PORT`, `LOG_LEVEL` | `3000`, `info` |

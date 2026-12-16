@@ -24,8 +24,8 @@ Imports Nozomi Networks' own product security advisories, so operators of Nozomi
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -58,8 +58,8 @@ The feed states no licence. The Vulnesis [licensing appendix](/vdb-api/sources/l
 - The first product name found in the summary is recorded; an advisory naming two products (Guardian/CMC) records one.
 - A CVSS v4.0 vector derived by keyword rules from the summary is added to the metrics.
 - No CRIT records: the products are customer-run appliances.
-- Shortcoming: the feed carries no CVE ids for Nozomi's own advisories, so the records are not linked to CVEs; a CVE lookup does not show them.
-- Shortcoming: the fixed version is in the summary prose ("before 26.5.0") and is not parsed into a version range, and Nozomi's own CVSS score (on the advisory page) is not fetched.
+- The feed carries no CVE ids for Nozomi's own advisories, so the records are not linked to CVEs; a CVE lookup does not show them.
+- The fixed version is in the summary prose ("before 26.5.0") and is not parsed into a version range, and Nozomi's own CVSS score (on the advisory page) is not fetched.
 
 ## API endpoints
 
@@ -75,7 +75,7 @@ Recommended `0 7 * * MON` (UTC), the published schedule; one or two advisories a
 
 ## Hardware
 
-The published CPU and memory fit with room to spare. One feed request of a few tens of KB per run. Writable `/tmp` only; nothing in `/data`. Database growth: a few dozen records.
+The published CPU and memory fit with room to spare. One feed request of a few tens of KB per run. Writable `/tmp` only. Database growth: a few dozen records.
 
 ## Depends on and feeds
 

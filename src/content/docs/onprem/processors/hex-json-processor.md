@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 25 min expected; stopped after 100 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN`, `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -38,7 +38,7 @@ Current at vdb-manager `de8b4e39a968`. The values change with each release: read
 
 Outbound hosts: `hex.pm`, `repo.hex.pm`, `api.github.com`, `raw.githubusercontent.com` (a third-party known-bad indicator feed), and your decision endpoint if configured.
 
-`GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY` let it read the package's linked GitHub repository, contributors and licence, and attribute malware records. Both are optional: without them the task runs and skips that enrichment.
+`GITHUB_APP_ID` and `APP_PRIVATE_KEY` let it read the package's linked GitHub repository, contributors and licence, and attribute malware records. Both are optional: without them the task runs and skips that enrichment.
 
 ## Licence and passthrough
 
@@ -61,7 +61,7 @@ Metadata comes from Hex.pm under its terms of service; check the publisher's ter
 - A malware advisory needs factual evidence (command execution, evaluating decoded data, secret exfiltration); weak signals alone never file one. A dual-use capability without evidence becomes a weakness advisory (`GCVE-110-VULN-HEX-...`), unless OpenSSF lists that release as malicious.
 - A configured, switched-on decision endpoint may clear a detection it is nearly certain is benign; without one every detection is kept. Reviewer-cleared and Vulnesis-published versions are never filed. Declared maintainers are never recorded as threat actors.
 - A run cut short keeps its position at the first package it did not reach and reports the run as truncated; the next run continues from there.
-- Opinion: Elixir builds legitimately run commands from `mix.exs` (native compilers, asset builds), so expect false positives without a decision endpoint.
+- Elixir builds legitimately run commands from `mix.exs` (native compilers, asset builds), so expect false positives without a decision endpoint.
 
 ## API endpoints
 

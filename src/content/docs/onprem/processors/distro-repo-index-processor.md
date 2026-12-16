@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 1 vCPU, 2 GiB (request and limit) |
 | Run time | about 120 min expected; stopped after 480 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -63,8 +63,8 @@ Repository indexes are public package metadata. No advisory text is stored. The 
 - An index that lists no packages is treated as a broken mirror: the error is recorded and the known packages are kept.
 - A failed repository does not stop the run; the run fails only when every repository failed.
 - Only binary packages are kept: no file lists, descriptions or dependencies.
-- Shortcoming: history starts at the first run. A build that left a repository before then is unknown.
-- Shortcoming: full RHEL repositories need an entitlement and are not read, only UBI. Arch Linux ARM and BellSoft Hardened Containers are not covered. Alpaquita lists musl and glibc repositories under one release, so a pick may name a build only the other libc has.
+- History starts at the first run. A build that left a repository before then is unknown.
+- Full RHEL repositories need an entitlement and are not read, only UBI. Arch Linux ARM and BellSoft Hardened Containers are not covered. Alpaquita lists musl and glibc repositories under one release, so a pick may name a build only the other libc has.
 - Advisories are matched per distribution family, not per release; the response says so with `releaseScoped` false.
 
 ## API endpoints

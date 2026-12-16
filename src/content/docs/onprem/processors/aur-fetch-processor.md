@@ -24,8 +24,8 @@ This processor walks the Arch User Repository newest-modified first, records eve
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 25 min expected; stopped after 100 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN`, `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -59,8 +59,8 @@ AUR recipes are user submissions under the terms Arch Linux sets for the AUR; ch
 - Versions your reviewers cleared as false positives are never flagged again. The maintainer, submitter, commit authors and emails found in the package are never recorded as threat actors; an attribution pass links actors only on a substantive basis. A declared GitHub upstream is recorded as the impersonated project.
 - With a SystemOne endpoint configured, a decision model may drop a detection only when near-certain it is safe; without one (the on-prem default) every detection is kept.
 - Reporting verdicts to OpenSourceMalware is off, and the published task gives it no credential, so nothing leaves your network that way.
-- Opinion: AUR recipes are unreviewed and usually fetch binaries or sources from elsewhere. The scan sees the recipe, not what it downloads, so a payload hosted upstream is caught only through its URL or hash.
-- Opinion: the AUR has no version ranges; every advisory affects all versions of the package.
+- AUR recipes are unreviewed and usually fetch binaries or sources from elsewhere. The scan sees the recipe, not what it downloads, so a payload hosted upstream is caught only through its URL or hash.
+- The AUR has no version ranges; every advisory affects all versions of the package.
 
 ## API endpoints
 

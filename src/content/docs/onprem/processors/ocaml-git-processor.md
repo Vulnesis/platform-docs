@@ -24,8 +24,8 @@ This processor imports the OCaml community's `OSEC-*` advisories, the only advis
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 45 min expected; stopped after 180 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -63,8 +63,8 @@ The Vulnesis licensing appendix lists the OCaml advisory database under Creative
 - Any fenced code block tagged with a programming language creates an exploit entry: "the advisory contains code", not a verified exploit.
 - No AI enrichment runs in this processor.
 - A run that stops at its time limit keeps its position at the first file it did not reach and reports the run as truncated; the next run continues from there.
-- Shortcoming: `>` is stored as inclusive, so the boundary version itself is wrongly shown as affected; `!=` exclusions are lost. Opam versions are labelled `semver` although opam ordering differs.
-- Shortcoming: an advisory whose block cannot be parsed is skipped with a log line and no record.
+- `>` is stored as inclusive, so the boundary version itself is wrongly shown as affected; `!=` exclusions are lost. Opam versions are labelled `semver` although opam ordering differs.
+- An advisory whose block cannot be parsed is skipped with a log line and no record.
 
 ## API endpoints
 

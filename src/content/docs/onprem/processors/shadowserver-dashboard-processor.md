@@ -24,8 +24,8 @@ This processor reads the Shadowserver Foundation's public honeypot dashboard and
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -61,7 +61,7 @@ Shadowserver's terms restrict redistribution and resale of its data; read the Fo
 - Tags that are not CVEs (Exploit-DB, CNVD, Microsoft bulletin, ZDI ids, free text) are classified and kept; only CVE tags join to CVE records.
 - Re-runs refresh the same day's counts instead of adding rows.
 - Raw panel responses are archived to the object store; failed fetches are quarantined there.
-- Opinion: the source is a scraped dashboard, not an API, so layout changes upstream can silently empty a panel. The ranking only shows the top vulnerabilities of each day; a CVE exploited at low volume never appears, so absence means "not in the top list", not "not exploited".
+- The source is a scraped dashboard, not an API, so layout changes upstream can silently empty a panel. The ranking only shows the top vulnerabilities of each day; a CVE exploited at low volume never appears, so absence means "not in the top list", not "not exploited".
 
 ## API endpoints
 

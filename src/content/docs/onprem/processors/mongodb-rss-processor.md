@@ -24,8 +24,8 @@ Imports MongoDB's security alerts for MongoDB Server, its drivers and tools, wit
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 15 min expected; stopped after 60 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -61,9 +61,9 @@ The alerts are MongoDB content under MongoDB's website terms; no open licence is
 - Version phrases are parsed: "versions prior to X" becomes affected below X; "versions A to B" becomes A up to and including B; "version X" becomes that single version.
 - A CVSS v4.0 vector derived by keyword rules from the description is added to the metrics beside MongoDB's score.
 - CRIT staging is on in the published command: an alert that mentions Atlas produces a record for the Atlas service. Alerts with no mapped product are offered to CRIT inference.
-- Shortcoming: the stated score has no vector, so the API shows a `cvssV3_1` score with a null vector.
-- Shortcoming: "prior to and including X" is parsed the same as "prior to X", so version X is shown as fixed when it is in fact affected.
-- Shortcoming: product names come from prose (for example "MongoDB Server v6.0"), not package coordinates, so they rarely match an SBOM component by name alone.
+- The stated score has no vector, so the API shows a `cvssV3_1` score with a null vector.
+- "prior to and including X" is parsed the same as "prior to X", so version X is shown as fixed when it is in fact affected.
+- Product names come from prose (for example "MongoDB Server v6.0"), not package coordinates, so they rarely match an SBOM component by name alone.
 
 ## API endpoints
 
@@ -80,7 +80,7 @@ Recommended `0 6 * * 0` (UTC, Sunday), the published schedule. MongoDB releases 
 
 ## Hardware
 
-The published CPU and memory fit with room to spare. One feed request of well under 1 MB per run. Writable `/tmp` only; nothing in `/data`. Database growth: about a hundred records on the first run, a few a month after.
+The published CPU and memory fit with room to spare. One feed request of well under 1 MB per run. Writable `/tmp` only. Database growth: about a hundred records on the first run, a few a month after.
 
 ## Depends on and feeds
 

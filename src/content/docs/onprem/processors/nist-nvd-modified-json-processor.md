@@ -24,8 +24,8 @@ This processor keeps NVD records current. NVD adds its analysis (CVSS, CPE confi
 | CPU and memory | 0.25 vCPU, 1 GiB (request and limit) |
 | Run time | about 165 min expected; stopped after 660 min |
 | Required credentials | `NIST_API_KEY` |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -62,11 +62,12 @@ NVD data is a US government work and is not subject to copyright. NVD asks users
 - Each update replaces the CPE ranges stored before for that product.
 - If the run stops before storing the whole window, the processor does not mark the run done, so the next run starts from the same point.
 - When AI is configured, the affected-versions, ATT&CK, CWE and tree-sitter passes run for each stored record until the time budget is spent. With AI off, nothing is inferred.
-- Opinion: NVD frequently re-touches large numbers of old records in one day (reference or CPE dictionary clean-ups), which makes some runs much longer than others without changing what the API returns.
+- NVD frequently re-touches large numbers of old records in one day (reference or CPE dictionary clean-ups), which makes some runs much longer than others without changing what the API returns.
+
 ## API endpoints
 
 - `/v2/vuln/{identifier}`: the record with `x_dataSource: "nist-nvd"`; `/v2/info/{identifier}` lists `nist-nvd` in `sources`.
-- `/v2/vuln/{identifier}/affected`, `/timeline`, `/cwe-guidance`, `/attack-techniques`, `/tree-sitter`, `/v2/triage`.
+- `/v2/vuln/{identifier}/affected`, `/timeline`, `/cwe-guidance`, `/attack-techniques`, `/v2/triage`, and `/v1/vuln/{identifier}/tree-sitter`.
 
 **Raw endpoint:** none. Each record is archived to the object store as JSON but no route serves it.
 

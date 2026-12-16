@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -63,7 +63,7 @@ The Vulnesis licensing appendix lists CERT-UA under CC-BY 4.0: redistribution is
 - Only the feed's current items are read. If more articles are published between two runs than the feed holds, the older ones are missed for good; there is no back-catalogue fetch.
 - Descriptions are stored in Ukrainian only. No affected products or CWE are written: the feed has no structured product data.
 - No AI calls are made, although the manifest passes AI settings to the task.
-- Opinion: the CVE-to-article link is only as good as a text match, so treat `cert-ua` presence on a CVE as "mentioned by CERT-UA", not "assessed by CERT-UA".
+- The CVE-to-article link is only as good as a text match, so treat `cert-ua` presence on a CVE as "mentioned by CERT-UA", not "assessed by CERT-UA".
 
 ## API endpoints
 

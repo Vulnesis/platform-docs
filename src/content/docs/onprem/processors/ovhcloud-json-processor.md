@@ -24,8 +24,8 @@ Adds a reference to OVHcloud's status-page incident on CVE records you already h
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 15 min expected; stopped after 60 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -58,7 +58,7 @@ Status pages are OVHcloud content under its website terms; no open licence is st
 - The same CVE in incidents on two status pages gives two references.
 - CRIT staging is on in the published command: one record per CVE and source record for the OVHcloud service the incident names. Incidents with no mapped product are offered to CRIT inference.
 - Every run inserts every reference again: duplicates are not detected, so each CVE record gains one more copy of the same OVHcloud link per run. Run this processor sparingly.
-- Shortcoming: incidents are operational notices, not advisories: no OVHcloud id, no score, no affected versions, and the CVE is often added in a later update rather than the title.
+- Incidents are operational notices, not advisories: no OVHcloud id, no score, no affected versions, and the CVE is often added in a later update rather than the title.
 
 ## API endpoints
 
@@ -74,7 +74,7 @@ Recommended `0 6 * * THU` (UTC), the published schedule, and no more often: CVE 
 
 ## Hardware
 
-The published CPU and memory fit with room to spare. Network per run is up to 120 small JSON pages (six status pages, up to 20 each), a few MB. Writable `/tmp` only; nothing in `/data`. Database growth is small per run but cumulative because of the duplicate references.
+The published CPU and memory fit with room to spare. Network per run is up to 120 small JSON pages (six status pages, up to 20 each), a few MB. Writable `/tmp` only. Database growth is small per run but cumulative because of the duplicate references.
 
 ## Depends on and feeds
 

@@ -24,8 +24,8 @@ This processor imports every publicly disclosed HackerOne report: one `H1-<repor
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -64,7 +64,7 @@ Report content belongs to the reporting researcher under HackerOne's Finder term
 - Each CVE id in `cve_ids` gets a minimal placeholder record if it is not in your VDB.
 - Every upstream record is archived to the object store when a bucket is configured.
 - A run that hits its time budget, or a page that fails twice, ends the run normally and the next run starts after that run's end time, so reports between are skipped until a full re-run.
-- Opinion: most disclosed reports carry no CVE id, no vector and no body, so the `H1-` records are thin: a title, a programme and a rating.
+- Most disclosed reports carry no CVE id, no vector and no body, so the `H1-` records are thin: a title, a programme and a rating.
 - Bug bounty entries are matched to a CVE by text, so a lookup for `CVE-2024-1234` can also return reports that name `CVE-2024-12345`.
 
 ## API endpoints

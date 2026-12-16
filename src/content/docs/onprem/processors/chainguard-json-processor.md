@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -57,9 +57,9 @@ The feed carries no licence statement. The Vulnesis licensing appendix lists Cha
 - Ids are upper-cased and duplicates removed; packages with no `secfixes` are skipped.
 - The feed is hashed and an unchanged feed is skipped. A run that stops at its time limit records the last package written and the next run resumes after it; the feed is marked done only after a complete pass with no errors.
 - Every affected row is attributed to the `chainguard-images` registry (`cgr.dev/chainguard/wolfi-base`).
-- Shortcoming: ranges are only added, never removed, so a corrected fixed version upstream leaves the old range in place beside the new one.
-- Shortcoming: in the secdb convention the `0` key lists vulnerabilities that do not affect the package. The processor stores them as affecting every version with no fix, so `/affected` shows them as unfixed. The CLI's distribution matcher ignores such wildcard rows.
-- Shortcoming: package names containing a dot (versioned streams such as `python-3.12`) are filtered out of `/fixes/distributions` by the API's junk-vendor check; they still appear in `/affected`.
+- Ranges are only added, never removed, so a corrected fixed version upstream leaves the old range in place beside the new one.
+- In the secdb convention the `0` key lists vulnerabilities that do not affect the package. The processor stores them as affecting every version with no fix, so `/affected` shows them as unfixed. The CLI's distribution matcher ignores such wildcard rows.
+- Package names containing a dot (versioned streams such as `python-3.12`) are filtered out of `/fixes/distributions` by the API's junk-vendor check; they still appear in `/affected`.
 
 ## API endpoints
 

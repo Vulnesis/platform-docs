@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 1 GiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -61,8 +61,8 @@ The pages are subject to Wiz's website terms; the [licensing appendix](/vdb-api/
 - Once an id has a `wiz` record it is never fetched again, so later Wiz edits are not picked up.
 - The task runs with `--emit-crit=true`. Records that name a cloud provider, service and resource type are staged as CRIT candidates in the object store; this processor does not publish them itself. Records it cannot match are offered to [crit-inference-processor](/onprem/processors/crit-inference-processor/), whose results appear labelled `wiz:ai`.
 - No AI enrichment runs in this processor.
-- Shortcoming: Wiz exposes CVSS components and a score but no vector string, so `metrics` carries a score and severity only, typed v3.1 unless only v2 data exists.
-- Shortcoming: affected rows are the cross product of software names and source feed names, with the feed (for example "GitHub Advisory Database") as `vendor` and only one platform kept per feed. Per-platform affected versions and `hasFix` are not stored.
+- Wiz exposes CVSS components and a score but no vector string, so `metrics` carries a score and severity only, typed v3.1 unless only v2 data exists.
+- Affected rows are the cross product of software names and source feed names, with the feed (for example "GitHub Advisory Database") as `vendor` and only one platform kept per feed. Per-platform affected versions and `hasFix` are not stored.
 
 ## API endpoints
 

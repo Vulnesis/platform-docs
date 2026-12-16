@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 25 min expected; stopped after 100 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN`, `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -38,7 +38,7 @@ Maven Central (Sonatype) is the main JVM repository and publishes continuously a
 
 Outbound hosts: `search.maven.org`, `repo1.maven.org`, `api.github.com`, `raw.githubusercontent.com` (a third-party known-bad indicator feed), and your decision endpoint if configured.
 
-`GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY` let it read the GitHub repository named in the POM `scm` or `url`, and attribute malware records. Both are optional: without them the task runs and skips that enrichment.
+`GITHUB_APP_ID` and `APP_PRIVATE_KEY` let it read the GitHub repository named in the POM `scm` or `url`, and attribute malware records. Both are optional: without them the task runs and skips that enrichment.
 
 ## Licence and passthrough
 
@@ -60,7 +60,7 @@ Maven Central content is under Sonatype's repository terms, which discourage hea
 - JAR bytecode is not analysed: only the POM and, for script-running builds, scripts, manifests and configuration files in the JAR.
 - A malware advisory needs factual evidence; weak signals alone never file one. A dual-use capability without evidence becomes a weakness advisory (`GCVE-110-VULN-MAVEN-...`), unless OpenSSF lists that release as malicious.
 - A configured, switched-on decision endpoint may clear a detection it is nearly certain is benign; without one every detection is kept. Reviewer-cleared and Vulnesis-published versions are never filed. Declared publishers are never recorded as threat actors.
-- Opinion: `search.maven.org` is Sonatype's legacy search index, and Vulnesis observed it stop receiving new artifacts in mid-2026. When it is stale, runs record nothing; check that runs report a non-zero `scanned` count.
+- `search.maven.org` is Sonatype's legacy search index, and Vulnesis observed it stop receiving new artifacts in mid-2026. When it is stale, runs record nothing; check that runs report a non-zero `scanned` count.
 - `/v2/malware/maven/{package}` returns these advisories.
 
 ## API endpoints

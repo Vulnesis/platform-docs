@@ -24,8 +24,8 @@ This processor downloads a fixed set of community Snort rule files from GitHub, 
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 15 min expected; stopped after 60 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -35,7 +35,7 @@ Current at vdb-manager `de8b4e39a968`. The values change with each release: read
 
 Two GitHub repositories publish plain-text Snort 2.x rule files: `travisbgreen/hunting-rules` (one `hunting.rules` file) and `thereisnotime/Snort-Rules` (15 category files such as `server-samba.rules`, `file-pdf.rules`, `exploit-kit.rules` and three `so_rules` files). Both change rarely; months can pass without a commit. Only a few thousand rules in these files carry a vulnerability reference.
 
-The processor downloads the 16 files on every run over HTTPS from `raw.githubusercontent.com`; no GitHub credential is used and nothing is cloned to `/data`.
+The processor downloads the 16 files on every run over HTTPS from `raw.githubusercontent.com`; no GitHub credential is used and nothing is cloned to the scratch volume.
 
 ## Licence and passthrough
 
@@ -62,8 +62,8 @@ The rule text is served as published, tagged `community-snort`. Neither reposito
 - For each CVE reference, an empty per-source vulnerability record tagged `community-snort` is created if needed so the link can be stored. It has no title or dates.
 - A rule id already stored is skipped on later runs. Upstream revisions of an existing rule (a new `rev`) are not picked up, and rules deleted upstream stay.
 - A file that fails to download is skipped and the run continues; the run fails only when all 16 files fail.
-- Shortcoming: the URL list is fixed in the image. New files added to either repository are not collected.
-- Shortcoming: community rules rarely carry `metadata` fields, so `confidence`, `signatureSeverity` and MITRE ids are often empty compared with Emerging Threats rules.
+- The URL list is fixed in the image. New files added to either repository are not collected.
+- Community rules rarely carry `metadata` fields, so `confidence`, `signatureSeverity` and MITRE ids are often empty compared with Emerging Threats rules.
 
 ## API endpoints
 
@@ -81,7 +81,7 @@ Recommended `0 9 * * 1`: weekly is enough for repositories that change a few tim
 
 ## Hardware
 
-The published CPU and memory fit with room to spare; files are parsed in memory. Writable `/tmp` is enough; `/data` is unused. Network per run is a few megabytes. The first run stores a few thousand rules; later runs store only new ones. Database growth is a few thousand rule and exploit records in total.
+The published CPU and memory fit with room to spare; files are parsed in memory. Writable `/tmp` is enough. Network per run is a few megabytes. The first run stores a few thousand rules; later runs store only new ones. Database growth is a few thousand rule and exploit records in total.
 
 ## Depends on and feeds
 

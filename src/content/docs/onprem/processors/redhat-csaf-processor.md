@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 90 min expected; stopped after 360 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -64,8 +64,8 @@ Red Hat publishes its security data, including CSAF and VEX, under Creative Comm
 - The published CronJob reads `changes.csv`, not `index.txt`. A full history load needs a one-off run with the `-mode backfill` argument, which has no time limit.
 - Each advisory is also counted under `redhat-hardened` in `/v2/alpine/registries`.
 - With AI configured, each stored advisory is queued for CWE, ATT&CK, affected-code and tree-sitter inference.
-- Shortcoming: fixed builds are encoded in product names and version branches, so versions read as RPM NEVRA strings, not ranges.
-- Shortcoming: one CVE often appears under several advisories (RHEL 8, RHEL 9, OpenShift).
+- Fixed builds are encoded in product names and version branches, so versions read as RPM NEVRA strings, not ranges.
+- One CVE often appears under several advisories (RHEL 8, RHEL 9, OpenShift).
 
 ## API endpoints
 

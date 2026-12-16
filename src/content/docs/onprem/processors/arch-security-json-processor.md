@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -62,8 +62,8 @@ The group `name` (AVG id), `severity`, `type`, `ticket` and `advisories` (ASA id
 - Each (CVE, package) is rewritten as a unit, so a group that moves from `Vulnerable` to `Fixed` does not leave the open range behind. Unchanged pairs are skipped.
 - A CVE no source holds yet gets an empty placeholder under MITRE for that processor to fill.
 - The feed is hashed; an unchanged feed ends the run. A body that is not a non-empty JSON array fails the run. A truncated run is not marked done.
-- Shortcoming: AUR packages are not covered; they share the `alpm` purl type but are matched on upstream names only.
-- Shortcoming: the tracker is maintained by hand and has no severity scoring or release data beyond one version pair per group. A group left at `Vulnerable` or `Unknown` does not prove Arch has not shipped a fix.
+- AUR packages are not covered; they share the `alpm` purl type but are matched on upstream names only.
+- The tracker is maintained by hand and has no severity scoring or release data beyond one version pair per group. A group left at `Vulnerable` or `Unknown` does not prove Arch has not shipped a fix.
 
 ## API endpoints
 

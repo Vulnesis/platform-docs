@@ -24,8 +24,8 @@ Imports every Microsoft security advisory from MSRC's CSAF feed, including the K
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 90 min expected; stopped after 360 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -67,13 +67,13 @@ The documents are published by Microsoft under its website terms of use and carr
 - CRIT records for Azure services are not produced on the published command; adding `--emit-crit=true` to the processor's arguments turns them on.
 - The record is keyed on `msrc_CVE-...`, so CVE records reach MSRC content through `x_aliases`. A `msrc_CVE-` id is found by direct lookup when sent in its stored case.
 - `csafUrl`, `vexUrl` and `manifestUrl` in the MSRC routes link the archived documents. With `PUBLIC_BASE_URL` set (onprem-k3s sets it to your API hostname), these links point at `/v2/archive-files/...` on your own API, served from your bucket.
-- Shortcoming: affected products are Microsoft product names (for example "Windows Server 2022"), with KB build numbers rather than version ranges.
+- Affected products are Microsoft product names (for example "Windows Server 2022"), with KB build numbers rather than version ranges.
 
 ## API endpoints
 
 - [`/v2/msrc/patch-tuesdays`, `/v2/msrc/patch-tuesday/{date}` and `/v2/msrc/patch-tuesday-preparation`](/vdb-api/reference/endpoints/): releases with advisories, product families, KB articles and exploitation flags.
 - [`/v2/vuln/{identifier}`](/vdb-api/reference/endpoints/): the CVE record lists the MSRC advisory in `x_aliases`.
-- With AI enrichment: `/v2/vuln/{identifier}/cwe-guidance`, `/attack-techniques` and `/tree-sitter` for the advisory.
+- With AI enrichment: `/v2/vuln/{identifier}/cwe-guidance`, `/attack-techniques` and `/v1/vuln/{identifier}/tree-sitter` for the advisory.
 
 **Raw endpoint:** none. CSAF and VEX documents are archived to the object store and reached through the archive links in the MSRC routes.
 
@@ -83,7 +83,7 @@ Recommended `30 19 * * *` (UTC): after the Patch Tuesday release, so a release l
 
 ## Hardware
 
-The published CPU and memory fit; fetching is rate-limited to about three requests a second, so more CPU does not help. A full pass of about 11,500 documents takes close to an hour and transfers hundreds of MB. The first run can stop at its time budget and the next run continues from stored hashes. Writable `/tmp` only; nothing in `/data`. Database growth: about 11,500 advisories with tens of thousands of product and KB rows.
+The published CPU and memory fit; fetching is rate-limited to about three requests a second, so more CPU does not help. A full pass of about 11,500 documents takes close to an hour and transfers hundreds of MB. The first run can stop at its time budget and the next run continues from stored hashes. Writable `/tmp` only. Database growth: about 11,500 advisories with tens of thousands of product and KB rows.
 
 ## Depends on and feeds
 

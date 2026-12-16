@@ -3,7 +3,7 @@ title: "Hardware"
 description: "Host, disk and memory requirements for the self-hosted data platform, and the processor load from the published schedules."
 order: 4
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/config/example.env", "onprem-k3s/deploy/vdb-api/vdb-api.yaml", "processors.json@de8b4e39"]
-checked: ["onprem-k3s@b85ba2a7", "vdb-manager@de8b4e39"]
+checked: ["onprem-k3s@a194b46", "vdb-manager@de8b4e39"]
 updated: "16 Dec 2026"
 ---
 ## Requirements
@@ -27,10 +27,10 @@ The images are x86_64 (linux/amd64).
 |---|---|---|
 | Postgres | `PG_MEMORY_REQUEST` (default 6 GiB) | `PG_MEMORY_LIMIT` (default 10 GiB), with `PG_SHARED_BUFFERS` 4 GB and `PG_EFFECTIVE_CACHE_SIZE` 12 GB |
 | VDB API | 0.5 CPU, 1 GiB per replica | 3 GiB per replica |
-| All processors together | `PROCESSORS_CPU` (default 4) and `PROCESSORS_MEMORY` (default 8 GiB) | the same, as a quota |
+| All processors together | `PROCESSORS_CPU` (default 4) and `PROCESSORS_MEMORY` (default 12 GiB) | the same, as a quota |
 | Object store, k3s, Traefik, cert-manager | about 1 to 2 GiB | |
 
-The defaults suit the 16 GB minimum host and a subset of processors. For all processors on a 32 GB host, raise Postgres to about 8 GB shared buffers and 20 GB effective cache, and the processor budget to 8 CPU and 16 GiB; the load figures below explain why.
+The defaults add up to about 24 GiB of requests and 30 GiB of limits, so they fit a 32 GB host. The k3s reservations (`onprem.k3s.systemReserved` and `kubeReserved`, 3 GiB together) are part of that sum. On a 16 GB host, lower `PROCESSORS_MEMORY` and run a subset of processors: a task that needs more than the budget never starts, and the largest task needs 7 GiB. With more than 32 GB, raise Postgres to about 8 GB shared buffers and 20 GB effective cache, and the processor budget to 8 CPU and 16 GiB; the load figures below explain why.
 
 ## Processor load
 
@@ -46,12 +46,24 @@ All 160 enabled processors on their published schedules. These are upper bounds:
 | Peak concurrent memory requests | 35.5 GiB |
 | Largest single task | 1 vCPU, 7 GiB |
 
-Current at vdb-manager `de8b4e39a968`; computed from the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) by the docs generator. A processor budget below the peak is safe: runs that do not fit wait for capacity, as long as the budget is at least the largest single task.
+Current at vdb-manager `de8b4e39a968`; the live values are in [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json). A processor budget below the peak is safe: runs that do not fit wait for capacity, as long as the budget is at least the largest single task.
 <!-- /processors-json:generated -->
 
 Each processor runs with its CPU and memory as both request and limit, so the quota (`PROCESSORS_CPU`, `PROCESSORS_MEMORY` in onprem-k3s, or your own scheduler's limits) decides how many run at once. Runs that would exceed it wait until capacity frees, up to each run's deadline. The quota must be at least the largest single task, or that task never starts.
 
 Most load comes from a small number of tasks: the hourly and half-hourly package registry processors, the 15-minute enrichers, and a few large daily imports (NVD, MITRE CVE, VulnCheck NVD, the Ubuntu and CVE prefix imports). A subset sized for one purpose, such as distribution and ecosystem advisories for SCA only, runs comfortably within the minimum host. Each processor page gives its own sizing notes.
+
+## Seeding time by disk type
+
+[Seeding](/onprem/install/6-seed/) copies a full database and rebuilds its indexes. Write IOPS on the data disk is the limit, because of the data layout and the indexing.
+
+| Data disk | Up to |
+|---|---|
+| NVMe | 5 hours |
+| SSD | 35 hours |
+| Spinning disks | 80 hours |
+
+The same disk decides how the large daily runs perform afterwards. Size the machine before [install step 4](/onprem/install/4-host/).
 
 ## First load
 

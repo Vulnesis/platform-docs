@@ -24,8 +24,8 @@ This processor imports Google Project Zero's list of 0-day vulnerabilities seen 
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 15 min expected; stopped after 60 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -58,7 +58,7 @@ The sheet is published openly with no stated licence; treat it as Google content
 - The sentinel `???` in date and URL columns is treated as unknown.
 - Bug types without a mapping keep only the description, with no CWE.
 - Rows are written in batches of 100; rows that fail are quarantined to the object store, and the CSV is archived there.
-- Opinion: the sheet is hand-maintained. Date Discovered is unknown for most rows, so dates rest on the patch date; vulnerability types are free text; there is no affected-version data, so these records say "exploited", not "which versions".
+- The sheet is hand-maintained. Date Discovered is unknown for most rows, so dates rest on the patch date; vulnerability types are free text; there is no affected-version data, so these records say "exploited", not "which versions".
 
 ## API endpoints
 

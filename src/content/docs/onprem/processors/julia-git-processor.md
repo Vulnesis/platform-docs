@@ -24,8 +24,8 @@ This processor does not import an advisory database. It watches the Julia Genera
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 25 min expected; stopped after 100 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN`, `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -58,12 +58,12 @@ The General registry metadata is published under the MIT licence; check the repo
 
 - An advisory is issued only on evidence-class findings: shell execution in `build.jl`, download then `include` or `eval`, decoded payloads passed to `eval`, environment exfiltration, or a known-bad indicator match. Weaker signals alone only annotate the package version.
 - A package version cleared by human curation is never issued an advisory.
-- When a SystemOne or TypeSafe decision endpoint is configured (`SYSTEMONE_URL` with `SYSTEMONE_API_KEY`), it can drop a detection it judges near-certainly benign. Without one, every detection is kept.
+- When a SystemOne or TypeSafe decision endpoint is configured (`SYSTEMONE_URL`), it can drop a detection it judges near-certainly benign. Without one, every detection is kept.
 - Bot commit authors (JuliaRegistrator, GitHub Actions) are never treated as threat actors. Neither is the package's declared identity.
 - The processor saves the registry HEAD at the end of each run and next time scans only packages changed since then. A first run scans the last 300 commits, not the whole registry.
 - Without GitHub App credentials the task runs in a reduced mode: versions are recorded, but no build scripts are fetched, so detection has nothing to scan. Use your own GitHub App.
-- Shortcoming: packages skipped because of the time budget or a GitHub rate limit are not revisited until their registry files change again. A full first pass needs about 25,000 GitHub API requests, several hours of an App's hourly limit.
-- Shortcoming: only `deps/build.jl` is scanned. Malicious code in a package's `src/`, loaded at `using` time, is not detected.
+- Packages skipped because of the time budget or a GitHub rate limit are not revisited until their registry files change again. A full first pass needs about 25,000 GitHub API requests, several hours of an App's hourly limit.
+- Only `deps/build.jl` is scanned. Malicious code in a package's `src/`, loaded at `using` time, is not detected.
 
 ## API endpoints
 

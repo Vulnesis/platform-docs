@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -59,7 +59,7 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists Tailscale among vend
 - When a bulletin names a CVE, the first CVE becomes the record id and the TS id is its alias. When it names none, the TS id is the record id.
 - The published task passes `--emit-crit=true`: each bulletin produces a cloud resource (CRIT) record under provider `tailscale`, with the service chosen from keywords (ACL and coordination issues as provider-fixed, client and daemon issues as needing a version update).
 - Vendor and product are recorded as Tailscale; no affected versions are stored, although bulletins state fixed versions in prose.
-- Opinion: a bulletin with more than one CVE keeps only the first; the others are not linked. Fixed versions exist only as text, so the CLI cannot gate on them.
+- A bulletin with more than one CVE keeps only the first; the others are not linked. Fixed versions exist only as text, so the CLI cannot gate on them.
 
 ## API endpoints
 
@@ -75,7 +75,7 @@ Recommended: `0 6 * * SUN`, the published schedule, given two or three bulletins
 
 ## Hardware
 
-The published CPU and memory are ample. Network per run is one small XML file. No writes to `/tmp` or `/data`. The source adds a few dozen records. Runs finish in seconds.
+The published CPU and memory are ample. Network per run is one small XML file. No scratch disk is used. The source adds a few dozen records. Runs finish in seconds.
 
 ## Depends on and feeds
 

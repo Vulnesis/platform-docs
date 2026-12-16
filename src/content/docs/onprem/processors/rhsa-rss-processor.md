@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -60,9 +60,9 @@ The feed and errata pages are Red Hat content under Red Hat's website terms; Red
 - The processor records a hash of each item's id, date, title and description and skips items it has already stored unchanged.
 - Each CVE is written separately, so one failing CVE does not lose the rest of the erratum.
 - With AI configured, each stored CVE is queued for CWE, ATT&CK, affected-code and tree-sitter inference; without it those passes are skipped.
-- Shortcoming: the feed has no CVE ids, no package versions and no scores. Affected product is free text from the title, with no versions, so use [`redhat-csaf-processor`](/onprem/processors/redhat-csaf-processor/) for fixed builds.
-- Shortcoming: CVE extraction scans the errata page HTML. A layout change on Red Hat's site would yield no CVEs, and such errata would land under their RHSA id.
-- Shortcoming: the feed is a short rolling window with no history.
+- The feed has no CVE ids, no package versions and no scores. Affected product is free text from the title, with no versions, so use [`redhat-csaf-processor`](/onprem/processors/redhat-csaf-processor/) for fixed builds.
+- CVE extraction scans the errata page HTML. A layout change on Red Hat's site would yield no CVEs, and such errata would land under their RHSA id.
+- The feed is a short rolling window with no history.
 
 ## API endpoints
 

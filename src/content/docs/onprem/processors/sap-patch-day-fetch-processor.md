@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -61,7 +61,7 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists SAP under restricted
 - CVE-less rows (for example malicious package notices) are stored under their `SAP-` id with no alias.
 - The CVSS score and severity are not stored as metrics, and product and versions are not stored as affected entries: both reach the API only inside the description text.
 - The published task passes `--emit-crit=true`, so notes whose product maps to an SAP cloud or on-premise service also produce cloud resource (CRIT) records. Their confidence is capped at medium because the note body is not readable.
-- Opinion: version lists are free text ("SAP_BW 750, 752, 753") with no ranges or fixed versions, so the API cannot answer "is my version affected" for SAP. Notes revised on a past month's page after the month ends are not picked up in current mode.
+- Version lists are free text ("SAP_BW 750, 752, 753") with no ranges or fixed versions, so the API cannot answer "is my version affected" for SAP. Notes revised on a past month's page after the month ends are not picked up in current mode.
 
 ## API endpoints
 
@@ -77,7 +77,7 @@ Recommended: `0 16 * * TUE`, the published schedule. It catches Patch Day on the
 
 ## Hardware
 
-The published CPU and memory fit both modes. A backfill downloads about a dozen HTML pages; a current-mode run downloads one. No writes to `/tmp` or `/data`. The source adds a few hundred records after a backfill and a handful each month.
+The published CPU and memory fit both modes. A backfill downloads about a dozen HTML pages; a current-mode run downloads one. No scratch disk is used. The source adds a few hundred records after a backfill and a handful each month.
 
 ## Depends on and feeds
 

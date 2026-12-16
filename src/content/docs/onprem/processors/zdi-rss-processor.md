@@ -24,8 +24,8 @@ This processor reads the Zero Day Initiative's published-advisory RSS feed for t
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -61,8 +61,8 @@ ZDI publishes no explicit licence for its advisories or feed; check Trend Micro'
 - Two ZDI advisories that list the same first CVE share one `zdi` record, so the later one replaces the earlier.
 - The attack vector, authentication and user-interaction phrases in the description are recognised but not stored. ZDI publishes a score without a vector.
 - Every advisory is archived to the object store when a bucket is configured.
-- Opinion: the ZDI score is stored where the CVSS vector normally sits, so `vectorString` holds a bare number such as `7.8` and `baseScore` is empty. Read the score from `vectorString` for `zdi` records.
-- Opinion: vendor and product are guessed from the wording of the title, so multi-word vendor and product names can be split wrongly. Treat `affected[]` from `zdi` as a hint, not a product match.
+- The ZDI score is stored where the CVSS vector normally sits, so `vectorString` holds a bare number such as `7.8` and `baseScore` is empty. Read the score from `vectorString` for `zdi` records.
+- Vendor and product are guessed from the wording of the title, so multi-word vendor and product names can be split wrongly. Treat `affected[]` from `zdi` as a hint, not a product match.
 
 ## API endpoints
 

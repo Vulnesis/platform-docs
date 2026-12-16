@@ -24,8 +24,8 @@ Imports Elastic's security announcements for Elasticsearch, Kibana, Logstash, Be
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 15 min expected; stopped after 60 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -60,7 +60,7 @@ The announcements are Elastic content on Elastic's forum, under Elastic's websit
 - When the primary id is a CVE, other CVEs in the same announcement are not linked to it (co-listed CVEs are treated as a bundle, not aliases); the `ESA-` and `GHSA-` links stay.
 - The `ESA-` id and any `GHSA-` id not held by another source get a bare placeholder record under `elastic` with no title and no date.
 - CRIT staging is on in the published command: one record for Elastic Cloud (provider-fixed, automatic) and one for the named self-managed product, `vex_status` `fixed`.
-- Shortcoming: the feed carries no CVSS score, affected versions or fixed versions in structured form, so the API shows none for this source.
+- The feed carries no CVSS score, affected versions or fixed versions in structured form, so the API shows none for this source.
 
 ## API endpoints
 
@@ -77,7 +77,7 @@ Recommended `0 9 * * *` (UTC), the published schedule. Elastic posts several ann
 
 ## Hardware
 
-The published CPU and memory fit with room to spare. One feed request per run, well under 1 MB. Writable `/tmp` only; nothing in `/data`. Database growth: tens of records a month.
+The published CPU and memory fit with room to spare. One feed request per run, well under 1 MB. Writable `/tmp` only. Database growth: tens of records a month.
 
 ## Depends on and feeds
 

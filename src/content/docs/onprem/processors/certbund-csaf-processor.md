@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -62,7 +62,7 @@ The documents come from the `white` (TLP:WHITE) CSAF distribution, which BSI pub
 - Affected entries carry vendor and product names only. Version text stays inside the product name (for example "Oracle Java SE < 8u401"), so there are no version ranges and no fixed versions.
 - Remediation text is not kept; only remediation URLs become references.
 - Vulnesis derives a CVSS v4.0 vector from the description with English keyword rules. On German text this produces unreliable vectors, and the API labels them with source `certbund`, so they look like BSI scores.
-- Opinion: BSI's CSAF almost never carries CVSS or CWE, so the value here is the German summaries and the product list, not scoring. Product names are free text and do not match package names or CPEs.
+- BSI's CSAF almost never carries CVSS or CWE, so the value here is the German summaries and the product list, not scoring. Product names are free text and do not match package names or CPEs.
 
 ## API endpoints
 

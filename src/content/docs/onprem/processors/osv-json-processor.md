@@ -24,8 +24,8 @@ rawEndpoint: "`/v2/raw/osv/{cveId}`"
 | CPU and memory | 0.25 vCPU, 2 GiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -67,15 +67,15 @@ OSV.dev data keeps the licence of each contributing database: for example GHSA, 
 - Ubuntu's own priority severity is dropped; CVSS vectors are kept.
 - The processor records each ecosystem archive's hash and each file's hash and skips unchanged ones. Ecosystems are taken in rotation and a run stops at its time budget; an unfinished ecosystem is first in line next run.
 - With an LLM gateway configured, each stored record queues AI passes for affected functions, ATT&CK techniques, CWE and tree-sitter queries.
-- Opinion: the same vulnerability arrives several times (the CVE record, the GHSA record and each distribution's OSV copy), so expect several per-source records per CVE.
-- Opinion: distribution ecosystems use their own version schemes and many entries list only explicit versions, not ranges.
+- The same vulnerability arrives several times (the CVE record, the GHSA record and each distribution's OSV copy), so expect several per-source records per CVE.
+- Distribution ecosystems use their own version schemes and many entries list only explicit versions, not ranges.
 
 ## API endpoints
 
 - `/v2/vuln/{identifier}`: per-source record with `x_dataSource` `osv`, looked up by the OSV id.
 - `/v2/vuln/{identifier}/affected`, `/affected-packages`, `/fixes/registry`: package ranges and fixed versions.
 - `/v2/cli.sca`: OSV ranges are used in SCA matching for `vulnesis scan`.
-- `/v2/vuln/{identifier}/cwe-guidance`, `/attack-techniques`, `/tree-sitter`: AI-derived data when AI is on.
+- `/v2/vuln/{identifier}/cwe-guidance`, `/attack-techniques` and `/v1/vuln/{identifier}/tree-sitter`: AI-derived data when AI is on.
 
 **Raw endpoint:** `/v2/raw/osv/{cveId}` takes the OSV advisory's own id (Business plan or above) and returns the archived record. The files are archived to the object store under `osv/files/`.
 

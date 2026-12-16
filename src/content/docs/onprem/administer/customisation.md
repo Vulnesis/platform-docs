@@ -1,0 +1,168 @@
+---
+title: "Customisation reference"
+nav: "Customisation"
+description: "Every onprem-k3s setting a site can change, with its NixOS option, config variable and default, and how to switch each optional feature on or off."
+order: 2
+sources: ["onprem-k3s/nix/modules/default.nix", "onprem-k3s/config/example.env", "onprem-k3s/hosts/example.nix", "onprem-k3s/nix/modules/wireguard.nix"]
+checked: ["onprem-k3s@a194b46", "onprem-k3s@0c250bb"]
+updated: "17 Dec 2026"
+---
+A site customises the reference deployment through one file: `hosts/<name>.nix` on NixOS, or `config/<name>.env` on other Linux. This page lists the settings a site changes. [Install step 2](/onprem/install/2-customise/) says which to set first.
+
+Apply a change with `just nixos-switch` on NixOS, or `just up` on other Linux. On other Linux, run `just host-install` first after changing the access ranges or IPv6. Credentials are not settings: they go in the host's secrets file with `just secret-add`.
+
+## Optional features
+
+| Feature | Default | Turn on | Turn off |
+|---|---|---|---|
+| SSH | on | always on | not possible; restrict it at your perimeter |
+| [WireGuard](/onprem/networking/break-glass/) | off | `onprem.wireguard.enable = true`, with at least one peer | set to false |
+| [Tailscale](/onprem/administer/observability/#on-your-tailnet) | off | `onprem.observability.tailscale.enable = true` | set to false |
+| [Netdata](/onprem/administer/observability/) | on | | `onprem.observability.netdata.enable = false` |
+| [Headlamp](/onprem/administer/observability/) | on | | `onprem.observability.headlamp.enable = false` |
+| Let's Encrypt certificates | on | `onprem.api.tls = "acme"` / `TLS=acme` | `selfsigned` or `none` |
+| IPv6 | off | `onprem.ipv6 = true` / `IPV6=true`, before the cluster is created | fixed once the cluster exists |
+| Postgres from outside | closed | list ranges in `onprem.db.allow` / `DB_ALLOW` | empty the list |
+| Read replica on the same host | off | `PG_INSTANCES` set to 2 or more | set to 1 |
+| More API replicas | 1 | `onprem.api.replicas` / `API_REPLICAS` | set to 1 |
+| [AI](/onprem/components/ai/) | off | set an endpoint under `onprem.processors.ai` | empty the endpoint |
+| A single processor | scheduled | | add its name to `onprem.processors.disabled` / `PROCESSORS_DISABLED` |
+| All processors | scheduled | | `onprem.stack.processors = false` |
+| Processor manifest refresh | every 6 hours | `onprem.stack.processorsInterval` | pin `processorsTag` to a commit |
+
+WireGuard, Tailscale, Netdata, Headlamp and the `onprem.stack` options exist on NixOS hosts only.
+
+## Host
+
+| NixOS option | Variable | Default | Meaning |
+|---|---|---|---|
+| `onprem.hostName` | `NODE_NAME` | required | the node's name and the object store zone. Fixed once data exists |
+| `onprem.operator.user` | your own user | `ops` | the login user, with sudo |
+| `onprem.operator.keys` | your own user's keys | required | SSH public keys; the only way to log in |
+| `onprem.dataDir` | `DATA_DIR` | `/srv/onprem` | where the database and object store volumes live; a filesystem of its own |
+| `onprem.requireDataMount` | none | true | refuses to build when the data directory is not a separate mount |
+| `onprem.secretsFile` | `SECRETS_FILE` | `/var/lib/secrets/onprem.env`; `/etc/onprem-k3s/secrets.env` on other Linux | the host's secrets file |
+| `onprem.nixAccessTokensFile` | none | unset | a token file that lets the host fetch a private repository when it builds from a git URL |
+
+## Domain, TLS and access
+
+| NixOS option | Variable | Default | Meaning |
+|---|---|---|---|
+| `onprem.domain` | `DOMAIN` | required | your DNS domain. Vulnesis's own zones are refused |
+| `onprem.publicIPv4` | `PUBLIC_IPV4` | detected | the address the A records carry |
+| `onprem.ipv6` | `IPV6` | false on NixOS; `auto` on other Linux | dual stack; fixed when the cluster is created. `auto` turns it on when the host has a global IPv6 address |
+| `onprem.api.hostname` | `API_HOSTNAME` | `api.<domain>` | the API's name |
+| `onprem.api.tls` | `TLS` | `acme` | `acme`, `selfsigned` or `none` |
+| `onprem.api.acmeEmail` | `ACME_EMAIL` | empty | the certificate account's contact, required with `acme` |
+| `onprem.api.acmeServer` | `ACME_SERVER` | Let's Encrypt | another ACME directory, such as your own certificate authority |
+| `onprem.api.httpAllow` | `HTTP_ALLOW` | `any` | who may reach ports 80 and 443 |
+| `onprem.api.replicas` | `API_REPLICAS` | 1 | API instances |
+| `onprem.db.hostname` | `DB_HOSTNAME` | `db.<domain>` | the Postgres primary's name |
+| `onprem.db.readHostname` | `DB_RO_HOSTNAME` | `db-ro.<domain>` | the read-only pool's name |
+| `onprem.db.allow` | `DB_ALLOW` | empty (closed) | who may reach port 5432 |
+
+See [DNS](/onprem/networking/dns/) and [Runtime traffic](/onprem/networking/runtime-traffic/).
+
+## Database
+
+On NixOS these go inside `onprem.extraConfig`; on other Linux they are variables.
+
+| Key | Default | Meaning |
+|---|---|---|
+| `PG_INSTANCES` | 1 | database instances; 2 or more adds replicas behind the read-only name |
+| `PG_STORAGE` | `1500Gi` | the volume's size label; the database can grow to fill the data disk |
+| `PG_SHARED_BUFFERS` | `4GB` | Postgres shared memory |
+| `PG_EFFECTIVE_CACHE_SIZE` | `12GB` | the planner's estimate of cache available |
+| `PG_MEMORY_REQUEST`, `PG_MEMORY_LIMIT` | `6Gi`, `10Gi` | the database pod's memory |
+
+See [PostgreSQL](/onprem/components/postgresql/) and [Hardware](/onprem/get-started/hardware/#how-the-memory-divides).
+
+## Object store
+
+Also inside `onprem.extraConfig` on NixOS.
+
+| Key | Default | Meaning |
+|---|---|---|
+| `GARAGE_DIR` | under the data directory | where Garage keeps its data; another disk leaves the data disk to Postgres |
+| `GARAGE_DATA_SIZE` | `200Gi` | the volume's size |
+| `GARAGE_CAPACITY` | `200G` | the capacity Garage plans for |
+
+See [Object store](/onprem/components/object-store/).
+
+## Images and registry
+
+| NixOS option | Variable | Default | Meaning |
+|---|---|---|---|
+| `onprem.images.registry` | `REGISTRY` | `packages.vulnes.is/vulnesis` | where images are pulled from; your mirror, if you keep one |
+| `onprem.images.registryUsername` | `REGISTRY_USERNAME` | empty | your Vulnesis organization UUID. The key is `REGISTRY_PASSWORD` in the secrets file |
+| `onprem.images.vdbApiTag` | `VDB_API_TAG` | `main` | the API version: `main`, or a commit |
+| `onprem.images.processorsTag` | `PROCESSORS_TAG` | `main` | the processors release: `main`, or a commit |
+| `onprem.images.processorsManifestUrl` | `PROCESSORS_MANIFEST_URL` | the Vulnesis download address | where `processors.json` is read from |
+
+See [Install step 3](/onprem/install/3-registry/) and [Access](/onprem/get-started/access/).
+
+## Processors
+
+| NixOS option | Variable | Default | Meaning |
+|---|---|---|---|
+| `onprem.processors.disabled` | `PROCESSORS_DISABLED` | none | task names not to schedule |
+| `onprem.processors.schedules` | `PROCESSORS_SCHEDULES` | none | your own cron, five fields in UTC, for named tasks; written `TASK=CRON` separated by semicolons in the variable |
+| `onprem.processors.cpu` | `PROCESSORS_CPU` | 4 | CPU all processor runs together may use |
+| `onprem.processors.memory` | `PROCESSORS_MEMORY` | `12Gi` | memory all processor runs together may use; the largest task needs 7 GiB |
+| `onprem.processors.writeStatementTimeout` | `PROCESSORS_WRITE_STATEMENT_TIMEOUT` | empty (180 seconds) | a longer limit for one write statement, such as `20min`, for Postgres on slow storage |
+
+See [Processors](/onprem/components/processors/).
+
+## AI
+
+| NixOS option | Variable | Meaning |
+|---|---|---|
+| `onprem.processors.ai.gatewayUrl` | `AI_GATEWAY_URL` | your LLM gateway |
+| `onprem.processors.ai.authHeader` | `AI_GATEWAY_AUTH_HEADER` | the header the gateway token is sent in |
+| `onprem.processors.ai.embedUrl`, `embedModel` | `EMBED_URL`, `EMBED_MODEL` | your embeddings endpoint and model |
+| `onprem.processors.ai.systemoneUrl`, `systemoneModel` | `SYSTEMONE_URL`, `SYSTEMONE_MODEL` | your decision model endpoint and model |
+| `onprem.processors.ai.typesafeUrl`, `typesafeModel` | `TYPESAFE_URL`, `JEV_TYPESAFE_MODEL` | the fallback decision endpoint and model |
+
+All are empty by default, which leaves that AI use off. See [AI](/onprem/components/ai/).
+
+## Remote access
+
+| NixOS option | Default | Meaning |
+|---|---|---|
+| `onprem.wireguard.enable` | false | the WireGuard tunnel for administrators |
+| `onprem.wireguard.address` | `10.77.0.1/24` | the host's tunnel address and subnet |
+| `onprem.wireguard.listenPort` | 51820 | the UDP port, opened in the host firewall |
+| `onprem.wireguard.privateKeyFile` | `/var/lib/wireguard/wg0.key` | the host's key, generated on first start |
+| `onprem.wireguard.peers` | none | administrators allowed in: `name`, `publicKey`, `allowedIPs` |
+
+See [Break-glass access](/onprem/networking/break-glass/).
+
+## Observability
+
+| NixOS option | Default | Meaning |
+|---|---|---|
+| `onprem.observability.netdata.enable` | true | host metrics |
+| `onprem.observability.netdata.claimTokenFile` | unset | a Netdata Cloud claim token file |
+| `onprem.observability.netdata.tailnetPort` | 19999 | Netdata's port on your tailnet |
+| `onprem.observability.headlamp.enable` | true | the cluster dashboard |
+| `onprem.observability.headlamp.tailnetPort` | 8443 | Headlamp's port on your tailnet |
+| `onprem.observability.tailscale.enable` | false | join your tailnet and publish both dashboards on it |
+| `onprem.observability.tailscale.authKeyFile` | unset | a tailnet auth key file |
+| `onprem.observability.tailscale.tags` | none | tags the host advertises |
+
+See [Observability](/onprem/administer/observability/).
+
+## Stack and k3s
+
+| NixOS option | Default | Meaning |
+|---|---|---|
+| `onprem.stack.enable` | true | start the stack at boot and after a change |
+| `onprem.stack.processors` | true | schedule the processors |
+| `onprem.stack.processorsInterval` | `6h` | how often `processors.json` is read again |
+| `onprem.k3s.systemReserved` | 0.5 CPU, 2 GiB | held back for the operating system |
+| `onprem.k3s.kubeReserved` | 0.5 CPU, 1 GiB | held back for Kubernetes itself |
+| `onprem.k3s.evictionMemory` | 1 GiB | free memory below which pods are evicted |
+
+## Record what you change
+
+Keep site values in your host file and commit it to your own copy of the repository. A change to a shared file that would help every install belongs upstream as a pull request to `Vulnesis/onprem-k3s`. See [install step 2](/onprem/install/2-customise/#keep-site-changes-separate).

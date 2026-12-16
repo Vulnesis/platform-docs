@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 15 min expected; stopped after 60 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -58,7 +58,7 @@ Tencent Blade is not listed in the [licensing appendix](/vdb-api/sources/licensi
 - A page is rewritten only when the archived HTML changes.
 - Other CVEs named in an advisory become cve.org references, not aliases or records of their own.
 - The archived pages quote CVSS in prose, but no score, vector, vendor, product or affected version is extracted.
-- Opinion: coverage is bounded by what the Wayback Machine happened to crawl, not by what Tencent published. The 1 January fallback date can become the earliest publication date known for the CVE, which pulls the CVE's timeline earlier than it should be.
+- Coverage is bounded by what the Wayback Machine happened to crawl, not by what Tencent published. The 1 January fallback date can become the earliest publication date known for the CVE, which pulls the CVE's timeline earlier than it should be.
 
 ## API endpoints
 
@@ -74,7 +74,7 @@ Recommended: `0 4 * * SUN`, the published schedule. The source is effectively st
 
 ## Hardware
 
-The published CPU and memory are ample. Network per run is one CDX query plus one archived page per advisory, well under a megabyte. No writes to `/tmp` or `/data`. The source adds fewer than ten records. Wayback responses can be slow; runs still finish well inside the budget.
+The published CPU and memory are ample. Network per run is one CDX query plus one archived page per advisory, well under a megabyte. No scratch disk is used. The source adds fewer than ten records. Wayback responses can be slow; runs still finish well inside the budget.
 
 ## Depends on and feeds
 

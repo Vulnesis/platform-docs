@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -61,7 +61,7 @@ The [licensing appendix](/vdb-api/sources/licensing/) places SICK PSIRT under "i
 - The CSAF document is fetched once per changed entry without retry. If it fails to download, the advisory is stored without CVEs or scores and is not retried until SICK updates the feed entry. A CSAF that will not parse is set aside in the object store.
 - Duplicate CVSS vectors and CWEs across the CSAF's vulnerabilities are collapsed; the record's headline vector prefers v4, then v3, then v2.
 - Products are split from the title on " and "; no affected versions are stored, though the CSAF product tree has them.
-- Opinion: the publication date is SICK's `updated` timestamp, so a revised advisory looks newly published. Without versions, `/v2/vuln/{identifier}/affected` can say which SICK product is affected but not which firmware.
+- The publication date is SICK's `updated` timestamp, so a revised advisory looks newly published. Without versions, `/v2/vuln/{identifier}/affected` can say which SICK product is affected but not which firmware.
 
 ## API endpoints
 
@@ -77,7 +77,7 @@ Recommended: `0 7 * * *`. Unchanged entries are skipped and a run is one feed re
 
 ## Hardware
 
-The published CPU and memory are ample. A first run downloads the feed and one CSAF per advisory, a few megabytes in total; later runs download the feed and only changed CSAFs. No writes to `/tmp` or `/data`. The source adds under a hundred records.
+The published CPU and memory are ample. A first run downloads the feed and one CSAF per advisory, a few megabytes in total; later runs download the feed and only changed CSAFs. No scratch disk is used. The source adds under a hundred records.
 
 ## Depends on and feeds
 

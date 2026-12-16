@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 10 min expected; stopped after 60 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -57,8 +57,8 @@ The misp-galaxy repository states that its JSON files are dual-licensed under CC
 - The whole file is fetched on every run. If its content hash matches the last run and that run was within a day, the processor exits without writing.
 - A run that hits its time budget leaves its progress unrecorded so the next run repeats the pass.
 - The actor title is cut to 500 characters.
-- Opinion: CVE mentions sit in free text and reference URLs, so a CVE named in passing (for example in a report about a different actor) is linked as if the actor used it. Treat the link as a lead, not attribution.
-- Opinion: the API lists these entries among exploits with `type` `poc`, although they are actor profiles, not proof-of-concept code. Filter on `source` `misp-galaxy` when you count exploits.
+- CVE mentions sit in free text and reference URLs, so a CVE named in passing (for example in a report about a different actor) is linked as if the actor used it. Treat the link as a lead, not attribution.
+- The API lists these entries among exploits with `type` `poc`, although they are actor profiles, not proof-of-concept code. Filter on `source` `misp-galaxy` when you count exploits.
 
 ## API endpoints
 

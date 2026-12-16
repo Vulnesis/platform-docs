@@ -24,8 +24,8 @@ This processor reads the EUVD records ENISA changed since its last run and store
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -58,8 +58,8 @@ ENISA permits reuse of its published content with acknowledgement of the source;
 - For each CVE alias, an empty placeholder CVE record is created if none exists, to be filled by [MITRE CVE](/onprem/processors/mitre-cve-json-processor/).
 - `description`, `baseScore` and `baseScoreVersion` are read and discarded. Each record is always stored as `PUBLISHED`.
 - Five consecutive search failures end the run without advancing the window. No AI is used.
-- Opinion: the search API has no title and no CWE, product or reference fields worth mapping, so EUVD records in the API are thin: an id, dates and aliases.
-- Opinion: EUVD aliases are uneven. Many records bundle several CVEs, which is why bundled CVE aliases are dropped; a CVE missing from an EUVD alias list is not linked.
+- The search API has no title and no CWE, product or reference fields worth mapping, so EUVD records in the API are thin: an id, dates and aliases.
+- EUVD aliases are uneven. Many records bundle several CVEs, which is why bundled CVE aliases are dropped; a CVE missing from an EUVD alias list is not linked.
 
 ## API endpoints
 

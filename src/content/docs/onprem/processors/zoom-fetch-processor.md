@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 15 min expected; stopped after 60 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -58,7 +58,7 @@ Zoom is not listed in the [licensing appendix](/vdb-api/sources/licensing/) and 
 - A bulletin with no CVE on the page is stored under a minted `ZSB-YYYY-NNNN` id for the current year. A run with `--force` mints a new id for such a bulletin again rather than reusing the old one.
 - The published task passes `--emit-crit=true`: each CVE gets a cloud resource (CRIT) record under provider `zoom`, with the service picked from title keywords (Workplace and SDK issues as customer updates; Phone, Webinars, Rooms, Contact Center and Meetings as provider-side) and status `fixed`.
 - Severity, affected products and versions are rendered client-side and are not captured; the listing's severity is not stored.
-- Opinion: the description is only the title, so the API has little text for these records. When the listing date is missing, the 1 January fallback can become the earliest date known for the CVE and move its timeline.
+- The description is only the title, so the API has little text for these records. When the listing date is missing, the 1 January fallback can become the earliest date known for the CVE and move its timeline.
 
 ## API endpoints
 
@@ -74,7 +74,7 @@ Recommended: `0 6 * * WED`, the published schedule: it runs the day after Zoom's
 
 ## Hardware
 
-The published CPU and memory fit. Network per run is the listing plus about 150 HTML pages, a few tens of megabytes. No writes to `/tmp` or `/data`. The source adds a hundred or so records. Most runs finish within the published budget; the pause between requests dominates.
+The published CPU and memory fit. Network per run is the listing plus about 150 HTML pages, a few tens of megabytes. No scratch disk is used. The source adds a hundred or so records. Most runs finish within the published budget; the pause between requests dominates.
 
 ## Depends on and feeds
 

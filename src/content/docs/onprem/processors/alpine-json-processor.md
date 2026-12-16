@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -57,8 +57,8 @@ Alpine does not state a licence on the secdb feeds; the Vulnesis licensing appen
 - Ids are upper-cased and duplicates removed. Packages with no `secfixes` are skipped.
 - Each feed is hashed; an unchanged feed is skipped. A run that stops at its time limit records the last package written and the next run resumes after it; the feed is only marked done after a complete pass with no errors.
 - Every affected row is attributed to the `docker-hub-alpine` registry (`docker.io/library/alpine`).
-- Shortcoming: the branch is not recorded. Fixes from every branch collect as separate "below this build" ranges on one package entry, and ranges are only added, never removed, so an older branch's build can sit inside a newer branch's range.
-- Shortcoming: in Alpine's `secfixes` convention the `0` key lists vulnerabilities that do not affect the Alpine package. The processor stores them as affecting every version with no fix, so `/affected` shows these as unfixed. The CLI's distribution matcher ignores such wildcard rows and falls back to the upstream match.
+- The branch is not recorded. Fixes from every branch collect as separate "below this build" ranges on one package entry, and ranges are only added, never removed, so an older branch's build can sit inside a newer branch's range.
+- In Alpine's `secfixes` convention the `0` key lists vulnerabilities that do not affect the Alpine package. The processor stores them as affecting every version with no fix, so `/affected` shows these as unfixed. The CLI's distribution matcher ignores such wildcard rows and falls back to the upstream match.
 
 ## API endpoints
 

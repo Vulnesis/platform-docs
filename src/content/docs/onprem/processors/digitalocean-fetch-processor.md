@@ -24,8 +24,8 @@ Adds a reference to DigitalOcean's commentary on CVE records you already hold, a
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 15 min expected; stopped after 60 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -57,8 +57,8 @@ Blog posts are DigitalOcean content under its website terms. Only the post title
 - Re-running over the same post adds nothing: an identical reference is not inserted twice.
 - A run within 24 hours of the last completed run exits without fetching.
 - CRIT staging is on in the published command. A post that names a DigitalOcean product the CRIT dictionary knows produces a record saying the provider handled it (`not_affected`, provider only, automatic). Load balancer and VPC mentions have no dictionary entry and produce a reference only.
-- Shortcoming: blog posts are commentary, not advisories. There is no DigitalOcean id, no score, no affected version and no statement for products the post does not name.
-- Shortcoming: the scraper depends on the blog's page markup; a redesign can silently return no posts.
+- Blog posts are commentary, not advisories. There is no DigitalOcean id, no score, no affected version and no statement for products the post does not name.
+- The scraper depends on the blog's page markup; a redesign can silently return no posts.
 
 ## API endpoints
 
@@ -74,7 +74,7 @@ Recommended `0 5 * * WED` (UTC), the published schedule; a few posts a year do n
 
 ## Hardware
 
-The published CPU and memory fit with room to spare. Network per run is the topic page plus each linked post, a few MB of HTML. Writable `/tmp` only; nothing in `/data`. Database growth: references in the hundreds at most (one per CVE per source record per post).
+The published CPU and memory fit with room to spare. Network per run is the topic page plus each linked post, a few MB of HTML. Writable `/tmp` only. Database growth: references in the hundreds at most (one per CVE per source record per post).
 
 ## Depends on and feeds
 

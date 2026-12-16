@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 25 min expected; stopped after 100 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN`, `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -37,7 +37,7 @@ CRAN publishes source tarballs and accepts new releases every day, well under 20
 
 Outbound hosts: `crandb.r-pkg.org`, `cran.r-project.org`, `api.github.com`, `raw.githubusercontent.com` (a third-party known-bad indicator feed), and your decision endpoint if configured.
 
-`GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY` let it read the GitHub repository named in `URL` or `BugReports`, and attribute malware records. Both are optional: without them the task runs and skips that enrichment.
+`GITHUB_APP_ID` and `APP_PRIVATE_KEY` let it read the GitHub repository named in `URL` or `BugReports`, and attribute malware records. Both are optional: without them the task runs and skips that enrichment.
 
 ## Licence and passthrough
 
@@ -60,7 +60,7 @@ Each package is under its own `License` and is scanned, not served. crandb state
 - A malware advisory needs factual evidence; weak signals alone never file one. A dual-use capability without evidence becomes a weakness advisory (`GCVE-110-VULN-CRAN-...`), unless OpenSSF lists that release as malicious.
 - A configured, switched-on decision endpoint may clear a detection it is nearly certain is benign; without one every detection is kept. Reviewer-cleared and Vulnesis-published versions are never filed. The declared `Maintainer`, author and emails are never recorded as threat actors.
 - A run cut short keeps its position at the first release it did not reach and reports the run as truncated; the next run continues from there. More than 200 releases between runs (after downtime, say) leaves the older releases unprocessed. History before the first run is not backfilled.
-- Opinion: R packages with compiled code legitimately call `system()` in `configure`, so this ecosystem is prone to false positives. Use a decision endpoint or review new `GCVE-110-CRAN` records.
+- R packages with compiled code legitimately call `system()` in `configure`, so this ecosystem is prone to false positives. Use a decision endpoint or review new `GCVE-110-CRAN` records.
 
 ## API endpoints
 

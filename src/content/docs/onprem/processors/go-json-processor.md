@@ -24,8 +24,8 @@ This processor follows the public Go module index, records each newly published 
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 55 min expected; stopped after 220 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN`, `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -37,7 +37,7 @@ The Go module mirror (Google) publishes a time-ordered index of every module ver
 
 Outbound hosts: `index.golang.org`, `proxy.golang.org`, `api.github.com` (repository lookups), `vulnes.is` (the known-bad indicator feed; if unreachable, that check is skipped), and any host named in a non-GitHub module path, probed to see whether it is a Gitea or Forgejo forge. A fixed egress allow-list cannot cover the last group; blocked probes are ignored.
 
-`GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY` are optional: without them the processor runs and skips GitHub lookups. Use your own GitHub App. `GITHUB_APP_ACCOUNT` is optional; when it is unset and the App has exactly one installation, that installation is used.
+`GITHUB_APP_ID` and `APP_PRIVATE_KEY` are optional: without them the processor runs and skips GitHub lookups. Use your own GitHub App. `GITHUB_APP_ACCOUNT` is optional; when it is unset and the App has exactly one installation, that installation is used.
 
 ## Licence and passthrough
 
@@ -61,8 +61,8 @@ The index and proxy are Google services under the Go module mirror's terms; modu
 - Dual-use code (an `exec` with no sign of malice) becomes a vulnerability candidate with a conservative CVSS vector, not a malware record, and names no threat actor.
 - With a SystemOne decision endpoint configured, a detection is dropped only on a near-certain "legitimate" answer; with it off, every detection is kept. The gate asks the decision model, never a language model.
 - A version a reviewer has cleared is never re-flagged.
-- Shortcoming: Go has no registry publisher accounts, so attribution is limited to the claimed GitHub project and embedded emails.
-- Shortcoming: static matching over-fires on security tooling and installers; expect false positives without the decision endpoint.
+- Go has no registry publisher accounts, so attribution is limited to the claimed GitHub project and embedded emails.
+- Static matching over-fires on security tooling and installers; expect false positives without the decision endpoint.
 
 ## API endpoints
 

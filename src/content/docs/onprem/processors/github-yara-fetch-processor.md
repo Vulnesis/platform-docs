@@ -24,8 +24,8 @@ This processor searches public GitHub for `.yar` and `.yara` files that mention 
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 50 min expected; stopped after 200 min |
 | Required credentials | `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
-| Optional credentials | `AI_GATEWAY_TOKEN`, `GITHUB_APP_ACCOUNT` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | `GITHUB_APP_ACCOUNT` |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -35,7 +35,7 @@ Current at vdb-manager `de8b4e39a968`. The values change with each release: read
 
 There is no single publisher. The source is GitHub Code Search over all public repositories, queried with one search per id prefix (`CVE-`, `GHSA-`), year (1999 to next year) and extension (`yar`, `yara`), about 120 searches, each read up to 10 pages of 100 results, newest indexed first. New and edited rule files appear daily across a few hundred repositories; the hosted corpus holds several thousand rules.
 
-Outbound host: `api.github.com` (code search, file contents, commit history). Nothing is cloned to `/data`.
+Outbound host: `api.github.com` (code search, file contents, commit history). Nothing is cloned to the scratch volume.
 
 It authenticates as a GitHub App you create and install: `GITHUB_APP_ID` and the private key (credential `APP_PRIVATE_KEY`). `GITHUB_APP_ACCOUNT` is optional: when it is unset and the App has exactly one installation, that installation is used.
 
@@ -63,8 +63,8 @@ Each repository carries its own licence, and many carry none, which means all ri
 - A file whose content has not changed since the last run is not re-read. Within each search, the walk stops at the first unchanged file, so older files behind it that were never stored are not reached on that run.
 - A file that yields no parseable rule is recorded and skipped; failures are counted and reported at the end of the run.
 - The per-file exploit entry is linked only to CVEs, minting a `RESERVED` record for a well-formed CVE id with no record. GHSA, CNVD, BDU and OSEC ids are linked to the rules only.
-- Shortcoming: a vulnerability id in a comment or reference URL is treated as what the rule detects. Some links are therefore context, not detection.
-- Shortcoming: GitHub Code Search returns at most 1,000 results per query and indexes only default branches, so coverage is partial. `dateUpdated` repeats the first commit date and does not show later edits.
+- A vulnerability id in a comment or reference URL is treated as what the rule detects. Some links are therefore context, not detection.
+- GitHub Code Search returns at most 1,000 results per query and indexes only default branches, so coverage is partial. `dateUpdated` repeats the first commit date and does not show later edits.
 
 ## API endpoints
 
@@ -81,7 +81,7 @@ Recommended `0 6 * * *`: daily, and the published schedule is already right. Git
 
 ## Hardware
 
-The published CPU and memory fit. Writable `/tmp` is enough; `/data` is unused. Network is many small API calls, a few megabytes per run. The first run may not cover every search before it stops; the next runs continue, and later runs mostly stop early on unchanged files. Database growth is thousands of rules and archived files.
+The published CPU and memory fit. Writable `/tmp` is enough. Network is many small API calls, a few megabytes per run. The first run may not cover every search before it stops; the next runs continue, and later runs mostly stop early on unchanged files. Database growth is thousands of rules and archived files.
 
 ## Depends on and feeds
 

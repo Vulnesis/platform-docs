@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 90 min expected; stopped after 360 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -62,8 +62,8 @@ Apollo does not state a data licence. The advisory text is largely derived from 
 - Each package NEVRA becomes an affected range from `0` to below that build, per product and package.
 - The processor records a hash of each advisory and skips unchanged ones. Each record is written in its own transaction with up to three attempts.
 - A run stops starting new work shortly before its expected duration.
-- Shortcoming: pagination stops when a page holds fewer than 200 entries. If Apollo serves smaller pages, as earlier measurements suggested (a cap of 50), each run reads only the newest pages and older advisories are never loaded.
-- Shortcoming: Rocky lists CVEs in OSV `upstream`, not `aliases`, and gives only CVSS v3 per CVE. Fixed versions are exact builds, so a host on an older Rocky minor release matches by RPM comparison, not by release name.
+- Pagination stops when a page holds fewer than 200 entries. If Apollo serves smaller pages, as earlier measurements suggested (a cap of 50), each run reads only the newest pages and older advisories are never loaded.
+- Rocky lists CVEs in OSV `upstream`, not `aliases`, and gives only CVSS v3 per CVE. Fixed versions are exact builds, so a host on an older Rocky minor release matches by RPM comparison, not by release name.
 
 ## API endpoints
 

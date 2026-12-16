@@ -3,10 +3,12 @@ title: "Object store"
 description: "The S3-compatible bucket that holds archived upstream files, exploit content and CLI scan artifacts, and how the processors and the VDB API reach it."
 order: 2
 sources: ["onprem-k3s/deploy/garage", "onprem-k3s/scripts/s3", "onprem-k3s/deploy/processors/common.yaml", "onprem-k3s/deploy/vdb-api/vdb-api.yaml", "vdb-api /v2/raw routes"]
-checked: ["onprem-k3s@b85ba2a7", "vdb-api@eb3f16f"]
+checked: ["onprem-k3s@a194b46", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 ---
 The object store keeps what does not belong in Postgres: the upstream files the processors fetched, exploit and proof-of-concept files, and what the CLI uploads with scans. Any S3-compatible store works. The reference deployment runs Garage on one node.
+
+Set up in [install step 5](/onprem/install/5-provision/). Settings: [Customisation](/onprem/administer/customisation/#object-store).
 
 ## Contract
 

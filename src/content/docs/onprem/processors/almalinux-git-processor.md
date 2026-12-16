@@ -24,8 +24,8 @@ This processor imports AlmaLinux's errata (ALSA advisories), so you can tell whe
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 45 min expected; stopped after 180 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -62,8 +62,8 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists AlmaLinux under vend
 - A `withdrawn` advisory is kept with `state` `REJECTED`, and its `datePublished` becomes the withdrawal date.
 - The processor records which advisory files it has seen and skips unchanged ones. If the HEAD has not moved since the last good run, the run exits early. A run with errors leaves the marker alone so the next run retries.
 - When the LLM gateway is configured ([Bring your own AI](/onprem/components/ai/)), records get CWE, ATT&CK and tree-sitter inference. Without AI those fields stay empty.
-- Shortcoming: an advisory filed under its ALSA id does not show up in `/v2/vuln/{CVE}/fixes/distributions` for a CVE lookup, because that route reads rows keyed by the CVE. Query the ALSA id, or follow the CVE's `aliases`.
-- Shortcoming: the package ecosystem is per release (`AlmaLinux:8`, `AlmaLinux:9`), and versions are RPM `epoch:version-release` strings. Compare them as RPM versions, not semver.
+- An advisory filed under its ALSA id does not show up in `/v2/vuln/{CVE}/fixes/distributions` for a CVE lookup, because that route reads rows keyed by the CVE. Query the ALSA id, or follow the CVE's `aliases`.
+- The package ecosystem is per release (`AlmaLinux:8`, `AlmaLinux:9`), and versions are RPM `epoch:version-release` strings. Compare them as RPM versions, not semver.
 
 ## API endpoints
 

@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -60,7 +60,7 @@ AUSCERT bulletins are CC-BY, as the [licensing appendix](/vdb-api/sources/licens
 - A bulletin is reprocessed only when its guid, title or date changes.
 - Every listed CVE is written as an alias, but only to CVEs that already have a record from another source.
 - `EPSS (Max)` and the CVSS source name are kept only in the archived bulletin, not as API fields.
-- Opinion: the CVSS vector belongs to the single highest-scoring CVE, yet it sits on a bulletin that may list hundreds of CVEs; read it as the bulletin's worst case. Large redistribution bulletins (some list over a thousand CVEs) add a matching number of alias links, which makes these CVEs' `x_aliases` long. The window is short enough that a day of downtime can lose bulletins for good.
+- The CVSS vector belongs to the single highest-scoring CVE, yet it sits on a bulletin that may list hundreds of CVEs; read it as the bulletin's worst case. Large redistribution bulletins (some list over a thousand CVEs) add a matching number of alias links, which makes these CVEs' `x_aliases` long. The window is short enough that a day of downtime can lose bulletins for good.
 
 ## API endpoints
 
@@ -76,7 +76,7 @@ Recommended: `0 6,18 * * *`. At dozens of bulletins a day, a 100-item window spa
 
 ## Hardware
 
-The published CPU and memory fit. Network per run is one feed of a few megabytes. No writes to `/tmp` or `/data`. The source grows by thousands of records a year, and its alias links grow much faster: expect it to be one of the larger contributors to alias data.
+The published CPU and memory fit. Network per run is one feed of a few megabytes. No scratch disk is used. The source grows by thousands of records a year, and its alias links grow much faster: expect it to be one of the larger contributors to alias data.
 
 ## Depends on and feeds
 

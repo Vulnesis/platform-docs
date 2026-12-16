@@ -24,8 +24,8 @@ This processor gives newly published CVEs a first EPSS score between the daily f
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 3 min expected; stopped after 60 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -35,7 +35,7 @@ Current at vdb-manager `de8b4e39a968`. The values change with each release: read
 
 FIRST (Forum of Incident Response and Security Teams) publishes the Exploit Prediction Scoring System: a daily model estimate of the probability that a CVE is exploited in the next 30 days, with a percentile against all scored CVEs. The [EPSS API](https://api.first.org/data/v1/epss) is a JSON API with no key. FIRST rescores every published CVE once a day, so a CVE published today normally has no score until the next model run.
 
-Outbound host: `api.first.org` (HTTPS). The processor makes at most two small requests per run (25 CVE ids per request). It clones nothing and writes nothing to `/data`.
+Outbound host: `api.first.org` (HTTPS). The processor makes at most two small requests per run (25 CVE ids per request). It clones nothing and writes nothing to the scratch volume.
 
 ## Licence and passthrough
 
@@ -58,8 +58,8 @@ FIRST offers EPSS free of charge and asks users to cite it; check FIRST's EPSS u
 - Each run takes the 50 most recently published unscored CVEs. CVEs FIRST has not scored yet are skipped and stay at the head of the queue, so on a day with more than 50 new CVEs most runs score nothing until FIRST's next model run.
 - A score or percentile that does not parse as a number is skipped. When FIRST omits the date, the run date is used.
 - A run exits immediately when another run started less than 8 minutes earlier.
-- Opinion: EPSS covers CVE ids only. Advisories without a CVE (GHSA-only, distribution-only ids) never get a score, so `x_epss` is absent for them, not zero.
-- Opinion: a new CVE's first score lags publication by up to a day because FIRST scores in a daily batch; this processor cannot close that gap, it only avoids waiting for the next snapshot import.
+- EPSS covers CVE ids only. Advisories without a CVE (GHSA-only, distribution-only ids) never get a score, so `x_epss` is absent for them, not zero.
+- A new CVE's first score lags publication by up to a day because FIRST scores in a daily batch; this processor cannot close that gap, it only avoids waiting for the next snapshot import.
 
 ## API endpoints
 

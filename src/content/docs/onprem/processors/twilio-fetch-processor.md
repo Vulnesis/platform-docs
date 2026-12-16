@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 15 min expected; stopped after 60 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -61,7 +61,7 @@ Twilio is not listed in the [licensing appendix](/vdb-api/sources/licensing/), a
 - Items without a CVE get the next `TWILIO-` sequence number for their year and a GCVE issuance record.
 - The published task passes `--emit-crit=true`: each item becomes a cloud resource (CRIT) record under provider `twilio`, with the service picked from product keywords (Authy, SendGrid, Segment, Flex, Messaging, Voice, Verify and others; default `platform`). Fix status is `fixed`, `not_affected` or `under_investigation` from wording in the text.
 - No CVSS, CWE or affected versions are stored. A Trust Center item with no parseable date is stored with a zero date.
-- Opinion: the keyword filter admits ordinary announcements (certificate rotations, authentication feature changes) as security records, and the Trust Center layout is scraped without a stable structure, so expect a few noisy records.
+- The keyword filter admits ordinary announcements (certificate rotations, authentication feature changes) as security records, and the Trust Center layout is scraped without a stable structure, so expect a few noisy records.
 
 ## API endpoints
 
@@ -77,7 +77,7 @@ Recommended: `0 5 * * TUE`, the published schedule. Twilio posts security update
 
 ## Hardware
 
-The published CPU and memory are ample. Network per run is two small pages. No writes to `/tmp` or `/data`. The source adds tens of records over time.
+The published CPU and memory are ample. Network per run is two small pages. No scratch disk is used. The source adds tens of records over time.
 
 ## Depends on and feeds
 

@@ -24,8 +24,8 @@ This processor imports Alibaba Cloud Linux 2 security advisories, so a CVE found
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -62,9 +62,9 @@ The feed is a public package-repository document with no licence statement, and 
 - The processor keeps a hash of each advisory's id, dates and description and skips unchanged advisories. Once caught up, a run stores nothing.
 - A feed that cannot be fetched or parsed after three attempts fails the run, and the body is not kept for inspection.
 - The processor makes no AI calls.
-- Shortcoming: package versions and releases in `pkglist` are not stored, so the API names the affected package but not the fixed build.
-- Shortcoming: the feed is fetched over unencrypted HTTP, so it can be tampered with in transit. If your egress policy requires TLS, this processor cannot meet it.
-- Shortcoming: records are filed under the Alibaba id, and the vendor `Alibaba Cloud` is not a recognised distribution. They do not appear in `/v2/vuln/{CVE}/fixes/distributions`. Use the CVE's `aliases` or the Alibaba archive routes.
+- Package versions and releases in `pkglist` are not stored, so the API names the affected package but not the fixed build.
+- The feed is fetched over unencrypted HTTP, so it can be tampered with in transit. If your egress policy requires TLS, this processor cannot meet it.
+- Records are filed under the Alibaba id, and the vendor `Alibaba Cloud` is not a recognised distribution. They do not appear in `/v2/vuln/{CVE}/fixes/distributions`. Use the CVE's `aliases` or the Alibaba archive routes.
 
 ## API endpoints
 

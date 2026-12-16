@@ -24,8 +24,8 @@ This processor clones the ConanCenter index, records the newest version of each 
 | CPU and memory | 1 vCPU, 2 GiB (request and limit) |
 | Run time | about 25 min expected; stopped after 100 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN`, `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -59,8 +59,8 @@ conan-center-index is published under the MIT licence; the libraries the recipes
 - Versions your reviewers cleared as false positives are never flagged again. Commit authors and emails are never recorded as threat actors; an attribution pass links actors only on a substantive basis.
 - With a SystemOne endpoint configured, a decision model may drop a detection only when near-certain it is safe; without one (the on-prem default) every detection is kept.
 - A run cut short by its time budget keeps its position at the first recipe it did not reach and reports the run as truncated; the next run continues from there.
-- Opinion: with the published setup each run starts from a fresh depth-1 clone, which has no history to compare against the saved commit. The first run enumerates the tree; later runs find no changed recipes. Keep the clone on a persistent volume with `--repo-dir` so pulls build up history.
-- Opinion: recipes are reviewed before merge, so malware here is unlikely; the value is coverage of the C and C++ supply chain in package lookups.
+- With the published setup each run starts from a fresh depth-1 clone, which has no history to compare against the saved commit. The first run enumerates the tree; later runs find no changed recipes. Keep the clone on a persistent volume with `--repo-dir` so pulls build up history.
+- Recipes are reviewed before merge, so malware here is unlikely; the value is coverage of the C and C++ supply chain in package lookups.
 
 ## API endpoints
 

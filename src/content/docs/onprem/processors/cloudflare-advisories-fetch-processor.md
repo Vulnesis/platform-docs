@@ -24,8 +24,8 @@ Records each Cloudflare security advisory as an index entry (id, title, date, li
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -62,8 +62,8 @@ GitHub repository advisories, blog posts and changelog entries are Cloudflare co
 - Each record is hashed from its id, update time and text; unchanged records are skipped on later runs.
 - Description, CVSS score and affected packages that GitHub provides are not stored. Records are title-only by design.
 - CRIT cloud-resource records are not produced on the published command. Adding `--emit-crit=true` to the processor's arguments turns on CRIT staging for advisories that describe a flaw in a Cloudflare service (not "the WAF blocks CVE-X"); CRIT staging writes to your object store and needs the CRIT dictionaries the image ships.
-- Shortcoming: only the first 100 GitHub advisories are read. The repository holds well under that.
-- Shortcoming: minted `CFADVISORY-*` ids are built from the post title, so a retitled post creates a second record.
+- Only the first 100 GitHub advisories are read. The repository holds well under that.
+- Minted `CFADVISORY-*` ids are built from the post title, so a retitled post creates a second record.
 
 ## API endpoints
 
@@ -79,7 +79,7 @@ Recommended `0 12 * * *` (UTC), the published schedule. Upstream changes a few t
 
 ## Hardware
 
-The published CPU and memory are generous for this workload. No scratch disk beyond a writable `/tmp`; nothing in `/data`. Network per run is well under 1 MB. Database growth is a few hundred small records over the life of the source.
+The published CPU and memory are generous for this workload. No scratch disk beyond a writable `/tmp`. Network per run is well under 1 MB. Database growth is a few hundred small records over the life of the source.
 
 ## Depends on and feeds
 

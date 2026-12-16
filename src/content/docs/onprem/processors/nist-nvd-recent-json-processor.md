@@ -24,8 +24,8 @@ This processor brings newly published CVEs into the VDB with NVD's own analysis:
 | CPU and memory | 0.25 vCPU, 1 GiB (request and limit) |
 | Run time | about 165 min expected; stopped after 660 min |
 | Required credentials | `NIST_API_KEY` |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -65,7 +65,8 @@ NVD data is a US government work and is not subject to copyright. NVD asks users
 - Every record in the window is written again on each run; unchanged records are not skipped.
 - When AI is configured, after storing the window the processor runs the affected-versions, ATT&CK, CWE and tree-sitter passes for each stored record until its time budget runs out. Records not reached keep their NVD data. With AI off, nothing is inferred.
 - If the run stops before storing the whole window, the processor does not mark the run done, so the next run fetches the window again.
-- Opinion: NVD's analysis backlog means a new CVE often arrives here with no CVSS, CWE or CPE, so `/v2/vuln/{identifier}/affected` is empty for it until [NVD modified](/onprem/processors/nist-nvd-modified-json-processor/) picks up the later analysis.
+- NVD's analysis backlog means a new CVE often arrives here with no CVSS, CWE or CPE, so `/v2/vuln/{identifier}/affected` is empty for it until [NVD modified](/onprem/processors/nist-nvd-modified-json-processor/) picks up the later analysis.
+
 ## API endpoints
 
 - `/v2/vuln/{identifier}`: one record with `x_dataSource: "nist-nvd"`; `/v2/info/{identifier}` lists `nist-nvd` in `sources`.
@@ -80,6 +81,7 @@ Recommended: `30 0/6 * * *`, matching the published schedule. Six hours keeps ne
 ## Hardware
 
 The published resources fit; the window is a few thousand records at most and is held in memory. No scratch disk beyond `/tmp`. Network per run is a few megabytes.
+
 ## Depends on and feeds
 
 Runs independently. It shares the `nist-nvd` records with [NVD modified](/onprem/processors/nist-nvd-modified-json-processor/), which keeps them current after publication. Older NVD records are not loaded by either processor: seed the database from an existing one (onprem-k3s `db-ingest`) for history. [NVD deep dive](/onprem/processors/nvd-deepdive-processor/) measures these records.

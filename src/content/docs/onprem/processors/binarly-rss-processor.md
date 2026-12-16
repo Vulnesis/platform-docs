@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -59,7 +59,7 @@ The Vulnesis licensing appendix lists Binarly Advisory under vendor terms where 
 - Advisories are skipped when their link was already stored. Because of this, when Binarly later adds a CVE to an advisory first stored under its `BRLY-` id, the CVE is not picked up on a normal run; the record stays under the `BRLY-` id.
 - The severity word at the start of the description (Critical, High, Medium, Low) is kept only in the stored raw record. No CVSS metric, CWE or affected-product rows are written: the feed carries no structured scoring or vendor list.
 - If storing one CVE of an advisory fails, the advisory is still marked done and is not retried on the next run.
-- Opinion: firmware bugs reach many OEM products through shared code, but the feed names no affected vendors or versions, so these records answer "what is this bug" rather than "am I affected".
+- Firmware bugs reach many OEM products through shared code, but the feed names no affected vendors or versions, so these records answer "what is this bug" rather than "am I affected".
 
 ## API endpoints
 

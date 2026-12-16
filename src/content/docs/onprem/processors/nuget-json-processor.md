@@ -24,8 +24,8 @@ This processor follows the NuGet.org catalog, records the latest version of ever
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 25 min expected; stopped after 100 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN`, `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -59,8 +59,8 @@ Catalog metadata is published under the NuGet.org terms of use; package contents
 - Versions your reviewers cleared as false positives are never flagged again. The package's declared authors and emails are never recorded as threat actors; an attribution pass links actors only on a substantive basis.
 - With a SystemOne endpoint configured, a decision model may drop a detection only when near-certain it is safe; without one (the on-prem default) every detection is kept.
 - A catalog page that fails to download stops the run rather than being skipped, and the position only moves past a commit once every entry in it is handled, so nothing is lost when a run stops early.
-- Opinion: NuGet `authors` is free text, not an account, so it says little about who published a package; attribution relies on the separate pass.
-- Opinion: modern SDK-style packages rarely ship PowerShell hooks, so most detections come from MSBuild files and source samples, which are bounded; a payload deep in a large package can be missed.
+- NuGet `authors` is free text, not an account, so it says little about who published a package; attribution relies on the separate pass.
+- Modern SDK-style packages rarely ship PowerShell hooks, so most detections come from MSBuild files and source samples, which are bounded; a payload deep in a large package can be missed.
 
 ## API endpoints
 

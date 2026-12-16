@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -61,7 +61,7 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists CERT-EU under CC BY 
 - Scores are matched to CVEs sentence by sentence, in either word order, so each CVE gets its own score where CERT-EU states one. A vector is attached to the nearest CVE.
 - A failed JSON fetch for one advisory is recorded as an error and the rest of the run continues; a run that stored nothing and hit errors exits with a failure.
 - CVEs from the same advisory are not aliased to each other.
-- Opinion: vendor and product come from a keyword map over the title, so an advisory for a vendor not in the map has an empty or rough affected entry, and there are no versions. The feed window is only 10 items; at CERT-EU's pace that is weeks of cover, but nothing older can be backfilled.
+- Vendor and product come from a keyword map over the title, so an advisory for a vendor not in the map has an empty or rough affected entry, and there are no versions. The feed window is only 10 items; at CERT-EU's pace that is weeks of cover, but nothing older can be backfilled.
 
 ## API endpoints
 
@@ -78,7 +78,7 @@ Recommended: `0 6 * * *`, the published schedule. A few advisories a month again
 
 ## Hardware
 
-The published CPU and memory are ample. Network per run is one feed plus a JSON document per new advisory, well under a megabyte. No writes to `/tmp` or `/data`. The source adds tens to a few hundred CVE records a year.
+The published CPU and memory are ample. Network per run is one feed plus a JSON document per new advisory, well under a megabyte. No scratch disk is used. The source adds tens to a few hundred CVE records a year.
 
 ## Depends on and feeds
 

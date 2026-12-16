@@ -24,8 +24,8 @@ rawEndpoint: "none"
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 25 min expected; stopped after 100 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN`, `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -37,7 +37,7 @@ Current at vdb-manager `de8b4e39a968`. The values change with each release: read
 
 Outbound hosts: `crates.io`, `static.crates.io`, `api.github.com`, `raw.githubusercontent.com` (a third-party known-bad indicator feed), and your decision endpoint if configured.
 
-`GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY` let it read the crate's GitHub repository, contributors and licence, and attribute malware records. Both are optional: without them the task runs and skips that enrichment.
+`GITHUB_APP_ID` and `APP_PRIVATE_KEY` let it read the crate's GitHub repository, contributors and licence, and attribute malware records. Both are optional: without them the task runs and skips that enrichment.
 
 ## Licence and passthrough
 
@@ -60,7 +60,7 @@ Metadata comes under the crates.io terms of use and data access policy (identify
 - A malware advisory needs factual evidence (for example `build.rs` running commands or downloading and executing code); weak signals alone never file one. Advisories mark all versions affected and carry no derived CVSS.
 - A dual-use capability without evidence becomes a non-malicious weakness advisory (`GCVE-110-VULN-CARGO-...`), unless OpenSSF lists that release as malicious.
 - A configured, switched-on decision endpoint may clear a detection it is nearly certain is benign; without one every detection is kept. Reviewer-cleared and Vulnesis-published versions are never filed. Declared authors are never recorded as threat actors.
-- Opinion: the processor does not compare publishers across versions, so detection rests on source content, and native-library build scripts that legitimately run commands cause false positives. Treat `GCVE-110-CARGO` records as automated verdicts.
+- The processor does not compare publishers across versions, so detection rests on source content, and native-library build scripts that legitimately run commands cause false positives. Treat `GCVE-110-CARGO` records as automated verdicts.
 
 ## API endpoints
 

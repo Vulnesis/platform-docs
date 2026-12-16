@@ -24,8 +24,8 @@ This processor follows the npm registry's change feed, records the latest versio
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
 | Run time | about 25 min expected; stopped after 100 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN`, `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -62,8 +62,8 @@ Registry metadata is published under npm's terms of use; package contents are li
 - The package's own declared author, maintainers and emails are never recorded as threat actors. An attribution pass (up to 150 new advisories per run) links actors only on a substantive basis.
 - With a SystemOne endpoint configured, a decision model may drop a detection only when near-certain it is safe; without one (the on-prem default) every detection is kept.
 - A malicious tarball still downloadable is captured, encrypted and kept in your object store as a sample.
-- Opinion: the feed outpaces one run. Runs end at their time budget almost every time and resume from the saved position, so the VDB trails the registry head.
-- Opinion: build tooling that downloads and runs binaries at install time can match evidence rules; reviewer clearance is the remedy.
+- The feed outpaces one run. Runs end at their time budget almost every time and resume from the saved position, so the VDB trails the registry head.
+- Build tooling that downloads and runs binaries at install time can match evidence rules; reviewer clearance is the remedy.
 
 ## API endpoints
 

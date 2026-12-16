@@ -3,10 +3,12 @@ title: "PostgreSQL"
 description: "The database the processors write and the VDB API reads: version, extensions, roles, connections, tuning, storage and backups."
 order: 1
 sources: ["onprem-k3s/deploy/cnpg/cluster.yaml", "onprem-k3s/deploy/cnpg/database.yaml", "onprem-k3s/versions.env", "onprem-k3s/scripts/db", "onprem-k3s/docs/operator-manual.md"]
-checked: ["onprem-k3s@b85ba2a7"]
+checked: ["onprem-k3s@a194b46"]
 updated: "16 Dec 2026"
 ---
 Postgres holds everything the API serves: vulnerability records from every source, package versions, scores, exploits and detection content, lifecycle data, and your organizations and their keys. The processors write it; the VDB API reads it and writes only organization data and scan results.
+
+Set up in [install step 5](/onprem/install/5-provision/), optionally filled in [step 6](/onprem/install/6-seed/). Settings: [Customisation](/onprem/administer/customisation/#database). Access from outside: [Runtime traffic](/onprem/networking/runtime-traffic/).
 
 ## Contract
 
@@ -28,6 +30,8 @@ onprem-k3s runs a CloudNativePG cluster named `vdb`, with the processor and API 
 ## Tuning
 
 The reference settings favour bulk writes from the processors over strict durability: `synchronous_commit` off, large WAL (`max_wal_size` 16 GB), 15-minute checkpoints, zstd WAL compression, 200 connections and up to 6 parallel workers. A crash can lose the last moments of processor writes, which the next run re-fetches; it does not corrupt data. Memory is set by `PG_SHARED_BUFFERS`, `PG_EFFECTIVE_CACHE_SIZE`, `PG_MEMORY_REQUEST` and `PG_MEMORY_LIMIT` (see [Hardware](/onprem/get-started/hardware/)).
+
+A processor write statement is cancelled after 180 seconds. On slow storage, where runs end with "canceling statement due to statement timeout", raise it with `PROCESSORS_WRITE_STATEMENT_TIMEOUT` (`onprem.processors.writeStatementTimeout` on NixOS), for example `20min`.
 
 Queries slower than 2 seconds are logged, and `pg_stat_statements` keeps the 10,000 most frequent statements, so slow routes can be traced to their queries.
 

@@ -24,8 +24,8 @@ This processor fetches nothing from the internet. It collects the network indica
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 5 min expected; stopped after 60 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -60,7 +60,7 @@ The output is files, not API fields. Each run writes, under the `malscan-stix/` 
 - Output is deterministic: a feed's bytes and checksum change only when its indicator set changes.
 - Nothing is archived; the bundles themselves are the output.
 - The feed URLs written into `index.json` point at `https://vulnes.is/malscan-stix/`, not at your own object store. If you serve the files to your own tools, rewrite the URLs or serve them under a path that matches.
-- Opinion: the feeds are only as good as the malware processors you run. Indicators extracted automatically from package source include false positives that the benign filter does not catch; treat matches as leads, not verdicts.
+- The feeds are only as good as the malware processors you run. Indicators extracted automatically from package source include false positives that the benign filter does not catch; treat matches as leads, not verdicts.
 
 ## API endpoints
 

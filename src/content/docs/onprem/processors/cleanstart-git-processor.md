@@ -24,8 +24,8 @@ This processor imports the CleanStart security advisory repository, so a CVE loo
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 45 min expected; stopped after 180 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -63,8 +63,8 @@ The repository states no licence that Vulnesis has recorded. The [licensing appe
 - `Ubuntu`-type severity entries are dropped. Other vectors are kept once each.
 - The processor records which advisory files it has seen and skips unchanged ones. If the repository HEAD has not moved since the last good run, the run exits early. A run with any file error does not record the HEAD, so the next run retries.
 - When the LLM gateway is configured ([Bring your own AI](/onprem/components/ai/)), stored records get CWE, ATT&CK, affected-routine and tree-sitter inference. Without AI those fields stay empty.
-- Shortcoming: the advisories describe image packages, not upstream projects. A CVE therefore shows a CleanStart-specific `affected` entry next to upstream ranges, and consumers must pick the one that matches what they run.
-- Shortcoming: the processor narrows its walk to files changed in the last three days of history. With a weekly schedule and full history, older changes can be missed until the per-file check catches them on a full scan.
+- The advisories describe image packages, not upstream projects. A CVE therefore shows a CleanStart-specific `affected` entry next to upstream ranges, and consumers must pick the one that matches what they run.
+- The processor narrows its walk to files changed in the last three days of history. With a weekly schedule and full history, older changes can be missed until the per-file check catches them on a full scan.
 
 ## API endpoints
 

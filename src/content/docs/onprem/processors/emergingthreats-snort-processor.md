@@ -24,8 +24,8 @@ This processor downloads the Emerging Threats Open ruleset for Snort 2.9, keeps 
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | `AI_GATEWAY_TOKEN` |
-| AI | optional, only where this page says it is used; see [AI](/onprem/components/ai/) |
+| Optional credentials | none |
+| AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
 Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
@@ -35,7 +35,7 @@ Current at vdb-manager `de8b4e39a968`. The values change with each release: read
 
 Proofpoint publishes ET Open, a free community ruleset for Snort and Suricata, at `rules.emergingthreats.net`. The processor reads the single concatenated file `open/snort-2.9.0/emerging-all.rules`, roughly 45 MB and tens of thousands of rules, of which several thousand carry a `reference:cve`. ET publishes ruleset updates most days.
 
-Outbound host: `rules.emergingthreats.net` over HTTPS, no credential. The file is streamed and parsed as it arrives; nothing is written to `/data`.
+Outbound host: `rules.emergingthreats.net` over HTTPS, no credential. The file is streamed and parsed as it arrives; nothing is written to the scratch volume.
 
 ## Licence and passthrough
 
@@ -64,8 +64,8 @@ ET Open rules with SIDs 2000000 to 2099999 are under a BSD licence; SIDs 2100000
 - Each CVE reference gets an empty per-source vulnerability record tagged `emergingthreats` if needed, so the link can be stored. It has no title or dates.
 - A rule id already stored is skipped on later runs. ET revises rules often (a new `rev`); those revisions, and rules ET retires, are not reflected after the first store.
 - A download failure (after three attempts) fails the run.
-- Shortcoming: only the Snort 2.9 file is read. Suricata-only ET rules and the Snort 3 ruleset are not collected.
-- Shortcoming: ET references CVEs selectively; many rules for an exploited product carry only a URL reference and are dropped.
+- Only the Snort 2.9 file is read. Suricata-only ET rules and the Snort 3 ruleset are not collected.
+- ET references CVEs selectively; many rules for an exploited product carry only a URL reference and are dropped.
 
 ## API endpoints
 
