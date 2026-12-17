@@ -18,7 +18,7 @@ The install is complete when [step 8](/onprem/install/8-dns-and-checks/) passes.
 
 ## Test stability
 
-Run the install under its normal schedule for several days and watch it with [Netdata and Headlamp](/onprem/administer/observability/).
+Run the install under its normal schedule for several days and watch it with [Netdata](/onprem/observability/netdata/) and [Headlamp](/onprem/observability/cluster/). [Checks](/onprem/observability/checks/) has the routine.
 
 | Watch | Healthy |
 |---|---|

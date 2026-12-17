@@ -45,6 +45,8 @@ export default defineConfig({
     '/platform-iac/planned/terraform': '/platform-iac/terraform/',
     '/platform-iac/planned/vex-sources': '/platform-iac/guides/vex-sources/',
     '/vex/suppression/vex-sources-planned': '/platform-iac/guides/vex-sources/',
+    // On-prem observability became its own section.
+    '/onprem/administer/observability': '/onprem/observability/overview/',
     // Pix became Strix, and Pix Sandboxes became Keleustes Sandboxes, the
     // hosted side of Keleustes. Every old address keeps landing.
     '/pix': '/strix/',

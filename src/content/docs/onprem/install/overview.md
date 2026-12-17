@@ -45,5 +45,5 @@ After that, [Stability and production readiness](/onprem/install/readiness/) cov
 ## Related
 
 - [Networking](/onprem/networking/overview/): ports, DNS, and the management and break-glass paths.
-- [Observability](/onprem/administer/observability/): Netdata for the host, Headlamp for the cluster.
+- [Observability](/onprem/observability/overview/): Netdata for the host, Headlamp for the cluster.
 - [Administrator tools](/onprem/administer/administrator-tools/): every command in full.

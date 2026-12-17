@@ -74,7 +74,7 @@ Run each check. All must pass.
 
 `just verify` with no argument runs the five layer checks together. They run on the host; `just verify-from-here` is the only one that tests the path from outside.
 
-[Observability](/onprem/administer/observability/) shows how to watch the host and the cluster while the checks and the first processor runs go on.
+[Observability](/onprem/observability/overview/) shows how to watch the host and the cluster while the checks and the first processor runs go on.
 
 ## Next
 

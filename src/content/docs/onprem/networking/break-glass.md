@@ -130,6 +130,7 @@ Test the local console path before you rely on the install, and keep its credent
 ## Related
 
 - [Management plane](/onprem/networking/management-plane/): SSH and the dashboards the tunnel carries.
+- [Netdata access](/onprem/observability/netdata-access/#ssh-tunnel-through-wireguard): opening the dashboard through the tunnel.
 - [DNS](/onprem/networking/dns/#management): naming the endpoint.
 - [DNS records with Terraform](/onprem/networking/dns-terraform/): managing a zone's records from your workstation.
 - [Customisation](/onprem/administer/customisation/#remote-access): the settings in one table.

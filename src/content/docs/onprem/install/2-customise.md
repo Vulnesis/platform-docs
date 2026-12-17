@@ -34,7 +34,7 @@ Everything specific to your site goes in one host file. The shared files stay as
 | Feature | Setting | Details |
 |---|---|---|
 | WireGuard for remote administration | `onprem.wireguard.enable` | [Break-glass access](/onprem/networking/break-glass/) |
-| Tailscale for the dashboards | `onprem.observability.tailscale.enable` | [Observability](/onprem/administer/observability/) |
+| Tailscale for the dashboards | `onprem.observability.tailscale.enable` | [Observability](/onprem/observability/overview/) |
 | IPv6 (dual stack) | `onprem.ipv6` | fixed when the cluster is created; see [Networking](/onprem/networking/overview/) |
 | Postgres reachable from outside | `onprem.db.allow` | [Runtime traffic](/onprem/networking/runtime-traffic/) |
 | Read replica, Postgres memory, volume sizes | `onprem.extraConfig` | [Customisation](/onprem/administer/customisation/#database) |
