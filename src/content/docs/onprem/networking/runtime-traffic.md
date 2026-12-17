@@ -37,6 +37,7 @@ The host and its pods connect outbound over HTTPS, and use your network's DNS an
 | `checkip.amazonaws.com` | `just dns`, when `onprem.publicIPv4` is unset | detecting your public address |
 | Each enabled processor's source hosts | on each processor's schedule | the data |
 | Your AI endpoints | when configured | [AI](/onprem/components/ai/) |
+| Your notification recipients | when [notifications](/onprem/components/notifications/) are on and a rule matches | delivering the message |
 | The seeding source, Postgres over TLS | during [seeding](/onprem/install/6-seed/) only | the database copy |
 
 Once installed, the image and manifest pulls are the only connections to Vulnesis. The API and processors send no telemetry.

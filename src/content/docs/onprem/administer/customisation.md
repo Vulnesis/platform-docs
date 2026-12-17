@@ -26,6 +26,7 @@ Apply a change with `just nixos-switch` on NixOS, or `just up` on other Linux. O
 | Read replica on the same host | off | `PG_INSTANCES` set to 2 or more | set to 1 |
 | More API replicas | 1 | `onprem.api.replicas` / `API_REPLICAS` | set to 1 |
 | [AI](/onprem/components/ai/) | off | set an endpoint under `onprem.processors.ai` | empty the endpoint |
+| [Notifications](/onprem/components/notifications/) | off | `onprem.notify.enable = true` / `NOTIFY_ENABLE=true` | set to false |
 | A single processor | scheduled | | add its name to `onprem.processors.disabled` / `PROCESSORS_DISABLED` |
 | All processors | scheduled | | `onprem.stack.processors = false` |
 | Processor manifest refresh | every 6 hours | `onprem.stack.processorsInterval` | pin `processorsTag` to a commit |
@@ -97,6 +98,7 @@ See [Object store](/onprem/components/object-store/).
 | `onprem.images.registryUsername` | `REGISTRY_USERNAME` | empty | your Vulnesis organization UUID. The key is `REGISTRY_PASSWORD` in the secrets file |
 | `onprem.images.vdbApiTag` | `VDB_API_TAG` | `main` | the API version: `main`, or a commit |
 | `onprem.images.processorsTag` | `PROCESSORS_TAG` | `main` | the processors release: `main`, or a commit |
+| `onprem.images.notifyTag` | `NOTIFY_TAG` | `main` | the notify version, used when notifications are on: `main`, or a commit |
 | `onprem.images.processorsManifestUrl` | `PROCESSORS_MANIFEST_URL` | the Vulnesis download address | where `processors.json` is read from |
 
 See [Install step 3](/onprem/install/3-registry/) and [Access](/onprem/get-started/access/).
@@ -124,6 +126,15 @@ See [Processors](/onprem/components/processors/).
 | `onprem.processors.ai.typesafeUrl`, `typesafeModel` | `TYPESAFE_URL`, `JEV_TYPESAFE_MODEL` | the fallback decision endpoint and model |
 
 All are empty by default, which leaves that AI use off. See [AI](/onprem/components/ai/).
+
+## Notifications
+
+| NixOS option | Variable | Default | Meaning |
+|---|---|---|---|
+| `onprem.notify.enable` | `NOTIFY_ENABLE` | false | run the notify service and point the processors at it |
+| `onprem.notify.rulesDir` | `NOTIFY_RULES_DIR` | `/etc/onprem-k3s/notify` | the directory of rule files on the host |
+
+Recipient credentials are the `NOTIFY_*` lines of the secrets file. See [Set up notifications](/onprem/administer/notifications/).
 
 ## Remote access
 
