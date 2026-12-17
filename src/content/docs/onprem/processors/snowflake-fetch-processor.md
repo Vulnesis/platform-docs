@@ -24,11 +24,11 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 15 min expected; stopped after 60 min |
 | Required credentials | none |
-| Optional credentials | none |
+| Optional credentials | `SNOWFLAKE_PROXY_TOKEN`, `SNOWFLAKE_PROXY_URL` |
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `7c297161a726`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `d3bd31aac42a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -36,6 +36,10 @@ Current at vdb-manager `7c297161a726`. The values change with each release: read
 Snowflake publishes security bulletins for its client connectors and drivers (C/C++, Node.js, Go, .NET, JDBC, Python, PHP PDO) as HTML pages in its [Security Hub](https://www.snowflake.com/en/why-snowflake/snowflake-security-hub/security-bulletins/). Each bulletin is one CVE with a publication date, description, CWE, a CPE with a version range and a resolution. There are a few dozen bulletins in total and one or two new ones a quarter. There is no feed or API.
 
 Outbound host: `www.snowflake.com`. The processor reads the paginated listing, then each bulletin page one second apart. No scratch files.
+
+## Egress proxy
+
+The gate in front of `www.snowflake.com` weighs the network a request comes from. If your host's network gets HTTP 403 from it, give the task a relay on a network Snowflake answers: set `SNOWFLAKE_PROXY_URL` and `SNOWFLAKE_PROXY_TOKEN` and the listing and every bulletin page are fetched through it. The relay and the steps are in [Egress proxy for a source](/onprem/components/processors/#egress-proxy-for-a-source).
 
 ## Licence and passthrough
 
@@ -61,7 +65,6 @@ Snowflake is not listed in the [licensing appendix](/vdb-api/sources/licensing/)
 - Product and package are chosen from title keywords; an unrecognised title becomes the product name with no package.
 - The CPE string is stored in the affected entry's package URL field, not as a CPE, and no ecosystem is set, so registry fix lookups do not match these records.
 - The published task passes `--emit-crit=true`: each bulletin also produces a cloud resource (CRIT) record under provider `snowflake`. Bulletins describe client drivers, so these attributions are coarse.
-- Snowflake answers automated clients with HTTP 403. The listing's first page is refused, so the run fails and stores nothing. Leave the task out with `PROCESSORS_DISABLED` (`onprem.processors.disabled` on NixOS) to keep it from failing on every schedule.
 - A failed bulletin fetch is not retried in the run; the run reports failure only when nothing was stored or failures exceed a set share of the bulletins tried. The listing's first page failing ends the run.
 - The HTML is regex-scraped from a CMS layout; a Snowflake redesign will silently drop fields rather than fail. Only one version range per bulletin is captured.
 

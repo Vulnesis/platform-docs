@@ -24,20 +24,24 @@ rawEndpoint: "none"
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 15 min expected; stopped after 60 min |
 | Required credentials | none |
-| Optional credentials | none |
+| Optional credentials | `AKAMAI_PROXY_TOKEN`, `AKAMAI_PROXY_URL` |
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `7c297161a726`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `d3bd31aac42a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
 
 Akamai's PSIRT publishes advisories for its own products (Guardicore, App & API Protector, Kona Site Defender, Edge DNS, EdgeWorkers, Bot Manager, and Linode since the acquisition) as blog posts under `www.akamai.com/blog/security/` and `/blog/security-research/`, with slugs of the form `advisory-cve-YYYY-NNNN-...`. Each page carries a JSON-LD `BlogPosting` block. Volume is low: roughly 5 to 15 advisories a year.
 
-Akamai blocks every listing surface (index pages, RSS, sitemap), so the processor starts from a short built-in list of advisory pages and follows links to other `advisory-cve-` pages it finds on each one. Pages are fetched six seconds apart through a client that presents a Chrome TLS fingerprint, because Akamai's bot gate rejects other clients.
+The processor finds advisories in Akamai's blog feed, which lists each new advisory as it is published, and follows links to other `advisory-cve-` pages it finds on each advisory. Pages are fetched six seconds apart through a client that presents a Chrome TLS fingerprint, which Akamai's bot gate expects.
 
-Outbound host: `www.akamai.com` (HTTPS). When AI enrichment is configured, also your own AI gateway (`AI_GATEWAY_URL`). Nothing is cloned.
+Outbound hosts: `feeds.feedburner.com` (the blog feed) and `www.akamai.com`, both HTTPS. When AI enrichment is configured, also your own AI gateway (`AI_GATEWAY_URL`). Nothing is cloned.
+
+## Egress proxy
+
+Akamai's gate also weighs the network a request comes from. If your host's network gets HTTP 403 from `www.akamai.com`, give the task a relay on a network Akamai answers: set `AKAMAI_PROXY_URL` and `AKAMAI_PROXY_TOKEN` and every advisory page is fetched through it. The blog feed is always fetched directly. The relay and the steps are in [Egress proxy for a source](/onprem/components/processors/#egress-proxy-for-a-source).
 
 ## Licence and passthrough
 
@@ -62,8 +66,8 @@ No redistribution licence is stated for Akamai's blog, and the source is not lis
 - A CVSS metric is written only when a vector appears in the page; most posts state only a severity word.
 - Every extra CVE mentioned in the body is offered as an alias, but CVE-to-CVE aliases from one page are suppressed; the `akamai-<slug>` alias is kept and appears as its own placeholder id.
 - When the LLM gateway is configured ([Bring your own AI](/onprem/components/ai/)), stored records are passed to AI enrichment (CWE, ATT&CK and affected versions; see the AI notes for the platform). Without it the step is skipped.
-- Discovery is bounded. The built-in list holds two pages and newly found pages are not remembered between runs, so an advisory not linked from those pages is never collected. Expect partial coverage of Akamai's advisories.
-- Akamai answers automated clients with HTTP 403. Every fetch is refused, so the run fails and stores nothing. Leave the task out with `PROCESSORS_DISABLED` (`onprem.processors.disabled` on NixOS) to keep it from failing on every schedule.
+- Each run reads the blog feed for advisory pages and adds the pages linked from them. When the feed cannot be read, the run uses the built-in list of advisory pages.
+- A page answered with HTTP 403 is archived to the object store and counted as blocked; the run goes on to the next page. Set the [egress proxy](#egress-proxy) when pages are blocked from your network.
 
 ## API endpoints
 

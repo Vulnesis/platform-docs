@@ -1,10 +1,10 @@
 ---
 title: "Processors"
-description: "How processor images run: processors.json, the runtime contract, credentials and suspension, deadlines, choosing a subset and its dependencies."
+description: "How processor images run: processors.json, the runtime contract, credentials, egress proxies, deadlines, choosing a subset and its dependencies."
 order: 4
-sources: ["processors.json@7c297161", "onprem-k3s/scripts/processors", "onprem-k3s/deploy/processors/common.yaml", "onprem-k3s/secrets.tsv", "vdb-manager/scripts/processors-manifest/exclude.tsv"]
-checked: ["onprem-k3s@a194b46", "vdb-manager@7c297161"]
-updated: "16 Dec 2026"
+sources: ["processors.json@d3bd31aa", "onprem-k3s/scripts/processors", "onprem-k3s/deploy/processors/common.yaml", "onprem-k3s/secrets.tsv", "vdb-manager/scripts/processors-manifest/exclude.tsv"]
+checked: ["onprem-k3s@f379ed3", "vdb-manager@d3bd31aa"]
+updated: "17 Dec 2026"
 ---
 A processor is a short-lived job that fetches one source, maps it into the database and exits. Each has its own image and runs on a schedule. They are independent: run all of them, or only those your use needs.
 
@@ -67,6 +67,46 @@ Most processors need no credential. Some sources require a key or account of you
 | AI keys | optional, see [AI](/onprem/components/ai/) |
 
 The catalogue shows which tasks require which. A task whose required credential is missing cannot do its work: onprem-k3s applies it suspended and `just proc status` names the missing keys; add them to the secrets file, `just secrets-sync`, then `just proc apply`. The current key list is the fork's `secrets.tsv`.
+
+## Egress proxy for a source
+
+Three sources answer by the network a request comes from: the same request gets the page from one address range and HTTP 403 or no answer from another. For these the task can send its fetches through a relay of yours that leaves from a network the source answers.
+
+| Task | Source host | Settings |
+|---|---|---|
+| [akamai-fetch-processor](/onprem/processors/akamai-fetch-processor/) | `www.akamai.com` | `AKAMAI_PROXY_URL`, `AKAMAI_PROXY_TOKEN` |
+| [snowflake-fetch-processor](/onprem/processors/snowflake-fetch-processor/) | `www.snowflake.com` | `SNOWFLAKE_PROXY_URL`, `SNOWFLAKE_PROXY_TOKEN` |
+| [shadowserver-dashboard-processor](/onprem/processors/shadowserver-dashboard-processor/) | `dashboard.shadowserver.org` | `SHADOWSERVER_PROXY_URL`, `SHADOWSERVER_PROXY_TOKEN` |
+
+The URL is the relay's HTTPS address and the token is a secret you generate. A task uses the relay when both of its settings are present, and fetches directly otherwise. One relay can serve all three sources with the same token.
+
+### What the relay does
+
+The relay is a small HTTPS endpoint you run where the source answers: an edge function, a cloud function, or a service at another site of yours. For every page the task sends one request:
+
+| Part | Value |
+|---|---|
+| Method | `GET` |
+| Address | the task's `PROXY_URL` setting, with the source page's full address, percent-encoded, in the query parameter `u` |
+| Token | the task's `PROXY_TOKEN` setting, in the header `X-Vulnesis-Proxy-Token` |
+| Other headers | the browser headers the task would send to the source: `User-Agent`, `Accept`, `Accept-Language`, `Cache-Control`, and for Akamai `Referer`, `Sec-Ch-Ua`, `Sec-Ch-Ua-Mobile`, `Sec-Ch-Ua-Platform`, `Sec-Fetch-Dest`, `Sec-Fetch-Mode`, `Sec-Fetch-Site`, `Sec-Fetch-User` and `Upgrade-Insecure-Requests` |
+
+The relay then:
+
+1. Answers 401 unless the token matches, compared in constant time.
+2. Answers 403 unless `u` is an `https` address on one of the three source hosts. This keeps the relay from fetching anything else.
+3. Requests that address with the browser headers above and without the token header, following redirects only while they stay on the same host.
+4. Returns the source's status code, body and `Content-Type`, with `Retry-After` when the source sent one.
+
+The source sees the relay's network and the relay's own connection, so run it on a platform the source answers.
+
+### Turn it on
+
+1. Add both settings of the task to the secrets file with `just secret-add`.
+2. Run `just secrets-sync`, then `just proc apply`.
+3. Start a run with `just proc run TASK`.
+
+Check: the run's log has a line at the start naming the source and `egress`, with `via` set to `proxy`. It reads `direct` when either setting is missing. `just proc status` shows the run's result.
 
 ## History on a new install
 

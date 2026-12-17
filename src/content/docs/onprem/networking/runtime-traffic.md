@@ -36,6 +36,7 @@ The host and its pods connect outbound over HTTPS, and use your network's DNS an
 | `acme-v02.api.letsencrypt.org` | certificate issue and renewal, with `acme` | certificates |
 | `checkip.amazonaws.com` | `just dns`, when `onprem.publicIPv4` is unset | detecting your public address |
 | Each enabled processor's source hosts | on each processor's schedule | the data |
+| Your egress relay | when a task has its proxy settings, on that task's schedule | fetching a source through [another network](/onprem/components/processors/#egress-proxy-for-a-source) |
 | Your AI endpoints | when configured | [AI](/onprem/components/ai/) |
 | Your notification recipients | when [notifications](/onprem/components/notifications/) are on and a rule matches | delivering the message |
 | The seeding source, Postgres over TLS | during [seeding](/onprem/install/6-seed/) only | the database copy |

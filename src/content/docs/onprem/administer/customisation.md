@@ -114,7 +114,7 @@ See [Install step 3](/onprem/install/3-registry/) and [Access](/onprem/get-start
 | `onprem.processors.writeStatementTimeout` | `PROCESSORS_WRITE_STATEMENT_TIMEOUT` | empty (180 seconds) | a longer limit for one write statement, such as `20min`, for Postgres on slow storage |
 | `onprem.processors.queryTimeoutScale` | `PROCESSORS_QUERY_TIMEOUT_SCALE` | empty (no change) | a number from 1 to 20 that multiplies the processors' read query limits, for Postgres on slow storage. Any other value stops the processors step |
 
-See [Processors](/onprem/components/processors/).
+See [Processors](/onprem/components/processors/). The egress proxy of a source is a pair of credentials, not a setting: see [Egress proxy for a source](/onprem/components/processors/#egress-proxy-for-a-source).
 
 ## AI
 

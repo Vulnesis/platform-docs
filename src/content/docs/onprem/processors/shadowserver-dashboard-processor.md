@@ -6,7 +6,7 @@ order: 706
 group: "Known exploited and threat activity"
 sources: ["processors.json@7c297161", "https://dashboard.shadowserver.org/statistics/honeypot/vulnerability/"]
 checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+updated: "17 Dec 2026"
 recommendedSchedule: "5 */6 * * *"
 rawEndpoint: "none"
 ---
@@ -24,11 +24,11 @@ This processor reads the Shadowserver Foundation's public honeypot dashboard and
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
-| Optional credentials | none |
+| Optional credentials | `SHADOWSERVER_PROXY_TOKEN`, `SHADOWSERVER_PROXY_URL` |
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `7c297161a726`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `d3bd31aac42a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -36,6 +36,10 @@ Current at vdb-manager `7c297161a726`. The values change with each release: read
 The [Shadowserver Foundation](https://dashboard.shadowserver.org/statistics/honeypot/vulnerability/) runs a global honeypot sensor network and tags attacks with the vulnerability exploited. Its public dashboard publishes daily rankings of the most exploited vulnerabilities, statistical spikes, daily time series, and per-country and per-vendor tables. The processor reads the dashboard's public HTML panels (no API, no account); the partner API is not used. The data is daily: each day's ranking covers the previous day. Volume is a few hundred tagged vulnerabilities per window.
 
 Outbound host: `dashboard.shadowserver.org`. No git clone.
+
+## Egress proxy
+
+The dashboard is one host with no CDN in front of it, and it does not answer some cloud address ranges. If requests from your host's network time out, give the task a relay on a network the dashboard answers: set `SHADOWSERVER_PROXY_URL` and `SHADOWSERVER_PROXY_TOKEN` and every dashboard request goes through it. The relay and the steps are in [Egress proxy for a source](/onprem/components/processors/#egress-proxy-for-a-source).
 
 ## Licence and passthrough
 
