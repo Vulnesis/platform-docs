@@ -49,6 +49,7 @@ A failed processor Job is kept for 7 days, or until three newer failures of the 
 | A processor shows `suspended: needs KEY` | `just proc status` | a required credential is not in the secrets file |
 | A processor fails on every run | Headlamp, the Job's log | its source is unreachable from your network, or its credential was rejected |
 | A processor ends with a statement timeout | Netdata, data disk latency | slow storage: raise `onprem.processors.writeStatementTimeout` / `PROCESSORS_WRITE_STATEMENT_TIMEOUT` |
+| summary-processor ends with "context deadline exceeded" on some statistics | Netdata, data disk latency | slow storage: set `onprem.processors.queryTimeoutScale` / `PROCESSORS_QUERY_TIMEOUT_SCALE`, for example to 4 |
 | Processor runs wait a long time to start | Headlamp, Events in `vdb-proc` | the processor budget, a quota, is full and refuses new runs: raise `onprem.processors.memory` / `PROCESSORS_MEMORY` if the host has room |
 | Pods are killed or evicted | Netdata, memory | the host is short of memory; see [Hardware](/onprem/get-started/hardware/#how-the-memory-divides) |
 | Postgres stops accepting writes | Netdata, data disk space | the data disk is full |

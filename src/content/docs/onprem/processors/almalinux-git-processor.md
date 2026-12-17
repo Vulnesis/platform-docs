@@ -4,8 +4,8 @@ nav: "AlmaLinux"
 description: "Imports AlmaLinux errata (ALSA advisories) in OSV form: affected RPM packages and fixed versions per AlmaLinux release."
 order: 303
 group: "Linux distributions"
-sources: ["processors.json@de8b4e39", "https://github.com/AlmaLinux/osv-database"]
-checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
+sources: ["processors.json@7c297161", "https://github.com/AlmaLinux/osv-database"]
+checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "15 3 * * *"
 rawEndpoint: "none"
@@ -28,7 +28,7 @@ This processor imports AlmaLinux's errata (ALSA advisories), so you can tell whe
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `7c297161a726`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

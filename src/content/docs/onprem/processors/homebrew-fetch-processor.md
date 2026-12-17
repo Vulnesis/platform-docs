@@ -4,8 +4,8 @@ nav: "Homebrew"
 description: "Records Homebrew formulae, casks and third-party taps, and publishes malware advisories for formula or cask code with malicious install behaviour."
 order: 412
 group: "Package registries"
-sources: ["processors.json@de8b4e39", "https://formulae.brew.sh/api/"]
-checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
+sources: ["processors.json@7c297161", "https://formulae.brew.sh/api/"]
+checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "0 10 * * *"
 rawEndpoint: "none"
@@ -28,7 +28,7 @@ This processor records every Homebrew formula and cask, plus formulae found in t
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `7c297161a726`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

@@ -4,8 +4,8 @@ nav: "Confluent"
 description: "Imports Confluent Security Advisories (CONFSA) for Kafka-based products, keyed on the CVE they name, with Confluent Cloud CRIT records."
 order: 510
 group: "Vendor security advisories"
-sources: ["processors.json@de8b4e39", "https://support.confluent.io/api/v2/help_center/sections/360008413952/articles.json"]
-checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
+sources: ["processors.json@7c297161", "https://support.confluent.io/api/v2/help_center/sections/360008413952/articles.json"]
+checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "0 5 * * THU"
 rawEndpoint: "none"
@@ -28,7 +28,7 @@ Imports Confluent's security advisories, which say how upstream Apache Kafka CVE
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `7c297161a726`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

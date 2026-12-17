@@ -112,6 +112,7 @@ See [Install step 3](/onprem/install/3-registry/) and [Access](/onprem/get-start
 | `onprem.processors.cpu` | `PROCESSORS_CPU` | 4 | CPU all processor runs together may use |
 | `onprem.processors.memory` | `PROCESSORS_MEMORY` | `12Gi` | memory all processor runs together may use; the largest task needs 7 GiB |
 | `onprem.processors.writeStatementTimeout` | `PROCESSORS_WRITE_STATEMENT_TIMEOUT` | empty (180 seconds) | a longer limit for one write statement, such as `20min`, for Postgres on slow storage |
+| `onprem.processors.queryTimeoutScale` | `PROCESSORS_QUERY_TIMEOUT_SCALE` | empty (no change) | a number from 1 to 20 that multiplies the processors' read query limits, for Postgres on slow storage. Any other value stops the processors step |
 
 See [Processors](/onprem/components/processors/).
 

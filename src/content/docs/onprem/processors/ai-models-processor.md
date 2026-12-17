@@ -4,8 +4,8 @@ nav: "AI models"
 description: "Keeps the AI Firewall model catalogue in step with each enabled AI provider's model listing: new models added, delisted ones deactivated."
 order: 911
 group: "Scoring, lifecycle and enrichment"
-sources: ["processors.json@de8b4e39", "https://openrouter.ai/api/v1/models"]
-checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
+sources: ["processors.json@7c297161", "https://openrouter.ai/api/v1/models"]
+checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "15 */6 * * *"
 rawEndpoint: "none"
@@ -28,7 +28,7 @@ This processor asks each enabled AI provider which models it serves and updates 
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `7c297161a726`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

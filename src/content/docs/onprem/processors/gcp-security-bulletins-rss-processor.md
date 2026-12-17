@@ -4,8 +4,8 @@ nav: "Google Cloud"
 description: "Imports Google Cloud, Compute Engine and GKE security bulletins (GCP-YYYY-NNN) with their CVE and GHSA aliases and references."
 order: 515
 group: "Vendor security advisories"
-sources: ["processors.json@de8b4e39", "https://cloud.google.com/feeds/google-cloud-security-bulletins.xml"]
-checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
+sources: ["processors.json@7c297161", "https://cloud.google.com/feeds/google-cloud-security-bulletins.xml"]
+checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "30 12 * * *"
 rawEndpoint: "none"
@@ -28,7 +28,7 @@ Imports Google Cloud's security bulletins, including the GKE and Compute Engine 
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `7c297161a726`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

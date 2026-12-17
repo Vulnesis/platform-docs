@@ -4,8 +4,8 @@ nav: "Exploit defences"
 description: "Writes virtual patches (WAF, IPS rules) and countermeasures (Sigma, YARA, STIX, OpenIOC) from archived proof-of-concept exploits using your AI gateway."
 order: 912
 group: "Scoring, lifecycle and enrichment"
-sources: ["processors.json@de8b4e39"]
-checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
+sources: ["processors.json@7c297161"]
+checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "0 */6 * * *"
 rawEndpoint: "`/v2/virtual-patches/{uuid}/archive`, `/v2/countermeasures/{uuid}/archive`"
@@ -28,7 +28,7 @@ This processor reads proof-of-concept exploits that other processors archived an
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `7c297161a726`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

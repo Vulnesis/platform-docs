@@ -4,8 +4,8 @@ nav: "Finding enrichment queue"
 description: "Runs AI enrichment (affected code, ATT&CK, CWE, tree-sitter queries, PoC generation) for the advisories your organisations' findings actually carry."
 order: 955
 group: "Derived and organisation data"
-sources: ["processors.json@de8b4e39"]
-checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
+sources: ["processors.json@7c297161"]
+checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "15 */4 * * *"
 rawEndpoint: "`/v2/exploits/{exploitUuid}/archive`"
@@ -28,7 +28,7 @@ Ingest processors enrich new advisories as they arrive, but an advisory ingested
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `7c297161a726`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

@@ -33,6 +33,8 @@ The reference settings favour bulk writes from the processors over strict durabi
 
 A processor write statement is cancelled after 180 seconds. On slow storage, where runs end with "canceling statement due to statement timeout", raise it with `PROCESSORS_WRITE_STATEMENT_TIMEOUT` (`onprem.processors.writeStatementTimeout` on NixOS), for example `20min`.
 
+Read queries have limits too. On slow storage, where summary-processor ends with "context deadline exceeded" on some statistics, multiply every read limit with `PROCESSORS_QUERY_TIMEOUT_SCALE` (`onprem.processors.queryTimeoutScale` on NixOS), a number from 1 to 20. On a data disk reading about 34 MB/s, a scale of 4 let summary-processor finish every statistic, in just under four hours.
+
 Queries slower than 2 seconds are logged, and `pg_stat_statements` keeps the 10,000 most frequent statements, so slow routes can be traced to their queries.
 
 ## Storage and growth

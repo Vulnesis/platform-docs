@@ -4,8 +4,8 @@ nav: "EPSS snapshots"
 description: "Imports FIRST's daily EPSS score file for every scored CVE, keeping current exploit probability scores and their history in the VDB."
 order: 902
 group: "Scoring, lifecycle and enrichment"
-sources: ["processors.json@de8b4e39", "https://www.first.org/epss/data_stats"]
-checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
+sources: ["processors.json@7c297161", "https://www.first.org/epss/data_stats"]
+checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "10 4 * * *"
 rawEndpoint: "none"
@@ -28,7 +28,7 @@ This processor is the main source of EPSS scores in your VDB. Each run downloads
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `7c297161a726`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

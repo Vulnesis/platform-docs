@@ -3,8 +3,8 @@ title: "Backfill with the processors"
 nav: "Alternative to 6: backfill"
 description: "Load history without seeding: which processors fetch a full source on their first run, the order to run them, and the arguments that reach further back."
 order: 8
-sources: ["processors.json@de8b4e39", "onprem-k3s/scripts/processors"]
-checked: ["onprem-k3s@a194b46", "vdb-manager@de8b4e39"]
+sources: ["processors.json@7c297161", "onprem-k3s/scripts/processors"]
+checked: ["onprem-k3s@a194b46", "vdb-manager@7c297161"]
 updated: "17 Dec 2026"
 ---
 Without [seeding](/onprem/install/6-seed/), the database starts empty and the processors fill it. Some load their whole source on the first run. Others start from a recent window and move forward.

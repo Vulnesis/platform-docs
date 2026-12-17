@@ -4,8 +4,8 @@ nav: "Reference enrichment"
 description: "Classifies stored reference URLs as exploit, sighting, fix, advisory or discussion and archives Exploit-DB and GitHub PoC bodies."
 order: 907
 group: "Scoring, lifecycle and enrichment"
-sources: ["processors.json@de8b4e39", "https://www.exploit-db.com"]
-checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
+sources: ["processors.json@7c297161", "https://www.exploit-db.com"]
+checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "*/15 * * * *"
 rawEndpoint: "`/v2/exploits/{exploitUuid}/archive`"
@@ -28,7 +28,7 @@ This processor walks the reference URLs that other processors already stored for
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `7c297161a726`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

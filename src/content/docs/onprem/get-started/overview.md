@@ -3,8 +3,8 @@ title: "Self-hosted data platform"
 nav: "Overview"
 description: "Run the Vulnesis vulnerability database on your own Kubernetes: Postgres with an object store, the VDB API, and the processors you choose."
 order: 1
-sources: ["onprem-k3s/README.md", "onprem-k3s/docs/operator-manual.md", "processors.json@de8b4e39"]
-checked: ["onprem-k3s@a194b46", "vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
+sources: ["onprem-k3s/README.md", "onprem-k3s/docs/operator-manual.md", "processors.json@7c297161"]
+checked: ["onprem-k3s@a194b46", "vdb-manager@7c297161", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 ---
 The self-hosted data platform is the Vulnesis Vulnerability Database running in your own infrastructure. Processors fetch public vulnerability, exploit, package and threat data from its publishers and write it to Postgres and an S3 object store. The VDB API serves that data on a domain you choose, to API keys you issue. Vulnesis supplies container images and a list of processors; you run them, schedule them and own the data. Nothing at runtime calls a Vulnesis service.

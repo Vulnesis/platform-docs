@@ -2,8 +2,8 @@
 title: "Processors"
 description: "How processor images run: processors.json, the runtime contract, credentials and suspension, deadlines, choosing a subset and its dependencies."
 order: 4
-sources: ["processors.json@de8b4e39", "onprem-k3s/scripts/processors", "onprem-k3s/deploy/processors/common.yaml", "onprem-k3s/secrets.tsv", "vdb-manager/scripts/processors-manifest/exclude.tsv"]
-checked: ["onprem-k3s@a194b46", "vdb-manager@de8b4e39"]
+sources: ["processors.json@7c297161", "onprem-k3s/scripts/processors", "onprem-k3s/deploy/processors/common.yaml", "onprem-k3s/secrets.tsv", "vdb-manager/scripts/processors-manifest/exclude.tsv"]
+checked: ["onprem-k3s@a194b46", "vdb-manager@7c297161"]
 updated: "16 Dec 2026"
 ---
 A processor is a short-lived job that fetches one source, maps it into the database and exits. Each has its own image and runs on a schedule. They are independent: run all of them, or only those your use needs.
@@ -44,6 +44,7 @@ It is published only once every image it names can be pulled. It is the authorit
 | Deadlines | `EXPECTED_DURATION_MINUTES` = `expectedMinutes`: the processor stops taking new work near it and exits cleanly. Kill it if it runs past 4 times that, with a floor of 60 minutes |
 | Memory | `GOMEMLIMIT` at 80% of `memoryMiB` keeps the runtime under its limit |
 | Write timeout | `WRITE_STATEMENT_TIMEOUT`: the limit for one write statement, 180 seconds unless set; a number with `ms`, `s`, `min` or `h` |
+| Read limits | `QUERY_TIMEOUT_SCALE`: a number from 1 to 20 that multiplies the read statement timeout of every task and every query deadline in summary-processor; unset leaves them as they are |
 | Overlap | never run two of the same task at once; skip a start while one is running |
 | Retries | none; the next scheduled run resumes |
 | Network | outbound HTTPS to the source (each page lists its hosts) and to your AI endpoints if set |

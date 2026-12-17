@@ -30,7 +30,7 @@ Run the install under its normal schedule for several days and watch it with [Ne
 | `/ready` | 200 throughout |
 | `just verify` | passes at the end of the test |
 
-A task that ends with a statement timeout on slow storage needs a longer write limit: see [PostgreSQL](/onprem/components/postgresql/).
+A task that ends with a statement timeout on slow storage needs a longer write limit, and a summary run that ends with "context deadline exceeded" needs longer read limits: see [PostgreSQL](/onprem/components/postgresql/).
 
 ## Recommended before production
 

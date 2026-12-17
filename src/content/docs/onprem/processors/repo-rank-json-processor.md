@@ -4,8 +4,8 @@ nav: "Repository ranking"
 description: "Ranks the most active public GitHub repositories in your VDB into a growing watch list for the pull-request exploit pipeline."
 order: 909
 group: "Scoring, lifecycle and enrichment"
-sources: ["processors.json@de8b4e39", "https://github.com"]
-checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
+sources: ["processors.json@7c297161", "https://github.com"]
+checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "0 2 * * *"
 rawEndpoint: "none"
@@ -28,7 +28,7 @@ This processor ranks the public GitHub repositories already in your VDB by recen
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `7c297161a726`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

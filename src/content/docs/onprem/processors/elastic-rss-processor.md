@@ -4,8 +4,8 @@ nav: "Elastic"
 description: "Imports Elastic Security Announcements (ESA) for Elasticsearch, Kibana and the Elastic Stack, keyed on the CVE, with Elastic Cloud CRIT records."
 order: 513
 group: "Vendor security advisories"
-sources: ["processors.json@de8b4e39", "https://discuss.elastic.co/c/announcements/security-announcements/31.rss"]
-checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
+sources: ["processors.json@7c297161", "https://discuss.elastic.co/c/announcements/security-announcements/31.rss"]
+checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "0 9 * * *"
 rawEndpoint: "none"
@@ -28,7 +28,7 @@ Imports Elastic's security announcements for Elasticsearch, Kibana, Logstash, Be
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `7c297161a726`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

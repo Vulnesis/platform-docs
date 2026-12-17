@@ -4,8 +4,8 @@ nav: "GHSA"
 description: "Imports every GitHub Security Advisory (reviewed and unreviewed) with package-level affected ranges for npm, PyPI, Maven, Go, crates.io and more."
 order: 201
 group: "Ecosystem advisory databases"
-sources: ["processors.json@de8b4e39", "https://github.com/github/advisory-database"]
-checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
+sources: ["processors.json@7c297161", "https://github.com/github/advisory-database"]
+checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "30 */6 * * *"
 rawEndpoint: "`/v2/raw/ghsa/{cveId}`"
@@ -28,7 +28,7 @@ This processor loads the GitHub Advisory Database, the largest source of package
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `7c297161a726`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

@@ -4,8 +4,8 @@ nav: "CNVD"
 description: "Imports China's CNVD vulnerability records, keyed on CNVD-YYYY-NNNNN ids, with their CVE cross-references kept as aliases."
 order: 112
 group: "Vulnerability records"
-sources: ["processors.json@de8b4e39", "https://helga.circl.lu/vulnerability-lookup/CNVD-Dump"]
-checked: ["vdb-manager@de8b4e39", "vdb-api@eb3f16f"]
+sources: ["processors.json@7c297161", "https://helga.circl.lu/vulnerability-lookup/CNVD-Dump"]
+checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
 updated: "16 Dec 2026"
 recommendedSchedule: "0 3 * * *"
 rawEndpoint: "none"
@@ -28,7 +28,7 @@ rawEndpoint: "none"
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `de8b4e39a968`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `7c297161a726`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

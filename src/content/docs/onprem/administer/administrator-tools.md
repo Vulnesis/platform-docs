@@ -98,6 +98,7 @@ The settings that are yours to choose, applied with `just up processors` or `jus
 | `PROCESSORS_SCHEDULES` | `onprem.processors.schedules` | your own five-field cron, in UTC, for named tasks, written `TASK=CRON` and separated by semicolons. An invalid cron stops the apply; an unknown task name only warns. |
 | `PROCESSORS_CPU`, `PROCESSORS_MEMORY` | `onprem.processors.cpu`, `onprem.processors.memory` | what all processor runs together may use: 4 CPU and 12 GiB by default; the largest task alone needs 7 GiB |
 | `PROCESSORS_WRITE_STATEMENT_TIMEOUT` | `onprem.processors.writeStatementTimeout` | a longer limit for one processor write statement, such as `20min`, for Postgres on slow storage. Empty keeps 180 seconds |
+| `PROCESSORS_QUERY_TIMEOUT_SCALE` | `onprem.processors.queryTimeoutScale` | a number from 1 to 20 that multiplies the processors' read query limits, such as `4`, for Postgres on slow storage. Empty changes nothing |
 | `AI_GATEWAY_URL` and the other AI settings | `onprem.processors.ai.*` | your own AI gateway; see [Bring your own AI](/onprem/components/ai/) |
 
 ## 8. Rotate, revoke and back up
