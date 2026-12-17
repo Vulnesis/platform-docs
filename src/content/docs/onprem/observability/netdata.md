@@ -4,7 +4,7 @@ nav: "Netdata"
 description: "What Netdata collects on a self-hosted host, the charts and alerts to watch for Postgres and the processors, how long history is kept, and its settings."
 order: 2
 sources: ["onprem-k3s/nix/modules/observability.nix", "onprem-k3s/nix/modules/maintenance.nix"]
-checked: ["onprem-k3s@bc4bfc3"]
+checked: ["onprem-k3s@b211ccd"]
 updated: "17 Dec 2026"
 ---
 Netdata runs on every NixOS host. It collects per-second metrics for the host and each container, keeps their history on the host, and raises alerts from built-in rules. [Netdata access](/onprem/observability/netdata-access/) shows how to open it.
@@ -56,7 +56,7 @@ Netdata ships with alert rules for the host: disk space, disk backlog and utilis
 
 On slow storage, three warnings are raised during heavy loads: `10min_cpu_iowait`, `10min_disk_backlog` and `10min_disk_utilization`. They describe the same condition, a data disk at its limit, and clear when the load ends. If they stay raised, the disk is undersized for the processors you run: see [Hardware](/onprem/get-started/hardware/).
 
-Raised alerts show in the dashboard's alerts view. With the host claimed to [Netdata Cloud](/onprem/observability/netdata-access/#netdata-cloud), they also show there, and Netdata Cloud can deliver them to you.
+Raised alerts show in the dashboard's alerts view. To receive them in your chat channels, webhooks or devices, route them through the notification service: see [Host alerts](/onprem/observability/alerts/). With the host claimed to [Netdata Cloud](/onprem/observability/netdata-access/#netdata-cloud), they also show there, and Netdata Cloud can deliver them to you.
 
 ## History
 
@@ -76,6 +76,7 @@ A level stops at its size cap before its time limit on a host with many metrics.
 |---|---|---|
 | `onprem.observability.netdata.enable` | true | run Netdata |
 | `onprem.observability.netdata.claimTokenFile` | unset | a file holding a Netdata Cloud claim token |
+| `onprem.observability.netdata.notify` | false | send alerts through the notification service |
 | `onprem.observability.netdata.tailnetPort` | 19999 | Netdata's HTTPS port on your tailnet, with Tailscale enabled |
 
 Netdata listens on the host's loopback address only, and no setting changes that.

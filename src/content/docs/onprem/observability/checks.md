@@ -4,7 +4,7 @@ nav: "Checks"
 description: "What to check on a self-hosted install daily, weekly and after a change, and the first command to run for each symptom."
 order: 5
 sources: ["onprem-k3s/scripts/verify", "onprem-k3s/docs/operator-manual.md"]
-checked: ["onprem-k3s@bc4bfc3"]
+checked: ["onprem-k3s@b211ccd"]
 updated: "17 Dec 2026"
 ---
 A healthy install needs little attention. These checks catch the few things that go wrong slowly: a disk filling, a source that stopped answering, a certificate that did not renew.
@@ -21,7 +21,7 @@ A healthy install needs little attention. These checks catch the few things that
 | After a network or DNS change | `just dns --check`, `just verify-from-here`, then `/health` on the API name from outside | every record `OK`; ports 80 and 443 answer; 200 |
 | After adding a credential | `just secrets-sync`, `just proc apply`, then `just proc status` | the task is no longer `suspended: needs KEY` |
 
-With the [notification service](/onprem/administer/notifications/) enabled and a rule for failed runs, a failure reaches you as it happens, which replaces the daily look at `just proc status`.
+With the [notification service](/onprem/administer/notifications/) enabled and a rule for failed runs, a failure reaches you as it happens, which replaces the daily look at `just proc status`. [Host alerts](/onprem/observability/alerts/) does the same for the Netdata alerts.
 
 ## What `just verify` proves
 

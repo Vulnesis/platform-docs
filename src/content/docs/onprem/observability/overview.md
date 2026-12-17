@@ -4,16 +4,16 @@ nav: "Overview"
 description: "How to see what a self-hosted install is doing: Netdata for the host, Headlamp and commands for the cluster, and which to use for each question."
 order: 1
 sources: ["onprem-k3s/nix/modules/observability.nix", "onprem-k3s/docs/operator-manual.md", "onprem-k3s/scripts/verify"]
-checked: ["onprem-k3s@bc4bfc3"]
+checked: ["onprem-k3s@b211ccd"]
 updated: "17 Dec 2026"
 ---
 A self-hosted install reports on itself in three ways. None of them sends anything to Vulnesis.
 
 | Source | Answers | Reach it with | Alerts |
 |---|---|---|---|
-| [Netdata](/onprem/observability/netdata/) | how the host is doing: disks, memory, CPU, network, each container, with built-in alerts | a browser, through one of the [access modes](/onprem/observability/netdata-access/) | on the dashboard, and through Netdata Cloud when the host is claimed |
+| [Netdata](/onprem/observability/netdata/) | how the host is doing: disks, memory, CPU, network, each container, with built-in alerts | a browser, through one of the [access modes](/onprem/observability/netdata-access/) | on the dashboard; as [notifications](/onprem/observability/alerts/) when routed; through Netdata Cloud when the host is claimed |
 | [Headlamp and the commands](/onprem/observability/cluster/) | what the cluster is running: processors, jobs, pods, logs | a browser over an SSH tunnel, or `just` recipes | none; you look |
-| The [notification service](/onprem/components/notifications/) | which processor run failed, overran or was interrupted | messages to the chat channels, webhooks and devices you name | yes; this is its purpose |
+| The [notification service](/onprem/components/notifications/) | which processor run failed, overran or was interrupted, and which host alert was raised | messages to the chat channels, webhooks and devices you name | yes; this is its purpose |
 
 Netdata and Headlamp are on by default on a NixOS host and listen only inside the host. The notification service is optional and off by default; [Set up notifications](/onprem/administer/notifications/) turns it on.
 
