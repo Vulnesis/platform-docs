@@ -6,7 +6,7 @@ order: 530
 group: "Vendor security advisories"
 sources: ["processors.json@7c297161", "https://www.snowflake.com/en/why-snowflake/snowflake-security-hub/security-bulletins/"]
 checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+updated: "17 Dec 2026"
 recommendedSchedule: "0 6 * * MON"
 rawEndpoint: "none"
 ---
@@ -61,6 +61,7 @@ Snowflake is not listed in the [licensing appendix](/vdb-api/sources/licensing/)
 - Product and package are chosen from title keywords; an unrecognised title becomes the product name with no package.
 - The CPE string is stored in the affected entry's package URL field, not as a CPE, and no ecosystem is set, so registry fix lookups do not match these records.
 - The published task passes `--emit-crit=true`: each bulletin also produces a cloud resource (CRIT) record under provider `snowflake`. Bulletins describe client drivers, so these attributions are coarse.
+- Snowflake answers automated clients with HTTP 403. The listing's first page is refused, so the run fails and stores nothing. Leave the task out with `PROCESSORS_DISABLED` (`onprem.processors.disabled` on NixOS) to keep it from failing on every schedule.
 - A failed bulletin fetch is not retried in the run; the run reports failure only when nothing was stored or failures exceed a set share of the bulletins tried. The listing's first page failing ends the run.
 - The HTML is regex-scraped from a CMS layout; a Snowflake redesign will silently drop fields rather than fail. Only one version range per bulletin is captured.
 

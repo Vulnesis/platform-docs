@@ -4,9 +4,9 @@ nav: "Adobe"
 description: "Scrapes Adobe's security bulletin pages for per-CVE scores, CWEs and affected versions, and stages cloud-resource (CRIT) records for Adobe products."
 order: 502
 group: "Vendor security advisories"
-sources: ["processors.json@7c297161", "https://helpx.adobe.com/security/security-bulletin.html"]
+sources: ["processors.json@7c297161", "https://www.adobe.com/trust/security"]
 checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+updated: "17 Dec 2026"
 recommendedSchedule: "0 6 * * 3"
 rawEndpoint: "none"
 ---
@@ -33,9 +33,9 @@ Current at vdb-manager `7c297161a726`. The values change with each release: read
 
 ## Source
 
-Adobe publishes Product Security Bulletins (APSB) and Security Advisories (APSA) as HTML pages on [helpx.adobe.com](https://helpx.adobe.com/security/security-bulletin.html). There is no feed or API: one index page lists about 800 bulletins back to 2005, grouped by product. New bulletins arrive mostly on Adobe's monthly release day (the second Tuesday), typically 5 to 15 a month, with occasional out-of-band releases.
+Adobe publishes Product Security Bulletins (APSB) and Security Advisories (APSA) as HTML pages in its Trust Center (`www.adobe.com/trust/security`). The list comes from the collection query the Trust Center page itself runs, and holds the bulletins Adobe publishes there today, about 150, not the history back to 2005. New bulletins arrive mostly on Adobe's monthly release day (the second Tuesday), typically 5 to 15 a month, with occasional out-of-band releases.
 
-Outbound host: `helpx.adobe.com` (HTTPS). Nothing is cloned.
+Outbound host: `www.adobe.com` (HTTPS). Nothing is cloned.
 
 ## Licence and passthrough
 
@@ -57,6 +57,7 @@ Adobe's bulletins are published on its website under Adobe's general terms of us
 ## Processing conditions and source shortcomings
 
 - Every run downloads every bulletin page; pages unchanged since they were stored are then skipped.
+- Bulletins Adobe no longer lists in the Trust Center are not collected. Records already stored from them stay.
 - A multi-CVE bulletin becomes one record per CVE. Legacy bulletins without a CVE are stored under their `APSB`/`APSA` id.
 - If no date can be parsed, the record is stored with publication date zero (1 January 1970).
 - The affected version is kept as Adobe's free text (for example "24.001.20604 and earlier"). The Solution table's updated version is not mapped, so no fixed version is recorded.
@@ -75,13 +76,13 @@ Adobe's bulletins are published on its website under Adobe's general terms of us
 
 ## Scheduling
 
-Recommended: `0 6 * * 3` (Wednesday 06:00 UTC), the morning after Adobe's release day. The published schedule runs on Monday, which leaves a Patch Tuesday bulletin unseen for six days. Every run downloads all bulletin pages, so a daily schedule costs roughly 800 page fetches a day; weekly after release day is the better trade.
+Recommended: `0 6 * * 3` (Wednesday 06:00 UTC), the morning after Adobe's release day. The published schedule runs on Monday, which leaves a Patch Tuesday bulletin unseen for six days. Every run downloads all bulletin pages, so a daily schedule costs about 150 page fetches a day; weekly after release day is the better trade.
 
 To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run that reaches its time limit stops cleanly and the next run starts again from the top of the index.
 
 ## Hardware
 
-The published CPU and memory fit. No scratch disk beyond writable `/tmp`. Each run transfers all bulletin pages (tens of megabytes). The first run stores several thousand CVE records; later runs add tens a month.
+The published CPU and memory fit. No scratch disk beyond writable `/tmp`. Each run transfers all bulletin pages (tens of megabytes). The first run stores the CVEs of the bulletins listed; later runs add tens a month.
 
 ## Depends on and feeds
 

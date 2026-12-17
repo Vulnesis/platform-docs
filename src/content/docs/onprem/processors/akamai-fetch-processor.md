@@ -6,7 +6,7 @@ order: 503
 group: "Vendor security advisories"
 sources: ["processors.json@7c297161", "https://www.akamai.com/blog/security"]
 checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+updated: "17 Dec 2026"
 recommendedSchedule: "0 5 * * 0"
 rawEndpoint: "none"
 ---
@@ -63,7 +63,7 @@ No redistribution licence is stated for Akamai's blog, and the source is not lis
 - Every extra CVE mentioned in the body is offered as an alias, but CVE-to-CVE aliases from one page are suppressed; the `akamai-<slug>` alias is kept and appears as its own placeholder id.
 - When the LLM gateway is configured ([Bring your own AI](/onprem/components/ai/)), stored records are passed to AI enrichment (CWE, ATT&CK and affected versions; see the AI notes for the platform). Without it the step is skipped.
 - Discovery is bounded. The built-in list holds two pages and newly found pages are not remembered between runs, so an advisory not linked from those pages is never collected. Expect partial coverage of Akamai's advisories.
-- If Akamai changes its bot rules, every fetch fails with 403 and the run records nothing new.
+- Akamai answers automated clients with HTTP 403. Every fetch is refused, so the run fails and stores nothing. Leave the task out with `PROCESSORS_DISABLED` (`onprem.processors.disabled` on NixOS) to keep it from failing on every schedule.
 
 ## API endpoints
 
