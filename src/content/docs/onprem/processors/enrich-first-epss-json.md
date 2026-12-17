@@ -6,7 +6,7 @@ order: 901
 group: "Scoring, lifecycle and enrichment"
 sources: ["processors.json@7c297161", "https://api.first.org/data/v1/epss"]
 checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+updated: "17 Dec 2026"
 recommendedSchedule: "0 * * * *"
 rawEndpoint: "none"
 ---
@@ -58,6 +58,7 @@ FIRST offers EPSS free of charge and asks users to cite it; check FIRST's EPSS u
 - Each run takes the 50 most recently published unscored CVEs. CVEs FIRST has not scored yet are skipped and stay at the head of the queue, so on a day with more than 50 new CVEs most runs score nothing until FIRST's next model run.
 - A score or percentile that does not parse as a number is skipped. When FIRST omits the date, the run date is used.
 - A run exits immediately when another run started less than 8 minutes earlier.
+- The search for unscored CVEs has a 60-second deadline of its own, which `QUERY_TIMEOUT_SCALE` does not change. It takes about 2 seconds in normal load; while many runs saturate a slow data disk it can pass the deadline, the run fails, and the next hourly run retries.
 - EPSS covers CVE ids only. Advisories without a CVE (GHSA-only, distribution-only ids) never get a score, so `x_epss` is absent for them, not zero.
 - A new CVE's first score lags publication by up to a day because FIRST scores in a daily batch; this processor cannot close that gap, it only avoids waiting for the next snapshot import.
 

@@ -33,7 +33,7 @@ Current at vdb-manager `7c297161a726`. The values change with each release: read
 
 ## Source
 
-Adobe publishes Product Security Bulletins (APSB) and Security Advisories (APSA) as HTML pages in its Trust Center (`www.adobe.com/trust/security`). The list comes from the collection query the Trust Center page itself runs, and holds the bulletins Adobe publishes there today, about 150, not the history back to 2005. New bulletins arrive mostly on Adobe's monthly release day (the second Tuesday), typically 5 to 15 a month, with occasional out-of-band releases.
+Adobe publishes Product Security Bulletins (APSB) and Security Advisories (APSA) as HTML pages in its Trust Center (`www.adobe.com/trust/security`). The list comes from the collection query the Trust Center page itself runs, and holds the bulletins Adobe publishes there today, about 150, not the history back to 2006. New bulletins arrive mostly on Adobe's monthly release day (the second Tuesday), typically 5 to 15 a month, with occasional out-of-band releases.
 
 Outbound host: `www.adobe.com` (HTTPS). Nothing is cloned.
 

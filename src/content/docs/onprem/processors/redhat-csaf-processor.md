@@ -6,7 +6,7 @@ order: 312
 group: "Linux distributions"
 sources: ["processors.json@7c297161", "https://security.access.redhat.com/data/csaf/v2/"]
 checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+updated: "17 Dec 2026"
 recommendedSchedule: "30 13 * * *"
 rawEndpoint: "none"
 ---
@@ -62,6 +62,7 @@ Red Hat publishes its security data, including CSAF and VEX, under Creative Comm
 - A VEX document updates the statuses of matching stored advisories. With no match it becomes a CVE-keyed record, deleted once an advisory for that CVE arrives.
 - Unchanged advisories are skipped by content hash; VEX is always re-applied. An unchanged `changes.csv` skips the whole tree.
 - The published CronJob reads `changes.csv`, not `index.txt`. A full history load needs a one-off run with the `-mode backfill` argument, which has no time limit.
+- A first run with tens of thousands of advisories to fetch can be stopped at the task's memory limit. Progress is kept, and the next scheduled run continues and completes at the same limit.
 - Each advisory is also counted under `redhat-hardened` in `/v2/alpine/registries`.
 - With AI configured, each stored advisory is queued for CWE, ATT&CK, affected-code and tree-sitter inference.
 - Fixed builds are encoded in product names and version branches, so versions read as RPM NEVRA strings, not ranges.
