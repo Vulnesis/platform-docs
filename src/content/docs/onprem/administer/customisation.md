@@ -17,9 +17,9 @@ Apply a change with `just nixos-switch` on NixOS, or `just up` on other Linux. O
 |---|---|---|---|
 | SSH | on | always on | not possible; restrict it at your perimeter |
 | [WireGuard](/onprem/networking/break-glass/) | off | `onprem.wireguard.enable = true`, with at least one peer | set to false |
-| [Tailscale](/onprem/administer/observability/#on-your-tailnet) | off | `onprem.observability.tailscale.enable = true` | set to false |
-| [Netdata](/onprem/administer/observability/) | on | | `onprem.observability.netdata.enable = false` |
-| [Headlamp](/onprem/administer/observability/) | on | | `onprem.observability.headlamp.enable = false` |
+| [Tailscale](/onprem/observability/netdata-access/#tailscale) | off | `onprem.observability.tailscale.enable = true` | set to false |
+| [Netdata](/onprem/observability/netdata/) | on | | `onprem.observability.netdata.enable = false` |
+| [Headlamp](/onprem/observability/cluster/) | on | | `onprem.observability.headlamp.enable = false` |
 | Let's Encrypt certificates | on | `onprem.api.tls = "acme"` / `TLS=acme` | `selfsigned` or `none` |
 | IPv6 | off | `onprem.ipv6 = true` / `IPV6=true`, before the cluster is created | fixed once the cluster exists |
 | Postgres from outside | closed | list ranges in `onprem.db.allow` / `DB_ALLOW` | empty the list |
@@ -161,7 +161,7 @@ See [Break-glass access](/onprem/networking/break-glass/).
 | `onprem.observability.tailscale.authKeyFile` | unset | a tailnet auth key file |
 | `onprem.observability.tailscale.tags` | none | tags the host advertises |
 
-See [Observability](/onprem/administer/observability/).
+See [Observability](/onprem/observability/overview/) and [Netdata access](/onprem/observability/netdata-access/).
 
 ## Stack and k3s
 

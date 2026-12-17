@@ -48,7 +48,7 @@ Each runs from your workstation with `HOST` set.
 | `just db status` | the database cluster's state |
 | `just k get pods -A` | every pod. `just k` passes any kubectl arguments to the host |
 | `just disks` | disks, mounts and free space |
-| `just notify status` | the notification service and its loaded rules, when it is enabled |
+| `just notify status` | the [notification service](/onprem/administer/notifications/) and its loaded rules, when it is enabled |
 
 `just verify` takes one layer as an argument: `host`, `db`, `s3`, `api` or `proc`. [Install step 8](/onprem/install/8-dns-and-checks/#check) says what each layer proves.
 

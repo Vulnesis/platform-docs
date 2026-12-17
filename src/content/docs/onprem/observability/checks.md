@@ -21,7 +21,7 @@ A healthy install needs little attention. These checks catch the few things that
 | After a network or DNS change | `just dns --check`, `just verify-from-here`, then `/health` on the API name from outside | every record `OK`; ports 80 and 443 answer; 200 |
 | After adding a credential | `just secrets-sync`, `just proc apply`, then `just proc status` | the task is no longer `suspended: needs KEY` |
 
-With the notification service enabled and a rule for failed runs, a failure reaches you as it happens, which replaces the daily look at `just proc status`.
+With the [notification service](/onprem/administer/notifications/) enabled and a rule for failed runs, a failure reaches you as it happens, which replaces the daily look at `just proc status`.
 
 ## What `just verify` proves
 

@@ -13,9 +13,9 @@ A self-hosted install reports on itself in three ways. None of them sends anythi
 |---|---|---|---|
 | [Netdata](/onprem/observability/netdata/) | how the host is doing: disks, memory, CPU, network, each container, with built-in alerts | a browser, through one of the [access modes](/onprem/observability/netdata-access/) | on the dashboard, and through Netdata Cloud when the host is claimed |
 | [Headlamp and the commands](/onprem/observability/cluster/) | what the cluster is running: processors, jobs, pods, logs | a browser over an SSH tunnel, or `just` recipes | none; you look |
-| The notification service | which processor run failed, overran or was interrupted | messages to the chat channels, webhooks and devices you name | yes; this is its purpose |
+| The [notification service](/onprem/components/notifications/) | which processor run failed, overran or was interrupted | messages to the chat channels, webhooks and devices you name | yes; this is its purpose |
 
-Netdata and Headlamp are on by default on a NixOS host and listen only inside the host. The notification service is optional and off by default.
+Netdata and Headlamp are on by default on a NixOS host and listen only inside the host. The notification service is optional and off by default; [Set up notifications](/onprem/administer/notifications/) turns it on.
 
 ## Which one to use
 
@@ -53,4 +53,5 @@ Netdata, Headlamp and the Tailscale option are set up on NixOS hosts only. On an
 
 - [Install step 8](/onprem/install/8-dns-and-checks/): the checks that end the install.
 - [Stability and production readiness](/onprem/install/readiness/): what healthy looks like over several days.
+- [Set up notifications](/onprem/administer/notifications/) and the [notifications reference](/onprem/components/notifications/): events, rules and recipients.
 - [Customisation](/onprem/administer/customisation/#observability): every observability setting.
