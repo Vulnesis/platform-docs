@@ -5,7 +5,7 @@ description: Continue a session from another host, a Keleustes Sandbox or the we
 order: 20
 sources: [belai/docs/teleport.md, vdb-site/api/internal/handler/belai_teleport.go, vdb-site/api/internal/handler/belai_teleport_code.go]
 checked: [belai@35506b9, vdb-site@284f1d6, website@a31d470]
-updated: 28 Oct 2026
+updated: 21 Dec 2026
 ---
 
 Teleport continues a session of your account on the machine you are at. The session may have run on another host, in a Keleustes Sandbox or on the web. **The original keeps running where it is.** The copy gets a new session id and opens in the terminal UI.
@@ -35,6 +35,17 @@ Whether the origin host pushes is its own `teleport.push` setting: `ask` (the de
 
 > [!CAREFUL] Teleport copies, it does not move
 > Both sessions keep running. If you meant to hand the work over, stop the original once the copy is going, or the two will work over each other.
+
+## Into a sandbox or another host from the web
+
+The session page and the session card offer **Continue in a sandbox** and **Continue on another host** for a session of your account. You choose the host, one of the directories it offers, and what the continued session should do first. For a Keleustes Sandbox, the list is limited to sandboxes that hold the session's repository.
+
+The target host then does what `belai -teleport` does, without a terminal: it checks the transcript, matches the repository, makes a worktree, installs the profile and crews, brings the code over as a branch or a replay, and starts a session that resumes the conversation. That new session is the one the website opens.
+
+- The **push** checkbox agrees to the origin host pushing a branch. The origin host still decides by its own `teleport.push`.
+- A host takes two of these requests at a time and gives each twelve minutes.
+- If the session cannot be started, the host removes the worktree and the session it wrote.
+- A session that ran another agent is not offered, because its transcript is that agent's own.
 
 ## API
 

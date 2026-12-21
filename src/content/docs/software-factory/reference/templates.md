@@ -1,6 +1,6 @@
 ---
 title: "Template catalogue"
-description: "The 40 workflow templates in the catalogue, by category."
+description: "The 43 workflow templates in the catalogue, by category."
 order: 6
 generated: true
 checked: ["vdb-site@857108d"]
@@ -21,6 +21,8 @@ Workflow templates you can start from. Using one creates a draft workflow (versi
 | Low quality PR comment | <span id="low-quality-pr-comment"></span>`low-quality-pr-comment` |
 | Pull request reviewer | <span id="pr-reviewer"></span>`pr-reviewer` |
 | UI polish pass | <span id="ui-polish-pass"></span>`ui-polish-pass` |
+| Fix an issue: sf:fix | <span id="issue-fix"></span>`issue-fix` |
+| Follow up on comments | <span id="remediation-follow-up"></span>`remediation-follow-up` |
 
 ## Guardian
 
@@ -73,6 +75,7 @@ Workflow templates you can start from. Using one creates a draft workflow (versi
 | Secret leak response | <span id="secret-leak-response"></span>`secret-leak-response` |
 | Security patch train | <span id="security-patch-train"></span>`security-patch-train` |
 | Ticket a GitHub settings fix | <span id="settings-fix-ticket"></span>`settings-fix-ticket` |
+| Remediate: fix now or offer candidates | <span id="remediation-candidates"></span>`remediation-candidates` |
 
 ## Testing
 

@@ -4,7 +4,7 @@ description: Ready-made workflows you start from. How the Templates page ranks s
 order: 24
 sources: [vdb-site/docs/factory.md, vdb-site/api/internal/handler/factory_templates.go, vdb-site/api/internal/handler/factory_templates_events.go, vdb-site/api/internal/handler/factory_templates_signals.go]
 checked: [vdb-site@284f1d6, website@a31d470]
-updated: 28 Oct 2026
+updated: 21 Dec 2026
 ---
 
 A template is a complete workflow (triggers, steps, limits) that passes the same strict checks as anything you publish. The Templates page (`/resolve/factory-templates`) lists them by category: Security, Testing, Delivery, Hygiene, Provenance and Operations. The [template catalogue](/software-factory/reference/templates/) lists every one by id.
@@ -33,6 +33,16 @@ Most templates answer one event, for example a failed check run, a new pull requ
 | Keywords | Extra words search matches |
 | Writes tickets | Its agent files cards in the [ticket standard](/software-factory/workforce/ticket-standard/) |
 | Priority | The trigger priority a workflow made from it starts with. Default 3. |
+
+## Remediation templates
+
+Three templates use the [remediation steps](/software-factory/workflows/remediation/):
+
+| Template | Starts on | Does |
+|---|---|---|
+| `remediation-candidates` | The label `sf:remediate` | Fixes an easy problem with one draft pull request. For a hard one it files an issue and has two crews each open a candidate. |
+| `remediation-follow-up` | A comment on a candidate or its issue | Sends the comment back to the crew that wrote the candidate, after an approval |
+| `issue-fix` | The label `sf:fix` | Files or adopts the issue, fixes it with one crew and opens a draft pull request that refers to it |
 
 ## Variants
 

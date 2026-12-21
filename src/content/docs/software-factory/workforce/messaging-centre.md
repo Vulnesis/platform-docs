@@ -5,7 +5,7 @@ description: How factory events reach Slack, Teams, Discord, Google Chat, Jira, 
 order: 26
 sources: [vdb-site/docs/messaging.md, vdb-site/api/internal/handler/messaging_handlers.go, vdb-site/api/internal/handler/messaging_dispatcher.go, vdb-site/api/internal/handler/messaging_slack_thread.go]
 checked: [vdb-site@284f1d6]
-updated: 28 Oct 2026
+updated: 21 Dec 2026
 ---
 
 The messaging centre sends Vulnesis events, including every factory notice, to your chat and ticket tools. A **connection** is one destination. A **route** says which events go to which connections, who is mentioned, and which template renders the message.
@@ -56,6 +56,19 @@ A factory notice always carries a one-line headline and detail, links to the pag
 | `shadow` | The route is in shadow mode and sends nothing |
 
 **Retry** resends a dead delivery. Deliveries are kept 90 days.
+
+## Accept replies
+
+A Slack, Discord, Microsoft Teams or Google Chat connection can take answers to agent questions and approvals as well as send them. Choose **Accept replies** on the connection and follow its steps: each provider is given the connection's receiver URL, and you store the secret it signs with.
+
+| Provider | Set up in the provider | Verified by |
+|---|---|---|
+| Slack | Event Subscriptions, with the receiver URL as the request URL | The signing secret |
+| Discord | The application's interactions endpoint URL | The application's Ed25519 public key |
+| Microsoft Teams | An outgoing webhook | The webhook's HMAC token |
+| Google Chat | The Chat app's HTTP endpoint URL | Google's signed token |
+
+A reply answers only the question its thread or command names, only once, and only from a chat user linked to a member under **People**. See [Answering from an issue or a chat](/software-factory/workforce/questions-and-permissions/#answering-from-an-issue-or-a-chat).
 
 ## People
 

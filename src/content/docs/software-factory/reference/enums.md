@@ -1,6 +1,6 @@
 ---
 title: "Enumerations"
-description: "The 154 closed value lists in the factory and Belai APIs, with every allowed value."
+description: "The 157 closed value lists in the factory and Belai APIs, with every allowed value."
 order: 3
 generated: true
 checked: ["vdb-site@857108d"]
@@ -13,13 +13,13 @@ Every closed list of values in the factory API: node types, trigger kinds, statu
 
 Explained in [Agent questions, answers and permission offers](/software-factory/workforce/questions-and-permissions/).
 
-`clarify`, `mode_choice`, `permission`, `plan_review`
+`clarify`, `mode_choice`, `permission`, `plan_review`, `relay_review`
 
 ### belaiAskKindText
 
 Explained in [Agent questions, answers and permission offers](/software-factory/workforce/questions-and-permissions/).
 
-`clarify`, `mode_choice`, `permission`, `plan_review`
+`clarify`, `mode_choice`, `permission`, `plan_review`, `relay_review`
 
 ### belaiAuditActorKinds
 
@@ -140,6 +140,12 @@ Explained in [Issue and label sync with your forge](/software-factory/workforce/
 Explained in [Host shell, git and web sessions](/software-factory/workforce/host-shell-and-web/).
 
 `conflict`, `current`, `error`, `skipped`, `synced`
+
+### belaiHarnessKeys
+
+Explained in [Other agents, the terminal view and attachments from the web](/software-factory/workforce/remote-control/).
+
+`backspace`, `ctrl-c`, `down`, `enter`, `esc`, `left`, `n`, `p`, `right`, `space`, `tab`, `up`, `y`
 
 ### belaiHookFields
 
@@ -308,6 +314,12 @@ Explained in [The library: skills, prompts, commands, processes, repos and more]
 Explained in [Host schedules](/software-factory/workforce/host-schedules/).
 
 `drained`, `error`, `refused_cap`, `refused_cron`, `refused_dir`, `refused_disabled`, `refused_profile`, `skipped_busy`, `started`, `worked`, `worker_failed`
+
+### belaiSessionActions
+
+Explained in [Session controls from the web](/software-factory/workforce/remote-control/).
+
+`btw`, `commit`, `compact`, `relay`, `rename`, `rewind`, `undo`
 
 ### belaiSkillFieldNames
 
@@ -559,7 +571,7 @@ Explained in [Triggers and webhook conditions](/software-factory/workflows/trigg
 
 Explained in [Output node](/software-factory/workflows/nodes/output/).
 
-`approve_ready`, `conflict_cards`, `draft_pr`, `issue_comment`, `notify`, `pr_review`, `tea_publish`, `vex`
+`approve_ready`, `conflict_cards`, `draft_pr`, `issue_comment`, `notify`, `pr_review`, `tea_publish`, `vex`, `add_label`, `create_issue`, `findings_route`, `follow_up`, `issue_candidates`
 
 ### factoryOverlaps
 
@@ -638,6 +650,12 @@ Explained in [Trust and SLSA](/software-factory/evidence/trust-and-slsa/).
 Explained in [Scan node](/software-factory/workflows/nodes/scan/).
 
 `api`, `fresh_clone`, `posture`, `s3`, `webhook`
+
+### factorySecurityJobs
+
+Explained in [Remediation candidates and follow-up comments](/software-factory/workflows/remediation/).
+
+`containers`, `fix`, `gha-advisories`, `gha-code-scanning`, `iac`, `image`, `malscan`, `sast`, `sca`, `scan`, `secrets`, `triage`, `vex-apply`
 
 ### factorySeverities
 

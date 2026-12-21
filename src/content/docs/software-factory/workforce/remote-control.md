@@ -4,8 +4,8 @@ nav: Remote control
 description: Connect your own machine with belai rc so the Resolve Platform and the factory can start sessions and workers on it, with every flag and web session controls.
 order: 19
 sources: [belai/docs/remote-control.md, belai/docs/session-controls.md, belai/cmd/belai/rccmd.go, vdb-site/api/internal/handler/belai_rc.go, vdb-site/api/internal/handler/belai_commands.go]
-checked: [belai@8aa7760, vdb-site@597344c, website@58b9ffa]
-updated: 05 Nov 2026
+checked: [belai@e051d8e, vdb-site@e63ed36, website@f95b8d5]
+updated: 21 Dec 2026
 ---
 
 `belai rc` connects a machine to Vulnesis. It then appears on the Keleustes Sandboxes page as a self-managed host, and the Resolve Platform can start Belai sessions on it, follow them live and prompt them. The factory can dispatch crews to it. Sessions run only in projects already trusted on the machine and in the directories you offer.
@@ -71,6 +71,70 @@ With `--web-controls`, a web session can change itself with the TUI's own slash 
 
 Web sessions can also run your custom slash commands, if `sync.commands` is on.
 
+## Session actions and interrupt
+
+With `--web-controls`, the session page's actions menu runs the host's own code for these TUI commands:
+
+| Action | Does |
+|---|---|
+| `compact` | Summarises the conversation to free context. Takes an optional focus. |
+| `undo` | Reverts the last turn's file changes |
+| `rewind` | Goes back to an earlier point in the conversation |
+| `commit` | Commits the session's changes |
+| `rename` | Renames the session |
+| `btw` | Asks a side question that does not join the conversation |
+| `relay` | Replaces the conversation with a summary, after you approve it |
+
+Words a model reads (a focus, a relay direction, a side question) are classified like a prompt, and an argument is at most 4,096 characters. Every action but `rename` is refused while a turn runs. A relay raises a `relay_review` question and changes nothing until a person approves it.
+
+**Interrupt** stops the running turn and leaves the session waiting for your next prompt. **Stop** ends the session.
+
+## Resume, fork and one-off workers
+
+- **Resume** continues an ended session of the same host and project, in the directory it ran in.
+- **Fork from here** on a transcript entry continues from that entry in a new session and leaves the original as it was.
+- **Title** names a new session: up to 64 letters, digits, spaces and `._:-`.
+- **One-off worker** starts a worker from a prompt in place of a profile, like `belai agent start -prompt`. You give the prompt (up to 16 KiB), up to 64 tool names, one board list to claim from, and whether it runs read-only.
+
+## Attachments
+
+The composer and the New session sheet take files and images by paste, drop or pick.
+
+| Limit | Value |
+|---|---|
+| Files per prompt | 8 |
+| Images | PNG and JPEG, up to 8 MiB each |
+| Text | UTF-8 `text/plain`, up to 64 KiB each |
+| In all | 16 MiB |
+
+The browser uploads each file by its SHA-256. The prompt carries only the name, type, hash and size, and the host fetches the bytes and checks them against the hash. An image is decoded and re-encoded, and text goes through the host's classifier. One refused file refuses the whole prompt, with the reason, and no turn runs. Uploaded files are deleted after 30 days.
+
+## Other agents and the terminal view
+
+A host lists the third-party agents it found installed and able to start. The New session sheet's agent picker starts one in place of a Belai session, in one of that agent's own permission modes.
+
+- **Keys.** No key travels from the website. The agent uses its own login on the host, or with **hand off** the provider key the host already holds, passed only to that agent's process.
+- **The terminal tab** shows the agent's own terminal, live, while you are watching. It is output only. With nobody watching, the host sends nothing.
+- **Keys you can press** are sent as session commands, and only the ones that agent's profile allows: `enter`, `esc`, `tab`, `up`, `down`, `left`, `right`, `space`, `backspace`, `ctrl-c`, `y`, `n`, `p` and `1` to `4`.
+- Prompts typed for the agent pass the host's classifier first.
+
+A Keleustes Sandbox image carries six of these agents today. The others are listed on the sandbox as not yet available.
+
+## What a host supports
+
+Each control above appears only when the host says it supports it, so an older Belai shows fewer controls instead of failing.
+
+| Feature | Control |
+|---|---|
+| `actions` | The actions menu |
+| `signal` | Interrupt |
+| `shell_stop` | Stop a running shell line |
+| `resume`, `fork`, `title` | Resume, Fork from here, the title field |
+| `adhoc` | One-off worker |
+| `attachments` | Files and images on a prompt |
+| `harness`, `screen` | Other agents, the terminal tab |
+| `teleport_in` | [Continue in a sandbox or on another host](/software-factory/workforce/teleport/#into-a-sandbox-or-another-host-from-the-web) |
+
 ## Project settings from the web
 
 With `--web-project-settings`, the Settings page's **Project overrides** section can read and edit each offered directory's project settings on this machine. Each value shows where it comes from: `flag`, `env`, `state`, `project_prefs`, `project`, `global` or `default`. See [The settings document](/software-factory/control/settings-document/).
@@ -105,3 +169,8 @@ With `--web-project-settings`, the Settings page's **Project overrides** section
 | POST | `/v1/belai/hosts/{hostId}/rc/heartbeat`, `/rc/offline` (the host) |
 | GET | `/v1/belai/hosts/{hostId}/inbox` (the host's long-poll) |
 | POST | `/v1/belai/sessions/{id}/commands` (a session control from the web) |
+| DELETE | `/v1/belai/sessions/{id}/shell/{cid}` (stop a running shell line) |
+| PUT | `/v1/belai/session-files/{sha}` (upload an attachment) |
+| GET | `/v1/belai/hosts/{hostId}/session-files/{sha}` (the host fetching it) |
+| GET | `/v1/belai/sessions/{id}/screen/stream` (the terminal view) |
+| POST | `/v1/belai/hosts/{hostId}/sessions/{id}/screen` (the host posting terminal output) |

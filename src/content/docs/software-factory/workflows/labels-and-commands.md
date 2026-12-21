@@ -5,7 +5,7 @@ description: Start factory work from GitHub with the 22 sf labels or an /sf comm
 order: 22
 sources: [vdb-site/docs/factory.md, vdb-site/api/internal/handler/factory_labels.go, vdb-site/api/internal/handler/factory_label_dispatch.go]
 checked: [vdb-site@284f1d6, website@a31d470]
-updated: 28 Oct 2026
+updated: 21 Dec 2026
 ---
 
 You can ask the factory for work without leaving GitHub. Add a label such as `sf:fix-tests` to an issue or pull request, or comment `/sf fix-tests` as the first line of a comment, and any workflow with a matching label trigger runs.
@@ -43,6 +43,7 @@ A label runs nothing until a workflow has a label trigger for it. The `label-*` 
 | `sf:build` | issue | `belai:feature` | Plans, gets sign-off, builds and opens a draft pull request |
 | `sf:split` | issue | `belai:planner` | Splits the issue into sub-issues with estimates |
 | `sf:rotate-secret` | issue | `belai:secret-triager` | Writes rotation steps for the secret named in the issue |
+| `sf:remediate` | issue or pull request | `belai:security` | Fixes the security findings now, or offers candidate pull requests to choose from. See [Remediation candidates](/software-factory/workflows/remediation/). |
 | `sf:fix-tests` | pull request | `belai:test-fixer` | Runs the failing checks and pushes fixes as a stacked draft pull request |
 | `sf:write-tests` | pull request | `belai:builder` | Adds tests for the changed source |
 | `sf:review` | pull request | `belai:reviewer` | Reviews now, even a draft. Never approves. |

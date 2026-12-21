@@ -279,9 +279,9 @@ What each forge supports, emulates or lacks, from the factory's capability table
 |---|---|
 | GitHub | Yes |
 | GitHub Enterprise Server | Not available: A Keleustes Sandbox reaches repositories through the Vulnesis GitHub App on github.com. Belai on your own machines works on every forge. |
-| Gitea | Not available: A Keleustes Sandbox reaches repositories through the Vulnesis GitHub App on github.com. Belai on your own machines works on every forge. |
-| Forgejo | Not available: A Keleustes Sandbox reaches repositories through the Vulnesis GitHub App on github.com. Belai on your own machines works on every forge. |
-| GitLab | Not available: A Keleustes Sandbox reaches repositories through the Vulnesis GitHub App on github.com. Belai on your own machines works on every forge. |
+| Gitea | Emulated: The sandbox clones, pushes and opens a draft pull request (the WIP: title prefix) with the connection's token. The pull request list, review actions and the Verified badge on sandbox commits are github.com only. A repository in a subgroup is not attached yet. |
+| Forgejo | Emulated: The sandbox clones, pushes and opens a draft pull request (the WIP: title prefix) with the connection's token. The pull request list, review actions and the Verified badge on sandbox commits are github.com only. A repository in a subgroup is not attached yet. |
+| GitLab | Emulated: The sandbox clones, pushes and opens a draft merge request (the Draft: title prefix) with the connection's token. The pull request list, review actions and the Verified badge on sandbox commits are github.com only. A repository in a subgroup is not attached yet. |
 
 ## Trigger events
 

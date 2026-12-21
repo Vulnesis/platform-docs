@@ -4,7 +4,7 @@ description: A session is one Belai conversation on a host, how sessions are lis
 order: 5
 sources: [vdb-site/docs/factory.md, vdb-site/api/internal/handler/factory_sessions_aggregate.go, vdb-site/api/internal/handler/belai_trigger.go, website/.repo/session-trigger.md]
 checked: [vdb-site@284f1d6, website@a31d470]
-updated: 28 Oct 2026
+updated: 21 Dec 2026
 ---
 
 A **session** is one Belai conversation on one host. A crew step's workers are sessions, and so is anything you start by hand: in a terminal, in your editor, on a Keleustes Sandbox's web page, or on a Strix call. The **Sessions** tab on the Runs page lists them all, and opening one (`/resolve/factory-session`) shows its transcript.
@@ -67,6 +67,14 @@ From the page you can, using the existing session routes:
 - stop the session, or delete it (which writes a tombstone to the audit ledger)
 - share it, or [teleport](/software-factory/workforce/teleport/) it to another host
 - **Re-check on GitHub** reads the pull request and its checks live, for 1 GitHub call
+- run a session action: **Compact**, **Undo**, **Rewind**, **Commit**, **Rename**, **Side question** or **Relay**
+- **Interrupt** the running turn without ending the session, and stop a running shell line
+- attach files and images to a prompt
+- **Resume** an ended session, or **Fork from here** at any transcript entry
+- watch the terminal of a session that runs another agent
+- **Continue in a sandbox**, or on another host
+
+Each of these appears only when the session's host supports it. The details are on [Remote control](/software-factory/workforce/remote-control/#session-actions-and-interrupt).
 
 ## Counting sessions
 

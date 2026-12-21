@@ -5,7 +5,7 @@ description: A dispatch asks a host to start a session or workers. What it carri
 order: 17
 sources: [vdb-site/docs/factory.md, vdb-site/docs/factory-engine.md, belai/docs/remote-control.md]
 checked: [vdb-site@284f1d6, belai@35506b9, website@a31d470]
-updated: 28 Oct 2026
+updated: 21 Dec 2026
 ---
 
 A **dispatch** asks a host to start something: a session in a directory, a worker for an agent profile, or a whole crew. The factory's crew steps make dispatches, and so do the Resolve Platform's **Start on** buttons, the Strix buttons and Strix calls.
@@ -26,6 +26,11 @@ A host picks up dispatches over its open connection, acknowledges each, and star
 | `ask` | Whether the session stops for permission asks |
 | Trigger | What started it: a workflow run, a Strix call, the Resolve Platform, a finding, a pull request or the fleet view |
 | Replicas | How many workers to start for one profile |
+| Resume, fork | A session of that host to continue, and optionally the transcript entry to continue from |
+| Title | A name for the session, up to 64 characters |
+| One-off worker | A prompt (up to 16 KiB), up to 64 tool names, one board list to claim from, and read-only or not, in place of a profile |
+| Attachments | Up to 8 files and images, by hash. The host fetches the bytes. |
+| Agent | Another agent to run in place of Belai, from the ones the host offers |
 
 A host that is full refuses with its worker cap, and the crew step waits for room instead of failing, asking again every 10 minutes. See [Waiting for a machine](/software-factory/runs/waiting-for-a-machine/).
 

@@ -78,6 +78,7 @@ f('source-events', 'workflows', 'workflows/source-events', 'Source events and fi
 f('label-dispatch', 'workflows', 'workflows/labels-and-commands', 'sf: labels and /sf commands', [g('factory_label_dispatch'), g('factory_labels'), r('factory/labels'), '^sf-label:']);
 f('schedules', 'workflows', 'workflows/schedules', 'Schedules', [r('factory/schedules'), e('factoryRunsOnValues'), g('factory_cron'), g('factory_cron_stagger'), g('factory_scheduler'), gp('factory_schedules'), e('factoryOverlaps'), '^code:tz_invalid$']);
 f('internal-fire', 'workflows', 'workflows/schedules', 'How schedulers fire runs (internal endpoints)', [r('factory/internal'), r('internal/factory'), g('factory_internal')]);
+f('remediation', 'workflows', 'workflows/remediation', 'Remediation candidates and follow-up comments', [g('factory_engine_candidates'), g('factory_candidates_validate'), e('factorySecurityJobs'), doc('vdb-site/factory-remediation\\.md'), '^model:FactoryIssueCandidate$'], { foundIn: '2026-12-21' });
 f('templates', 'workflows', 'workflows/templates', 'Templates', [r('factory/templates'), g('factory_templates'), '^template:', con('factory-templates'), '^model:FactoryTemplateDismissal$']);
 f('template-search', 'workflows', 'workflows/templates', 'Event templates, variants and ranking', [gp('factory_templates_'), e('fwAxis\\w+')], { foundIn: '2026-10-28' });
 f('defaults', 'workflows', 'workflows/default-workflows', 'Default workflows', [r('factory/defaults'), gp('factory_defaults'), '^default:', e('factoryDefaultKeys')]);
@@ -122,7 +123,8 @@ f('forge', 'workforce', 'workforce/forge-requests', 'Forge requests', [g('belai_
 f('library', 'workforce', 'workforce/library', 'The library: skills, prompts, commands, processes, repos and more', [r('belai/(library|prompts)'), gp('belai_library'), gp('belai_items'), con('belai-library'), e('belai(RedirectModes|Skill\\w+|Prompt\\w+|CommandFieldNames|Process\\w+|Repo\\w+|Rewrite\\w+|Hook\\w+|MCP\\w+|Budget\\w+|ScanNoteKinds|ScanVerdicts)'), pkg('libitem', 'libstore', 'libscan', 'libinstall', 'promptlib', 'commandlib', 'processlib', 'filelib', 'skills'), doc('belai/library-items\\.md', 'belai/skills\\.md', 'vdb-site/belai-library-items\\.md', 'vdb-site/belai-library-settings\\.md', 'belai/harnesses\\.md'), sub('lib'), flags('library'), flags('repo'), sub('repo'), '^cli-cmd:(skill|prompt|command|process|repo|budget|rewrite|provider|mcp|library)$', tui('skills', 'prompts', 'commands', 'processes'), cfg('gitrepos')]);
 f('providers', 'workforce', 'workforce/providers-and-keys', 'Providers, keys and secrets', [g('belai_provider_keys'), g('belai_mcp_secrets'), e('belaiProvider\\w+'), e('belaiProfileFields'), e('belaiModelFields'), e('belaiSurfaces'), e('belaiBuiltinProviders'), e('belaiForbiddenFirewallHeaders'), pkg('provider', 'credentials', 'vaultenv', 'copilotauth', 'kiroauth', 'kiromodels'), doc('belai/vault-env\\.md', 'belai/kiro\\.md'), cfg('providers'), tui('providers')]);
 f('asks', 'workforce', 'workforce/questions-and-permissions', 'Agent questions, answers and permission offers', [r('belai/answers'), g('belai_answers'), g('belai_open_asks'), g('belai_permission_offers'), e('belaiAnswerKinds'), e('belaiAskKindText'), pkg('clarify', 'webask', 'permissions'), doc('belai/firewall-permissions\\.md'), cfg('permissions'), tui('permissions', 'inbox'), g('factory_events_unanswered')]);
-f('web-controls', 'workforce', 'workforce/remote-control', 'Session controls from the web', [r('belai/commands'), g('belai_commands'), e('belaiPrefOrigins'), e('belaiCommandKeys'), pkg('sessionctl')], { foundIn: '2026-10-27' });
+f('web-controls', 'workforce', 'workforce/remote-control', 'Session controls from the web', [r('belai/commands'), g('belai_commands'), e('belaiPrefOrigins'), e('belaiCommandKeys'), e('belaiSessionActions'), pkg('sessionctl')], { foundIn: '2026-10-27' });
+f('web-agents', 'workforce', 'workforce/remote-control', 'Other agents, the terminal view and attachments from the web', [g('belai_harness'), g('belai_screen'), g('belai_session_files'), r('belai/session-files'), e('belaiHarnessKeys')], { foundIn: '2026-12-21' });
 f('messaging', 'workforce', 'workforce/messaging-centre', 'The messaging centre: connections, routes and templates', [r('messaging'), gp('messaging_'), set('notify.')], { foundIn: '2026-10-28' });
 f('dispatches', 'workforce', 'workforce/dispatches', 'Dispatching work to hosts', [r('belai/dispatches'), e('belaiDispatchModes')]);
 f('notifications', 'workforce', 'workforce/notifications', 'Notifications', [r('notifications'), r('push'), gp('notify'), g('push_subscriptions'), g('belai_notify'), g('factory_notify'), g('factory_notify_failure'), g('factory_wiring_notify'), e('factoryNotify\\w+'), pkg('notify'), doc('belai/notifications\\.md')]);
@@ -251,7 +253,7 @@ const STATUS = {
     'belai-agent-loop', 'belai-resilience', 'belai-repo-memory', 'belai-docs-tooling', 'agents', 'agent-builder',
     'agent-import', 'avatars', 'crews', 'role-manager', 'hosts', 'host-attention', 'sandboxes', 'builtin-models',
     'board', 'ticket-standard', 'assignment', 'github-sync', 'pix-call', 'voice-tools', 'call-history', 'pix-ask',
-    'stops', 'forges', 'forge-connections', 'forge-capabilities',
+    'stops', 'forges', 'forge-connections', 'forge-capabilities', 'remediation', 'web-agents',
   ],
 };
 for (const [status, ids] of Object.entries(STATUS)) {

@@ -1,6 +1,6 @@
 ---
 title: "HTTP API"
-description: "All 395 factory, Belai and Strix routes, grouped by resource, with the guide that explains each."
+description: "All 402 factory, Belai and Strix routes, grouped by resource, with the guide that explains each."
 order: 4
 generated: true
 checked: ["vdb-site@857108d"]
@@ -146,6 +146,7 @@ Every Software Factory, Belai and Strix route the API serves. Routes under `/v1/
 | POST | `/v1/belai/hosts/{hostId}/dispatches` | [Hosts and placement](/software-factory/workforce/hosts-and-placement/) |
 | POST | `/v1/belai/hosts/{hostId}/forge-requests` | [Hosts and placement](/software-factory/workforce/hosts-and-placement/) |
 | GET | `/v1/belai/hosts/{hostId}/forge-requests/{requestId}` | [Hosts and placement](/software-factory/workforce/hosts-and-placement/) |
+| GET | `/v1/belai/hosts/{hostId}/forge/token` | [Hosts and placement](/software-factory/workforce/hosts-and-placement/) |
 | GET | `/v1/belai/hosts/{hostId}/inbox` | [Hosts and placement](/software-factory/workforce/hosts-and-placement/) |
 | POST | `/v1/belai/hosts/{hostId}/library/backups` | [Hosts and placement](/software-factory/workforce/hosts-and-placement/) |
 | POST | `/v1/belai/hosts/{hostId}/library/crew-backups` | [Hosts and placement](/software-factory/workforce/hosts-and-placement/) |
@@ -172,6 +173,8 @@ Every Software Factory, Belai and Strix route the API serves. Routes under `/v1/
 | PUT | `/v1/belai/hosts/{hostId}/schedules` | [Hosts and placement](/software-factory/workforce/hosts-and-placement/) |
 | DELETE | `/v1/belai/hosts/{hostId}/schedules/{sid}` | [Hosts and placement](/software-factory/workforce/hosts-and-placement/) |
 | PATCH | `/v1/belai/hosts/{hostId}/schedules/{sid}` | [Hosts and placement](/software-factory/workforce/hosts-and-placement/) |
+| GET | `/v1/belai/hosts/{hostId}/session-files/{sha}` | [Hosts and placement](/software-factory/workforce/hosts-and-placement/) |
+| POST | `/v1/belai/hosts/{hostId}/sessions/{id}/screen` | [Hosts and placement](/software-factory/workforce/hosts-and-placement/) |
 | POST | `/v1/belai/hosts/{hostId}/teleports` | [Hosts and placement](/software-factory/workforce/hosts-and-placement/) |
 | GET | `/v1/belai/hosts/{hostId}/teleports/{tid}` | [Hosts and placement](/software-factory/workforce/hosts-and-placement/) |
 | POST | `/v1/belai/hosts/{hostId}/teleports/{tid}/ack` | [Hosts and placement](/software-factory/workforce/hosts-and-placement/) |
@@ -305,6 +308,12 @@ Every Software Factory, Belai and Strix route the API serves. Routes under `/v1/
 |---|---|---|
 | GET | `/v1/belai/schedules` | [Host schedules](/software-factory/workforce/host-schedules/) |
 
+## /v1/belai/session-files
+
+| Method | Path | Explained in |
+|---|---|---|
+| PUT | `/v1/belai/session-files/{sha}` | [Other agents, the terminal view and attachments from the web](/software-factory/workforce/remote-control/) |
+
 ## /v1/belai/sessions
 
 | Method | Path | Explained in |
@@ -315,6 +324,7 @@ Every Software Factory, Belai and Strix route the API serves. Routes under `/v1/
 | PUT | `/v1/belai/sessions/{id}` | [Sessions](/software-factory/runs/sessions/) |
 | POST | `/v1/belai/sessions/{id}/agent-drafts` | [Sessions](/software-factory/runs/sessions/) |
 | POST | `/v1/belai/sessions/{id}/answers` | [Sessions](/software-factory/runs/sessions/) |
+| GET | `/v1/belai/sessions/{id}/ask-links` | [Sessions](/software-factory/runs/sessions/) |
 | POST | `/v1/belai/sessions/{id}/commands` | [Sessions](/software-factory/runs/sessions/) |
 | POST | `/v1/belai/sessions/{id}/end` | [Sessions](/software-factory/runs/sessions/) |
 | GET | `/v1/belai/sessions/{id}/entries` | [Sessions](/software-factory/runs/sessions/) |
@@ -322,7 +332,9 @@ Every Software Factory, Belai and Strix route the API serves. Routes under `/v1/
 | PUT | `/v1/belai/sessions/{id}/git-sync` | [Sessions](/software-factory/runs/sessions/) |
 | POST | `/v1/belai/sessions/{id}/heartbeat` | [Sessions](/software-factory/runs/sessions/) |
 | POST | `/v1/belai/sessions/{id}/prompts` | [Sessions](/software-factory/runs/sessions/) |
+| GET | `/v1/belai/sessions/{id}/screen/stream` | [Sessions](/software-factory/runs/sessions/) |
 | POST | `/v1/belai/sessions/{id}/shell` | [Sessions](/software-factory/runs/sessions/) |
+| DELETE | `/v1/belai/sessions/{id}/shell/{cid}` | [Sessions](/software-factory/runs/sessions/) |
 | POST | `/v1/belai/sessions/{id}/stop` | [Sessions](/software-factory/runs/sessions/) |
 | GET | `/v1/belai/sessions/{id}/stream` | [Sessions](/software-factory/runs/sessions/) |
 | GET | `/v1/belai/sessions/{id}/timeline` | [Sessions](/software-factory/runs/sessions/) |

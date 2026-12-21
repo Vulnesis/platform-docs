@@ -16,21 +16,21 @@
   "cli-command": 285,
   "cli-flag": 162,
   "cli-sub": 48,
-  "code": 58,
+  "code": 59,
   "config-route": 18,
   "console": 25,
   "default": 7,
-  "doc": 120,
-  "enum": 1072,
-  "gofile": 318,
+  "doc": 121,
+  "enum": 1112,
+  "gofile": 327,
   "guardian-route": 51,
   "iac-kind": 57,
   "model": 42,
-  "route": 395,
+  "route": 402,
   "setting": 169,
-  "sf-label": 21,
-  "template": 40,
-  "tsfile": 68,
+  "sf-label": 22,
+  "template": 43,
+  "tsfile": 70,
   "tui-cmd": 49,
   "tui-key": 36,
   "voice-tool": 36,
@@ -33735,6 +33735,585 @@
    "value": "workflow_run.requested",
    "sources": [
     "vdb-site/api/internal/handler/factory_trigger_conditions.go"
+   ]
+  },
+  {
+   "id": "code:vex_required",
+   "kind": "code",
+   "value": "vex_required",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_candidates_validate.go"
+   ],
+   "detail": {
+    "message": "{node} opens a pull request for security work with no \"record VEX\" step before it. Add one, so the pull request carries the VEX document."
+   }
+  },
+  {
+   "id": "doc:vdb-site/factory-remediation.md",
+   "kind": "doc",
+   "value": "vdb-site/factory-remediation.md",
+   "sources": [
+    "vdb-site/docs/factory-remediation.md"
+   ]
+  },
+  {
+   "id": "enum:belaiAnswerKinds=relay_review",
+   "kind": "enum",
+   "value": "belaiAnswerKinds=relay_review",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_answers.go"
+   ],
+   "set": "belaiAnswerKinds"
+  },
+  {
+   "id": "enum:belaiAskKindText=relay_review",
+   "kind": "enum",
+   "value": "belaiAskKindText=relay_review",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_timeline.go"
+   ],
+   "set": "belaiAskKindText"
+  },
+  {
+   "id": "enum:belaiHarnessKeys=backspace",
+   "kind": "enum",
+   "value": "belaiHarnessKeys=backspace",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_harness.go"
+   ],
+   "set": "belaiHarnessKeys"
+  },
+  {
+   "id": "enum:belaiHarnessKeys=ctrl-c",
+   "kind": "enum",
+   "value": "belaiHarnessKeys=ctrl-c",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_harness.go"
+   ],
+   "set": "belaiHarnessKeys"
+  },
+  {
+   "id": "enum:belaiHarnessKeys=down",
+   "kind": "enum",
+   "value": "belaiHarnessKeys=down",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_harness.go"
+   ],
+   "set": "belaiHarnessKeys"
+  },
+  {
+   "id": "enum:belaiHarnessKeys=enter",
+   "kind": "enum",
+   "value": "belaiHarnessKeys=enter",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_harness.go"
+   ],
+   "set": "belaiHarnessKeys"
+  },
+  {
+   "id": "enum:belaiHarnessKeys=esc",
+   "kind": "enum",
+   "value": "belaiHarnessKeys=esc",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_harness.go"
+   ],
+   "set": "belaiHarnessKeys"
+  },
+  {
+   "id": "enum:belaiHarnessKeys=left",
+   "kind": "enum",
+   "value": "belaiHarnessKeys=left",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_harness.go"
+   ],
+   "set": "belaiHarnessKeys"
+  },
+  {
+   "id": "enum:belaiHarnessKeys=n",
+   "kind": "enum",
+   "value": "belaiHarnessKeys=n",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_harness.go"
+   ],
+   "set": "belaiHarnessKeys"
+  },
+  {
+   "id": "enum:belaiHarnessKeys=p",
+   "kind": "enum",
+   "value": "belaiHarnessKeys=p",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_harness.go"
+   ],
+   "set": "belaiHarnessKeys"
+  },
+  {
+   "id": "enum:belaiHarnessKeys=right",
+   "kind": "enum",
+   "value": "belaiHarnessKeys=right",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_harness.go"
+   ],
+   "set": "belaiHarnessKeys"
+  },
+  {
+   "id": "enum:belaiHarnessKeys=space",
+   "kind": "enum",
+   "value": "belaiHarnessKeys=space",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_harness.go"
+   ],
+   "set": "belaiHarnessKeys"
+  },
+  {
+   "id": "enum:belaiHarnessKeys=tab",
+   "kind": "enum",
+   "value": "belaiHarnessKeys=tab",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_harness.go"
+   ],
+   "set": "belaiHarnessKeys"
+  },
+  {
+   "id": "enum:belaiHarnessKeys=up",
+   "kind": "enum",
+   "value": "belaiHarnessKeys=up",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_harness.go"
+   ],
+   "set": "belaiHarnessKeys"
+  },
+  {
+   "id": "enum:belaiHarnessKeys=y",
+   "kind": "enum",
+   "value": "belaiHarnessKeys=y",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_harness.go"
+   ],
+   "set": "belaiHarnessKeys"
+  },
+  {
+   "id": "enum:belaiSessionActions=btw",
+   "kind": "enum",
+   "value": "belaiSessionActions=btw",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_commands.go"
+   ],
+   "set": "belaiSessionActions"
+  },
+  {
+   "id": "enum:belaiSessionActions=commit",
+   "kind": "enum",
+   "value": "belaiSessionActions=commit",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_commands.go"
+   ],
+   "set": "belaiSessionActions"
+  },
+  {
+   "id": "enum:belaiSessionActions=compact",
+   "kind": "enum",
+   "value": "belaiSessionActions=compact",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_commands.go"
+   ],
+   "set": "belaiSessionActions"
+  },
+  {
+   "id": "enum:belaiSessionActions=relay",
+   "kind": "enum",
+   "value": "belaiSessionActions=relay",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_commands.go"
+   ],
+   "set": "belaiSessionActions"
+  },
+  {
+   "id": "enum:belaiSessionActions=rename",
+   "kind": "enum",
+   "value": "belaiSessionActions=rename",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_commands.go"
+   ],
+   "set": "belaiSessionActions"
+  },
+  {
+   "id": "enum:belaiSessionActions=rewind",
+   "kind": "enum",
+   "value": "belaiSessionActions=rewind",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_commands.go"
+   ],
+   "set": "belaiSessionActions"
+  },
+  {
+   "id": "enum:belaiSessionActions=undo",
+   "kind": "enum",
+   "value": "belaiSessionActions=undo",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_commands.go"
+   ],
+   "set": "belaiSessionActions"
+  },
+  {
+   "id": "enum:factoryOutputKinds=add_label",
+   "kind": "enum",
+   "value": "factoryOutputKinds=add_label",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_workflow_graph.go"
+   ],
+   "set": "factoryOutputKinds"
+  },
+  {
+   "id": "enum:factoryOutputKinds=create_issue",
+   "kind": "enum",
+   "value": "factoryOutputKinds=create_issue",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_workflow_graph.go"
+   ],
+   "set": "factoryOutputKinds"
+  },
+  {
+   "id": "enum:factoryOutputKinds=findings_route",
+   "kind": "enum",
+   "value": "factoryOutputKinds=findings_route",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_workflow_graph.go"
+   ],
+   "set": "factoryOutputKinds"
+  },
+  {
+   "id": "enum:factoryOutputKinds=follow_up",
+   "kind": "enum",
+   "value": "factoryOutputKinds=follow_up",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_workflow_graph.go"
+   ],
+   "set": "factoryOutputKinds"
+  },
+  {
+   "id": "enum:factoryOutputKinds=issue_candidates",
+   "kind": "enum",
+   "value": "factoryOutputKinds=issue_candidates",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_workflow_graph.go"
+   ],
+   "set": "factoryOutputKinds"
+  },
+  {
+   "id": "enum:factorySecurityJobs=containers",
+   "kind": "enum",
+   "value": "factorySecurityJobs=containers",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_engine_candidates.go"
+   ],
+   "set": "factorySecurityJobs"
+  },
+  {
+   "id": "enum:factorySecurityJobs=fix",
+   "kind": "enum",
+   "value": "factorySecurityJobs=fix",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_engine_candidates.go"
+   ],
+   "set": "factorySecurityJobs"
+  },
+  {
+   "id": "enum:factorySecurityJobs=gha-advisories",
+   "kind": "enum",
+   "value": "factorySecurityJobs=gha-advisories",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_engine_candidates.go"
+   ],
+   "set": "factorySecurityJobs"
+  },
+  {
+   "id": "enum:factorySecurityJobs=gha-code-scanning",
+   "kind": "enum",
+   "value": "factorySecurityJobs=gha-code-scanning",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_engine_candidates.go"
+   ],
+   "set": "factorySecurityJobs"
+  },
+  {
+   "id": "enum:factorySecurityJobs=iac",
+   "kind": "enum",
+   "value": "factorySecurityJobs=iac",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_engine_candidates.go"
+   ],
+   "set": "factorySecurityJobs"
+  },
+  {
+   "id": "enum:factorySecurityJobs=image",
+   "kind": "enum",
+   "value": "factorySecurityJobs=image",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_engine_candidates.go"
+   ],
+   "set": "factorySecurityJobs"
+  },
+  {
+   "id": "enum:factorySecurityJobs=malscan",
+   "kind": "enum",
+   "value": "factorySecurityJobs=malscan",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_engine_candidates.go"
+   ],
+   "set": "factorySecurityJobs"
+  },
+  {
+   "id": "enum:factorySecurityJobs=sast",
+   "kind": "enum",
+   "value": "factorySecurityJobs=sast",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_engine_candidates.go"
+   ],
+   "set": "factorySecurityJobs"
+  },
+  {
+   "id": "enum:factorySecurityJobs=sca",
+   "kind": "enum",
+   "value": "factorySecurityJobs=sca",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_engine_candidates.go"
+   ],
+   "set": "factorySecurityJobs"
+  },
+  {
+   "id": "enum:factorySecurityJobs=scan",
+   "kind": "enum",
+   "value": "factorySecurityJobs=scan",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_engine_candidates.go"
+   ],
+   "set": "factorySecurityJobs"
+  },
+  {
+   "id": "enum:factorySecurityJobs=secrets",
+   "kind": "enum",
+   "value": "factorySecurityJobs=secrets",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_engine_candidates.go"
+   ],
+   "set": "factorySecurityJobs"
+  },
+  {
+   "id": "enum:factorySecurityJobs=triage",
+   "kind": "enum",
+   "value": "factorySecurityJobs=triage",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_engine_candidates.go"
+   ],
+   "set": "factorySecurityJobs"
+  },
+  {
+   "id": "enum:factorySecurityJobs=vex-apply",
+   "kind": "enum",
+   "value": "factorySecurityJobs=vex-apply",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_engine_candidates.go"
+   ],
+   "set": "factorySecurityJobs"
+  },
+  {
+   "id": "gofile:belai_harness",
+   "kind": "gofile",
+   "value": "belai_harness",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_harness.go"
+   ]
+  },
+  {
+   "id": "gofile:belai_screen",
+   "kind": "gofile",
+   "value": "belai_screen",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_screen.go"
+   ]
+  },
+  {
+   "id": "gofile:belai_session_files",
+   "kind": "gofile",
+   "value": "belai_session_files",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_session_files.go"
+   ]
+  },
+  {
+   "id": "gofile:belai_teleport_in",
+   "kind": "gofile",
+   "value": "belai_teleport_in",
+   "sources": [
+    "vdb-site/api/internal/handler/belai_teleport_in.go"
+   ]
+  },
+  {
+   "id": "gofile:factory_candidates_validate",
+   "kind": "gofile",
+   "value": "factory_candidates_validate",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_candidates_validate.go"
+   ]
+  },
+  {
+   "id": "gofile:factory_engine_candidates",
+   "kind": "gofile",
+   "value": "factory_engine_candidates",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_engine_candidates.go"
+   ]
+  },
+  {
+   "id": "gofile:factory_templates_remediation",
+   "kind": "gofile",
+   "value": "factory_templates_remediation",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_templates_remediation.go"
+   ]
+  },
+  {
+   "id": "gofile:forge/candidates",
+   "kind": "gofile",
+   "value": "forge/candidates",
+   "sources": [
+    "vdb-site/api/internal/forge/candidates.go"
+   ]
+  },
+  {
+   "id": "gofile:pix_sandbox_forge_token",
+   "kind": "gofile",
+   "value": "pix_sandbox_forge_token",
+   "sources": [
+    "vdb-site/api/internal/handler/pix_sandbox_forge_token.go"
+   ]
+  },
+  {
+   "id": "route:DELETE /v1/belai/sessions/{id}/shell/{cid}",
+   "kind": "route",
+   "value": "DELETE /v1/belai/sessions/{id}/shell/{cid}",
+   "sources": [
+    "vdb-site/api/main.go"
+   ],
+   "handler": "BelaiShellStop"
+  },
+  {
+   "id": "route:GET /v1/belai/hosts/{hostId}/forge/token",
+   "kind": "route",
+   "value": "GET /v1/belai/hosts/{hostId}/forge/token",
+   "sources": [
+    "vdb-site/api/main.go"
+   ],
+   "handler": "PixSandboxForgeToken"
+  },
+  {
+   "id": "route:GET /v1/belai/hosts/{hostId}/session-files/{sha}",
+   "kind": "route",
+   "value": "GET /v1/belai/hosts/{hostId}/session-files/{sha}",
+   "sources": [
+    "vdb-site/api/main.go"
+   ],
+   "handler": "BelaiHostSessionFile"
+  },
+  {
+   "id": "route:GET /v1/belai/sessions/{id}/ask-links",
+   "kind": "route",
+   "value": "GET /v1/belai/sessions/{id}/ask-links",
+   "sources": [
+    "vdb-site/api/main.go"
+   ],
+   "handler": "BelaiSessionAskLinks"
+  },
+  {
+   "id": "route:GET /v1/belai/sessions/{id}/screen/stream",
+   "kind": "route",
+   "value": "GET /v1/belai/sessions/{id}/screen/stream",
+   "sources": [
+    "vdb-site/api/main.go"
+   ],
+   "handler": "BelaiSessionScreenStream"
+  },
+  {
+   "id": "route:POST /v1/belai/hosts/{hostId}/sessions/{id}/screen",
+   "kind": "route",
+   "value": "POST /v1/belai/hosts/{hostId}/sessions/{id}/screen",
+   "sources": [
+    "vdb-site/api/main.go"
+   ],
+   "handler": "BelaiHostSessionScreen"
+  },
+  {
+   "id": "route:PUT /v1/belai/session-files/{sha}",
+   "kind": "route",
+   "value": "PUT /v1/belai/session-files/{sha}",
+   "sources": [
+    "vdb-site/api/main.go"
+   ],
+   "handler": "BelaiSessionFilePut"
+  },
+  {
+   "id": "sf-label:sf:remediate",
+   "kind": "sf-label",
+   "value": "sf:remediate",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_labels.go"
+   ],
+   "detail": {
+    "on": "both",
+    "description": "Factory: fix the security findings now, or offer candidate pull requests to choose from",
+    "agent": "belai:security"
+   }
+  },
+  {
+   "id": "template:issue-fix",
+   "kind": "template",
+   "value": "issue-fix",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_templates_remediation.go"
+   ],
+   "detail": {
+    "category": "Delivery",
+    "name": "Fix an issue: sf:fix"
+   }
+  },
+  {
+   "id": "template:remediation-candidates",
+   "kind": "template",
+   "value": "remediation-candidates",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_templates_remediation.go"
+   ],
+   "detail": {
+    "category": "Security",
+    "name": "Remediate: fix now or offer candidates"
+   }
+  },
+  {
+   "id": "template:remediation-follow-up",
+   "kind": "template",
+   "value": "remediation-follow-up",
+   "sources": [
+    "vdb-site/api/internal/handler/factory_templates_remediation.go"
+   ],
+   "detail": {
+    "category": "Delivery",
+    "name": "Follow up on comments"
+   }
+  },
+  {
+   "id": "tsfile:sandbox/agents",
+   "kind": "tsfile",
+   "value": "sandbox/agents",
+   "sources": [
+    "website/sandbox-worker/src/agents.ts"
+   ]
+  },
+  {
+   "id": "tsfile:sandbox/forges",
+   "kind": "tsfile",
+   "value": "sandbox/forges",
+   "sources": [
+    "website/sandbox-worker/src/forges.ts"
    ]
   }
  ]

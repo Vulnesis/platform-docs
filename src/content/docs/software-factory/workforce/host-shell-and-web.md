@@ -5,7 +5,7 @@ description: Run shell lines on a host from the session page, keep a session's b
 order: 21
 sources: [belai/docs/remote-control.md, vdb-site/api/internal/handler/belai_shell.go, vdb-site/api/internal/handler/belai_git.go, vdb-site/api/internal/handler/belai_web.go]
 checked: [belai@35506b9, vdb-site@284f1d6, website@a31d470]
-updated: 28 Oct 2026
+updated: 21 Dec 2026
 ---
 
 ## Shell lines from the web
@@ -16,6 +16,8 @@ With `belai rc --web-shell` (on by default on a Keleustes Sandbox), the session 
 - **From the Resolve Platform drawer**, the output is for you only and never goes to the model.
 
 A line runs under the same permission rules and OS sandbox as the TUI's `!cmd`, and lands in the session's transcript. Without `--web-shell`, shell lines are refused.
+
+A running line shows a stop button. Stopping kills the line and marks it stopped in the transcript. A stopped composer line starts no turn.
 
 ## Git sync
 

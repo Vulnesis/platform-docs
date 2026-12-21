@@ -5,7 +5,7 @@ description: The git forges the factory works on, how each one connects, what th
 order: 2.5
 sources: [vdb-site/docs/forge-connections.md, vdb-site/api/internal/forgecap/forgecap.go, website/.repo/forge-connections.md, belai/docs/forges.md]
 checked: [vdb-site@72a0135, website@255a6c8, belai@aebead5]
-updated: 28 Oct 2026
+updated: 21 Dec 2026
 ---
 
 The factory works on five kinds of forge. Every one runs the same workflows, triggers, gates, kanban sync and Resolve Platform pages. Where a forge lacks something GitHub has, the factory emulates it, or says plainly that it is not available there.
@@ -47,7 +47,7 @@ Some GitHub features have no equivalent. A step that needs one fails with `forge
 - **Security alerts** (Dependabot, code scanning, secret scanning) are GitHub's. On other forges Vulnesis's own scanners report the same findings.
 - **Merge queues** are GitHub's.
 - **Issue close reasons** exist only on GitHub. Elsewhere the card keeps the reason on the board.
-- **Keleustes Sandboxes** reach repositories through the Vulnesis GitHub App, so they work on github.com only. Belai on your own machines works on every forge.
+- **Keleustes Sandboxes** work natively on github.com through the Vulnesis GitHub App. On Gitea, Forgejo and GitLab a sandbox clones, pushes and opens a draft pull or merge request with the forge connection's token; the pull request list, review actions and the Verified badge on sandbox commits are github.com only. GitHub Enterprise Server is not available in a sandbox. Belai on your own machines works on every forge.
 
 The full table, per capability and per trigger event, is [Forge capabilities](/software-factory/reference/forge-capabilities/).
 

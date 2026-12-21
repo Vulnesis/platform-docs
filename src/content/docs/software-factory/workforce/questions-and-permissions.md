@@ -5,7 +5,7 @@ description: When an agent stops to ask, the four kinds of question, how to answ
 order: 16
 sources: [belai/docs/fleet.md, belai/docs/firewall-permissions.md, vdb-site/api/internal/handler/belai_answers.go, vdb-site/api/internal/handler/belai_open_asks.go, vdb-site/api/internal/handler/belai_permission_offers.go]
 checked: [belai@35506b9, vdb-site@284f1d6, website@a31d470]
-updated: 28 Oct 2026
+updated: 21 Dec 2026
 ---
 
 An agent stops to ask when it needs a person. Its session waits, the question shows as a `question` checkpoint on [Checkpoints](/software-factory/decisions/checkpoints/) and in Needs you, and you answer it from wherever you are.
@@ -18,6 +18,7 @@ An agent stops to ask when it needs a person. Its session waits, the question sh
 | `clarify` | A question about the task. Answer in words. |
 | `plan_review` | Here is my plan. Approve, or say what to change. |
 | `mode_choice` | Which mode should I work in? |
+| `relay_review` | Here is the summary that will replace this conversation. Answer `approve`, `edit` or `drop`. Raised by the Relay action on the session page. |
 
 ## Answering
 
@@ -27,6 +28,17 @@ An agent stops to ask when it needs a person. Its session waits, the question sh
 - **A notification** can carry buttons that answer it.
 
 The first answer wins: once one is applied or in flight, a second is refused.
+
+## Answering from an issue or a chat
+
+A question or an approval can also be answered where your team already talks.
+
+- **An issue comment.** When a question is filed as an issue, the first comment from someone the forge trusts on that repository (an owner, member or collaborator) answers it, and the factory replies on the issue. An approval needs the commenter to be a mapped member of your organisation.
+- **Slack, Discord, Microsoft Teams and Google Chat.** Turn on **Accept replies** for the connection in the [messaging centre](/software-factory/workforce/messaging-centre/#accept-replies). A reply in the run's thread, or the connection's answer command, answers the question.
+
+Every reply is checked against the provider's signature before anything is looked up, and the chat user must be linked to a member under **Identities**. An unlinked user is refused. The first answer still wins.
+
+The question's card on the session page links to its issue or thread.
 
 ## When agents do not ask
 
@@ -47,5 +59,7 @@ When a prompt states a permission the AI Firewall can enforce, for example "don'
 | POST | `/v1/belai/sessions/{id}/answers` (answer an open ask) |
 | DELETE | `/v1/belai/answers/{aid}` (withdraw an answer the host has not claimed) |
 | POST | `/v1/belai/answers/{aid}/ack` (the host's outcome) |
+| GET | `/v1/belai/sessions/{id}/ask-links` (the issue or thread each open question is linked to) |
+| POST | `/v1/webhooks/chat/{provider}/{connId}` (a chat provider delivering a reply) |
 | GET | `/v1/belai/sandboxes/{id}/permission-offers` |
 | GET | `/v1/factory/events/unanswered` (GitHub deliveries that started no run, not agent questions) |

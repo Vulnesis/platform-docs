@@ -4,7 +4,7 @@ description: The step that writes a run's result back as draft pull requests, co
 order: 16
 sources: [vdb-site/docs/factory.md, vdb-site/docs/factory-engine.md, vdb-site/api/internal/handler/factory_engine_node_output.go, vdb-site/api/internal/handler/factory_engine_review.go, vdb-site/api/internal/handler/factory_engine_approve.go, vdb-site/api/internal/handler/factory_engine_conflicts.go]
 checked: [vdb-site@597344c]
-updated: 28 Oct 2026
+updated: 21 Dec 2026
 ---
 
 An output step writes the run's result somewhere you will see it. A skipped output ends its branch of the graph.
@@ -19,6 +19,11 @@ An output step writes the run's result somewhere you will see it. A skipped outp
 | `tea_publish` | A release in the Transparency Exchange | |
 | `vex` | A VEX statement in the run's evidence | |
 | `notify` | A message to your channels | |
+| `create_issue` | One issue for the run, with the findings table | `suggest` |
+| `issue_candidates` | A comment on the issue listing the open candidate pull requests | `suggest` |
+| `add_label` | Labels on the run's issue or pull request | `suggest` |
+| `findings_route` | Nothing. Routes the run by `easy` or `hard`. | |
+| `follow_up` | Nothing. Routes the run by `continue`, `outside` or `none`. | |
 
 ## draft_pr
 
@@ -99,6 +104,18 @@ Sends a message through your messaging connections.
 | `severity` | `info` (the default), `notice`, `warning`, `critical` |
 | `connections` | up to 10 connection ids. None means your notification routes decide. |
 | `push` | `owner` (the default), the run's starter, or `none` |
+
+## Remediation steps
+
+`create_issue`, `issue_candidates`, `add_label`, `findings_route` and `follow_up` let several crews each try a different fix for one issue. With them, `draft_pr` takes three more keys:
+
+| Key | Values |
+|---|---|
+| `from` | The crew step whose branch this pull request opens |
+| `refs` | The `create_issue` step this pull request is a candidate for |
+| `strategy` | A name for this attempt, at most 120 characters |
+
+A security workflow that uses these steps needs a `vex` step before each `draft_pr`, or it is refused with `vex_required`. Every key, the outcomes of the two routing steps and what happens when a candidate merges are on [Remediation candidates](/software-factory/workflows/remediation/).
 
 ## Related
 

@@ -1,6 +1,6 @@
 ---
 title: "Validation and error codes"
-description: "All 58 codes the factory API and the workflow validator return, with the message each one carries."
+description: "All 59 codes the factory API and the workflow validator return, with the message each one carries."
 order: 2
 nav: "Error codes"
 generated: true
@@ -70,3 +70,4 @@ Codes the API returns in `issues[].code` when it refuses a request, and the code
 | <span id="version_conflict"></span>`version_conflict` |  | [The settings document](/software-factory/control/settings-document/) |
 | <span id="workflows_published"></span>`workflows_published` | persistence.postgres can be off only while no workflow is published | [The settings document](/software-factory/control/settings-document/) |
 | <span id="write_failed"></span>`write_failed` | could not update the Factory budget |  |
+| <span id="vex_required"></span>`vex_required` | {node} opens a pull request for security work with no "record VEX" step before it. Add one, so the pull request carries the VEX document. |  |
