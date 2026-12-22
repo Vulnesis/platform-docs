@@ -10,7 +10,7 @@ updated: 23 Dec 2026
 
 Changes to the Vulnesis service that can change your results.
 
-## DATE_PLACEHOLDER: Corrected severity ratings
+## 22 Dec 2026: Corrected severity ratings
 
 Some vulnerabilities have two CVSS ratings: one on the old 2.0 scale and one on the current 3.x or 4.0 scale. Since 26 May 2026, our scans could use the 2.0 rating when its number was higher. The 2.0 scale has no critical level, so some critical vulnerabilities were reported as high. A smaller number were rated too high. Scans now use the 3.x or 4.0 rating whenever there is one.
 
