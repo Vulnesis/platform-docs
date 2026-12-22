@@ -3,7 +3,7 @@ title: Quickstart
 description: Scan a project, read the result, replay it offline, and turn it into a failing check, in five commands.
 order: 3
 sources: [cli/cmd/scan.go, cli/cmd/report.go, cli/internal/scanopts/surface.go, cli/cmd/exit_codes.go]
-checked: [cli@c46c6c7a9]
+checked: [cli@0a8bd159b]
 updated: 23 Dec 2026
 ---
 
