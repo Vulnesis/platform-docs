@@ -5,7 +5,7 @@ description: Every field of a Jail rule, the VULN, EOL, GOAL and HYGIENE kinds, 
 order: 2
 sources: [saas/prisma/models/jail.prisma, vdb-site/api/internal/handler/jail_policy.go, vdb-api/internal/handler/jail_eval.go]
 checked: [vdb-site@1a06d67, saas@50cedf37, vdb-api@4145f0a]
-updated: 02 Nov 2026
+updated: 23 Dec 2026
 ---
 
 Every rule does the same thing: select a population, aggregate it, compare the result with a threshold.
@@ -48,7 +48,7 @@ Every rule does the same thing: select a population, aggregate it, compare the r
 | Aggregate | Observed value |
 |---|---|
 | `COUNT` | Number of matching items |
-| `COUNT_PAST_SLA` | Matching items past their remediation window. The window comes from the organization's linked [triage policy](https://www.vulnes.is/resolve/triage-policy) (per-severity remediation days plus allowance). `VULN` rules only; with no linked triage policy the rule is indeterminate. |
+| `COUNT_PAST_SLA` | Matching items past their remediation window. The window comes from the organization's linked [triage policy](https://resolve.vulnes.is/settings/remediation-policy) (per-severity remediation days plus allowance). `VULN` rules only; with no linked triage policy the rule is indeterminate. |
 | `MAX_AGE_DAYS` | Age in days of the oldest matching item |
 | `PERCENT` | Matching items as a percentage of the population. An empty population is `0`, never a breach. |
 

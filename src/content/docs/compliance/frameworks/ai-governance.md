@@ -5,14 +5,14 @@ description: What the EU AI Act, NIST AI RMF and ISO/IEC 42001 reports map, whic
 order: 1
 sources: [vdb-cyclonedx/euaiact/report.go, vdb-cyclonedx/nistairmf/report.go, vdb-cyclonedx/nistairmf/nistairmf.go, vdb-cyclonedx/iso42001/report.go, vdb-cyclonedx/iso42001/clauses.go, vdb-cyclonedx/iso42001/iso42001.go, vdb-site/api/internal/handler/compliance_export.go, vdb-site/api/internal/handler/compliance_posture.go]
 checked: [vdb-cyclonedx@eaf787c, vdb-site@1a06d67]
-updated: 02 Nov 2026
+updated: 23 Dec 2026
 ---
 
 The three AI frameworks share one evidence base: the AI inventory that `vulnesis aibom` builds (models, providers, AI SDKs, agents, the infrastructure and data they touch), plus the organisation's scans, triage policy, findings, VEX, provenance and uploaded documents. Each control gets one of five statuses: `satisfied`, `partial`, `gap`, `informational` or `not-applicable`. See [Status vocabulary](/compliance/reference/statuses/).
 
 ## EU Artificial Intelligence Act (`eu_ai_act`)
 
-Resolve Platform: [/resolve/eu-ai-act](https://www.vulnes.is/resolve/eu-ai-act). The report maps 21 articles of Regulation (EU) 2024/1689, in article order:
+Resolve Platform: [resolve.vulnes.is/reports/eu-ai-act](https://resolve.vulnes.is/reports/eu-ai-act). The report maps 21 articles of Regulation (EU) 2024/1689, in article order:
 
 | Article | Subject |
 |---|---|
@@ -47,7 +47,7 @@ The Resolve Platform page draws the Act's risk pyramid from the classifications 
 
 ## NIST AI Risk Management Framework (`nist_ai_rmf`)
 
-Resolve Platform: [/resolve/nist-ai-rmf](https://www.vulnes.is/resolve/nist-ai-rmf). The report maps 22 of the 72 subcategories in the AI RMF 1.0 core, the ones an AI inventory, scan telemetry and triage records can evidence:
+Resolve Platform: [resolve.vulnes.is/reports/nist-ai-rmf](https://resolve.vulnes.is/reports/nist-ai-rmf). The report maps 22 of the 72 subcategories in the AI RMF 1.0 core, the ones an AI inventory, scan telemetry and triage records can evidence:
 
 | Function | Subcategories mapped |
 |---|---|
@@ -60,7 +60,7 @@ Every export says so: the other 50 subcategories are out of scope and are neithe
 
 ## ISO/IEC 42001:2023 (`iso_42001`)
 
-Resolve Platform: [/resolve/iso-42001](https://www.vulnes.is/resolve/iso-42001). The report has two parts.
+Resolve Platform: [resolve.vulnes.is/reports/iso-42001](https://resolve.vulnes.is/reports/iso-42001). The report has two parts.
 
 **Annex A**: 21 of the 38 controls.
 

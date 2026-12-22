@@ -14,7 +14,7 @@ sources:
   - cli/cmd/ai_firewall.go
   - cli/pkg/aifirewall/config.go
 checked: [ai-firewall@339de55, vdb-api@4145f0a, cli@4c8c3b7]
-updated: 02 Nov 2026
+updated: 23 Dec 2026
 ---
 
 Two keys are involved. Your applications hold the **Vulnesis API key** and send it to the gateway. The **provider key** (your OpenAI or Anthropic key) is stored once per organisation and provider, is never returned by any API, and is only ever sent to that provider. How to store one is on [Provider keys](/ai-firewall/get-started/provider-keys/).
@@ -57,7 +57,7 @@ The provider key is not written to a log, a trace or an error message. A decrypt
 | Longer than 4096 bytes | CLI and API | Refused |
 | Control characters, including newlines | CLI and API | Refused, because they would be injected into the upstream header |
 | Provider disabled | API | `400 provider <slug> is disabled` |
-| Key managed in the secrets vault | API | `409`: change it in the [vault](https://www.vulnes.is/resolve/vault), because a CLI write would replace the bundle and drop its expiry and grants |
+| Key managed in the secrets vault | API | `409`: change it in the [vault](https://resolve.vulnes.is/settings/vault), because a CLI write would replace the bundle and drop its expiry and grants |
 | Community shared org | API | `403 AI firewall configuration requires an authenticated Vulnesis org` |
 
 ## Rotating and revoking

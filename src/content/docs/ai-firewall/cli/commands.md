@@ -180,7 +180,7 @@ Stores or removes the provider API key the gateway uses upstream. The key is enc
 | `--stdin` | Read the first line of stdin |
 | `--key <key>` | The key on the command line. Prints a warning, because it lands in shell history and the process list. |
 
-Exactly one source. The key is trimmed and must be 1 to 4096 bytes with no control characters. `key set kiro` is refused; use `kiro login`. A key managed in the secrets vault is refused with `409`; change it at `https://www.vulnes.is/resolve/vault`. Storing a key for a disabled provider fails with `400 provider <slug> is disabled`.
+Exactly one source. The key is trimmed and must be 1 to 4096 bytes with no control characters. `key set kiro` is refused; use `kiro login`. A key managed in the secrets vault is refused with `409`; change it at `https://resolve.vulnes.is/settings/vault`. Storing a key for a disabled provider fails with `400 provider <slug> is disabled`.
 
 ```bash
 vulnesis ai-firewall key set openai --from-env OPENAI_API_KEY

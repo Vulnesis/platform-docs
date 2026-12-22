@@ -4,7 +4,7 @@ description: Software Factory runs agent workflows on the GitHub repositories yo
 order: 1
 sources: [vdb-site/docs/factory.md, vdb-site/docs/factory-access.md, vdb-site/api/internal/handler/factory_access.go, website/.repo/software-factory.md]
 checked: [vdb-site@fe1ff17, website@a31d470]
-updated: 05 Nov 2026
+updated: 23 Dec 2026
 ---
 
 Software Factory is for engineering and security teams that want routine work on their GitHub repositories, such as fixing a vulnerable package or answering a failed check, done by agents without anyone starting each job by hand. The factory starts work from repository events and keeps a person in the loop wherever a workflow asks for one. Use it for work that should happen on its own. Use [Strix](/strix/) when you are working with a coding agent yourself and want Vulnesis inside that session.
@@ -18,19 +18,19 @@ Everything the factory does is recorded. Every step lands in the [event stream](
 
 ## Core objects
 
-Most pages in these docs describe one of these. The Resolve Platform column is the page you see it on, under `https://www.vulnes.is/resolve/`.
+Most pages in these docs describe one of these. The Page column is where you see it, on `https://factory.vulnes.is`.
 
-| Object | What it is | Resolve Platform |
+| Object | What it is | Page |
 |---|---|---|
-| Managed org | A GitHub App installation the factory may act on. Nothing outside a managed org is touched. | `factory-repos` |
-| Workflow | A versioned graph of nodes and edges with limits. Drafts are edited; a published version runs. | `factory-workflows` |
-| Run | One execution of a published workflow version, made of steps. | `factory-runs` |
-| Decision | A step where a System One model picks one of the outcomes you listed. | `factory-workflows` |
-| Crew | Agents dispatched together to one machine for one step. | `factory-workforce` |
-| Card | A unit of work on the board. A card and its GitHub issue are one record. | `factory-board` |
-| Checkpoint | Anything waiting on a person: an approval, an agent's question, a held or blocked card. | `factory-checkpoints` |
-| Budget | A token or call limit on the whole tenant, a workflow, a step or a repository, per run, day, week or month. USD budgets are refused as not supported yet. | `factory-budgets` |
-| Audit entry | A hash-chained record written in the same transaction as the change it describes. | `factory-audit` |
+| Managed org | A GitHub App installation the factory may act on. Nothing outside a managed org is touched. | `/repositories` |
+| Workflow | A versioned graph of nodes and edges with limits. Drafts are edited; a published version runs. | `/workflows` |
+| Run | One execution of a published workflow version, made of steps. | `/runs` |
+| Decision | A step where a System One model picks one of the outcomes you listed. | `/workflows` |
+| Crew | Agents dispatched together to one machine for one step. | `/workforce` |
+| Card | A unit of work on the board. A card and its GitHub issue are one record. | `/board` |
+| Checkpoint | Anything waiting on a person: an approval, an agent's question, a held or blocked card. | `/checkpoints` |
+| Budget | A token or call limit on the whole tenant, a workflow, a step or a repository, per run, day, week or month. USD budgets are refused as not supported yet. | `/settings/budgets` |
+| Audit entry | A hash-chained record written in the same transaction as the change it describes. | `/settings/audit` |
 
 ## What happens in a run
 

@@ -5,14 +5,14 @@ description: The Scan Coverage and Exposure & Remediation Performance reports, w
 order: 3
 sources: [vdb-site/api/internal/coverage/coverage.go, vdb-site/api/internal/coverage/classify.go, vdb-site/api/internal/exposure/exposure.go, vdb-site/api/internal/handler/compliance_coverage.go, vdb-site/api/internal/handler/compliance_exposure.go, vdb-site/api/internal/handler/compliance_export.go]
 checked: [vdb-site@1a06d67]
-updated: 02 Nov 2026
+updated: 23 Dec 2026
 ---
 
 These two reports are not external standards. They answer the questions an auditor asks before any standard: was everything scanned, and did the findings get fixed. Both are computed from telemetry, with no assessor form, and export the same way as every other framework.
 
 ## Scan Coverage (`coverage`)
 
-Resolve Platform: [/resolve/coverage](https://www.vulnes.is/resolve/coverage). One row per category, in this order:
+Resolve Platform: [resolve.vulnes.is/reports/coverage](https://resolve.vulnes.is/reports/coverage). One row per category, in this order:
 
 | Category id | Row |
 |---|---|
@@ -57,7 +57,7 @@ The assurance rows (firewall, gate, review, provenance, audit trail and similar)
 
 ## Exposure & Remediation Performance (`exposure`)
 
-Resolve Platform: [/resolve/exposure](https://www.vulnes.is/resolve/exposure). A view of the vulnerability program across its lifecycle, in 15 sections, in this order:
+Resolve Platform: [resolve.vulnes.is/reports/exposure](https://resolve.vulnes.is/reports/exposure). A view of the vulnerability program across its lifecycle, in 15 sections, in this order:
 
 | Id | Section |
 |---|---|

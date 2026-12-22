@@ -150,7 +150,7 @@ One entry per provider slug. A provider the file does not mention keeps its curr
 | `key.fromEnv` | string | one of the two | Name of an environment variable holding the key. `apply` fails with `$NAME is not set` if it is empty. |
 | `key.fromFile` | string | one of the two | Path of a file holding the key. A leading `~/` is expanded to your home directory; surrounding whitespace is trimmed. |
 
-A `key` block with neither field fails validation (`set fromEnv or fromFile`). When both are set, `fromEnv` is used. Every `key` entry is sent on every apply, because the server never returns a stored key and the plan cannot tell whether it changed. A provider whose key is managed in the [secrets vault](https://www.vulnes.is/resolve/vault) refuses a key write with `409`.
+A `key` block with neither field fails validation (`set fromEnv or fromFile`). When both are set, `fromEnv` is used. Every `key` entry is sent on every apply, because the server never returns a stored key and the plan cannot tell whether it changed. A provider whose key is managed in the [secrets vault](https://resolve.vulnes.is/settings/vault) refuses a key write with `409`.
 
 Setting `allow` or `deny` needs the Pro plan; `default` does not. The server answers a plan-locked write with `200` and a `{"planLocked": true, "feature": "ai-firewall-policy", "requiredPlan": "pro"}` body; the CLI turns that into an error and `apply` stops there.
 

@@ -5,7 +5,7 @@ description: Create a compliance report for a framework, set its period and repo
 order: 2
 sources: [vdb-site/api/internal/handler/compliance_reports.go, vdb-site/api/internal/handler/compliance_evidence.go, vdb-site/api/internal/handler/compliance_assessments.go, vdb-site/api/internal/handler/compliance_evidence_map.go, vdb-site/api/internal/handler/compliance_dsomm.go, website/src/components/compliance/ReportSetup.vue, website/src/components/compliance/ReportCommandBar.vue, website/src/components/compliance/ComplianceReportFrame.vue, website/src/worker.ts]
 checked: [vdb-site@1a06d67, website@ad775f37]
-updated: 02 Nov 2026
+updated: 23 Dec 2026
 ---
 
 ## Before you start
@@ -25,7 +25,7 @@ Reports run on the **Pro** plan or higher.
 
 ## In the Resolve Platform
 
-1. Open the framework's page, for example **Reports > OWASP Top 10** at [/resolve/owasp-top-10](https://www.vulnes.is/resolve/owasp-top-10). The full list is in the [overview](/compliance/#frameworks).
+1. Open the framework's page, for example **Reports > OWASP Top 10** at [resolve.vulnes.is/reports/owasp-top-10](https://resolve.vulnes.is/reports/owasp-top-10). The full list is in the [overview](/compliance/#frameworks).
 2. **Name the report.** The name is used for export file names.
 3. **Choose the period**: Last 12 months (the default), Year to date, Previous calendar year, or Custom dates. Every control, finding and file is bounded by it. The end must not be before the start.
 4. **Set the scope**: Whole organisation, or Choose repositories (`owner/name`, then Enter). At least one repository is required in the second case.

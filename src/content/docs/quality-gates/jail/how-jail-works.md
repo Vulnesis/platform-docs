@@ -4,7 +4,7 @@ description: How vulnesis jail evaluates a repository against the organization's
 order: 1
 sources: [saas/prisma/models/jail.prisma, cli/cmd/jail.go, vdb-site/api/internal/handler/jail_policy.go, vdb-api/internal/handler/jail_eval.go]
 checked: [cli@4c8c3b7, vdb-site@1a06d67, saas@50cedf37, vdb-api@4145f0a]
-updated: 02 Nov 2026
+updated: 23 Dec 2026
 ---
 
 A repository is jailed when it breaches a rule in the organization's Jail policy. `vulnesis jail` asks the server whether this repository is in breach, writes the evidence, and sets the exit code. The policy is evaluated server-side by the VDB API.
@@ -20,7 +20,7 @@ A repository is jailed when it breaches a rule in the organization's Jail policy
 | `defaultStalenessDays` | `0` to `365` | `7` | Staleness window for rules that do not set their own |
 | `onStale` | `fail`, `warn`, `pass` | `fail` | What to do when a rule's evidence is stale or missing |
 
-Rules are authored in the Resolve Platform at [www.vulnes.is/resolve/jail](https://www.vulnes.is/resolve/jail). See [Rules](/quality-gates/jail/rules/). An organization with no policy reports `no policy` and exits `0`.
+Rules are authored in the Resolve Platform at [resolve.vulnes.is/settings/release-jails](https://resolve.vulnes.is/settings/release-jails). See [Rules](/quality-gates/jail/rules/). An organization with no policy reports `no policy` and exits `0`.
 
 ## Latest state only
 

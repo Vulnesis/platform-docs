@@ -4,10 +4,10 @@ description: GET and PUT /v1/quality-gate, the organisation's Quality Gate and E
 order: 2
 sources: [vdb-site/api/main.go, vdb-site/api/internal/handler/quality_gate.go, vdb-site/api/internal/handler/jail_policy.go, vdb-site/api/internal/handler/policy_roles.go, vdb-site/api/internal/handler/account.go, vdb-site/api/internal/handler/drift_guard.go, vdb-site/api/internal/handler/drift_guard_routes.go]
 checked: [vdb-site@d2ea72f23]
-updated: 04 Nov 2026
+updated: 23 Dec 2026
 ---
 
-The Quality Gate and the EOL severities are one record per organisation, read and written at `/v1/quality-gate`. The Resolve Platform's [Quality Gate page](https://www.vulnes.is/resolve/quality-gate) uses these routes. For automation, prefer the [`QualityGate`](/platform-iac/kinds/quality-gate/) kind with `vulnesis config apply`, which takes an API key. There is no separate EOL policy route: the EOL severities are fields of this record.
+The Quality Gate and the EOL severities are one record per organisation, read and written at `/v1/quality-gate`. The Resolve Platform's [Quality Gate page](https://resolve.vulnes.is/settings/quality-gate) uses these routes. For automation, prefer the [`QualityGate`](/platform-iac/kinds/quality-gate/) kind with `vulnesis config apply`, which takes an API key. There is no separate EOL policy route: the EOL severities are fields of this record.
 
 Base URL: `https://www.vulnes.is/api/site/v1/`.
 

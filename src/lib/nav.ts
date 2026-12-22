@@ -27,7 +27,7 @@ const SOFTWARE_FACTORY: Segment = {
     summary: 'Workflows, agents, hosts and evidence for automated software delivery, and the Belai CLI that runs the work.',
     home: 'software-factory/get-started/overview',
     reference: 'software-factory/reference/settings',
-    console: 'https://www.vulnes.is/resolve/factory',
+    console: 'https://factory.vulnes.is/cockpit',
     sections: [
       { id: 'get-started', title: 'Get started' },
       { id: 'control', title: 'Control' },

@@ -15,7 +15,7 @@ sources:
   - ai-firewall/internal/api/handlers.go
   - cli/pkg/aifirewall/provider.go
 checked: [saas@50cedf3, vdb-site@1a06d67, ai-firewall@339de55, cli@4c8c3b7]
-updated: 22 Dec 2026
+updated: 23 Dec 2026
 ---
 
 The provider is the first path segment of the base URL: `https://guardrails.vulnes.is/{slug}/{org}/v1`. The catalog is a database table; the live list for your organisation, with your policy and key state, is printed by `vulnesis ai-firewall get`.
@@ -63,7 +63,7 @@ Every provider needs a stored key before it proxies anything (`403 provider_key_
 
 ## Kiro
 
-Kiro has no API key. `vulnesis ai-firewall kiro login` signs in with an AWS Builder ID (default) or an IAM Identity Center start URL and stores the sign-in in the [secrets vault](https://www.vulnes.is/resolve/vault) as the `kiro` key. The gateway mints a short-lived access token from it on every request.
+Kiro has no API key. `vulnesis ai-firewall kiro login` signs in with an AWS Builder ID (default) or an IAM Identity Center start URL and stores the sign-in in the [secrets vault](https://resolve.vulnes.is/settings/vault) as the `kiro` key. The gateway mints a short-lived access token from it on every request.
 
 | Item | Value |
 |---|---|

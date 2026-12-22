@@ -12,7 +12,7 @@ sources:
   - vdb-site/api/internal/handler/ai_firewall_providers.go
   - vdb-site/api/internal/handler/ai_firewall_provider_validate.go
 checked: [ai-firewall@339de55, vdb-api@4145f0a, vdb-site@1a06d67, cli@4c8c3b7]
-updated: 22 Dec 2026
+updated: 23 Dec 2026
 ---
 
 Provider policy decides which upstream vendors the organisation may reach through the gateway. It is checked before the request body is read, so a denied provider never sees the request and costs nothing to enforce.
@@ -85,7 +85,7 @@ An organisation on Pro can add up to 10 of its own upstreams (vLLM, LiteLLM, Oll
 | `auth` | `bearer`, `x-api-key`, `cf-aig` |
 | `models` | Up to 100, each an id without spaces. A `llama-server` serves exactly one. |
 
-A custom provider is visible only to the tenant that owns it. A request for another tenant's slug gets the same `404 unknown_provider` as a slug that does not exist. When a custom slug and a built-in collide, the built-in always wins. Deleting a custom provider is not plan-gated. The key is stored through the [secrets vault](https://www.vulnes.is/resolve/vault), not with `key set`.
+A custom provider is visible only to the tenant that owns it. A request for another tenant's slug gets the same `404 unknown_provider` as a slug that does not exist. When a custom slug and a built-in collide, the built-in always wins. Deleting a custom provider is not plan-gated. The key is stored through the [secrets vault](https://resolve.vulnes.is/settings/vault), not with `key set`.
 
 ## In a policy file
 

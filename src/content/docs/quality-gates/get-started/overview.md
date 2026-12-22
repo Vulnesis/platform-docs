@@ -5,7 +5,7 @@ description: The two organization policies that fail a pipeline, the Quality Gat
 order: 1
 sources: [cli/cmd/quality_gate_enforce.go, cli/cmd/scan.go, cli/cmd/jail.go, cli/cmd/config.go, saas/prisma/models/quality-gate.prisma, saas/prisma/models/jail.prisma, vdb-site/api/main.go]
 checked: [cli@4c8c3b7, saas@50cedf37, vdb-site@1a06d67, config-schemas@9bda9e1]
-updated: 04 Nov 2026
+updated: 23 Dec 2026
 ---
 
 Quality gates are for the people who own CI policy for an organisation and want every build held to the same rules, whatever flags a pipeline passes. Use the Quality Gate to fail a build on what one scan just found. Use Jail to hold a repository to policy over time, across every tool that reports for it, such as fixing vulnerabilities within a remediation window.
@@ -19,7 +19,7 @@ Vulnesis has two organization policies that decide whether CI goes red. They ans
 | Configured as | Nine settings plus four EOL severities, one row per organization | An ordered list of rules, an org default plus optional per-repository overrides |
 | Runs in | `vulnesis scan`, `sca`, `sast`, `secrets`, `containers`, `iac` | `vulnesis jail`, or `--jail` on the scan commands |
 | Exit codes | `0` pass, `1` a gate breached | `0` clear, `1` jailed, `2` usage error, `3` indeterminate |
-| Resolve Platform | [www.vulnes.is/resolve/quality-gate](https://www.vulnes.is/resolve/quality-gate) | [www.vulnes.is/resolve/jail](https://www.vulnes.is/resolve/jail) |
+| Resolve Platform | [resolve.vulnes.is/settings/quality-gate](https://resolve.vulnes.is/settings/quality-gate) | [resolve.vulnes.is/settings/release-jails](https://resolve.vulnes.is/settings/release-jails) |
 | CLI | `vulnesis config set quality-gate`, `config set eol-policy` | `vulnesis jail`, `jail exempt` |
 
 Both belong to the organization (the tenant), so every member of a Business organization is held to the same policy.

@@ -11,6 +11,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { vulnesisSurface } from './lib/brand.mjs';
+import { CONSOLE_KIT, consoleAddress } from './lib/console-urls.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const { atoms, repos } = JSON.parse(readFileSync(join(root, 'inventory', 'atoms.json'), 'utf8'));
@@ -128,9 +129,13 @@ function customerWording(text) {
 
 // ── Console routes ─────────────────────────────────────────────────────────
 {
-  let body = 'Pages in the Resolve Platform that belong to Software Factory. All are under `https://www.vulnes.is` and need you to be signed in.\n\n| Path | Explained in |\n|---|---|\n';
-  for (const a of by('console')) body += `| [${code(a.value)}](https://www.vulnes.is${a.value}) | ${link(guideFor(a))} |\n`;
-  write('reference/console-routes', { title: 'Resolve Platform pages', description: 'Every Software Factory page in the Resolve Platform and the guide that explains it.', order: 5, checked: short('website') }, body);
+  // Atoms carry each page's old path; the table shows its address today.
+  let body = 'Every Software Factory page, at its address today. All need you to be signed in. Old `www.vulnes.is/resolve/` addresses redirect to these.\n\n| Page | Explained in |\n|---|---|\n';
+  for (const a of by('console')) {
+    const { host, path } = consoleAddress(a.value);
+    body += `| [${code(host + path)}](https://${host}${path}) | ${link(guideFor(a))} |\n`;
+  }
+  write('reference/console-routes', { title: 'Software Factory pages', description: 'Every Software Factory page, at its current address, and the guide that explains it.', order: 5, checked: [...short('website'), `console-kit@${CONSOLE_KIT}`] }, body);
 }
 
 // ── Templates ──────────────────────────────────────────────────────────────

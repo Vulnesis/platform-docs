@@ -4,7 +4,7 @@ description: What the OWASP Top 10, PCI DSS, ISO/IEC 27001, OWASP DSOMM and EU C
 order: 2
 sources: [vdb-site/api/internal/owasp/categories.go, vdb-site/api/internal/owasp/owasp.go, vdb-site/api/internal/pcidss/catalog.json, vdb-site/api/internal/pcidss/pcidss.go, vdb-site/api/internal/iso27001/catalog.go, vdb-site/api/internal/iso27001/iso27001.go, vdb-site/api/internal/dsomm/catalog.json, vdb-site/api/internal/dsomm/dsomm.go, vdb-site/api/internal/cra/cra.go, vdb-site/api/internal/handler/compliance_export.go, vdb-site/api/internal/handler/compliance_assessments.go, vdb-site/api/internal/handler/compliance_dsomm.go]
 checked: [vdb-site@1a06d67]
-updated: 02 Nov 2026
+updated: 23 Dec 2026
 ---
 
 Two kinds of report are on this page.
@@ -14,7 +14,7 @@ Two kinds of report are on this page.
 
 ## OWASP Top 10:2025 (`owasp_top_10`)
 
-Resolve Platform: [/resolve/owasp-top-10](https://www.vulnes.is/resolve/owasp-top-10).
+Resolve Platform: [resolve.vulnes.is/reports/owasp-top-10](https://resolve.vulnes.is/reports/owasp-top-10).
 
 Findings in the period are placed in categories by their CWEs.
 
@@ -40,7 +40,7 @@ A **Program assurance** section qualifies the category verdicts: Analysis breadt
 
 ## PCI DSS v4.0.1 (`pci_dss`)
 
-Resolve Platform: [/resolve/pci-dss](https://www.vulnes.is/resolve/pci-dss). The catalogue holds all 12 requirement families and 250 requirements, each with its testing procedures.
+Resolve Platform: [resolve.vulnes.is/reports/pci-dss](https://resolve.vulnes.is/reports/pci-dss). The catalogue holds all 12 requirement families and 250 requirements, each with its testing procedures.
 
 | Family | Requirements |
 |---|---|
@@ -73,7 +73,7 @@ Vulnesis telemetry for a family (scanning for Requirement 11, secure development
 
 ## ISO/IEC 27001:2022 Statement of Applicability (`iso_27001`)
 
-Resolve Platform: [/resolve/iso-27001](https://www.vulnes.is/resolve/iso-27001). The report is a Statement of Applicability over all 93 Annex A controls and the 25 clause requirements of clauses 4 to 10.
+Resolve Platform: [resolve.vulnes.is/reports/iso-27001](https://resolve.vulnes.is/reports/iso-27001). The report is a Statement of Applicability over all 93 Annex A controls and the 25 clause requirements of clauses 4 to 10.
 
 | Theme | Controls |
 |---|---|
@@ -95,7 +95,7 @@ The export opens with a completion table per theme: Implemented, Partial, Not im
 
 ## OWASP DevSecOps Maturity Model (`owasp_dsomm`)
 
-Resolve Platform: [/resolve/owasp-dsomm](https://www.vulnes.is/resolve/owasp-dsomm). The catalogue is DSOMM `activities-2026-07` from [dsomm.owasp.org](https://dsomm.owasp.org/): 193 activities at levels 1 to 5.
+Resolve Platform: [resolve.vulnes.is/reports/owasp-dsomm](https://resolve.vulnes.is/reports/owasp-dsomm). The catalogue is DSOMM `activities-2026-07` from [dsomm.owasp.org](https://dsomm.owasp.org/): 193 activities at levels 1 to 5.
 
 | Dimension | Sub-dimensions | Activities |
 |---|---|---|
@@ -118,7 +118,7 @@ curl -s -X PATCH -H "Authorization: ApiKey ${VULNESIS_ORG_ID}:${VULNESIS_API_KEY
 
 ## EU Cyber Resilience Act readiness (`eu_cra`)
 
-Resolve Platform: [/resolve/eu-cra](https://www.vulnes.is/resolve/eu-cra). The report assesses 34 obligations of Regulation (EU) 2024/2847, out of about 65 identifiable in the regulation.
+Resolve Platform: [resolve.vulnes.is/reports/eu-cra](https://resolve.vulnes.is/reports/eu-cra). The report assesses 34 obligations of Regulation (EU) 2024/2847, out of about 65 identifiable in the regulation.
 
 | Section | Ids | Count |
 |---|---|---|
