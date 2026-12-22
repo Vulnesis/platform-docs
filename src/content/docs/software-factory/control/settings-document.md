@@ -8,7 +8,7 @@ checked: [vdb-site@597344c, website@58b9ffa, belai@8aa7760]
 updated: 23 Dec 2026
 ---
 
-All factory settings live in one document per tenant. The Settings page (`/resolve/factory-settings`) edits it. You can change many keys and save them together: the page counts your unsaved changes and offers **Save** and **Discard**. Only owners and admins can save.
+All factory settings live in one document per tenant. The Settings page (`factory.vulnes.is/settings`) edits it. You can change many keys and save them together: the page counts your unsaved changes and offers **Save** and **Discard**. Only owners and admins can save.
 
 ![The Settings page: the numbered list of sections on the left, the factory kill switch and A2A blackout at the top, then the Scope and orgs section with its keys](/img/sf-settings-v2-dark.webp)
 
