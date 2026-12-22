@@ -82,3 +82,12 @@ test('the real inventory passes every rule', () => {
   const r = checkCoverage(atoms, features, textOf);
   assert.deepEqual({ unmatched: r.unmatched.map((a) => a.id), missing: r.missing, problems: r.problems }, { unmatched: [], missing: [], problems: [] });
 });
+
+test('a moved Software Factory page counts when named by its new address', () => {
+  const fts = [feature('f', 'x/f', ['^console:'])];
+  const a = [atom('console', '/resolve/factory-budgets')];
+  assert.equal(checkCoverage(a, fts, pages({ 'x/f': 'open `factory.vulnes.is/settings/budgets`' })).ok, true);
+  assert.equal(checkCoverage(a, fts, pages({ 'x/f': 'open `/resolve/factory-budgets`' })).ok, true);
+  assert.equal(checkCoverage(a, fts, pages({ 'x/f': 'nothing here' })).missing.length, 1);
+  assert.equal(checkCoverage([atom('console', '/resolve/billing')], [feature('b', 'x/b', ['^console:'])], pages({ 'x/b': 'www.vulnes.is/settings/billing' })).missing.length, 1);
+});

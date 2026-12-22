@@ -11,6 +11,8 @@
 //    pages counts. A page path that starts with "/" is relative to the docs
 //    root rather than the Software Factory segment (inventory-check.mjs).
 
+import { consoleAddress } from './console-urls.mjs';
+
 export const USER_FACING = new Set(['setting', 'code', 'enum', 'route', 'cli-flag', 'cli-sub', 'cli-cmd', 'tui-cmd', 'voice-tool', 'template', 'default', 'console', 'belai-config', 'cli-command', 'iac-kind', 'config-route', 'guardian-route']);
 // Long lists a guide should summarise, not repeat.
 export const REF_KINDS = new Set(['route', 'cli-flag', 'belai-config', 'template']);
@@ -36,6 +38,12 @@ export function needle(a) {
 
 // checkCoverage applies the three rules. textOf(page) returns a page's
 // Markdown, or null when the page does not exist.
+// movedAddress is a console page's new host and path, or null when it kept its address.
+function movedAddress(oldPath) {
+  const { host, path } = consoleAddress(oldPath);
+  return host === 'www.vulnes.is' ? null : `${host}${path}`;
+}
+
 export function checkCoverage(atoms, features, textOf) {
   const problems = [];
   const ids = new Set();
@@ -64,7 +72,11 @@ export function checkCoverage(atoms, features, textOf) {
       if (!USER_FACING.has(a.kind)) continue;
       const n = needle(a);
       if (text.includes(n)) continue;
-      if ((REF_KINDS.has(a.kind) || ft._refOnly.some((re) => re.test(a.id))) && ref.includes(n)) continue;
+      // A Software Factory page that moved to factory.vulnes.is may be named by
+      // its new host and path instead of the path the inventory recorded.
+      const moved = a.kind === 'console' ? movedAddress(a.value) : null;
+      if (moved && text.includes(moved)) continue;
+      if ((REF_KINDS.has(a.kind) || ft._refOnly.some((re) => re.test(a.id))) && (ref.includes(n) || (moved && ref.includes(moved)))) continue;
       missing.push(`${ft.id} (${ft.page}): ${a.id}`);
     }
   }
