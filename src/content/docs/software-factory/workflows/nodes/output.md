@@ -3,8 +3,8 @@ title: Output node
 description: The step that writes a run's result back as draft pull requests, comments, reviews, merge conflict cards, TEA releases, VEX and notifications, with every key.
 order: 16
 sources: [vdb-site/docs/factory.md, vdb-site/docs/factory-engine.md, vdb-site/api/internal/handler/factory_engine_node_output.go, vdb-site/api/internal/handler/factory_engine_review.go, vdb-site/api/internal/handler/factory_engine_approve.go, vdb-site/api/internal/handler/factory_engine_conflicts.go]
-checked: [vdb-site@597344c]
-updated: 21 Dec 2026
+checked: [vdb-site@5dd8238]
+updated: 22 Dec 2026
 ---
 
 An output step writes the run's result somewhere you will see it. A skipped output ends its branch of the graph.
@@ -38,7 +38,7 @@ Opens a pull request from the card's branch. It costs 1 to 3 GitHub calls. If a 
 | `attach` | `cdx_slsa`, `sbom_only` | |
 
 - `base: pr_head` stacks the fix onto the branch of the pull request the run is about, so a fix for a failing pull request lands as a draft into that pull request's branch. With no open pull request from the same repository it uses the default branch. Any other value that is not a branch name is refused with `invalid_base`.
-- `ifNoBranch: skip` ends the step quietly when the crew pushed nothing, for example a sweep that found nothing to fix.
+- `ifNoBranch: skip` ends the step quietly when the crew pushed nothing. The skip reason is `no_changes` when the card records no branch, for example a sweep that found nothing to fix, and `not_pushed` when the card records a branch the forge does not have. The `step.skipped` event of a `not_pushed` skip names the branch. With `ifNoBranch: fail`, either case fails the step once with `no_branch`, without a retry.
 - `attach` names a CycloneDX SBOM with SLSA provenance, or the SBOM alone. It is validated and stored, but the `draft_pr` step does not read it yet, so nothing is attached.
 
 A pull request GitHub refuses fails the step with GitHub's reason. A 4xx other than 429 is not retried.

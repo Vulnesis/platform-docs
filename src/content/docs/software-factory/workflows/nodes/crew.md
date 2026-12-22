@@ -2,9 +2,9 @@
 title: Crew node
 description: A workflow step handing work to agents on a host, covering the card, host choice, replicas, retries, the author's brief and what happens when no host is free.
 order: 13
-sources: [vdb-site/docs/factory.md, vdb-site/docs/factory-engine.md, vdb-site/api/internal/handler/factory_engine_node_crew.go, vdb-site/api/internal/handler/factory_host_select.go]
-checked: [vdb-site@284f1d6]
-updated: 28 Oct 2026
+sources: [vdb-site/docs/factory.md, vdb-site/docs/factory-engine.md, vdb-site/docs/factory-remediation.md, vdb-site/api/internal/handler/factory_engine_node_crew.go, vdb-site/api/internal/handler/factory_engine_card_finding.go, belai/docs/kanban.md, vdb-site/api/internal/handler/factory_host_select.go]
+checked: [vdb-site@5dd8238, belai@1c4f29c]
+updated: 22 Dec 2026
 ---
 
 A crew step is where agents do the work. The engine writes a card on the [board](/software-factory/workforce/board/), picks a host that has the repository and offers the crew or agent, and dispatches workers to it. The workers claim the card, work on it, and move it. The step finishes when the card does.
@@ -46,6 +46,8 @@ The card is written so the right worker will claim it:
 
 The later members of a crew take the card through the crew's own handoffs. A retry puts the card back where the agent claims from.
 
+A security step's card also carries a finding, because Belai's verifier writes the VEX for the card's finding id and sends back a card that has none. A step is security work when its crew or agent is `belai:security`, `belai:patcher` or `belai:verifier`, or when its workers claim cards labelled `vuln`. The card gets the most severe finding with a CVE or GHSA id from the nearest earlier [scan step](/software-factory/workflows/nodes/scan/), and its `finding`, `package`, `ecosystem` and `severity` lines lead the body, before the brief. `version` is added when the scan gave an installed version. Steps with `ownCard` take different findings, since Belai does not work two cards with the same finding or package at once. See [Remediation candidates](/software-factory/workflows/remediation/#the-finding-on-a-card).
+
 ## Choosing the host
 
 The engine looks at the online hosts of the run's principal: the workflow's author, or for a default, the member who enabled the organisation. A host is eligible if it advertises the crew or agent and either has the repository checked out or can clone it. Keleustes Sandboxes never clone; they work on the repositories you added. Eligible hosts are tried in this order:
@@ -67,14 +69,16 @@ Belai has no callback, so the step reads the card:
 
 | The card | The attempt |
 |---|---|
-| reaches `review` or `done` | succeeds |
+| reaches `done`, or `review` without the label `needs-verify` | succeeds |
+| is in `review` labelled `needs-verify` | waits for the verifier, which publishes the branch |
+| waits in `review` labelled `needs-verify` and no verifier takes it within `autonomy.no_host_ttl_hours` | fails with `verify_stalled` |
 | reaches `blocked` | fails |
 | is untouched when the dispatch is refused, expires or is stopped, or the session ends | fails |
 | is never claimed within `autonomy.claim_ttl_minutes` | fails with `card_unclaimed` |
 
 ### When the work is handed on
 
-A worker can hand its work to another card instead of finishing it: `belai:repro` finds the cause and files a builder card for the fix, then moves its own card to `done`. The step does not end there. It follows the cards handed off from its card, up to 5 handoffs deep, and waits while any of them is unfinished. When they are all in `review` or `done`, the step takes the pull request from the newest finished handoff that has one, or else the newest one's branch.
+A worker can hand its work to another card instead of finishing it: `belai:repro` finds the cause and files a builder card for the fix, then moves its own card to `done`. The step does not end there. It follows the cards handed off from its card, up to 5 handoffs deep, and waits while any of them is unfinished. A handoff in `review` labelled `needs-verify` is still unfinished. A handoff filed from a card that carries a finding takes the same finding id and its package lines, so the verifier can write the VEX for it. When they are all in `review` or `done`, the step takes the pull request from the newest finished handoff that has one, or else the newest one's branch.
 
 A handoff nobody finishes within `autonomy.no_host_ttl_hours` (6 by default) fails the attempt with `handoff_stalled`, naming the card.
 
