@@ -1,16 +1,16 @@
 ---
 title: Files and directories
 nav: Files
-description: Everything the CLI reads from and writes to a project's .vulnetix/ directory and the user's ~/.vulnetix/ directory, and which command owns each file.
+description: Everything the CLI reads from and writes to a project's .vulnesis/ directory and the user's ~/.vulnesis/ directory, and which command owns each file.
 order: 4
 sources: [cli/cmd/scan.go, cli/cmd/malscan.go, cli/cmd/cbom.go, cli/cmd/aibom.go, cli/cmd/analyze.go, cli/cmd/defend.go, cli/cmd/fix_autofix.go, cli/cmd/jail_artifacts.go, cli/cmd/license_policy.go, cli/cmd/config_documents.go, cli/cmd/config_ai_firewall.go, cli/internal/agent/policy.go, cli/internal/agent/capabilities.go, cli/internal/attest/roots.go, cli/pkg/auth/credentials.go, cli/internal/update/state.go, cli/pkg/cache/cache.go, cli/pkg/vdb/token_store.go]
-checked: [cli@24498404a]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
-## Project: `.vulnetix/`
+## Project: `.vulnesis/`
 
-Created in the scanned directory (`--path`, or the current directory). Results are rewritten on each run. Add `.vulnetix/` to `.gitignore` unless you commit the input files below on purpose; if you do, ignore the outputs and `credentials.json` explicitly.
+Created in the scanned directory (`--path`, or the current directory). Results are rewritten on each run. Add `.vulnesis/` to `.gitignore` unless you commit the input files below on purpose; if you do, ignore the outputs and `credentials.json` explicitly.
 
 ### Outputs
 
@@ -52,7 +52,7 @@ Created in the scanned directory (`--path`, or the current directory). Results a
 |---|---|
 | `credentials.json` | `auth login --store project`, and the GitHub Action when given `api-key`. Never commit it; see [Storage](/cli/authentication/storage/#project-file). |
 
-## User: `~/.vulnetix/`
+## User: `~/.vulnesis/`
 
 | Path | Contents |
 |---|---|

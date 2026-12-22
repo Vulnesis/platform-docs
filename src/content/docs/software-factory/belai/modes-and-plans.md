@@ -5,7 +5,7 @@ description: Belai's five modes and when to use each, how auto mode chooses, pla
 order: 4
 sources: [belai/docs/architecture.md, belai/docs/session-controls.md, belai/docs/plan-mode-tuning.md, belai/docs/code-mode.md, belai/docs/role-manager.md]
 checked: [belai@35506b9]
-updated: 28 Oct 2026
+updated: 23 Dec 2026
 ---
 
 A mode decides how Belai works on a prompt. `shift+tab` or `f5` cycles them, and `/mode` shows or sets one.
@@ -13,14 +13,14 @@ A mode decides how Belai works on a prompt. `shift+tab` or `f5` cycles them, and
 | Mode | Works by |
 |---|---|
 | `agent` | The default. Read, edit and run, a turn at a time, with an agent profile if you engage one. |
-| `plan` | Read-only. Investigates and writes a plan file under `.vulnetix/plans/`, then offers it to you. |
+| `plan` | Read-only. Investigates and writes a plan file under `.vulnesis/plans/`, then offers it to you. |
 | `goal` | Keeps working, pass after pass, until the goal is met or progress stalls |
 | `code` | Agent mode with one extra tool: the model writes a short script that calls tools as functions, and only what the script prints comes back. Thirty tool calls become one. |
 | `auto` | No mode is held. A classifier picks the mode for each prompt. |
 
 ## Plan mode
 
-Plan mode never edits. Every plan turn ends the same way: a plan file under `.vulnetix/plans/`, offered for you to approve, refine or leave.
+Plan mode never edits. Every plan turn ends the same way: a plan file under `.vulnesis/plans/`, offered for you to approve, refine or leave.
 
 | Command | Does |
 |---|---|

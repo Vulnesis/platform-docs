@@ -4,8 +4,8 @@ nav: Troubleshooting
 description: Why --sign wrote no signature, and what each attest verify failure means, from missing sidecars to chain, identity, issuer and strict checks.
 order: 50
 sources: [cli/cmd/attest.go, cli/internal/attest/verify.go, cli/internal/attest/roots.go, cli/internal/cdxsign/sign.go, cli/cmd/cdx.go, cli/cmd/bom.go, vdb-cyclonedx/fulcio.go]
-checked: [cli@v4.17.1, vdb-cyclonedx@eaf787ce2]
-updated: 04 Nov 2026
+checked: [cli@c77a7656d, vdb-cyclonedx@eaf787ce2]
+updated: 23 Dec 2026
 ---
 
 The problems people hit most often when signing a document with `--sign` or checking one with `vulnesis attest verify`. Errors print as `Error: <message>` on stderr and exit `1`. A failed check prints `<artifact> could not be verified.`, the check table, and a `Why it failed` section with one line per failed check, then exits `1`.
@@ -35,7 +35,7 @@ Each line under `Why it failed` starts with the check name.
 | `signature: signature does not verify against the certificate's public key` | The signature does not match. For a detached `.sig`, the artefact's bytes changed after signing. | Use the artefact exactly as published. Re-sign after any change. |
 | `subject: the envelope's payload is not this file: the file changed after signing, or the envelope is for another file` | The file differs from what was signed | If you edited the file, sign it again. Otherwise the envelope belongs to another file, or the file was altered. |
 | `subject: the statement names N subject(s) and none has this file's sha256 <digest>` | The in-toto statement is about other files | Pass the file the statement names, or the envelope for this file. |
-| `certificate-chain: does not chain to Sigstore public-good (...). If this was signed by a private Sigstore instance, pass --trusted-root with its root certificate.` | The certificate came from a CA other than the resolved root | Pass `--trusted-root`, set `SIGSTORE_ROOT_FILE`, or commit `.vulnetix/trusted-root.pem`. See [Trust root resolution](/attestation/verify/trust-and-pinning/#trust-root-resolution). |
+| `certificate-chain: does not chain to Sigstore public-good (...). If this was signed by a private Sigstore instance, pass --trusted-root with its root certificate.` | The certificate came from a CA other than the resolved root | Pass `--trusted-root`, set `SIGSTORE_ROOT_FILE`, or commit `.vulnesis/trusted-root.pem`. See [Trust root resolution](/attestation/verify/trust-and-pinning/#trust-root-resolution). |
 | `identity: signed by "<subject>", not "<expected>"` | `--identity` is an exact match and the signer differs | Paste the subject the command printed under `Signed by`. For a pattern use `--identity-regex`. |
 | `identity: signed by "<subject>", which does not match "<pattern>"` | The signer does not match `--identity-regex` | Check the pattern is a Go RE2 expression and escape each `.` |
 | `issuer: authenticated by "<issuer>", not "<expected>"` | The certificate came from another OIDC provider | Use the [issuer shortcut](/attestation/verify/trust-and-pinning/#issuer-shortcuts) or URL that matches the signer |
@@ -55,4 +55,4 @@ Each line under `Why it failed` starts with the check name.
 
 ## Still stuck
 
-Collect the CLI version from `vulnesis version`, the exact command, the output of the same command with `-v` (which prints every check), `-o json` output, and which sidecar files sit next to the artefact (`ls -la <file>*`). Note whether `SIGSTORE_ROOT_FILE`, `SIGSTORE_FULCIO_URL` or `SIGSTORE_REKOR_URL` are set, and whether the repository has a `.vulnetix/trusted-root.pem`.
+Collect the CLI version from `vulnesis version`, the exact command, the output of the same command with `-v` (which prints every check), `-o json` output, and which sidecar files sit next to the artefact (`ls -la <file>*`). Note whether `SIGSTORE_ROOT_FILE`, `SIGSTORE_FULCIO_URL` or `SIGSTORE_REKOR_URL` are set, and whether the repository has a `.vulnesis/trusted-root.pem`.

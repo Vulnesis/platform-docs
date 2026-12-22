@@ -4,7 +4,7 @@ description: The sbom-generate skill writes CycloneDX and SPDX SBOMs, optionally
 order: 6
 sources: [pix-ai-coding-assistant/skills/sbom-generate/SKILL.md, pix-ai-coding-assistant/skills/vex-publish/SKILL.md]
 checked: [pix-ai-coding-assistant@7aebf02]
-updated: 02 Nov 2026
+updated: 23 Dec 2026
 ---
 
 For a full audit deliverable (SBOM, licences, SARIF and VEX with a checksum manifest) use the [`compliance-bundler`](/strix/agents/overview/#compliance-bundler) subagent. For the formats themselves see [SBOM](/sbom/) and [VEX](/vex/).
@@ -16,7 +16,7 @@ For a full audit deliverable (SBOM, licences, SARIF and VEX with a checksum mani
 | Arguments | `[--format cyclonedx\|spdx\|both] [--sign] [--output PATH]` |
 | Runs | `vulnesis scan -o json-cyclonedx` (CycloneDX 1.7), `vulnesis license -o json-spdx` (SPDX 2.3) |
 | Optional tools | `cosign` for `--sign`; `syft` for a cross-check |
-| Writes | `.vulnetix/sboms/<YYYYMMDDTHHMMSSZ>/sbom.cdx.json`, `sbom.spdx.json`, `sbom.cdx.json.sig.bundle`, `sbom.syft.cdx.json` |
+| Writes | `.vulnesis/sboms/<YYYYMMDDTHHMMSSZ>/sbom.cdx.json`, `sbom.spdx.json`, `sbom.cdx.json.sig.bundle`, `sbom.syft.cdx.json` |
 
 Every run makes a new timestamped directory and never overwrites. `--output` sets the directory instead.
 
@@ -31,7 +31,7 @@ For a container image SBOM, use [`container-scan`](/strix/skills/scanners/#conta
 |---|---|
 | Arguments | `[--format openvex\|cyclonedx] [--upload]` |
 | Runs | `vulnesis triage --provider vulnetix --vex-format <format> -o json`; `vulnesis upload --file <vex>` with `--upload`; `gh pr comment` inside a pull request |
-| Writes | `.vulnetix/vex/<timestamp>.vex.json` and a Markdown summary |
+| Writes | `.vulnesis/vex/<timestamp>.vex.json` and a Markdown summary |
 
 It publishes every finding whose `decision.choice` is set to something other than `investigating`, mapping decisions to VEX status as the CLI does (table on [Vulnerability skills](/strix/skills/vulnerabilities/#decision-values)). Entries still `under_investigation` are left out unless you pass `--include-investigating`.
 

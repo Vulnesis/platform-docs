@@ -1,42 +1,42 @@
 ---
-title: Repository files (.vulnetix/)
+title: Repository files (.vulnesis/)
 nav: Repository files
-description: What the Strix hooks, skills and subagents read and write under .vulnetix/, with the memory.yaml and capabilities.yaml schemas as the CLI defines them.
+description: What the Strix hooks, skills and subagents read and write under .vulnesis/, with the memory.yaml and capabilities.yaml schemas as the CLI defines them.
 order: 1
 sources: [cli/internal/memory/memory.go, cli/internal/agent/capabilities.go, cli/internal/agent/policy.go, cli/cmd/agent.go, pix-ai-coding-assistant/skills/*/SKILL.md, pix-ai-coding-assistant/skills/fix/references/memory-yaml-schema.md, pix-ai-coding-assistant/vulnetix/agents/*.md]
-checked: [cli@0b41bb394, pix-ai-coding-assistant@de11107]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d, pix-ai-coding-assistant@de11107]
+updated: 23 Dec 2026
 ---
 
 ## Layout
 
 | Path | Written by | Holds |
 |---|---|---|
-| `.vulnetix/agent.yaml` | You | The [hook policy](/strix/hooks/policy-file/) |
-| `.vulnetix/license-policy.yaml` | You | A licence allowlist for `license-check` |
-| `.vulnetix/memory.yaml` | `vulnesis scan`, triage, skills | The last scan, history and per-finding triage ([below](#memoryyaml)) |
-| `.vulnetix/capabilities.yaml` | `vulnesis agent capabilities` | Tools on this machine and markers in this repository ([below](#capabilitiesyaml)) |
-| `.vulnetix/sast.<ts>.sarif`, `.vulnetix/sast/<branch>.summary.yaml` | `sast-scan` | SAST results and counts |
-| `.vulnetix/secrets.<ts>.json`, `.vulnetix/secrets/<ts>.summary.yaml` | `secret-scan` | Findings and counts, never values |
-| `.vulnetix/iac.<ts>.json`, `.vulnetix/iac/<ts>.summary.yaml` | `iac-scan` | IaC results |
-| `.vulnetix/containers.<ts>.json`, `.vulnetix/containers/` | `container-scan` | Container results, Trivy, Grype and Syft output |
-| `.vulnetix/licenses.<ts>.spdx.json`, `.vulnetix/licenses/<ts>.summary.yaml` | `license-check` | Licence results |
-| `.vulnetix/sboms/<ts>/` | `sbom-generate` | `sbom.cdx.json`, `sbom.spdx.json`, signature bundles |
-| `.vulnetix/vex/<ts>.vex.json` | `vex-publish`, `incident-responder` | VEX statements |
-| `.vulnetix/detection/<VULN_ID>/` | `detection-rules`, `incident-responder` | Snort, Suricata, YARA and Nuclei content |
-| `.vulnetix/exploit-test/<VULN_ID>.yaml`, `.py` | `exploit-test` | A Nuclei template or demo script |
-| `.vulnetix/iocs/<VULN_ID>.stix.json` | `incident-responder` | A STIX 2.1 bundle |
-| `.vulnetix/review/` | `pr-security-reviewer` | Per-scanner output and `<ts>.summary.md` |
-| `.vulnetix/upgrade/inventory.json` | `dep-upgrade-orchestrator` | The upgrade queue |
-| `.vulnetix/compliance/<ts>/` | `compliance-bundler` | The audit bundle and `manifest.json` |
-| `<manifest>.vulnetix-backup` | `fix` | Copies of manifests and lockfiles before an edit |
+| `.vulnesis/agent.yaml` | You | The [hook policy](/strix/hooks/policy-file/) |
+| `.vulnesis/license-policy.yaml` | You | A licence allowlist for `license-check` |
+| `.vulnesis/memory.yaml` | `vulnesis scan`, triage, skills | The last scan, history and per-finding triage ([below](#memoryyaml)) |
+| `.vulnesis/capabilities.yaml` | `vulnesis agent capabilities` | Tools on this machine and markers in this repository ([below](#capabilitiesyaml)) |
+| `.vulnesis/sast.<ts>.sarif`, `.vulnesis/sast/<branch>.summary.yaml` | `sast-scan` | SAST results and counts |
+| `.vulnesis/secrets.<ts>.json`, `.vulnesis/secrets/<ts>.summary.yaml` | `secret-scan` | Findings and counts, never values |
+| `.vulnesis/iac.<ts>.json`, `.vulnesis/iac/<ts>.summary.yaml` | `iac-scan` | IaC results |
+| `.vulnesis/containers.<ts>.json`, `.vulnesis/containers/` | `container-scan` | Container results, Trivy, Grype and Syft output |
+| `.vulnesis/licenses.<ts>.spdx.json`, `.vulnesis/licenses/<ts>.summary.yaml` | `license-check` | Licence results |
+| `.vulnesis/sboms/<ts>/` | `sbom-generate` | `sbom.cdx.json`, `sbom.spdx.json`, signature bundles |
+| `.vulnesis/vex/<ts>.vex.json` | `vex-publish`, `incident-responder` | VEX statements |
+| `.vulnesis/detection/<VULN_ID>/` | `detection-rules`, `incident-responder` | Snort, Suricata, YARA and Nuclei content |
+| `.vulnesis/exploit-test/<VULN_ID>.yaml`, `.py` | `exploit-test` | A Nuclei template or demo script |
+| `.vulnesis/iocs/<VULN_ID>.stix.json` | `incident-responder` | A STIX 2.1 bundle |
+| `.vulnesis/review/` | `pr-security-reviewer` | Per-scanner output and `<ts>.summary.md` |
+| `.vulnesis/upgrade/inventory.json` | `dep-upgrade-orchestrator` | The upgrade queue |
+| `.vulnesis/compliance/<ts>/` | `compliance-bundler` | The audit bundle and `manifest.json` |
+| `<manifest>.vulnesis-backup` | `fix` | Copies of manifests and lockfiles before an edit |
 
 `<ts>` is a UTC timestamp. Timestamped directories are never overwritten. Commit `agent.yaml` and `license-policy.yaml`; the rest is local working state. Add the others to `.gitignore`:
 
 ```gitignore
-.vulnetix/*
-!.vulnetix/agent.yaml
-!.vulnetix/license-policy.yaml
+.vulnesis/*
+!.vulnesis/agent.yaml
+!.vulnesis/license-policy.yaml
 ```
 
 ## memory.yaml

@@ -18,8 +18,8 @@ sources:
   - saas/prisma/models/ai-firewall.prisma
   - website/src/components/ai-firewall/OverviewTab.vue
   - website/src/pages/resolve/logs.vue
-checked: [ai-firewall@339de55, vdb-site@1a06d67, vdb-api@4145f0a, cli@4c8c3b7, saas@50cedf3, website@ad775f3]
-updated: 22 Dec 2026
+checked: [ai-firewall@339de55, vdb-site@1a06d67, vdb-api@4145f0a, cli@c77a7656d, saas@50cedf3, website@ad775f3]
+updated: 23 Dec 2026
 ---
 
 With inference logging on, the gateway writes one `AiFirewallLog` row per inference: the model, the policy decision, which rules matched, token counts and latency. It is off by default. Prompts and completions are never recorded, with logging on or off: the table has no column for them.
@@ -30,7 +30,7 @@ With inference logging on, the gateway writes one `AiFirewallLog` row per infere
 |---|---|
 | AI Firewall app | **Request logging** switch on the [Connect](https://ai-firewall.vulnes.is/connect) page |
 | CLI | `vulnesis ai-firewall settings --logs` (on), `--no-logs` (off) |
-| Policy file | `spec.settings.logsEnabled: true` in [`.vulnetix/ai-firewall.yaml`](/ai-firewall/reference/policy-file/#specsettings) |
+| Policy file | `spec.settings.logsEnabled: true` in [`.vulnesis/ai-firewall.yaml`](/ai-firewall/reference/policy-file/#specsettings) |
 | Check | `vulnesis ai-firewall status` prints `Inference logging  on` or `off` |
 
 Turning it on needs a paid plan. The CLI API answers `403 inference logging requires a paid plan`; the AI Firewall app answers with a plan-locked marker and the setting stays off. Turning it off is never gated. The gateway checks the plan again on every request, so an organisation that downgrades with the flag still on stops writing rows.

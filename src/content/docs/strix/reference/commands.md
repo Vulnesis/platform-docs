@@ -3,8 +3,8 @@ title: CLI commands
 description: Every flag of vulnesis agent hook, install, hosts and capabilities, and of vulnesis skills install, check, update, uninstall and prune.
 order: 2
 sources: [cli/cmd/agent.go, cli/cmd/skills.go, cli/cmd/skills_prune.go, cli/internal/agent/install.go, cli/internal/agent/capabilities.go]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 ## vulnesis agent
@@ -14,12 +14,12 @@ updated: 02 Nov 2026
 | `vulnesis agent hook` | Answers one host hook: payload on stdin, response on stdout. Always exits `0`. |
 | `vulnesis agent install` | Writes the hook entry into each detected host's config |
 | `vulnesis agent hosts` | Prints the support matrix the installer acts on |
-| `vulnesis agent capabilities` | Writes `.vulnetix/capabilities.yaml` |
+| `vulnesis agent capabilities` | Writes `.vulnesis/capabilities.yaml` |
 
 | Command | Flag | Default | Meaning |
 |---|---|---|---|
 | `hook` | `--event <name>` | the payload's `hook_event_name` | `PreToolUse`, `PostToolUse`, `UserPromptSubmit`, `SessionStart`, `Stop` |
-| `hook` | `--root <dir>` | payload `cwd`, then the working directory | Where `.vulnetix/` is read |
+| `hook` | `--root <dir>` | payload `cwd`, then the working directory | Where `.vulnesis/` is read |
 | `install` | `--agent <id>` | every detected agent | Repeatable. Ids: `claude-code`, `codex`, `cursor`, `gemini-cli`, `github-copilot`, `opencode`, `pi`, `windsurf`, `zed`, `amp` |
 | `install` | `--dry-run` | off | Report only |
 | `install` | `--no-hooks` | off | Skip hook configuration |

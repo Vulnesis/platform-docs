@@ -1,14 +1,14 @@
 ---
-title: Policy file (.vulnetix/agent.yaml)
+title: Policy file (.vulnesis/agent.yaml)
 nav: Policy file
-description: Every key of .vulnetix/agent.yaml, the defaults when a key or the whole file is missing, and how a malformed file is reported.
+description: Every key of .vulnesis/agent.yaml, the defaults when a key or the whole file is missing, and how a malformed file is reported.
 order: 5
 sources: [cli/internal/agent/policy.go, cli/internal/fix/plan.go, cli/cmd/agent.go]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
-`.vulnetix/agent.yaml` in the repository root sets what the hooks block, warn on, and leave alone. It is optional; without it the defaults below apply. It is read on every hook call, so a change takes effect on the next tool call.
+`.vulnesis/agent.yaml` in the repository root sets what the hooks block, warn on, and leave alone. It is optional; without it the defaults below apply. It is read on every hook call, so a change takes effect on the next tool call.
 
 ## The defaults, written out
 
@@ -54,7 +54,7 @@ The signal for a credential is `secret`, singular. A list naming `secrets` match
 
 ## Malformed files
 
-A file that cannot be read or parsed is reported on stderr, where the person sees it and the agent does not mistake it for a verdict. The message begins `vulnesis agent: parsing .vulnetix/agent.yaml:`, gives the YAML error, and ends `using defaults`. The hook then runs on the defaults. A missing file is not reported.
+A file that cannot be read or parsed is reported on stderr, where the person sees it and the agent does not mistake it for a verdict. The message begins `vulnesis agent: parsing .vulnesis/agent.yaml:`, gives the YAML error, and ends `using defaults`. The hook then runs on the defaults. A missing file is not reported.
 
 ## Examples
 

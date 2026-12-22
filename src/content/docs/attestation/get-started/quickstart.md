@@ -4,8 +4,8 @@ nav: Quickstart
 description: Sign an SBOM in GitHub Actions with the runner's OIDC identity, then verify it with vulnesis attest verify pinned to that workflow and issuer.
 order: 1.5
 sources: [cli/sbom/action.yml, cli/attest/action.yml, cli/cmd/attest.go, cli/internal/attest/verify.go, cli/internal/cdxsign/sign.go]
-checked: [cli@v4.17.1]
-updated: 04 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 This page signs the SBOM a workflow generates and checks that signature in the same job, pinned to the workflow that made it. Signing uses public Sigstore and the runner's own identity, not a Vulnesis credential.
@@ -36,7 +36,7 @@ jobs:
           sign: true
 ```
 
-The action runs `vulnesis cdx --sign` and writes, in `.vulnetix/`:
+The action runs `vulnesis cdx --sign` and writes, in `.vulnesis/`:
 
 | File | Contents |
 |---|---|
@@ -55,7 +55,7 @@ Add a step after the sbom step:
 ```yaml
       - uses: Vulnesis/cli/attest@v0.0.1
         with:
-          subject: .vulnetix/sbom.cdx.json
+          subject: .vulnesis/sbom.cdx.json
           args: --identity https://github.com/${{ github.workflow_ref }} --issuer github
 ```
 

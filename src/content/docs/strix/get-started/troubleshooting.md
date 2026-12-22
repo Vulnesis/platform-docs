@@ -3,8 +3,8 @@ title: Troubleshooting
 description: Why a hook says nothing, why skills do not appear, what a policy-file warning means, and how to tell which credential the guard runs on.
 order: 3
 sources: [cli/cmd/agent.go, cli/internal/agent/run.go, cli/internal/agent/policy.go, cli/internal/agent/lookup.go, cli/internal/agent/changeguard.go, cli/internal/agent/hosts.go, pix-ai-coding-assistant/README.md]
-checked: [cli@0b41bb394, pix-ai-coding-assistant@de11107]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d, pix-ai-coding-assistant@de11107]
+updated: 23 Dec 2026
 ---
 
 ## The guard says nothing
@@ -14,7 +14,7 @@ Silence is the normal answer. `vulnesis agent hook` prints nothing when:
 | Cause | How to tell |
 |---|---|
 | The package satisfies your policy, which is nearly always | Expected. Try a package with a known advisory to see a warning. |
-| `enabled: false` in `.vulnetix/agent.yaml` | `grep enabled .vulnetix/agent.yaml` |
+| `enabled: false` in `.vulnesis/agent.yaml` | `grep enabled .vulnesis/agent.yaml` |
 | The command is not an install the guard recognises | See [recognised commands](/strix/hooks/dependency-guard/#commands-it-reads) |
 | The edited file is not a manifest the CLI parses, or the edit does not parse yet | Only a parseable manifest is assessed |
 | The API was unreachable, the lookup timed out (12 seconds) or nothing is known about the package | No verdict is given on missing data |
@@ -47,7 +47,7 @@ Add the CLI's directory to the environment that starts the agent, then restart i
 
 ## `vulnesis agent: ... using defaults` on stderr
 
-`.vulnetix/agent.yaml` could not be read or parsed, so the hook is running on the default policy, not on what the file says. Fix the YAML. The top-level key must be `agent:`. See [Policy file](/strix/hooks/policy-file/).
+`.vulnesis/agent.yaml` could not be read or parsed, so the hook is running on the default policy, not on what the file says. Fix the YAML. The top-level key must be `agent:`. See [Policy file](/strix/hooks/policy-file/).
 
 ## The change guard says it stopped at its cap
 
@@ -74,15 +74,15 @@ On the shared Community tier, reads work, the daily limit is shared with every o
 
 ## The session summary is stale or missing
 
-`session-context` reads the last scan recorded in `.vulnetix/memory.yaml`; it does not scan. Run `vulnesis scan` to refresh it; a scan run with `--disable-memory` does not update it. With no scan on record, the session starts with `Vulnesis: no scan on record for this repository.` and a prompt that names a CVE gets no answer.
+`session-context` reads the last scan recorded in `.vulnesis/memory.yaml`; it does not scan. Run `vulnesis scan` to refresh it; a scan run with `--disable-memory` does not update it. With no scan on record, the session starts with `Vulnesis: no scan on record for this repository.` and a prompt that names a CVE gets no answer.
 
 ## memory.yaml problems
 
-Skills and the session summary read `.vulnetix/memory.yaml`. When decisions do not persist between sessions, or a skill reports it cannot read the file:
+Skills and the session summary read `.vulnesis/memory.yaml`. When decisions do not persist between sessions, or a skill reports it cannot read the file:
 
 ```bash
-ls -la .vulnetix/memory.yaml     # it exists and you can read and write it
-head -5 .vulnetix/memory.yaml    # what wrote it last
+ls -la .vulnesis/memory.yaml     # it exists and you can read and write it
+head -5 .vulnesis/memory.yaml    # what wrote it last
 ```
 
 | First lines | Meaning |
@@ -93,7 +93,7 @@ head -5 .vulnetix/memory.yaml    # what wrote it last
 
 | Problem | Fix |
 |---|---|
-| A `.vulnetix-memory.yaml` at the repository root from an old plugin release | Nothing reads or migrates it now. Move it to `.vulnetix/memory.yaml` if you want to keep its contents, then run `vulnesis scan`. |
+| A `.vulnetix-memory.yaml` at the repository root from an old plugin release | Nothing reads or migrates it now. Move it to `.vulnesis/memory.yaml` if you want to keep its contents, then run `vulnesis scan`. |
 | The file does not parse | The CLI does not report this: it starts from an empty file and overwrites the broken one on its next write, losing earlier decisions. Back it up and fix the YAML before running another scan. |
 | A decision you recorded is gone after a scan | It was written under a key outside the CLI's schema (see the first table) |
 

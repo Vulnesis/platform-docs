@@ -4,8 +4,8 @@ nav: Policy and exceptions
 description: The allow list file, the LicensePolicy document and its defaults, the LicenseExceptions document, and the policy and exceptions subcommands.
 order: 2
 sources: [cli/cmd/license_policy.go, cli/internal/license/policy.go, cli/internal/license/exceptions.go, cli/internal/license/allowlist.go, cli/internal/license/evaluate.go]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 There are three ways to state what licences are acceptable. They can be combined.
@@ -13,18 +13,18 @@ There are three ways to state what licences are acceptable. They can be combined
 | Mechanism | File | Best for |
 |---|---|---|
 | Allow list | `--allow` or `--allow-file` | A short list of permitted SPDX ids |
-| Policy | `.vulnetix/license-policy.yaml` | Severity by category, so a licence nobody listed is still classified |
-| Exceptions | `.vulnetix/license-exceptions.yaml` | Recorded, attributable, expiring approvals |
+| Policy | `.vulnesis/license-policy.yaml` | Severity by category, so a licence nobody listed is still classified |
+| Exceptions | `.vulnesis/license-exceptions.yaml` | Recorded, attributable, expiring approvals |
 
 ## Allow list
 
 ```bash
 vulnesis license --allow MIT,Apache-2.0,BSD-3-Clause
-vulnesis license --allow-file .vulnetix/license-allow.yaml
+vulnesis license --allow-file .vulnesis/license-allow.yaml
 ```
 
 ```yaml
-# .vulnetix/license-allow.yaml
+# .vulnesis/license-allow.yaml
 licenses:
   - MIT
   - Apache-2.0
@@ -43,7 +43,7 @@ vulnesis license policy validate   # check a policy file
 ```
 
 ```yaml
-# .vulnetix/license-policy.yaml
+# .vulnesis/license-policy.yaml
 apiVersion: vulnetix.com/v1
 kind: LicensePolicy
 
@@ -104,7 +104,7 @@ vulnesis license exceptions check --expiring-within 90d
 ```
 
 ```yaml
-# .vulnetix/license-exceptions.yaml
+# .vulnesis/license-exceptions.yaml
 apiVersion: vulnetix.com/v1
 kind: LicenseExceptions
 

@@ -5,7 +5,7 @@ description: "The Vulnesis/cli/sca/nuget GitHub Action: inputs, outputs and a wo
 order: 85
 sources: [cli/sca/nuget/action.yml, cli/tools/actiongen/spec.go, cli/tools/actiongen/catalog.go]
 checked: [cli@v4.24.2]
-updated: 06 Nov 2026
+updated: 23 Dec 2026
 generated: true
 ---
 
@@ -222,7 +222,7 @@ jobs:
 | `github-token` | Token for GitHub publishing, release assets and pull request comments | `${{ github.token }}` |
 | `attest` | Attest the written files with GitHub artifact attestations (needs id-token: write and attestations: write): true or false | `false` |
 | `release-tag` | Attach every file the command wrote to the GitHub release with this tag (needs contents: write) | - |
-| `vex` | VEX documents to apply before the gates, one path, directory or https URL per line (passed as --vex). VexSource documents under .vulnetix/config apply too | - |
+| `vex` | VEX documents to apply before the gates, one path, directory or https URL per line (passed as --vex). VexSource documents under .vulnesis/config apply too | - |
 | `fail-on` | Exit 1 when any of these hold, one per line or comma-separated: low, medium, high, critical, kev, malware, unpinned, exploit=poc and the rest of --fail-on | - |
 | `exclude` | Paths to skip, one glob per line (passed as --exclude) | - |
 

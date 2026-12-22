@@ -4,8 +4,8 @@ nav: Export
 description: Write the organisation's live configuration, or a draft of local documents, as YAML, Terraform HCL or a bash script, with flags, filters, formats and secrets.
 order: 4
 sources: [cli/cmd/config_engine.go, cli/cmd/config_engine_client.go, cli/cmd/config_engine_test.go, vdb-site/api/internal/handler/config_engine.go, vdb-site/api/internal/config/render.go]
-checked: [cli@d01f1dbe3, vdb-site@b424ae4]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d, vdb-site@b424ae4]
+updated: 23 Dec 2026
 ---
 
 `vulnesis config export` asks the config engine to render configuration as code. Added in CLI v3.155.0.
@@ -34,7 +34,7 @@ Without `-f`, the CLI sends `GET /api/site/v1/config/export?format=&kind=&name=&
 With `-f`, the documents are validated offline and sent with `POST /api/site/v1/config/export?format=`. The engine renders them instead of the stored state. Use it to turn YAML into HCL or a script without applying anything:
 
 ```sh
-vulnesis config export -f .vulnetix/config --format hcl -o vulnetix.tf
+vulnesis config export -f .vulnesis/config --format hcl -o vulnetix.tf
 ```
 
 `valueFrom` references in a draft are sent as references, not resolved, so no secret is read. Invalid documents fail with HTTP 422 and the problems.
@@ -43,7 +43,7 @@ vulnesis config export -f .vulnetix/config --format hcl -o vulnetix.tf
 
 | Format | Output |
 |---|---|
-| `yaml` | `vulnetix.com/v1` documents for `.vulnetix/config/`. |
+| `yaml` | `vulnetix.com/v1` documents for `.vulnesis/config/`. |
 | `hcl` | `vulnetix_*` Terraform resources with `import {}` blocks for objects that exist, so adopting them shows no changes in the first `terraform plan`. |
 | `sh` | A bash script that runs `vulnesis config apply -f -` with the YAML inline in a heredoc. |
 
@@ -64,8 +64,8 @@ Secrets are never exported. Each secret field comes back as a `valueFrom.env` pl
 ## Examples
 
 ```sh
-vulnesis config export > .vulnetix/config/all.yaml
+vulnesis config export > .vulnesis/config/all.yaml
 vulnesis config export --kind QualityGate --format hcl -o quality-gate.tf
 vulnesis config export --manager gitops:acme/platform-config
-vulnesis config export -f .vulnetix/config --format sh
+vulnesis config export -f .vulnesis/config --format sh
 ```

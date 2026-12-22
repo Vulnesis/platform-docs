@@ -4,8 +4,8 @@ nav: Apply
 description: Plan config documents, confirm and apply exactly that plan in one transaction with vulnesis config apply, covering flags, the plan hash, the 409 and exit codes.
 order: 3
 sources: [cli/cmd/config_engine.go, cli/cmd/config_engine_client.go, cli/cmd/config_engine_test.go, vdb-site/api/internal/handler/config_engine.go, vdb-site/api/internal/config/engine.go]
-checked: [cli@d01f1dbe3, vdb-site@b424ae4]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d, vdb-site@b424ae4]
+updated: 23 Dec 2026
 ---
 
 `vulnesis config apply` makes a plan as [`vulnesis config plan`](/platform-iac/cli/plan/) does, prints it, asks for confirmation, and then applies exactly that plan. Added in CLI v3.155.0. From CLI v4.0.0, with no `-f`, it also reads the well-known files; see [Migrating from v3 to v4](/cli/get-started/migrating-to-v4/).
@@ -16,7 +16,7 @@ vulnesis config apply [-f <file|dir|->]... [--manager <manager>] [--prune] [--au
 
 | Flag | Type | Default | Meaning |
 |---|---|---|---|
-| `-f`, `--file` | string, repeatable | `.vulnetix/config` | As for `plan`. |
+| `-f`, `--file` | string, repeatable | `.vulnesis/config` | As for `plan`. |
 | `--manager` | string | `gitops:<owner/repo>` | As for `plan`. See [The manager](/platform-iac/cli/plan/#the-manager). |
 | `--prune` | bool | `false` | Also delete objects this manager owns that the documents no longer declare. |
 | `--auto-approve` | bool | `false` | Apply without asking. |

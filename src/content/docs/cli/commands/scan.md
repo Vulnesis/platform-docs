@@ -120,7 +120,7 @@ vulnesis scan --explain lodash@4.17.20
 vulnesis iac --rule Vulnesis/opa-cigna-tf --explain CIGNA-TF-AWS-RDS-02
 ```
 
-`--explain` runs only what the query needs: a package query sends only that package to the VDB and runs no rules; an advisory id looks up the packages it affects (from the last `.vulnetix/sbom.cdx.json`, else the VDB); a rule id runs that rule alone; a file path runs the rules and skips the dependency lookup. It writes no memory, SBOM, SARIF or VEX, uploads nothing, fails no gate, and exits `1` only when nothing matches. The `NEXT` commands it prints name the owning scanner and repeat your `--path`, `--exclude`, `--rule`, `--rule-registry` and `--vex-file` flags.
+`--explain` runs only what the query needs: a package query sends only that package to the VDB and runs no rules; an advisory id looks up the packages it affects (from the last `.vulnesis/sbom.cdx.json`, else the VDB); a rule id runs that rule alone; a file path runs the rules and skips the dependency lookup. It writes no memory, SBOM, SARIF or VEX, uploads nothing, fails no gate, and exits `1` only when nothing matches. The `NEXT` commands it prints name the owning scanner and repeat your `--path`, `--exclude`, `--rule`, `--rule-registry` and `--vex-file` flags.
 
 ## When to fail
 
@@ -204,7 +204,7 @@ They still work and are hidden from `--help`. On a terminal outside CI the first
 | Flag | Effect |
 |---|---|
 | `-o`, `--output <target>` | Repeatable. `json-cyclonedx`, `json-sarif` or `json-report` print that document to stdout instead of the terminal view (only one per run). A path ending `.cdx.json`, `.cdx`, `.bom.json` or `.sbom.json` gets CycloneDX; `.sarif` or `.sarif.json` gets SARIF; `.report.json` gets the JSON report. Files are written in addition to the terminal view. |
-| `--disable-memory` | Do not read or write `.vulnetix/memory.yaml` |
+| `--disable-memory` | Do not read or write `.vulnesis/memory.yaml` |
 
 ```sh
 vulnesis scan -o dist/sbom.cdx.json -o dist/results.sarif
@@ -222,7 +222,7 @@ Whatever `-o` says, `scan` writes under `<path>/.vulnesis/`:
 | `memory.yaml` | Always, unless `--disable-memory` |
 | `detection-rules.rules` | IDS rules were returned for findings with no fix |
 
-`report` replays them; [Files](/cli/reference/files/) lists everything under `.vulnetix/`. When signed in, results are also published as snapshots and their links printed; community scans print `Snapshots are skipped for unauthenticated scans.`
+`report` replays them; [Files](/cli/reference/files/) lists everything under `.vulnesis/`. When signed in, results are also published as snapshots and their links printed; community scans print `Snapshots are skipped for unauthenticated scans.`
 
 ## Deployment context and BOM identity
 
@@ -247,7 +247,7 @@ Nothing is inferred from branch names.
 |---|---|
 | `--vex-file <file or dir>` | Apply these VEX statements before the gates (repeatable) |
 | `--vex <file, dir or https URL>` | As `--vex-file`; an `https://` URL is downloaded for the run (repeatable, CLI v4.2.0 and later) |
-| `--no-vex` | Ignore `--vex-file`, `--vex`, the `VexSource` documents declared in `.vulnetix/config` and the statements the Resolve Platform holds |
+| `--no-vex` | Ignore `--vex-file`, `--vex`, the `VexSource` documents declared in `.vulnesis/config` and the statements the Resolve Platform holds |
 
 A scan also reads the `path` and `urls` sources of the declared [`VexSource`](/platform-iac/kinds/vex-source/) documents. An authenticated scan also applies the statements the Resolve Platform holds for the repository, including those of `tea`, `s3` and `git` sources (CLI v4.4.0); community mode applies none from the Resolve Platform. See [VEX in a scan](/vex/scans/vex-file/) and [VEX](/vex/).
 

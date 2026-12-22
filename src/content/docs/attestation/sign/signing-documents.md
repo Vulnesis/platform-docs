@@ -3,8 +3,8 @@ title: Signing documents
 description: How cdx --sign and bom enrich --sign sign a CycloneDX document with the runner's OIDC identity through Fulcio and Rekor, and the sidecar files they write.
 order: 1
 sources: [cli/internal/cdxsign/sign.go, cli/cmd/cdx.go, cli/cmd/bom_enrich.go, vdb-cyclonedx/fulcio.go]
-checked: [cli@4c8c3b71c, vdb-cyclonedx@eaf787c]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d, vdb-cyclonedx@eaf787c]
+updated: 23 Dec 2026
 ---
 
 Two commands take `--sign`:
@@ -48,7 +48,7 @@ These are the names `cosign verify-blob` expects and the names the Vulnesis rele
 ## Verifying
 
 ```bash
-vulnesis attest verify .vulnetix/sbom.cdx.json
+vulnesis attest verify .vulnesis/sbom.cdx.json
 ```
 
 Or with cosign:
@@ -57,8 +57,8 @@ Or with cosign:
 cosign verify-blob \
   --certificate-identity "https://github.com/acme/repo/.github/workflows/release.yml@refs/heads/main" \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --bundle .vulnetix/sbom.cdx.json.intoto.jsonl \
-  .vulnetix/sbom.cdx.json
+  --bundle .vulnesis/sbom.cdx.json.intoto.jsonl \
+  .vulnesis/sbom.cdx.json
 ```
 
 ## Enriching a signed document

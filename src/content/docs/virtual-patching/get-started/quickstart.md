@@ -3,8 +3,8 @@ title: Quickstart
 description: From a finding with no fix to a rule running in log-only mode at your edge, and recorded so the next scan knows.
 order: 3
 sources: [cli/cmd/defend.go, cli/internal/defences/defences.go, cli/internal/defences/control.go, cli/internal/scanopts/failon.go]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 This walks one finding through the CLI. It assumes the CLI is installed and signed in ([CLI install](/cli/get-started/install/)) and that you have run `vulnesis scan` in the project, so the CLI knows which package carries the advisory.
@@ -46,7 +46,7 @@ vulnesis defend CVE-2025-12345 --for modsecurity \
     --record "ModSecurity, prod-eu ingress" --until 2027-01-10
 ```
 
-This writes `.vulnetix/controls.json` and `.vulnetix/vex-compensating-controls.json` and sends the VEX statement to Vulnetix. The finding stays `affected` and counted. The next `vulnesis scan` lists it under **PROTECTED** (a block rule) or **MONITORED** (a detection, or a block rule still in `log` mode) until the date passes. Without `--until` the control lasts 90 days.
+This writes `.vulnesis/controls.json` and `.vulnesis/vex-compensating-controls.json` and sends the VEX statement to Vulnetix. The finding stays `affected` and counted. The next `vulnesis scan` lists it under **PROTECTED** (a block rule) or **MONITORED** (a detection, or a block rule still in `log` mode) until the date passes. Without `--until` the control lasts 90 days.
 
 ## 5. Gate the pipeline
 

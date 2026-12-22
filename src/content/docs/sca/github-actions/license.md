@@ -4,11 +4,11 @@ nav: "license"
 description: "The Vulnesis/cli/license GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 3
 sources: [cli/license/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/license.md]
-checked: [cli@v4.24.2]
-updated: 03 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
-Installs the CLI and runs [`vulnesis license`](/sca/license/license/) on `path`, evaluating dependency licences against the [licence policy](/sca/license/policy/). It writes `.vulnetix/license.sarif`.
+Installs the CLI and runs [`vulnesis license`](/sca/license/license/) on `path`, evaluating dependency licences against the [licence policy](/sca/license/policy/). It writes `.vulnesis/license.sarif`.
 
 ```yaml
 steps:
@@ -96,7 +96,7 @@ jobs:
 
 - `license` does not publish to GitHub itself. With `github-code-scanning: true` the action runs `vulnesis gha publish code-scanning` after the command, with the SARIF files the command recorded in its artifact manifest. A failed publish is a warning, never a failure.
 - `license.sarif` is written even when every licence passes, so the next upload closes alerts that were fixed. The category is `vulnetix/license/`. A result sits on the manifest line that declares the package.
-- The policy and exceptions are read from `.vulnetix/license-policy.yaml` and `.vulnetix/license-exceptions.yaml`. See [Platform IaC files](/platform-iac/cli/validate/#which-files-are-platform-iac-documents).
+- The policy and exceptions are read from `.vulnesis/license-policy.yaml` and `.vulnesis/license-exceptions.yaml`. See [Platform IaC files](/platform-iac/cli/validate/#which-files-are-platform-iac-documents).
 - `files` lists the paths of everything the command wrote, one per line. `sarif` and `sbom` narrow that to the SARIF files and the CycloneDX SBOM.
 
 ## Upload and attest in your own steps

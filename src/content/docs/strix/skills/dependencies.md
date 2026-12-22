@@ -3,8 +3,8 @@ title: Dependency skills
 description: dependency-choice, typosquat-check, dep-resolve, eol-check and license-check, the skills for choosing, vetting, unblocking and auditing packages.
 order: 2
 sources: [pix-ai-coding-assistant/skills/dependency-choice/SKILL.md, pix-ai-coding-assistant/skills/typosquat-check/SKILL.md, pix-ai-coding-assistant/skills/dep-resolve/SKILL.md, pix-ai-coding-assistant/skills/eol-check/SKILL.md, pix-ai-coding-assistant/skills/license-check/SKILL.md]
-checked: [pix-ai-coding-assistant@7aebf02, cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [pix-ai-coding-assistant@7aebf02, cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 These skills cover the decisions before and around a dependency. The [dependency guard](/strix/hooks/dependency-guard/) is the automatic check at install time; these are the deliberate conversations.
@@ -17,7 +17,7 @@ Which package to add for a capability, and what each option costs.
 |---|---|
 | Arguments | `<capability or package name> [--ecosystem npm\|pypi\|...]` |
 | Runs | `vulnesis vdb packages search`, `vulnesis vdb packages get` (health, end of life, OpenSSF Scorecard), `vulnesis vdb package-vulns` (advisory history), or the MCP equivalents |
-| Writes | A decision entry in `.vulnetix/memory.yaml` |
+| Writes | A decision entry in `.vulnesis/memory.yaml` |
 | Calls | `typosquat-check` before recommending an unfamiliar name |
 
 It asks first whether the platform already does the job (`SubtleCrypto` before a crypto package, `fetch` before an HTTP client, `structuredClone` before a deep-clone package). For each candidate it weighs last release, how the project responded to past advisories, Scorecard, transitive dependency count, licence against this repository's policy, and end of life. The output is a comparison and a recommendation with its reason; you make the call.
@@ -33,7 +33,7 @@ Whether a name impersonates a popular package or is known-malicious.
 | Arguments | `<package-name>` for one package, or `--installed` for every direct dependency in the lockfile of `derived.primary_package_manager` |
 | Runs | `vulnesis scan --block-malware -o json`, `vulnesis vdb ai-malware list -o json`, `vulnesis vdb packages search` (name-similarity scores) |
 | Output | `ALLOW`, `WARN` or `BLOCK` per package, with the reason (similarity, age, maintainer signals) |
-| Writes | An `event: typosquat-check` entry in `.vulnetix/memory.yaml` |
+| Writes | An `event: typosquat-check` entry in `.vulnesis/memory.yaml` |
 
 `BLOCK` is rare and urgent. Before removing a flagged package it suggests `git log -p -- <manifest>` to see what depends on it. Similarity is heuristic, so a legitimate package near a popular name (`typescript-eslint` and `typescript`) can score high.
 
@@ -50,7 +50,7 @@ A `fix` bump failed on peer or transitive constraints: find a compatible set.
 
 It proposes, in order of preference:
 
-1. A single bump to the version Safe Harbour picks under `safeHarbourStrategy` in `.vulnetix/agent.yaml` that satisfies the constraints.
+1. A single bump to the version Safe Harbour picks under `safeHarbourStrategy` in `.vulnesis/agent.yaml` that satisfies the constraints.
 2. A package-manager override: npm `overrides`, pnpm `pnpm.overrides`, yarn `resolutions`, Go `replace`, Cargo `[patch]`.
 3. Inlining the patched upstream code as first-party code (`fix` type A0). Copy the upstream LICENSE with it.
 4. A workaround only: hand off to [`detection-rules`](/strix/skills/defence/#detection-rules).
@@ -78,8 +78,8 @@ Licence conflicts against a policy.
 |---|---|
 | Arguments | `[--policy permissive\|copyleft-aware\|strict]` |
 | Runs | `vulnesis license -o json-spdx` |
-| Writes | `.vulnetix/licenses.<timestamp>.spdx.json`, and counts to `.vulnetix/licenses/<timestamp>.summary.yaml` |
-| Reads | `.vulnetix/license-policy.yaml`, an allowlist that overrides the built-in policies, when present |
+| Writes | `.vulnesis/licenses.<timestamp>.spdx.json`, and counts to `.vulnesis/licenses/<timestamp>.summary.yaml` |
+| Reads | `.vulnesis/license-policy.yaml`, an allowlist that overrides the built-in policies, when present |
 
 | Policy | Flags |
 |---|---|

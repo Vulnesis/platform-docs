@@ -17,8 +17,8 @@ sources:
   - cli/pkg/aifirewall/snippet.go
   - cli/pkg/auth/credentials.go
   - vdb-api/internal/handler/v2_cli_ai_firewall.go
-checked: [cli@4c8c3b7, vdb-api@4145f0a]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d, vdb-api@4145f0a]
+updated: 23 Dec 2026
 ---
 
 `vulnesis ai-firewall` wires the AI clients on a machine to the gateway at `https://guardrails.vulnes.is`, checks that they are wired, and edits the policy the gateway enforces for your organisation. It is separate from `vulnesis package-firewall`, which proxies package registries.
@@ -34,15 +34,15 @@ vulnesis ai-firewall
 ├── kiro        login         store a Kiro sign-in in the secrets vault
 ├── settings                  org-wide switches (inference logging)
 ├── baseline                  the server's recommended guardrails
-├── apply                     reconcile the policy from .vulnetix/ai-firewall.yaml
-├── export                    write the live policy to .vulnetix/ai-firewall.yaml
+├── apply                     reconcile the policy from .vulnesis/ai-firewall.yaml
+├── export                    write the live policy to .vulnesis/ai-firewall.yaml
 ├── inventory                 tools, MCP servers and skills seen on the wire
 └── snippet                   print code wired to the gateway
 ```
 
 ## Credentials
 
-Every subcommand except `uninstall` needs a Vulnesis credential, found in this order: `VULNESIS_API_TOKEN`; `VULNESIS_API_KEY` with `VULNESIS_ORG_ID`; `VVD_ORG` with `VVD_SECRET`; `.vulnetix/credentials.json` in the project; `~/.vulnetix/credentials.json`; the Package Firewall netrc entry. See [CLI authentication](/cli/authentication/overview/).
+Every subcommand except `uninstall` needs a Vulnesis credential, found in this order: `VULNESIS_API_TOKEN`; `VULNESIS_API_KEY` with `VULNESIS_ORG_ID`; `VVD_ORG` with `VVD_SECRET`; `.vulnesis/credentials.json` in the project; `~/.vulnesis/credentials.json`; the Package Firewall netrc entry. See [CLI authentication](/cli/authentication/overview/).
 
 `install`, `status`, `snippet`, `apply` and `export` also need the org's Vulnesis API key itself, because they write it into client config or compare it with `metadata.org`. They accept only an API key credential (`VULNESIS_API_KEY` with `VULNESIS_ORG_ID`, or a stored API key login) or a SigV4 credential, from which a derived API key is fetched. A `VULNESIS_API_TOKEN` credential fails with `unsupported authentication method`.
 
@@ -235,14 +235,14 @@ When the server cannot serve the set, `baseline` prints `No baseline available` 
 ## apply
 
 ```bash
-vulnesis ai-firewall apply [-f .vulnetix/ai-firewall.yaml] [flags]
+vulnesis ai-firewall apply [-f .vulnesis/ai-firewall.yaml] [flags]
 ```
 
 Makes the live policy match a policy file. See [Policy as code](/ai-firewall/cli/policy-file-workflow/) and [Policy file reference](/ai-firewall/reference/policy-file/).
 
 | Flag | Default | Meaning |
 |---|---|---|
-| `-f`, `--file` | `.vulnetix/ai-firewall.yaml` | Policy file |
+| `-f`, `--file` | `.vulnesis/ai-firewall.yaml` | Policy file |
 | `--dry-run` | `false` | Print the plan and change nothing |
 | `--prune` | `false` | Delete guardrails and model entries the file does not mention. Never providers. |
 | `--no-baseline` | `false` | Do not compose in the recommended guardrails |
@@ -254,14 +254,14 @@ Makes the live policy match a policy file. See [Policy as code](/ai-firewall/cli
 ## export
 
 ```bash
-vulnesis ai-firewall export [-f .vulnetix/ai-firewall.yaml] [--stdout] [--force]
+vulnesis ai-firewall export [-f .vulnesis/ai-firewall.yaml] [--stdout] [--force]
 ```
 
 Writes the live policy as a policy file with `metadata.org` set and `spec.baseline.enabled: false`. Keys are never written.
 
 | Flag | Default | Meaning |
 |---|---|---|
-| `-f`, `--file` | `.vulnetix/ai-firewall.yaml` | Where to write. Parent directories are created. |
+| `-f`, `--file` | `.vulnesis/ai-firewall.yaml` | Where to write. Parent directories are created. |
 | `--stdout` | `false` | Print instead of writing a file |
 | `--force` | `false` | Overwrite an existing file |
 

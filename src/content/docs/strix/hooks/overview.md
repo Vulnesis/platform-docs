@@ -4,8 +4,8 @@ nav: Overview
 description: The three Strix hooks, the events they answer, the two response shapes they emit, and why they stay silent when they have no verdict.
 order: 1
 sources: [cli/cmd/agent.go, cli/internal/agent/hook.go, cli/internal/agent/run.go, cli/internal/agent/install.go, pix-ai-coding-assistant/vulnetix/hooks/hooks.json]
-checked: [cli@4c8c3b7, pix-ai-coding-assistant@7aebf02]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d, pix-ai-coding-assistant@7aebf02]
+updated: 23 Dec 2026
 ---
 
 All three hooks are one command, `vulnesis agent hook`. The host sends its hook payload on stdin; the command writes the host's response on stdout, or nothing. One binary serves Claude Code and Codex alike and runs on Windows.
@@ -50,7 +50,7 @@ vulnesis agent hook [--event <name>] [--root <dir>]
 | Flag | Default | Meaning |
 |---|---|---|
 | `--event` | the payload's `hook_event_name` | `PreToolUse`, `PostToolUse`, `UserPromptSubmit`, `SessionStart` or `Stop`, for a payload that carries none. Only the first, third and fourth produce output. |
-| `--root` | the payload's `cwd`, then the working directory | Repository root: where `.vulnetix/agent.yaml` and `.vulnetix/memory.yaml` are read |
+| `--root` | the payload's `cwd`, then the working directory | Repository root: where `.vulnesis/agent.yaml` and `.vulnesis/memory.yaml` are read |
 
 Payload fields read: `hook_event_name`, `cwd`, `tool_name`, `tool_input` (`command`; `file_path` or `path`; `old_string`, `new_string`, `content`), and the prompt as `prompt` or `user_input`. A shell tool is any tool named `bash`, `shell`, `run_terminal_cmd`, `terminal`, `execute_command` or `run_command`, or containing `shell`, `bash` or `terminal`. A write tool is `edit`, `write`, `multiedit`, `str_replace_editor`, `create_file`, `apply_patch` or `update_file`, or contains `edit`, `write` or `patch`.
 
@@ -58,4 +58,4 @@ While answering a hook the CLI prints no banner, sends no analytics and does not
 
 ## Policy
 
-What blocks, what warns and what stays silent is set per repository in [`.vulnetix/agent.yaml`](/strix/hooks/policy-file/). Without the file the defaults apply.
+What blocks, what warns and what stays silent is set per repository in [`.vulnesis/agent.yaml`](/strix/hooks/policy-file/). Without the file the defaults apply.

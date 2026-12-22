@@ -1,8 +1,8 @@
 ---
 title: Global flags
-description: The flags every vulnetix command accepts, and the environment conditions that change the same behaviour.
+description: The flags every vulnesis command accepts, and the environment conditions that change the same behaviour.
 order: 1
-sources: [cli/cmd/root.go, cli/cmd/banner.go, cli/internal/analytics/ga4.go, cli/internal/display/context.go, cli/cmd/help.go]
+sources: [cli/cmd/root.go, cli/pkg/vdb/baseurl.go, cli/cmd/banner.go, cli/internal/analytics/ga4.go, cli/internal/display/context.go, cli/cmd/help.go]
 checked: [cli@c77a7656d]
 updated: 23 Dec 2026
 ---
@@ -18,7 +18,8 @@ Persistent flags, accepted by every command and subcommand. The FLAGS section of
 | `--no-banner` | off | No startup banner |
 | `--no-analytics` | off | No anonymous usage analytics for this run (sets `VULNESIS_NO_ANALYTICS=1`) |
 | `--artifact-manifest <file>` | | Record every file the command writes in this JSON Lines [artifact manifest](/cli/reference/artifact-manifest/). Also `VULNESIS_ARTIFACT_MANIFEST`. |
-| `--disable-memory` | off | Do not read or write `.vulnetix/memory.yaml`. VDB commands skip their memory side effects. |
+| `--api-url <url>` | | VDB API base URL for every request. It overrides `VULNESIS_API_URL`, which overrides `api_url` in `~/.vulnesis/config.json` (written by `auth login --api-url`); with none set, the public API is used. A trailing `/v1` or `/v2` is ignored. A value that is not an absolute `http(s)` URL exits with code 2. |
+| `--disable-memory` | off | Do not read or write `.vulnesis/memory.yaml`. VDB commands skip their memory side effects. |
 | `--version` | | Print the bare version and exit |
 | `-h`, `--help` | | Help for the command |
 

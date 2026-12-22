@@ -1,11 +1,11 @@
 ---
 title: Reachability output and memory
 nav: Output and memory
-description: The pretty and JSON reachability blocks from vdb vuln, the x_reachability fields, and the evidence recorded in .vulnetix/memory.yaml.
+description: The pretty and JSON reachability blocks from vdb vuln, the x_reachability fields, and the evidence recorded in .vulnesis/memory.yaml.
 order: 3
 sources: [cli/cmd/vdb_reachability.go, cli/cmd/vdb.go, cli/internal/memory/memory.go, cli/internal/reachability/types.go]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 ## Pretty output
@@ -52,7 +52,7 @@ With `--output json` the block is attached as `x_reachability`. When the respons
 
 Match fields: `file`, `start_line`, `end_line`, `query`, `language`, `captures` (capture name to matched source text). `query`, `language` and `captures` are omitted when empty. The block is omitted when nothing ran and nothing was skipped.
 
-## `.vulnetix/memory.yaml`
+## `.vulnesis/memory.yaml`
 
 Each run replaces the finding's `threat_model.reachability_evidence`. Earlier evidence is not merged.
 

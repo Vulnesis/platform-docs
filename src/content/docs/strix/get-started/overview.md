@@ -3,8 +3,8 @@ title: Strix
 description: Strix is Vulnesis for coding agents, with hooks and skills in your own agent, five subagents, and voice calls with Strix, the Vulnesis assistant.
 order: 1
 sources: [pix-ai-coding-assistant/README.md, pix-ai-coding-assistant/.claude-plugin/marketplace.json, pix-ai-coding-assistant/vulnetix/hooks/hooks.json, cli/cmd/agent.go, cli/cmd/skills.go, vdb-site/api/internal/handler/belai_items_validate_launch.go, website/sandbox-worker/src/egress.ts, website/src/worker/call/routes.ts]
-checked: [pix-ai-coding-assistant@7aebf02, cli@4c8c3b7, vdb-site@1a06d67, website@ad775f3]
-updated: 04 Nov 2026
+checked: [pix-ai-coding-assistant@7aebf02, cli@c77a7656d, vdb-site@1a06d67, website@ad775f3]
+updated: 23 Dec 2026
 ---
 
 <img src="/img/strix.svg" width="96" alt="Strix, the Vulnesis assistant owl" class="mascot">
@@ -38,7 +38,7 @@ No credential is needed. The CLI falls back to the shared Community tier: reads 
 
 - The hooks and skills call the [Vulnesis CLI](/cli/) on your machine. The CLI is the only surface that reads your working tree, edits a manifest or runs without a credential. Dependency names and versions are sent to Vulnesis; source code is not.
 - A skill uses the MCP tools (`vulnetix_*`) when the agent has them, and the CLI otherwise. This rule is written once in [`skills/_lib/contract.md`](https://github.com/Vulnesis/strix-ai-coding-assistant/blob/main/skills/_lib/contract.md).
-- State a skill or hook writes lives in `.vulnetix/` in the repository. See [Repository files](/strix/reference/repository-files/).
+- State a skill or hook writes lives in `.vulnesis/` in the repository. See [Repository files](/strix/reference/repository-files/).
 - A Keleustes Sandbox runs [Belai](/software-factory/belai/install-and-sign-in/), the agent harness the Software Factory dispatches to. Its machine settings and installed items come from a [launch configuration](/keleustes/sandboxes/launch-configurations/); its outbound traffic goes through the [egress policy](/keleustes/sandboxes/egress/).
 - A Strix call drives the same factory by voice. The factory's own docs cover [what you can ask on a call](/software-factory/strix/calling-strix/) and [every voice tool](/software-factory/strix/voice-tools/).
 
@@ -60,4 +60,4 @@ No credential is needed. The CLI falls back to the shared Community tier: reads 
 
 ## Platform IaC
 
-Sandbox launch settings and egress are kinds: [`SandboxLaunchProfile`](/platform-iac/kinds/sandbox-launch-profile/) and [`SandboxEgressPolicy`](/platform-iac/kinds/sandbox-egress-policy/). The sandbox itself is bought in the Resolve Platform. `.vulnetix/agent.yaml`, the repository's hook policy read by `vulnesis agent hook` on every call ([Policy file](/strix/hooks/policy-file/)), is not an `apiVersion: vulnetix.com/v1` document, so `vulnesis config validate` does not check it. Launch configurations are versioned JSON documents in your library, saved through the API.
+Sandbox launch settings and egress are kinds: [`SandboxLaunchProfile`](/platform-iac/kinds/sandbox-launch-profile/) and [`SandboxEgressPolicy`](/platform-iac/kinds/sandbox-egress-policy/). The sandbox itself is bought in the Resolve Platform. `.vulnesis/agent.yaml`, the repository's hook policy read by `vulnesis agent hook` on every call ([Policy file](/strix/hooks/policy-file/)), is not an `apiVersion: vulnetix.com/v1` document, so `vulnesis config validate` does not check it. Launch configurations are versioned JSON documents in your library, saved through the API.

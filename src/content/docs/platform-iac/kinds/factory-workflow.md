@@ -526,7 +526,7 @@ Paths use dots for nesting and `[]` for the items of a list. **Required** means 
 
 A workflow node, `config-apply`, lets a config repository manage the tenant. Trigger it on a `push` webhook to the repository's default branch.
 
-- It reads every `.yaml` and `.yml` file under the node's `path` (default `.vulnetix/config`) at the pushed commit, through the forge's git API (at most 4 MiB).
+- It reads every `.yaml` and `.yml` file under the node's `path` (default `.vulnesis/config`) at the pushed commit, through the forge's git API (at most 4 MiB).
 - It plans them as manager `gitops:<owner/repo>`, with prune on unless the node sets `prune: false`. The plan is the step's artifact.
 - Blocking conditions fail the step with `config_plan_blocked`. No changes: the step succeeds and applies nothing.
 - Otherwise, unless `approval: none`, the step asks for a person through the gate node's human approval, carrying the plan hash. Approved, it applies with that hash. A plan that moved since fails with `config_plan_changed` and applies nothing. Rejected or expired, the step fails.

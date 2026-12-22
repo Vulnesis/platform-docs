@@ -1,10 +1,10 @@
 ---
 title: Suppressions
-description: Hide findings in the editor with the repository's `.vulnetix/memory.yaml` or editor-only `vulnetix.suppressions` rules, how they match, and what is hidden.
+description: Hide findings in the editor with the repository's `.vulnesis/memory.yaml` or editor-only `vulnetix.suppressions` rules, how they match, and what is hidden.
 order: 4
 sources: [cli/internal/lsp/suppression.go, cli/internal/suppress/suppress.go, cli/internal/memory/memory.go, cli/internal/lsp/settings.go, cli/internal/scaview/scaview.go, vulnetix-vscode/package.json]
-checked: [cli@4c8c3b7, vulnetix-vscode@9ad08fa]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d, vulnetix-vscode@9ad08fa]
+updated: 23 Dec 2026
 status: available
 ---
 
@@ -12,7 +12,7 @@ Every finding the server publishes, from every family, passes through one suppre
 
 | Source of rules | Scope | Setting |
 |---|---|---|
-| `suppressions:` in `.vulnetix/memory.yaml` | Everyone who clones the repository | `vulnetix.memory.path` to use another directory or file |
+| `suppressions:` in `.vulnesis/memory.yaml` | Everyone who clones the repository | `vulnetix.memory.path` to use another directory or file |
 | `vulnetix.suppressions` | You, in user or workspace settings | n/a |
 
 Both lists are merged. The first rule that matches wins, and only decides which reason is shown. Changes to either take effect without a restart: `memory.yaml` is watched, and settings changes are pushed to the server.
@@ -44,7 +44,7 @@ Every key that is present must match. An entry with none of `ruleId`, `findingId
 
 ## Repository rules in memory.yaml
 
-`.vulnetix/memory.yaml` is the CLI's per-repository state file. You can add entries by hand; its `suppressions:` entries use snake_case keys:
+`.vulnesis/memory.yaml` is the CLI's per-repository state file. You can add entries by hand; its `suppressions:` entries use snake_case keys:
 
 ```yaml
 suppressions:

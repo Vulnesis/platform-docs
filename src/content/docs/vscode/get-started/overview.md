@@ -4,8 +4,8 @@ nav: Overview
 description: The Vulnesis extension for VS Code and its forks runs the `vulnesis lsp` server to show dependency, code, secret, IaC and container findings in the editor.
 order: 1
 sources: [vulnetix-vscode/package.json, vulnetix-vscode/src/extension.ts, vulnetix-vscode/src/lsp/client.ts, vulnetix-vscode/CHANGELOG.md, cli/cmd/lsp.go, cli/internal/lsp/server.go, belai/internal/profiles/builtin/vulnetix-review.json, pix-ai-coding-assistant/vulnetix/agents/pr-security-reviewer.md]
-checked: [vulnetix-vscode@9ad08fa, cli@4c8c3b7]
-updated: 04 Nov 2026
+checked: [vulnetix-vscode@9ad08fa, cli@c77a7656d]
+updated: 23 Dec 2026
 status: available
 ---
 
@@ -23,7 +23,7 @@ The extension is early. The published builds are 0.2.0 (stable) and 0.3.0 (pre-r
 | Code (SAST) | Rule findings as you type, local only | [Code, secrets and infrastructure](/vscode/findings/code-secrets-iac/) |
 | Secrets | Rule findings on save | [Code, secrets and infrastructure](/vscode/findings/code-secrets-iac/) |
 | Infrastructure and containers | Terraform, Kubernetes, Dockerfile and similar rules as you type | [Code, secrets and infrastructure](/vscode/findings/code-secrets-iac/) |
-| Suppressions | `nosec` comments, `.vulnetix/memory.yaml`, and editor-only rules in `vulnetix.suppressions` | [Suppressions](/vscode/findings/suppressions/) |
+| Suppressions | `nosec` comments, `.vulnesis/memory.yaml`, and editor-only rules in `vulnetix.suppressions` | [Suppressions](/vscode/findings/suppressions/) |
 | CLI management | Resolve, download and checksum-verify the CLI; mirrors and pinned binaries | [The CLI binary](/vscode/configuration/cli-binary/) |
 | Status bar | Error and warning counts, CLI version, a click opens the log | [First run](/vscode/get-started/first-run/) |
 
@@ -65,4 +65,4 @@ Belai's `/vulnetix review` and the Strix `pr-security-reviewer` agent review cod
 
 ## Platform IaC
 
-The extension has no config-as-code of its own: it is configured through VS Code settings, and resource-scoped settings can be committed in `.vscode/settings.json`. The organisation documents the CLI validates with `vulnesis config validate` are described in [Platform IaC](/platform-iac/), with a page for every kind in the [kind catalogue](/platform-iac/kinds/catalogue/). Validating `.vulnetix/config/*.yaml` as you type through `vulnesis lsp` is planned.
+The extension has no config-as-code of its own: it is configured through VS Code settings, and resource-scoped settings can be committed in `.vscode/settings.json`. The organisation documents the CLI validates with `vulnesis config validate` are described in [Platform IaC](/platform-iac/), with a page for every kind in the [kind catalogue](/platform-iac/kinds/catalogue/). Validating `.vulnesis/config/*.yaml` as you type through `vulnesis lsp` is planned.

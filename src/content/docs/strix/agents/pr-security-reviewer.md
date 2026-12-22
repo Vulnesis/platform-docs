@@ -3,8 +3,8 @@ title: pr-security-reviewer
 description: Reviews a pull request before merge, runs only the scanners for changed files, checks new direct dependencies, and writes an APPROVE or REQUEST_CHANGES review.
 order: 2
 sources: [pix-ai-coding-assistant/vulnetix/agents/pr-security-reviewer.md, pix-ai-coding-assistant/website/guides/agents/pr-security-reviewer.md, cli/cmd/scan.go]
-checked: [pix-ai-coding-assistant@7aebf02, cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [pix-ai-coding-assistant@7aebf02, cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 ```
@@ -19,12 +19,12 @@ It is a Claude Code subagent from the plugin, `sonnet` at medium effort, at most
 |---|---|
 | A pull request number (`--pr <num>`) | With `gh`, changed files come from `gh pr diff <num> --name-only`, and the review can be posted there |
 | `BASE` | Without a PR number, changed files come from `git diff --name-only "${BASE:-origin/main}"...HEAD` |
-| `.vulnetix/capabilities.yaml` | `binaries.gh` decides which of the two ways is used |
+| `.vulnesis/capabilities.yaml` | `binaries.gh` decides which of the two ways is used |
 
 ## What it does
 
 1. **Scope.** Sorts the changed files into source, manifests, Dockerfiles and Containerfiles, Terraform and OpenTofu, and files that often hold secrets (Helm values, YAML, env files).
-2. **Scan**, in parallel, only what changed, into `.vulnetix/review/`:
+2. **Scan**, in parallel, only what changed, into `.vulnesis/review/`:
 
    | Scanner | Runs when | Output |
    |---|---|---|
@@ -37,8 +37,8 @@ It is a Claude Code subagent from the plugin, `sonnet` at medium effort, at most
 
 3. **Check new dependencies.** Runs [`dependency-choice`](/strix/skills/dependencies/#dependency-choice) for each direct dependency the diff adds. Existing ones are not rechecked.
 4. **Write the review.** One Markdown review, a section per scanner that ran, and a findings table of at most 50 rows sorted by severity and location.
-5. **Post, if you agree.** With a PR number and a working `gh` it asks, then runs `gh pr review "$PR" --comment --body-file .vulnetix/review/<timestamp>.summary.md`. It never posts without asking.
-6. **Record.** One `event: pr-security-review` entry with the counts in `.vulnetix/memory.yaml`. Decisions already recorded for individual vulnerabilities are not changed.
+5. **Post, if you agree.** With a PR number and a working `gh` it asks, then runs `gh pr review "$PR" --comment --body-file .vulnesis/review/<timestamp>.summary.md`. It never posts without asking.
+6. **Record.** One `event: pr-security-review` entry with the counts in `.vulnesis/memory.yaml`. Decisions already recorded for individual vulnerabilities are not changed.
 
 ## Verdict
 

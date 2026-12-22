@@ -5,7 +5,7 @@ description: "The Vulnesis/cli/github-advisories GitHub Action: inputs, outputs 
 order: 55
 sources: [cli/github-advisories/action.yml, cli/tools/actiongen/spec.go, cli/tools/actiongen/catalog.go]
 checked: [cli@v4.24.2]
-updated: 06 Nov 2026
+updated: 23 Dec 2026
 generated: true
 ---
 
@@ -158,7 +158,7 @@ jobs:
 | `github-token` | Token for GitHub publishing, release assets and pull request comments | `${{ github.token }}` |
 | `attest` | Attest the written files with GitHub artifact attestations (needs id-token: write and attestations: write): true or false | `false` |
 | `release-tag` | Attach every file the command wrote to the GitHub release with this tag (needs contents: write) | - |
-| `sarif` | SARIF files to read, one per line (default: .vulnetix/sast.sarif) | - |
+| `sarif` | SARIF files to read, one per line (default: .vulnesis/sast.sarif) | - |
 | `min-severity` | Lowest severity that gets an advisory | - |
 | `max` | Most advisories to draft or update in one run | - |
 | `dry-run` | Print what would be drafted and call nothing: true or false | `false` |

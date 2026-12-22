@@ -51,9 +51,9 @@ These do not stop resolution; the source is skipped and the next one is tried.
 
 **Works locally, community in CI.** The secret name is misspelt, or the platform did not export it. Azure Pipelines does not pass secret variables to a step unless mapped in `env:`. Assert the source: [Precedence](/cli/authentication/precedence/#asserting-the-source-in-a-pipeline).
 
-**Identity changes inside one repository.** It has a `./.vulnetix/credentials.json`. If it is tracked (`git log --oneline -- .vulnetix/credentials.json`), treat that key as leaked: [Rotation](/cli/authentication/rotation/#when-a-credential-leaks).
+**Identity changes inside one repository.** It has a `./.vulnesis/credentials.json`. If it is tracked (`git log --oneline -- .vulnesis/credentials.json`), treat that key as leaked: [Rotation](/cli/authentication/rotation/#when-a-credential-leaks).
 
-**Uploads stopped after restoring a backup.** The restore widened `~/.netrc`, so it is refused. `chmod 600 ~/.netrc; chmod 700 ~/.vulnetix; chmod 600 ~/.vulnetix/credentials.json`.
+**Uploads stopped after restoring a backup.** The restore widened `~/.netrc`, so it is refused. `chmod 600 ~/.netrc; chmod 700 ~/.vulnesis; chmod 600 ~/.vulnesis/credentials.json`.
 
 **`auth status` says Signed in, `auth verify` fails.** `status` does not test the credential (a failed plan lookup shows `Unknown plan`). The key was revoked or rotated: log in again.
 
@@ -65,7 +65,7 @@ These do not stop resolution; the source is skipped and the next one is tried.
 vulnesis auth status                                    # which source, and is any unusable
 vulnesis auth verify                                    # does it work
 env | grep -E 'VULNESIS_|VVD_'                          # environment shadowing a file
-ls -la .vulnetix/credentials.json 2>/dev/null           # a project credential you did not create
-stat -c '%a %n' ~/.vulnetix ~/.vulnetix/credentials.json ~/.netrc 2>/dev/null
+ls -la .vulnesis/credentials.json 2>/dev/null           # a project credential you did not create
+stat -c '%a %n' ~/.vulnesis ~/.vulnesis/credentials.json ~/.netrc 2>/dev/null
 grep -A2 'machine packages.vulnes.is' ~/.netrc 2>/dev/null
 ```

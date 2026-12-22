@@ -3,8 +3,8 @@ title: Platform IaC
 description: What Platform IaC is, which Vulnesis configuration you can keep as code, and how documents are applied from the CLI, Terraform and a repository.
 order: 1
 sources: [config-schemas/README.md, config-schemas/schemas.go, cli/cmd/config_documents.go, cli/cmd/config.go, vdb-site/docs/platform-iac-engine.md, terraform-provider-resolve/README.md]
-checked: [config-schemas@v1.8.0, cli@v3.166.0, vdb-site@3c0433c]
-updated: 04 Nov 2026
+checked: [config-schemas@v1.8.0, cli@c77a7656d, vdb-site@3c0433c]
+updated: 23 Dec 2026
 ---
 
 Platform IaC is for teams that want their Vulnesis settings, such as quality gates, firewall policy, members and connections, reviewed in pull requests and reproducible across organisations instead of clicked into the Resolve Platform. Use it to manage how Vulnesis is configured. To scan your own Terraform or Kubernetes code for misconfigurations, use [IaC scanning](/iac-scanning/).
@@ -40,7 +40,7 @@ spec:
 
 | Way | Use it when | Credential |
 |---|---|---|
-| `vulnesis config apply` | You keep documents in `.vulnetix/config` or pipe them in; a person or CI applies them. | The ApiKey of a `developer` or `owner` service account, or an owner login |
+| `vulnesis config apply` | You keep documents in `.vulnesis/config` or pipe them in; a person or CI applies them. | The ApiKey of a `developer` or `owner` service account, or an owner login |
 | The `config-apply` workflow node and the GitHub Actions | A config repository should manage the tenant on every push to its default branch, with an approval. | The same token |
 | Terraform or OpenTofu | The rest of your infrastructure is already Terraform. | The same token |
 

@@ -4,8 +4,8 @@ nav: Containers
 description: Build an image with the Vulnesis CLI, run it against a mounted project with Docker or rootless Podman, and run scans as Kubernetes Jobs and CronJobs.
 order: 9
 sources: [cli/install.sh, cli/Dockerfile, cli/internal/config/config.go, cli/cmd/memory_limit.go]
-checked: [cli@24498404a]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 Vulnesis does not publish a CLI container image. The repository's `Dockerfile` builds from source, which needs access to a private module, so build an image from the release binary instead.
@@ -39,7 +39,7 @@ docker run --rm \
   scan --fail-on high -o /workspace/dist/sbom.cdx.json
 ```
 
-`-e NAME` with no value passes the variable through from your shell, so the key does not appear in the command. Results land in `./.vulnetix/` and `./dist/` on the host. The files are owned by UID 10001; add `--user "$(id -u):$(id -g)"` to own them yourself.
+`-e NAME` with no value passes the variable through from your shell, so the key does not appear in the command. Results land in `./.vulnesis/` and `./dist/` on the host. The files are owned by UID 10001; add `--user "$(id -u):$(id -g)"` to own them yourself.
 
 Inside a container the CLI reports its platform as `docker` (from `/.dockerenv`), turns off update checks, and attributes results from the mounted git checkout.
 

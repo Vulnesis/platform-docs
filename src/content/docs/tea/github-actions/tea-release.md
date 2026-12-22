@@ -4,8 +4,8 @@ nav: "tea-release"
 description: "The Vulnesis/cli/tea-release GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 1
 sources: [cli/tea-release/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/tea-release.md]
-checked: [cli@v4.24.2]
-updated: 03 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 Installs the CLI and runs [`vulnesis tea release`](/tea/cli/release/), which publishes a product release and its files to the Transparency Exchange API. It needs a Pro plan.
@@ -96,7 +96,7 @@ jobs:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
           tea-files: |
-            .vulnetix/sbom.cdx.json
+            .vulnesis/sbom.cdx.json
           tea-version: ${{ github.event.release.tag_name }}
           tea-visibility: private
 ```

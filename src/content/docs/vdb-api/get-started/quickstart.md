@@ -4,8 +4,8 @@ nav: Quickstart
 description: Get an organisation id and API key, store them for the CLI, check they authenticate, and run first vulnerability, package and exploit lookups with CLI and curl.
 order: 2
 sources: [cli/pkg/auth/credentials.go, cli/pkg/auth/auth.go, cli/cmd/vdb.go, vdb-site/api/internal/handler/account.go, vdb-site/api/internal/handler/tierconfig.go, website/src/pages/resolve/account.vue]
-checked: [cli@4c8c3b71c, vdb-site@1a06d67, website@ad775f37, vdb-api@4145f0a]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d, vdb-site@1a06d67, website@ad775f37, vdb-api@4145f0a]
+updated: 23 Dec 2026
 ---
 
 ## 1. Get credentials
@@ -37,7 +37,7 @@ With a key you already have, and no browser:
 vulnesis auth login --org-id "$VULNESIS_ORG_ID" --api-key "$VULNESIS_API_KEY" --noninteractive
 ```
 
-This writes `~/.vulnetix/credentials.json` (mode `0600`). `--store project` writes `.vulnetix/credentials.json` in the current directory instead, and `--store keyring` keeps the secret in the OS keychain and only metadata on disk.
+This writes `~/.vulnesis/credentials.json` (mode `0600`). `--store project` writes `.vulnesis/credentials.json` in the current directory instead, and `--store keyring` keeps the secret in the OS keychain and only metadata on disk.
 
 In CI, set environment variables instead:
 

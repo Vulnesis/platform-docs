@@ -12,7 +12,7 @@ updated: 23 Dec 2026
 vulnesis license [flags]
 ```
 
-The command finds manifests, resolves each package's licence, and evaluates the set against built-in rules and your [policy](/sca/license/policy/). Findings are merged into `.vulnetix/sbom.cdx.json` next to vulnerability findings and tracked in `.vulnetix/memory.yaml`. When you are signed in the results are recorded as a snapshot. Without credentials nothing is uploaded, but the API, registries, deps.dev and GitHub are still asked about licences the local steps could not resolve.
+The command finds manifests, resolves each package's licence, and evaluates the set against built-in rules and your [policy](/sca/license/policy/). Findings are merged into `.vulnesis/sbom.cdx.json` next to vulnerability findings and tracked in `.vulnesis/memory.yaml`. When you are signed in the results are recorded as a snapshot. Without credentials nothing is uploaded, but the API, registries, deps.dev and GitHub are still asked about licences the local steps could not resolve.
 
 `vulnesis scan` runs the same pipeline unless `--no-licenses` is passed. `vulnesis sca` does not run it.
 
@@ -26,14 +26,14 @@ The command finds manifests, resolves each package's licence, and evaluates the 
 | `--mode` | `inclusive` | `inclusive`: conflicts across the whole project. `individual`: conflicts only within one manifest. |
 | `--allow` | none | Comma-separated SPDX allow list |
 | `--allow-file` | none | YAML allow list (`licenses:` list) |
-| `--policy-file` | `<path>/.vulnetix/license-policy.yaml` if present | [Licence policy](/sca/license/policy/) |
-| `--exceptions-file` | `<path>/.vulnetix/license-exceptions.yaml` if present | [Approved exceptions](/sca/license/policy/#exceptions) |
+| `--policy-file` | `<path>/.vulnesis/license-policy.yaml` if present | [Licence policy](/sca/license/policy/) |
+| `--exceptions-file` | `<path>/.vulnesis/license-exceptions.yaml` if present | [Approved exceptions](/sca/license/policy/#exceptions) |
 | `--project` | none | Selects the policy's per-project overrides; also labels the SBOM |
 | `--cluster`, `--namespace`, `--environment`, `--tag` | none | Deployment labels on the SBOM |
 | `--severity` | none | Exit `1` if a finding is at or above `low`, `medium`, `high` or `critical`. Exempted findings never count. |
 | `-o, --output` | pretty | `json` (CycloneDX), `json-spdx` (SPDX 2.3) |
 | `--results-only` | `false` | Summary and issues only; no package table |
-| `--from-memory` | `false` | Rebuild the output from `.vulnetix/memory.yaml` without scanning |
+| `--from-memory` | `false` | Rebuild the output from `.vulnesis/memory.yaml` without scanning |
 | `--dry-run` | `false` | Detect and parse only: no evaluation and no API calls |
 | `--disable-memory` | `false` | Global flag: no memory reads or writes, and no resolved-finding VEX |
 
@@ -52,7 +52,7 @@ Each step runs only for packages still unknown.
 | 7 | deps.dev for Go, npm, PyPI, Cargo, Maven, NuGet | `deps.dev` |
 | 8 | GitHub: the repository's licence via `gh` when signed in, else the REST API with `GITHUB_TOKEN` or `GH_TOKEN` | `github` |
 
-Results from steps 6 to 8 are cached under `~/.vulnetix/cache/licenses/` for seven days. Set `VULNESIS_NO_LICENSE_CACHE=1` to turn the cache off.
+Results from steps 6 to 8 are cached under `~/.vulnesis/cache/licenses/` for seven days. Set `VULNESIS_NO_LICENSE_CACHE=1` to turn the cache off.
 
 ## Rules
 
@@ -98,7 +98,7 @@ Dependencies in a scope the policy ignores (for example `dev`, `test`) produce n
 | `json` | The full CycloneDX BOM after the merge. Each finding is a `vulnerabilities` entry with source `vulnetix-license-analyzer` and properties `vulnetix:license-category` (the rule), `vulnetix:license-spdx-id`, `vulnetix:license-severity`, `vulnetix:source-file`, `vulnetix:evidence-N:rule`, `vulnetix:evidence-N:result`. |
 | `json-spdx` | A standalone SPDX 2.3 document: `packages[]` with `licenseConcluded` and `licenseDeclared`, `relationships[]`, `extractedLicensingInfos[]`, purls as external references |
 
-The merge into `.vulnetix/sbom.cdx.json` is keyed by source, so `scan` and `license` runs never overwrite each other's findings. The licence pass appends `vulnetix-license-analyzer` with its version to `metadata.tools` and leaves the document's `serialNumber`, `timestamp` and `manufacturer` alone. A finding that disappears on a later run (package removed, or licence changed) is marked resolved and written as VEX in the same SBOM.
+The merge into `.vulnesis/sbom.cdx.json` is keyed by source, so `scan` and `license` runs never overwrite each other's findings. The licence pass appends `vulnetix-license-analyzer` with its version to `metadata.tools` and leaves the document's `serialNumber`, `timestamp` and `manufacturer` alone. A finding that disappears on a later run (package removed, or licence changed) is marked resolved and written as VEX in the same SBOM.
 
 ## Inside `vulnesis scan`
 

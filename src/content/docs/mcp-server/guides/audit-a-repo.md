@@ -7,8 +7,8 @@ sources:
   - mcp-server/src/tools/
   - mcp-server/src/prompts/generated.ts
   - cli/cmd/agent.go
-checked: [mcp-server@1725a04, cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [mcp-server@1725a04, cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 The failure mode is a 400-item list nobody reads. Order matters more than completeness.
@@ -19,7 +19,7 @@ The failure mode is a 400-item list nobody reads. Order matters more than comple
 vulnesis agent capabilities
 ```
 
-Writes `.vulnetix/capabilities.yaml`: package managers, containers, IaC, CI and the scanners on your machine. The prompts read it.
+Writes `.vulnesis/capabilities.yaml`: package managers, containers, IaC, CI and the scanners on your machine. The prompts read it.
 
 ## 2. Is anything actively exploited
 

@@ -4,7 +4,7 @@ description: Get completion, hover text and errors for Vulnesis config documents
 order: 3
 sources: [config-schemas/README.md, config-schemas/cmd/schemacheck/main.go, config-schemas/examples/QualityGate/strict.yaml]
 checked: [config-schemas@9bda9e1]
-updated: 02 Nov 2026
+updated: 23 Dec 2026
 ---
 
 Editors that use the [YAML language server](https://github.com/redhat-developer/yaml-language-server) (the VS Code Red Hat YAML extension, Neovim with `yamlls`, Helix, Zed and others) read a schema URL from a comment on the first line of a file.
@@ -31,14 +31,14 @@ Point the file at the bundle. It requires `apiVersion` and `kind`, offers the re
 # yaml-language-server: $schema=https://github.com/Vulnesis/config-schemas/releases/latest/download/vulnetix-config.schema.json
 ```
 
-## Every file in .vulnetix/config
+## Every file in .vulnesis/config
 
 Instead of a comment in each file, map the directory in your editor settings. In VS Code, `settings.json`:
 
 ```json
 {
   "yaml.schemas": {
-    "https://github.com/Vulnesis/config-schemas/releases/latest/download/vulnetix-config.schema.json": ".vulnetix/config/**/*.yaml"
+    "https://github.com/Vulnesis/config-schemas/releases/latest/download/vulnetix-config.schema.json": ".vulnesis/config/**/*.yaml"
   }
 }
 ```

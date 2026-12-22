@@ -4,8 +4,8 @@ nav: Troubleshooting
 description: The errors and warnings vulnesis sast prints, the quiet failures that print nothing, their causes and the fix for each.
 order: 50
 sources: [cli/cmd/scan.go, cli/cmd/quality_gate_enforce.go, cli/cmd/sarif_persist.go, cli/internal/sast/loader.go, cli/internal/sast/registry.go, cli/internal/sast/engine.go, cli/internal/scanopts/surface.go, cli/internal/scanopts/failon.go, cli/cmd/exit_codes.go]
-checked: [cli@v4.17.1]
-updated: 04 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 Use this page when `vulnesis sast` stops with an error, warns and carries on, or finishes with a result you do not trust. Errors print as `Error: <message>` on stderr. A bad flag exits `2` before any work; see [exit codes](/sast/reference/flags/#exit-codes).
@@ -43,11 +43,11 @@ Use this page when `vulnesis sast` stops with an error, warns and carries on, or
 
 | Symptom or message | Cause | Fix |
 |---|---|---|
-| The SARIF upload step fails on a clean run | `.vulnetix/sast.sarif` is deleted when there are no findings | Write `-o vulnetix-sast.sarif`, which is written on every run. See [Quickstart](/sast/get-started/quickstart/#5-upload-sarif-to-github-code-scanning). |
+| The SARIF upload step fails on a clean run | `.vulnesis/sast.sarif` is deleted when there are no findings | Write `-o vulnetix-sast.sarif`, which is written on every run. See [Quickstart](/sast/get-started/quickstart/#5-upload-sarif-to-github-code-scanning). |
 | The build fails on high findings although you passed `--fail-on critical` | The organisation's quality gate replaced the flag's severity | Run with `-v` to see `org policy applied: --severity <level>`. See [When to fail](/sast/reference/flags/#when-to-fail). |
 | A high finding in a test file fails the gate | IN TESTS and VENDORED change only the terminal view | Suppress it, or `--exclude` the directory. See [Suppressing findings](/sast/guides/suppressing-findings/). |
 | `/v2/cli.sast chunk 1/1 submit failed: <error>` | The upload was rejected or could not be sent | The scan result and exit code stand. Check the credential with `vulnesis auth verify`; see [Troubleshooting authentication](/cli/authentication/troubleshooting/). |
 
 ## Still stuck
 
-Collect the CLI version (`vulnesis version`), the exact command, the output of the same command with `-v`, the `toolExecutionNotifications` from `.vulnetix/sast.sarif` or your `-o` file, and `.vulnetix/memory.yaml` if a suppression is involved. For a `--rule` pack, include the `Imported` line and the pack's `org/repo`. For sign-in and upload errors, start with [Troubleshooting authentication](/cli/authentication/troubleshooting/).
+Collect the CLI version (`vulnesis version`), the exact command, the output of the same command with `-v`, the `toolExecutionNotifications` from `.vulnesis/sast.sarif` or your `-o` file, and `.vulnesis/memory.yaml` if a suppression is involved. For a `--rule` pack, include the `Imported` line and the pack's `org/repo`. For sign-in and upload errors, start with [Troubleshooting authentication](/cli/authentication/troubleshooting/).

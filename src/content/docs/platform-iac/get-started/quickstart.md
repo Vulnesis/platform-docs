@@ -4,8 +4,8 @@ nav: Quickstart
 description: Write a QualityGate document, validate it locally and in CI, and set the same values on your organization with the imperative commands.
 order: 3
 sources: [cli/cmd/config_documents.go, cli/cmd/config.go, config-schemas/examples/QualityGate/strict.yaml]
-checked: [cli@4c8c3b7, config-schemas@9bda9e1]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d, config-schemas@9bda9e1]
+updated: 23 Dec 2026
 ---
 
 You need the Vulnesis CLI v3.153.0 or later (`vulnesis version --short`). Validation needs no login. Step 4 needs `vulnesis auth login` with an organization that is not the community org.
@@ -13,8 +13,8 @@ You need the Vulnesis CLI v3.153.0 or later (`vulnesis version --short`). Valida
 ## 1. Write the document
 
 ```sh
-mkdir -p .vulnetix/config
-cat > .vulnetix/config/quality-gate.yaml <<'EOF'
+mkdir -p .vulnesis/config
+cat > .vulnesis/config/quality-gate.yaml <<'EOF'
 # yaml-language-server: $schema=https://github.com/Vulnesis/config-schemas/releases/download/v1.0.1/QualityGate.schema.json
 apiVersion: vulnetix.com/v1
 kind: QualityGate
@@ -43,7 +43,7 @@ vulnesis config validate
 A mistake is reported with the file, the document number and the JSON pointer of each failure, and the command exits 1:
 
 ```text
-.vulnetix/config/quality-gate.yaml (document 1): jsonschema validation failed with 'https://github.com/Vulnesis/config-schemas/releases/download/v0.0.0-dev/QualityGate.schema.json#'
+.vulnesis/config/quality-gate.yaml (document 1): jsonschema validation failed with 'https://github.com/Vulnesis/config-schemas/releases/download/v0.0.0-dev/QualityGate.schema.json#'
     - at '/spec/severity': value must be one of 'low', 'medium', 'high', 'critical'
 Error: 1 of 1 documents invalid
 ```
@@ -60,7 +60,7 @@ Error: 1 of 1 documents invalid
     ./vulnesis config validate
 ```
 
-A repository with no `.vulnetix/config/` directory passes: there is nothing to validate.
+A repository with no `.vulnesis/config/` directory passes: there is nothing to validate.
 
 ## 4. Set the values on your organization
 

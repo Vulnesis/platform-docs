@@ -4,8 +4,8 @@ description: Install vulnesis-sensor on a Linux laptop you use, enroll it with y
 order: 1
 nav: Your own laptop
 sources: [vdb-site/docs/sensor-provisioning-api.md, cli/cmd/vulnetix-sensor/main.go, cli/deploy/sensor/install.sh, cli/cmd/auth.go]
-checked: [cli@4c8c3b7, vdb-site@1a06d67]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d, vdb-site@1a06d67]
+updated: 23 Dec 2026
 ---
 
 Your sign-in decides which [provisioning profile](/virtual-patching/sensor/provisioning-profiles/) the laptop gets. The profile, not you, sets the sensor's mode, feeds and protection level.
@@ -25,7 +25,7 @@ Your sign-in decides which [provisioning profile](/virtual-patching/sensor/provi
 vulnesis auth login --store home
 ```
 
-This writes `~/.vulnetix/credentials.json`. Use `--store home` rather than `keyring`: the enroll step runs under `sudo`, and a desktop keyring belongs to your user session, which root cannot read.
+This writes `~/.vulnesis/credentials.json`. Use `--store home` rather than `keyring`: the enroll step runs under `sudo`, and a desktop keyring belongs to your user session, which root cannot read.
 
 The key the login mints names you as a person. A tenant org key or a service account key cannot enroll a device (`403`, "enroll as a person").
 
@@ -38,7 +38,7 @@ curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.0.1/deploy/sensor/i
 
 `install.sh --enroll` downloads `vulnesis-sensor-linux-<arch>` for that release, checks it against `checksums.txt` (a mismatch stops the install), installs it to `/usr/local/bin/vulnesis-sensor`, and then runs `vulnesis-sensor enroll --from-cli-login`. Enroll:
 
-1. reads the credential your login wrote. Under `sudo` it reads `~/.vulnetix/credentials.json` of the user who ran `sudo` (`SUDO_USER`), not root's;
+1. reads the credential your login wrote. Under `sudo` it reads `~/.vulnesis/credentials.json` of the user who ran `sudo` (`SUDO_USER`), not root's;
 2. calls `POST /v1/runtime/provisioning/enroll` with the sensor's host key, hostname, OS, architecture and version;
 3. writes the credential the profile hands out to `/etc/vulnesis-sensor/credential` and the profile's configuration to `/etc/vulnesis-sensor/config.json`;
 4. installs and starts the systemd unit, which loads the credential with `LoadCredential=`.

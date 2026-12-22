@@ -5,7 +5,7 @@ description: "The Vulnesis/cli/bom-enrich GitHub Action: inputs, outputs and a w
 order: 44
 sources: [cli/bom-enrich/action.yml, cli/tools/actiongen/spec.go, cli/tools/actiongen/catalog.go]
 checked: [cli@v4.24.2]
-updated: 06 Nov 2026
+updated: 23 Dec 2026
 generated: true
 ---
 
@@ -140,7 +140,7 @@ jobs:
 | `attest` | Attest the written files with GitHub artifact attestations (needs id-token: write and attestations: write): true or false | `false` |
 | `release-tag` | Attach every file the command wrote to the GitHub release with this tag (needs contents: write) | - |
 | `file` | The SBOM to enrich | - |
-| `output-file` | Where to write the enriched document | `.vulnetix/enriched.cdx.json` |
+| `output-file` | Where to write the enriched document | `.vulnesis/enriched.cdx.json` |
 | `no-licenses` | Skip licence resolution: true or false | `false` |
 | `no-vulns` | Skip the vulnerability lookup: true or false | `false` |
 | `no-vex` | Skip VEX application: true or false | `false` |

@@ -4,8 +4,8 @@ description: Every vulnesis-sensor subcommand, flag, environment variable, defau
 order: 1
 nav: Sensor flags
 sources: [cli/cmd/vulnetix-sensor/main.go, cli/deploy/sensor/install.sh, vdb-site/docs/sensor-provisioning-api.md, cli/cmd/vulnetix-sensor/lambda.go, cli/internal/sensor/siem/siem.go, cli/internal/sensor/uplink/uplink.go, cli/internal/sensor/decide/decide.go, cli/internal/sensor/feed/indicators.go]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 ## Subcommands
@@ -61,7 +61,7 @@ Enroll needs root. It uses `--mdm-key` when given; otherwise `--api-key` (or `VU
 
 | Flag | Default | Description |
 |---|---|---|
-| `--from-cli-login` | on when nothing else is given | Enroll as the person signed in with `vulnesis auth login`. Under `sudo`, reads the invoking user's `~/.vulnetix/credentials.json`; the keyring is not reachable ([Your own laptop](/virtual-patching/sensor/byod-laptop/)) |
+| `--from-cli-login` | on when nothing else is given | Enroll as the person signed in with `vulnesis auth login`. Under `sudo`, reads the invoking user's `~/.vulnesis/credentials.json`; the keyring is not reachable ([Your own laptop](/virtual-patching/sensor/byod-laptop/)) |
 | `--api-key` | `VULNESIS_API_KEY` | Enroll with a person's API key. Prefer the environment: a flag shows in `ps`. An org key or service account is refused. |
 | `--org-id` | `VULNESIS_ORG_ID` | The API key's organisation; required with `--api-key` |
 | `--mdm-key <file>` | | The MDM integration's private key (base64 Ed25519 seed), mode `0600`. Signs the enrollment; no person needed ([MDM](/virtual-patching/sensor/mdm/)). |

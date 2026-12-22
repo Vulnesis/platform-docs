@@ -24,7 +24,7 @@ vulnesis auth [flags]          # the same
 | `--org-id <uuid>` | | Organisation for `--api-key` or `--secret`. Prompted for on a terminal. |
 | `--noninteractive` | off | ApiKey from flags or `VULNESIS_API_KEY` and `VULNESIS_ORG_ID`; never a browser or prompt |
 | `--store <s>` | `home` | `home`, `project` or `keyring`. In the browser flow on a terminal you are asked instead. |
-| `--store-dir <dir>` | `$HOME/.vulnetix` | Write the home or keyring metadata file here, for this login only. Not read back; see [Storage](/cli/authentication/storage/#custom-directory). |
+| `--store-dir <dir>` | `$HOME/.vulnesis` | Write the home or keyring metadata file here, for this login only. Not read back; see [Storage](/cli/authentication/storage/#custom-directory). |
 | `--method <m>` | | Deprecated; fails when used without a credential flag |
 
 `--api-key`, `--secret` and `--token` are mutually exclusive. A SigV4 secret is exchanged with the server on every login; when the server refuses it, nothing is saved. With none of them, the browser device flow runs. On the parent `vulnesis auth`, `--token`'s help text calls it a deprecated alias for `--api-key`, but it is handled as a bearer token, as on `auth login`.
@@ -53,4 +53,4 @@ Loads the credential in use and calls an authenticated VDB endpoint. For SigV4 i
 vulnesis auth logout
 ```
 
-Deletes `./.vulnetix/credentials.json` and the home credentials file, and the keychain entries they reference. Leaves environment variables and netrc alone. Exits `1` only when a file cannot be removed.
+Deletes `./.vulnesis/credentials.json` and the home credentials file, and the keychain entries they reference. Leaves environment variables and netrc alone. Exits `1` only when a file cannot be removed.

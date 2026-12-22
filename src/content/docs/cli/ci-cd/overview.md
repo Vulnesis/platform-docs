@@ -4,8 +4,8 @@ nav: "Overview"
 description: "What every CI pipeline needs: installing the CLI, credentials, choosing commands and outputs, gating, exit codes and publishing other tools' reports."
 order: 1
 sources: [cli/install.sh, cli/action.yml, cli/cmd/scan.go, cli/cmd/upload.go, cli/cmd/gha.go, cli/internal/config/config.go, cli/internal/scanopts/failon.go, cli/cmd/exit_codes.go, cli/Dockerfile]
-checked: [cli@v4.0.0]
-updated: 03 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 Every platform page assumes this page. The pattern is the same everywhere: install the binary, give the job two environment variables, verify, scan with a gate, keep the files.
@@ -57,7 +57,7 @@ Each command publishes its own results when credentials are present. `upload` ex
 
 ## Output files
 
-Results always land in `<path>/.vulnetix/`; see [Files](/cli/reference/files/). For artifacts, write copies where your platform collects them:
+Results always land in `<path>/.vulnesis/`; see [Files](/cli/reference/files/). For artifacts, write copies where your platform collects them:
 
 ```sh
 vulnesis scan -o dist/sbom.cdx.json -o dist/results.sarif   # CycloneDX and SARIF

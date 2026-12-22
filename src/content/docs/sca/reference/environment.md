@@ -4,8 +4,8 @@ nav: Environment
 description: The environment variables that tune vulnesis sca, the local caches it keeps, and how the scan keeps API round trips off the critical path.
 order: 2
 sources: [cli/cmd/cli_sca.go, cli/internal/reachability/scanner.go, cli/internal/license/persist.go, cli/internal/scanopts/deployment.go, cli/internal/scanopts/authorship.go, cli/cmd/stored_licenses.go]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 ## Variables
@@ -30,9 +30,9 @@ Credential variables (`VULNESIS_API_KEY`, `VULNESIS_ORG_ID` and others) are on [
 
 | Path | Holds | Lifetime |
 |---|---|---|
-| `~/.vulnetix/cache/tokens/` | Exchanged API tokens, mode `0600`, keyed by a hash of endpoint and credential. The secret is never written. | The token's lifetime. A rejected token is dropped and exchanged again. |
-| `~/.vulnetix/cache/licenses/` | Licences from registries, deps.dev and GitHub | 7 days. Lookups that found nothing are retried next run, except a GitHub repository every lookup answered or 404'd, and a deps.dev 404, which are remembered for a day. |
-| `~/.vulnetix/cache/binaries/` | Package-manager versions (`npm`, `poetry`, `gradle` and others), keyed by binary path, size and modification time | Until the binary changes |
+| `~/.vulnesis/cache/tokens/` | Exchanged API tokens, mode `0600`, keyed by a hash of endpoint and credential. The secret is never written. | The token's lifetime. A rejected token is dropped and exchanged again. |
+| `~/.vulnesis/cache/licenses/` | Licences from registries, deps.dev and GitHub | 7 days. Lookups that found nothing are retried next run, except a GitHub repository every lookup answered or 404'd, and a deps.dev 404, which are remembered for a day. |
+| `~/.vulnesis/cache/binaries/` | Package-manager versions (`npm`, `poetry`, `gradle` and others), keyed by binary path, size and modification time | Until the binary changes |
 | VDB response cache | Advisory range checks (`/v2/vuln/{id}/affected`), keyed by credential and request | 10 minutes |
 
 ## What keeps a scan fast

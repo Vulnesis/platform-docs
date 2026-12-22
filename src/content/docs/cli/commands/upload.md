@@ -3,8 +3,8 @@ title: upload
 description: vulnesis upload publishes a SARIF, CycloneDX or SPDX report from another tool to Vulnesis, under that tool's name and in the scan category the report implies.
 order: 7
 sources: [cli/cmd/upload.go, cli/cmd/upload_publish.go, cli/internal/upload, cli/action.yml]
-checked: [cli@24498404a]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 ```sh
@@ -26,7 +26,7 @@ In GitHub Actions, prefer [`vulnesis gha upload`](/cli/ci-cd/gha-command/), whic
 | Flag | Default | Effect |
 |---|---|---|
 | `--file <path>` | | One report |
-| `--dir <dir>` | `.vulnetix/` discovery | Every report in a directory |
+| `--dir <dir>` | `.vulnesis/` discovery | Every report in a directory |
 | `--format <f>` | detected from content | Override: `cyclonedx`, `spdx`, `sarif`, `openvex`, `csaf_vex` |
 | `--org-id <uuid>` | the credential's org | Organisation to publish to. Must be a UUID. |
 | `--json` | off | Print the result as JSON (category, tool, finding counts, snapshot) |

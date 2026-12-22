@@ -4,8 +4,8 @@ nav: Trust and pinning
 description: How attest verify resolves its trust root, trusts a private Sigstore deployment, and pins the signer with --identity, --identity-regex, --issuer and --strict.
 order: 2
 sources: [cli/cmd/attest.go, cli/internal/attest/roots.go, cli/internal/attest/verify.go]
-checked: [cli@4c8c3b71c]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 ## Trust root resolution
@@ -16,20 +16,20 @@ updated: 02 Nov 2026
 |---|---|---|
 | 1 | `--trusted-root <pem>` | This run |
 | 2 | `SIGSTORE_ROOT_FILE` | This shell or CI job |
-| 3 | `.vulnetix/trusted-root.pem` | This repository |
+| 3 | `.vulnesis/trusted-root.pem` | This repository |
 | 4 | Built in | The Sigstore public-good instance |
 
 A team on a private Sigstore commits its root once:
 
 ```bash
-cp fulcio-root.pem .vulnetix/trusted-root.pem
-git add .vulnetix/trusted-root.pem
+cp fulcio-root.pem .vulnesis/trusted-root.pem
+git add .vulnesis/trusted-root.pem
 ```
 
 The output names the root that answered:
 
 ```text
-  certificate issued by .vulnetix/trusted-root.pem
+  certificate issued by .vulnesis/trusted-root.pem
 ```
 
 A chain that does not reach the resolved root fails, and the message names the fix:

@@ -217,7 +217,7 @@ Conditions the schema enforces beyond each field's own type. `vulnesis config va
 
 ## Where it takes effect
 
-The server does not store this kind. `vulnesis license` and `vulnesis scan --evaluate-licenses` read the repository file `.vulnetix/license-policy.yaml` on the machine running the scan. The engine registers the kind only so that validate and plan check a document against the schema: a plan that includes one shows the warning `not_stored` instead of refusing the set as an unknown kind. Commit the policy to `.vulnetix/license-policy.yaml` in each repository.
+The server does not store this kind. `vulnesis license` and `vulnesis scan --evaluate-licenses` read the repository file `.vulnesis/license-policy.yaml` on the machine running the scan. The engine registers the kind only so that validate and plan check a document against the schema: a plan that includes one shows the warning `not_stored` instead of refusing the set as an unknown kind. Commit the policy to `.vulnesis/license-policy.yaml` in each repository.
 
 ## Terraform and OpenTofu
 

@@ -3,8 +3,8 @@ title: vulnesis vex apply
 description: Apply OpenVEX, CycloneDX VEX and CSAF VEX statements to an SBOM, annotate each matched vulnerability, and gate CI on the count that survives VEX.
 order: 1
 sources: [cli/cmd/vex.go, cli/internal/vex/apply.go, cli/cmd/vex_ingest.go]
-checked: [cli@4c8c3b71c]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 ```bash
@@ -29,7 +29,7 @@ vulnesis vex apply --vex ./vex/ --bom sbom.cdx.json --fail-on-effective 0
 | `--upload` | `false` | Send the VEX documents to Vulnesis, which turns their false-positive and won't-fix statements into suppression rules. Needs an authenticated CLI. |
 | `-o`, `--output` | `pretty` | `pretty` (alias `table`) or `json` |
 
-A directory is read one level deep. Every `.json` file in it is tried, and files that are not VEX are skipped and listed rather than failing the run, so `--vex .vulnetix/` works.
+A directory is read one level deep. Every `.json` file in it is tried, and files that are not VEX are skipped and listed rather than failing the run, so `--vex .vulnesis/` works.
 
 ## What changes in the SBOM
 

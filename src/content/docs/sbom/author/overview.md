@@ -4,8 +4,8 @@ nav: Overview
 description: What you can state about the SBOMs, AI-BOMs and CBOMs the CLI writes, on which commands, and how flags, environment variables and overlay files combine.
 order: 1
 sources: [cli/internal/scanopts/authorship.go, cli/internal/cdx/authorship.go, cli/internal/cdx/overlay.go, cli/internal/cdx/normalize.go, cli/cmd/cdx.go, cli/cmd/aibom.go, cli/cmd/cbom.go, cli/cmd/scan.go, vdb-cyclonedx/authorship.go, vdb-cyclonedx/validate.go]
-checked: [cli@v4.17.1, vdb-cyclonedx@v0.17.0]
-updated: 04 Nov 2026
+checked: [cli@c77a7656d, vdb-cyclonedx@v0.17.0]
+updated: 23 Dec 2026
 ---
 
 The CLI fills in a CycloneDX document from what it can observe: the packages, the git repository, the CI provider and the machine. It cannot observe who you are, who supplies what you ship, what licence the document is under, or the services and decisions that sit around the code. From CLI v4.15.0 you can state those yourself, and the document says them in the members CycloneDX defines for them.
@@ -14,10 +14,10 @@ The CLI fills in a CycloneDX document from what it can observe: the packages, th
 
 | Command | Writes | Spec version |
 |---|---|---|
-| [`vulnesis cdx`](/sbom/generate/cdx/) (alias `sbom`) | `.vulnetix/sbom.cdx.json`, or `--output-file` | `--spec-version`, `1.6` or `1.7` (default) |
-| [`vulnesis aibom`](/sbom/aibom/overview/) | `.vulnetix/ai-bom.cdx.json` | `--spec-version`, `1.6` or `1.7` |
-| [`vulnesis cbom`](/sbom/cbom/overview/) | `.vulnetix/cbom.cdx.json` | `--spec-version`, `1.6` or `1.7` |
-| [`scan`](/cli/commands/scan/), `sca`, `sast`, `secrets`, `iac`, `containers` | `.vulnetix/sbom.cdx.json`, and a copy for `-o <file>.cdx.json` | always `1.7` |
+| [`vulnesis cdx`](/sbom/generate/cdx/) (alias `sbom`) | `.vulnesis/sbom.cdx.json`, or `--output-file` | `--spec-version`, `1.6` or `1.7` (default) |
+| [`vulnesis aibom`](/sbom/aibom/overview/) | `.vulnesis/ai-bom.cdx.json` | `--spec-version`, `1.6` or `1.7` |
+| [`vulnesis cbom`](/sbom/cbom/overview/) | `.vulnesis/cbom.cdx.json` | `--spec-version`, `1.6` or `1.7` |
+| [`scan`](/cli/commands/scan/), `sca`, `sast`, `secrets`, `iac`, `containers` | `.vulnesis/sbom.cdx.json`, and a copy for `-o <file>.cdx.json` | always `1.7` |
 
 The same flags work on all of them. Commands that change a document somebody else wrote, such as [`bom enrich`](/sbom/read/enrich/) and [`bom import`](/sbom/read/import-and-validate/), do not take them: they append themselves to `metadata.tools` and leave the author's identity alone.
 
@@ -87,7 +87,7 @@ vulnesis cdx \
   --component-name payment-service --component-version 2.0.0 \
   --bom-license CC0-1.0 \
   --bom-property acme:team=payments \
-  --bom-overlay .vulnetix/overlay.cdx.json \
+  --bom-overlay .vulnesis/overlay.cdx.json \
   --lifecycle build \
   --sign
 ```

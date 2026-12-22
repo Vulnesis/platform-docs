@@ -5,7 +5,7 @@ description: The five Claude Code subagents in the Strix plugin, from bulk-triag
 order: 1
 sources: [pix-ai-coding-assistant/vulnetix/agents/bulk-triage.md, pix-ai-coding-assistant/vulnetix/agents/dep-upgrade-orchestrator.md, pix-ai-coding-assistant/vulnetix/agents/pr-security-reviewer.md, pix-ai-coding-assistant/vulnetix/agents/compliance-bundler.md, pix-ai-coding-assistant/vulnetix/agents/incident-responder.md]
 checked: [pix-ai-coding-assistant@7aebf02]
-updated: 02 Nov 2026
+updated: 23 Dec 2026
 ---
 
 A subagent runs a multi-step job in its own context, so a 40-CVE backlog does not fill your main conversation. They ship only in the Claude Code plugin (`/plugin install vulnetix@vulnetix-plugins`); `npx skills` and `gh` installs copy skills only.
@@ -14,11 +14,11 @@ Claude Code picks a subagent from its description, or you name it: *use the bulk
 
 | Agent | Does | Model, effort, turns | Writes |
 |---|---|---|---|
-| [`bulk-triage`](#bulk-triage) | Scores many vulnerabilities and groups them P1 to P4 | `sonnet`, medium, 15 | `.vulnetix/memory.yaml`, once |
-| [`dep-upgrade-orchestrator`](#dep-upgrade-orchestrator) | Upgrades every vulnerable dependency, manifest by manifest, verifying each | `sonnet`, high, 25 | `.vulnetix/upgrade/`, manifests |
-| [`pr-security-reviewer`](/strix/agents/pr-security-reviewer/) | Runs the scanners that apply to a pull request and writes one review | `sonnet`, medium, 18 | `.vulnetix/review/` |
-| [`compliance-bundler`](#compliance-bundler) | Builds an audit bundle: SBOM, licences, SARIF, VEX, checksums | `sonnet`, medium, 12 | `.vulnetix/compliance/<timestamp>/` |
-| [`incident-responder`](#incident-responder) | Runs the playbook for an actively exploited CVE | `sonnet`, high, 20 | `.vulnetix/detection/`, `.vulnetix/iocs/`, `.vulnetix/vex/` |
+| [`bulk-triage`](#bulk-triage) | Scores many vulnerabilities and groups them P1 to P4 | `sonnet`, medium, 15 | `.vulnesis/memory.yaml`, once |
+| [`dep-upgrade-orchestrator`](#dep-upgrade-orchestrator) | Upgrades every vulnerable dependency, manifest by manifest, verifying each | `sonnet`, high, 25 | `.vulnesis/upgrade/`, manifests |
+| [`pr-security-reviewer`](/strix/agents/pr-security-reviewer/) | Runs the scanners that apply to a pull request and writes one review | `sonnet`, medium, 18 | `.vulnesis/review/` |
+| [`compliance-bundler`](#compliance-bundler) | Builds an audit bundle: SBOM, licences, SARIF, VEX, checksums | `sonnet`, medium, 12 | `.vulnesis/compliance/<timestamp>/` |
+| [`incident-responder`](#incident-responder) | Runs the playbook for an actively exploited CVE | `sonnet`, high, 20 | `.vulnesis/detection/`, `.vulnesis/iocs/`, `.vulnesis/vex/` |
 
 Each definition also carries `triggers`, `chain`, `outputBudget` and `cooldown` keys. Nothing reads them today: they do not start an agent or run anything after it. Some `chain` entries (`soc-triage`, `compliance-report`, `code-review-security`) name skills that do not exist.
 
@@ -28,7 +28,7 @@ All five work on every plan, including Community. Their VDB lookups count agains
 
 | | |
 |---|---|
-| Input | A list of CVE ids, or every `under_investigation` or `affected` finding in `.vulnetix/memory.yaml` with no CWSS score yet |
+| Input | A list of CVE ids, or every `under_investigation` or `affected` finding in `.vulnesis/memory.yaml` with no CWSS score yet |
 | Runs | `vulnesis vdb vuln` and `vulnesis vdb exploits` per id with `--disable-memory`; manifest search for repository impact; Snort rule availability; Dependabot alert state with `gh` |
 | Tools | `Bash`, `Read`, `Glob`, `Grep`, `Edit`, `Write`, `WebFetch` |
 
@@ -56,7 +56,7 @@ The score and factor breakdown go to each finding's `cwss` block in one consolid
 | Stage | Does |
 |---|---|
 | 1 | `vulnesis agent capabilities --force`; asks for the package manager if none is detected |
-| 2 | `vulnesis scan --evaluate-sca -o json --disable-memory > .vulnetix/upgrade/inventory.json` |
+| 2 | `vulnesis scan --evaluate-sca -o json --disable-memory > .vulnesis/upgrade/inventory.json` |
 | 3 | Plans each fix: a patch bump goes ahead, a minor bump asks first, a major bump needs your confirmation and a `dependency-choice` recommendation. Groups by manifest. |
 | 4 | Per item: `fix`, apply, `<package manager> install`, `dep-resolve` and retry on a conflict, `verify-fix`. A failure is logged and the run continues. |
 | 5 | `vulnesis scan --evaluate-sca --severity high --exploits weaponized -o json` |
@@ -64,7 +64,7 @@ The score and factor breakdown go to each finding's `cwss` block in one consolid
 
 ## compliance-bundler
 
-Writes to `.vulnetix/compliance/<YYYYMMDDTHHMMSSZ>/`; every run is a new directory.
+Writes to `.vulnesis/compliance/<YYYYMMDDTHHMMSSZ>/`; every run is a new directory.
 
 | File | From |
 |---|---|
@@ -84,10 +84,10 @@ With your agreement it uploads the SBOM and VEX with `vulnesis upload --file`.
 |---|---|
 | 1 | Loads capabilities and memory; pulls `vulnesis vdb sightings`, `kev get`, `iocs`, `attack-techniques`, `fixes` and `remediation plan` for the CVE |
 | 2 | **Active** if KEV-listed, sighted within 30 days, or EPSS above 0.5. Otherwise dormant: it recommends `fix` and stops. |
-| 3 | IOCs and ATT&CK summary; a STIX bundle at `.vulnetix/iocs/<VULN_ID>.stix.json` when `derived.soar` is `stix` |
-| 4 | Snort, YARA and Nuclei content to `.vulnetix/detection/<VULN_ID>/`, for the engines installed |
+| 3 | IOCs and ATT&CK summary; a STIX bundle at `.vulnesis/iocs/<VULN_ID>.stix.json` when `derived.soar` is `stix` |
+| 4 | Snort, YARA and Nuclei content to `.vulnesis/detection/<VULN_ID>/`, for the engines installed |
 | 5 | Patch path with `verify-fix`; workarounds from `vulnesis vdb workarounds` |
-| 6 | OpenVEX to `.vulnetix/vex/<VULN_ID>.<timestamp>.vex.json` |
+| 6 | OpenVEX to `.vulnesis/vex/<VULN_ID>.<timestamp>.vex.json` |
 | 7 | Report |
 
 It deploys nothing: rule files are written for you to load into your engines.

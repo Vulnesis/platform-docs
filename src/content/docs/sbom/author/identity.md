@@ -4,8 +4,8 @@ nav: Who made it
 description: Set serialNumber, version, metadata.manufacturer, metadata.authors and metadata.supplier, and what the CLI derives for each when you do not.
 order: 2
 sources: [cli/internal/scanopts/authorship.go, cli/internal/cdx/authorship.go, cli/cmd/scan.go, vdb-cyclonedx/authorship.go]
-checked: [cli@v4.17.1, vdb-cyclonedx@v0.17.0]
-updated: 04 Nov 2026
+checked: [cli@c77a7656d, vdb-cyclonedx@v0.17.0]
+updated: 23 Dec 2026
 ---
 
 CycloneDX splits "who made this" across several members, and each answers a different question.
@@ -74,10 +74,10 @@ vulnesis cdx --bom-serial "payment-service-$VERSION" --bom-version 1
 
 `cdx`, `aibom` and `cbom` write a new document every run. Each gets a new serial and version `1`, unless `--bom-serial` and `--bom-version` say otherwise. To publish revisions of one document, keep the serial and raise the version yourself.
 
-The scan family is different. `.vulnetix/sbom.cdx.json` is the same document rewritten on every scan, so a rescan keeps its `serialNumber`, adds 1 to its `version`, and records this run's manufacturer, authors, supplier and lifecycles. `--bom-serial` and `--bom-version` apply only to a file that does not exist yet.
+The scan family is different. `.vulnesis/sbom.cdx.json` is the same document rewritten on every scan, so a rescan keeps its `serialNumber`, adds 1 to its `version`, and records this run's manufacturer, authors, supplier and lifecycles. `--bom-serial` and `--bom-version` apply only to a file that does not exist yet.
 
 > [!CAREFUL] A document another tool wrote keeps its author
-> If `.vulnetix/sbom.cdx.json` was authored by another tool, say a Syft SBOM you placed there, a scan keeps that tool's manufacturer and authors, because that organisation did create the document. The scan adds itself to `metadata.tools` and its phases to `metadata.lifecycles`. Before CLI v4.15.0, a file that already had a `metadata` block kept whatever manufacturer it had, even one written by Vulnetix.
+> If `.vulnesis/sbom.cdx.json` was authored by another tool, say a Syft SBOM you placed there, a scan keeps that tool's manufacturer and authors, because that organisation did create the document. The scan adds itself to `metadata.tools` and its phases to `metadata.lifecycles`. Before CLI v4.15.0, a file that already had a `metadata` block kept whatever manufacturer it had, even one written by Vulnetix.
 
 ## Supplier, at two levels
 

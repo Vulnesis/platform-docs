@@ -4,8 +4,8 @@ nav: "config-apply"
 description: "The Vulnesis/cli/config-apply GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 2
 sources: [cli/config-apply/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/config-apply.md]
-checked: [cli@v4.24.2]
-updated: 03 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 Installs the CLI and applies [Platform IaC](/platform-iac/) documents through the config engine with `--auto-approve`, writing the output to the job summary.
@@ -37,7 +37,7 @@ Runs `vulnesis config apply --auto-approve [-f <config-path>]... [--manager] [--
 | `github-token` | Token for GitHub publishing, release assets and pull request comments | `${{ github.token }}` |
 | `attest` | Attest the written files with GitHub artifact attestations (needs id-token: write and attestations: write): true or false | `false` |
 | `release-tag` | Attach every file the command wrote to the GitHub release with this tag (needs contents: write) | - |
-| `config-path` | Config documents, one file or directory per line (default: .vulnetix/config) | - |
+| `config-path` | Config documents, one file or directory per line (default: .vulnesis/config) | - |
 | `config-manager` | Manager the documents are declared by (default: gitops:<owner/repo> of this repository) | - |
 | `config-prune` | Delete objects this manager owns that the documents no longer declare: true or false | `false` |
 | `config-plan-hash` | Apply only if the plan still has this hash (passed as --plan-hash), the planHash a reviewed config-plan printed. A run whose plan has changed since is refused and writes nothing, so a scheduled or on-push apply can only repeat the plan that was reviewed | - |
@@ -67,7 +67,7 @@ name: Config apply
 on:
   push:
     branches: [main]
-    paths: ['.vulnetix/**']
+    paths: ['.vulnesis/**']
 concurrency:
   group: vulnetix-config
   cancel-in-progress: false
@@ -91,7 +91,7 @@ jobs:
 
 - Each run plans again and applies only that fresh plan, so a push that races another push fails with a 409 instead of applying something nobody planned.
 - `config-prune: true` deletes objects this manager owns that the documents no longer declare. Review a plan with it on before applying.
-- With no `config-path`, no `-f` is passed: CLI v4 reads `.vulnetix/config` and the well-known files, so `config-prune: true` adopts an `AiFirewallPolicy` declared in `.vulnetix/ai-firewall.yaml`. A `config-path` is passed as `-f` and reads only what it names. See [Migrating from v3 to v4](/cli/get-started/migrating-to-v4/).
+- With no `config-path`, no `-f` is passed: CLI v4 reads `.vulnesis/config` and the well-known files, so `config-prune: true` adopts an `AiFirewallPolicy` declared in `.vulnesis/ai-firewall.yaml`. A `config-path` is passed as `-f` and reads only what it names. See [Migrating from v3 to v4](/cli/get-started/migrating-to-v4/).
 - A partial apply (HTTP 207, or an object that ended in phase `Failed`) exits 1 and fails the step; the rest of the plan stays applied.
 - Exit code 3 means the plan has blocking conditions and nothing was applied: `result` is `blocked`. The exit codes are those of [apply](/platform-iac/cli/apply/#exit-codes).
 - Use `config-plan` on pull requests and this action on the default branch.

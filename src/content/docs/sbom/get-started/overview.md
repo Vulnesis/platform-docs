@@ -4,8 +4,8 @@ nav: Overview
 description: The CLI commands that write CycloneDX inventories of packages, cryptography and AI usage, and the commands that read, compare and enrich SBOMs from any tool.
 order: 1
 sources: [cli/cmd/cdx.go, cli/cmd/bom.go, cli/cmd/bom_corpus.go, cli/cmd/bom_enrich.go, cli/cmd/cbom.go, cli/cmd/aibom.go]
-checked: [cli@4c8c3b71c]
-updated: 04 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 SBOMs are for teams that must say exactly what is inside the software they ship, to a customer, an auditor or their own scanners, and for teams that receive SBOMs from suppliers and need to read and check them. An SBOM is the inventory. A [VEX](/vex/) document says whether each vulnerability in that inventory affects you, and [attestation](/attestation/) proves who produced either document. Start here when you need the inventory itself.
@@ -16,9 +16,9 @@ The Vulnesis CLI writes three kinds of CycloneDX bill of materials and reads SBO
 
 | Command | Writes or reads | Default output file | Sends to Vulnesis |
 |---|---|---|---|
-| [`vulnesis cdx`](/sbom/generate/cdx/) (alias `sbom`) | Writes a package SBOM, with AI and crypto components by default | `.vulnetix/sbom.cdx.json` | No |
-| [`vulnesis cbom`](/sbom/cbom/overview/) | Writes a cryptography BOM with post-quantum posture | `.vulnetix/cbom.cdx.json` | Yes, unless `--no-upload` |
-| [`vulnesis aibom`](/sbom/aibom/overview/) | Writes an AI BOM: coding agents, SDKs, models, AI infrastructure | `.vulnetix/ai-bom.cdx.json` | Yes, unless `--no-upload` |
+| [`vulnesis cdx`](/sbom/generate/cdx/) (alias `sbom`) | Writes a package SBOM, with AI and crypto components by default | `.vulnesis/sbom.cdx.json` | No |
+| [`vulnesis cbom`](/sbom/cbom/overview/) | Writes a cryptography BOM with post-quantum posture | `.vulnesis/cbom.cdx.json` | Yes, unless `--no-upload` |
+| [`vulnesis aibom`](/sbom/aibom/overview/) | Writes an AI BOM: coding agents, SDKs, models, AI infrastructure | `.vulnesis/ai-bom.cdx.json` | Yes, unless `--no-upload` |
 | [`vulnesis bom import`, `validate`](/sbom/read/import-and-validate/) | Reads CycloneDX 1.0 to 1.7, SPDX 2.2 and 2.3, in-toto envelopes | none, unless `--out` | No |
 | [`vulnesis bom diff`, `merge`, `tree`](/sbom/read/diff-merge-tree/) | Compares, combines and walks documents | stdout or `--out` | No |
 | [`vulnesis bom ls`, `where`, `skew`, `search`](/sbom/read/corpus-queries/) | Queries a set of documents on disk | none | No |
@@ -35,7 +35,7 @@ Documents that reach Vulnesis are shown in the Resolve Platform: [SBOM Monitorin
 ## Quick start
 
 ```bash
-# Package SBOM of the current directory, written to .vulnetix/sbom.cdx.json
+# Package SBOM of the current directory, written to .vulnesis/sbom.cdx.json
 vulnesis cdx
 
 # Just packages, no AI or crypto components

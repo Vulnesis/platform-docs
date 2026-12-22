@@ -4,7 +4,7 @@ description: The step that writes a run's result back as draft pull requests, co
 order: 16
 sources: [vdb-site/docs/factory.md, vdb-site/docs/factory-engine.md, vdb-site/api/internal/handler/factory_engine_node_output.go, vdb-site/api/internal/handler/factory_engine_candidates.go, vdb-site/api/internal/handler/factory_engine_review.go, vdb-site/api/internal/handler/factory_engine_approve.go, vdb-site/api/internal/handler/factory_engine_conflicts.go]
 checked: [vdb-site@952c724]
-updated: 22 Dec 2026
+updated: 23 Dec 2026
 ---
 
 An output step writes the run's result somewhere you will see it. A skipped output ends its branch of the graph.
@@ -72,7 +72,7 @@ Submits an APPROVE review when a pull request is ready, and never merges. The st
 | GitHub says it can merge cleanly | Waits on `DIRTY` or `BEHIND`. |
 | No changed file is a sensitive path | Ends the step. |
 
-**Sensitive paths** are GitHub workflows and actions, Dependabot config, CODEOWNERS, CI files, Dockerfiles and compose files, Terraform, `.env*` files, keys and certificates, `.vulnetix/**`, and anything in `approve.sensitive_paths`. Checking costs one read of the changed files, made only once everything else holds. More than 300 changed files counts as sensitive.
+**Sensitive paths** are GitHub workflows and actions, Dependabot config, CODEOWNERS, CI files, Dockerfiles and compose files, Terraform, `.env*` files, keys and certificates, `.vulnesis/**`, and anything in `approve.sensitive_paths`. Checking costs one read of the changed files, made only once everything else holds. More than 300 changed files counts as sensitive.
 
 A step that waits more than 72 hours ends. GitHub does not let an App approve a pull request it opened, and an App's approval may not count toward your branch rules. When GitHub refuses, the step comments that the pull request is ready for a person and ends.
 

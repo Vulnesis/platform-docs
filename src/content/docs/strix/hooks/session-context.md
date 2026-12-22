@@ -3,11 +3,11 @@ title: Session context
 description: Tells the agent what the repository's last recorded scan found when a session starts, and answers from that record when a prompt names a CVE or GHSA.
 order: 4
 sources: [cli/internal/agent/sessioncontext.go, cli/internal/memory/memory.go]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
-`session-context` answers `SessionStart` and `UserPromptSubmit`. It reads `.vulnetix/memory.yaml` under the repository root and never scans: it runs before the agent's turn, while a person waits at the prompt. It always informs and never blocks.
+`session-context` answers `SessionStart` and `UserPromptSubmit`. It reads `.vulnesis/memory.yaml` under the repository root and never scans: it runs before the agent's turn, while a person waits at the prompt. It always informs and never blocks.
 
 ## On session start
 

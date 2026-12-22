@@ -4,11 +4,11 @@ nav: "aibom"
 description: "The Vulnesis/cli/aibom GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 3
 sources: [cli/aibom/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/aibom.md]
-checked: [cli@v4.24.2]
-updated: 04 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
-Installs the CLI and runs [`vulnesis aibom`](/sbom/aibom/overview/), which writes a CycloneDX AI bill of materials to `.vulnetix/ai-bom.cdx.json`.
+Installs the CLI and runs [`vulnesis aibom`](/sbom/aibom/overview/), which writes a CycloneDX AI bill of materials to `.vulnesis/ai-bom.cdx.json`.
 
 ```yaml
 steps:

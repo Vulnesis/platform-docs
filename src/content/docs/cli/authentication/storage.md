@@ -3,17 +3,17 @@ title: Credential storage
 nav: Storage
 description: What auth login writes for each --store choice, the keychain accounts, the credentials file format, the custom directory, and what logout removes.
 order: 4
-sources: [cli/pkg/auth/credentials.go, cli/pkg/auth/keyring.go, cli/pkg/auth/auth.go, cli/cmd/auth.go]
-checked: [cli@24498404a]
-updated: 02 Nov 2026
+sources: [cli/pkg/auth/credentials.go, cli/internal/dirmigrate/dirmigrate.go, cli/pkg/auth/keyring.go, cli/pkg/auth/auth.go, cli/cmd/auth.go]
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 `vulnesis auth login --store <home|project|keyring>` chooses where the credential goes. The default is `home`. Prefer `keyring` wherever a keychain exists.
 
 | `--store` | Writes | Secret |
 |---|---|---|
-| `home` | `~/.vulnetix/credentials.json` | In the file |
-| `project` | `./.vulnetix/credentials.json` in the current directory | In the file |
+| `home` | `~/.vulnesis/credentials.json` | In the file |
+| `project` | `./.vulnesis/credentials.json` in the current directory | In the file |
 | `keyring` | The secret to the OS keychain; metadata to the home file | Keychain only |
 
 Every file store creates its directory with mode `0700` and writes the file with mode `0600`.
@@ -34,7 +34,7 @@ Secrets go to the OS keychain under service `vulnetix`, one account per organisa
 | Bearer token | `token:<orgID>` (`token` when there is no org ID) |
 | SigV4 secret | `hmac-secret:<orgID>` |
 
-`--store keyring` still writes `~/.vulnetix/credentials.json`, without the secret:
+`--store keyring` still writes `~/.vulnesis/credentials.json`, without the secret:
 
 ```json
 {
@@ -63,14 +63,18 @@ The login succeeds. The last line names the store actually used. If a plaintext 
 
 ## Home file
 
-`~/.vulnetix/credentials.json`. Use it when there is no keychain and one trusted user on the machine. If the home directory cannot be determined (a service account with no `$HOME`), the CLI uses a relative `.vulnetix/` in the current directory.
+`~/.vulnesis/credentials.json`. Use it when there is no keychain and one trusted user on the machine. If the home directory cannot be determined (a service account with no `$HOME`), the CLI uses a relative `.vulnesis/` in the current directory.
 
 ## Project file
 
-`./.vulnetix/credentials.json`, read before the home file, so it overrides your own credential anywhere under that directory.
+`./.vulnesis/credentials.json`, read before the home file, so it overrides your own credential anywhere under that directory.
 
 > [!CAREFUL] The project file sits in your working tree
-> It can be committed, copied by `COPY . .` into an image, uploaded as a CI artifact or archived into a release. Add `.vulnetix/credentials.json` to `.gitignore` and `.dockerignore` before creating one. The GitHub Actions do not write one: they pass `api-key` and `api-token` to the CLI as environment variables (see [Credentials](/cli/ci-cd/github-actions/#credentials)). Releases before v3.159.0 did.
+> It can be committed, copied by `COPY . .` into an image, uploaded as a CI artifact or archived into a release. Add `.vulnesis/credentials.json` to `.gitignore` and `.dockerignore` before creating one. The GitHub Actions do not write one: they pass `api-key` and `api-token` to the CLI as environment variables (see [Credentials](/cli/ci-cd/github-actions/#credentials)). Releases before v3.159.0 did.
+
+## Folders from before the rename
+
+The CLI reads only `~/.vulnesis` and a project's `.vulnesis/`. On its first run it moves `~/.vulnetix`, and a `.vulnetix/` in the working directory or its git root, to the new name once, keeping the newer copy of a file found in both and the older one under `.vulnesis/.migration-conflicts/<timestamp>/`. A `.vulnetix/` that turns up after that is not read.
 
 ## Custom directory
 
@@ -113,4 +117,4 @@ To change a credential, log in again rather than editing the file: login verifie
 vulnesis auth logout
 ```
 
-Deletes `./.vulnetix/credentials.json` (relative to where you run it) and the home file, after deleting any keychain entries they reference. It does not unset environment variables, does not touch netrc, and does not find a file written with `--store-dir`. If `auth status` still shows a credential afterwards, one of those is why.
+Deletes `./.vulnesis/credentials.json` (relative to where you run it) and the home file, after deleting any keychain entries they reference. It does not unset environment variables, does not touch netrc, and does not find a file written with `--store-dir`. If `auth status` still shows a credential afterwards, one of those is why.

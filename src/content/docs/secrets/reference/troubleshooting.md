@@ -4,8 +4,8 @@ nav: Troubleshooting
 description: The errors and warnings vulnesis secrets prints, the credentials it quietly misses, their causes and the fix for each.
 order: 50
 sources: [cli/cmd/scan.go, cli/cmd/quality_gate_enforce.go, cli/cmd/sarif_persist.go, cli/internal/sast/engine.go, cli/internal/sast/loader.go, cli/internal/sast/registry.go, cli/internal/scanopts/surface.go, cli/internal/scanopts/failon.go]
-checked: [cli@v4.17.1]
-updated: 04 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 Use this page when `vulnesis secrets` stops with an error, or finishes clean when you know a credential is there. Errors print as `Error: <message>` on stderr. [Exit codes](/secrets/reference/output/#exit-codes) are on the output page.
@@ -34,7 +34,7 @@ Use this page when `vulnesis secrets` stops with an error, or finishes clean whe
 |---|---|---|
 | A finding under `__git_history__/`, `__binary_strings__/`, `__exif__/` or `__k8s_secret__/` cannot be silenced with `nosec` | Those paths have no source line to carry a comment | Use `vulnesis ignore add --category secrets --file <path>`. See [Suppressing findings](/secrets/guides/suppression/#nosec-comments). |
 | An ignore rule with `--line` silences the whole file | Secrets findings are matched without a line | Use a `nosec` comment for one line. |
-| `.vulnetix/sast.sarif` holds SAST or IaC results | `sast`, `secrets` and `iac` write the same path | Pass `-o secrets.sarif`. |
+| `.vulnesis/sast.sarif` holds SAST or IaC results | `sast`, `secrets` and `iac` write the same path | Pass `-o secrets.sarif`. |
 
 ## In CI
 
@@ -47,4 +47,4 @@ Use this page when `vulnesis secrets` stops with an error, or finishes clean whe
 
 ## Still stuck
 
-Collect the CLI version (`vulnesis version`), the exact command, its output with `-v`, the notifications in `.vulnetix/sast.sarif` or your `-o` file, and `.vulnetix/memory.yaml` if a suppression is involved. Do not attach a SARIF file without checking it first: some rules copy the credential line unmasked. For sign-in and upload errors, start with [Troubleshooting authentication](/cli/authentication/troubleshooting/).
+Collect the CLI version (`vulnesis version`), the exact command, its output with `-v`, the notifications in `.vulnesis/sast.sarif` or your `-o` file, and `.vulnesis/memory.yaml` if a suppression is involved. Do not attach a SARIF file without checking it first: some rules copy the credential line unmasked. For sign-in and upload errors, start with [Troubleshooting authentication](/cli/authentication/troubleshooting/).

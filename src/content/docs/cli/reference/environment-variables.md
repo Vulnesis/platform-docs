@@ -3,8 +3,8 @@ title: Environment variables
 description: Every environment variable the vulnesis binary reads for credentials, endpoints, labels, output, caches, tuning and debugging, with defaults.
 order: 2
 sources: [cli/pkg/auth/credentials.go, cli/cmd/root.go, cli/cmd/auth.go, cli/cmd/banner.go, cli/cmd/scan.go, cli/cmd/cli_sca.go, cli/cmd/sast_cache.go, cli/cmd/insights_graph.go, cli/cmd/malscan.go, cli/cmd/memory_limit.go, cli/cmd/profile.go, cli/internal/analytics/ga4.go, cli/internal/scanopts/deployment.go, cli/internal/scanopts/authorship.go, cli/internal/scanopts/surface.go, cli/internal/sast/engine.go, cli/internal/sast/eval_units.go, cli/internal/reachability/scanner.go, cli/internal/analyze/file_facts.go, cli/internal/analyze/forge/auth.go, cli/internal/config/config.go, cli/pkg/vdb/http_trace.go, cli/pkg/vdb/token_store.go, cli/internal/scan/binaries.go, cli/internal/license/persist.go, cli/install.sh]
-checked: [cli@24498404a]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 Flags win over environment variables wherever both exist. CLI v0.2.0 and later read only the names on this page. v0.1.0 and earlier read the same names starting `VULNETIX_`: see [Rename VULNETIX_* variables](/cli/reference/rename-variables/). Variables used only by one product's commands (the runtime sensor, the SIEM forwarder, the AI Firewall) are documented in that product's segment.
@@ -19,7 +19,7 @@ Read in this order; the first complete source wins. See [Credential precedence](
 | `VULNESIS_API_KEY` | ApiKey. Used only together with `VULNESIS_ORG_ID`. A leading `<org>:` is stripped. |
 | `VULNESIS_ORG_ID` | Organisation UUID for the ApiKey, and the `--noninteractive` login org. It never names a manufacturer: when a manufacturer name resolves, the id is written as `metadata.manufacturer.bom-ref` (`urn:uuid:<id>`). |
 | `VVD_ORG`, `VVD_SECRET` | SigV4 organisation and secret. Used only as a pair. |
-| `VULNESIS_CREDENTIALS_DIR` | Directory of the home credentials file instead of `~/.vulnetix` (read and write) |
+| `VULNESIS_CREDENTIALS_DIR` | Directory of the home credentials file instead of `~/.vulnesis` (read and write) |
 
 ## Endpoints
 
@@ -75,11 +75,11 @@ Fallbacks for the flags of the `scan` family, `cdx`, `aibom` and `cbom`. A flag 
 | `VULNESIS_SAST_CACHE_DIR` | `<user cache dir>/vulnetix/sast` | SAST rule-result cache; point a CI cache step here. `--no-cache` turns it off. |
 | `VULNESIS_GRAPH_CACHE_DIR` | `<user cache dir>/vulnetix/graph` | Per-file graph facts cache for `analyze` and scans |
 | `VULNESIS_MALSCAN_DEFS_DIR` | `<user cache dir>/vulnetix/malscan/definitions` | Malscan threat-intel definitions |
-| `VULNESIS_NO_TOKEN_CACHE` | `~/.vulnetix/cache/tokens` | Any value: do not keep SigV4 tokens on disk |
-| `VULNESIS_NO_LICENSE_CACHE` | `~/.vulnetix/cache/licenses` | Any value: do not keep licence lookups |
-| `VULNESIS_NO_BINARY_CACHE` | `~/.vulnetix/cache/binaries` | Any value: do not keep binary version detections |
+| `VULNESIS_NO_TOKEN_CACHE` | `~/.vulnesis/cache/tokens` | Any value: do not keep SigV4 tokens on disk |
+| `VULNESIS_NO_LICENSE_CACHE` | `~/.vulnesis/cache/licenses` | Any value: do not keep licence lookups |
+| `VULNESIS_NO_BINARY_CACHE` | `~/.vulnesis/cache/binaries` | Any value: do not keep binary version detections |
 
-`<user cache dir>` is `~/.cache` on Linux (or `$XDG_CACHE_HOME`), `~/Library/Caches` on macOS and `%LocalAppData%` on Windows. VDB responses are cached under `~/.vulnetix/cache/vdb/`, one directory per CLI version; old versions are cleaned at start.
+`<user cache dir>` is `~/.cache` on Linux (or `$XDG_CACHE_HOME`), `~/Library/Caches` on macOS and `%LocalAppData%` on Windows. VDB responses are cached under `~/.vulnesis/cache/vdb/`, one directory per CLI version; old versions are cleaned at start.
 
 ## Tuning
 

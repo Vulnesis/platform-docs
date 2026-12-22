@@ -5,7 +5,7 @@ description: The 18 Strix skills, their arguments, the tools each is allowed to 
 order: 1
 sources: [pix-ai-coding-assistant/skills/*/SKILL.md, pix-ai-coding-assistant/skills/_lib/contract.md, pix-ai-coding-assistant/justfile]
 checked: [pix-ai-coding-assistant@7aebf02]
-updated: 02 Nov 2026
+updated: 23 Dec 2026
 ---
 
 A skill is a procedure the agent follows in your repository. Each one is an Agent Skills `SKILL.md` under [`skills/`](https://github.com/Vulnesis/strix-ai-coding-assistant/tree/main/skills), installed by [`vulnesis skills install`](/strix/get-started/install/#3-install-the-skills).
@@ -75,8 +75,8 @@ These come from the shared contract, [`skills/_lib/contract.md`](https://github.
 2. **Install the CLI if it is missing**, with Homebrew, Scoop, Nix or the install script, then `vulnesis agent install`.
 3. **Find credentials, never ask for a key.** The CLI's own lookup order applies. With none, say once that the session is on the shared Community tier.
 4. **`vulnesis auth login` needs you.** The skill shows the URL and code and waits; it cannot approve the device grant.
-5. **Read `.vulnetix/capabilities.yaml` first** where the skill depends on local tools, and skip what is not installed rather than fail. Refresh it with `vulnesis agent capabilities`.
-6. **Write state to `.vulnetix/`**, mostly `memory.yaml`. See [Repository files](/strix/reference/repository-files/).
+5. **Read `.vulnesis/capabilities.yaml` first** where the skill depends on local tools, and skip what is not installed rather than fail. Refresh it with `vulnesis agent capabilities`.
+6. **Write state to `.vulnesis/`**, mostly `memory.yaml`. See [Repository files](/strix/reference/repository-files/).
 
 ## Checking the skills yourself
 

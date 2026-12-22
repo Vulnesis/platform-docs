@@ -5,12 +5,12 @@ description: How the security crew's verdicts become OpenVEX documents, and how 
 order: 11
 sources: [belai/internal/vex, vdb-site/docs/factory.md, vdb-site/docs/factory-engine.md]
 checked: [belai@35506b9, vdb-site@284f1d6]
-updated: 28 Oct 2026
+updated: 23 Dec 2026
 ---
 
 ## VEX
 
-When the security crew decides a finding, its verdict becomes an OpenVEX 0.2.0 statement. Belai writes it under the repository's `.vulnetix/vex` directory, one document per finding.
+When the security crew decides a finding, its verdict becomes an OpenVEX 0.2.0 statement. Belai writes it under the repository's `.vulnesis/vex` directory, one document per finding.
 
 - The harness composes every byte of the document. The model's verdict and an allowed justification choose the status.
 - Every text the model supplied (the impact, the action, the author) is cleaned to one bounded line first.

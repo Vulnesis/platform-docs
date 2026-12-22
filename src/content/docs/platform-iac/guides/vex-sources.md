@@ -4,8 +4,8 @@ nav: VEX sources
 description: How a VexSource reads OpenVEX and CycloneDX VEX from TEA, S3, git, a path or URLs, and how each statement becomes a suppression, remediation or annotation.
 order: 1
 sources: ["config-schemas/schemas/VexSource.schema.json", "vdb-site/api/internal/config/vexsource.go", "vdb-site/api/internal/vexsource/spec.go", "vdb-site/api/internal/vexsource/mapping.go", "vdb-site/api/internal/vexsource/reconcile.go", "vdb-site/api/internal/vexsource/refresh.go", "vdb-site/api/internal/vexsource/fetch.go", "vdb-site/api/internal/vexsource/fetch_urls.go", "vdb-site/api/internal/vexsource/fetch_s3.go", "vdb-site/api/internal/vexsource/fetch_git.go", "vdb-site/api/internal/vexsource/fetch_tea.go"]
-checked: ["config-schemas@v1.7.0", "vdb-site@b09e595", "cli@v4.4.0"]
-updated: 03 Nov 2026
+checked: ["config-schemas@v1.7.0", "vdb-site@b09e595", "cli@c77a7656d"]
+updated: 23 Dec 2026
 ---
 
 A [`VexSource`](/platform-iac/kinds/vex-source/) names one place VEX documents live. Vulnesis fetches it on a schedule, records each fetch, and keeps the suppression rules that source created in step with the statements it currently holds. The kind page has the fields and the Minimal and Advanced samples in YAML, HCL and CLI; this page is how it behaves.
@@ -27,7 +27,7 @@ A status the formats do not define is skipped and counted.
 
 Statements are matched to findings by **purl**. A statement whose products have no purl, such as a CPE or an unresolved CycloneDX `bom-ref`, is skipped and reported in the fetch's errors. A suppression is anchored on the vulnerability, the purl without its version, and the repository, and carries the product's explicit versions when it names them. A later statement for the same key replaces an earlier one, whichever document it came from. When two carry the same timestamp, the later one in document order wins.
 
-A suppression a source creates is **owned by it**. It goes when the statement leaves the document, and it cannot be changed or deleted through the engine or by hand. The CLI follows: `vulnesis ignore remove --uuid` refuses such a rule and names the source, `ignore sync` leaves it out of `.vulnetix/memory.yaml`, `ignore list` shows it as `VexSource/<name>`, and deactivating it through the API answers `409`. [`Suppression`](/platform-iac/kinds/suppression/) documents are for rules you write yourself.
+A suppression a source creates is **owned by it**. It goes when the statement leaves the document, and it cannot be changed or deleted through the engine or by hand. The CLI follows: `vulnesis ignore remove --uuid` refuses such a rule and names the source, `ignore sync` leaves it out of `.vulnesis/memory.yaml`, `ignore list` shows it as `VexSource/<name>`, and deactivating it through the API answers `409`. [`Suppression`](/platform-iac/kinds/suppression/) documents are for rules you write yourself.
 
 ## Where documents come from
 
@@ -86,15 +86,15 @@ The snapshot replaces the last one, so a statement that left the files leaves th
 
 ## What a scan reads
 
-Since CLI v4.2.0 `vulnesis scan` and the scan commands (`sca`, `sast`, `secrets`, `containers`, `iac`) read the `VexSource` documents under `.vulnetix/config` in the directory being scanned and apply their statements before any quality gate, so a CI gate honours what you declared without a second flag. Only the sources the machine can reach are read:
+Since CLI v4.2.0 `vulnesis scan` and the scan commands (`sca`, `sast`, `secrets`, `containers`, `iac`) read the `VexSource` documents under `.vulnesis/config` in the directory being scanned and apply their statements before any quality gate, so a CI gate honours what you declared without a second flag. Only the sources the machine can reach are read:
 
 | Source | In a scan |
 |---|---|
-| `path` | Read from disk, relative to the scanned directory and then to `.vulnetix/config` |
+| `path` | Read from disk, relative to the scanned directory and then to `.vulnesis/config` |
 | `urls` | Each `https` URL is fetched (8 MiB, 30 seconds); a failure is a warning |
 | `tea`, `s3`, `git` | Not read by the scan: the Resolve Platform fetches these. Since CLI v4.4.0 an authenticated scan applies the statements the Resolve Platform made of them, as the rules it holds for the repository, so a CI gate honours them with no flag. An unauthenticated scan prints a note naming the source and applies none; community mode applies none from the Resolve Platform. |
 
-`scope.repos` and `trust.allowedAuthors` are honoured, so a scan never applies a source more widely than declared. `trust.requireSignature`, a `sha256` pin on a URL, `format`, `refresh` and `onError` are not used by a scan. `--no-vex` turns declared sources off. A scan with no `.vulnetix/config` reads none. The scan reads those files itself on every run, so a `path` or `urls` source needs no `config apply` and no login; the snapshot above is only what the Resolve Platform shows.
+`scope.repos` and `trust.allowedAuthors` are honoured, so a scan never applies a source more widely than declared. `trust.requireSignature`, a `sha256` pin on a URL, `format`, `refresh` and `onError` are not used by a scan. `--no-vex` turns declared sources off. A scan with no `.vulnesis/config` reads none. The scan reads those files itself on every run, so a `path` or `urls` source needs no `config apply` and no login; the snapshot above is only what the Resolve Platform shows.
 
 An authenticated scan also applies the statements the Resolve Platform holds for the repository: those of every `VexSource` type, `tea`, `s3` and `git` included, and of VEX documents ingested earlier. They are matched and annotated like a `--vex` document, de-duplicated against the `--vex` documents and the `path` and `urls` sources, never sent back to Vulnesis, and skipped by `--no-vex`. A won't-fix decision is applied as `affected`: the finding is annotated and stays open. A statement recorded with no product matches the vulnerability id across packages, which is coarse. [VEX in a scan](/vex/scans/vex-file/#statements-the-resolve-platform-holds) has the details and the messages.
 

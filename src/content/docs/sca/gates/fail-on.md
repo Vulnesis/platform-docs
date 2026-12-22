@@ -4,8 +4,8 @@ nav: --fail-on
 description: The --fail-on rules, the legacy gate flags they replace, which findings each gate counts, and the exit codes a pipeline can rely on.
 order: 1
 sources: [cli/internal/scanopts/failon.go, cli/internal/scanopts/surface.go, cli/internal/scan/gates.go, cli/cmd/scan.go, cli/cmd/scan_jail.go, cli/cmd/exit_codes.go, cli/cmd/jail.go]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 A gate decides the exit code. Display flags such as `--min-severity` and `--filter` never do.
@@ -56,12 +56,12 @@ With the default block severity `critical`, only components already past end of 
 | Affected, or `unverified` (range could not be compared) | yes |
 | Ruled out by version (`not affected`, `likely not affected`) | no, unless `--strict` |
 | Covered by an unexpired recorded control | yes, unless `--accept-defended` |
-| Matched by an active ignore rule (local `.vulnetix/memory.yaml` or the org's suppression rules) | no: removed before reporting |
+| Matched by an active ignore rule (local `.vulnesis/memory.yaml` or the org's suppression rules) | no: removed before reporting |
 | Marked not affected by a `--vex-file`, `--vex` or declared `VexSource` statement | no |
 
 Ruled-out and defended findings stay in the SBOM, the JSON report and the Resolve Platform. Only the gate input leaves them out. Suppressed findings are removed from every output.
 
-Artefacts (`.vulnetix/sbom.cdx.json`, `memory.yaml`, `--output` files) are written before the gates run, so a failed build still leaves the full results.
+Artefacts (`.vulnesis/sbom.cdx.json`, `memory.yaml`, `--output` files) are written before the gates run, so a failed build still leaves the full results.
 
 ## Jail
 

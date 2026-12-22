@@ -3,8 +3,8 @@ title: Requirements
 description: Editor version, the platforms the CLI is published for, workspace trust, network access and accounts.
 order: 3
 sources: [vulnetix-vscode/package.json, vulnetix-vscode/src/cli/assets.ts, cli/internal/lsp/sca.go, cli/pkg/auth/credentials.go]
-checked: [vulnetix-vscode@9ad08fa, cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [vulnetix-vscode@9ad08fa, cli@c77a7656d]
+updated: 23 Dec 2026
 status: available
 ---
 
@@ -18,7 +18,7 @@ status: available
 | Virtual workspaces | Declared `limited`, but scanning needs files on disk, so nothing is analysed | `capabilities.virtualWorkspaces` |
 
 > [!WHY] Why trust is required
-> The extension runs a binary against your files and honours workspace-scoped rule configuration such as `.vulnetix/memory.yaml`. In an untrusted folder that would let a cloned repository influence what runs.
+> The extension runs a binary against your files and honours workspace-scoped rule configuration such as `.vulnesis/memory.yaml`. In an untrusted folder that would let a cloned repository influence what runs.
 
 > [!CAREFUL] The CLI is now `vulnesis` 0.0.1
 > The Vulnesis CLI was renamed from `vulnetix` to `vulnesis`, its versions restarted at 0.0.1, and the earlier releases were withdrawn. Extension 0.3.x still looks for `vulnetix` on `PATH`, downloads `vulnetix-<os>-<arch>` from `v3.100.0`, and expects `>=3.100.0 <4.0.0`, so its managed download no longer works. Install the CLI yourself ([CLI install](/cli/get-started/install/)) and set `vulnetix.cli.path` to the `vulnesis` binary, for example `"vulnetix.cli.path": "/usr/local/bin/vulnesis"`. While the binary speaks LSP protocol `1`, the version range check only adds a warning to the log.

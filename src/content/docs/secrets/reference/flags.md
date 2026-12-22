@@ -3,8 +3,8 @@ title: Flags
 description: Every flag vulnesis secrets accepts, with type, default and effect, including the family flags that do nothing on this command.
 order: 1
 sources: [cli/cmd/specialized_scans.go, cli/cmd/scan.go, cli/internal/scanopts/surface.go, cli/internal/scanopts/failon.go, cli/internal/scanopts/deployment.go, cli/cmd/root.go]
-checked: [cli@2449840]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 ```text
@@ -74,7 +74,7 @@ When you are authenticated and your organisation's quality gate sets a severity,
 |---|---|---|---|
 | `-o`, `--output` | string, repeatable | | `json-sarif` or `json-report` to stdout, or a file path ending `.sarif`, `.sarif.json` or `.report.json`. See [Output and exit codes](/secrets/reference/output/). |
 | `--snippet-context` | int | `-1` | Source lines captured around each uploaded finding. `-1` is 3 lines (5 for a span of 10 or more), `0` sends only the rule's own snippet. |
-| `--disable-memory` | bool | `false` | Do not read or write `.vulnetix/memory.yaml`. |
+| `--disable-memory` | bool | `false` | Do not read or write `.vulnesis/memory.yaml`. |
 
 ## Deployment labels
 

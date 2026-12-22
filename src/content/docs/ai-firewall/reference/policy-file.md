@@ -1,7 +1,7 @@
 ---
 title: Policy file reference (AiFirewallPolicy)
 nav: Policy file
-description: Every field of the .vulnetix/ai-firewall.yaml AiFirewallPolicy document, how each one is validated, and how apply reconciles it against the live policy.
+description: Every field of the .vulnesis/ai-firewall.yaml AiFirewallPolicy document, how each one is validated, and how apply reconciles it against the live policy.
 order: 1
 sources:
   - cli/pkg/aifirewall/policy.go
@@ -11,11 +11,11 @@ sources:
   - vdb-api/internal/handler/v2_cli_ai_firewall.go
   - vdb-api/internal/handler/v2_cli_ai_firewall_baseline.go
   - vdb-api/internal/handler/ai_firewall_rules.go
-checked: [cli@4c8c3b7, vdb-api@4145f0a]
-updated: 22 Dec 2026
+checked: [cli@c77a7656d, vdb-api@4145f0a]
+updated: 23 Dec 2026
 ---
 
-`.vulnetix/ai-firewall.yaml` is the declarative form of one organisation's AI Firewall policy: provider and model allow/deny entries, guardrails, the recommended baseline, and the inference logging switch. `vulnesis ai-firewall export` writes it from the live policy and `vulnesis ai-firewall apply` makes the live policy match it. The workflow is on [Policy as code with apply and export](/ai-firewall/cli/policy-file-workflow/); this page is the field reference.
+`.vulnesis/ai-firewall.yaml` is the declarative form of one organisation's AI Firewall policy: provider and model allow/deny entries, guardrails, the recommended baseline, and the inference logging switch. `vulnesis ai-firewall export` writes it from the live policy and `vulnesis ai-firewall apply` makes the live policy match it. The workflow is on [Policy as code with apply and export](/ai-firewall/cli/policy-file-workflow/); this page is the field reference.
 
 The file is read only by the CLI. Nothing on the server stores or watches it, so a change takes effect when someone runs `apply`.
 

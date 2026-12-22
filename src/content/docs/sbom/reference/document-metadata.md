@@ -4,8 +4,8 @@ nav: Identity and labels
 description: How the CLI fills metadata.manufacturer, metadata.tools and metadata.lifecycles, and the deployment label flags and variables stamped into metadata.properties.
 order: 1
 sources: [cli/internal/scanopts/authorship.go, cli/internal/scanopts/deployment.go, cli/internal/cdx/authorship.go, cli/cmd/cdx.go, cli/cmd/scan.go, cli/cmd/image.go, cli/internal/triage/vex.go]
-checked: [cli@v4.17.1]
-updated: 04 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 ## Who made the document
@@ -31,7 +31,7 @@ On `cdx`, `aibom`, `cbom` and the scan family, the first source that answers win
 
 The Vulnesis organisation id the run authenticated as (`VULNESIS_ORG_ID` or `--org-id`) never names a manufacturer. When a name resolves, it is added as the manufacturer's `bom-ref`, `urn:uuid:<org id>`. `vulnesis image` writes no manufacturer.
 
-Before CLI v4.15.0, `aibom` and `cbom` used only the git owner, and a scan that rewrote a `.vulnetix/sbom.cdx.json` which already had a `metadata` block kept the manufacturer that file had. A rescan now keeps the file's `serialNumber`, adds 1 to its `version`, and records this run's identity. See [Who made the document](/sbom/author/identity/) for every identity member you can set.
+Before CLI v4.15.0, `aibom` and `cbom` used only the git owner, and a scan that rewrote a `.vulnesis/sbom.cdx.json` which already had a `metadata` block kept the manufacturer that file had. A rescan now keeps the file's `serialNumber`, adds 1 to its `version`, and records this run's identity. See [Who made the document](/sbom/author/identity/) for every identity member you can set.
 
 ### Lifecycle phases
 
@@ -63,7 +63,7 @@ These flags are on `cdx`, `bom import`, `upload`, `license` and every scan comma
 
 Nothing is inferred from a branch name. A wrong environment label is worse than none.
 
-The labels are written to `metadata.properties` as `vulnetix:deployment/*`, to `.vulnetix/memory.yaml`, and to the upload envelope, so the platform can answer fleet-wide questions.
+The labels are written to `metadata.properties` as `vulnetix:deployment/*`, to `.vulnesis/memory.yaml`, and to the upload envelope, so the platform can answer fleet-wide questions.
 
 ```bash
 export VULNESIS_CLUSTER=prod-eu VULNESIS_ENVIRONMENT=production

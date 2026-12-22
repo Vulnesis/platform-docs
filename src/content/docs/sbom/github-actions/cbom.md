@@ -4,11 +4,11 @@ nav: "cbom"
 description: "The Vulnesis/cli/cbom GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 2
 sources: [cli/cbom/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/cbom.md]
-checked: [cli@v4.24.2]
-updated: 04 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
-Installs the CLI and runs [`vulnesis cbom`](/sbom/cbom/overview/), which writes a CycloneDX cryptography bill of materials to `.vulnetix/cbom.cdx.json`.
+Installs the CLI and runs [`vulnesis cbom`](/sbom/cbom/overview/), which writes a CycloneDX cryptography bill of materials to `.vulnesis/cbom.cdx.json`.
 
 ```yaml
 steps:

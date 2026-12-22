@@ -10,7 +10,7 @@ updated: 23 Dec 2026
 
 The Vulnesis CLI is for developers and CI pipelines that need to scan code, dependencies and infrastructure where the code lives, and gate a build on the result. It is the way in to most Vulnesis products: the scanners, SBOMs, VEX, signing and the firewalls all start from a `vulnesis` command. Read this segment for what every command shares, and the product's own segment for one scanner's behaviour.
 
-`vulnesis` is one Go binary for Linux, macOS and Windows. It parses your manifests and source locally, asks the Vulnesis VDB about the packages it found, writes its results under `.vulnetix/` in the project, and, when you are signed in, publishes those results to your organisation. Files are not uploaded. What is published is the SBOM and the SARIF, and a SARIF result carries a few lines of source around each finding (`--snippet-context`, `0` turns it off).
+`vulnesis` is one Go binary for Linux, macOS and Windows. It parses your manifests and source locally, asks the Vulnesis VDB about the packages it found, writes its results under `.vulnesis/` in the project, and, when you are signed in, publishes those results to your organisation. Files are not uploaded. What is published is the SBOM and the SARIF, and a SARIF result carries a few lines of source around each finding (`--snippet-context`, `0` turns it off).
 
 These pages cover what every command shares: installing it, signing in, running it in CI, the orchestrating `scan` command, `report`, `analyze`, the GitHub posture commands, and the global flags, environment variables and exit codes. Each scanner and product has its own segment, linked from the map below.
 
@@ -86,7 +86,7 @@ Every top-level command in `vulnesis help --all`, and the docs segment that owns
 | Check a repository's workflows for injection flaws | [GitHub posture commands](/cli/commands/gha/) |
 | Look up a VNX-GH rule the posture commands report | [GitHub posture rules](/cli/github-rules/overview/) |
 | Tell a pipeline failure from a gate that could not decide | [Exit codes](/cli/reference/exit-codes/) |
-| Know what is in `.vulnetix/` | [Files](/cli/reference/files/) |
+| Know what is in `.vulnesis/` | [Files](/cli/reference/files/) |
 
 ## GitHub Actions
 
@@ -94,6 +94,6 @@ The per-command actions are listed on [GitHub Actions](/cli/ci-cd/github-actions
 
 ## Platform IaC
 
-The CLI is where config-as-code runs from. `vulnesis config validate`, `config kinds` and `config schema` check `apiVersion: vulnetix.com/v1` documents offline against the schemas built into the CLI, which are a release of [Vulnesis/config-schemas](https://github.com/Vulnesis/config-schemas). `config plan`, `apply` and `export` send documents to the config engine; `config set|get` are the imperative forms. `ai-firewall apply|export` and the policy form of `config set package-firewall` became aliases of the engine in CLI v4.0.0, as `config set quality-gate|eol-policy` already were. A file is a Platform IaC document if its `apiVersion` is `vulnetix.com/v1` and its `kind` is one `vulnesis config kinds` lists. The CLI reads `.vulnetix/config` and three well-known files: `.vulnetix/ai-firewall.yaml`, `.vulnetix/license-policy.yaml` and `.vulnetix/license-exceptions.yaml`.
+The CLI is where config-as-code runs from. `vulnesis config validate`, `config kinds` and `config schema` check `apiVersion: vulnetix.com/v1` documents offline against the schemas built into the CLI, which are a release of [Vulnesis/config-schemas](https://github.com/Vulnesis/config-schemas). `config plan`, `apply` and `export` send documents to the config engine; `config set|get` are the imperative forms. `ai-firewall apply|export` and the policy form of `config set package-firewall` became aliases of the engine in CLI v4.0.0, as `config set quality-gate|eol-policy` already were. A file is a Platform IaC document if its `apiVersion` is `vulnetix.com/v1` and its `kind` is one `vulnesis config kinds` lists. The CLI reads `.vulnesis/config` and three well-known files: `.vulnesis/ai-firewall.yaml`, `.vulnesis/license-policy.yaml` and `.vulnesis/license-exceptions.yaml`.
 
 The CLI embeds one release of the schemas, so `vulnesis config kinds` lists the kinds your binary knows. It refuses a kind added in a later release as unknown before it sends anything. The [kind catalogue](/platform-iac/kinds/catalogue/) and each kind's page say from which CLI release a kind is known. The CLI evaluates no CEL expression; see [CEL rule expressions](/platform-iac/reference/cel/). The CLI's own settings (credentials, output and gate flags) are flags and environment variables, not documents. See [Platform IaC](/platform-iac/).

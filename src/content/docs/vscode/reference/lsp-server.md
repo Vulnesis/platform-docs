@@ -4,8 +4,8 @@ nav: vulnesis lsp
 description: Flags, version handshake, LSP methods and capabilities, accepted settings and exit codes of vulnesis lsp, and how to run it from Neovim or another LSP client.
 order: 3
 sources: [cli/cmd/lsp.go, cli/cmd/root.go, cli/internal/lsp/server.go, cli/internal/lsp/settings.go, cli/internal/lsp/protocol/types.go, cli/internal/lsp/protocol/version.go, cli/internal/lsp/protocol/vulnetix.go]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 status: available
 ---
 
@@ -74,7 +74,7 @@ The server reads the same keys as the extension's settings, without the `vulneti
 | `sca.safeHarbourStrategy` | string | `safest` | `safest`, `stable`, `latest`, `rolling` |
 | `sca.maxMajorBump` | int | `0` | 0 to 100 |
 | `sca.annotateLockfiles` | bool | `true` | |
-| `memory.path` | string | `.vulnetix` | |
+| `memory.path` | string | `.vulnesis` | |
 | `suppressions` | array of `{ruleId, findingId, path, reason}` | none | at least one of the first three |
 
 Invalid values are logged and replaced with the default.
@@ -107,4 +107,4 @@ vim.api.nvim_create_autocmd('FileType', {
 })
 ```
 
-Any other client needs the same three things: the command `vulnesis lsp`, a workspace root, and file watchers on manifests and `.vulnetix/memory.yaml` if you want changes made outside the editor picked up.
+Any other client needs the same three things: the command `vulnesis lsp`, a workspace root, and file watchers on manifests and `.vulnesis/memory.yaml` if you want changes made outside the editor picked up.

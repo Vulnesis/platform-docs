@@ -184,12 +184,12 @@ vulnesis config set eol-policy --next-quarter-severity skip --this-quarter-sever
   AiFirewallPolicy: {
     sources: ['cli/pkg/aifirewall/policy.go', 'cli/cmd/ai_firewall_apply.go', 'vdb-site/api/internal/config/aifirewallpolicy.go', 'vdb-site/api/internal/config/aigovernance.go'],
     intro:
-      'The same document is the file `.vulnetix/ai-firewall.yaml`, which `vulnesis ai-firewall apply` reconciles and `vulnesis ai-firewall export` writes. The product reference for that file, with the workflow around it, is [Policy file reference](/ai-firewall/reference/policy-file/). This page is the schema reference, and covers what the config engine does with the same document.',
+      'The same document is the file `.vulnesis/ai-firewall.yaml`, which `vulnesis ai-firewall apply` reconciles and `vulnesis ai-firewall export` writes. The product reference for that file, with the workflow around it, is [Policy file reference](/ai-firewall/reference/policy-file/). This page is the schema reference, and covers what the config engine does with the same document.',
     after: `## Two ways to apply it
 
 | | \`vulnesis ai-firewall apply\` | The config engine |
 |---|---|---|
-| Reads | \`.vulnetix/ai-firewall.yaml\`, or \`-f <file>\` | Documents sent to [\`POST /config/plan\` and \`/config/apply\`](${ENGINE_PAGE}) |
+| Reads | \`.vulnesis/ai-firewall.yaml\`, or \`-f <file>\` | Documents sent to [\`POST /config/plan\` and \`/config/apply\`](${ENGINE_PAGE}) |
 | \`metadata.org\` | Compared with the authenticated principal | Compared with the tenant, as for every kind |
 | A guardrail with no \`priority\` | Sent as \`0\` | Written at \`100\`, the column default the Resolve Platform uses |
 | \`baselineId\` | Not stored | Stored on the guardrail row and exported, so a composed baseline rule round-trips |
@@ -207,7 +207,7 @@ Both leave guardrails and model entries the document does not mention alone unle
 - **Export.** \`export\` writes the live policy with the baseline pinned off, so applying an export is a no-op. Provider keys are never exported.
 
 > [!WHY] The file works in both places
-> Since CLI ${CLI.firstFor('AiFirewallPolicy')} \`vulnesis config validate\`, \`plan\` and \`apply\` know this kind, and a file is a Platform IaC document by its content, not its folder. \`.vulnetix/ai-firewall.yaml\` and a document under \`.vulnetix/config\` are the same thing: define the policy in one of them. \`validate\` reads the well-known file since v3.164.0. \`plan\` and \`apply\` read the well-known file too since CLI v4.0.0 when no \`-f\` is given, so \`config apply --prune\` adopts it. \`ai-firewall apply\` and \`export\` are aliases of the config engine for this kind since v4.0.0. See [Which files are Platform IaC documents](/platform-iac/cli/validate/#which-files-are-platform-iac-documents).`,
+> Since CLI ${CLI.firstFor('AiFirewallPolicy')} \`vulnesis config validate\`, \`plan\` and \`apply\` know this kind, and a file is a Platform IaC document by its content, not its folder. \`.vulnesis/ai-firewall.yaml\` and a document under \`.vulnesis/config\` are the same thing: define the policy in one of them. \`validate\` reads the well-known file since v3.164.0. \`plan\` and \`apply\` read the well-known file too since CLI v4.0.0 when no \`-f\` is given, so \`config apply --prune\` adopts it. \`ai-firewall apply\` and \`export\` are aliases of the config engine for this kind since v4.0.0. See [Which files are Platform IaC documents](/platform-iac/cli/validate/#which-files-are-platform-iac-documents).`,
   },
 
   AiGovernanceList: {
@@ -257,7 +257,7 @@ ${jailTable()}
     sources: ['vdb-site/api/internal/config/licensepolicy.go', 'cli/cmd/license.go'],
     after: `## Where it takes effect
 
-The server does not store this kind. \`vulnesis license\` and \`vulnesis scan --evaluate-licenses\` read the repository file \`.vulnetix/license-policy.yaml\` on the machine running the scan. The engine registers the kind only so that validate and plan check a document against the schema: a plan that includes one shows the warning \`not_stored\` instead of refusing the set as an unknown kind. Commit the policy to \`.vulnetix/license-policy.yaml\` in each repository.`,
+The server does not store this kind. \`vulnesis license\` and \`vulnesis scan --evaluate-licenses\` read the repository file \`.vulnesis/license-policy.yaml\` on the machine running the scan. The engine registers the kind only so that validate and plan check a document against the schema: a plan that includes one shows the warning \`not_stored\` instead of refusing the set as an unknown kind. Commit the policy to \`.vulnesis/license-policy.yaml\` in each repository.`,
   },
 
   MalwareIoc: {
@@ -317,13 +317,13 @@ Both are valid, and a document is exactly one of them.
 
 | Form | Where | Shape |
 |---|---|---|
-| Repository file | \`.vulnetix/license-exceptions.yaml\` | \`blanket\` and \`packages\` at the top level. \`metadata\` is optional. |
-| Config | A document under \`.vulnetix/config\` | \`metadata\` and \`spec\` are required, and \`blanket\` and \`packages\` sit under \`spec\` |
+| Repository file | \`.vulnesis/license-exceptions.yaml\` | \`blanket\` and \`packages\` at the top level. \`metadata\` is optional. |
+| Config | A document under \`.vulnesis/config\` | \`metadata\` and \`spec\` are required, and \`blanket\` and \`packages\` sit under \`spec\` |
 
-The fields in the table are the same in both. A licence file written before documents carried \`apiVersion\` and \`kind\` is read as this kind from its well-known path, so an older repository keeps working. \`vulnesis license\` and \`vulnesis scan --evaluate-licenses\` read the file, or the document under \`.vulnetix/config\`, unless \`--exceptions-file\` names one. Defining it in both places, or twice, is an error. See [Which files are Platform IaC documents](/platform-iac/cli/validate/#which-files-are-platform-iac-documents). In GitHub Actions the [license action](/sca/github-actions/license/) reads the same files.
+The fields in the table are the same in both. A licence file written before documents carried \`apiVersion\` and \`kind\` is read as this kind from its well-known path, so an older repository keeps working. \`vulnesis license\` and \`vulnesis scan --evaluate-licenses\` read the file, or the document under \`.vulnesis/config\`, unless \`--exceptions-file\` names one. Defining it in both places, or twice, is an error. See [Which files are Platform IaC documents](/platform-iac/cli/validate/#which-files-are-platform-iac-documents). In GitHub Actions the [license action](/sca/github-actions/license/) reads the same files.
 
 \`\`\`yaml
-# The repository file form, .vulnetix/license-exceptions.yaml
+# The repository file form, .vulnesis/license-exceptions.yaml
 apiVersion: vulnetix.com/v1
 kind: LicenseExceptions
 blanket:
@@ -712,7 +712,7 @@ A singleton over the factory settings keys \`security.scanners\`, \`security.sca
 
 A workflow node, \`config-apply\`, lets a config repository manage the tenant. Trigger it on a \`push\` webhook to the repository's default branch.
 
-- It reads every \`.yaml\` and \`.yml\` file under the node's \`path\` (default \`.vulnetix/config\`) at the pushed commit, through the forge's git API (at most 4 MiB).
+- It reads every \`.yaml\` and \`.yml\` file under the node's \`path\` (default \`.vulnesis/config\`) at the pushed commit, through the forge's git API (at most 4 MiB).
 - It plans them as manager \`gitops:<owner/repo>\`, with prune on unless the node sets \`prune: false\`. The plan is the step's artifact.
 - Blocking conditions fail the step with \`config_plan_blocked\`. No changes: the step succeeds and applies nothing.
 - Otherwise, unless \`approval: none\`, the step asks for a person through the gate node's human approval, carrying the plan hash. Approved, it applies with that hash. A plan that moved since fails with \`config_plan_changed\` and applies nothing. Rejected or expired, the step fails.

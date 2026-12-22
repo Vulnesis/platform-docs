@@ -1,11 +1,11 @@
 ---
 title: Suppressing findings
 nav: Suppressing findings
-description: Silence a SAST finding with a nosec comment, an ignore rule in .vulnetix/memory.yaml or the organisation, or --suppress-test-code, and what each one matches.
+description: Silence a SAST finding with a nosec comment, an ignore rule in .vulnesis/memory.yaml or the organisation, or --suppress-test-code, and what each one matches.
 order: 2
 sources: [cli/internal/sast/nosec.go, cli/cmd/scan.go, cli/cmd/suppress.go, cli/cmd/suppress_filter.go, cli/cmd/suppress_sync.go, cli/cmd/suppress_report.go, cli/cmd/testsuite_scan.go, cli/internal/suppress/suppress.go]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 A suppressed finding is removed before any output: it is not in the terminal report, SARIF or the upload, and it does not count towards `--fail-on`. Each run notes how many were removed in the SARIF notifications (`N finding(s) suppressed by nosec comments`, `... by ignore rules`, `... test-code finding(s) suppressed`).
@@ -15,7 +15,7 @@ The passes run in this order on every run, cached or not:
 | Order | Mechanism | Lives in | Matches |
 |---|---|---|---|
 | 1 | `nosec` comment | The source file | The line(s) of the finding, or the whole file from line 1 |
-| 2 | Ignore rule | `.vulnetix/memory.yaml`, and the organisation when signed in | Rule ID, file path, category |
+| 2 | Ignore rule | `.vulnesis/memory.yaml`, and the organisation when signed in | Rule ID, file path, category |
 | 3 | `--suppress-test-code` | The flag | Every finding in a test file |
 
 ## nosec comments
@@ -41,14 +41,14 @@ h := md5.New() // nosec VNX-CRYPTO-001
 
 The token is recognised after `#`, `//`, `--` or `;`, anywhere on the line, so it works in every language the engine reads, including SQL, Lua and INI files. The syntax is compatible with gosec's.
 
-Each `nosec` hit is recorded in `.vulnetix/memory.yaml` as a suppression with `type: nosec`, the file, the line and the snippet, and, signed in, sent to the organisation so the Resolve Platform shows it as suppressed rather than fixed.
+Each `nosec` hit is recorded in `.vulnesis/memory.yaml` as a suppression with `type: nosec`, the file, the line and the snippet, and, signed in, sent to the organisation so the Resolve Platform shows it as suppressed rather than fixed.
 
 > [!CAREFUL] A line-level nosec becomes file-wide on the next run
-> The suppression recorded for a `nosec` hit keeps its line number, but the SAST pass matches ignore rules by rule ID and file only. From the second run on, the same rule is silenced everywhere in that file, including lines with no comment. Measured at `cli@4c8c3b7`: a file with `subprocess.call(..., shell=True)` on line 8 and the same call with `# nosec` on line 11 reports line 8 on the first run and nothing on the second. Until this is fixed, prefer naming the rule (`nosec vnx-py-007`) and check `.vulnetix/memory.yaml` for `origin: nosec` entries you did not intend.
+> The suppression recorded for a `nosec` hit keeps its line number, but the SAST pass matches ignore rules by rule ID and file only. From the second run on, the same rule is silenced everywhere in that file, including lines with no comment. Measured at `cli@4c8c3b7`: a file with `subprocess.call(..., shell=True)` on line 8 and the same call with `# nosec` on line 11 reports line 8 on the first run and nothing on the second. Until this is fixed, prefer naming the rule (`nosec vnx-py-007`) and check `.vulnesis/memory.yaml` for `origin: nosec` entries you did not intend.
 
 ## Ignore rules
 
-`vulnesis ignore` (alias `vulnesis suppress`) records a rule. Without credentials it lives in `.vulnetix/memory.yaml` and works offline; signed in, it is also stored for the organisation and applied to every repository it names.
+`vulnesis ignore` (alias `vulnesis suppress`) records a rule. Without credentials it lives in `.vulnesis/memory.yaml` and works offline; signed in, it is also stored for the organisation and applied to every repository it names.
 
 ```bash
 # One rule, whole repository, for 30 days
@@ -78,7 +78,7 @@ vulnesis ignore sync
 
 At least one of `--rule`, `--finding`, `--file` or `--value` is required. The full command is documented under [/vulnerability-management/](/vulnerability-management/).
 
-`--disable-memory` stops the scan reading `.vulnetix/memory.yaml`, so local ignore rules are not applied on that run. Organisation rules still are.
+`--disable-memory` stops the scan reading `.vulnesis/memory.yaml`, so local ignore rules are not applied on that run. Organisation rules still are.
 
 ## Test code
 

@@ -4,8 +4,8 @@ nav: Local and pre-push
 description: Run the same checks on a developer machine before pushing, as a git pre-push hook, with the output and gates CI uses.
 order: 10
 sources: [cli/cmd/scan.go, cli/internal/scanopts/surface.go, cli/cmd/report.go]
-checked: [cli@24498404a]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 A local run uses your own login (`vulnesis auth login --store keyring`) and the same flags as CI, so a breach shows up before the pipeline does.
@@ -49,7 +49,7 @@ repos:
 ## Keep results out of git
 
 ```sh
-printf '.vulnetix/\n' >> .gitignore
+printf '.vulnesis/\n' >> .gitignore
 ```
 
 ## Uploading reports from your machine

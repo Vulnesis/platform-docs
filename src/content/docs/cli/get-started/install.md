@@ -4,14 +4,14 @@ nav: Install
 description: Install the vulnesis binary with the install script, Homebrew, Scoop or a direct download, keep it current, and remove it.
 order: 2
 sources: [cli/install.sh, cli/internal/update/updater.go, cli/internal/update/checker.go, cli/internal/update/state.go, cli/cmd/root.go, cli/flake.nix, cli/go.mod, cli/.github/workflows/release.yml, homebrew-tap/Formula/vulnetix.rb, homebrew-tap/Formula/crit-validate.rb, ietf-crit-spec/README.rst, scoop-bucket/bucket/vulnetix.json]
-checked: [cli@24498404a]
-updated: 05 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 Every release publishes prebuilt binaries to [GitHub Releases](https://github.com/Vulnesis/cli/releases). The install script, Homebrew and Scoop all install those same binaries.
 
 > [!CAREFUL] Renamed from `vulnetix`
-> The binary was called `vulnetix` before release 0.0.1. It is now `vulnesis`, and versions start again at 0.0.1. The earlier releases were withdrawn and there is no `vulnetix` command. Install `vulnesis`, then change `vulnetix` to `vulnesis` in scripts and pipelines and any action ref such as `@v4` to `@v0.0.1`. Project and home `.vulnetix/` directories keep their names.
+> The binary was called `vulnetix` before release 0.0.1. It is now `vulnesis`, and versions start again at 0.0.1. The earlier releases were withdrawn and there is no `vulnetix` command. Install `vulnesis`, then change `vulnetix` to `vulnesis` in scripts and pipelines and any action ref such as `@v4` to `@v0.0.1`. Project and home `.vulnesis/` directories keep their names.
 
 | Method | Command | Platforms |
 |---|---|---|
@@ -200,7 +200,7 @@ vulnesis update
 
 ### Update notices
 
-Once every 24 hours a command checks GitHub for a newer release in the background and, after the command finishes, prints `Update available: vX → vY` to stderr. The check is skipped when the CLI detects a CI system or container (GitHub Actions, GitLab CI, Azure DevOps, Bitbucket, Jenkins, Kubernetes, Podman, Docker), for `-dev` builds, under `vulnesis lsp`, and inside agent hooks. The time of the last check is kept in `~/.vulnetix/state/`.
+Once every 24 hours a command checks GitHub for a newer release in the background and, after the command finishes, prints `Update available: vX → vY` to stderr. The check is skipped when the CLI detects a CI system or container (GitHub Actions, GitLab CI, Azure DevOps, Bitbucket, Jenkins, Kubernetes, Podman, Docker), for `-dev` builds, under `vulnesis lsp`, and inside agent hooks. The time of the last check is kept in `~/.vulnesis/state/`.
 
 ## Uninstalling
 
@@ -208,7 +208,7 @@ Remove the binary (`which vulnesis` shows where it is), then remove what it stor
 
 ```sh
 vulnesis auth logout          # credentials files and keychain entries
-rm -rf ~/.vulnetix            # caches, state, scan memory
+rm -rf ~/.vulnesis            # caches, state, scan memory
 ```
 
-Each project you scanned has its own `.vulnetix/` directory; see [Files](/cli/reference/files/). `vulnesis auth logout` leaves a `machine packages.vulnes.is` entry in `~/.netrc` alone; see [netrc](/cli/authentication/netrc/#removing-the-entry).
+Each project you scanned has its own `.vulnesis/` directory; see [Files](/cli/reference/files/). `vulnesis auth logout` leaves a `machine packages.vulnes.is` entry in `~/.netrc` alone; see [netrc](/cli/authentication/netrc/#removing-the-entry).

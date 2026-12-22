@@ -5,7 +5,7 @@ description: Connect your own machine with belai rc so the Resolve Platform and 
 order: 19
 sources: [belai/docs/remote-control.md, belai/docs/session-controls.md, belai/cmd/belai/rccmd.go, vdb-site/api/internal/handler/belai_rc.go, vdb-site/api/internal/handler/belai_commands.go]
 checked: [belai@e051d8e, vdb-site@e63ed36, website@f95b8d5]
-updated: 21 Dec 2026
+updated: 23 Dec 2026
 ---
 
 `belai rc` connects a machine to Vulnesis. It then appears on the Keleustes Sandboxes page as a self-managed host, and the Resolve Platform can start Belai sessions on it, follow them live and prompt them. The factory can dispatch crews to it. Sessions run only in projects already trusted on the machine and in the directories you offer.
@@ -45,7 +45,7 @@ Run it signed in as the member whose workflows should use this machine. The fact
 | `--max N` | `3` | Sessions to run at once. Without `--max-workers`, also the worker cap. |
 | `--max-workers N` | `agents.max_workers` | Fleet workers to run at once |
 | `--idle DURATION` | `30m` | End a session after this long without a prompt |
-| `--detach` | | Run in the background. Logs go to `~/.vulnetix/belai/rc/rc.log`. |
+| `--detach` | | Run in the background. Logs go to `~/.vulnesis/belai/rc/rc.log`. |
 | `--status`, `--stop` | | Show whether it is running; stop it and its sessions |
 | `--web-controls` | off | Let web sessions change their own mode, model and switches. See below. |
 | `--web-allow-guardrails-off` | off | With `--web-controls`, let a web session turn its guardrails off |

@@ -3,14 +3,14 @@ title: Output formats
 description: The SARIF 2.1.0 document vulnesis sast writes, field by field, where it is written, and what the terminal, JSON report and upload carry.
 order: 3
 sources: [cli/internal/sast/sarif.go, cli/internal/sast/rule.go, cli/internal/sast/fingerprint.go, cli/cmd/scan.go, cli/cmd/sarif_persist.go, cli/internal/scanopts/surface.go]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 | Output | How to get it | Carries SAST findings |
 |---|---|---|
 | Terminal | default; `--view` picks the layout | yes |
-| `.vulnetix/sast.sarif` | always, when the run has at least one finding | yes |
+| `.vulnesis/sast.sarif` | always, when the run has at least one finding | yes |
 | SARIF to stdout | `-o json-sarif` | yes |
 | SARIF file | `-o <name>.sarif` or `-o <name>.sarif.json` | yes |
 | JSON report | `-o json-report` or `-o <name>.report.json` | no |
@@ -18,8 +18,8 @@ updated: 02 Nov 2026
 
 Only one stdout format is allowed per run: `-o json-sarif -o json-report` is an error. File targets can be combined with each other and with one stdout format. An output path with no recognised extension is rejected (`cannot infer output format`).
 
-> [!CAREFUL] `.vulnetix/sast.sarif` disappears on a clean run
-> The CLI deletes `.vulnetix/sast.sarif` when a run has no findings, so a CI step that uploads it fails on the run you most want to record. Pass `-o <file>.sarif`: a file you name is written on every run, with an empty `results` array when there is nothing to report.
+> [!CAREFUL] `.vulnesis/sast.sarif` disappears on a clean run
+> The CLI deletes `.vulnesis/sast.sarif` when a run has no findings, so a CI step that uploads it fails on the run you most want to record. Pass `-o <file>.sarif`: a file you name is written on every run, with an empty `results` array when there is nothing to report.
 
 > [!CAREFUL] The JSON report does not include SAST findings
 > `json-report` (`schema: vulnetix/report/v1`) is the dependency report. On a SAST run it holds only `counts`, `packages: null` and `meta.kinds: ["sast"]`. Use SARIF for SAST.
@@ -115,6 +115,6 @@ vulnesis sast -q -o json-sarif 2>/dev/null \
 
 When the CLI has credentials, findings are uploaded per kind and the run prints `SAST snapshot: https://www.vulnes.is/resolve/scanner-results/<uuid>`. The upload carries each finding with `--snippet-context` lines of surrounding source, its test-suite attribution, the suppressions recorded this run, and the test-runner config files found (path, framework, size and SHA-256, not their contents).
 
-## `.vulnetix/memory.yaml`
+## `.vulnesis/memory.yaml`
 
 Written on every run unless `--disable-memory`. For SAST it holds `last_scan` (counts, `sast_rules_loaded`, `sast_finding_count`, `sarif_path`), a `history` list, `sast_findings` keyed by fingerprint with first and last seen times, and `suppressions`. Commit it or not as you prefer; suppressions recorded there apply only to runs that read it.

@@ -5,11 +5,11 @@ description: "The Vulnesis/cli/ignore-sync GitHub Action: inputs, outputs and a 
 order: 56
 sources: [cli/ignore-sync/action.yml, cli/tools/actiongen/spec.go, cli/tools/actiongen/catalog.go]
 checked: [cli@v4.24.2]
-updated: 06 Nov 2026
+updated: 23 Dec 2026
 generated: true
 ---
 
-Pull the organisation's suppression rules into .vulnetix/memory.yaml before a scan (vulnesis ignore sync).
+Pull the organisation's suppression rules into .vulnesis/memory.yaml before a scan (vulnesis ignore sync).
 
 ```yaml
 jobs:

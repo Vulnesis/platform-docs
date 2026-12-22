@@ -4,8 +4,8 @@ nav: In CI/CD
 description: Which credential to give a pipeline, how to pass it without writing it to disk or logs, and how to fail fast when it is missing.
 order: 6
 sources: [cli/pkg/auth/credentials.go, cli/cmd/auth.go, cli/action.yml, cli/internal/config/config.go]
-checked: [cli@24498404a]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 **Set environment variables from the platform's secret store. Do not run `vulnesis auth login` on a runner.** Environment variables are read first, persist nothing and end with the job. A login writes a plaintext `credentials.json` into a workspace that may be cached, uploaded or shared between steps, and `--store keyring` on a runner falls back to that file because there is no keychain.
@@ -67,12 +67,12 @@ vulnesis auth status | grep -Eq '^ +Source: +Environment$' \
   || { echo "expected an environment credential"; exit 1; }
 ```
 
-**Do not keep a workspace that holds a project credential.** If something wrote `./.vulnetix/credentials.json` (the GitHub Action does when given `api-key`), keep it out of artifacts, caches and image build contexts, and delete it at the end:
+**Do not keep a workspace that holds a project credential.** If something wrote `./.vulnesis/credentials.json` (the GitHub Action does when given `api-key`), keep it out of artifacts, caches and image build contexts, and delete it at the end:
 
 ```yaml
       - name: Remove workspace credentials
         if: always()
-        run: rm -f .vulnetix/credentials.json
+        run: rm -f .vulnesis/credentials.json
 ```
 
 **Read-only containers cannot leak a file.** In Kubernetes, `readOnlyRootFilesystem: true` with the key from a `secretKeyRef` means no credential can be written anywhere:
@@ -106,7 +106,7 @@ spec:
       volumes: [{ name: tmp, emptyDir: {} }]
 ```
 
-`HOME=/tmp` on an `emptyDir` gives the CLI somewhere writable for its caches and the `.vulnetix/` results; the credential stays in the environment.
+`HOME=/tmp` on an `emptyDir` gives the CLI somewhere writable for its caches and the `.vulnesis/` results; the credential stays in the environment.
 
 ## Rotating CI credentials
 

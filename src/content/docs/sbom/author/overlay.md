@@ -4,14 +4,14 @@ nav: Overlay files
 description: Merge your own CycloneDX fragment into the document the CLI writes, to add suppliers, services, annotations and vulnerability analysis, and how members merge.
 order: 5
 sources: [cli/internal/cdx/overlay.go, cli/internal/cdx/authorship.go, cli/internal/cdx/merge.go, cli/cmd/cdx.go, cli/cmd/scan.go, cli/tools/actiongen/spec.go, vdb-cyclonedx/rawpassthrough.go]
-checked: [cli@v4.17.1, vdb-cyclonedx@v0.17.0]
-updated: 04 Nov 2026
+checked: [cli@c77a7656d, vdb-cyclonedx@v0.17.0]
+updated: 23 Dec 2026
 ---
 
 An overlay is a CycloneDX JSON file holding the parts of the document only you know: the supplier of a dependency, the services the code calls, how complete the inventory is, a reviewer's note, a decision about a vulnerability. The CLI merges it into the document it built, then validates the result.
 
 ```bash
-vulnesis cdx --bom-overlay .vulnetix/overlay.cdx.json
+vulnesis cdx --bom-overlay .vulnesis/overlay.cdx.json
 ```
 
 `--bom-overlay` is repeatable. Overlays apply in the order given, and a later one wins where two set the same member, so a shared organisation overlay can be followed by a per-repository one.
@@ -96,7 +96,7 @@ The format, the signature and the property names are checked before the scan sta
 | A property named `vulnetix:*`, at any level | The CLI's own vocabulary. Use your own prefix. |
 
 ```text
-Error: overlay .vulnetix/overlay.cdx.json: /components/0/properties/0/name names a vulnetix: property, which only this product writes; use your own namespace
+Error: overlay .vulnesis/overlay.cdx.json: /components/0/properties/0/name names a vulnetix: property, which only this product writes; use your own namespace
 ```
 
 Anything else is checked by the [schema validation](/sbom/author/overview/#validation) that runs on the finished document.
@@ -119,13 +119,13 @@ To have a decision suppress findings in later scans, rather than only appear in 
 ## Check the result
 
 ```bash
-vulnesis cdx --bom-overlay .vulnetix/overlay.cdx.json -o json > /dev/null
+vulnesis cdx --bom-overlay .vulnesis/overlay.cdx.json -o json > /dev/null
 jq '{supplier: .metadata.supplier.name,
      subject: .metadata.component | {name, supplier: .supplier.name},
      services: [.services[].name],
      decisions: [.vulnerabilities[] | select(.analysis) | {id, state: .analysis.state}]}' \
-  .vulnetix/sbom.cdx.json
-vulnesis bom validate .vulnetix/sbom.cdx.json
+  .vulnesis/sbom.cdx.json
+vulnesis bom validate .vulnesis/sbom.cdx.json
 ```
 
 [`bom validate`](/sbom/read/import-and-validate/) scores completeness, including how many components name a supplier, which is often the reason to write an overlay in the first place.
@@ -145,8 +145,8 @@ The [sbom](/sbom/github-actions/sbom/), [aibom](/sbom/github-actions/aibom/) and
     bom-property: |
       acme:team=payments
     bom-overlay: |
-      .vulnetix/org-overlay.cdx.json
-      .vulnetix/overlay.cdx.json
+      .vulnesis/org-overlay.cdx.json
+      .vulnesis/overlay.cdx.json
     sign: true
   env:
     VULNESIS_BOM_SERIAL: payment-service-${{ github.ref_name }}

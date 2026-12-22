@@ -4,7 +4,7 @@ description: "Two code reviewers that use the same Vulnesis scanners and VDB as 
 order: 6
 sources: [belai/docs/vulnetix-review.md, belai/internal/profiles/builtin/vulnetix-review.json, pix-ai-coding-assistant/vulnetix/agents/pr-security-reviewer.md]
 checked: [belai@ea3372a1, pix-ai-coding-assistant@de11107]
-updated: 02 Nov 2026
+updated: 23 Dec 2026
 status: available
 ---
 
@@ -19,7 +19,7 @@ The extension shows findings in the editor as you work. Two other Vulnesis tools
 
 Belai is a terminal coding agent. `/vulnetix review` (also `/vulnetix` and `/vulnetix run`) runs these Vulnesis CLI scanners in the working directory: `sca`, `containers`, `sast`, `secrets`, `iac`, `malscan`, `sbom`, `aibom` and `cbom`. Then it runs `vulnesis fix --dry-run`, or `vulnesis fix --yes` when `vulnetix.autofix` is on.
 
-For each scanner with findings, a read-only agent (`belai:vulnetix-scanner`, limited to `Read`, `Grep` and `Glob`) reads the flagged code and its callers and decides whether each finding is real. The session then fixes the findings that have one clear fix, asks you about the ones that have several, and writes `.vulnetix/belai/code-review-report.md` with three sections:
+For each scanner with findings, a read-only agent (`belai:vulnetix-scanner`, limited to `Read`, `Grep` and `Glob`) reads the flagged code and its callers and decides whether each finding is real. The session then fixes the findings that have one clear fix, asks you about the ones that have several, and writes `.vulnesis/belai/code-review-report.md` with three sections:
 
 | Section | Contents |
 |---|---|
@@ -39,5 +39,5 @@ Strix brings Vulnesis to coding agents such as Claude Code. Its `pr-security-rev
 
 ## Using them alongside the extension
 
-- Both reviewers write their scan output and reports under the project's `.vulnetix/` directory, the same directory the language server reads `.vulnetix/memory.yaml` from. A suppression recorded there applies in the editor too; see [Suppressions](/vscode/findings/suppressions/).
+- Both reviewers write their scan output and reports under the project's `.vulnesis/` directory, the same directory the language server reads `.vulnesis/memory.yaml` from. A suppression recorded there applies in the editor too; see [Suppressions](/vscode/findings/suppressions/).
 - Both run the Vulnesis CLI with the CLI's own credential (`vulnesis auth login`), which is also what the language server uses. Their VDB lookups count against that key's daily limit.

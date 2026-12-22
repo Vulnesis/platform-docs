@@ -4,8 +4,8 @@ nav: Overview
 description: Sign the SBOMs the Vulnesis CLI writes with your CI runner's OIDC identity, and verify signatures and in-toto provenance with vulnesis attest verify.
 order: 1
 sources: [cli/cmd/attest.go, cli/internal/attest/verify.go, cli/internal/attest/roots.go, cli/internal/cdxsign/sign.go, vdb-cyclonedx/fulcio.go]
-checked: [cli@4c8c3b71c, vdb-cyclonedx@eaf787c]
-updated: 04 Nov 2026
+checked: [cli@c77a7656d, vdb-cyclonedx@eaf787c]
+updated: 23 Dec 2026
 ---
 
 Attestation is for teams that publish SBOMs and other artefacts and need consumers to trust where they came from, and for teams that consume artefacts and need to check that before they use them. It answers who produced a document and what its provenance claims, not what the document says. An [SBOM](/sbom/) lists the components, a [VEX](/vex/) document states whether each vulnerability affects you, and attestation signs and verifies either one.
@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: vulnesis cdx --sign
       - run: |
-          vulnesis attest verify .vulnetix/sbom.cdx.json \
+          vulnesis attest verify .vulnesis/sbom.cdx.json \
             --identity "https://github.com/${{ github.workflow_ref }}" \
             --issuer github
 ```
@@ -64,4 +64,4 @@ Verify an artefact in a workflow with the [attest GitHub Action](/attestation/gi
 
 ## Platform IaC
 
-There is no config-as-code for signing or verification: trust is set with flags, `SIGSTORE_ROOT_FILE`, or a committed `.vulnetix/trusted-root.pem`, and no kind covers it. The kinds that do exist are listed in the [kind catalogue](/platform-iac/kinds/catalogue/).
+There is no config-as-code for signing or verification: trust is set with flags, `SIGSTORE_ROOT_FILE`, or a committed `.vulnesis/trusted-root.pem`, and no kind covers it. The kinds that do exist are listed in the [kind catalogue](/platform-iac/kinds/catalogue/).

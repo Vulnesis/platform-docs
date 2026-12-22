@@ -11,7 +11,7 @@ sources:
   - vdb-api/internal/handler/ai_firewall_rules.go
   - website/src/pages/resolve/ai-firewall-tabs.ts
 checked: [ai-firewall@339de55, vdb-api@4145f0a, website@ad775f3]
-updated: 22 Dec 2026
+updated: 23 Dec 2026
 ---
 
 The AI Firewall is for organisations whose developers and pipelines send prompts to LLM providers through coding agents, SDKs and CI jobs. It puts one policy in front of that traffic: which providers and models may be used, which tools, MCP servers and skills an agent may carry, and which content, such as secrets, must never leave. Use it to control what goes to a model. Use the [MCP server](/mcp-server/) for the opposite direction: it is a tool your agent calls to look up vulnerability data, and it applies no policy to your traffic.
@@ -98,7 +98,7 @@ The AI Firewall app is at [ai-firewall.vulnes.is](https://ai-firewall.vulnes.is/
 
 ## Platform IaC
 
-The AI Firewall's config-as-code document is `.vulnetix/ai-firewall.yaml` with `apiVersion: vulnetix.com/v1` and `kind: AiFirewallPolicy`. `vulnesis ai-firewall export` writes it from the live policy and `vulnesis ai-firewall apply` reconciles the live policy to it (since CLI v4.0.0 both are aliases of the [config engine](/platform-iac/cli/imperative-commands/#aliases-of-the-config-engine), so `vulnesis config plan` shows the same result); every field is on [Policy file reference](/ai-firewall/reference/policy-file/). A file is a Platform IaC document by its content, so `vulnesis config validate` checks this one too, and `.vulnetix/ai-firewall.yaml` is one of three well-known files it reads. The same document also works under `.vulnetix/config`; define it in one place. See [Which files are Platform IaC documents](/platform-iac/cli/validate/#which-files-are-platform-iac-documents).
+The AI Firewall's config-as-code document is `.vulnesis/ai-firewall.yaml` with `apiVersion: vulnetix.com/v1` and `kind: AiFirewallPolicy`. `vulnesis ai-firewall export` writes it from the live policy and `vulnesis ai-firewall apply` reconciles the live policy to it (since CLI v4.0.0 both are aliases of the [config engine](/platform-iac/cli/imperative-commands/#aliases-of-the-config-engine), so `vulnesis config plan` shows the same result); every field is on [Policy file reference](/ai-firewall/reference/policy-file/). A file is a Platform IaC document by its content, so `vulnesis config validate` checks this one too, and `.vulnesis/ai-firewall.yaml` is one of three well-known files it reads. The same document also works under `.vulnesis/config`; define it in one place. See [Which files are Platform IaC documents](/platform-iac/cli/validate/#which-files-are-platform-iac-documents).
 
 The kinds are [`AiFirewallPolicy`](/platform-iac/kinds/ai-firewall-policy/), [`AiProvider`](/platform-iac/kinds/ai-provider/) and [`AiGovernanceList`](/platform-iac/kinds/ai-governance-list/): the policy, the tenant's custom providers, and its tool, MCP server, skill and client allow and deny lists. The config engine applies all three, and each has a Terraform resource ([Terraform and OpenTofu](/platform-iac/terraform/)). A guardrail can take a `when`, a CEL expression over the request's provider, model, client, tools, MCP servers and skills; see [CEL rule expressions](/platform-iac/reference/cel/).
 

@@ -4,8 +4,8 @@ nav: "GitLab CI"
 description: "Run Vulnesis in GitLab pipelines: credentials as CI/CD variables, a shared job template, gates, artifacts and reports, and the pipeline context the CLI reads."
 order: 5
 sources: [cli/internal/config/config.go, cli/install.sh, cli/cmd/scan.go, cli/cmd/exit_codes.go]
-checked: [cli@24498404a]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 ## Variables
@@ -56,7 +56,7 @@ The CLI detects GitLab from `GITLAB_CI` or `CI_JOB_ID` and attributes results fr
 ## One job per scanner
 
 ```yaml
-.vulnetix:
+.vulnesis:
   stage: security
   image: alpine:3.20
   before_script:
@@ -70,33 +70,33 @@ The CLI detects GitLab from `GITLAB_CI` or `CI_JOB_ID` and attributes results fr
     paths: [dist/]
 
 sca:
-  extends: .vulnetix
+  extends: .vulnesis
   script: [vulnetix sca --fail-on high -o dist/sbom.cdx.json]
 
 sast:
-  extends: .vulnetix
+  extends: .vulnesis
   script: [vulnetix sast --fail-on high -o dist/sast.sarif]
 
 secrets:
-  extends: .vulnetix
+  extends: .vulnesis
   script: [vulnetix secrets -o dist/secrets.sarif]
 
 iac:
-  extends: .vulnetix
+  extends: .vulnesis
   script: [vulnetix iac -o dist/iac.sarif]
 
 license:
-  extends: .vulnetix
+  extends: .vulnesis
   script:
     - vulnesis license --allow MIT,Apache-2.0,BSD-3-Clause
-    - cp .vulnetix/sbom.cdx.json dist/licenses.cdx.json
+    - cp .vulnesis/sbom.cdx.json dist/licenses.cdx.json
 
 cbom:
-  extends: .vulnetix
+  extends: .vulnesis
   script: [vulnetix cbom --output-file dist/cbom.cdx.json]
 ```
 
-Jobs in the same stage run in parallel. `license` takes no file output flag: copy `.vulnetix/sbom.cdx.json`, or print SPDX with `-o json-spdx`. `malscan` needs the installed dependencies, so run it in the job that installs them.
+Jobs in the same stage run in parallel. `license` takes no file output flag: copy `.vulnesis/sbom.cdx.json`, or print SPDX with `-o json-spdx`. `malscan` needs the installed dependencies, so run it in the job that installs them.
 
 ## GitLab reports
 
@@ -104,7 +104,7 @@ CycloneDX files can also be declared as a report for GitLab's own dependency fea
 
 ```yaml
 sca:
-  extends: .vulnetix
+  extends: .vulnesis
   script: [vulnetix sca -o dist/sbom.cdx.json]
   artifacts:
     when: always
@@ -119,7 +119,7 @@ What GitLab does with a `cyclonedx` report depends on your GitLab tier. Keep `pa
 
 ```yaml
 vulnetix-gate:
-  extends: .vulnetix
+  extends: .vulnesis
   script: [vulnetix scan --fail-on high,kev,malware --jail]
   allow_failure:
     exit_codes: [3]
@@ -129,7 +129,7 @@ vulnetix-gate:
 
 ## Sharing one setup
 
-Put the `.vulnetix` template in a central project and include it:
+Put the `.vulnesis` template in a central project and include it:
 
 ```yaml
 include:
@@ -138,7 +138,7 @@ include:
     file: /vulnetix.gitlab-ci.yml
 
 sca:
-  extends: .vulnetix
+  extends: .vulnesis
   script: [vulnetix sca --fail-on high -o dist/sbom.cdx.json]
 ```
 

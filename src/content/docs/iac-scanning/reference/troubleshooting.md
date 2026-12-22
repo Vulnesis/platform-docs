@@ -4,8 +4,8 @@ nav: Troubleshooting
 description: The errors and warnings vulnesis iac prints, the misconfigurations it quietly does not report, their causes and the fix for each.
 order: 50
 sources: [cli/cmd/scan.go, cli/cmd/quality_gate_enforce.go, cli/cmd/sarif_persist.go, cli/internal/sast/loader.go, cli/internal/sast/registry.go, cli/internal/sast/kinds.go, cli/internal/scanopts/surface.go, cli/internal/scanopts/failon.go]
-checked: [cli@v4.17.1]
-updated: 04 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 Use this page when `vulnesis iac` stops with an error, or reports less than you expect. Errors print as `Error: <message>` on stderr. [Exit codes](/iac-scanning/reference/output/#exit-codes) are on the output page.
@@ -45,9 +45,9 @@ Use this page when `vulnesis iac` stops with an error, or reports less than you 
 | Symptom or message | Cause | Fix |
 |---|---|---|
 | The build fails at a different severity from `--fail-on` | The organisation's quality gate replaced it | Run with `-v` to see `org policy applied: --severity <level>`. |
-| `.vulnetix/sast.sarif` holds SAST or secrets results | `sast`, `secrets` and `iac` write the same path | Pass `-o iac.sarif`. |
+| `.vulnesis/sast.sarif` holds SAST or secrets results | `sast`, `secrets` and `iac` write the same path | Pass `-o iac.sarif`. |
 | `/v2/cli.iac chunk 1/1 submit failed: <error>` | The upload failed | The exit code is unchanged. Check the credential with `vulnesis auth verify`. |
 
 ## Still stuck
 
-Collect the CLI version (`vulnesis version`), the exact command including every `--rule`, its output with `-v` (with the `Imported` line), the SARIF from `.vulnetix/sast.sarif` or your `-o` file, and `.vulnetix/memory.yaml` if a suppression is involved. For sign-in and upload errors, start with [Troubleshooting authentication](/cli/authentication/troubleshooting/).
+Collect the CLI version (`vulnesis version`), the exact command including every `--rule`, its output with `-v` (with the `Imported` line), the SARIF from `.vulnesis/sast.sarif` or your `-o` file, and `.vulnesis/memory.yaml` if a suppression is involved. For sign-in and upload errors, start with [Troubleshooting authentication](/cli/authentication/troubleshooting/).

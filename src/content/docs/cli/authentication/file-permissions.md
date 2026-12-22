@@ -4,25 +4,25 @@ nav: File permissions
 description: The modes the CLI sets on credential files, what it checks on read, and how to keep credentials out of repositories, images, logs and shell history.
 order: 7
 sources: [cli/pkg/auth/credentials.go, cli/pkg/auth/netrc.go, cli/pkg/auth/keyring.go]
-checked: [cli@24498404a]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 ## What the CLI sets and checks
 
 | Path | Mode | When |
 |---|---|---|
-| `~/.vulnetix/` (or `VULNESIS_CREDENTIALS_DIR`, or `--store-dir`) | `0700` | Created by `auth login` |
-| `~/.vulnetix/credentials.json` | `0600` | Every write |
-| `./.vulnetix/credentials.json` | `0600` | Every write |
+| `~/.vulnesis/` (or `VULNESIS_CREDENTIALS_DIR`, or `--store-dir`) | `0700` | Created by `auth login` |
+| `~/.vulnesis/credentials.json` | `0600` | Every write |
+| `./.vulnesis/credentials.json` | `0600` | Every write |
 | `~/.netrc` | `0600` | Every write by `package-firewall`, and checked on every read |
 
 Only netrc is checked when read: a group or other bit makes the CLI refuse it (`permissions are too open; run chmod 600 ...`). `credentials.json` is not re-checked, so a `umask` change, a restore from backup, `cp -r` or a bind mount can widen it unnoticed. Check it yourself:
 
 ```sh
-stat -c '%a %U %n' ~/.vulnetix ~/.vulnetix/credentials.json ~/.netrc 2>/dev/null   # Linux
-stat -f '%Lp %Su %N' ~/.vulnetix ~/.vulnetix/credentials.json ~/.netrc 2>/dev/null # macOS
-chmod 700 ~/.vulnetix && chmod 600 ~/.vulnetix/credentials.json ~/.netrc
+stat -c '%a %U %n' ~/.vulnesis ~/.vulnesis/credentials.json ~/.netrc 2>/dev/null   # Linux
+stat -f '%Lp %Su %N' ~/.vulnesis ~/.vulnesis/credentials.json ~/.netrc 2>/dev/null # macOS
+chmod 700 ~/.vulnesis && chmod 600 ~/.vulnesis/credentials.json ~/.netrc
 ```
 
 ## Never commit credentials
@@ -30,8 +30,8 @@ chmod 700 ~/.vulnetix && chmod 600 ~/.vulnetix/credentials.json ~/.netrc
 Before creating a project credential:
 
 ```sh
-printf '.vulnetix/\n' >> .gitignore
-printf '.vulnetix/\n' >> .dockerignore
+printf '.vulnesis/\n' >> .gitignore
+printf '.vulnesis/\n' >> .dockerignore
 ```
 
 `.dockerignore` matters as much as `.gitignore`: `COPY . .` puts the file into an image layer that `docker history` and every derived image can read. A credential that was pushed must be rotated; rewriting history does not recall clones. `vulnesis secrets` scans the tree and its git history for hardcoded credentials; see [Secrets](/secrets/).
@@ -43,20 +43,20 @@ Prefer `--store keyring` on a desktop session with GNOME Keyring or KWallet. On 
 Extended ACLs can grant access the mode bits do not show. Remove them:
 
 ```sh
-getfacl ~/.vulnetix/credentials.json
-setfacl -b ~/.vulnetix/credentials.json
+getfacl ~/.vulnesis/credentials.json
+setfacl -b ~/.vulnesis/credentials.json
 ```
 
-Under SELinux the files should carry the normal home label; `restorecon -Rv ~/.vulnetix` resets it after a move.
+Under SELinux the files should carry the normal home label; `restorecon -Rv ~/.vulnesis` resets it after a move.
 
 ## macOS
 
 `--store keyring` uses the login keychain, which is unlocked with your session. If the keychain is locked, the load fails and the source shows as `unusable` in `auth status`; unlock it and run again.
 
-Time Machine and other backups copy `~/.vulnetix/credentials.json` and `~/.netrc` in plain text unless the backup is encrypted. Exclude them, or use the keychain:
+Time Machine and other backups copy `~/.vulnesis/credentials.json` and `~/.netrc` in plain text unless the backup is encrypted. Exclude them, or use the keychain:
 
 ```sh
-tmutil addexclusion ~/.vulnetix/credentials.json
+tmutil addexclusion ~/.vulnesis/credentials.json
 ```
 
 ## Windows
@@ -64,7 +64,7 @@ tmutil addexclusion ~/.vulnetix/credentials.json
 Mode bits do not apply, and the CLI makes no permission check on `%USERPROFILE%\_netrc`. Restrict both files to your account and `SYSTEM` with their ACLs:
 
 ```powershell
-$dir = "$env:USERPROFILE\.vulnetix"
+$dir = "$env:USERPROFILE\.vulnesis"
 icacls $dir /inheritance:r
 icacls $dir /grant:r "$($env:USERNAME):(OI)(CI)F" "SYSTEM:(OI)(CI)F"
 icacls "$env:USERPROFILE\_netrc" /inheritance:r
@@ -95,13 +95,13 @@ In order of preference:
        VULNESIS_API_KEY="$(cat /run/secrets/vulnetix_api_key)" vulnesis scan --fail-on high
    ```
    `docker build --secret id=vulnetix_api_key,src=./api_key.txt --build-arg VULNESIS_ORG_ID=... .`
-4. **Your own credential bind-mounted read-only**, for local use only: `-v "$HOME/.vulnetix:/home/app/.vulnetix:ro"`, and run as your own user (`--user "$(id -u):$(id -g)"`), not root.
+4. **Your own credential bind-mounted read-only**, for local use only: `-v "$HOME/.vulnesis:/home/app/.vulnesis:ro"`, and run as your own user (`--user "$(id -u):$(id -g)"`), not root.
 
 Never:
 
 - `ENV VULNESIS_API_KEY=...` in a Dockerfile: it is in `docker history` and every derived image.
 - `--build-arg VULNESIS_API_KEY=...`: recorded in the image metadata.
-- `COPY .vulnetix/ ...`: puts the credential in a layer.
+- `COPY .vulnesis/ ...`: puts the credential in a layer.
 
 ## Shell history and argv
 

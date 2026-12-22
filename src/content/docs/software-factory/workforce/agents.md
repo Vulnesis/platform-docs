@@ -5,7 +5,7 @@ description: Agent profiles, the five modes, worker profiles, the built-in agent
 order: 1
 sources: [belai/docs/agent-profiles.md, belai/docs/guardian.md, vdb-site/api/internal/handler/factory_templates_guardian.go, belai/docs/fleet.md, belai/cmd/belai/agentcmd.go, vdb-site/docs/factory.md, vdb-site/api/internal/handler/factory_workforce.go]
 checked: [belai@ea3372a, vdb-site@fe1ff17, website@a31d470]
-updated: 03 Nov 2026
+updated: 23 Dec 2026
 ---
 
 An **agent** is a Belai profile: a name, a system prompt, the tools it may use, a mode, and limits. The Workforce page (`/resolve/factory-workforce`) lists your agents and crews and the workers running now.
@@ -41,7 +41,7 @@ An **agent** is a Belai profile: a name, a system prompt, the tools it may use, 
 | `guardrails` | Must be on for a worker |
 | `schedule`, `monitor_condition`, `reflection` | For scheduled and monitor agents, and to make the model reason before acting |
 
-Profiles are stored under `~/.vulnetix/belai/profiles/agents/` (or `$BELAI_HOME`), and synced to your library when the host runs `belai rc`.
+Profiles are stored under `~/.vulnesis/belai/profiles/agents/` (or `$BELAI_HOME`), and synced to your library when the host runs `belai rc`.
 
 ### Modes
 

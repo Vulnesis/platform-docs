@@ -3,8 +3,8 @@ title: Privacy and network use
 description: What the extension and the `vulnesis lsp` server send, to which host and when, how telemetry is switched off, and where credentials come from.
 order: 2
 sources: [vulnetix-vscode/src/shared/launch.ts, vulnetix-vscode/src/lsp/client.ts, vulnetix-vscode/src/constants.ts, vulnetix-vscode/src/cli/download.ts, cli/cmd/lsp.go, cli/internal/lsp/sca.go, cli/pkg/auth/credentials.go, cli/pkg/cache/cache.go]
-checked: [vulnetix-vscode@9ad08fa, cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [vulnetix-vscode@9ad08fa, cli@c77a7656d]
+updated: 23 Dec 2026
 status: available
 ---
 
@@ -35,7 +35,7 @@ The extension itself sends no telemetry. For the server process:
 
 ## Cache
 
-Dependency responses are cached on disk in `~/.vulnetix/cache/vdb/<cli-version>/`, shared with the CLI in your terminal.
+Dependency responses are cached on disk in `~/.vulnesis/cache/vdb/<cli-version>/`, shared with the CLI in your terminal.
 
 ## Credentials
 
@@ -46,12 +46,12 @@ There is no setting for an API key and no sign-in command. The server resolves c
 | 1 | `VULNESIS_API_TOKEN` (`VULNESIS_ORG_ID` optional) |
 | 2 | `VULNESIS_API_KEY` with `VULNESIS_ORG_ID` |
 | 3 | `VVD_ORG` with `VVD_SECRET` |
-| 4 | `.vulnetix/credentials.json` in the server's working directory (the workspace folder) |
-| 5 | `~/.vulnetix/credentials.json`, written by `vulnesis auth login` |
+| 4 | `.vulnesis/credentials.json` in the server's working directory (the workspace folder) |
+| 5 | `~/.vulnesis/credentials.json`, written by `vulnesis auth login` |
 | 6 | The Package Firewall entry for `packages.vulnes.is` in `~/.netrc` |
 | 7 | Built-in community credentials |
 
 So `vulnesis auth login` in a terminal is how you sign the editor in today. See [Authentication](/cli/).
 
 > [!CAREFUL] A project credentials file is read from the workspace
-> `.vulnetix/credentials.json` in the opened folder is a credential source. Do not commit one, and treat a cloned repository that contains one as untrusted.
+> `.vulnesis/credentials.json` in the opened folder is a credential source. Do not commit one, and treat a cloned repository that contains one as untrusted.

@@ -4,8 +4,8 @@ nav: Overview
 description: What vulnesis sast scans, which rules it runs, what it writes, and how it relates to vulnesis scan and the other Rego-engine commands.
 order: 1
 sources: [cli/cmd/specialized_scans.go, cli/cmd/scan.go, cli/internal/sast/engine.go, cli/internal/sast/kinds.go, cli/internal/sast/input.go, cli/internal/sast/language_filter.go, cli/internal/sast/loader.go]
-checked: [cli@4c8c3b7]
-updated: 04 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 SAST is for developers and reviewers who want flaws in the code they write, such as injection or unsafe calls, found on their own machine or in CI before the change merges. It reads your source, not your dependencies: use [SCA](/sca/) for vulnerabilities in the packages you depend on, and [Secrets](/secrets/) for hard-coded credentials.
@@ -51,8 +51,8 @@ Before compiling, the engine drops every rule whose declared languages are all a
 
 | Path | When |
 |---|---|
-| `<path>/.vulnetix/sast.sarif` | SARIF 2.1.0, written when there is at least one finding. A clean run deletes the file. |
-| `<path>/.vulnetix/memory.yaml` | Every run: counts, finding history, and suppressions recorded from `nosec` comments. |
+| `<path>/.vulnesis/sast.sarif` | SARIF 2.1.0, written when there is at least one finding. A clean run deletes the file. |
+| `<path>/.vulnesis/memory.yaml` | Every run: counts, finding history, and suppressions recorded from `nosec` comments. |
 | `-o <file>.sarif` | SARIF at a path you choose. |
 
 Signed in, the run also uploads the findings as a SAST snapshot in the Resolve Platform and prints its URL. Without credentials the community fallback is used and nothing is stored for you. See [Output formats](/sast/reference/output-formats/).

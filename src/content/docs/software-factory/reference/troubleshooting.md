@@ -5,7 +5,7 @@ description: The most common reasons a factory run does not start, waits or fail
 order: 50
 sources: [vdb-site/api/internal/handler/factory_access.go, vdb-site/api/internal/handler/factory_runs.go, vdb-site/api/internal/handler/forge_connections.go, vdb-site/api/internal/handler/factory_state.go, belai/internal/rc/preflight.go, belai/cmd/belai/rccmd.go]
 checked: [vdb-site@d2ea72f23, belai@ea3372a14]
-updated: 04 Nov 2026
+updated: 23 Dec 2026
 ---
 
 Start here when a run does not start, sits waiting, or fails. The API refuses a request with a code in `issues[].code`; [Error codes](/software-factory/reference/validation-codes/) lists every one. A run that waits or fails says why on the run page, on the card and in the [event stream](/software-factory/evidence/event-stream/).
@@ -44,9 +44,9 @@ Start here when a run does not start, sits waiting, or fails. The API refuses a 
 | Message | Cause | Fix |
 |---|---|---|
 | `the Vulnesis CLI is logged in with an API token, which the website does not accept for remote control` | Remote control needs a browser login | Run `vulnesis auth login` without `--token`, and unset `VULNESIS_API_TOKEN`. See [CLI authentication troubleshooting](/cli/authentication/troubleshooting/). |
-| `session sync is off, so the website cannot see or start sessions` | `sync.enabled` is off | Run `/sync on` in Belai, or set `"sync": {"enabled": true}` in `~/.vulnetix/belai/settings.json` |
+| `session sync is off, so the website cannot see or start sessions` | `sync.enabled` is off | Run `/sync on` in Belai, or set `"sync": {"enabled": true}` in `~/.vulnesis/belai/settings.json` |
 | `no directory to offer: nothing is trusted yet and no --dir was given` | No trusted project and no `--dir` | Run `belai rc --dir <path>`, or open `belai` in the project once and trust it |
 
 ## Still stuck
 
-Note the run's display key (such as `run_3f9a2c1e`) and its failure reason from the run page, and download its evidence zip if it has one. For a host, collect the output of `belai rc --status`, the check lines `belai rc` printed, and `~/.vulnetix/belai/rc/rc.log` if it runs with `--detach`. For a sign-in problem, add `vulnesis auth status` and `vulnesis version`.
+Note the run's display key (such as `run_3f9a2c1e`) and its failure reason from the run page, and download its evidence zip if it has one. For a host, collect the output of `belai rc --status`, the check lines `belai rc` printed, and `~/.vulnesis/belai/rc/rc.log` if it runs with `--detach`. For a sign-in problem, add `vulnesis auth status` and `vulnesis version`.

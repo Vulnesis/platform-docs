@@ -4,15 +4,15 @@ nav: triage
 description: Triage GitHub security alerts or your own scan findings against the VDB, record a decision for each, and write the decisions as VEX.
 order: 13
 sources: [cli/cmd/gh_dependabot.go, cli/internal/triage/vex.go]
-checked: [cli@v4.13.1]
-updated: 04 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 `vulnesis triage` takes a list of vulnerabilities, adds what the VDB knows about each, and records a decision. It has two sources, chosen with `--provider`:
 
 | Provider | Reads | Writes |
 |---|---|---|
-| `vulnetix` (default) | Vulnerability ids from the arguments, standard input, or the open findings in `.vulnetix/memory.yaml` | A VEX document and the decision in memory |
+| `vulnetix` (default) | Vulnerability ids from the arguments, standard input, or the open findings in `.vulnesis/memory.yaml` | A VEX document and the decision in memory |
 | `github` | The repository's Dependabot, code scanning and secret scanning alerts, through the GitHub API | A report |
 
 ```bash
@@ -33,8 +33,8 @@ vulnesis triage status [flags]
 | `--format` | string | `tui` | `tui`, `json` or `text`, for the `github` provider |
 | `--include-guidance` | bool | `true` | Add CWE remediation guidance |
 | `--vex-format` | string | `cdx` | `vulnetix` provider: `openvex`, `cdx` or `json` |
-| `--vex-output` | string | `.vulnetix/sbom.cdx.json` | Where the VEX is written |
-| `--memory-dir` | string | `.vulnetix` | The memory directory to read and update |
+| `--vex-output` | string | `.vulnesis/sbom.cdx.json` | Where the VEX is written |
+| `--memory-dir` | string | `.vulnesis` | The memory directory to read and update |
 | `--disable-memory` | bool | `false` | Do not update memory |
 | `--pkg`, `--version`, `--ecosystem` | string | | The package, installed version and ecosystem, for a vulnerability that is not in memory |
 | `--vex-status` | string | | Decide without prompting: `not_affected`, `affected`, `fixed`, `under_investigation` |
@@ -66,7 +66,7 @@ vulnesis triage -p github --tool all
 # Decide two CVEs without prompting, and write OpenVEX
 vulnesis triage CVE-2021-44228 CVE-2022-22965 \
   --vex-status not_affected --vex-justification vulnerable_code_not_in_execute_path \
-  --vex-format openvex --vex-output .vulnetix/triage.openvex.json
+  --vex-format openvex --vex-output .vulnesis/triage.openvex.json
 
 # Is gh ready?
 vulnesis triage status -p github

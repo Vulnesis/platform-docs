@@ -3,8 +3,8 @@ title: vulnesis cdx
 description: Generate one local CycloneDX SBOM from manifests, installed packages, container files, pipelines, scripts and compiled binaries, with no network calls.
 order: 1
 sources: [cli/cmd/cdx.go, cli/internal/scanopts/deployment.go, cli/internal/scanopts/authorship.go, cli/internal/cdx/authorship.go]
-checked: [cli@4c8c3b71c]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 `vulnesis cdx` writes one CycloneDX JSON document for a directory. It makes no network calls (except Fulcio and Rekor with `--sign`), no VDB lookups and no uploads, updates no memory, runs no quality gate, pulls no image and needs no Docker or Podman daemon. `vulnesis sbom` is an alias.
@@ -42,7 +42,7 @@ Paths matched by `.gitignore` are skipped unless you pass `--cdx-include-ignored
 | `--exclude` | string, repeatable | | Glob of paths to skip during manifest discovery |
 | `--ignore` | string, repeatable | | Glob of paths to skip during local inventory discovery |
 | `-o`, `--output` | string | `pretty` | Terminal output: `pretty` (alias `table`), `json`, `cyclonedx-json`. The file is written whichever you choose. |
-| `--output-file` | string | `<path>/.vulnetix/sbom.cdx.json` | Where the CycloneDX document is written |
+| `--output-file` | string | `<path>/.vulnesis/sbom.cdx.json` | Where the CycloneDX document is written |
 | `--spec-version` | string | `1.7` | CycloneDX spec version: `1.6` or `1.7` |
 | `--no-manifests` | bool | `false` | Skip manifest and lock file parsing |
 | `--no-filesystem` | bool | `false` | Skip installed-package discovery |
@@ -85,7 +85,7 @@ Distro packages found with `--include-system` carry the `distro=`, `arch=`, `epo
 ## Examples
 
 ```bash
-# Write .vulnetix/sbom.cdx.json and print a summary
+# Write .vulnesis/sbom.cdx.json and print a summary
 vulnesis cdx
 
 # Print the CycloneDX JSON to stdout as well

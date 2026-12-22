@@ -4,11 +4,11 @@ nav: "containers"
 description: "The Vulnesis/cli/containers GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 2
 sources: [cli/containers/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/containers.md]
-checked: [cli@v4.24.2]
-updated: 03 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
-Installs the CLI and runs [`vulnesis containers`](/sca/containers/containers/) on `path`: Dockerfiles, Compose files, Kubernetes manifests and Helm charts, and the images they reference. It writes `.vulnetix/containers.sarif` and published results go to code scanning under the category `vulnetix/containers/`.
+Installs the CLI and runs [`vulnesis containers`](/sca/containers/containers/) on `path`: Dockerfiles, Compose files, Kubernetes manifests and Helm charts, and the images they reference. It writes `.vulnesis/containers.sarif` and published results go to code scanning under the category `vulnetix/containers/`.
 
 ```yaml
 steps:
@@ -40,12 +40,12 @@ Runs `vulnesis containers --path <path>`. Credentials are optional: without `org
 | `github-token` | Token for GitHub publishing, release assets and pull request comments | `${{ github.token }}` |
 | `attest` | Attest the written files with GitHub artifact attestations (needs id-token: write and attestations: write): true or false | `false` |
 | `release-tag` | Attach every file the command wrote to the GitHub release with this tag (needs contents: write) | - |
-| `vex` | VEX documents to apply before the gates, one path, directory or https URL per line (passed as --vex). VexSource documents under .vulnetix/config apply too | - |
+| `vex` | VEX documents to apply before the gates, one path, directory or https URL per line (passed as --vex). VexSource documents under .vulnesis/config apply too | - |
 | `fail-on` | Exit 1 when any of these hold, one per line or comma-separated: low, medium, high, critical, kev, malware, unpinned, exploit=poc and the rest of --fail-on | - |
 | `exclude` | Paths to skip, one glob per line (passed as --exclude) | - |
 | `rules` | External rule repositories in org/repo form, one per line (passed as --rule) | - |
 
-`vex` takes one path, directory or `https` URL per line. Each non-blank line becomes its own `--vex`, with no globbing, so the action does what [`--vex`](/vex/scans/vex-file/) does: a file or directory is read from the workspace, a URL is downloaded for the run, and a URL that cannot be fetched fails the scan. You do not need the input for the organization's own VEX. The `VexSource` documents under `.vulnetix/config` apply without it, and an authenticated scan (CLI v4.4.0 and later) also applies the statements the Resolve Platform holds for the repository, including those of `tea`, `s3` and `git` sources and of VEX documents ingested earlier, de-duplicated against this input. Use the input for extra or local documents, such as a vendor's file in the workspace. `--no-vex` in `args` turns all of it off, and a community-mode run applies none from the Resolve Platform; see [VEX in a scan](/vex/scans/vex-file/#statements-the-resolve-platform-holds). Available from CLI v4.3.0 (`Vulnesis/cli/containers@v0.0.1`).
+`vex` takes one path, directory or `https` URL per line. Each non-blank line becomes its own `--vex`, with no globbing, so the action does what [`--vex`](/vex/scans/vex-file/) does: a file or directory is read from the workspace, a URL is downloaded for the run, and a URL that cannot be fetched fails the scan. You do not need the input for the organization's own VEX. The `VexSource` documents under `.vulnesis/config` apply without it, and an authenticated scan (CLI v4.4.0 and later) also applies the statements the Resolve Platform holds for the repository, including those of `tea`, `s3` and `git` sources and of VEX documents ingested earlier, de-duplicated against this input. Use the input for extra or local documents, such as a vendor's file in the workspace. `--no-vex` in `args` turns all of it off, and a community-mode run applies none from the Resolve Platform; see [VEX in a scan](/vex/scans/vex-file/#statements-the-resolve-platform-holds). Available from CLI v4.3.0 (`Vulnesis/cli/containers@v0.0.1`).
 
 `args` is split on spaces and newlines. No shell quoting is applied, and nothing is evaluated.
 

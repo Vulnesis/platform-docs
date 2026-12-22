@@ -4,8 +4,8 @@ nav: Quickstart
 description: Apply a vendor's VEX document to a scan with --vex, read how many findings it hid, and check the document with vulnesis vex validate.
 order: 1.5
 sources: [cli/cmd/vex.go, cli/cmd/scan.go, cli/internal/vex/read.go, cli/internal/vex/vex.go]
-checked: [cli@v4.17.1]
-updated: 04 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 A supplier's VEX document says which of its vulnerabilities do not affect your product. This page applies one to a scan so the quality gates stop counting those findings, then checks the document is usable.
@@ -67,7 +67,7 @@ VEX: 1 statement(s) from 1 document(s), 1 hidden as VEX not affected, 0 effectiv
   CVE-2021-23337       VEX not affected (vendor.openvex.json)
 ```
 
-Only `not_affected` and `fixed` hide a finding. A statement that matched no finding adds a `note:` line asking you to check it describes this product. The hidden finding stays in `.vulnetix/sbom.cdx.json` with an `analysis` block.
+Only `not_affected` and `fixed` hide a finding. A statement that matched no finding adds a `note:` line asking you to check it describes this product. The hidden finding stays in `.vulnesis/sbom.cdx.json` with an `analysis` block.
 
 ## 4. Validate before relying on it
 

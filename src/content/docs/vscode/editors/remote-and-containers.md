@@ -4,8 +4,8 @@ nav: Remote and containers
 description: Pre-install the Vulnesis extension and CLI in Remote-SSH, WSL, Dev Containers, Codespaces, code-server, OpenVSCode Server, Gitpod, Coder and Firebase Studio.
 order: 2
 sources: [vulnetix-vscode/package.json, vulnetix-vscode/src/cli/resolve.ts, vulnetix-vscode/src/shared/launch.ts, cli/install.sh, cli/pkg/cache/cache.go, cli/pkg/auth/credentials.go]
-checked: [vulnetix-vscode@9ad08fa, cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [vulnetix-vscode@9ad08fa, cli@c77a7656d]
+updated: 23 Dec 2026
 status: available
 ---
 
@@ -33,7 +33,7 @@ curl -fsSL https://cli.vulnes.is/install.sh | sh
 > [!CAREFUL] The install directory must be on the extension host's PATH
 > The extension searches `PATH` as the extension host process sees it, which is often not a login shell's `PATH`. The Gitpod, Coder and Firebase Studio snippets below install to `~/.local/bin`. If the extension still offers to download, set `vulnetix.cli.path` to the full path in machine or user settings.
 
-The CLI keeps its dependency lookup cache in `~/.vulnetix/cache/vdb/` and credentials in `~/.vulnetix/credentials.json`. Persist `~/.vulnetix` to keep both across rebuilds.
+The CLI keeps its dependency lookup cache in `~/.vulnesis/cache/vdb/` and credentials in `~/.vulnesis/credentials.json`. Persist `~/.vulnesis` to keep both across rebuilds.
 
 ## Dev Containers
 
@@ -43,7 +43,7 @@ The CLI keeps its dependency lookup cache in `~/.vulnetix/cache/vdb/` and creden
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "postCreateCommand": "curl -fsSL https://cli.vulnes.is/install.sh | sudo sh",
   "mounts": [
-    "source=vulnetix-home,target=/home/vscode/.vulnetix,type=volume"
+    "source=vulnetix-home,target=/home/vscode/.vulnesis,type=volume"
   ],
   "customizations": {
     "vscode": { "extensions": ["vulnetix.vulnetix"] }
@@ -142,4 +142,4 @@ Pass a credential as an agent environment variable (`env = { VULNESIS_API_TOKEN 
 
 ## Credentials in remote workspaces
 
-The server process inherits the extension host's environment, and the CLI resolves credentials in its usual order: `VULNESIS_API_TOKEN`, then `VULNESIS_API_KEY` with `VULNESIS_ORG_ID`, then `.vulnetix/credentials.json` and `~/.vulnetix/credentials.json` on the remote side, then the community fallback. An environment variable is visible to every process in the workspace, so use a service-account credential for shared workspaces.
+The server process inherits the extension host's environment, and the CLI resolves credentials in its usual order: `VULNESIS_API_TOKEN`, then `VULNESIS_API_KEY` with `VULNESIS_ORG_ID`, then `.vulnesis/credentials.json` and `~/.vulnesis/credentials.json` on the remote side, then the community fallback. An environment variable is visible to every process in the workspace, so use a service-account credential for shared workspaces.

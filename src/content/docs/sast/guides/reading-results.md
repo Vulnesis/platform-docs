@@ -69,7 +69,7 @@ vulnesis sast --explain internal/lsp/server.go   # every rule that fired in one 
 | A rule ID | That rule alone, as `--rule-id` does. No SCA. | The rule's severity, kind and description (WHY IT MATTERS), then every place it fired (WHERE): production code first, grouped by file, three matched lines each (all of them with `-v`), then the test files. |
 | A file path | All rules, SCA skipped. | Each rule that fired in that file. |
 
-An explain run writes no `.vulnetix/` files, uploads nothing and does not use the result cache. Repeat the same `--path`, `--depth`, `--exclude` and `--rule` flags as the run you are explaining; the NEXT block does this for you. A rule supplied by a `--rule` pack can only be explained with that pack loaded.
+An explain run writes no `.vulnesis/` files, uploads nothing and does not use the result cache. Repeat the same `--path`, `--depth`, `--exclude` and `--rule` flags as the run you are explaining; the NEXT block does this for you. A rule supplied by a `--rule` pack can only be explained with that pack loaded.
 
 ## Test code
 

@@ -3,8 +3,8 @@ title: vulnesis fix
 description: Plan, apply and confirm dependency fixes with your own package manager, from the command line or inside a scan.
 order: 1
 sources: [cli/cmd/fix.go, cli/cmd/fix_autofix.go, cli/cmd/fix_prompt.go, cli/cmd/scan.go, cli/internal/fix/plan.go]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 `vulnesis fix` runs the SCA pipeline with remediation on. It finds the same vulnerabilities `vulnesis sca` finds, chooses a Safe Harbour target for each vulnerable package, edits the manifests, runs your package manager, and scans again to confirm. `vulnetix autofix` is an alias.
@@ -41,7 +41,7 @@ vulnesis scan --sca-autofix --yes
 3. **Choose manifests.** With more than one manifest to fix and neither `--manifest` nor `--yes`, `fix` asks which one (`0` for all). Without a terminal it stops with `multiple manifests have autofix candidates; pass --sca-autofix-manifest or --yes in non-interactive mode`.
 4. **Apply.** Manifests are edited, then the package manager runs once per manifest directory.
 5. **Confirm.** An SCA-only rescan runs. Findings the rescan no longer reports are marked resolved.
-6. **Record.** Resolved findings are written as OpenVEX to `.vulnetix/vex-autofix.json`. Packages with no safe version are written as risk-accepted to `.vulnetix/vex-risk-accepted.json`. Both are posted to the scan snapshot when you are signed in.
+6. **Record.** Resolved findings are written as OpenVEX to `.vulnesis/vex-autofix.json`. Packages with no safe version are written as risk-accepted to `.vulnesis/vex-risk-accepted.json`. Both are posted to the scan snapshot when you are signed in.
 
 `--dry-run` stops after step 3, prints the plan and the commands, and exits `0`. No gate is evaluated.
 

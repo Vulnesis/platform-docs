@@ -4,8 +4,8 @@ nav: Detection and exploit tests
 description: detection-rules writes Snort, Suricata, YARA and Nuclei content for an unpatched CVE, and exploit-test builds a command to prove a fix, but neither runs it.
 order: 5
 sources: [pix-ai-coding-assistant/skills/detection-rules/SKILL.md, pix-ai-coding-assistant/skills/exploit-test/SKILL.md, cli/internal/agent/capabilities.go]
-checked: [pix-ai-coding-assistant@7aebf02, cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [pix-ai-coding-assistant@7aebf02, cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 Both skills fetch content and write files. You run the engine or the command.
@@ -19,7 +19,7 @@ Detection content for a CVE when a patch is not available or not deployed yet.
 | Arguments | `<vuln-id>` |
 | Runs | `vulnesis vdb snort-rules`, `vulnesis vdb traffic-filters`, `vulnesis vdb yara-rules`, `vulnesis vdb nuclei` |
 | Grants | `Write` |
-| Writes | `.vulnetix/detection/<VULN_ID>/`: `snort.rules`, `suricata.rules`, `vuln.yar`, `nuclei-<id>.yaml` |
+| Writes | `.vulnesis/detection/<VULN_ID>/`: `snort.rules`, `suricata.rules`, `vuln.yar`, `nuclei-<id>.yaml` |
 
 Only the families in `derived.detection_stack` of [`capabilities.yaml`](/strix/reference/repository-files/#capabilitiesyaml) are fetched; the stack lists whichever of `nuclei`, `semgrep`, `yara`, `snort` and `suricata` are on `PATH`. With none installed it asks whether to fetch Snort, YARA and Nuclei anyway. A CVE with no rules in any family means no community detection content exists, not a failure.
 
@@ -34,18 +34,18 @@ A runnable command that shows whether a vulnerability path still responds, again
 | Arguments | `<vuln-id> [--target URL]` |
 | Runs | `vulnesis vdb exploits`, `vulnesis vdb ai-assisted-exploits get`, `vulnesis vdb nuclei get --format yaml` |
 | Grants | `Bash(nuclei:*)` |
-| Writes | `.vulnetix/exploit-test/<VULN_ID>.yaml` (Nuclei template) or `.py` (demo script) |
+| Writes | `.vulnesis/exploit-test/<VULN_ID>.yaml` (Nuclei template) or `.py` (demo script) |
 
 It picks the highest-fidelity option available:
 
 | Order | Option | Needs |
 |---|---|---|
-| 1 | `nuclei -t .vulnetix/exploit-test/<VULN_ID>.yaml -u "$TARGET"` | `nuclei` on `PATH` |
+| 1 | `nuclei -t .vulnesis/exploit-test/<VULN_ID>.yaml -u "$TARGET"` | `nuclei` on `PATH` |
 | 2 | `msfconsole -q -x "use <module>; set RHOSTS <target>; run; exit"` | A Metasploit module id and `msfconsole` |
-| 3 | `uv run --with requests .vulnetix/exploit-test/<VULN_ID>.py "$TARGET"` | An AI-assisted demo script |
+| 3 | `uv run --with requests .vulnesis/exploit-test/<VULN_ID>.py "$TARGET"` | An AI-assisted demo script |
 | 4 | A `curl` proof of concept from the exploit references | Nothing |
 
 > [!CAREFUL] Authorised targets only
-> The skill writes a `--target` placeholder when you give none and will not run a command against any target without your explicit confirmation. Run it only against systems you are authorised to test. Proof-of-concept code is never executed by the skill, and no credential or token is stored under `.vulnetix/exploit-test/`.
+> The skill writes a `--target` placeholder when you give none and will not run a command against any target without your explicit confirmation. Run it only against systems you are authorised to test. Proof-of-concept code is never executed by the skill, and no credential or token is stored under `.vulnesis/exploit-test/`.
 
 Use it after `fix` to compare behaviour before and after with the same payload, or to hand QA a reproducible check.

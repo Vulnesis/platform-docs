@@ -3,8 +3,8 @@ title: Code, secrets and infrastructure
 description: "Findings from the CLI's embedded rule set: the four rule kinds, their diagnostic sources and triggers, how findings are placed, and current editor limits."
 order: 3
 sources: [cli/internal/lsp/diagnostics.go, cli/internal/lsp/server.go, cli/internal/sast/kinds.go, cli/internal/sast/nosec.go, cli/cmd/scan.go, cli/cmd/lsp.go]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 status: available
 ---
 
@@ -39,7 +39,7 @@ The rule catalogue itself is documented with the scanners: [SAST](/sast/), [Secr
 The editor never walks git history for secrets: the server indexes with git disabled. `vulnesis scan` walks it by default (`--git-history`, default `true`), so a secret committed and later removed can appear in CI and not in the editor. That is expected, not drift.
 
 > [!CAREFUL] `nosec` comments do not suppress findings in the editor
-> `vulnesis scan` drops findings on a line carrying `# nosec` or `// nosec` (gosec syntax, also `nosec VNX-ID,VNX-ID` and line 1 for a whole file). The language server does not run that pass, so the editor still shows those findings. Use `.vulnetix/memory.yaml` or `vulnetix.suppressions` to hide them in the editor: see [Suppressions](/vscode/findings/suppressions/).
+> `vulnesis scan` drops findings on a line carrying `# nosec` or `// nosec` (gosec syntax, also `nosec VNX-ID,VNX-ID` and line 1 for a whole file). The language server does not run that pass, so the editor still shows those findings. Use `.vulnesis/memory.yaml` or `vulnetix.suppressions` to hide them in the editor: see [Suppressions](/vscode/findings/suppressions/).
 
 ## Not available yet
 

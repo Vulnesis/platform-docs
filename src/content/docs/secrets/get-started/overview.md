@@ -4,8 +4,8 @@ nav: Overview
 description: What vulnesis secrets finds, where it looks, what it sends to Vulnesis, and which pages cover each part.
 order: 1
 sources: [cli/cmd/specialized_scans.go, cli/cmd/scan.go, cli/internal/sast/kinds.go, cli/internal/sast/engine.go, cli/internal/sast/input.go, cli/internal/secretscan/inspect.go, cli/cmd/sarif_persist.go, cli/cmd/config_documents.go]
-checked: [cli@2449840]
-updated: 04 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 Secrets scanning is for teams that need to know whether a credential has been written into a repository, its history or its build artefacts, so it can be rotated before someone else finds it. Run it over a whole repository in CI or on demand. To stop a credential at `git commit` inside a coding agent, use the [Strix change guard](/strix/hooks/change-guard/); to stop one being sent to an LLM provider, use the [AI Firewall](/ai-firewall/policy/block-secrets/).
@@ -23,11 +23,11 @@ vulnesis scan --only secrets
 
 ## What a run does
 
-1. Walks `--path` (default `.`) to `--depth` (default `3`) levels, skipping `.git`, `node_modules`, `vendor`, `.venv`, `.tox`, `__pycache__`, `.cargo`, `.hg`, `.vulnetix`, anything matched by `--exclude` or `--ignore`, and anything your `.gitignore` files match.
+1. Walks `--path` (default `.`) to `--depth` (default `3`) levels, skipping `.git`, `node_modules`, `vendor`, `.venv`, `.tox`, `__pycache__`, `.cargo`, `.hg`, `.vulnesis`, anything matched by `--exclude` or `--ignore`, and anything your `.gitignore` files match.
 2. Loads each text file up to 1 MiB. A binary file is reduced to its printable strings, and an image's EXIF, IPTC and XMP metadata is read out. The `data:` values of Kubernetes `Secret` documents are base64-decoded.
 3. Reads up to 500 commits of git history, newest first, and adds up to 5,000 past file versions of up to 4 MiB each.
 4. Evaluates the rules. Each rule checks for a keyword or prefix first, extracts the token with a regular expression, drops documented example and placeholder values, and for most rules requires a minimum Shannon entropy.
-5. Prints the report grouped by credential, writes `.vulnetix/sast.sarif` and `.vulnetix/memory.yaml`, and exits `1` if a `--fail-on` gate is breached.
+5. Prints the report grouped by credential, writes `.vulnesis/sast.sarif` and `.vulnesis/memory.yaml`, and exits `1` if a `--fail-on` gate is breached.
 6. When you are authenticated, submits the findings to Vulnesis and prints a snapshot link.
 
 [What gets scanned](/secrets/guides/what-gets-scanned/) has the detail and the known blind spots.

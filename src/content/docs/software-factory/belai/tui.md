@@ -4,7 +4,7 @@ description: Find your way around Belai's terminal UI. The composer, the footer 
 order: 2
 sources: [belai/README.md, belai/docs/tui-design.md, belai/docs/session-controls.md, belai/docs/settings.md, belai/internal/tui]
 checked: [belai@35506b9]
-updated: 28 Oct 2026
+updated: 23 Dec 2026
 ---
 
 Run `belai` in a project directory to open the TUI:
@@ -58,7 +58,7 @@ Shortcuts use `ctrl`, `shift` and the function keys, never `alt`, because `alt` 
 
 ## Settings
 
-Belai reads a global settings file under `~/.vulnetix/belai/` and a project file at `.vulnetix/settings.json`. A project file cannot add MCP servers or firewalls, or switch sync on: a repository you clone can only make Belai more careful, never less. [Settings file](/software-factory/belai/settings-file/) lists every key.
+Belai reads a global settings file under `~/.vulnesis/belai/` and a project file at `.vulnesis/settings.json`. A project file cannot add MCP servers or firewalls, or switch sync on: a repository you clone can only make Belai more careful, never less. [Settings file](/software-factory/belai/settings-file/) lists every key.
 
 ## Related
 

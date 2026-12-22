@@ -4,8 +4,8 @@ nav: Quickstart
 description: Set your organisation's Quality Gate in a QualityGate document, apply it, run vulnesis scan and read the exit code, then add the Jail gate.
 order: 1.5
 sources: [cli/cmd/config.go, cli/cmd/config_engine_alias.go, cli/cmd/quality_gate_enforce.go, cli/cmd/scan.go, cli/cmd/jail.go, cli/cmd/jail_render.go]
-checked: [cli@v4.17.1]
-updated: 04 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 The Quality Gate decides whether one scan's findings fail a build, for every authenticated scan in your organisation. This page sets it, sees it applied, and adds the Jail gate after it.
@@ -19,8 +19,8 @@ The Quality Gate decides whether one scan's findings fail a build, for every aut
 ## 1. Declare the gate
 
 ```bash
-mkdir -p .vulnetix/config
-cat > .vulnetix/config/quality-gate.yaml <<'EOF'
+mkdir -p .vulnesis/config
+cat > .vulnesis/config/quality-gate.yaml <<'EOF'
 apiVersion: vulnetix.com/v1
 kind: QualityGate
 metadata:

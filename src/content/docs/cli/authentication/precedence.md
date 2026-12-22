@@ -15,15 +15,15 @@ The CLI reads these sources in order and uses the first complete one. Sources ar
 | 1 | `VULNESIS_API_TOKEN` | Non-empty | `token` |
 | 2 | `VULNESIS_API_KEY` and `VULNESIS_ORG_ID` | Both non-empty | `apikey` |
 | 3 | `VVD_ORG` and `VVD_SECRET` | Both non-empty | `sigv4` |
-| 4 | `./.vulnetix/credentials.json` (relative to the current directory) | Parses, has `org_id` or a token, and any keychain secret it references loads | from the file |
-| 5 | `~/.vulnetix/credentials.json`, or `$VULNESIS_CREDENTIALS_DIR/credentials.json` | Same | from the file |
+| 4 | `./.vulnesis/credentials.json` (relative to the current directory) | Parses, has `org_id` or a token, and any keychain secret it references loads | from the file |
+| 5 | `~/.vulnesis/credentials.json`, or `$VULNESIS_CREDENTIALS_DIR/credentials.json` | Same | from the file |
 | 6 | netrc entry `machine packages.vulnes.is` | `login` and `password` both present, file mode allows no group or other access | `apikey` |
 | 7 | Embedded community credential | Always, for VDB lookups only | `apikey` |
 
 What follows from the order:
 
 - **A stale `VULNESIS_API_TOKEN` hides every login.** `auth login` writes a file or a keychain entry; resolution never gets past source 1.
-- **A project file beats your own.** A `.vulnetix/credentials.json` in a repository you cloned signs you in as whoever wrote it, inside that directory. See [File permissions](/cli/authentication/file-permissions/#never-commit-credentials).
+- **A project file beats your own.** A `.vulnesis/credentials.json` in a repository you cloned signs you in as whoever wrote it, inside that directory. See [File permissions](/cli/authentication/file-permissions/#never-commit-credentials).
 - **Half an environment pair is ignored.** `VULNESIS_API_KEY` without `VULNESIS_ORG_ID` falls through to the files, which reads as "the variable did nothing".
 - **netrc is a full credential source.** Any `vulnesis package-firewall <ecosystem>` command writes it, so the CLI stays signed in after `auth logout`. See [netrc](/cli/authentication/netrc/).
 - **There is no `--source` flag and no `--store-dir` on read.** `--store-dir` only chooses where `auth login` writes. To read from a non-default directory, set `VULNESIS_CREDENTIALS_DIR`.
@@ -109,4 +109,4 @@ env -u VULNESIS_API_TOKEN -u VULNESIS_API_KEY -u VULNESIS_ORG_ID -u VVD_ORG -u V
   vulnesis auth status
 ```
 
-Run it outside any directory that has a `.vulnetix/credentials.json` to reach the home file.
+Run it outside any directory that has a `.vulnesis/credentials.json` to reach the home file.

@@ -3,8 +3,8 @@ title: Match the editor to CI
 description: The editor and CI run the same engine; this page maps editor settings to `vulnesis scan` flags and lists the differences that are expected.
 order: 2
 sources: [cli/cmd/scan.go, cli/cmd/fix.go, cli/internal/lsp/server.go, cli/internal/lsp/settings.go, vulnetix-vscode/package.json]
-checked: [cli@4c8c3b7, vulnetix-vscode@9ad08fa]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d, vulnetix-vscode@9ad08fa]
+updated: 23 Dec 2026
 status: available
 ---
 
@@ -17,7 +17,7 @@ The extension runs `vulnesis lsp` from the same CLI your pipeline runs, with the
 | `vulnetix.diagnostics.minimumSeverity` | `--severity <level>` | The editor hides findings; the CLI exits `1` when one meets the level |
 | `vulnetix.sca.safeHarbourStrategy` | `vulnesis fix --strategy` (`--sca-autofix-strategy` on `scan`) | Editor default `safest`, CLI default `stable` |
 | `vulnetix.sca.maxMajorBump` | `vulnesis fix --max-major-bump` (`--sca-autofix-max-major-bump` on `scan`) | Both default `0` |
-| `vulnetix.memory.path` | The `.vulnetix/` directory under `--path` | Both read `memory.yaml` suppressions |
+| `vulnetix.memory.path` | The `.vulnesis/` directory under `--path` | Both read `memory.yaml` suppressions |
 | `vulnetix.suppressions` | none | Editor only, by design |
 | `vulnetix.sca.enabled: false` | `--no-sca` | |
 

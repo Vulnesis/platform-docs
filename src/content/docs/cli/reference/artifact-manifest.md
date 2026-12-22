@@ -4,8 +4,8 @@ nav: Artifact manifest
 description: The JSON Lines file listing every file a Vulnesis command wrote, set with --artifact-manifest, and how the GitHub Actions upload, attest and attach those files.
 order: 6
 sources: [cli/internal/artifacts/manifest.go, cli/cmd/root.go, cli/action-lib/run.sh, cli/action-lib/release-assets.sh, cli/docs/github-publishing.md]
-checked: [cli@3e6fd831d]
-updated: 03 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 A CI step that uploads, attests or attaches what a scan wrote should not guess at paths. The artifact manifest lists them. Added in CLI v3.162.0.
@@ -38,7 +38,7 @@ jq -r .path "$VULNESIS_ARTIFACT_MANIFEST"
 
 ## What is recorded
 
-Every SARIF the CLI writes, including `sca.sarif`, `license.sarif` and the per-kind files under `.vulnetix/code-scanning/`; the scan SBOM; and the output of `cdx`, `cbom`, `aibom`, `malscan`, `jail`, `vex` and `analyze`. The signature (`.sig`), certificate (`.pem`) and in-toto (`.intoto.jsonl`) sidecars that `cdx --sign` writes are recorded too.
+Every SARIF the CLI writes, including `sca.sarif`, `license.sarif` and the per-kind files under `.vulnesis/code-scanning/`; the scan SBOM; and the output of `cdx`, `cbom`, `aibom`, `malscan`, `jail`, `vex` and `analyze`. The signature (`.sig`), certificate (`.pem`) and in-toto (`.intoto.jsonl`) sidecars that `cdx --sign` writes are recorded too.
 
 A file written twice appears twice. Readers keep the last entry per path and drop files that no longer exist. An unwritable manifest never fails the write it records: it costs the manifest, not the scan.
 

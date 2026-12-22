@@ -4,7 +4,7 @@ description: Run your own command at fixed points in a Belai session to log, lin
 order: 11
 sources: [belai/docs/hooks.md]
 checked: [belai@35506b9]
-updated: 28 Oct 2026
+updated: 23 Dec 2026
 ---
 
 A hook runs a command of yours at a fixed point in a session. It can log, lint, veto a tool call, or hand the model a short note.
@@ -33,7 +33,7 @@ A hook gets a JSON description of the event on standard input. Its exit code and
 
 ## Hook bundles
 
-A hook bundle is a directory, `~/.vulnetix/belai/hooks/<name>/`, with a `hooks.json` and its scripts. Bundles can be kept in your [library](/software-factory/workforce/library/) and installed on another host, but only on request: a hook is never synced automatically, because it is code that runs.
+A hook bundle is a directory, `~/.vulnesis/belai/hooks/<name>/`, with a `hooks.json` and its scripts. Bundles can be kept in your [library](/software-factory/workforce/library/) and installed on another host, but only on request: a hook is never synced automatically, because it is code that runs.
 
 `-allow-invalid-hooks` runs hooks that failed validation.
 

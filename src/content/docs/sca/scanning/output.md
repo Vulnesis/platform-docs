@@ -4,8 +4,8 @@ nav: Output
 description: The terminal views, the --output targets for CycloneDX and the JSON report, the result groups, and the display flags that never change the exit code.
 order: 3
 sources: [cli/cmd/scan.go, cli/internal/scanopts/surface.go, cli/internal/report/options.go, cli/internal/report/model.go, cli/internal/report/build.go, cli/internal/report/json.go]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 ## `--output`
@@ -92,8 +92,8 @@ These still work, are hidden from `--help`, and print one note at an interactive
 
 | Path | Content |
 |---|---|
-| `.vulnetix/sbom.cdx.json` | CycloneDX 1.7 SBOM: components, dependency tree, vulnerabilities, licence findings, VEX. Other passes (licence, binaries) merge into it rather than overwrite it. |
-| `.vulnetix/memory.yaml` | Scan state, finding history, triage decisions and reachability evidence. Off with `--disable-memory`. |
+| `.vulnesis/sbom.cdx.json` | CycloneDX 1.7 SBOM: components, dependency tree, vulnerabilities, licence findings, VEX. Other passes (licence, binaries) merge into it rather than overwrite it. |
+| `.vulnesis/memory.yaml` | Scan state, finding history, triage decisions and reachability evidence. Off with `--disable-memory`. |
 
 ## SBOM labels
 
@@ -101,4 +101,4 @@ These still work, are hidden from `--help`, and print one note at an interactive
 |---|---|
 | `--project`, `--cluster`, `--namespace`, `--environment`, `--tag key=value` | Deployment context on the SBOM and the snapshot. When a flag is absent the first set variable fills it: `VULNESIS_PROJECT`, `CI_PROJECT_NAME`; `VULNESIS_ENVIRONMENT`, `CI_ENVIRONMENT_NAME`, `ENVIRONMENT_NAME`; `VULNESIS_CLUSTER`, `CLUSTER_NAME`, `KUBERNETES_CLUSTER_NAME`; `VULNESIS_NAMESPACE`, `POD_NAMESPACE`, `KUBERNETES_NAMESPACE`. |
 | `--bom-manufacturer`, `--lifecycle` | BOM authoring identity. See [SBOM](/sbom/). |
-| `--vex-file <path>`, `--vex <path or https URL>` | Apply third-party VEX before gates are evaluated. Repeatable. A scan also reads the `VexSource` documents declared in `.vulnetix/config` (CLI v4.2.0). `--no-vex` ignores all of it. See [VEX in a scan](/vex/scans/vex-file/). |
+| `--vex-file <path>`, `--vex <path or https URL>` | Apply third-party VEX before gates are evaluated. Repeatable. A scan also reads the `VexSource` documents declared in `.vulnesis/config` (CLI v4.2.0). `--no-vex` ignores all of it. See [VEX in a scan](/vex/scans/vex-file/). |

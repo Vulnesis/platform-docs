@@ -249,13 +249,13 @@ Both are valid, and a document is exactly one of them.
 
 | Form | Where | Shape |
 |---|---|---|
-| Repository file | `.vulnetix/license-exceptions.yaml` | `blanket` and `packages` at the top level. `metadata` is optional. |
-| Config | A document under `.vulnetix/config` | `metadata` and `spec` are required, and `blanket` and `packages` sit under `spec` |
+| Repository file | `.vulnesis/license-exceptions.yaml` | `blanket` and `packages` at the top level. `metadata` is optional. |
+| Config | A document under `.vulnesis/config` | `metadata` and `spec` are required, and `blanket` and `packages` sit under `spec` |
 
-The fields in the table are the same in both. A licence file written before documents carried `apiVersion` and `kind` is read as this kind from its well-known path, so an older repository keeps working. `vulnesis license` and `vulnesis scan --evaluate-licenses` read the file, or the document under `.vulnetix/config`, unless `--exceptions-file` names one. Defining it in both places, or twice, is an error. See [Which files are Platform IaC documents](/platform-iac/cli/validate/#which-files-are-platform-iac-documents). In GitHub Actions the [license action](/sca/github-actions/license/) reads the same files.
+The fields in the table are the same in both. A licence file written before documents carried `apiVersion` and `kind` is read as this kind from its well-known path, so an older repository keeps working. `vulnesis license` and `vulnesis scan --evaluate-licenses` read the file, or the document under `.vulnesis/config`, unless `--exceptions-file` names one. Defining it in both places, or twice, is an error. See [Which files are Platform IaC documents](/platform-iac/cli/validate/#which-files-are-platform-iac-documents). In GitHub Actions the [license action](/sca/github-actions/license/) reads the same files.
 
 ```yaml
-# The repository file form, .vulnetix/license-exceptions.yaml
+# The repository file form, .vulnesis/license-exceptions.yaml
 apiVersion: vulnetix.com/v1
 kind: LicenseExceptions
 blanket:

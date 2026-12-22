@@ -5,7 +5,7 @@ description: "The Vulnesis/cli/gha-actions GitHub Action: inputs, outputs and a 
 order: 49
 sources: [cli/gha-actions/action.yml, cli/tools/actiongen/spec.go, cli/tools/actiongen/catalog.go]
 checked: [cli@v4.24.2]
-updated: 06 Nov 2026
+updated: 23 Dec 2026
 generated: true
 ---
 
@@ -166,7 +166,7 @@ jobs:
 | `upload` | Publish the SARIF to Vulnesis as a snapshot (needs Vulnesis credentials): true or false | `false` |
 | `repo` | Repository as owner/name (default: this repository) | - |
 | `rule` | Only run these rule ids, one per line (passed as --rule) | - |
-| `output-file` | SARIF report path | `.vulnetix/gha-actions.sarif` |
+| `output-file` | SARIF report path | `.vulnesis/gha-actions.sarif` |
 
 ## Outputs
 

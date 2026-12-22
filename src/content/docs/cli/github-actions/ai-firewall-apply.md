@@ -5,7 +5,7 @@ description: "The Vulnesis/cli/ai-firewall-apply GitHub Action: inputs, outputs 
 order: 40
 sources: [cli/ai-firewall-apply/action.yml, cli/tools/actiongen/spec.go, cli/tools/actiongen/catalog.go]
 checked: [cli@v4.24.2]
-updated: 06 Nov 2026
+updated: 23 Dec 2026
 generated: true
 ---
 
@@ -139,7 +139,7 @@ jobs:
 | `github-token` | Token for GitHub publishing, release assets and pull request comments | `${{ github.token }}` |
 | `attest` | Attest the written files with GitHub artifact attestations (needs id-token: write and attestations: write): true or false | `false` |
 | `release-tag` | Attach every file the command wrote to the GitHub release with this tag (needs contents: write) | - |
-| `file` | Policy file (default: .vulnetix/ai-firewall.yaml) | - |
+| `file` | Policy file (default: .vulnesis/ai-firewall.yaml) | - |
 | `dry-run` | Print the plan without changing anything: true or false | `false` |
 | `prune` | Delete server objects the file does not mention: true or false | `false` |
 | `baseline-required` | Fail if the baseline cannot be fetched: true or false | `true` |

@@ -4,8 +4,8 @@ nav: Validate documents
 description: The offline config-as-code commands that validate documents against their kind's schema, list known kinds and print a kind's schema, with flags and exit codes.
 order: 1
 sources: [cli/internal/platformiac/discover.go, cli/internal/platformiac/doc.go, cli/docs/platform-iac.md, cli/cmd/config_documents.go, cli/cmd/config_documents_test.go, cli/cmd/exit_codes.go, cli/main.go, config-schemas/schemas.go]
-checked: [cli@3e6fd831d, config-schemas@45c1b24]
-updated: 03 Nov 2026
+checked: [cli@c77a7656d, config-schemas@45c1b24]
+updated: 23 Dec 2026
 ---
 
 Three subcommands of `vulnesis config` work on config documents without credentials or network access. They were added in CLI v3.153.0. Since v3.164.0 they follow [one rule for what a document is](#which-files-are-platform-iac-documents).
@@ -24,13 +24,13 @@ vulnesis config validate [-f <file|dir|->]...
 
 | Flag | Type | Default | Meaning |
 |---|---|---|---|
-| `-f`, `--file` | string, repeatable | `.vulnetix/config` | A file, a directory (walked recursively), or `-` for standard input. |
+| `-f`, `--file` | string, repeatable | `.vulnesis/config` | A file, a directory (walked recursively), or `-` for standard input. |
 
 The command takes no positional arguments.
 
 ### What it reads
 
-- With no `-f`, it reads `.vulnetix/config/` under the current directory and the three [well-known files](#well-known-files). If there are none, it prints `no config documents (looked in .vulnetix/config and the well-known files)` and exits 0.
+- With no `-f`, it reads `.vulnesis/config/` under the current directory and the three [well-known files](#well-known-files). If there are none, it prints `no config documents (looked in .vulnesis/config and the well-known files)` and exits 0.
 - In a directory, it reads every file ending `.yaml`, `.yml` or `.json` (any case). Other files are ignored. A file with no `vulnetix.com/v1` content is skipped; see the rule below.
 - All the files are sorted by path before reading, so the order and the "first" of two duplicates do not depend on the order of `-f` flags. `-` sorts before any path.
 - A file can hold several documents separated by `---`. Empty and comment-only documents are skipped.
@@ -38,7 +38,7 @@ The command takes no positional arguments.
 
 ```sh
 vulnesis config validate
-vulnesis config validate -f .vulnetix/config/quality-gate.yaml
+vulnesis config validate -f .vulnesis/config/quality-gate.yaml
 vulnesis config validate -f gates/ -f extra.yaml
 cat gate.yaml | vulnesis config validate -f -
 ```
@@ -61,7 +61,7 @@ Each problem is one entry on standard output, starting with the file and the doc
     - at '/metadata': 'allOf' failed
       - at '/metadata/name': value must be 'default'
     - at '/spec/severity': value must be one of 'low', 'medium', 'high', 'critical'
-.vulnetix/config/strict.yaml (document 1): QualityGate "default" is already defined in - (document 1)
+.vulnesis/config/strict.yaml (document 1): QualityGate "default" is already defined in - (document 1)
 ```
 
 Then a summary goes to standard error as `Error: 2 of 3 documents invalid`. When everything is valid, standard output gets `3 documents valid in 2 files`.
@@ -83,7 +83,7 @@ One rule decides. A document is Platform IaC if and only if its `apiVersion` is 
 
 | Case | Result |
 |---|---|
-| A file in `.vulnetix/config` with no `vulnetix.com/v1` content (SARIF, CycloneDX, OpenVEX, memory, credentials) | Skipped. A note is printed only with `-v`. |
+| A file in `.vulnesis/config` with no `vulnetix.com/v1` content (SARIF, CycloneDX, OpenVEX, memory, credentials) | Skipped. A note is printed only with `-v`. |
 | A `vulnetix.com/v1` document of an unknown kind | Error |
 | A file that mixes documents with other content | Error |
 | A well-known file holding the wrong kind | Error |
@@ -92,20 +92,20 @@ One rule decides. A document is Platform IaC if and only if its `apiVersion` is 
 
 ### Well-known files
 
-Three documents have a fixed path outside `.vulnetix/config`, because other commands read them from there:
+Three documents have a fixed path outside `.vulnesis/config`, because other commands read them from there:
 
 | Path | Kind | Used by |
 |---|---|---|
-| `.vulnetix/ai-firewall.yaml` | `AiFirewallPolicy` | `ai-firewall apply` and `export` |
-| `.vulnetix/license-policy.yaml` | `LicensePolicy` | `license` and `scan --evaluate-licenses` |
-| `.vulnetix/license-exceptions.yaml` | `LicenseExceptions` | `license` and `scan --evaluate-licenses` |
+| `.vulnesis/ai-firewall.yaml` | `AiFirewallPolicy` | `ai-firewall apply` and `export` |
+| `.vulnesis/license-policy.yaml` | `LicensePolicy` | `license` and `scan --evaluate-licenses` |
+| `.vulnesis/license-exceptions.yaml` | `LicenseExceptions` | `license` and `scan --evaluate-licenses` |
 
-`config validate` reads them and the folder. A singleton kind may be defined in its well-known file or under `.vulnetix/config`, not both and not twice: that is an error that names both places. A licence file written before documents carried `apiVersion` and `kind` is read as its file's kind, so an older repository keeps working.
+`config validate` reads them and the folder. A singleton kind may be defined in its well-known file or under `.vulnesis/config`, not both and not twice: that is an error that names both places. A licence file written before documents carried `apiVersion` and `kind` is read as its file's kind, so an older repository keeps working.
 
 In v3, `config plan` and `config apply` read the folder only, and a well-known file named with `-f` is planned. From CLI v4.0.0 they read the well-known files too when no `-f` is given; see [Migrating from v3 to v4](/cli/get-started/migrating-to-v4/).
 
 > [!WHY] Why one rule
-> Before v3.164.0 a file's folder and name decided what it was, and `AiFirewallPolicy` had to stay out of `.vulnetix/config`. Now the content decides, so `.vulnetix/config` can sit beside SARIF or SBOM files the CLI wrote, and a repository can keep a policy in the path its command already reads.
+> Before v3.164.0 a file's folder and name decided what it was, and `AiFirewallPolicy` had to stay out of `.vulnesis/config`. Now the content decides, so `.vulnesis/config` can sit beside SARIF or SBOM files the CLI wrote, and a repository can keep a policy in the path its command already reads.
 
 ## vulnesis config kinds
 

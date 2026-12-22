@@ -3,8 +3,8 @@ title: vulnesis cbom
 description: Find cryptographic algorithms, certificates and crypto libraries in a project and write a CycloneDX cryptography BOM with post-quantum posture and a CI gate.
 order: 1
 sources: [cli/cmd/cbom.go, cli/internal/cbom/catalog/algorithms.json, cli/internal/cbom/catalog/libraries.json, cli/cmd/scan.go, cli/cmd/suppress.go]
-checked: [cli@4c8c3b71c]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 `vulnesis cbom` finds the cryptography a project uses, in source code and configuration, and writes a Cryptography Bill of Materials in CycloneDX. Each algorithm is classified for post-quantum posture and carries a per-country approval matrix.
@@ -43,7 +43,7 @@ Each algorithm also carries its CycloneDX `nistQuantumSecurityLevel` (0 to 6) an
 | `--depth` | int | `25` | Maximum recursion depth |
 | `--ignore` | string, repeatable | | Glob of paths to skip |
 | `-o`, `--output` | string | `pretty` | Terminal output: `pretty` (alias `table`), `json` (raw detections), `cyclonedx-json`. The file is written whichever you choose. |
-| `--output-file` | string | `<path>/.vulnetix/cbom.cdx.json` | Where the CBOM is written |
+| `--output-file` | string | `<path>/.vulnesis/cbom.cdx.json` | Where the CBOM is written |
 | `--spec-version` | string | `1.7` | `1.6` or `1.7` |
 | `--catalog` | string | | Catalog file to merge over the built-in one. See [CBOM catalog format](/sbom/cbom/catalog-format/). |
 | `--no-builtin-catalog` | bool | `false` | Use only `--catalog` |
@@ -73,7 +73,7 @@ The identity, deployment and signing flags arrived in CLI v4.15.0 and work as th
 ## Examples
 
 ```bash
-vulnesis cbom                                   # summary; writes .vulnetix/cbom.cdx.json
+vulnesis cbom                                   # summary; writes .vulnesis/cbom.cdx.json
 vulnesis cbom ./service -o json                 # raw detections as JSON
 vulnesis cbom -o cyclonedx-json                 # CycloneDX to stdout, still saved to the file
 vulnesis cbom --no-certs --no-deps              # source and configuration only
@@ -93,7 +93,7 @@ Posture and the standards matrix are carried in `vulnetix:crypto/*` properties. 
 
 ## Memory and resolved assets
 
-Detected assets are tracked in `.vulnetix/memory.yaml`. An asset that is missing from a later run is marked resolved and recorded in `.vulnetix/vex-cbom.openvex.json`.
+Detected assets are tracked in `.vulnesis/memory.yaml`. An asset that is missing from a later run is marked resolved and recorded in `.vulnesis/vex-cbom.openvex.json`.
 
 ## Ignoring an asset
 

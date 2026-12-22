@@ -4,8 +4,8 @@ nav: "github-publish"
 description: "The Vulnesis/cli/github-publish GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 5
 sources: [cli/github-publish/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/github-publish.md]
-checked: [cli@v4.24.2]
-updated: 03 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 Installs the CLI and publishes results that already exist into GitHub: SARIF to code scanning, a CycloneDX SBOM to the dependency graph and, with `release-tag`, files to a release. It scans nothing. Use it when the scan ran in another job, in another tool, or with a command whose action cannot publish.
@@ -39,8 +39,8 @@ Runs `vulnesis gha publish code-scanning | dependency-graph`. Credentials are op
 | `github-token` | Token for GitHub publishing, release assets and pull request comments | `${{ github.token }}` |
 | `attest` | Attest the written files with GitHub artifact attestations (needs id-token: write and attestations: write): true or false | `false` |
 | `release-tag` | Attach every file the command wrote to the GitHub release with this tag (needs contents: write) | - |
-| `sarif` | SARIF files to upload to code scanning, one per line (default: every .vulnetix/*.sarif under path) | - |
-| `sbom` | CycloneDX SBOM to submit to the dependency graph (default: .vulnetix/sbom.cdx.json under path) | - |
+| `sarif` | SARIF files to upload to code scanning, one per line (default: every .vulnesis/*.sarif under path) | - |
+| `sbom` | CycloneDX SBOM to submit to the dependency graph (default: .vulnesis/sbom.cdx.json under path) | - |
 | `campaigns` | Mirror Vulnesis remediation campaigns (Pro) as GitHub security campaigns (vulnesis gha publish campaigns). Run it as an organization-level scheduled job after code scanning has published: true or false | `false` |
 | `campaigns-org` | GitHub organization that owns the campaigns; defaults to the repository owner | - |
 | `campaigns-github-token` | GitHub token of an organization owner or security manager (a PAT or GitHub App token); the workflow token cannot manage campaigns. Defaults to github-token | - |
@@ -118,7 +118,7 @@ jobs:
 
 ## Behaviour
 
-- `sarif` is one SARIF file per line. Left out, it uploads every `.vulnetix/*.sarif` under `path`. `sbom` defaults to `.vulnetix/sbom.cdx.json`.
+- `sarif` is one SARIF file per line. Left out, it uploads every `.vulnesis/*.sarif` under `path`. `sbom` defaults to `.vulnesis/sbom.cdx.json`.
 - The step publishes only the targets switched on with `github-code-scanning` and `dependency-graph`. Both default to `false`.
 - A failure of this action fails the step, unlike the publish steps of the scanning actions, which warn. See [gha publish](/cli/commands/gha-publish/).
 - The token is `github-token`, default `github.token`. Repository advisories are not published by this action: the workflow token cannot create them.

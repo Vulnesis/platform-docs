@@ -3,8 +3,8 @@ title: Vulnerability skills
 description: The repo-impact, fix, verify-fix and dashboard skills, which check whether an advisory reaches a repository, apply a fix, prove it landed and show decisions.
 order: 3
 sources: [pix-ai-coding-assistant/skills/repo-impact/SKILL.md, pix-ai-coding-assistant/skills/fix/SKILL.md, pix-ai-coding-assistant/skills/fix/references/workflow.md, pix-ai-coding-assistant/skills/fix/references/memory-yaml-schema.md, pix-ai-coding-assistant/skills/verify-fix/SKILL.md, pix-ai-coding-assistant/skills/dashboard/SKILL.md, cli/cmd/scan.go]
-checked: [pix-ai-coding-assistant@7aebf02, cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [pix-ai-coding-assistant@7aebf02, cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 The usual sequence is `repo-impact`, then `fix`, then `verify-fix`, then [`vex-publish`](/strix/skills/attestations/#vex-publish). `dashboard` shows where a repository stands at any point.
@@ -26,7 +26,7 @@ It answers four questions in order, and each can end the enquiry:
 3. Is there a fixed version, and how far away is it?
 4. Is the vulnerable code reachable from this repository?
 
-It says which questions it could not answer. "Reachability unknown" is never reported as "unreachable". If `.vulnetix/memory.yaml` already has a current scan it reuses it and says it is a snapshot.
+It says which questions it could not answer. "Reachability unknown" is never reported as "unreachable". If `.vulnesis/memory.yaml` already has a current scan it reuses it and says it is a snapshot.
 
 ## fix
 
@@ -37,7 +37,7 @@ A concrete remediation for one triaged finding, applied with a rollback path.
 | Arguments | `<vuln-id>` |
 | Runs | `vulnesis vdb fixes`, `vulnesis vdb vuln`, `vulnesis vdb exploits`, `vulnesis vdb traffic-filters` when no fix exists, the package manager's dry run, `vulnesis scan` |
 | Grants | `Edit` |
-| Writes | Manifest and lockfile edits; `<file>.vulnetix-backup` copies first; the finding's entry in `.vulnetix/memory.yaml` |
+| Writes | Manifest and lockfile edits; `<file>.vulnesis-backup` copies first; the finding's entry in `.vulnesis/memory.yaml` |
 
 Fix types, best first:
 
@@ -71,7 +71,7 @@ What this repository already decided, read from the record rather than by scanni
 | | |
 |---|---|
 | Arguments | none |
-| Reads | `.vulnetix/memory.yaml` |
+| Reads | `.vulnesis/memory.yaml` |
 | Output | Open (vulnerable, investigating) and resolved (fixed, not affected, risk accepted, deferred) counts, an open table sorted by CWSS priority then severity, a resolved table, and suggested next steps |
 
 Use it when picking triage back up, before a release, or when joining a repository with a security history. It reads only the current repository.

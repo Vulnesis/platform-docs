@@ -3,8 +3,8 @@ title: Authentication
 description: The credentials every ecosystem sends to the Package Firewall, the header forms it accepts, and where the CLI finds and writes them.
 order: 3
 sources: [package-firewall/internal/auth/basic.go, package-firewall/internal/auth/cache.go, cli/cmd/package_firewall.go, cli/pkg/packagefirewall/config.go]
-checked: [package-firewall@333285f, cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [package-firewall@333285f, cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 Every ecosystem authenticates with the same pair against the host `packages.vulnes.is`:
@@ -47,8 +47,8 @@ password YOUR_API_KEY
 
 1. `VULNESIS_API_KEY` and `VULNESIS_ORG_ID` in the environment.
 2. `VVD_ORG` and `VVD_SECRET` (SigV4). The CLI exchanges them for a derived API key.
-3. `.vulnetix/credentials.json` in the current directory.
-4. `~/.vulnetix/credentials.json`.
+3. `.vulnesis/credentials.json` in the current directory.
+4. `~/.vulnesis/credentials.json`.
 5. The `machine packages.vulnes.is` entry in `~/.netrc`.
 
 A direct API key is checked against the VDB API before anything is written. If none is found the command exits 1 with `authentication required` and asks you to run `vulnesis auth login`.

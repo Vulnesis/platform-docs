@@ -4,8 +4,8 @@ nav: Suppression
 description: Exclude paths, mark a Terraform line with nosec, or record an ignore rule your organisation shares, for IaC findings.
 order: 3
 sources: [cli/internal/sast/nosec.go, cli/cmd/suppress.go, cli/cmd/suppress_filter.go, cli/internal/suppress/suppress.go, cli/cmd/scan.go]
-checked: [cli@2449840]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 Three methods, applied in this order before the report, SARIF, upload and gates:
@@ -14,7 +14,7 @@ Three methods, applied in this order before the report, SARIF, upload and gates:
 |---|---|---|
 | Path exclusion | Files never read | `--exclude`, `.gitignore` |
 | `nosec` comment | One line, or one file | The source file |
-| Ignore rule | Rule, file or both, in one repository | `.vulnetix/memory.yaml` and, when authenticated, your Vulnesis organisation |
+| Ignore rule | Rule, file or both, in one repository | `.vulnesis/memory.yaml` and, when authenticated, your Vulnesis organisation |
 
 ## Exclude paths
 
@@ -50,7 +50,7 @@ resource "aws_security_group" "bastion" {
 
 The finding is reported on the line the rule names. For `VNX-TF-002` that is the `cidr_blocks` line; for a rule that reports a missing setting (`VNX-TF-006` on an instance with no `metadata_options` block) it is the resource's header line. Check the line in the report before adding the comment.
 
-Each suppressed finding is recorded in `.vulnetix/memory.yaml` and, when authenticated, sent to Vulnesis as a suppression of type `nosec`.
+Each suppressed finding is recorded in `.vulnesis/memory.yaml` and, when authenticated, sent to Vulnesis as a suppression of type `nosec`.
 
 ## Ignore rules
 
@@ -68,7 +68,7 @@ vulnesis ignore add --category iac --rule VNX-TF-001 --file infra/site/bucket.tf
 | `--reason` | Free text. |
 | `--expires-in` | Days until it stops applying; `0` is never. |
 
-At least one of `--rule`, `--finding`, `--value` or `--file` is required. The rule is written to `.vulnetix/memory.yaml` and, when authenticated, saved to your organisation with the repository and branch. `vulnesis ignore list`, `vulnesis ignore remove` and `vulnesis ignore sync` manage them.
+At least one of `--rule`, `--finding`, `--value` or `--file` is required. The rule is written to `.vulnesis/memory.yaml` and, when authenticated, saved to your organisation with the repository and branch. `vulnesis ignore list`, `vulnesis ignore remove` and `vulnesis ignore sync` manage them.
 
 > [!CAREFUL] Line numbers do not narrow IaC rules
 > The matcher is given no line for IaC findings, so `--line` and `--line-range` are not applied. A rule with `--file` covers the whole file. To accept one resource, use a `nosec` comment on its line.

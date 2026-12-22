@@ -7,8 +7,8 @@ sources:
   - cli/install.sh
   - cli/cmd/auth.go
   - cli/cmd/agent.go
-checked: [mcp-server@1725a04, cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [mcp-server@1725a04, cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 Every prompt runs on your machine, not on the server. That is also why no code leaves your machine through this server: the alternative would be uploading your source to be scanned.
@@ -46,20 +46,20 @@ vulnesis auth status
 | `vulnetix_fix` | Writable manifests and the package manager | |
 | `vulnetix_dep_resolve` | The package manager (`npm ls`, `pnpm why`, `go mod why`, `cargo tree -i`) | |
 | `vulnetix_verify_fix` | The repo, to re-scan | |
-| `vulnetix_vex_publish` | `.vulnetix/memory.yaml` | `gh` to comment on a pull request |
+| `vulnetix_vex_publish` | `.vulnesis/memory.yaml` | `gh` to comment on a pull request |
 | `vulnetix_dependency_choice` | Manifests | |
 | `vulnetix_repo_impact` | The repo's manifests and lockfiles | |
 | `vulnetix_typosquat_check` | Manifests | |
 | `vulnetix_detection_rules` | Somewhere to write rules | Snort, YARA, Nuclei when installed |
 | `vulnetix_exploit_test` | A target you are authorised to test | Nuclei |
 | `vulnetix_secure_code_write` | The file or topic you are working on | |
-| `vulnetix_dashboard` | `.vulnetix/memory.yaml` only | |
+| `vulnetix_dashboard` | `.vulnesis/memory.yaml` only | |
 
-Third-party scanners are optional. `vulnesis agent capabilities` writes `.vulnetix/capabilities.yaml` with what it found on your machine, and the workflows read it to decide what to offer.
+Third-party scanners are optional. `vulnesis agent capabilities` writes `.vulnesis/capabilities.yaml` with what it found on your machine, and the workflows read it to decide what to offer.
 
 ## Shared state
 
-Several workflows read and write `.vulnetix/memory.yaml` in the repository: tracked findings, triage decisions and history. It is the CLI's file; the server never sees it. `vulnetix_dashboard` reads only that file.
+Several workflows read and write `.vulnesis/memory.yaml` in the repository: tracked findings, triage decisions and history. It is the CLI's file; the server never sees it. `vulnetix_dashboard` reads only that file.
 
 ## Which clients can run the steps
 

@@ -4,8 +4,8 @@ description: Read the virtual patches and countermeasures for an advisory, save 
 order: 1
 nav: defend
 sources: [cli/cmd/defend.go, cli/internal/defences/defences.go, cli/internal/defences/stack.go, cli/internal/defences/vdbsource.go, cli/internal/defences/control.go, cli/internal/scanopts/surface.go, cli/cmd/exit_codes.go]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 ```bash
@@ -68,7 +68,7 @@ On Pro, each rule also shows a `console` link to its catalogue entry.
 
 ### Fits your repo
 
-Formats are marked *fits your repo* from literal markers in the project. Up to 4,000 files of at most 512 KiB are read; `.git`, `node_modules`, `vendor`, `.vulnetix`, `.terraform`, `dist`, `target`, `.venv` and `__pycache__` are skipped.
+Formats are marked *fits your repo* from literal markers in the project. Up to 4,000 files of at most 512 KiB are read; `.git`, `node_modules`, `vendor`, `.vulnesis`, `.terraform`, `dist`, `target`, `.venv` and `__pycache__` are skipped.
 
 | Format | Marker |
 |---|---|

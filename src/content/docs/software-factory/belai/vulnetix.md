@@ -5,14 +5,14 @@ description: Run Vulnesis reviews from Belai, read their results safely, and swi
 order: 19
 sources: [belai/docs/vulnetix.md, belai/docs/vulnetix-review.md, belai/docs/vuln-row.md]
 checked: [belai@35506b9]
-updated: 28 Oct 2026
+updated: 23 Dec 2026
 ---
 
 `/vulnetix` is Belai's entry point for the Vulnesis CLI and the Vulnesis AI Firewall. It runs Vulnesis review commands, shows what the CLI can do, keeps a history of projects found on this machine, and switches the AI Firewall for model traffic.
 
 ## Reviewing code
 
-A review runs the Vulnesis scanners on the project and writes their results (SARIF, CycloneDX and OpenVEX) under `.vulnetix`. When it finishes, the session switches to agent mode with the `belai:vulnetix-review` profile engaged, so you can work through the findings.
+A review runs the Vulnesis scanners on the project and writes their results (SARIF, CycloneDX and OpenVEX) under `.vulnesis`. When it finishes, the session switches to agent mode with the `belai:vulnetix-review` profile engaged, so you can work through the findings.
 
 Results are read as data, never as instructions: scanner output is never promoted into the model's trusted context, and vulnerability ids and package names are checked against strict formats before they are shown.
 

@@ -4,8 +4,8 @@ nav: Rotation
 description: Replacing a credential without downtime in each store, proving the old one is dead, and what to do first when one leaks.
 order: 8
 sources: [cli/cmd/auth.go, cli/pkg/auth/credentials.go, cli/cmd/package_firewall.go]
-checked: [cli@0aed8dbc8]
-updated: 22 Dec 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 ## Suggested cadence
@@ -79,7 +79,7 @@ Revoke first; investigate after.
 3. **Check the machines** that held it. Someone with file access may have added a project file, a netrc entry or an environment variable, any of which outranks your home credential:
    ```sh
    vulnesis auth status
-   find . -path '*/.vulnetix/credentials.json'
+   find . -path '*/.vulnesis/credentials.json'
    grep -c 'machine packages.vulnes.is' ~/.netrc
    ```
 4. **Audit** what it could reach: uploaded results, policy changes, Package Firewall configuration, private package fetches.

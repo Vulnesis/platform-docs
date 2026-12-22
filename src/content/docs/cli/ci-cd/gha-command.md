@@ -4,8 +4,8 @@ nav: gha upload and status
 description: Publish every scanner report a GitHub Actions run produced, check what was recorded, and generate the scanner workflow.
 order: 4
 sources: [cli/cmd/gha.go, cli/cmd/gha_submit.go, cli/cmd/gha_setup.go, cli/internal/ghasetup/render.go, cli/internal/github]
-checked: [cli@24498404a]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 The posture subcommands (`gha workflows`, `actions`, `settings`, `org`, `audit`) are on [GitHub posture commands](/cli/commands/gha/).
@@ -110,7 +110,7 @@ Every scanner, and the exact job it adds, is on [Third-party scanners](/cli/ci-c
 vulnesis gha init [path] [--check] [--dry-run] [--force] [--ref <ref>] [--triggers pr|push|belai] [--runner <label>]
 ```
 
-Writes a repository's managed `.github/workflows/vulnetix.yml` from what it contains and `.vulnetix/workflow.yaml`, using the [granular actions](/cli/ci-cd/granular-actions/). `--check` writes nothing and exits 1 when the workflow has drifted from the policy. `--triggers` and `--runner` apply when there is no policy file yet.
+Writes a repository's managed `.github/workflows/vulnetix.yml` from what it contains and `.vulnesis/workflow.yaml`, using the [granular actions](/cli/ci-cd/granular-actions/). `--check` writes nothing and exits 1 when the workflow has drifted from the policy. `--triggers` and `--runner` apply when there is no policy file yet.
 
 ## Troubleshooting
 

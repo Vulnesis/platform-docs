@@ -1,15 +1,15 @@
 ---
 title: Policy as code with apply and export
 nav: Policy as code
-description: Keep the AI Firewall policy in .vulnetix/ai-firewall.yaml, review changes as pull requests, and apply them from CI with vulnesis ai-firewall apply.
+description: Keep the AI Firewall policy in .vulnesis/ai-firewall.yaml, review changes as pull requests, and apply them from CI with vulnesis ai-firewall apply.
 order: 5
 sources:
   - cli/cmd/ai_firewall_apply.go
   - cli/pkg/aifirewall/policy.go
   - cli/pkg/aifirewall/baseline.go
   - cli/pkg/auth/credentials.go
-checked: [cli@4c8c3b7]
-updated: 22 Dec 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 The policy file is the one config-as-code form the AI Firewall has. Every field is on [Policy file reference](/ai-firewall/reference/policy-file/). This page is the workflow.
@@ -20,11 +20,11 @@ Start from what is live, so the first apply changes nothing.
 
 ```bash
 vulnesis ai-firewall export
-git add .vulnetix/ai-firewall.yaml
+git add .vulnesis/ai-firewall.yaml
 vulnesis ai-firewall apply --dry-run
 ```
 
-`export` writes `.vulnetix/ai-firewall.yaml` with `metadata.org` set to your org and `spec.baseline.enabled: false`, and refuses to overwrite an existing file without `--force`. Applying an export straight back is a no-op, with two exceptions:
+`export` writes `.vulnesis/ai-firewall.yaml` with `metadata.org` set to your org and `spec.baseline.enabled: false`, and refuses to overwrite an existing file without `--force`. Applying an export straight back is a no-op, with two exceptions:
 
 - A live guardrail whose regex does not compile is exported as it is, and `apply` then refuses the file with `pattern does not compile`. That rule was never enforced: the gateway skips patterns it cannot compile. Fix or delete it.
 - Two live guardrails with the same name export as one entry, because guardrails are reconciled by name. The other shows as drift. Rename one in the Resolve Platform first.
@@ -41,7 +41,7 @@ vulnesis ai-firewall apply
 The dry run prints the same plan `apply` will execute, under a title that says nothing was changed:
 
 ```text
-  Policy file  .vulnetix/ai-firewall.yaml
+  Policy file  .vulnesis/ai-firewall.yaml
   Baseline     baseline recommended (2026.10.1) composed in
 
 Changes
@@ -103,10 +103,10 @@ Check the plan on pull requests and apply on `main`. The CLI needs both `VULNESI
 name: ai-firewall-policy
 on:
   pull_request:
-    paths: [.vulnetix/ai-firewall.yaml]
+    paths: [.vulnesis/ai-firewall.yaml]
   push:
     branches: [main]
-    paths: [.vulnetix/ai-firewall.yaml]
+    paths: [.vulnesis/ai-firewall.yaml]
 
 jobs:
   policy:

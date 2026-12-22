@@ -5,7 +5,7 @@ description: "The Vulnesis/cli/image GitHub Action: inputs, outputs and a workfl
 order: 57
 sources: [cli/image/action.yml, cli/tools/actiongen/spec.go, cli/tools/actiongen/catalog.go]
 checked: [cli@v4.24.2]
-updated: 06 Nov 2026
+updated: 23 Dec 2026
 generated: true
 ---
 
@@ -143,7 +143,7 @@ jobs:
 | `platform` | Platform to read from a multi-platform image, for example linux/arm64 | - |
 | `source` | Where to read the image: auto, registry, docker, podman or archive | - |
 | `no-upload` | Inventory locally only and record nothing: true or false | `false` |
-| `output-file` | Write the image's CycloneDX SBOM to this file | `.vulnetix/image.cdx.json` |
+| `output-file` | Write the image's CycloneDX SBOM to this file | `.vulnesis/image.cdx.json` |
 
 ## Outputs
 

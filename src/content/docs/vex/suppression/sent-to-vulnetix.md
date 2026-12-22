@@ -3,8 +3,8 @@ title: VEX sent to Vulnesis
 description: Which commands send VEX to /v2/cli.vex-ingest, how false-positive and won't-fix statements become suppression rules, and the limits and fields of each request.
 order: 3
 sources: [cli/cmd/vex_ingest.go, cli/pkg/vdb/api_cli_vex_ingest.go, cli/cmd/suppress_report.go, cli/pkg/vdb/identity_header.go, cli/internal/ghactx/oidc.go, vdb-api/internal/handler/v2_cli_vex_ingest.go, vdb-sca-match/suppression/ingest.go, vdb-cyclonedx/vexrules/classify.go]
-checked: [cli@v4.2.0, vdb-api@4145f0a, vdb-sca-match@ec6757e, vdb-cyclonedx@eaf787c]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d, vdb-api@4145f0a, vdb-sca-match@ec6757e, vdb-cyclonedx@eaf787c]
+updated: 23 Dec 2026
 ---
 
 When a command is authenticated, the VEX documents it read or wrote are sent, unchanged, to `POST /v2/cli.vex-ingest`. The server stores each one and classifies every statement. The CLI does not classify anything; it reports what the server did.
@@ -20,12 +20,12 @@ Sending is best effort. An unauthenticated run sends nothing, and a failed send 
 | Origin | Sent by | Documents |
 |---|---|---|
 | `scan_vex_file` | `scan`, `sca` and the other scan commands with `--vex-file`, `--vex` or a declared `VexSource`; `vex apply --upload` | The VEX documents the scan applied, including ones fetched from a URL |
-| `reconcile` | A scan's reconciliation | The VEX files the scan wrote under `.vulnetix/` |
+| `reconcile` | A scan's reconciliation | The VEX files the scan wrote under `.vulnesis/` |
 | `bom_enrich` | `bom enrich --vex` | The VEX files you passed |
 | `upload` | `vulnesis upload` of an OpenVEX or CSAF file | The uploaded file |
 | `bom_analysis` | `vulnesis gha upload` | A third-party CycloneDX document among the workflow artifacts that carries vulnerability analysis |
 | `triage` | `vulnesis triage` | The VEX file triage wrote |
-| `defend` | `vulnesis defend` | `.vulnetix/vex-compensating-controls.json` |
+| `defend` | `vulnesis defend` | `.vulnesis/vex-compensating-controls.json` |
 | `jail` | `vulnesis jail` | The jail verdict VEX |
 
 Before sending, the CLI drops a document that is not OpenVEX, CycloneDX or CSAF, drops one over 8 MiB, and drops exact duplicates by SHA-256. It sends at most 10 documents per request and splits larger sets. Each request has a 60 second timeout. A document's path is sent relative to the repository root when it is inside the repository, otherwise as its base name.
@@ -100,7 +100,7 @@ permissions:
   id-token: write
 ```
 
-A triage decision the CLI records, in `.vulnetix/memory.yaml` and as the OpenVEX `author`, follows the same order. Signed in, it names your account as `vulnetix:<account id>`, including the defaults the Vulnesis provider picks for you. Only an unauthenticated run falls back to your git `user.email`, or `user@host` when git has none. The embedded community key names no account.
+A triage decision the CLI records, in `.vulnesis/memory.yaml` and as the OpenVEX `author`, follows the same order. Signed in, it names your account as `vulnetix:<account id>`, including the defaults the Vulnesis provider picks for you. Only an unauthenticated run falls back to your git `user.email`, or `user@host` when git has none. The embedded community key names no account.
 
 ## Local suppressions
 

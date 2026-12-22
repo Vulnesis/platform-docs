@@ -9,7 +9,7 @@ sources:
   - mcp-server/src/tools/analysis.ts
   - mcp-server/src/prompts/generated.ts
 checked: [mcp-server@1725a04]
-updated: 02 Nov 2026
+updated: 23 Dec 2026
 ---
 
 A ticket arrives with an identifier. CVSS already said how bad it could be. The question is whether to act now, and how to justify the answer either way.
@@ -82,7 +82,7 @@ Give me the remediation plan for CVE-2021-44228 and say which action to take fir
 /mcp__vulnetix__vulnetix_verify_fix CVE-2021-44228
 ```
 
-`verify_fix` re-scans, gates on the result and writes the verdict to `.vulnetix/memory.yaml`.
+`verify_fix` re-scans, gates on the result and writes the verdict to `.vulnesis/memory.yaml`.
 
 ## If you cannot patch
 

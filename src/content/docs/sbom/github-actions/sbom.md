@@ -4,11 +4,11 @@ nav: "sbom"
 description: "The Vulnesis/cli/sbom GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 1
 sources: [cli/sbom/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/sbom.md]
-checked: [cli@v4.24.2]
-updated: 04 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
-Installs the CLI and runs [`vulnesis cdx`](/sbom/generate/cdx/), which writes one CycloneDX SBOM for the directory to `.vulnetix/sbom.cdx.json`. It can sign the SBOM with the runner's OIDC identity, attest it, submit it to the GitHub dependency graph and attach it to a release.
+Installs the CLI and runs [`vulnesis cdx`](/sbom/generate/cdx/), which writes one CycloneDX SBOM for the directory to `.vulnesis/sbom.cdx.json`. It can sign the SBOM with the runner's OIDC identity, attest it, submit it to the GitHub dependency graph and attach it to a release.
 
 ```yaml
 steps:

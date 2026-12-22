@@ -3,8 +3,8 @@ title: analyze
 description: vulnesis analyze graphs the repository's tech stack with cross-repo join keys and reports evidence-backed activity, security, quality and trust metrics.
 order: 3
 sources: [cli/cmd/analyze.go, cli/cmd/insights_upload.go, cli/internal/analyze/run.go, cli/internal/analyze/forge/auth.go, cli/internal/analyze/collect_contracts.go, cli/internal/analyze/collect_coupling.go, cli/internal/analyze/collect_egress.go, cli/schemas/vulnetix-analyze-report.schema.json]
-checked: [cli@24498404a]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 ```sh
@@ -51,7 +51,7 @@ On success it prints, for example, `GitHub authentication: ok (octocat via gh CL
 | `--no-trust` | off | Skip the open-source policy checks |
 | `--no-forge` | off | Skip GitHub; pull request, review and issue metrics are `not measured` |
 | `-o`, `--output` | `pretty` | Terminal format: `pretty`, `json` |
-| `--output-file <path>` | `<path>/.vulnetix/analyze.report.json` | Where the report is written |
+| `--output-file <path>` | `<path>/.vulnesis/analyze.report.json` | Where the report is written |
 | `--no-upload` | off | Do not submit the report |
 | `--fail-on-upload-error` | off | Exit non-zero if the report could not be stored |
 
@@ -59,7 +59,7 @@ Global flags apply; `--silent` also suppresses the `Wrote analysis report to ...
 
 ## What it produces
 
-- `.vulnetix/analyze.report.json`, validated against [the report schema](https://www.vulnes.is/schemas/vulnetix-analyze-report.schema.json) before it is written.
+- `.vulnesis/analyze.report.json`, validated against [the report schema](https://www.vulnes.is/schemas/vulnetix-analyze-report.schema.json) before it is written.
 - A terminal summary grouped by metric family.
 - When signed in, an upload to `/v2/cli.insights`, which feeds the Resolve Platform graph. The upload is best effort: a failure is reported and the command still succeeds, unless `--fail-on-upload-error` is set.
 

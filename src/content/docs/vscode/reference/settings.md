@@ -3,8 +3,8 @@ title: Settings
 description: Every `vulnetix.*` setting the extension contributes, with type, allowed values, default, scope, what reads it and when a change applies.
 order: 1
 sources: [vulnetix-vscode/package.json, vulnetix-vscode/src/shared/settings.ts, vulnetix-vscode/src/shared/manifests.ts, vulnetix-vscode/src/shared/launch.ts, vulnetix-vscode/src/extension.ts, vulnetix-vscode/src/lsp/client.ts, cli/internal/lsp/settings.go]
-checked: [vulnetix-vscode@9ad08fa, cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [vulnetix-vscode@9ad08fa, cli@c77a7656d]
+updated: 23 Dec 2026
 status: available
 ---
 
@@ -68,7 +68,7 @@ See [Dependencies](/vscode/findings/dependencies/).
 
 | Setting | Type and values | Default | Scope | Read by | Applies |
 |---|---|---|---|---|---|
-| `vulnetix.memory.path` | string: the `.vulnetix` directory or the `memory.yaml` file. Relative paths resolve against the workspace root. Empty uses `.vulnetix/`. | `""` | resource | Server | Live |
+| `vulnetix.memory.path` | string: the `.vulnesis` directory or the `memory.yaml` file. Relative paths resolve against the workspace root. Empty uses `.vulnesis/`. | `""` | resource | Server | Live |
 | `vulnetix.suppressions` | array of objects with `ruleId`, `findingId`, `path`, `reason` (strings, no other keys) | `[]` | resource | Server | Live |
 
 See [Suppressions](/vscode/findings/suppressions/).
@@ -93,6 +93,6 @@ The server validates every value it reads. A value of the wrong type, out of ran
   "vulnetix.diagnostics.minimumSeverity": "medium",
   "vulnetix.sca.safeHarbourStrategy": "stable",
   "vulnetix.sca.maxMajorBump": 1,
-  "vulnetix.memory.path": "security/.vulnetix"
+  "vulnetix.memory.path": "security/.vulnesis"
 }
 ```

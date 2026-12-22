@@ -3,8 +3,8 @@ title: Granular actions
 description: Run one job per language or package manager with sast/<language> and sca/<manager>, and keep coverage whole with a rest step.
 order: 3
 sources: [cli/tools/actiongen/catalog.go, cli/internal/sast/language_scope.go, cli/internal/scan/package_manager.go, cli/cmd/scan_scope.go]
-checked: [cli@v4.23.0]
-updated: 05 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 `Vulnesis/cli/sast` and `Vulnesis/cli/sca` scan a whole repository in one job. The granular actions scan part of one, so a repository can run languages in parallel and gate each on its own terms.
@@ -61,13 +61,13 @@ Every file has exactly one language or package manager, so jobs never overlap. F
 
 | | `sast/python` | `sca/npm` |
 |---|---|---|
-| File | `.vulnetix/sast.python.sarif` | `.vulnetix/sbom.npm.cdx.json`, `.vulnetix/sca.npm.sarif` |
+| File | `.vulnesis/sast.python.sarif` | `.vulnesis/sbom.npm.cdx.json`, `.vulnesis/sca.npm.sarif` |
 | Code scanning category | `vulnetix/sast/python/` | `vulnetix/sca/npm/` |
 | Tool name in Vulnesis | `Vulnesis SAST python` | `Vulnesis SCA npm` |
 
 Each job keeps its own history. A finding missing from a job is only compared with what that job scans, so `sast/python` never closes a JavaScript finding. Code scanning works the same way: an alert closes against a later upload in its own category.
 
-Moving a repository from `sast` to the granular actions starts new histories. Findings recorded under the old tool name are not compared with the new jobs, so close or review them in Vulnetix. Local `.vulnetix/memory.yaml` is not resolved by absence on a scoped `sca` run.
+Moving a repository from `sast` to the granular actions starts new histories. Findings recorded under the old tool name are not compared with the new jobs, so close or review them in Vulnetix. Local `.vulnesis/memory.yaml` is not resolved by absence on a scoped `sca` run.
 
 ## The whole-repository SBOM
 
@@ -89,10 +89,10 @@ Never run a public repository's pull request jobs on a self-hosted runner.
 vulnesis gha init --triggers pr --runner ''
 ```
 
-Writes `.github/workflows/vulnetix.yml` from what the repository contains and `.vulnetix/workflow.yaml`, and a Dependabot configuration when there is none. It refuses to replace a `vulnetix.yml` it did not write unless you pass `--force`. Re-run it after you change the policy.
+Writes `.github/workflows/vulnetix.yml` from what the repository contains and `.vulnesis/workflow.yaml`, and a Dependabot configuration when there is none. It refuses to replace a `vulnetix.yml` it did not write unless you pass `--force`. Re-run it after you change the policy.
 
 ```yaml
-# .vulnetix/workflow.yaml
+# .vulnesis/workflow.yaml
 version: 1
 triggers: pr        # pr, push, or belai (main plus belai/ pull requests)
 runner: ''          # a self-hosted label; empty uses ubuntu-latest

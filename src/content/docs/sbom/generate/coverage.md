@@ -4,8 +4,8 @@ description: The CI/CD files, shell scripts, recipe files and binary formats vul
 order: 2
 nav: Discovery coverage
 sources: [cli/cmd/cdx.go, cli/internal/scan/detector.go, cli/internal/binpkg/binpkg.go, cli/internal/binpkg/jar.go, vdb-sca-match/parse/local_extra.go]
-checked: [cli@4c8c3b71c, vdb-sca-match@ec6757e]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d, vdb-sca-match@ec6757e]
+updated: 23 Dec 2026
 ---
 
 ## CI/CD pipeline files
@@ -64,4 +64,4 @@ When you pass `--container-rootfs` or `--container-archive`, the file lists in t
 
 RPM databases are Berkeley DB or SQLite and need a native library to read file lists. RPM-based images get package components but no per-file attribution, so their binaries are never flagged unpackaged.
 
-`vulnesis containers` runs the same binary discovery and merges the packages into `.vulnetix/sbom.cdx.json`. Turn it off there with `--no-binary-package-analysis`.
+`vulnesis containers` runs the same binary discovery and merges the packages into `.vulnesis/sbom.cdx.json`. Turn it off there with `--no-binary-package-analysis`.

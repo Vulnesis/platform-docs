@@ -4,8 +4,8 @@ nav: gha publish
 description: Publish scan results into GitHub code scanning, the dependency graph, release assets, security advisories and campaigns, with flags, tokens and permissions.
 order: 6
 sources: [cli/cmd/gha_publish.go, cli/cmd/gha_publish_advisories.go, cli/cmd/gha_publish_campaigns.go, cli/cmd/scan.go, cli/internal/github, cli/internal/sast/github.go, cli/docs/github-publishing.md]
-checked: [cli@3e6fd831d]
-updated: 03 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 `vulnesis gha publish` sends results the CLI already wrote into GitHub, in the formats GitHub reads itself. It is independent of sending them to Vulnesis: it needs no Vulnesis credentials, and [`gha upload`](/cli/ci-cd/gha-command/) and the scan's own upload are unaffected by it.
@@ -44,7 +44,7 @@ vulnesis scan --github-publish code-scanning,dependency-graph
 
 At the end of the scan it publishes the scan's own results. It uploads an empty result set for each scanner that ran clean, so alerts that were fixed close. `code-scanning` forces `--no-cache`, because a cached run must never close an alert that is still real. A failure prints a warning only: the scan's exit code and its upload to Vulnesis are unaffected, and a community run with no Vulnesis credentials still publishes to GitHub.
 
-Add `--github-publish-dry-run` to see what would be published: it writes the per-kind SARIF files under `.vulnetix/code-scanning/` and prints the dependency graph snapshot, and submits nothing to GitHub.
+Add `--github-publish-dry-run` to see what would be published: it writes the per-kind SARIF files under `.vulnesis/code-scanning/` and prints the dependency graph snapshot, and submits nothing to GitHub.
 
 ```sh
 vulnesis scan --github-publish code-scanning,dependency-graph --github-publish-dry-run
@@ -59,13 +59,13 @@ vulnesis scan --github-publish code-scanning,dependency-graph --github-publish-d
 vulnesis gha publish code-scanning [--path .] [--sarif <file>]... [--out-dir <dir>] [--wait 2m] [--checkout-uri <uri>] [--dry-run] [--repo] [--sha] [--ref]
 ```
 
-Uploads every `.vulnetix/*.sarif` under `--path`, or each `--sarif`. The files are merged and split into one upload per scanner kind, with the category `vulnetix/<kind>/`, so a secrets upload never closes a SAST alert. Results get GitHub's line hash fingerprint where they lack one. The files that were uploaded are written to `.vulnetix/code-scanning/<kind>.sarif`.
+Uploads every `.vulnesis/*.sarif` under `--path`, or each `--sarif`. The files are merged and split into one upload per scanner kind, with the category `vulnetix/<kind>/`, so a secrets upload never closes a SAST alert. Results get GitHub's line hash fingerprint where they lack one. The files that were uploaded are written to `.vulnesis/code-scanning/<kind>.sarif`.
 
 | Flag | Default | Meaning |
 |---|---|---|
 | `--path` | `.` | Repository root the SARIF locations are relative to |
-| `--sarif` | every `.vulnetix/*.sarif` | A SARIF file to upload. Repeatable. |
-| `--out-dir` | `<path>/.vulnetix/code-scanning` | Where to write the per-kind SARIF that is uploaded |
+| `--sarif` | every `.vulnesis/*.sarif` | A SARIF file to upload. Repeatable. |
+| `--out-dir` | `<path>/.vulnesis/code-scanning` | Where to write the per-kind SARIF that is uploaded |
 | `--wait` | `2m` | How long to wait for GitHub to process each upload. `0` does not wait. |
 | `--checkout-uri` | | URI of the checkout the SARIF paths are relative to, when it is not the repository root |
 | `--dry-run` | `false` | Write the per-kind SARIF and upload nothing |
@@ -79,7 +79,7 @@ A run keeps its 25,000 most severe results, because code scanning rejects more, 
 vulnesis gha publish dependency-graph [--path .] [--sbom <file>] [--correlator <id>] [--dry-run] [--repo] [--sha] [--ref]
 ```
 
-Builds a dependency graph snapshot from a CycloneDX SBOM (default `<path>/.vulnetix/sbom.cdx.json`) and posts it to the repository.
+Builds a dependency graph snapshot from a CycloneDX SBOM (default `<path>/.vulnesis/sbom.cdx.json`) and posts it to the repository.
 
 | Snapshot field | Taken from |
 |---|---|
@@ -125,7 +125,7 @@ Drafts GitHub repository security advisories for this repository's own SAST find
 | Flag | Default | Meaning |
 |---|---|---|
 | `--path` | `.` | Repository root. Its manifest names the affected package. |
-| `--sarif` | `<path>/.vulnetix/sast.sarif` | SARIF to read. Repeatable. |
+| `--sarif` | `<path>/.vulnesis/sast.sarif` | SARIF to read. Repeatable. |
 | `--min-severity` | `high` | Lowest severity that gets an advisory: `critical`, `high`, `medium` or `low` |
 | `--max` | `10` | Most advisories to draft or update in one run |
 | `--dry-run` | `false` | Print what would be drafted and call nothing |

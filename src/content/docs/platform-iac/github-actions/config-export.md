@@ -5,7 +5,7 @@ description: "The Vulnesis/cli/config-export GitHub Action: inputs, outputs and 
 order: 47
 sources: [cli/config-export/action.yml, cli/tools/actiongen/spec.go, cli/tools/actiongen/catalog.go]
 checked: [cli@v4.24.2]
-updated: 06 Nov 2026
+updated: 23 Dec 2026
 generated: true
 ---
 
@@ -141,7 +141,7 @@ jobs:
 | `format` | yaml, hcl or sh | - |
 | `kind` | Only this kind | - |
 | `manager` | Only objects owned by this manager | - |
-| `output-file` | Where to write the documents | `.vulnetix/config-export.yaml` |
+| `output-file` | Where to write the documents | `.vulnesis/config-export.yaml` |
 
 ## Outputs
 

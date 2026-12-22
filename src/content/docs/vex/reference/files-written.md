@@ -1,14 +1,14 @@
 ---
 title: VEX the CLI writes
 nav: VEX files written
-description: Every VEX file the Vulnesis CLI writes under .vulnetix, the triage flags that write VEX, and the authorship fields those documents carry.
+description: Every VEX file the Vulnesis CLI writes under .vulnesis, the triage flags that write VEX, and the authorship fields those documents carry.
 order: 1
 sources: [cli/cmd/reconcile.go, cli/cmd/malscan.go, cli/cmd/cbom.go, cli/cmd/aibom.go, cli/cmd/fix_autofix.go, cli/cmd/jail_artifacts.go, cli/cmd/defend.go, cli/cmd/gh_dependabot.go, cli/internal/triage/vex.go]
-checked: [cli@4c8c3b71c]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
-## Files under `.vulnetix/`
+## Files under `.vulnesis/`
 
 | Path | Written by | Contents |
 |---|---|---|
@@ -21,7 +21,7 @@ updated: 02 Nov 2026
 | `jail.vex.json` | `jail` | The jail verdict |
 | `sbom.cdx.json` | `triage` (default `--vex-output`) | CycloneDX VEX analysis on the SBOM's vulnerabilities |
 
-`vulnesis vex apply --vex .vulnetix/ --bom .vulnetix/sbom.cdx.json` reads all of them. Non-VEX JSON files in the directory are skipped.
+`vulnesis vex apply --vex .vulnesis/ --bom .vulnesis/sbom.cdx.json` reads all of them. Non-VEX JSON files in the directory are skipped.
 
 ## Writing VEX from triage
 
@@ -30,12 +30,12 @@ updated: 02 Nov 2026
 | Flag | Default | Description |
 |---|---|---|
 | `--vex-format` | `cdx` | `openvex`, `cdx` or `json` |
-| `--vex-output` | `.vulnetix/sbom.cdx.json` | Where the VEX is written |
+| `--vex-output` | `.vulnesis/sbom.cdx.json` | Where the VEX is written |
 | `--vex-status` | | Non-interactive status: `not_affected`, `affected`, `fixed`, `under_investigation` |
 | `--vex-justification` | | For `not_affected`: `component_not_present`, `vulnerable_code_not_present`, `vulnerable_code_not_in_execute_path`, `vulnerable_code_cannot_be_controlled_by_adversary`, `inline_mitigations_already_exist` |
 
 ```bash
-vulnesis triage CVE-2024-0001 --provider vulnetix --vex-format openvex --vex-output .vulnetix/triage.openvex.json \
+vulnesis triage CVE-2024-0001 --provider vulnetix --vex-format openvex --vex-output .vulnesis/triage.openvex.json \
   --vex-status not_affected --vex-justification vulnerable_code_not_in_execute_path
 ```
 

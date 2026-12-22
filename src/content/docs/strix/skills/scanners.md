@@ -3,18 +3,18 @@ title: Scanner skills
 description: The sast-scan, secret-scan, iac-scan and container-scan skills, how they compose with Semgrep, Trivy, Grype and Syft, and the secure-code-write coaching skill.
 order: 4
 sources: [pix-ai-coding-assistant/skills/sast-scan/SKILL.md, pix-ai-coding-assistant/skills/secret-scan/SKILL.md, pix-ai-coding-assistant/skills/iac-scan/SKILL.md, pix-ai-coding-assistant/skills/container-scan/SKILL.md, pix-ai-coding-assistant/skills/secure-code-write/SKILL.md, cli/cmd/scan.go, cli/cmd/specialized_scans.go]
-checked: [pix-ai-coding-assistant@7aebf02, cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [pix-ai-coding-assistant@7aebf02, cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
-Each scanner skill wraps one CLI scanner, scopes it to what changed, renders a severity table, and records counts under `.vulnetix/`. The rules and flags of the scanners themselves are documented in their segments: [SAST](/sast/), [Secrets](/secrets/), [IaC](/iac-scanning/), [Containers](/sca/).
+Each scanner skill wraps one CLI scanner, scopes it to what changed, renders a severity table, and records counts under `.vulnesis/`. The rules and flags of the scanners themselves are documented in their segments: [SAST](/sast/), [Secrets](/secrets/), [IaC](/iac-scanning/), [Containers](/sca/).
 
 | Skill | CLI scanner | Optional local tools | Output file |
 |---|---|---|---|
-| `sast-scan` | `vulnesis sast -o json-sarif` | `semgrep`, when `.semgrep.yml` (or `.semgrep.yaml`, `semgrep.yml`, `semgrep.yaml`) exists | `.vulnetix/sast.<timestamp>.sarif`; `.vulnetix/sast/<branch>.summary.yaml` |
-| `secret-scan` | `vulnesis secrets -o json` | none | `.vulnetix/secrets.<timestamp>.json`; `.vulnetix/secrets/<timestamp>.summary.yaml` |
-| `iac-scan` | `vulnesis iac -o json` | `terraform` or `tofu`, only to suggest `terraform plan` | `.vulnetix/iac.<timestamp>.json`; `.vulnetix/iac/<timestamp>.summary.yaml` |
-| `container-scan` | `vulnesis containers -o json` | `trivy`, `grype`, `syft`, and `docker` or `podman` for `--image` | `.vulnetix/containers.<timestamp>.json`; `.vulnetix/containers/` |
+| `sast-scan` | `vulnesis sast -o json-sarif` | `semgrep`, when `.semgrep.yml` (or `.semgrep.yaml`, `semgrep.yml`, `semgrep.yaml`) exists | `.vulnesis/sast.<timestamp>.sarif`; `.vulnesis/sast/<branch>.summary.yaml` |
+| `secret-scan` | `vulnesis secrets -o json` | none | `.vulnesis/secrets.<timestamp>.json`; `.vulnesis/secrets/<timestamp>.summary.yaml` |
+| `iac-scan` | `vulnesis iac -o json` | `terraform` or `tofu`, only to suggest `terraform plan` | `.vulnesis/iac.<timestamp>.json`; `.vulnesis/iac/<timestamp>.summary.yaml` |
+| `container-scan` | `vulnesis containers -o json` | `trivy`, `grype`, `syft`, and `docker` or `podman` for `--image` | `.vulnesis/containers.<timestamp>.json`; `.vulnesis/containers/` |
 
 ## sast-scan
 

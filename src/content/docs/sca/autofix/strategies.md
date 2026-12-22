@@ -4,8 +4,8 @@ nav: Strategies
 description: Exactly how safest, stable, latest and rolling choose a target version, what is excluded first, and why a pick can be dropped from the plan.
 order: 2
 sources: [vdb-sca-match/version/pick.go, vdb-sca-match/version/scheme.go, vdb-sca-match/version/ecosystems.go, vdb-api/internal/handler/safe_harbour_picks.go, cli/internal/fix/resolve.go, cli/internal/fix/plan.go]
-checked: [vdb-sca-match@ec6757e, vdb-api@4145f0a, cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [vdb-sca-match@ec6757e, vdb-api@4145f0a, cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 A Safe Harbour version is a release of the package with no known vulnerability, exploit or end-of-life status, and no malware report. The VDB computes four picks per package with `vdb-sca-match` and returns them in the `/v2/cli.sca` response. The CLI reads them; it does not recompute them.
@@ -44,7 +44,7 @@ The CLI then applies these rules, in order, in `ResolveTarget`:
 | Target is lower than the installed version | Skipped: `target X would downgrade from Y` |
 | Target crosses more majors than `--max-major-bump` | Skipped: `target X is a new major version and the major-version cap is 0`, or `crosses more than N major version(s)` |
 
-A plan never downgrades. A `stable` pick below your version is dropped, not applied. A skipped package is written to `.vulnetix/vex-risk-accepted.json` when it has no safe version at all.
+A plan never downgrades. A `stable` pick below your version is dropped, not applied. A skipped package is written to `.vulnesis/vex-risk-accepted.json` when it has no safe version at all.
 
 The major-version cap also covers parent upgrades. A parent upgrade that crosses the cap is not applied; the plan falls back to a parent update or an override, or leaves the package manual with the reason, for example `the fix needs express 5.1.0, a new major version from 4.17.1, and the major-version cap is 0`.
 

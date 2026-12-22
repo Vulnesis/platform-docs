@@ -4,8 +4,8 @@ nav: Releases and URLs
 description: Where the config kind JSON Schemas are published, the pinned and latest URL forms, and what each release asset contains.
 order: 1
 sources: [config-schemas/README.md, config-schemas/.github/workflows/release.yml, config-schemas/cmd/schemacheck/main.go, config-schemas/schemas.go]
-checked: [config-schemas@v1.8.0, cli@v3.166.0]
-updated: 03 Nov 2026
+checked: [config-schemas@v1.8.0, cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 The schemas live in the public repository [`Vulnesis/config-schemas`](https://github.com/Vulnesis/config-schemas). It holds one JSON Schema (draft 2020-12) per kind, the shared definitions in `common.schema.json`, and example documents. Each release publishes every schema as a GitHub Release asset, and the asset URL is the schema's `$id`.
@@ -55,7 +55,7 @@ curl -fsSL https://github.com/Vulnesis/config-schemas/releases/download/v1.0.1/Q
 |---|---|
 | `<Kind>.schema.json` | The schema for one kind, with `$id` set to its pinned URL. |
 | `common.schema.json` | Shared definitions. Kind schemas `$ref` it by a relative path, so it resolves next to them. |
-| `vulnetix-config.schema.json` | A bundle for editors. It requires `apiVersion` and `kind`, restricts `kind` to the released kinds, and for each kind applies that kind's schema through `if`/`then`. Bind it to every file in `.vulnetix/config/`. |
+| `vulnetix-config.schema.json` | A bundle for editors. It requires `apiVersion` and `kind`, restricts `kind` to the released kinds, and for each kind applies that kind's schema through `if`/`then`. Bind it to every file in `.vulnesis/config/`. |
 | `index.json` | The release version, the `apiVersion`, and each kind with its file name and pinned schema URL. |
 | `SHA256SUMS` | SHA-256 of every file above, in `sha256sum` format. |
 | `<file>.sigstore.json` | A Sigstore bundle for each file above and for `SHA256SUMS`. See [Verify a release](/platform-iac/schemas/verify/). |

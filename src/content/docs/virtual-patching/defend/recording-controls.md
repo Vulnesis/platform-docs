@@ -4,8 +4,8 @@ description: What defend --record writes, how a recorded control changes scan ou
 order: 2
 nav: Recording controls
 sources: [cli/cmd/defend.go, cli/internal/defences/control.go, cli/internal/scanopts/failon.go, cli/internal/scanopts/fromcobra.go, cli/cmd/scan.go, cli/cmd/scan_report.go]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 A recorded control is your statement that a rule is deployed. The CLI cannot see your WAF, so it cannot check, and every output says so.
@@ -28,7 +28,7 @@ vulnesis defend CVE-2025-12345 --lane block --mode block \
 
 ## What is written
 
-### `.vulnetix/controls.json`
+### `.vulnesis/controls.json`
 
 ```json
 {
@@ -53,7 +53,7 @@ vulnesis defend CVE-2025-12345 --lane block --mode block \
 
 One entry per package the advisory is on in the last scan (or the `--package` you named). Recording again for the same advisory and package replaces the entry.
 
-### `.vulnetix/vex-compensating-controls.json`
+### `.vulnesis/vex-compensating-controls.json`
 
 An OpenVEX document regenerated from every unexpired control. Each statement is `affected`, with an action statement of the form:
 

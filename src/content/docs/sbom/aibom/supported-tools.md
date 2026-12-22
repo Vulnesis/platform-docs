@@ -4,8 +4,8 @@ description: Every AI coding agent, provider service and convention the AIBOM en
 order: 2
 nav: Agents and providers
 sources: [cli/internal/aibom/catalog/tools.json, cli/internal/aibom/aibomgen]
-checked: [cli@4c8c3b71c]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 Each entry below is detected by the environment and filesystem passes. The **Detection signals** column lists the catalog rules: environment-variable names and repo-relative path globs.
 
@@ -16,7 +16,7 @@ Each entry below is detected by the environment and filesystem passes. The **Det
 | AdaL | AdaL | `cli-agent` | config: `.adal/**`<br>instructions: `AGENTS.md`<br>skills: `.adal/skills/**` |
 | Aider | Aider | `cli-agent` | env: `AIDER_*`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`<br>config: `.aider/**`, `.aider.conf.yml`<br>ignore: `.aiderignore`<br>memory: `.aider.chat.history.md`, `.aider.input.history`<br>skills: `.aider/skills/**`<br>commit: `(?i)co-authored-by:\s*aider\s*\([^)]*\)\s*<aider@aider\.chat>`, `(?i)<aider@aider\.chat>` |
 | Amp | Sourcegraph | `cli-agent` | env: `AMP_API_KEY`, `AMP_SETTINGS_FILE`, `AMP_TOOLBOX`, `AMP_LOG_LEVEL`, `AMP_FORCE_BEL`, `AMP_SKIP_UPDATE_CHECK`<br>config: `.amp/**`, `.amp/settings.json`, `.amp/settings.jsonc`<br>instructions: `AGENTS.md`<br>plugins: `.amp/plugins/**`<br>skills: `.amp/skills/**`<br>commit: `(?i)co-authored-by:\s*amp\s*<amp@ampcode\.com>`, `(?i)<amp@ampcode\.com>`, `(?i)^\s*amp-thread:\s*https://` |
-| Claude Code | Anthropic | `cli-agent` | env: `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, `CLAUDE_CODE_*`, `CLAUDECODE`, `CLAUDE_PLUGIN_ROOT`<br>agents: `.claude/agents/**`<br>commands: `.claude/commands/**`<br>config: `.claude/settings.json`, `.claude/settings.local.json`, `.mcp.json`<br>hooks: `.claude/hooks/**`<br>ignore: `.claudeignore`<br>instructions: `CLAUDE.md`, `AGENTS.md`, `.claude/CLAUDE.md`<br>marketplace: `.claude-plugin/marketplace.json`, `**/.claude-plugin/plugin.json`<br>memory: `.claude/**/memory/**`, `.vulnetix/memory.yaml`<br>plugins: `.claude/plugins/**`<br>skills: `.claude/skills/**`, `skills-lock.json`<br>commit: `(?i)co-authored-by:\s*claude\b`, `(?i)^\s*claude-session:\s*https://claude\.ai`, `(?i)generated with \[?claude code`, `(?i)<noreply@anthropic\.com>` |
+| Claude Code | Anthropic | `cli-agent` | env: `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, `CLAUDE_CODE_*`, `CLAUDECODE`, `CLAUDE_PLUGIN_ROOT`<br>agents: `.claude/agents/**`<br>commands: `.claude/commands/**`<br>config: `.claude/settings.json`, `.claude/settings.local.json`, `.mcp.json`<br>hooks: `.claude/hooks/**`<br>ignore: `.claudeignore`<br>instructions: `CLAUDE.md`, `AGENTS.md`, `.claude/CLAUDE.md`<br>marketplace: `.claude-plugin/marketplace.json`, `**/.claude-plugin/plugin.json`<br>memory: `.claude/**/memory/**`, `.vulnesis/memory.yaml`<br>plugins: `.claude/plugins/**`<br>skills: `.claude/skills/**`, `skills-lock.json`<br>commit: `(?i)co-authored-by:\s*claude\b`, `(?i)^\s*claude-session:\s*https://claude\.ai`, `(?i)generated with \[?claude code`, `(?i)<noreply@anthropic\.com>` |
 | Codebuff | Codebuff | `cli-agent` | env: `CODEBUFF_*`<br>config: `.codebuff/**`, `codebuff.json`<br>ignore: `.codebuffignore`<br>instructions: `AGENTS.md`<br>skills: `.codebuff/skills/**` |
 | Command Code | Command | `cli-agent` | config: `.commandcode/**`<br>instructions: `AGENTS.md`<br>skills: `.commandcode/skills/**` |
 | Coro Code | Coro | `cli-agent` | env: `CORO_*`<br>config: `.coro/context.json` |

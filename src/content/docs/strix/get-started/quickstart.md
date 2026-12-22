@@ -4,8 +4,8 @@ nav: Quickstart
 description: Wire the Strix hooks into Claude Code or Codex, install the 18 skills, check both are live, and run your first skill in the agent.
 order: 1.5
 sources: [cli/cmd/agent.go, cli/internal/agent/install.go, cli/cmd/skills.go, cli/cmd/pix.go, pix-ai-coding-assistant/skills/typosquat-check/SKILL.md]
-checked: [cli@v4.17.1, pix-ai-coding-assistant@de11107e2]
-updated: 04 Nov 2026
+checked: [cli@c77a7656d, pix-ai-coding-assistant@de11107e2]
+updated: 23 Dec 2026
 ---
 
 This page puts Strix into the coding agent you already use: the hooks that stop a malicious install or a committed credential, and the skills you call by name.
@@ -58,7 +58,7 @@ Open your agent in a repository and ask whether a package name is safe:
 /vulnetix:typosquat-check expresss
 ```
 
-That is the Claude Code plugin's name. Installed through `npx skills` or `gh`, the skill is `/typosquat-check`. The skill answers `ALLOW`, `WARN` or `BLOCK` with its reason, and records the check in `.vulnetix/memory.yaml`.
+That is the Claude Code plugin's name. Installed through `npx skills` or `gh`, the skill is `/typosquat-check`. The skill answers `ALLOW`, `WARN` or `BLOCK` with its reason, and records the check in `.vulnesis/memory.yaml`.
 
 ## 5. Try the guard
 

@@ -3,8 +3,8 @@ title: vulnesis aibom
 description: Discover AI coding agents, AI SDKs, model names and AI infrastructure in a project and write a CycloneDX AI bill of materials.
 order: 1
 sources: [cli/cmd/aibom.go, cli/internal/aibom/catalog/tools.json, cli/internal/aibom/catalog/libraries.json, cli/internal/aibom/catalog/infrastructure.json, cli/cmd/scan.go, cli/cmd/suppress.go]
-checked: [cli@4c8c3b71c]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 `vulnesis aibom` finds evidence of AI coding agents and AI use in a project and writes an AI Bill of Materials in CycloneDX.
@@ -33,7 +33,7 @@ The built-in catalog is version `2026.06.4`: 84 AI coding agents, 73 AI provider
 | `--depth` | int | `25` | Maximum recursion depth |
 | `--ignore` | string, repeatable | | Glob of paths to skip |
 | `-o`, `--output` | string | `pretty` | Terminal output: `pretty` (alias `table`), `json` (raw detections), `cyclonedx-json`. The file is written whichever you choose. |
-| `--output-file` | string | `<path>/.vulnetix/ai-bom.cdx.json` | Where the AIBOM is written |
+| `--output-file` | string | `<path>/.vulnesis/ai-bom.cdx.json` | Where the AIBOM is written |
 | `--spec-version` | string | `1.7` | `1.6` or `1.7` |
 | `--catalog` | string | | Catalog file to merge over the built-in one. See [AIBOM catalog format](/sbom/aibom/catalog-format/). |
 | `--no-builtin-catalog` | bool | `false` | Use only `--catalog` |
@@ -66,7 +66,7 @@ The identity, deployment and signing flags arrived in CLI v4.15.0 and work as th
 ## Examples
 
 ```bash
-vulnesis aibom                                  # summary; writes .vulnetix/ai-bom.cdx.json
+vulnesis aibom                                  # summary; writes .vulnesis/ai-bom.cdx.json
 vulnesis aibom ./myproject -o json              # raw detections as JSON
 vulnesis aibom -o cyclonedx-json                # CycloneDX to stdout, still saved to the file
 vulnesis aibom --output-file build/aibom.json   # a different path
@@ -87,7 +87,7 @@ Evidence is carried in `vulnetix:ai/*` properties. A value the IaC pass could no
 
 ## Memory and resolved components
 
-Detected components are tracked in `.vulnetix/memory.yaml`. A component missing from a later run is marked resolved and recorded in `.vulnetix/vex-aibom.openvex.json`.
+Detected components are tracked in `.vulnesis/memory.yaml`. A component missing from a later run is marked resolved and recorded in `.vulnesis/vex-aibom.openvex.json`.
 
 ## Ignoring a component
 

@@ -5,7 +5,7 @@ description: "The Vulnesis/cli/gha-settings GitHub Action: inputs, outputs and a
 order: 52
 sources: [cli/gha-settings/action.yml, cli/tools/actiongen/spec.go, cli/tools/actiongen/catalog.go]
 checked: [cli@v4.24.2]
-updated: 06 Nov 2026
+updated: 23 Dec 2026
 generated: true
 ---
 
@@ -165,7 +165,7 @@ jobs:
 | `upload` | Publish the SARIF to Vulnesis as a snapshot (needs Vulnesis credentials): true or false | `false` |
 | `repo` | Repository as owner/name (default: this repository) | - |
 | `rule` | Only run these rule ids, one per line (passed as --rule) | - |
-| `output-file` | SARIF report path | `.vulnetix/gha-settings.sarif` |
+| `output-file` | SARIF report path | `.vulnesis/gha-settings.sarif` |
 
 ## Outputs
 

@@ -3,8 +3,8 @@ title: vulnesis containers
 description: Container file rules, the ELF binary pass, rootfs and image archive inspection, and what is recorded for Safe Harbour container curation.
 order: 1
 sources: [cli/cmd/specialized_scans.go, cli/cmd/binary_scan.go, cli/cmd/container_sources.go, cli/cmd/scan.go, cli/internal/scan/detector.go, cli/internal/sast/rules/vnx-docker-001.rego, cli/internal/sast/rules/vnx-docker-008.rego]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 `vulnesis containers` runs three passes over `--path`:
@@ -50,7 +50,7 @@ VNX-DOCKER-003 (secret in a Dockerfile `ARG` or `ENV`, high) is a `secrets` rule
 
 For every ELF file it records hashes, the ELF header, hardening weaknesses (no PIE, no RELRO, no stack canary, executable stack, setuid), capabilities, extracted strings and EXIF, the CIRCL hashlookup match and the local malware corpus verdict. When signed in, the inventory is sent to `/v2/cli.analyze` and attached to the same snapshot as the rule pass.
 
-Packages compiled into binaries (Go build info, Rust `cargo auditable` lists, JVM archive coordinates) are printed and merged into `.vulnetix/sbom.cdx.json` as real purls, where they are matched like any other package. Existing components, findings and VEX in the SBOM are kept. Where a package database exists, each binary is attributed to the package that installed it.
+Packages compiled into binaries (Go build info, Rust `cargo auditable` lists, JVM archive coordinates) are printed and merged into `.vulnesis/sbom.cdx.json` as real purls, where they are matched like any other package. Existing components, findings and VEX in the SBOM are kept. Where a package database exists, each binary is attributed to the package that installed it.
 
 The inventory is a record, not a verdict. Malware found here is raised as a finding by [`vulnesis malscan`](/malware/). A CIRCL package name with no ecosystem is not matched against advisories.
 
@@ -67,7 +67,7 @@ Both read installed OS packages from `dpkg`, `apk` and `pacman` databases and sc
 
 ## Recorded for curation
 
-When signed in, every Dockerfile under `--path` (up to 500 files; `.git`, `node_modules`, `vendor`, `.vulnetix` and `.terraform` are skipped) is recorded with:
+When signed in, every Dockerfile under `--path` (up to 500 files; `.git`, `node_modules`, `vendor`, `.vulnesis` and `.terraform` are skipped) is recorded with:
 
 - each stage's `FROM` as written and with `ARG` defaults applied, its `AS` alias, `--platform`, and which stage is final. A `FROM` that depends on an `ARG` with no default is recorded as unresolved;
 - each install line in `RUN` (`apk add`, `apt-get install`, `dnf`, `yum` or `microdnf install`, `pacman -S`, `zypper install`) with its line number and pinned versions.
@@ -102,9 +102,9 @@ The report is grouped by image: each Dockerfile (named by its last `FROM`) and e
 
 | Path | Content |
 |---|---|
-| `.vulnetix/containers.sarif` | SARIF 2.1.0 for the rule pass |
-| `.vulnetix/sbom.cdx.json` | Image and binary packages |
-| `.vulnetix/memory.yaml` | Scan state |
+| `.vulnesis/containers.sarif` | SARIF 2.1.0 for the rule pass |
+| `.vulnesis/sbom.cdx.json` | Image and binary packages |
+| `.vulnesis/memory.yaml` | Scan state |
 
 Exit codes: `0` no gate breached, `1` a gate breached or an error.
 

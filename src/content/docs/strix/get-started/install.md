@@ -4,8 +4,8 @@ nav: Install
 description: Wire the Strix hooks with vulnesis agent install, install the skills with vulnesis skills install or the Claude Code marketplace, and check each one is live.
 order: 2
 sources: [cli/cmd/agent.go, cli/internal/agent/hosts.go, cli/internal/agent/install.go, cli/cmd/skills.go, cli/cmd/skills_prune.go, pix-ai-coding-assistant/.claude-plugin/marketplace.json, pix-ai-coding-assistant/vulnetix/hooks/hooks.json, pix-ai-coding-assistant/skills/_lib/contract.md]
-checked: [cli@4c8c3b7, pix-ai-coding-assistant@7aebf02]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d, pix-ai-coding-assistant@7aebf02]
+updated: 23 Dec 2026
 ---
 
 Strix has three install surfaces, and each is a separate step:
@@ -148,7 +148,7 @@ In Claude Code, `/hooks` lists three hook entries (`PreToolUse`, `SessionStart`,
 
 ## Credentials
 
-None are required. The CLI looks for one in this order and uses the first it finds: `VULNESIS_API_TOKEN`; `VULNESIS_API_KEY` with `VULNESIS_ORG_ID`; `VVD_ORG` with `VVD_SECRET`; `./.vulnetix/credentials.json`; `~/.vulnetix/credentials.json`; the OS keyring; `.netrc`. With none, it runs on the shared Community credentials. A free Community key with its own quota is at `https://www.vulnes.is/resolve/register`, then:
+None are required. The CLI looks for one in this order and uses the first it finds: `VULNESIS_API_TOKEN`; `VULNESIS_API_KEY` with `VULNESIS_ORG_ID`; `VVD_ORG` with `VVD_SECRET`; `./.vulnesis/credentials.json`; `~/.vulnesis/credentials.json`; the OS keyring; `.netrc`. With none, it runs on the shared Community credentials. A free Community key with its own quota is at `https://www.vulnes.is/resolve/register`, then:
 
 ```bash
 vulnesis auth login

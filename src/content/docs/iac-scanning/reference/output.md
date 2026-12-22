@@ -27,13 +27,13 @@ vulnesis iac --depth 10 -o iac.sarif -o iac.report.json
 
 | Path | When | Contents |
 |---|---|---|
-| `.vulnetix/sast.sarif` | The run has at least one finding | SARIF 2.1.0, one result per finding: rule id, level, location, snippet, CWE and rule metadata. A clean run deletes a stale copy. |
-| `.vulnetix/memory.yaml` | Unless `--disable-memory` | Scan record, finding states and ignore rules. A finding that no longer appears is marked resolved once it is verified gone. |
+| `.vulnesis/sast.sarif` | The run has at least one finding | SARIF 2.1.0, one result per finding: rule id, level, location, snippet, CWE and rule metadata. A clean run deletes a stale copy. |
+| `.vulnesis/memory.yaml` | Unless `--disable-memory` | Scan record, finding states and ignore rules. A finding that no longer appears is marked resolved once it is verified gone. |
 
 `--explain` runs write neither.
 
 > [!CAREFUL] One SARIF path for three commands
-> `vulnesis sast`, `vulnesis secrets` and `vulnesis iac` all write `.vulnetix/sast.sarif`. Keep your own copy with `-o iac.sarif`.
+> `vulnesis sast`, `vulnesis secrets` and `vulnesis iac` all write `.vulnesis/sast.sarif`. Keep your own copy with `-o iac.sarif`.
 
 The SARIF `ruleId` is the rule id as declared (`VNX-TF-002`, `FUGUE-ARM-AS-05`). The `level` is the rule's declared level; the seven built-in rules are all `error`.
 

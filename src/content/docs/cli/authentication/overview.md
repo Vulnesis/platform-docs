@@ -4,8 +4,8 @@ nav: Overview
 description: How the CLI signs in to a Vulnesis organisation, the credential methods and stores it supports, and the auth commands.
 order: 1
 sources: [cli/cmd/auth.go, cli/pkg/auth/auth.go, cli/pkg/auth/credentials.go, cli/pkg/auth/keyring.go, cli/pkg/auth/netrc.go, cli/pkg/auth/community.go]
-checked: [cli@24498404a]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 Every Vulnesis command authenticates as one organisation. On a workstation, sign in once with the browser and keep the key in the OS keychain:
@@ -31,8 +31,8 @@ The browser login always produces an ApiKey. Details and examples: [Credential m
 
 | Store | `--store` | Location | Secret at rest |
 |---|---|---|---|
-| Home file (default) | `home` | `~/.vulnetix/credentials.json`, or `$VULNESIS_CREDENTIALS_DIR/credentials.json` | Plain JSON, mode `0600` |
-| Project file | `project` | `./.vulnetix/credentials.json` | Plain JSON, mode `0600` |
+| Home file (default) | `home` | `~/.vulnesis/credentials.json`, or `$VULNESIS_CREDENTIALS_DIR/credentials.json` | Plain JSON, mode `0600` |
+| Project file | `project` | `./.vulnesis/credentials.json` | Plain JSON, mode `0600` |
 | OS keychain | `keyring` | Secret in the keychain (service `vulnetix`); metadata in the home file | Keychain |
 | netrc | none (written by `package-firewall`) | `~/.netrc`, `%USERPROFILE%\_netrc` on Windows | Plain text, mode `0600` required |
 

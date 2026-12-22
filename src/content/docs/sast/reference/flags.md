@@ -4,8 +4,8 @@ nav: Flags
 description: Every flag vulnesis sast accepts, with type, default and effect, plus the environment variables, legacy aliases and exit codes.
 order: 1
 sources: [cli/cmd/specialized_scans.go, cli/cmd/scan.go, cli/cmd/sast_rules.go, cli/cmd/sast_cache.go, cli/internal/scanopts/surface.go, cli/cmd/exit_codes.go, cli/cmd/quality_gate_enforce.go, cli/internal/sast/eval_units.go, cli/internal/sast/engine.go, cli/cmd/memory_limit.go, cli/cmd/insights_graph.go, cli/cmd/sarif_persist.go]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 ```text
@@ -21,7 +21,7 @@ vulnesis sast [flags]
 
 | Flag | Type | Default | Effect |
 |---|---|---|---|
-| `--path` | string | `.` | Directory to scan. `.vulnetix/` output is written inside it. |
+| `--path` | string | `.` | Directory to scan. `.vulnesis/` output is written inside it. |
 | `--depth` | int | `3` | Deepest path to read, counting the file: `a/b/c.py` is depth 3 and is read; `a/b/c/d.py` is not. |
 | `--exclude` | string, repeatable | none | `.gitignore`-syntax pattern relative to `--path`; matching files and directories are not read. |
 | `--include-ignored` | bool | `false` | Read paths that `.gitignore` excludes. |
@@ -77,7 +77,7 @@ Every finding counts towards `--fail-on`, including those shown under IN TESTS o
 | `--color` | string | `auto` | `auto`, `always`, `never`. |
 | `--ascii` | bool | `false` | Plain ASCII instead of Unicode symbols. |
 | `--width` | int | terminal width or `COLUMNS` | Force the output width. |
-| `--disable-memory` | bool | `false` | Do not read or write `.vulnetix/memory.yaml`. Suppressions recorded there are then not applied. |
+| `--disable-memory` | bool | `false` | Do not read or write `.vulnesis/memory.yaml`. Suppressions recorded there are then not applied. |
 
 ## Global flags
 

@@ -3,8 +3,8 @@ title: What gets scanned
 description: The files, binaries, image metadata, Kubernetes Secret values and git history the secrets stage reads, the limits on each, and what it cannot see.
 order: 1
 sources: [cli/internal/sast/input.go, cli/internal/sast/engine.go, cli/internal/secretscan/inspect.go, cli/internal/secretscan/strings.go, cli/internal/secretscan/k8s.go, cli/internal/secretscan/githistory.go, cli/internal/sast/rules/lib_secrets.rego, cli/cmd/scan.go]
-checked: [cli@2449840]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 The secrets stage builds one input document from five sources, then runs every rule of kind `secrets` over it. A finding from a source other than the working tree carries a synthetic path prefix, which you see in the SARIF `artifactLocation.uri` and in the report.
@@ -21,7 +21,7 @@ The secrets stage builds one input document from five sources, then runs every r
 
 The walk starts at `--path` and goes `--depth` levels down (default `3`). A file at depth 4 (`a/b/c/file`) is not read.
 
-These directories are never walked, at any depth: `.git`, `node_modules`, `vendor`, `.venv`, `.tox`, `__pycache__`, `.cargo`, `.hg`, `.vulnetix`. A `.git` file (a worktree or submodule pointer) is skipped the same way.
+These directories are never walked, at any depth: `.git`, `node_modules`, `vendor`, `.venv`, `.tox`, `__pycache__`, `.cargo`, `.hg`, `.vulnesis`. A `.git` file (a worktree or submodule pointer) is skipped the same way.
 
 Paths matched by your `.gitignore` files are skipped unless you pass `--secrets-include-ignored` (or the family-wide `--include-ignored`). `--exclude` and `--ignore` both take globs relative to the scan root and are applied together; `--ignore` is not limited to secret rules.
 

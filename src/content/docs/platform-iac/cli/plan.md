@@ -4,8 +4,8 @@ nav: Plan
 description: Show what applying config documents would change, per object, without changing anything, with flags, the manager default, credentials, output and exit codes.
 order: 2
 sources: [cli/cmd/config_engine.go, cli/cmd/config_engine_client.go, cli/cmd/config_engine_test.go, cli/cmd/exit_codes.go, vdb-site/api/internal/handler/config_engine.go, vdb-site/api/internal/config/engine.go]
-checked: [cli@d01f1dbe3, vdb-site@b424ae4]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d, vdb-site@b424ae4]
+updated: 23 Dec 2026
 ---
 
 `vulnesis config plan` sends your documents to the config engine and prints what applying them would do. Nothing is changed. Added in CLI v3.155.0. From CLI v4.0.0, with no `-f`, it also reads the well-known files; see [Migrating from v3 to v4](/cli/get-started/migrating-to-v4/).
@@ -16,7 +16,7 @@ vulnesis config plan [-f <file|dir|->]... [--manager <manager>] [--prune] [-o te
 
 | Flag | Type | Default | Meaning |
 |---|---|---|---|
-| `-f`, `--file` | string, repeatable | `.vulnetix/config` | A file, a directory (walked recursively), or `-` for standard input. Read the same way as [validate](/platform-iac/cli/validate/#what-it-reads). |
+| `-f`, `--file` | string, repeatable | `.vulnesis/config` | A file, a directory (walked recursively), or `-` for standard input. Read the same way as [validate](/platform-iac/cli/validate/#what-it-reads). |
 | `--manager` | string | `gitops:<owner/repo>` | Who declares these documents: `terraform`, `console` or `gitops:<repo>`. See [The manager](#the-manager). |
 | `--prune` | bool | `false` | Plan a delete for every object this manager owns that the documents no longer declare. |
 | `-o`, `--output` | string | `text` | `text` or `json`. |
@@ -25,10 +25,10 @@ The command takes no positional arguments.
 
 ## What it does
 
-1. Reads the documents. If none are found (for example, `.vulnetix/config/` does not exist), it fails with exit 2 instead of planning nothing, because planning nothing with `--prune` would delete every object the manager owns.
+1. Reads the documents. If none are found (for example, `.vulnesis/config/` does not exist), it fails with exit 2 instead of planning nothing, because planning nothing with `--prune` would delete every object the manager owns.
 2. Validates every document offline, exactly as [`vulnesis config validate`](/platform-iac/cli/validate/) does. Any problem is printed on standard error and nothing is sent.
 3. Resolves `valueFrom` secrets on this machine. See [Secrets](#secrets).
-4. Replaces each `file:` field with the file's text as `body`. `DetectionRule`, `AgentProfile` and `LibraryItem` name a text file with `file:` where other documents carry `body:`, and the server never reads a path. The path is read relative to the config root (the directory given with `-f`, else `.vulnetix/config`), then the document's directory. An absolute path, a path that climbs out of the root and a symlink that leaves it are refused, so a document in a pull request cannot make a plan send another file.
+4. Replaces each `file:` field with the file's text as `body`. `DetectionRule`, `AgentProfile` and `LibraryItem` name a text file with `file:` where other documents carry `body:`, and the server never reads a path. The path is read relative to the config root (the directory given with `-f`, else `.vulnesis/config`), then the document's directory. An absolute path, a path that climbs out of the root and a symlink that leaves it are refused, so a document in a pull request cannot make a plan send another file.
 5. Sends `POST /api/site/v1/config/plan` with the documents, the manager, `prune`, and `sourceRef`: `GITHUB_SHA`, or else the checkout's `HEAD` commit.
 6. Refuses if a document's `metadata.org` is not the tenant the plan was made for. The engine also blocks it, with `org_mismatch`.
 7. Prints the plan.
@@ -135,7 +135,7 @@ Code 3 means the plan was blocked. It shares the number with `vulnesis jail`'s i
 
 ```sh
 vulnesis config plan
-vulnesis config plan -f .vulnetix/config/quality-gate.yaml -o json
+vulnesis config plan -f .vulnesis/config/quality-gate.yaml -o json
 vulnesis config plan --manager gitops:acme/platform-config --prune
 VULNESIS_ORG_ID=... VULNESIS_API_KEY=... vulnesis config plan --manager terraform
 ```

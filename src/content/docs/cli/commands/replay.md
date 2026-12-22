@@ -1,10 +1,10 @@
 ---
 title: report
-description: vulnesis report renders the last scan's results from .vulnetix/sbom.cdx.json, offline by default, with optional exploit, advisory and version refreshes.
+description: vulnesis report renders the last scan's results from .vulnesis/sbom.cdx.json, offline by default, with optional exploit, advisory and version refreshes.
 order: 2
 sources: [cli/cmd/report.go, cli/internal/scanopts/surface.go, cli/cmd/from_memory.go]
-checked: [cli@24498404a]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 ```sh
@@ -14,7 +14,7 @@ vulnesis report [path] [flags]
 `report` prints the same views a scan prints, from the CycloneDX document the scanners already wrote. Nothing is discovered, parsed or evaluated, and by default no network call is made. Use it to look at findings again, in a CI step after the scan, or on a machine that cannot reach the API.
 
 ```sh
-vulnesis report                                   # replay ./.vulnetix/sbom.cdx.json
+vulnesis report                                   # replay ./.vulnesis/sbom.cdx.json
 vulnesis report ./service                         # another project; same as --path ./service
 vulnesis report --view findings --min-severity high
 vulnesis report --fresh-exploits                  # stored findings, current exploit intelligence
@@ -25,7 +25,7 @@ vulnesis report --fresh-exploits --fresh-advisories
 
 | Flag | Default | Effect |
 |---|---|---|
-| `[path]`, `--path <dir>` | `.` | Project whose `.vulnetix/` is read. The positional argument wins. |
+| `[path]`, `--path <dir>` | `.` | Project whose `.vulnesis/` is read. The positional argument wins. |
 | `--fresh-exploits` | off | Re-fetch exploit intelligence (KEV, PoC, weaponisation) for the stored findings |
 | `--fresh-advisories` | off | Re-fetch remediation plans and fix availability |
 | `--fresh-vulns` | off | Re-check affected version ranges and current scoring |
@@ -39,13 +39,13 @@ Each `--fresh-*` flag refreshes one class of data and leaves the rest as stored.
 
 | Reads | Written by |
 |---|---|
-| `<path>/.vulnetix/sbom.cdx.json` | `scan`, `sca`, `containers`, `license`, `cdx` |
+| `<path>/.vulnesis/sbom.cdx.json` | `scan`, `sca`, `containers`, `license`, `cdx` |
 
 The document holds the components, the vulnerabilities and their VEX analysis, which is all the views need. Licence findings recorded by `license` are in the same document and shown with the rest.
 
 | Exit | When |
 |---|---|
 | `0` | Rendered, whatever the findings |
-| `1` | No stored results: `no scan memory found: <path>/.vulnetix/sbom.cdx.json does not exist (run 'vulnesis scan' first)`, or a refresh failed |
+| `1` | No stored results: `no scan memory found: <path>/.vulnesis/sbom.cdx.json does not exist (run 'vulnesis scan' first)`, or a refresh failed |
 
 `vulnesis scan --from-memory` (and its `--fresh-*` flags) is a deprecated alias for `report`.

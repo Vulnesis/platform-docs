@@ -5,7 +5,7 @@ description: Skills, prompts, commands, processes, repos and more, kept in your 
 order: 18
 sources: [belai/docs/library-items.md, belai/docs/skills.md, vdb-site/docs/belai-library-items.md, vdb-site/docs/belai-library-settings.md, vdb-site/api/internal/handler/belai_items.go, vdb-site/api/internal/handler/belai_library.go]
 checked: [belai@35506b9, vdb-site@284f1d6]
-updated: 28 Oct 2026
+updated: 23 Dec 2026
 ---
 
 Your library keeps the things worth keeping when a machine is wiped or a second one is set up: agent profiles and crews, and **library items**. The Library page (`/resolve/belai-library`) lists them, the hosts that hold each, and every version.
@@ -16,16 +16,16 @@ Every item is one small document. Each version is write-once. The website can in
 
 | Kind | Command | Lives on a host in | Sync switch |
 |---|---|---|---|
-| `skill` | `belai skill` | `~/.vulnetix/belai/skills/<name>/SKILL.md` | `sync.skills` |
-| `prompt` | `belai prompt` | `~/.vulnetix/belai/prompts/<NNN>-<name>.md` | `sync.prompts` |
-| `command` | `belai command` | `~/.vulnetix/belai/commands/<name>.md` | `sync.commands` |
-| `process` | `belai process` | `~/.vulnetix/belai/processes/<NNN>-<name>.json` | `sync.processes` |
-| `repo` | `belai repo` | the `repos` list in settings; clones under `~/.vulnetix/belai/repos/<dir>` | `sync.repos` |
+| `skill` | `belai skill` | `~/.vulnesis/belai/skills/<name>/SKILL.md` | `sync.skills` |
+| `prompt` | `belai prompt` | `~/.vulnesis/belai/prompts/<NNN>-<name>.md` | `sync.prompts` |
+| `command` | `belai command` | `~/.vulnesis/belai/commands/<name>.md` | `sync.commands` |
+| `process` | `belai process` | `~/.vulnesis/belai/processes/<NNN>-<name>.json` | `sync.processes` |
+| `repo` | `belai repo` | the `repos` list in settings; clones under `~/.vulnesis/belai/repos/<dir>` | `sync.repos` |
 | `budget` | `belai budget` | `token_budgets` in settings | `sync.budgets` |
 | `rewrite` | `belai rewrite` | `bash_rewrite` in settings | `sync.rewrites` |
 | `provider` | `belai provider` | `providers` and `firewall` in settings; keys in the credentials store | `sync.providers` |
 | `mcp` | `belai mcp` | one entry of `mcp.servers` in settings; secrets in the credentials store | `sync.mcps` |
-| `hook` | none | a bundle directory, `~/.vulnetix/belai/hooks/<name>/`; installed on request only | `sync.hooks` |
+| `hook` | none | a bundle directory, `~/.vulnesis/belai/hooks/<name>/`; installed on request only | `sync.hooks` |
 | `launch` | none | never on a host. See [launch configurations](/keleustes/sandboxes/managing-sandboxes/). | none |
 
 An item is identified by its kind and name, so the same skill on two machines is one item. An account holds up to 200 live items of one kind.

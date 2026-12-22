@@ -4,8 +4,8 @@ nav: SARIF
 description: What the CLI's SARIF files carry for GitHub code scanning, the category per scanner, security-severity, CWE tags, fingerprints, and sca.sarif and license.sarif.
 order: 5
 sources: [cli/internal/sast/github.go, cli/internal/sast/linehash.go, cli/internal/github/codescanning.go, cli/docs/github-publishing.md]
-checked: [cli@3e6fd831d]
-updated: 03 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 Every SARIF 2.1.0 file the CLI writes carries what GitHub code scanning reads beyond the schema. Added in CLI v3.160.0. The file is the same whether you upload it with `github/codeql-action/upload-sarif` or with [`vulnesis gha publish code-scanning`](/cli/commands/gha-publish/#code-scanning).
@@ -30,14 +30,14 @@ The line hash is a port of `hash()` in github/codeql-action `src/fingerprints.ts
 | `vulnetix/sca/` | `sca` and `scan` |
 | `vulnetix/license/` | `license` |
 
-`scan` writes every rule kind into one `.vulnetix/sast.sarif`; the file is split into one log per kind before it is published. Container rules are internally kind `oci`; their category is `containers`.
+`scan` writes every rule kind into one `.vulnesis/sast.sarif`; the file is split into one log per kind before it is published. Container rules are internally kind `oci`; their category is `containers`.
 
 ## sca.sarif and license.sarif
 
 | File | Written by |
 |---|---|
-| `.vulnetix/sca.sarif` | every scan that runs SCA, clean or not |
-| `.vulnetix/license.sarif` | `vulnesis license` |
+| `.vulnesis/sca.sarif` | every scan that runs SCA, clean or not |
+| `.vulnesis/license.sarif` | `vulnesis license` |
 
 Both are written even when clean, so a publish closes alerts that were fixed. A result sits on the manifest line that declares the package. Its fingerprint hashes the ecosystem, package, advisory (or licence rule) and manifest, never the version. A version bump that leaves the advisory open is the same alert; a bump that fixes it closes the alert.
 

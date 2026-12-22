@@ -4,8 +4,8 @@ nav: Commands
 description: Every vulnesis vdb subcommand with its arguments, its own flags and the VDB API route it calls, grouped the same way as the endpoint reference.
 order: 1
 sources: [cli/cmd/vdb.go, cli/cmd/vdb_v2.go, cli/cmd/vdb_kev.go, cli/cmd/vdb_eol.go, cli/cmd/vdb_exploits_poc.go, cli/cmd/vdb_defences.go, cli/cmd/vdb_snort_rules.go, cli/cmd/vdb_yara_rules.go, cli/cmd/vdb_attack_techniques.go, cli/cmd/vdb_iocs.go, cli/cmd/vdb_vex.go, cli/cmd/vdb_triage.go, cli/cmd/vdb_raw.go, cli/cmd/vdb_nuclei.go, cli/cmd/vdb_msrc.go, cli/cmd/vdb_ai.go, cli/cmd/vdb_trends.go, cli/cmd/vdb_sightings.go, cli/cmd/vdb_reachability.go, cli/cmd/vdb_zz_inputs.go, cli/pkg/vdb/api_v2.go, vdb-api/main.go]
-checked: [cli@4c8c3b71c, vdb-api@4145f0a]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d, vdb-api@4145f0a]
+updated: 23 Dec 2026
 ---
 
 `vulnesis vdb <command>` calls the [VDB API](/vdb-api/). Every command takes the [global flags](/vdb-api/cli/flags-and-output/) (`-o`, `--org-id`, `--api-key`, `--no-cache` and the rest). The tables list only each command's own flags.
@@ -144,7 +144,7 @@ updated: 02 Nov 2026
 |---|---|
 | `vdb status` | Prints CLI version and build, the OpenAPI URL, API health from `/health`, and the auth method and whether it verified |
 | `vdb spec` | Prints `/spec` (the OpenAPI document) |
-| `vdb cache clear` | Deletes every cached response under `~/.vulnetix/cache/vdb/` |
+| `vdb cache clear` | Deletes every cached response under `~/.vulnesis/cache/vdb/` |
 
 ## Reachability
 

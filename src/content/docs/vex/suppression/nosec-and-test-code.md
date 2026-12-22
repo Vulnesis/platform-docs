@@ -4,8 +4,8 @@ nav: nosec and test code
 description: Suppress a finding on its line with a gosec-compatible nosec comment, how scans fold nosec into org rules and track moved code, and the test-code suppression.
 order: 2
 sources: [cli/internal/sast/nosec.go, cli/cmd/suppress_sync.go, cli/cmd/suppress_report.go, cli/cmd/testsuite_scan.go]
-checked: [cli@4c8c3b71c]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 ## nosec comments
@@ -36,7 +36,7 @@ Each scan reports what it hid:
 
 You do not run `ignore add` for a `nosec` comment. A SAST-family scan:
 
-1. Writes each directive to `.vulnetix/memory.yaml` as a suppression with `type: nosec` and `origin: nosec`. Its identity is the rule id plus the code snippet, so a moved comment updates the same record.
+1. Writes each directive to `.vulnesis/memory.yaml` as a suppression with `type: nosec` and `origin: nosec`. Its identity is the rule id plus the code snippet, so a moved comment updates the same record.
 2. When authenticated, sends the reconciled set with the scan's SARIF upload. The backend upserts one rule per directive.
 3. Follows code drift. Using git blame and rename following, the scanner relocates each snippet-anchored rule's file and line as the code moves. When the comment, or the line a manual rule was pinned to, is deleted, the rule is deactivated with the reason `anchor removed`. This is reversible and recorded in the audit trail.
 
@@ -48,7 +48,7 @@ A SAST-family scan recognises findings in your test suite: a test file corrobora
 vulnesis sast --suppress-test-code
 ```
 
-These are written to `.vulnetix/memory.yaml` and synced like nosec rules. See [SAST](/sast/) for how test files are detected.
+These are written to `.vulnesis/memory.yaml` and synced like nosec rules. See [SAST](/sast/) for how test files are detected.
 
 ## Reported to Vulnesis
 

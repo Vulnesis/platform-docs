@@ -3,8 +3,8 @@ title: GitHub Actions
 description: The Vulnesis GitHub Actions, the root action's inputs, outputs, credentials and permissions, and complete workflows for scanning, gating and publishing.
 order: 2
 sources: [cli/action.yml, cli/action-lib/run.sh, cli/action-lib/install.sh, cli/action-lib/finish.sh, cli/action-lib/config.sh, cli/action-lib/publish.sh, cli/tools/actiongen/spec.go, cli/docs/github-actions.md, cli/cmd/gha.go, cli/cmd/upload.go, cli/cmd/gha_submit.go, cli/install.sh]
-checked: [cli@v4.24.2]
-updated: 03 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 There are three ways to run the CLI in a workflow:
@@ -66,7 +66,7 @@ With the default `task: info` the root action installs the CLI and runs `vulnesi
 | [`github-advisories`](/cli/github-actions/github-advisories/) | Draft GitHub repository security advisories for this repository's SAST findings (vulnesis gha publish advisories). |
 | [`github-publish`](/cli/github-actions/github-publish/) | Publish existing results into GitHub: code scanning, the dependency graph, release assets and security campaigns (vulnesis gha publish). |
 | [`iac`](/iac-scanning/github-actions/iac/) | Scan infrastructure as code (vulnesis iac). |
-| [`ignore-sync`](/cli/github-actions/ignore-sync/) | Pull the organisation's suppression rules into .vulnetix/memory.yaml before a scan (vulnesis ignore sync). |
+| [`ignore-sync`](/cli/github-actions/ignore-sync/) | Pull the organisation's suppression rules into .vulnesis/memory.yaml before a scan (vulnesis ignore sync). |
 | [`image`](/cli/github-actions/image/) | Inventory a container image for container curation (vulnesis image). |
 | [`jail-explain`](/quality-gates/github-actions/jail-explain/) | Show why the repository is or is not jailed, rule by rule (vulnesis jail explain). |
 | [`jail`](/quality-gates/github-actions/jail/) | Assess the repository against the organisation's jail policy (vulnesis jail). |
@@ -142,7 +142,7 @@ The actions pass credentials to the CLI only as environment variables of the ste
 | `api-token` | `VULNESIS_API_TOKEN` |
 | `github-token` | `GITHUB_TOKEN` |
 
-The CLI reads these before any stored file. The actions never run `vulnesis auth login`, so no `.vulnetix/credentials.json` is written into the workspace and no credential appears on a command line or in an uploaded artifact. If a credentials file is present in the workspace anyway, the run step prints a warning.
+The CLI reads these before any stored file. The actions never run `vulnesis auth login`, so no `.vulnesis/credentials.json` is written into the workspace and no credential appears on a command line or in an uploaded artifact. If a credentials file is present in the workspace anyway, the run step prints a warning.
 
 `org-id` is optional. Every input reaches the scripts as an environment variable, never as a `${{ }}` expression inside a script, and commands are built as argument arrays and never evaluated, so an input containing quotes or `$(...)` stays data.
 
@@ -222,8 +222,8 @@ jobs:
       - uses: Vulnesis/cli/github-publish@v0.0.1
         if: ${{ !cancelled() }}
         with:
-          sarif: .vulnetix/sca.sarif
-          sbom: .vulnetix/sbom.cdx.json
+          sarif: .vulnesis/sca.sarif
+          sbom: .vulnesis/sbom.cdx.json
           github-code-scanning: true
           dependency-graph: true
   sast:
@@ -401,7 +401,7 @@ The action installs the CLI with the install script (checking its checksum and, 
 | `task` | No | `info` | What to run. See [Tasks](#tasks). |
 | `path` | No | `.` | Directory to scan, for the scanning tasks |
 | `args` | No | | Extra arguments for the command, separated by spaces or newlines. No shell quoting is applied. |
-| `vex` | No | | VEX documents to apply before the gates, one path, directory or `https` URL per line, each passed as its own `--vex`. For the `sca`, `sast`, `secrets`, `iac` and `containers` tasks (CLI v4.3.0). `license` and `jail` take none. Not needed for the organization's own VEX: the `VexSource` documents under `.vulnetix/config` and, for an authenticated scan (CLI v4.4.0), the statements the Resolve Platform holds apply without it. Use it for extra or local documents. |
+| `vex` | No | | VEX documents to apply before the gates, one path, directory or `https` URL per line, each passed as its own `--vex`. For the `sca`, `sast`, `secrets`, `iac` and `containers` tasks (CLI v4.3.0). `license` and `jail` take none. Not needed for the organization's own VEX: the `VexSource` documents under `.vulnesis/config` and, for an authenticated scan (CLI v4.4.0), the statements the Resolve Platform holds apply without it. Use it for extra or local documents. |
 | `fail-on-findings` | No | `true` | Fail the step when the command exits non-zero. Publishing runs either way. |
 | `github-code-scanning` | No | `false` | Upload SARIF to GitHub code scanning. Needs `security-events: write`. |
 | `dependency-graph` | No | `false` | Submit the SBOM to the GitHub dependency graph. Needs `contents: write`. |
@@ -416,7 +416,7 @@ The action installs the CLI with the install script (checking its checksum and, 
 | `tea-pre-release` | No | `false` | Mark as a pre-release |
 | `tea-visibility` | No | private | `private`, `shared` or `public`. Public cannot be undone. |
 | `tea-dry-run` | No | `false` | Print what would be published, publish nothing |
-| `config-path` | No | `.vulnetix/config` | Documents, one file or directory per line |
+| `config-path` | No | `.vulnesis/config` | Documents, one file or directory per line |
 | `config-manager` | No | `gitops:<owner/repo>` | Manager the documents are declared by |
 | `config-prune` | No | `false` | Delete objects this manager owns that the documents no longer declare |
 | `validate-only` | No | `false` | `config-plan` only: validate the documents offline instead of planning |
@@ -462,10 +462,10 @@ Plan on pull requests, apply on the default branch:
 ```yaml
 on:
   pull_request:
-    paths: ['.vulnetix/**']
+    paths: ['.vulnesis/**']
   push:
     branches: [main]
-    paths: ['.vulnetix/**']
+    paths: ['.vulnesis/**']
 
 jobs:
   config:

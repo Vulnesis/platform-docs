@@ -4,7 +4,7 @@ description: The kanban board agents and people share, with its five lists, card
 order: 9
 sources: [belai/docs/kanban.md, belai/docs/fleet.md, belai/cmd/belai/kanbancmd.go, vdb-site/docs/factory.md, vdb-site/docs/belai-assignment-mail.md]
 checked: [belai@35506b9, vdb-site@284f1d6, website@a31d470]
-updated: 28 Oct 2026
+updated: 23 Dec 2026
 ---
 
 The board is where work waits, is claimed and moves on. Every Belai session on a machine shares it, it is mirrored to the Resolve Platform while you are signed in, and workers claim cards from it. The Board page (`/resolve/factory-board`) shows it with tabs for the board, review, backlog, done, triage and conflicts, and a drawer for each card.
@@ -99,7 +99,7 @@ belai kanban import items.jsonl
 
 `import` reads one card per line: `{"title", "body", "list", "labels", "priority", "assignee", "depends_on"}`.
 
-The board is the file `~/.vulnetix/belai/kanban`. Nothing in `belai kanban` runs a model.
+The board is the file `~/.vulnesis/belai/kanban`. Nothing in `belai kanban` runs a model.
 
 ## Settings
 

@@ -4,8 +4,8 @@ nav: "config-plan"
 description: "The Vulnesis/cli/config-plan GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 1
 sources: [cli/config-plan/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/config-plan.md]
-checked: [cli@v4.24.2]
-updated: 03 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 Installs the CLI, plans the [Platform IaC](/platform-iac/) documents against the config engine, writes the plan to the job summary and, on a pull request, to one comment. With `validate-only: true` it runs [`vulnesis config validate`](/platform-iac/cli/validate/) offline instead.
@@ -37,7 +37,7 @@ Runs `vulnesis config plan -o json [-f <config-path>]... [--manager] [--prune]`.
 | `github-token` | Token for GitHub publishing, release assets and pull request comments | `${{ github.token }}` |
 | `attest` | Attest the written files with GitHub artifact attestations (needs id-token: write and attestations: write): true or false | `false` |
 | `release-tag` | Attach every file the command wrote to the GitHub release with this tag (needs contents: write) | - |
-| `config-path` | Config documents, one file or directory per line (default: .vulnetix/config) | - |
+| `config-path` | Config documents, one file or directory per line (default: .vulnesis/config) | - |
 | `config-manager` | Manager the documents are declared by (default: gitops:<owner/repo> of this repository) | - |
 | `config-prune` | Delete objects this manager owns that the documents no longer declare: true or false | `false` |
 | `validate-only` | Validate the documents offline (vulnesis config validate) instead of planning: true or false | `false` |
@@ -67,7 +67,7 @@ Runs `vulnesis config plan -o json [-f <config-path>]... [--manager] [--prune]`.
 name: Config plan
 on:
   pull_request:
-    paths: ['.vulnetix/**']
+    paths: ['.vulnesis/**']
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -94,10 +94,10 @@ jobs:
 ## Behaviour
 
 - The credential is `org-id` and `api-key` (the ApiKey of a `developer` or `owner` service account), or `api-token`, passed as environment variables and never on the command line. A `member` service account is refused with HTTP 403.
-- `config-path` is one file or directory per line, each passed as `-f`. With none, no `-f` is passed and the CLI reads its defaults: `.vulnetix/config` and, with CLI v4, the well-known files. `config-manager` defaults to `gitops:<owner/repo>`, lowercased, from `GITHUB_REPOSITORY`.
+- `config-path` is one file or directory per line, each passed as `-f`. With none, no `-f` is passed and the CLI reads its defaults: `.vulnesis/config` and, with CLI v4, the well-known files. `config-manager` defaults to `gitops:<owner/repo>`, lowercased, from `GITHUB_REPOSITORY`.
 - The job summary gets the plan as a table, then blocking conditions and warnings, then the counts. On `pull_request` the same text goes to one comment that starts with `<!-- vulnetix-config-plan -->`; each push updates that comment instead of adding another. A fork's read-only token cannot comment: that is a warning and the summary still has the plan.
 - `result` is `success`, `blocked` (exit code 3, the plan has blocking conditions) or `failure`. `summary` is the plan's counts, for example `0 to create, 1 to update, 0 to delete, 0 unchanged`.
-- Which files are read: [Which files are Platform IaC documents](/platform-iac/cli/validate/#which-files-are-platform-iac-documents). With no `config-path`, `plan` reads `.vulnetix/config` and the well-known files from CLI v4.0.0 (v3 read `.vulnetix/config` only). Any `config-path` is passed as `-f`, which reads only what it names. See [Migrating from v3 to v4](/cli/get-started/migrating-to-v4/).
+- Which files are read: [Which files are Platform IaC documents](/platform-iac/cli/validate/#which-files-are-platform-iac-documents). With no `config-path`, `plan` reads `.vulnesis/config` and the well-known files from CLI v4.0.0 (v3 read `.vulnesis/config` only). Any `config-path` is passed as `-f`, which reads only what it names. See [Migrating from v3 to v4](/cli/get-started/migrating-to-v4/).
 - The action needs `jq` on the runner.
 
 ## See also

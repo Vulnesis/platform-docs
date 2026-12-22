@@ -8,7 +8,7 @@ sources:
   - mcp-server/src/tools/analysis.ts
   - mcp-server/src/prompts/generated.ts
 checked: [mcp-server@1725a04]
-updated: 02 Nov 2026
+updated: 23 Dec 2026
 ---
 
 Something lands in your feed and you need an answer in ten minutes.
@@ -71,7 +71,7 @@ What detection content exists for CVE-XXXX-XXXXX, and which should I deploy firs
 /mcp__vulnetix__vulnetix_vex_publish
 ```
 
-Generates OpenVEX or CycloneDX VEX from the triage decisions in `.vulnetix/memory.yaml`, optionally signed and uploaded. Whether the answer was fixed, not affected, or mitigated and monitored, it is now on record.
+Generates OpenVEX or CycloneDX VEX from the triage decisions in `.vulnesis/memory.yaml`, optionally signed and uploaded. Whether the answer was fixed, not affected, or mitigated and monitored, it is now on record.
 
 ## Afterwards
 

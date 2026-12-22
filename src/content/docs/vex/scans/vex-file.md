@@ -4,8 +4,8 @@ nav: --vex and --vex-file
 description: Apply third-party VEX to a scan with --vex-file, --vex, VexSource documents and Resolve Platform statements so quality gates honour them, and read the summary.
 order: 1
 sources: [cli/cmd/scan.go, cli/cmd/vex.go, cli/cmd/vex_sources.go, cli/cmd/suppress.go, cli/internal/vex/console.go, cli/internal/scanopts/fromcobra.go, cli/internal/vex/read.go, cli/docs/vex-sources.md]
-checked: [cli@v4.4.0]
-updated: 03 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 `--vex-file`, `--vex` and `--no-vex` are registered on every scan command: `scan`, `sca`, `sast`, `secrets`, `containers` and `iac`. `--vex` and the VexSource documents are in CLI v4.2.0 and later; `--vex-file` and `--no-vex` are older.
@@ -30,7 +30,7 @@ vulnesis sca --vex-file ./vex/ --no-vex     # --no-vex wins
 | `--vex-file <path>` | A file, or a directory: the `.json` files directly in it, one level. |
 | `--vex <path>` | The same as `--vex-file`. |
 | `--vex <https URL>` | Downloaded for the run, then read like a file. At most 8 MiB and 30 seconds. A plain `http://` URL is refused. |
-| [`VexSource`](/platform-iac/kinds/vex-source/) documents in `.vulnetix/config` | See [Declared VexSource documents](#declared-vexsource-documents). |
+| [`VexSource`](/platform-iac/kinds/vex-source/) documents in `.vulnesis/config` | See [Declared VexSource documents](#declared-vexsource-documents). |
 | The Resolve Platform | When the scan is authenticated, the statements the Resolve Platform holds for the repository (CLI v4.4.0). See [Statements the Resolve Platform holds](#statements-the-resolve-platform-holds). |
 
 Every input is merged into one list and applied once. A file named twice is read once. `--vex` and `--vex-file` are two spellings of the same thing, so a command line can mix them.
@@ -43,11 +43,11 @@ A `--vex` URL that cannot be fetched fails the scan, with `--vex: <url>: HTTP 40
 
 ### Declared VexSource documents
 
-A scan also reads the [`VexSource`](/platform-iac/kinds/vex-source/) documents under `.vulnetix/config` in the directory being scanned, so a CI gate honours what the organization declared without a second flag. The two sources a machine running the scan can reach are read from the documents themselves; the Resolve Platform fetches the rest, and an authenticated scan reads what it made of them:
+A scan also reads the [`VexSource`](/platform-iac/kinds/vex-source/) documents under `.vulnesis/config` in the directory being scanned, so a CI gate honours what the organization declared without a second flag. The two sources a machine running the scan can reach are read from the documents themselves; the Resolve Platform fetches the rest, and an authenticated scan reads what it made of them:
 
 | `VexSource` source | What the scan does |
 |---|---|
-| `path` | Reads the file or directory. A relative path is tried under the scanned directory, then under `.vulnetix/config`. |
+| `path` | Reads the file or directory. A relative path is tried under the scanned directory, then under `.vulnesis/config`. |
 | `urls` | Fetches each `https` URL, as `--vex` does. |
 | `tea`, `s3`, `git` | Not read from the source. The Resolve Platform fetches these, and an authenticated scan applies the statements it made of them (next section). An unauthenticated scan cannot, and prints `note: VexSource/<name> reads a tea source, which the Resolve Platform fetches; sign in (vulnesis auth login) to have a scan apply its statements, or pass its documents with --vex`. |
 
@@ -58,7 +58,7 @@ A declared source keeps the limits it was declared with, and the scan never appl
 
 Nothing else in the document is read by the scan. `trust.requireSignature` is refused by plan and is not checked here, a `sha256` pin or a request header on a `urls` entry is ignored, and `format`, `refresh` and `onError` have no meaning for a scan, which reads the files as they are on every run.
 
-A declared source is best effort, unlike `--vex`. A `path` that does not exist, a URL that cannot be fetched, a `.json` file that is not VEX and a `.vulnetix/config` folder with an invalid document produce a `warning:` line or are skipped, and the scan carries on. The only way to have a source fail the scan is to also name it with `--vex`.
+A declared source is best effort, unlike `--vex`. A `path` that does not exist, a URL that cannot be fetched, a `.json` file that is not VEX and a `.vulnesis/config` folder with an invalid document produce a `warning:` line or are skipped, and the scan carries on. The only way to have a source fail the scan is to also name it with `--vex`.
 
 ### Statements the Resolve Platform holds
 
@@ -78,7 +78,7 @@ A Resolve Platform statement is dropped when a `--vex` document, a `path` or `ur
 A rule a `VexSource` made belongs to that source, whose refresh writes and removes it, so the CLI does not change it:
 
 - `vulnesis ignore remove --uuid <rule>` refuses it and names the source. Removing by vulnerability id never reaches it.
-- `vulnesis ignore sync` leaves it out of `.vulnetix/memory.yaml` and says how many it left.
+- `vulnesis ignore sync` leaves it out of `.vulnesis/memory.yaml` and says how many it left.
 - `vulnesis ignore list` shows it with the source `VexSource/<name>`, against its vulnerability and product.
 - The API refuses to deactivate it with `409`.
 
@@ -111,13 +111,13 @@ The label is "VEX not affected" or "VEX fixed", never "suppressed by rule". A VE
 
 ## What is sent to Vulnesis
 
-When the scan is authenticated, every VEX document the scan applied, whether it came from `--vex-file`, `--vex` or a declared `path` or `urls` source, is sent with origin `scan_vex_file`, tied to this run's SCA snapshot. The VEX files the scan's own reconciliation wrote under `.vulnetix/` are sent with origin `reconcile`. See [VEX sent to Vulnesis](/vex/suppression/sent-to-vulnetix/).
+When the scan is authenticated, every VEX document the scan applied, whether it came from `--vex-file`, `--vex` or a declared `path` or `urls` source, is sent with origin `scan_vex_file`, tied to this run's SCA snapshot. The VEX files the scan's own reconciliation wrote under `.vulnesis/` are sent with origin `reconcile`. See [VEX sent to Vulnesis](/vex/suppression/sent-to-vulnetix/).
 
 ## In CI
 
 ```yaml
 - name: Scan, honouring vendor VEX
-  run: vulnesis scan --vex-file .vulnetix/vendor-vex/ --severity high
+  run: vulnesis scan --vex-file .vulnesis/vendor-vex/ --severity high
   env:
     VULNESIS_ORG_ID: ${{ secrets.VULNESIS_ORG_ID }}
     VULNESIS_API_KEY: ${{ secrets.VULNESIS_API_KEY }}
@@ -125,4 +125,4 @@ When the scan is authenticated, every VEX document the scan applied, whether it 
 
 On GitHub, the `vex` input of the [sca](/sca/github-actions/sca/), [sast](/sast/github-actions/sast/), [secrets](/secrets/github-actions/secrets/), [iac](/iac-scanning/github-actions/iac/) and [containers](/sca/github-actions/containers/) actions and of the [root action](/cli/ci-cd/github-actions/#the-root-action) passes one `--vex` per line (CLI v4.3.0). An authenticated CI scan (CLI v4.4.0) also applies the statements the Resolve Platform holds, including those of `tea`, `s3` and `git` sources, so the `vex` input is for extra or local documents only.
 
-Check the documents first with `vulnesis vex validate --vex .vulnetix/vendor-vex/`: the scan does not run the semantic checks.
+Check the documents first with `vulnesis vex validate --vex .vulnesis/vendor-vex/`: the scan does not run the semantic checks.

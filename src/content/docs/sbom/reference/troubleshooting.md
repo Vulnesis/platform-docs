@@ -4,8 +4,8 @@ nav: Troubleshooting
 description: The errors and warnings cdx, aibom, cbom and the bom commands print, what causes each one, and the fix, including CycloneDX validation and overlay rejections.
 order: 50
 sources: [cli/cmd/cdx.go, cli/cmd/aibom.go, cli/cmd/cbom.go, cli/cmd/bom.go, cli/cmd/bom_enrich.go, cli/cmd/bom_enrich_vdb.go, cli/cmd/bom_corpus.go, cli/cmd/scan.go, cli/internal/cdx/overlay.go, cli/internal/cdx/normalize.go, cli/internal/scanopts/authorship.go, cli/internal/bom/detect.go, cli/internal/bom/read.go, cli/internal/bom/collect.go, vdb-cyclonedx/authorship.go]
-checked: [cli@v4.17.1, vdb-cyclonedx@eaf787ce2]
-updated: 04 Nov 2026
+checked: [cli@c77a7656d, vdb-cyclonedx@eaf787ce2]
+updated: 23 Dec 2026
 ---
 
 The problems people hit most often when writing an SBOM, AI-BOM or CBOM with the CLI, or reading one with `vulnesis bom`. Errors print as `Error: <message>` on stderr and the command exits `1`. Warnings print and the command carries on.
@@ -61,4 +61,4 @@ Each validation line ends with the input that set the value:
 
 ## Still stuck
 
-Collect the CLI version from `vulnesis version`, the exact command, its output with `-v`, the overlay files you passed, and the `.vulnetix/sbom.cdx.json` (or other output file) it read or wrote. If the problem is a credential, start with [Troubleshooting authentication](/cli/authentication/troubleshooting/).
+Collect the CLI version from `vulnesis version`, the exact command, its output with `-v`, the overlay files you passed, and the `.vulnesis/sbom.cdx.json` (or other output file) it read or wrote. If the problem is a credential, start with [Troubleshooting authentication](/cli/authentication/troubleshooting/).

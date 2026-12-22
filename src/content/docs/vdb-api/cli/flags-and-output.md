@@ -54,8 +54,8 @@ The CLI uses the first source that has a complete credential:
 | 2 | `VULNESIS_API_TOKEN` (with optional `VULNESIS_ORG_ID`) | Bearer API token |
 | 3 | `VULNESIS_API_KEY` with `VULNESIS_ORG_ID` | API key |
 | 4 | `VVD_ORG` with `VVD_SECRET` | SigV4 |
-| 5 | `.vulnetix/credentials.json` in the current directory | Whatever it holds |
-| 6 | `~/.vulnetix/credentials.json` | Whatever it holds |
+| 5 | `.vulnesis/credentials.json` in the current directory | Whatever it holds |
+| 6 | `~/.vulnesis/credentials.json` | Whatever it holds |
 | 7 | netrc entry `machine packages.vulnes.is` (`~/.netrc`, `%USERPROFILE%\_netrc` on Windows) | API key: `login` is the org id, `password` the key |
 | 8 | The built-in Community key | Shared Community quota. `--no-community` disables it |
 
@@ -94,7 +94,7 @@ Several list commands also have `--format`, which selects the content, not the e
 
 ## Local cache
 
-Responses are cached on disk under `~/.vulnetix/cache/vdb/v<major>.<minor>/`, one directory per CLI minor version.
+Responses are cached on disk under `~/.vulnesis/cache/vdb/v<major>.<minor>/`, one directory per CLI minor version.
 
 | What | Kept for |
 |---|---|

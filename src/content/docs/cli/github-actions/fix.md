@@ -5,7 +5,7 @@ description: "The Vulnesis/cli/fix GitHub Action: inputs, outputs and a workflow
 order: 48
 sources: [cli/fix/action.yml, cli/tools/actiongen/spec.go, cli/tools/actiongen/catalog.go]
 checked: [cli@v4.24.2]
-updated: 06 Nov 2026
+updated: 23 Dec 2026
 generated: true
 ---
 
@@ -160,7 +160,7 @@ jobs:
 | `release-tag` | Attach every file the command wrote to the GitHub release with this tag (needs contents: write) | - |
 | `strategy` | Target strategy: stable, safest, latest or rolling | `stable` |
 | `manifest` | Restrict edits to one manifest | - |
-| `patch-file` | Where to write the patch of the applied fixes | `.vulnetix/fix.patch` |
+| `patch-file` | Where to write the patch of the applied fixes | `.vulnesis/fix.patch` |
 
 ## Outputs
 

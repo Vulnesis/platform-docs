@@ -3,8 +3,8 @@ title: Not available yet
 description: Features, commands and settings the earlier extension docs described that are not in the extension or the language server today, and what to use instead.
 order: 4
 sources: [vulnetix-vscode/package.json, vulnetix-vscode/README.md, vulnetix-vscode/website/content/docs/, cli/internal/lsp/server.go]
-checked: [vulnetix-vscode@9ad08fa, cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [vulnetix-vscode@9ad08fa, cli@c77a7656d]
+updated: 23 Dec 2026
 status: planned
 ---
 
@@ -20,7 +20,7 @@ The earlier site at docs-code.vulnes.is documented the planned design alongside 
 | Licence findings (`vulnetix-license`) | `vulnesis license` ([SCA](/sca/)) |
 | Malware findings in the editor (`vulnetix-malware`) | `vulnesis scan` ([Malware](/malware/)) |
 | SBOM, CBOM, AI BOM and VEX generation | `vulnesis scan` and `vulnesis vex`: see [SBOM](/sbom/) and [VEX](/vex/) |
-| Suppress and Triage commands, VEX statements from triage | `.vulnetix/memory.yaml` or `vulnetix.suppressions` ([Suppressions](/vscode/findings/suppressions/)) |
+| Suppress and Triage commands, VEX statements from triage | `.vulnesis/memory.yaml` or `vulnetix.suppressions` ([Suppressions](/vscode/findings/suppressions/)) |
 | `nosec` comments honoured in the editor | Honoured by `vulnesis scan` only |
 | Organisation quality gate, package firewall and AI firewall in the editor | [Quality gates](/quality-gates/), [Package firewall](/package-firewall/), [AI firewall](/ai-firewall/) |
 | Threat intelligence browser, look up selection | The Resolve Platform, or the [browser extension](/browser-extension/) for identifiers on web pages |

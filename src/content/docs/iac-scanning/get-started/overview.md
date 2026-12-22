@@ -4,8 +4,8 @@ nav: Overview
 description: What vulnesis iac checks in Terraform and other IaC, and how external rule packs add Kubernetes, CloudFormation, ARM, Ansible and Dockerfile checks.
 order: 1
 sources: [cli/cmd/specialized_scans.go, cli/cmd/scan.go, cli/internal/sast/kinds.go, cli/internal/sast/language_filter.go, cli/internal/sast/input.go, cli/internal/scan/detector.go, cli/cmd/config_documents.go]
-checked: [cli@2449840]
-updated: 04 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 IaC scanning is for engineers who write Terraform and other infrastructure code and want a misconfiguration caught in the file, before it is applied. It reads the code in your repository, so it reports what you are about to deploy. To check what is already running in a connected AWS account, use [Cloud security](/cloud-security/).
@@ -47,10 +47,10 @@ vulnesis iac --rule Vulnesis/opa-fugue-regula --rule Vulnesis/opa-aquasecurity-t
 
 ## What a run does
 
-1. Walks `--path` (default `.`) to `--depth` (default `3`) levels, skipping `.git`, `node_modules`, `vendor`, `.venv`, `.tox`, `__pycache__`, `.cargo`, `.hg`, `.vulnetix`, anything matched by `--exclude`, and anything your `.gitignore` files match.
+1. Walks `--path` (default `.`) to `--depth` (default `3`) levels, skipping `.git`, `node_modules`, `vendor`, `.venv`, `.tox`, `__pycache__`, `.cargo`, `.hg`, `.vulnesis`, anything matched by `--exclude`, and anything your `.gitignore` files match.
 2. Loads the text of each file up to 1 MiB.
 3. Evaluates the built-in rules of kind `iac` and the kind `iac` rules of each `--rule` pack. Rules of every other kind, in the built-in set or in a pack, do not run.
-4. Prints the report grouped by resource, writes `.vulnetix/sast.sarif` and `.vulnetix/memory.yaml`, and exits `1` if a `--fail-on` gate is breached.
+4. Prints the report grouped by resource, writes `.vulnesis/sast.sarif` and `.vulnesis/memory.yaml`, and exits `1` if a `--fail-on` gate is breached.
 5. When you are authenticated, submits the findings to `/v2/cli.iac` and prints a snapshot link.
 
 > [!CAREFUL] Default depth is 3

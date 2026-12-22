@@ -4,8 +4,8 @@ nav: Migrating to v4
 description: What changed from Vulnesis CLI v3 to v4.0.0, including the Go module path, config set and ai-firewall aliases, plan and apply, and the action version channel.
 order: 4
 sources: [cli/docs/platform-iac.md, cli/docs/PUBLISHING.md, cli/cmd/config_engine.go, cli/cmd/config_engine_alias.go, cli/cmd/config_engine_alias_aifw.go, cli/cmd/config_engine_alias_pfw.go, cli/action.yml, cli/install.sh]
-checked: [cli@v4.4.0]
-updated: 03 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 > [!CAREFUL] Historical: v3 and v4 were withdrawn
@@ -20,7 +20,7 @@ Nothing forces a move. v3 is frozen at v3.169.2 (commit `f52af4d`): the `v3` tag
 | Area | v3 | v4.0.0 |
 |---|---|---|
 | Go module path | `github.com/vulnetix/cli/v3` | `github.com/vulnetix/cli/v4` |
-| `config plan` and `config apply` input | `.vulnetix/config` only. A well-known file works when named with `-f`. | `.vulnetix/config` and, with no `-f`, the well-known files |
+| `config plan` and `config apply` input | `.vulnesis/config` only. A well-known file works when named with `-f`. | `.vulnesis/config` and, with no `-f`, the well-known files |
 | `config set` aliases | `set quality-gate` and `set eol-policy` are aliases of the engine, falling back to the legacy endpoint. | `set package-firewall` (policy form) is an alias as well |
 | `ai-firewall apply` and `ai-firewall export` | Call `cli.ai-firewall-*` | Aliases of the config engine for the `AiFirewallPolicy` kind, falling back to the legacy endpoints |
 | Action `version` default | `v3` | `v4` for `Vulnesis/cli@v4`. `@v3` keeps `v3`. |
@@ -34,7 +34,7 @@ v4.0.0 embeds `config-schemas` v1.10.0, the same release as the last v3 releases
 |---|---|
 | v4.1.0 | `config apply` uploads a snapshot of the documents a `VexSource` with a `path` names. See [Path sources](/platform-iac/guides/vex-sources/#path-sources). |
 | v4.1.1 | Embeds config-schemas v1.12.0, which adds `autoUpdate` to `RuntimeSensorPolicy` and, with v1.11.0, `ComplianceTarget` |
-| v4.2.0 | Scans take `--vex <file, directory or https URL>` and read the `path` and `urls` sources of the `VexSource` documents declared in `.vulnetix/config`. See [VEX in a scan](/vex/scans/vex-file/). |
+| v4.2.0 | Scans take `--vex <file, directory or https URL>` and read the `path` and `urls` sources of the `VexSource` documents declared in `.vulnesis/config`. See [VEX in a scan](/vex/scans/vex-file/). |
 | v4.3.0 | The `sca`, `sast`, `secrets`, `iac` and `containers` actions and the root action take a `vex` input, one path, directory or `https` URL per line, passed as repeated `--vex`. `license` and `jail` take none. |
 | v4.4.0 | An authenticated scan also applies the VEX statements the Resolve Platform holds for the repository, including those of `tea`, `s3` and `git` `VexSource` sources, de-duplicated against `--vex` documents and never sent back; `--no-vex` skips them and community mode applies none. `ignore remove` refuses a rule a `VexSource` owns and names the source, `ignore sync` leaves such rules out of `memory.yaml`, and `ignore list` shows them under their source. See [Statements the Resolve Platform holds](/vex/scans/vex-file/#statements-the-resolve-platform-holds). |
 
@@ -54,17 +54,17 @@ A file is a [Platform IaC document](/platform-iac/cli/validate/#which-files-are-
 
 | Path | Kind | Sent to the engine |
 |---|---|---|
-| `.vulnetix/ai-firewall.yaml` | `AiFirewallPolicy` | Yes, so `config apply --prune` adopts it |
-| `.vulnetix/license-policy.yaml` | `LicensePolicy` | No. Validated and reported in the plan with a note. |
-| `.vulnetix/license-exceptions.yaml` | `LicenseExceptions` | No. Validated and reported in the plan with a note. |
+| `.vulnesis/ai-firewall.yaml` | `AiFirewallPolicy` | Yes, so `config apply --prune` adopts it |
+| `.vulnesis/license-policy.yaml` | `LicensePolicy` | No. Validated and reported in the plan with a note. |
+| `.vulnesis/license-exceptions.yaml` | `LicenseExceptions` | No. Validated and reported in the plan with a note. |
 
 In v3, `config validate` reads them and `config plan` and `config apply` do not. In v4, plan and apply read them when no `-f` is given, so a repository that keeps its AI Firewall policy or licence policy in these files sees them in its plans.
 
 Before you upgrade a pipeline:
 
 1. Run `vulnetix config plan` with v4 against a copy of the repository and read the plan.
-2. If a well-known file also defines a kind that exists under `.vulnetix/config`, remove one. Defining a singleton kind in both places, or twice, is an error.
-3. Plan with `--prune` off until the first plan is what you expect. With `--prune`, an `AiFirewallPolicy` declared in `.vulnetix/ai-firewall.yaml` is adopted by the manager that applies it.
+2. If a well-known file also defines a kind that exists under `.vulnesis/config`, remove one. Defining a singleton kind in both places, or twice, is an error.
+3. Plan with `--prune` off until the first plan is what you expect. With `--prune`, an `AiFirewallPolicy` declared in `.vulnesis/ai-firewall.yaml` is adopted by the manager that applies it.
 
 The two licence kinds are marked validate only in config-schemas, so the server does not store them and apply sends nothing for them.
 

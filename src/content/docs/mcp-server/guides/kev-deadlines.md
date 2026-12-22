@@ -9,7 +9,7 @@ sources:
   - mcp-server/src/shaping/filters/remediation.ts
   - mcp-server/src/prompts/generated.ts
 checked: [mcp-server@1725a04]
-updated: 02 Nov 2026
+updated: 23 Dec 2026
 ---
 
 The CISA Known Exploited Vulnerabilities catalogue is a security list with a date attached. For US federal agencies under BOD 22-01 it is binding; for everyone else it is the strongest public signal that something is used against real systems.
@@ -80,7 +80,7 @@ Sort by `dueDate`, not severity. A CVSS 7.5 due in six days outranks a CVSS 9.8 
 /mcp__vulnetix__vulnetix_verify_fix CVE-2026-XXXXX
 ```
 
-`verify_fix` re-scans and records the verdict in `.vulnetix/memory.yaml`, which is the evidence.
+`verify_fix` re-scans and records the verdict in `.vulnesis/memory.yaml`, which is the evidence.
 
 ## When the date cannot be met
 

@@ -9,8 +9,8 @@ sources:
   - cli/pkg/aifirewall/policy.go
   - saas/prisma/migrations/20260713000001_ai_firewall/migration.sql
   - saas/prisma/migrations/20260713000002_ai_firewall_more_providers/migration.sql
-checked: [ai-firewall@339de55, cli@4c8c3b7, saas@50cedf3]
-updated: 22 Dec 2026
+checked: [ai-firewall@339de55, cli@c77a7656d, saas@50cedf3]
+updated: 23 Dec 2026
 ---
 
 The gateway has no region setting. It cannot make inference happen inside a jurisdiction, and it cannot choose a provider's region for you. What it enforces is which vendors your organisation may reach at all, on every request, from every client. That is the lever that decides where your data is processed.
@@ -27,7 +27,7 @@ The gateway has no region setting. It cannot make inference happen inside a juri
 
 ## Deny every provider you have not approved
 
-Because the default is allow, a boundary is a list of denials. Write it in [`.vulnetix/ai-firewall.yaml`](/ai-firewall/reference/policy-file/) so the whole list is reviewed in one diff:
+Because the default is allow, a boundary is a list of denials. Write it in [`.vulnesis/ai-firewall.yaml`](/ai-firewall/reference/policy-file/) so the whole list is reviewed in one diff:
 
 ```yaml
 apiVersion: vulnetix.com/v1

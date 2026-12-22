@@ -1,10 +1,10 @@
 ---
 title: Ignore rules
-description: Record a triage decision as an anchored, typed, expiring ignore rule with vulnesis ignore, stored in .vulnetix/memory.yaml and shared with your organisation.
+description: Record a triage decision as an anchored, typed, expiring ignore rule with vulnesis ignore, stored in .vulnesis/memory.yaml and shared with your organisation.
 order: 1
 sources: [cli/cmd/suppress.go, cli/cmd/suppress_filter.go, cli/internal/suppress/suppress.go, cli/internal/memory/memory.go]
-checked: [cli@v4.4.0]
-updated: 03 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 `vulnesis ignore` (alias `suppress`) records a decision not to act on a finding: a false positive, an accepted risk, a vulnerability mitigated another way. A rule is anchored to what it covers, typed by why it exists, carries a reason, and can expire.
@@ -13,10 +13,10 @@ updated: 03 Nov 2026
 vulnesis ignore add [flags]       # create a rule
 vulnesis ignore list [flags]      # list local and remote rules
 vulnesis ignore remove [flags]    # deactivate a rule
-vulnesis ignore sync [flags]      # pull the organisation's rules into .vulnetix/memory.yaml
+vulnesis ignore sync [flags]      # pull the organisation's rules into .vulnesis/memory.yaml
 ```
 
-Credentials are optional. Without them, rules live in `.vulnetix/memory.yaml` and work offline. When you are authenticated, `add` also saves the rule to Vulnesis, and every scan reads the organisation's active rules for the repository and branch alongside the local ones.
+Credentials are optional. Without them, rules live in `.vulnesis/memory.yaml` and work offline. When you are authenticated, `add` also saves the rule to Vulnesis, and every scan reads the organisation's active rules for the repository and branch alongside the local ones.
 
 ## ignore add
 
@@ -70,7 +70,7 @@ A rule with no anchor matches nothing, so "ignore everything" cannot be written.
 
 ## ignore list
 
-Prints local rules from `.vulnetix/memory.yaml` and, when authenticated, the organisation's rules for this repository.
+Prints local rules from `.vulnesis/memory.yaml` and, when authenticated, the organisation's rules for this repository.
 
 ```text
 SOURCE  ACTIVE  TYPE           CATEGORY  ANCHOR          FILE                       REASON                       UUID
@@ -100,9 +100,9 @@ A rule a `VexSource` owns cannot be removed here, since the source's next refres
 
 ## ignore sync
 
-Pulls every rule the organisation holds for this repository into `.vulnetix/memory.yaml`, except the rules a `VexSource` owns: those stay where they are, a scan reads them from Vulnesis, and the command prints how many it left. It needs credentials and does not push local rules: a rule reaches Vulnesis when `ignore add` runs authenticated.
+Pulls every rule the organisation holds for this repository into `.vulnesis/memory.yaml`, except the rules a `VexSource` owns: those stay where they are, a scan reads them from Vulnesis, and the command prints how many it left. It needs credentials and does not push local rules: a rule reaches Vulnesis when `ignore add` runs authenticated.
 
-## .vulnetix/memory.yaml
+## .vulnesis/memory.yaml
 
 ```yaml
 suppressions:

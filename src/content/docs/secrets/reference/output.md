@@ -30,13 +30,13 @@ vulnesis secrets -o secrets.sarif -o secrets.report.json
 
 | Path | When | Contents |
 |---|---|---|
-| `.vulnetix/sast.sarif` | The run has at least one finding | SARIF 2.1.0: one result per finding, with rule id, level, location, snippet, CWE and the rule's metadata. A clean run deletes a stale copy. |
-| `.vulnetix/memory.yaml` | Unless `--disable-memory` | Scan record (time, finding counts, git context), each finding's state, and ignore rules. A finding that no longer appears is marked resolved after it is verified gone. |
+| `.vulnesis/sast.sarif` | The run has at least one finding | SARIF 2.1.0: one result per finding, with rule id, level, location, snippet, CWE and the rule's metadata. A clean run deletes a stale copy. |
+| `.vulnesis/memory.yaml` | Unless `--disable-memory` | Scan record (time, finding counts, git context), each finding's state, and ignore rules. A finding that no longer appears is marked resolved after it is verified gone. |
 
 `--explain` runs write neither.
 
 > [!CAREFUL] secrets, sast and iac share one SARIF path
-> `vulnesis sast`, `vulnesis secrets` and `vulnesis iac` all write `.vulnetix/sast.sarif`, so each run replaces the previous one's. In CI, pass `-o secrets.sarif` to keep a copy under its own name.
+> `vulnesis sast`, `vulnesis secrets` and `vulnesis iac` all write `.vulnesis/sast.sarif`, so each run replaces the previous one's. In CI, pass `-o secrets.sarif` to keep a copy under its own name.
 
 ## SARIF levels
 
@@ -66,7 +66,7 @@ For a finding whose file cannot be read (history, binary strings, image metadata
 Most rules mask the credential in their own snippet: the catalogue rules and many hand-written ones such as `VNX-SEC-001` replace every run of 12 or more token characters with `***REDACTED***`, and others replace the matched value with `***`. These eight copy the line unmasked into both the local SARIF file and the upload: `VNX-ANDROID-006`, `VNX-CS-010`, `VNX-JAVA-019`, `VNX-JAVA-021`, `VNX-JAVA-025`, `VNX-JWT-003`, `VNX-SEC-022`, `VNX-TF-008`.
 
 > [!CAREFUL] Send no source lines from CI
-> To keep credential values out of Vulnesis, run authenticated scans with `--snippet-context 0`. Treat `.vulnetix/sast.sarif` and any `-o` SARIF file as sensitive while the eight rules above copy the line.
+> To keep credential values out of Vulnesis, run authenticated scans with `--snippet-context 0`. Treat `.vulnesis/sast.sarif` and any `-o` SARIF file as sensitive while the eight rules above copy the line.
 
 ## Exit codes
 

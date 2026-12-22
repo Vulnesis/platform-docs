@@ -4,8 +4,8 @@ nav: Overview
 description: What vulnesis sca finds, the commands in the SCA family, what runs locally and what is sent to Vulnetix.
 order: 1
 sources: [cli/cmd/specialized_scans.go, cli/cmd/fix.go, cli/cmd/image.go, cli/cmd/license.go, cli/cmd/scan.go, cli/cmd/cli_sca.go, cli/cmd/quality_gate_enforce.go]
-checked: [cli@4c8c3b7]
-updated: 04 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 SCA is for developers and CI pipelines that need to know which of a project's dependencies have known vulnerabilities, exploits, malware reports or end-of-life dates, and to move them to a safe version. It works on what your manifests and lockfiles already declare. The [Package Firewall](/package-firewall/) works earlier, at install time, and refuses a bad version before it is downloaded, so use SCA to find and fix what is in a project and the firewall to keep bad versions out.
@@ -47,11 +47,11 @@ Credentials are optional. With none configured the CLI uses the shared community
 
 | Path | Written by | Content |
 |---|---|---|
-| `.vulnetix/sbom.cdx.json` | `sca`, `scan`, `fix`, `license`, `containers` | CycloneDX SBOM with components, vulnerabilities, licence findings and VEX |
-| `.vulnetix/memory.yaml` | every scan unless `--disable-memory` | Finding state, triage decisions, reachability evidence |
-| `.vulnetix/containers.sarif` | `containers` | SARIF 2.1.0 for container rules |
-| `.vulnetix/vex-autofix.json` | `fix`, `--sca-autofix` | OpenVEX for findings a fix resolved |
-| `.vulnetix/vex-risk-accepted.json` | `fix`, `--sca-autofix` | OpenVEX for findings with no safe version |
+| `.vulnesis/sbom.cdx.json` | `sca`, `scan`, `fix`, `license`, `containers` | CycloneDX SBOM with components, vulnerabilities, licence findings and VEX |
+| `.vulnesis/memory.yaml` | every scan unless `--disable-memory` | Finding state, triage decisions, reachability evidence |
+| `.vulnesis/containers.sarif` | `containers` | SARIF 2.1.0 for container rules |
+| `.vulnesis/vex-autofix.json` | `fix`, `--sca-autofix` | OpenVEX for findings a fix resolved |
+| `.vulnesis/vex-risk-accepted.json` | `fix`, `--sca-autofix` | OpenVEX for findings with no safe version |
 
 Paths are relative to the git root of `--path` when it is a repository.
 

@@ -5,7 +5,7 @@ description: "The Vulnesis/cli/bom-merge GitHub Action: inputs, outputs and a wo
 order: 45
 sources: [cli/bom-merge/action.yml, cli/tools/actiongen/spec.go, cli/tools/actiongen/catalog.go]
 checked: [cli@v4.24.2]
-updated: 06 Nov 2026
+updated: 23 Dec 2026
 generated: true
 ---
 
@@ -140,7 +140,7 @@ jobs:
 | `attest` | Attest the written files with GitHub artifact attestations (needs id-token: write and attestations: write): true or false | `false` |
 | `release-tag` | Attach every file the command wrote to the GitHub release with this tag (needs contents: write) | - |
 | `files` | SBOMs to merge, one per line | - |
-| `output-file` | Where to write the merged document | `.vulnetix/merged.cdx.json` |
+| `output-file` | Where to write the merged document | `.vulnesis/merged.cdx.json` |
 
 ## Outputs
 

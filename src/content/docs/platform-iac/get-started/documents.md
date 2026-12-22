@@ -3,8 +3,8 @@ title: Documents
 description: The vulnetix.com/v1 document format shared by every config kind, with the metadata fields, naming rules and the shared types defined in common.schema.json.
 order: 2
 sources: [config-schemas/schemas/common.schema.json, config-schemas/schemas.go, cli/cmd/config_documents.go]
-checked: [config-schemas@9bda9e1, cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [config-schemas@9bda9e1, cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 A config document is one YAML (or JSON) object with four top-level keys. The shape follows the Kubernetes resource model.
@@ -31,7 +31,7 @@ Any other top-level key is rejected. `status` is reserved for the engine, which 
 ## Files
 
 - A file may hold several documents separated by `---`. Empty documents and comment-only documents are skipped.
-- The default location is `.vulnetix/config/`. `vulnesis config validate` reads every `.yaml`, `.yml` and `.json` file under it, recursively.
+- The default location is `.vulnesis/config/`. `vulnesis config validate` reads every `.yaml`, `.yml` and `.json` file under it, recursively.
 - Two documents with the same `kind` and `metadata.name` are an error, anywhere in the set being validated. A later duplicate would otherwise silently win at apply time.
 - YAML values are converted to JSON types before validation. A YAML timestamp such as `2026-11-02` becomes a string.
 

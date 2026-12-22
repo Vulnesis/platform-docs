@@ -4,11 +4,11 @@ nav: analyze metrics
 description: Every metric vulnesis analyze reports, its definition as the report states it, and how a metric relates to its evidence.
 order: 4
 sources: [cli/internal/analyze/collect_git.go, cli/internal/analyze/collect_forge.go, cli/internal/analyze/collect_files.go, cli/internal/analyze/collect_coupling.go, cli/internal/analyze/collect_trend.go, cli/internal/analyze/collect_secrets.go, cli/internal/analyze/collect_trust.go, cli/internal/analyze/collect_deps.go, cli/internal/analyze/collect_symbols.go, cli/internal/analyze/collect_contracts.go, cli/schemas/vulnetix-analyze-report.schema.json]
-checked: [cli@24498404a]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
-Each metric in `.vulnetix/analyze.report.json` carries its own definition and thresholds, so the report explains itself. The definitions below are the ones the collectors write. Metrics whose ID contains `{median,p90,mean}` are emitted once per statistic.
+Each metric in `.vulnesis/analyze.report.json` carries its own definition and thresholds, so the report explains itself. The definitions below are the ones the collectors write. Metrics whose ID contains `{median,p90,mean}` are emitted once per statistic.
 
 ## How a metric relates to its evidence
 
