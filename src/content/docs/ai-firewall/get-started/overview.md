@@ -11,7 +11,7 @@ sources:
   - vdb-api/internal/handler/ai_firewall_rules.go
   - website/src/pages/resolve/ai-firewall-tabs.ts
 checked: [ai-firewall@339de55, vdb-api@4145f0a, website@ad775f3]
-updated: 04 Nov 2026
+updated: 22 Dec 2026
 ---
 
 The AI Firewall is for organisations whose developers and pipelines send prompts to LLM providers through coding agents, SDKs and CI jobs. It puts one policy in front of that traffic: which providers and models may be used, which tools, MCP servers and skills an agent may carry, and which content, such as secrets, must never leave. Use it to control what goes to a model. Use the [MCP server](/mcp-server/) for the opposite direction: it is a tool your agent calls to look up vulnerability data, and it applies no policy to your traffic.
@@ -64,22 +64,19 @@ The gateway and the key vault are on every plan. Policy is what paid plans add. 
 | Inference logging (metadata only) | Pro |
 | Guardrails: content rules and capability rules | Business |
 
-## In the Resolve Platform
+## In the AI Firewall app
 
-The Resolve Platform page is [Resolve > AI Firewall](https://www.vulnes.is/resolve/ai-firewall). Its tabs, with their URL hashes:
+The AI Firewall app is at [ai-firewall.vulnes.is](https://ai-firewall.vulnes.is/). Its pages:
 
-| Group | Tab | Hash | Covers |
-|---|---|---|---|
-| Set up | Overview | `#overview` | Policy state, gateway endpoint, activity |
-| Set up | Connect | `#connect` | Providers, keys, custom providers |
-| Policy | Govern | `#govern` | Provider and model allow/deny |
-| Policy | Guardrails | `#guardrails` | Content rules and the baseline |
-| Agent capability | MCP | `#mcp` | MCP server rules and inventory |
-| Agent capability | Tools | `#tools` | Tool rules and inventory |
-| Agent capability | Clients | `#clients` | Client rules and inventory |
-| Agent capability | Skills | `#skills` | Skill rules and inventory |
-
-Older links keep working: `#usage` and `#byok` open Connect, `#providers` and `#models` open Govern, `#context` and `#agents` open MCP.
+| Page | Address | Covers |
+|---|---|---|
+| [Home](https://ai-firewall.vulnes.is/) | `/` | Policy state, gateway endpoint, activity |
+| [Connect](https://ai-firewall.vulnes.is/connect) | `/connect` | API key, provider keys, custom providers, the request logging switch |
+| [Models](https://ai-firewall.vulnes.is/models) | `/models` | Provider and model allow/deny |
+| [Content rules](https://ai-firewall.vulnes.is/content-rules) | `/content-rules` | Content rules and the baseline |
+| [Agents](https://ai-firewall.vulnes.is/agents?kind=mcp) | `/agents?kind=mcp`, `tool`, `client` or `skill` | MCP server, tool, client and skill rules and inventory |
+| [Approvals](https://ai-firewall.vulnes.is/approvals) | `/approvals` | Hold settings, held requests and their history |
+| [Requests](https://ai-firewall.vulnes.is/requests) | `/requests` | The request log |
 
 ## Find the page for your task
 
@@ -105,4 +102,4 @@ The AI Firewall's config-as-code document is `.vulnetix/ai-firewall.yaml` with `
 
 The kinds are [`AiFirewallPolicy`](/platform-iac/kinds/ai-firewall-policy/), [`AiProvider`](/platform-iac/kinds/ai-provider/) and [`AiGovernanceList`](/platform-iac/kinds/ai-governance-list/): the policy, the tenant's custom providers, and its tool, MCP server, skill and client allow and deny lists. The config engine applies all three, and each has a Terraform resource ([Terraform and OpenTofu](/platform-iac/terraform/)). A guardrail can take a `when`, a CEL expression over the request's provider, model, client, tools, MCP servers and skills; see [CEL rule expressions](/platform-iac/reference/cel/).
 
-When [Drift protection](/platform-iac/guides/drift-protection/) is on, a change made in the Resolve Platform or through a legacy API to the policy, providers or governance lists that is managed as code (by Terraform or a repository) is refused with HTTP 409 `managed_by_platform_iac`. Change it where it is declared, or ask an owner to turn Drift protection off.
+When [Drift protection](/platform-iac/guides/drift-protection/) is on, a change made in the AI Firewall app or through a legacy API to the policy, providers or governance lists that is managed as code (by Terraform or a repository) is refused with HTTP 409 `managed_by_platform_iac`. Change it where it is declared, or ask an owner to turn Drift protection off.

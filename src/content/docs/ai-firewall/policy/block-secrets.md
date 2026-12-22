@@ -7,7 +7,7 @@ sources:
   - vdb-api/internal/handler/v2_cli_ai_firewall_baseline.go
   - cli/cmd/config_ai_firewall.go
 checked: [ai-firewall@339de55, vdb-api@4145f0a, cli@4c8c3b7]
-updated: 02 Nov 2026
+updated: 22 Dec 2026
 ---
 
 A secret in a prompt is a `blocked_pattern` rule with action `block`. The request is refused with `403 request_blocked`, the error names the rule, and nothing reaches the provider.
@@ -28,7 +28,7 @@ For a credential, `block` is the right action. `redact` forwards the request wit
 
 ## The baseline already covers the common secrets
 
-The [recommended baseline](/ai-firewall/policy/recommended-baseline/) ships eleven secret rules at priorities 10 to 20, all `block` and enabled. `vulnesis ai-firewall apply` composes them in by default; the Resolve Platform adds them from the Blueprints panel.
+The [recommended baseline](/ai-firewall/policy/recommended-baseline/) ships eleven secret rules at priorities 10 to 20, all `block` and enabled. `vulnesis ai-firewall apply` composes them in by default; the AI Firewall app adds them from the Blueprints panel.
 
 | Baseline id | Matches |
 |---|---|

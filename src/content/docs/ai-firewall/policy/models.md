@@ -12,7 +12,7 @@ sources:
   - vdb-site/api/internal/handler/ai_firewall_models.go
   - website/src/components/ai-firewall/govern-model.ts
 checked: [ai-firewall@339de55, vdb-api@4145f0a, vdb-site@1a06d67, cli@4c8c3b7, website@ad775f3]
-updated: 02 Nov 2026
+updated: 22 Dec 2026
 ---
 
 Model policy is a list of `allow` and `deny` entries, each tied to one model at one provider. It runs after [provider policy](/ai-firewall/policy/providers/) and before any guardrail, and it needs the Pro plan.
@@ -43,7 +43,7 @@ Pass exactly one of `--allow`, `--deny`, `--remove`, and exactly one of `--provi
 | at least one `allow` | `allow` | passes |
 | at least one `allow` | no entry | `403 model_not_allowed` |
 
-The Resolve Platform's Govern tab shows each model's state with the same rules: Open, Allowed, Denied, "Refused: not on allowlist" and "Refused: provider denied".
+The [Models](https://ai-firewall.vulnes.is/models) page of the AI Firewall app shows each model's state with the same rules: Open, Allowed, Denied, "Refused: not on allowlist" and "Refused: provider denied".
 
 Deleted catalog rows still count: a `deny` stays in force for a model the provider has delisted, and an allowlist made only of delisted models still puts the provider in allowlist mode.
 

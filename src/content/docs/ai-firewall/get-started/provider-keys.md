@@ -12,7 +12,7 @@ sources:
   - ai-firewall/internal/config/config.go
   - website/src/components/ai-firewall/ConnectTab.vue
 checked: [cli@4c8c3b7, vdb-api@4145f0a, vdb-site@1a06d67, ai-firewall@339de55, website@ad775f3]
-updated: 02 Nov 2026
+updated: 22 Dec 2026
 ---
 
 Your applications send only the Vulnesis API key. The provider key, such as your OpenAI or Anthropic key, is stored once per organisation and provider, and the gateway adds it to the upstream request after the request clears policy. You keep your own account and billing with each provider; the gateway does not resell tokens.
@@ -21,8 +21,8 @@ Your applications send only the Vulnesis API key. The provider key, such as your
 
 | Stored with | Holds | Scope | Change it with |
 |---|---|---|---|
-| `vulnesis ai-firewall key set`, or the Resolve Platform key field | One key | Every API key owner in the organisation | `key set` again, or `key remove` |
-| The [secrets vault](https://www.vulnes.is/resolve/vault), including keys added from the Connect tab | One or more keys, each with an expiry and the API key owners who may use it | Per owner | The Vault page |
+| `vulnesis ai-firewall key set`, or the key field on the Connect page | One key | Every API key owner in the organisation | `key set` again, or `key remove` |
+| The [secrets vault](https://www.vulnes.is/resolve/vault), including keys added from the [Connect](https://ai-firewall.vulnes.is/connect) page | One or more keys, each with an expiry and the API key owners who may use it | Per owner | The Vault page |
 
 Both are stored as one KMS-encrypted value per organisation and provider. A vault-managed key cannot be changed from the CLI or the old Resolve Platform field: `key set` and `key remove` answer `409 the <slug> key is managed in the secrets vault; change it at https://www.vulnes.is/resolve/vault`, so a CLI write cannot replace a multi-owner bundle with one key and drop its expiry.
 
@@ -82,7 +82,7 @@ A vault entry for a provider can hold several keys. Each has an expiry (or none)
 | `vault_no_grant` | `403` | No key in the entry covers this API key owner | Grant the owner, or add a key for them |
 | `vault_kiro_relogin` | `403` | The Kiro sign-in can no longer mint a token | Run `vulnesis ai-firewall kiro login` again |
 
-A key added from the Connect tab is saved as a vault value that every API key owner may use; narrow it on the Vault page.
+A key added from the Connect page is saved as a vault value that every API key owner may use; narrow it on the Vault page.
 
 ## Related
 

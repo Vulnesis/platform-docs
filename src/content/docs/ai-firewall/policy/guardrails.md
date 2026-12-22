@@ -15,14 +15,14 @@ sources:
   - vdb-site/api/internal/handler/ai_firewall_guardrails.go
   - website/src/components/ai-firewall/guardrails-model.ts
 checked: [ai-firewall@339de55, vdb-api@4145f0a, vdb-site@1a06d67, cli@4c8c3b7, website@ad775f3]
-updated: 02 Nov 2026
+updated: 22 Dec 2026
 ---
 
 A content guardrail is a rule matched against the text of every request the gateway proxies, on every surface (Chat Completions, Responses, Messages, Kiro) and from every client. Guardrails need the Business plan. Capability rules, which govern tools, MCP servers, skills and clients, live in the same table and are covered from [Tools](/ai-firewall/policy/tools/) onwards.
 
 ## Rule types
 
-| `ruleType` | Resolve Platform label | `pattern` | Matches when |
+| `ruleType` | AI Firewall app label | `pattern` | Matches when |
 |---|---|---|---|
 | `blocked_pattern` | Blocked pattern | Go RE2 regex, required | any inspected text unit matches |
 | `pii_redact` | PII redaction | RE2 regex, or empty for the built-in detectors | the pattern, or any built-in detector, matches |
@@ -49,7 +49,7 @@ A content guardrail is a rule matched against the text of every request the gate
 - A `redact` rewrites the request in place. Later rules see `[REDACTED]`, not the original text, so a redaction at a lower priority number can defuse a block that would otherwise have matched the same text.
 - A rule whose pattern does not compile is skipped. `apply` and both APIs refuse such a pattern when the rule is created; an update that sends a pattern without its rule type is not checked. See [Regex reference](/ai-firewall/reference/regex-reference/#validation).
 
-Priority defaults to `100` when a rule is created in the Resolve Platform or with `vulnesis ai-firewall policy guardrail` without `--priority`. A rule in a policy file without `priority` is stored at `0`. Priority must be 0 or more.
+Priority defaults to `100` when a rule is created in the AI Firewall app or with `vulnesis ai-firewall policy guardrail` without `--priority`. A rule in a policy file without `priority` is stored at `0`. Priority must be 0 or more.
 
 ## What is inspected
 
@@ -127,7 +127,7 @@ vulnesis ai-firewall policy guardrail no-connection-strings \
 
 An update sends only the flags you pass, plus the name. Every flag is listed on [Commands](/ai-firewall/cli/commands/). In a policy file, rules are matched by name instead; see [Policy file reference](/ai-firewall/reference/policy-file/#specguardrails).
 
-The Resolve Platform's Guardrails tab (`#guardrails`) creates and edits the four content rule types, and its Blueprints panel adds rules from the [recommended baseline](/ai-firewall/policy/recommended-baseline/) one at a time or all at once.
+The [Content rules](https://ai-firewall.vulnes.is/content-rules) page of the AI Firewall app creates and edits the four content rule types, and its Blueprints panel adds rules from the [recommended baseline](/ai-firewall/policy/recommended-baseline/) one at a time or all at once.
 
 ## Pages in this section
 

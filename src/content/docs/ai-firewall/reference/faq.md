@@ -9,7 +9,7 @@ sources:
   - vdb-site/api/internal/handler/entitlements.go
   - vdb-api/internal/handler/ai_firewall_rules.go
 checked: [ai-firewall@339de55, vdb-site@1a06d67, vdb-api@4145f0a]
-updated: 02 Nov 2026
+updated: 22 Dec 2026
 ---
 
 ## What is free and what is paid?
@@ -72,7 +72,7 @@ Yes, on Pro and above, as a custom provider: any `https` endpoint speaking OpenA
 
 ## Do I need the CLI?
 
-No. Everything can be done on the [AI Firewall page](https://www.vulnes.is/resolve/ai-firewall). The CLI adds wiring local clients, local checks, code snippets and the [policy file](/ai-firewall/reference/policy-file/).
+No. Everything can be done in the [AI Firewall app](https://ai-firewall.vulnes.is/). The CLI adds wiring local clients, local checks, code snippets and the [policy file](/ai-firewall/reference/policy-file/).
 
 ## How do I know it is working?
 

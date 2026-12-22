@@ -10,7 +10,7 @@ sources:
   - cli/cmd/config_ai_firewall.go
   - cli/pkg/aifirewall/checks.go
 checked: [ai-firewall@339de55, cli@4c8c3b7]
-updated: 02 Nov 2026
+updated: 22 Dec 2026
 ---
 
 A rule that blocks legitimate work gets the firewall switched off. Every new rule starts at `flag`.
@@ -47,7 +47,7 @@ A flag records **that** a rule matched and which rule. It never records **what**
 
 | Where | Needs | Shows |
 |---|---|---|
-| Inference logs and the Guardrails tab's activity chart | [Inference logging](/ai-firewall/operations/logs/) on (Pro) | Each request's decision, `blockedBy` and the `violations` list |
+| Inference logs and the Content rules page's activity chart | [Inference logging](/ai-firewall/operations/logs/) on (Pro) | Each request's decision, `blockedBy` and the `violations` list |
 | Response headers | nothing | `X-Vulnetix-Firewall-Decision: flag` and `X-Vulnetix-Firewall-Rules` on that response |
 | The evaluate endpoint | nothing beyond Business | The decision and violations for a sample request you send |
 

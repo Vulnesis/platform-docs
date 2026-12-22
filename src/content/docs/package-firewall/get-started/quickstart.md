@@ -4,7 +4,7 @@ description: Point npm at the Package Firewall, turn on malware and KEV blocking
 order: 4
 sources: [cli/cmd/package_firewall.go, cli/pkg/packagefirewall/config.go, cli/cmd/config.go, package-firewall/internal/fw/fw.go]
 checked: [cli@4c8c3b7, package-firewall@333285f]
-updated: 03 Nov 2026
+updated: 22 Dec 2026
 ---
 
 This walks through npm. Every other ecosystem follows the same three steps; see its [client page](/package-firewall/#ecosystems).
@@ -58,7 +58,7 @@ AUTH=$(printf '%s:%s' "$VULNESIS_ORG_ID" "$VULNESIS_API_KEY" | base64 -w0)
 curl -s -o /dev/null -D - -H "Authorization: Basic $AUTH" https://packages.vulnes.is/npm/lodash | grep -i '^x-vulnetix'
 ```
 
-An allowed request prints nothing here, or only `X-Vulnetix-Firewall-Mode` when the org is not in `enforce` mode. A blocked request carries `X-Vulnetix-Firewall: blocked` and a reason; see [Block responses](/package-firewall/reference/responses/). Every decision is listed in the Resolve Platform at [www.vulnes.is/resolve/logs#package](https://www.vulnes.is/resolve/logs#package).
+An allowed request prints nothing here, or only `X-Vulnetix-Firewall-Mode` when the org is not in `enforce` mode. A blocked request carries `X-Vulnetix-Firewall: blocked` and a reason; see [Block responses](/package-firewall/reference/responses/). Every decision is listed on the [Requests](https://package-firewall.vulnes.is/requests) page of the Package Firewall app.
 
 ## Next
 

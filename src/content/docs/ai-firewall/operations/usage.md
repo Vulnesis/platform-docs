@@ -12,10 +12,10 @@ sources:
   - website/src/components/ai-firewall/GovernTab.vue
   - ai-firewall/internal/api/handlers.go
 checked: [vdb-site@1a06d67, website@ad775f3, ai-firewall@339de55]
-updated: 02 Nov 2026
+updated: 22 Dec 2026
 ---
 
-Every usage figure the Resolve Platform shows is computed from [inference log](/ai-firewall/operations/logs/) rows. With logging off there are no rows and the charts are empty; turning logging on does not backfill. The [capability inventory](/ai-firewall/operations/inventory/) is the one view that fills without logging.
+Every usage figure the AI Firewall app shows is computed from [inference log](/ai-firewall/operations/logs/) rows. With logging off there are no rows and the charts are empty; turning logging on does not backfill. The [capability inventory](/ai-firewall/operations/inventory/) is the one view that fills without logging.
 
 The gateway does not meter, bill or cap usage. Token counts are the provider's own usage report read off the response; your provider bills you directly on your own key.
 
@@ -23,10 +23,10 @@ The gateway does not meter, bill or cap usage. Token counts are the provider's o
 
 | Place | Figures | Window |
 |---|---|---|
-| Overview tab of the [AI Firewall page](https://www.vulnes.is/resolve/ai-firewall) | Weekly gateway activity: total, blocked, redacted and flagged inferences | 52 weeks |
-| Govern tab | Requests refused by provider or model policy, per week | 52 weeks |
-| Guardrails tab | Hits per guardrail with its action | 30 days |
-| AI Firewall stream on the [Logs page](https://www.vulnes.is/resolve/logs#aifw) | Decisions per bucket, top blocking or redacting rules, top providers and clients, totals | `24h`, `7d`, `30d`, `90d` |
+| [Home](https://ai-firewall.vulnes.is/) page of the AI Firewall app | Weekly gateway activity: total, blocked, redacted and flagged requests | 52 weeks |
+| [Models](https://ai-firewall.vulnes.is/models) page | Requests refused by provider or model policy, per week | 52 weeks |
+| [Content rules](https://ai-firewall.vulnes.is/content-rules) page | Hits per guardrail with its action | 30 days |
+| [Requests](https://ai-firewall.vulnes.is/requests) page | Decisions per bucket, top blocking or redacting rules, top providers and clients, totals | `24h`, `7d`, `30d`, `90d` |
 
 ## GET /ai-firewall/stats
 
@@ -54,7 +54,7 @@ A failing series is logged and left empty; the response is still `200`.
 
 ## Reading the figures
 
-- **Blocked versus refused.** A guardrail block is a `block` decision with the rule name in `blockedBy`. A provider or model refusal is also `block`, with `blockedBy` `provider_policy`, `provider_key_missing` or `model_policy`; the Govern tab's series isolates the policy ones.
+- **Blocked versus refused.** A guardrail block is a `block` decision with the rule name in `blockedBy`. A provider or model refusal is also `block`, with `blockedBy` `provider_policy`, `provider_key_missing` or `model_policy`; the Models page's series isolates the policy ones.
 - **Token totals under-count streams.** Streamed Chat Completions without `stream_options.include_usage` report no tokens, and `count_tokens` calls are never logged.
 - **Clients are self-reported.** The client split comes from request headers.
 

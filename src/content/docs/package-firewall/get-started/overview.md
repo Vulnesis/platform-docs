@@ -5,14 +5,14 @@ description: What the Package Firewall proxy does, the ecosystems it fronts, whi
 order: 1
 sources: [package-firewall/internal/ecosystem/ecosystem.go, package-firewall/internal/handler/ecosystem_handler.go, cli/pkg/packagefirewall/ecosystem.go, cli/cmd/package_firewall.go, cli/cmd/config.go]
 checked: [package-firewall@333285f, cli@4c8c3b7]
-updated: 04 Nov 2026
+updated: 22 Dec 2026
 ---
 
 The Package Firewall is for organisations that want to decide which package versions developers, build machines and CI can install, across every ecosystem they use. It acts at install time: a malicious, exploited or too-new version is removed from the metadata or refused before it is downloaded. [SCA](/sca/) works after the fact on the dependencies your manifests and lockfiles already declare, so use SCA to find and fix what is in a project and the firewall to stop a bad version getting in.
 
 The Package Firewall is an authenticating proxy at `https://packages.vulnes.is`. You point a package manager at it instead of the public registry. For every request it checks your organization's credentials and add-on, fetches the document from an upstream mirror, applies your organization's policy and curation lists, and then serves, filters or refuses the response.
 
-Policy is per organization and applies to every ecosystem your organization can use. You configure it in the Resolve Platform at [www.vulnes.is/resolve/package-firewall](https://www.vulnes.is/resolve/package-firewall) or with `vulnesis config set package-firewall`.
+Policy is per organization and applies to every ecosystem your organization can use. You configure it on the [Rules](https://package-firewall.vulnes.is/rules) page of the Package Firewall app or with `vulnesis config set package-firewall`.
 
 ## Ecosystems
 
@@ -75,4 +75,4 @@ Details of the request path are on [How it works](/package-firewall/get-started/
 
 The firewall policy and its mirrors are the [`PackageFirewallPolicy`](/platform-iac/kinds/package-firewall-policy/) kind, and the allow and deny lists are [`PackageList`](/platform-iac/kinds/package-list/) documents of purls. A list entry can take a `when` over the package's signals (malware, CVSS, EPSS, KEV, age and more); see [CEL rule expressions](/platform-iac/reference/cel/). `vulnesis config set package-firewall` and `config get package-firewall` are the imperative forms (see [CLI commands](/package-firewall/reference/commands/)). Both kinds have Terraform resources: [Terraform and OpenTofu](/platform-iac/terraform/).
 
-When [Drift protection](/platform-iac/guides/drift-protection/) is on, a change made in the Resolve Platform or through a legacy API to the package firewall policy or its package lists that is managed as code (by Terraform or a repository) is refused with HTTP 409 `managed_by_platform_iac`. Change it where it is declared, or ask an owner to turn Drift protection off.
+When [Drift protection](/platform-iac/guides/drift-protection/) is on, a change made in the Package Firewall app or through a legacy API to the package firewall policy or its package lists that is managed as code (by Terraform or a repository) is refused with HTTP 409 `managed_by_platform_iac`. Change it where it is declared, or ask an owner to turn Drift protection off.

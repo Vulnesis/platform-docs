@@ -10,7 +10,7 @@ sources:
   - saas/prisma/migrations/20260713000001_ai_firewall/migration.sql
   - saas/prisma/migrations/20260713000002_ai_firewall_more_providers/migration.sql
 checked: [ai-firewall@339de55, cli@4c8c3b7, saas@50cedf3]
-updated: 02 Nov 2026
+updated: 22 Dec 2026
 ---
 
 The gateway has no region setting. It cannot make inference happen inside a jurisdiction, and it cannot choose a provider's region for you. What it enforces is which vendors your organisation may reach at all, on every request, from every client. That is the lever that decides where your data is processed.
@@ -103,7 +103,7 @@ See [Models](/ai-firewall/policy/models/).
 ## Showing that the control works
 
 - `vulnesis ai-firewall status` lists each provider with its policy.
-- With [inference logging](/ai-firewall/operations/logs/) on, every refused attempt is a row with `decision: block` and `blockedBy: provider_policy`, and the Govern tab charts them per week.
+- With [inference logging](/ai-firewall/operations/logs/) on, every refused attempt is a row with `decision: block` and `blockedBy: provider_policy`, and the [Models](https://ai-firewall.vulnes.is/models) page of the AI Firewall app charts them per week.
 
 ## What it does not give you
 

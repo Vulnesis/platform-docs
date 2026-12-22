@@ -29,7 +29,7 @@ updated: 22 Dec 2026
 | Per-team policy | One policy per organisation. Vault bundles scope keys to principals, not rules. |
 | Region pinning | See [Jurisdictional control](/ai-firewall/security/jurisdictional-control/) |
 | Log retention control | Inference log rows are not deleted automatically, and there is no retention setting |
-| Public admin API | Policy is written through the Resolve Platform, the CLI API (`/v2/cli.ai-firewall-*`) and the [policy file](/ai-firewall/reference/policy-file/). The gateway has no policy routes, and the Resolve Platform API takes session cookies only. |
+| Public admin API | Policy is written through the AI Firewall app, the CLI API (`/v2/cli.ai-firewall-*`) and the [policy file](/ai-firewall/reference/policy-file/). The gateway has no policy routes, and the Resolve Platform API takes session cookies only. |
 
 ## Known gaps
 

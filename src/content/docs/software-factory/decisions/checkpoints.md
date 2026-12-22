@@ -5,7 +5,7 @@ description: One queue of everything that waits on a person, the eleven checkpoi
 order: 4
 sources: [vdb-site/docs/factory.md, website/.repo/factory-checkpoints.md, website/src/shared/factory-checkpoint-kinds.ts, vdb-site/api/internal/handler/factory_checkpoints.go]
 checked: [vdb-site@284f1d6, website@a31d470]
-updated: 28 Oct 2026
+updated: 22 Dec 2026
 ---
 
 The Checkpoints page (`/resolve/factory-checkpoints`) is one queue of everything in the factory that waits on a person. The cockpit's **Needs you** panel is the top of the same queue.
@@ -18,7 +18,7 @@ The Checkpoints page (`/resolve/factory-checkpoints`) is one queue of everything
 |---|---|---|
 | `approval` | Waiting for your decision | An [approval](/software-factory/decisions/human-approval/) |
 | `question` | Question for you | An agent asked something and is waiting for the answer |
-| `firewall_review` | Capability held for review | An AI capability (an MCP server, tool, skill or client) the AI Firewall holds for review while a caller waits. **Review** opens it on the AI Firewall page. |
+| `firewall_review` | Capability held for review | An AI capability (an MCP server, tool, skill or client) the AI Firewall holds for review while a caller waits. **Review** opens it on the [Approvals](https://ai-firewall.vulnes.is/approvals) page of the AI Firewall app. |
 | `deploy_gate` | Deployment waiting on reviewers | A deployment waiting on an environment's required reviewers, from the last 7 days. The review itself happens on GitHub. An owner who turns `factory.deploy_gates` off sees none. |
 | `card_held` | Card held for you | A card with a `checkpoint:<reason>` label that no agent will claim until a person clears it |
 | `card_blocked` | Blocked card | A card in the blocked list |

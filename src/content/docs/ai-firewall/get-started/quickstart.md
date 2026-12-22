@@ -9,10 +9,10 @@ sources:
   - cli/pkg/auth/credentials.go
   - ai-firewall/internal/api/handlers.go
 checked: [cli@4c8c3b7, ai-firewall@339de55]
-updated: 02 Nov 2026
+updated: 22 Dec 2026
 ---
 
-You need the [Vulnesis CLI](/cli/get-started/install/), your org UUID and your Vulnesis API key. Both are on [Resolve > AI Firewall](https://www.vulnes.is/resolve/ai-firewall) when you are signed in. Which key is which is on [Keys and base URLs](/ai-firewall/get-started/keys-and-base-urls/).
+You need the [Vulnesis CLI](/cli/get-started/install/), your org UUID and your Vulnesis API key. Both are on the [Connect](https://ai-firewall.vulnes.is/connect) page of the AI Firewall app when you are signed in. Which key is which is on [Keys and base URLs](/ai-firewall/get-started/keys-and-base-urls/).
 
 ## 1. Sign the CLI in
 

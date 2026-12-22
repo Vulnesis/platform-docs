@@ -1,11 +1,11 @@
 ---
 title: Logs
 nav: Logs overview
-description: The Resolve Platform Logs page, one stream per product such as API usage, Keleustes Sandbox and the firewalls, the shared time range, plan limits and the API.
+description: The Resolve Platform Logs page, one stream per product such as API usage, Keleustes Sandbox and Strix calls, the shared time range, plan limits and the API.
 order: 1
 sources: [website/src/pages/resolve/logs.vue, website/src/components/account-logs/logs-streams.ts, website/src/components/account-logs/ApiUsageStream.vue, website/src/components/account-logs/PackageFirewallStream.vue, website/src/components/account-logs/SandboxStream.vue, website/src/components/review/review-actions.ts, website/src/shared/plan-features.ts, vdb-site/docs/account-logs-and-billing.md]
 checked: [website@d56e8be1, vdb-site@8209415]
-updated: 05 Nov 2026
+updated: 22 Dec 2026
 ---
 
 The Logs page shows what your organisation did with each Vulnesis product: requests, sessions, decisions and reviews. Open it at **Account menu › Logs** (`/resolve/logs`). Each product is its own stream with its own charts and log, and a stream reads only its own data, so a slow stream holds up only its own panel.
@@ -17,13 +17,13 @@ The stream bar at the top shows each stream's headline figure for the selected r
 | Stream | Address | What it shows | Read more |
 |---|---|---|---|
 | API usage (default) | `/resolve/logs` | Requests to the VDB API against the daily quota of each key: status split, the busiest key, the top routes with p95 latency, and the request log | [Rate limits](/vdb-api/api/rate-limits/) |
-| Keleustes Sandbox | `/resolve/logs#sandbox` | Compute: sessions, agents and session hours per sandbox, and CPU samples. Model calls made inside a session are in the AI Firewall stream | [Keleustes Sandboxes](/keleustes/sandboxes/managing-sandboxes/) |
+| Keleustes Sandbox | `/resolve/logs#sandbox` | Compute: sessions, agents and session hours per sandbox, and CPU samples. Model calls made inside a session are on the [Requests](https://ai-firewall.vulnes.is/requests) page of the AI Firewall app | [Keleustes Sandboxes](/keleustes/sandboxes/managing-sandboxes/) |
 | Strix calls | `/resolve/logs#calls` | Every call with Strix, what was said and what Strix did, and the conversations of the retired Strix chat | [Call history](/software-factory/strix/call-history/) |
-| AI Firewall | `/resolve/logs#aifw` | Inference metadata while inference logging is on: decisions, the guardrails that blocked or redacted, providers and clients. Prompts and completions are never stored | [Inference logs](/ai-firewall/operations/logs/) |
-| Package Firewall | `/resolve/logs#package` | Every decision the proxy made: actions per ecosystem, the most blocked packages, and the decision log | [Decision log](/package-firewall/operations/decision-log/) |
 | Reviews | `/resolve/logs#reviews` | Who decided what, one card per kind: firewall decisions, new dependencies, triage, recast scores, suppression reviews and Strix call ratings | [Triage](/vulnerability-management/findings/triage/) |
 
 Older links keep working: `#pix` and `#assistant` open Strix calls, `#reviewers` opens Reviews, and `#audit` or any unknown hash opens API usage.
+
+The firewalls keep their own request logs. AI Firewall requests are on the [Requests](https://ai-firewall.vulnes.is/requests) page of the AI Firewall app; see [Inference logs](/ai-firewall/operations/logs/). Package Firewall decisions are on the [Requests](https://package-firewall.vulnes.is/requests) page of the Package Firewall app; see [Decision log](/package-firewall/operations/decision-log/).
 
 ## Time range
 
@@ -31,7 +31,7 @@ The range control in the page header sets the range for every stream: `24h`, `7d
 
 ## Filters and links from other pages
 
-Filters live in the address too. The Package Firewall page links into its stream already filtered, for example `/resolve/logs?action=BLOCK&ecosystem=npm&pkg=axios#package`. The API usage log filters by route, method and status; the status filter narrows the log only, because the chart is the status split. The AI Firewall log filters by provider, client, model and decision, and exports the page on screen as CSV.
+Filters live in the address too. The API usage log filters by route, method and status; the status filter narrows the log only, because the chart is the status split.
 
 ## Plans
 
@@ -41,7 +41,7 @@ Filters live in the address too. The Package Firewall page links into its stream
 | Filter API usage and its charts by member key | Business and Enterprise |
 | Turn on AI Firewall inference logging | Pro and above |
 
-Package Firewall requests from a Community organisation are not logged, so its stream stays empty on Community.
+Package Firewall requests from a Community organisation are not logged, so the Requests page of the Package Firewall app stays empty on Community.
 
 ## API
 

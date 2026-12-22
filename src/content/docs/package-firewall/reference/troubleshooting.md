@@ -4,7 +4,7 @@ description: Diagnose Package Firewall status codes, credentials that are not se
 order: 2
 sources: [package-firewall/internal/handler/ecosystem_handler.go, package-firewall/internal/upstream/mirror.go, package-firewall/internal/handler/deps.go, cli/cmd/package_firewall.go, cli/pkg/packagefirewall/config.go]
 checked: [package-firewall@333285f, cli@4c8c3b7]
-updated: 03 Nov 2026
+updated: 22 Dec 2026
 ---
 
 ## First checks
@@ -26,7 +26,7 @@ curl -s -o /dev/null -D - -H "Authorization: Basic $AUTH" https://packages.vulne
 | `403` | Deny list, or `allowlist_only` with no entry. | Read `X-Vulnetix-Firewall-Reason`. Ask for an allow entry or a deny removal. |
 | `404` on everything | The mirror URL is missing a path (Debian), or the path is not one the adapter knows. | See [Mirrors](/package-firewall/operations/mirrors/) and the client page. |
 | `422`, `423`, `425`, `426`, `428` | A policy block. | See [Block responses](/package-firewall/reference/responses/). |
-| `502` | No mirror answered within 10 seconds, or every mirror errored. | Check the **Mirrors** tab's upstream errors. Add a closer mirror. |
+| `502` | No mirror answered within 10 seconds, or every mirror errored. | Check the upstream errors on the [Registries](https://package-firewall.vulnes.is/registries) page. Add a closer mirror. |
 | `503` | The identity backend is unreachable. | Retry; it is not your credentials. |
 
 A policy change not taking effect: the proxy caches org config for 60 seconds (15 seconds with a deny list).

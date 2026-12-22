@@ -14,7 +14,7 @@ sources:
   - cli/cmd/ai_firewall_inventory.go
   - website/src/pages/resolve/ai-firewall-tabs.ts
 checked: [ai-firewall@339de55, vdb-site@1a06d67, vdb-api@4145f0a, cli@4c8c3b7, website@ad775f3]
-updated: 02 Nov 2026
+updated: 22 Dec 2026
 ---
 
 The inventory lists every tool, MCP server and skill your organisation's agents have sent through the gateway. Coding agents re-send their whole tool list on every turn, so an MCP server a developer wired into a local config yesterday appears here the first time that agent makes a request, whether or not it is in any manifest. A repository scan with `vulnesis aibom` finds what is written down; the inventory finds what ran.
@@ -42,9 +42,9 @@ A row is keyed by organisation, kind, identity and client: the same MCP server r
 
 The gateway hashes each request's capability set together with the client and remembers the hashes it has already written. An unchanged configuration is written once per `INVENTORY_CACHE_TTL` (1 hour), so `lastSeenAt` can lag by up to an hour. At most 512 capabilities are recorded per observation. Capabilities are recorded before the policy decision, so a blocked request still appears, and first sightings are published to Software Factory as source events.
 
-## Resolve Platform
+## AI Firewall app
 
-The [AI Firewall page](https://www.vulnes.is/resolve/ai-firewall) shows the inventory on the capability tabs: **MCP** (`#mcp`), **Tools** (`#tools`), **Clients** (`#clients`) and **Skills** (`#skills`). Each row offers the rule to write against it.
+The [Agents](https://ai-firewall.vulnes.is/agents?kind=mcp) page of the AI Firewall app shows the inventory, one view per kind: MCP servers (`?kind=mcp`), tools (`?kind=tool`), clients (`?kind=client`) and skills (`?kind=skill`). Each row offers the rule to write against it.
 
 ## CLI
 

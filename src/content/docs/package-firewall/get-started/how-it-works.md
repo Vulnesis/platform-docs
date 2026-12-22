@@ -5,7 +5,7 @@ description: The order of checks the Package Firewall runs on every request, wha
 order: 2
 sources: [package-firewall/internal/handler/ecosystem_handler.go, package-firewall/internal/handler/curation_gate.go, package-firewall/internal/handler/deps.go, package-firewall/internal/handler/proxy.go, package-firewall/internal/handler/root_dispatch.go, package-firewall/internal/upstream/mirror.go, package-firewall/.repo/maintenance_mode.md]
 checked: [package-firewall@333285f]
-updated: 03 Nov 2026
+updated: 22 Dec 2026
 ---
 
 Every ecosystem except Go goes through the same handler. Go uses its own module-proxy handler with the same checks in the same order.
@@ -41,7 +41,7 @@ Policy, mirrors, curation lists, the plan and the add-on belong to the organizat
 | Organization config when the deny list is not empty | 15 seconds |
 | Credential validation | cached per org and key |
 
-A policy change in the Resolve Platform or CLI takes effect within a minute, or within 15 seconds once you curate a deny list.
+A policy change in the Package Firewall app or CLI takes effect within a minute, or within 15 seconds once you curate a deny list.
 
 > [!WHY] Why a deny list shortens the cache
 > Adding a deny entry during an incident is the one change where a stale cache lets a bad package through. Orgs that curate a deny list get the tighter bound; everyone else avoids the extra config reads.

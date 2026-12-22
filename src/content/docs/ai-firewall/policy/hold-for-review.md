@@ -11,7 +11,7 @@ sources:
   - vdb-site/api/internal/handler/ai_firewall_hold.go
   - website/src/components/ai-firewall/AiHoldSettings.vue
 checked: [ai-firewall@339de55, vdb-site@1a06d67, website@ad775f3]
-updated: 02 Nov 2026
+updated: 22 Dec 2026
 ---
 
 With hold for review on, a capability that no rule decides and no person has approved is held:
@@ -25,7 +25,7 @@ With hold for review on, a capability that no rule decides and no person has app
 
 A skill is a value inside another tool's schema and a client is the caller itself, so neither can be removed; the request is refused instead. The refusal message reads `the <kind> <name> is held until someone in your organisation reviews it`.
 
-Hold for review needs the Business plan. It is set on the Resolve Platform's Govern tab (`#govern`, or `?hold=1` to scroll to it) by an owner or admin. There is no CLI command or policy file field for it.
+Hold for review needs the Business plan. It is set on the [Approvals](https://ai-firewall.vulnes.is/approvals) page of the AI Firewall app by an owner or admin. There is no CLI command or policy file field for it.
 
 ## What counts as undecided
 
@@ -43,7 +43,7 @@ Everything else in the four families is held.
 
 ## Settings
 
-| Field | Resolve Platform label | Values | Default |
+| Field | AI Firewall app label | Values | Default |
 |---|---|---|---|
 | `holdUnknown` | Hold a capability no rule names | `true`, `false` | `false` |
 | `holdTimeoutMinutes` | Timeout in minutes | `0` to `10080` (7 days). `0` never times out. | `0` |
@@ -60,7 +60,7 @@ A value outside the ranges returns `400 holdTimeoutAction is wait, deny or allow
 
 ## Reviewing a hold
 
-The first time a capability is held for a client, the gateway records it (`AiFirewallHold`, state `held`) and publishes a `capability.held` event to the Software Factory, which opens a review ticket. The ticket shows what is known about the capability. The Govern tab lists current holds as "Held, caller waiting" with the time left.
+The first time a capability is held for a client, the gateway records it (`AiFirewallHold`, state `held`) and publishes a `capability.held` event to the Software Factory, which opens a review ticket. The ticket shows what is known about the capability. The Approvals page lists current holds as "Held, caller waiting" with the time left.
 
 | Decision | Effect |
 |---|---|

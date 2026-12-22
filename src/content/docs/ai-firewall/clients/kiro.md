@@ -4,7 +4,7 @@ description: Route Belai's model traffic through the gateway, and provision the 
 order: 9
 sources: [cli/cmd/ai_firewall_kiro.go, cli/pkg/aifirewall/provider.go, ai-firewall/internal/api/kiro.go, ai-firewall/internal/api/codec.go, ai-firewall/internal/api/handlers.go, ai-firewall/internal/api/server.go, ai-firewall/README.md, belai/internal/firewall/vulnetix.go, belai/internal/config/firewall.go]
 checked: [ai-firewall@339de55, cli@4c8c3b7, belai@2b15d69]
-updated: 02 Nov 2026
+updated: 22 Dec 2026
 ---
 
 [Belai](/software-factory/belai/install-and-sign-in/), the Vulnesis agent harness, has the AI Firewall built in as its `vulnetix` firewall adapter. It is the only client that reaches the gateway's `kiro` provider.
@@ -71,4 +71,4 @@ If AWS rotates the refresh token, each gateway replica keeps the new one in memo
 
 ## Gaps
 
-The Resolve Platform's setup guide also lists the Kiro IDE and kiro-cli. Nothing in the CLI or the gateway configures them, and no base-URL setting for them is documented here. Belai is the supported Kiro client.
+The AI Firewall app's setup guide also lists the Kiro IDE and kiro-cli. Nothing in the CLI or the gateway configures them, and no base-URL setting for them is documented here. Belai is the supported Kiro client.

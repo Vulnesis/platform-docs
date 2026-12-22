@@ -17,7 +17,7 @@ sources:
   - ai-firewall/internal/anthropic/types.go
   - ai-firewall/internal/openai/types.go
 checked: [ai-firewall@339de55]
-updated: 02 Nov 2026
+updated: 22 Dec 2026
 ---
 
 Every refusal the gateway writes carries a machine-readable `code`. Branch on the code, not the message: messages are for people and change. Errors from the provider itself (a `429` against your account, a `400` for a bad parameter) are relayed unchanged with the provider's own body.
@@ -91,8 +91,8 @@ These are written in the plain error envelope with `type: "policy_violation"` or
 | `vault_key_expired` | `permission_error` | `the <slug> key for this API key owner has expired; …` | Extend or replace the key in the vault. |
 | `vault_kiro_relogin` | `permission_error` | AWS no longer accepts the stored Kiro sign-in | Run `vulnesis ai-firewall kiro login` again. |
 
-> [!CAREFUL] The provider_key_missing message names an old Resolve Platform path
-> The message points at `https://www.vulnes.is/vdb-ai-firewall#byok`. The Resolve Platform page is now [/resolve/ai-firewall](https://www.vulnes.is/resolve/ai-firewall), and keys are stored on its Connect tab.
+> [!CAREFUL] The provider_key_missing message names an old path
+> The message points at `https://www.vulnes.is/vdb-ai-firewall#byok`. Keys are stored on the [Connect](https://ai-firewall.vulnes.is/connect) page of the AI Firewall app.
 
 ## Authentication (401)
 

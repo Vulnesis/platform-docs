@@ -14,10 +14,10 @@ sources:
   - vdb-site/api/main.go
   - vdb-api/main.go
 checked: [ai-firewall@339de55, vdb-site@1a06d67, vdb-api@4145f0a]
-updated: 02 Nov 2026
+updated: 22 Dec 2026
 ---
 
-There are three APIs. The **gateway** at `https://guardrails.vulnes.is` carries inference and enforces policy; it has no policy-editing routes. Policy is written through the **console API** that the [AI Firewall page](https://www.vulnes.is/resolve/ai-firewall) calls, and the **CLI API** that `vulnesis ai-firewall` calls.
+There are three APIs. The **gateway** at `https://guardrails.vulnes.is` carries inference and enforces policy; it has no policy-editing routes. Policy is written through the **Resolve Platform API** that the [AI Firewall app](https://ai-firewall.vulnes.is/) calls, and the **CLI API** that `vulnesis ai-firewall` calls.
 
 ## Gateway routes
 

@@ -9,7 +9,7 @@ sources:
   - ai-firewall/internal/api/codec.go
   - cli/pkg/aifirewall/provider.go
 checked: [ai-firewall@339de55, cli@4c8c3b7]
-updated: 02 Nov 2026
+updated: 22 Dec 2026
 ---
 
 Three credentials are involved and each goes to a different place. Most `401`s come from sending one where another belongs.
@@ -29,7 +29,7 @@ The gateway authenticates a request with two values: the org UUID in the URL pat
 - In a Business organisation each member signs in as their own principal with their own UUID and key, and all of them share the organisation's policy. Use your own UUID in the URL with your own key.
 - A provider key in the `api_key` field is `401 invalid Vulnesis API key`. The gateway never passes a caller's credential upstream.
 
-Both values are on [Resolve > AI Firewall](https://www.vulnes.is/resolve/ai-firewall) when you are signed in.
+Both values are on the [Connect](https://ai-firewall.vulnes.is/connect) page of the AI Firewall app when you are signed in.
 
 | `401` message | Cause |
 |---|---|

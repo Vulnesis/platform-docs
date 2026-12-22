@@ -5,7 +5,7 @@ description: Your Vulnesis organisation, the people and service accounts in it, 
 order: 1
 sources: [vdb-site/api/main.go, vdb-site/api/internal/handler/members.go, vdb-site/api/internal/handler/entitlements.go, vdb-site/.repo/org-provisioning.md, website/src/shared/console-nav.ts]
 checked: [vdb-site@1a06d67, website@b548e4c]
-updated: 25 Nov 2026
+updated: 22 Dec 2026
 ---
 
 These pages are for the owners and admins who set up and run a Vulnesis organisation: who is in it, which credentials CI uses, where provider keys and integration secrets are kept, and where alerts are sent. Read them before you connect a product, because every product's data and policy belongs to the organisation and takes its credentials from here.
@@ -22,7 +22,9 @@ An organisation is the tenant everything else belongs to: scan data, policies, v
 | GitHub App, other forges, chat providers, cloud and registry connections | Resolve settings › Integrations (`/resolve/integrations`) | [Integrations](/organization/integrations/integrations/) |
 | What is sent where: connections, routes, templates, delivery | Resolve settings › Messaging (`/resolve/messaging`) | [Messaging](/organization/integrations/messaging/), [Signed webhooks](/organization/integrations/signed-webhooks/) |
 | Browser and phone push, preferences, quiet hours | Settings › Notifications | [Notifications](/organization/integrations/notifications/) |
-| API usage, Keleustes Sandbox and Strix calls, AI Firewall and Package Firewall decisions, reviews | Account menu › Logs (`/resolve/logs`) | [Logs](/organization/logs/overview/) |
+| API usage, Keleustes Sandbox and Strix calls, reviews | Account menu › Logs (`/resolve/logs`) | [Logs](/organization/logs/overview/) |
+| AI Firewall requests | Requests in the AI Firewall app ([ai-firewall.vulnes.is/requests](https://ai-firewall.vulnes.is/requests)) | [Inference logs](/ai-firewall/operations/logs/) |
+| Package Firewall decisions | Requests in the Package Firewall app ([package-firewall.vulnes.is/requests](https://package-firewall.vulnes.is/requests)) | [Decision log](/package-firewall/operations/decision-log/) |
 | Proxies, TLS interception, allowlists | | [Corporate proxy](/organization/network/corporate-proxy/) |
 
 ## In this section

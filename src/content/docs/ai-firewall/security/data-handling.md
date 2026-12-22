@@ -16,7 +16,7 @@ sources:
   - saas/prisma/models/ai-firewall.prisma
   - saas/prisma/migrations/20260713000004_ai_firewall_logs_no_content/migration.sql
 checked: [ai-firewall@339de55, saas@50cedf3]
-updated: 02 Nov 2026
+updated: 22 Dec 2026
 ---
 
 The gateway has to read a request to screen it. It does not store request or response content anywhere: not in its database, not in its logs, not in the SIEM copy. What it does write is metadata, listed below with the switch that controls each store.
@@ -52,7 +52,7 @@ A recorded violation is `policy_uuid`, `policy_name`, `rule_type`, `action` and 
 |---|---|
 | Request content | None; never written |
 | `AiFirewallLog` | No automatic deletion. Turning logging off stops new rows; existing rows remain until the organisation is deleted. |
-| `AiFirewallInventory` | Until cleared with **Clear** on the Resolve Platform or `vulnesis ai-firewall inventory --clear` |
+| `AiFirewallInventory` | Until cleared with **Clear** on the Agents page of the AI Firewall app or `vulnesis ai-firewall inventory --clear` |
 | Guardian copy | Governed by the SIEM's own retention; see [SIEM](/siem/) |
 
 > [!CAREFUL] The provider still has your request

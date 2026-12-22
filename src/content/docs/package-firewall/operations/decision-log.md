@@ -7,7 +7,7 @@ checked: [package-firewall@901bcfb, vdb-site@1a06d67, saas@50cedf37]
 updated: 22 Dec 2026
 ---
 
-Every request the firewall decides on writes a row to the organization's decision log. Open it at [www.vulnes.is/resolve/logs#package](https://www.vulnes.is/resolve/logs#package). Links from the Package Firewall page open it already filtered.
+Every request the firewall decides on writes a row to the organization's decision log. Open it on the [Requests](https://package-firewall.vulnes.is/requests) page of the Package Firewall app. Links from other pages of the app open it already filtered.
 
 ## Fields
 
@@ -53,17 +53,17 @@ Rows are written asynchronously in batches. During a maintenance window no rows 
 
 ## Filtering
 
-The Resolve Platform filters by **ecosystem**, **action**, **package** and **version**, 50 rows per page by default and up to 100. To review what `warn` mode would have blocked, filter on `WARN` and look for reasons ending `(warn mode: reported, not blocked)`.
+The Requests page filters by **ecosystem**, **action**, **package** and **version**, 50 rows per page by default and up to 100. To review what `warn` mode would have blocked, filter on `WARN` and look for reasons ending `(warn mode: reported, not blocked)`.
 
-## Resolve Platform views built on the log
+## Package Firewall app views built on the log
 
-The Package Firewall page reads the same log in aggregate:
+The [Home](https://package-firewall.vulnes.is/) page of the Package Firewall app reads the same log in aggregate:
 
 - block counts per rule for the last 30 days;
 - weekly decisions for the last 26 weeks;
 - the packages blocked most often, with per-package traffic sparklines;
 - wildcard malware advisories (`WARN`) waiting for an allow or deny decision.
 
-## Seeing a decision without the Resolve Platform
+## Seeing a decision without the Package Firewall app
 
 Every block and advisory carries `X-Vulnetix-Firewall-*` response headers with the same reason. See [Block responses](/package-firewall/reference/responses/#response-headers).

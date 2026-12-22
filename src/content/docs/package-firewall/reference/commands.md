@@ -4,7 +4,7 @@ description: Flags, behaviour and exit codes for vulnesis package-firewall and v
 order: 3
 sources: [cli/cmd/package_firewall.go, cli/pkg/packagefirewall/ecosystem.go, cli/cmd/config.go, cli/cmd/exit_codes.go]
 checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+updated: 22 Dec 2026
 ---
 
 ## vulnesis package-firewall
@@ -97,7 +97,7 @@ With `<ecosystem> <url>` it adds or updates a [mirror](/package-firewall/operati
 | `--priority N` | Order within the ecosystem, lower first. Omitted: `max(priority)+1`. |
 | `--enable`, `--disable` | Set `isActive` on the mirror matched by ecosystem and URL. |
 
-The enforcement mode, per-ecosystem modes, review settings and curation lists are set only in the Resolve Platform.
+The enforcement mode, per-ecosystem modes, review settings and curation lists are set only in the [Package Firewall app](https://package-firewall.vulnes.is/).
 
 ## vulnesis config get package-firewall
 

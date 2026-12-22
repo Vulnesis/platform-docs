@@ -9,7 +9,7 @@ sources:
   - cli/pkg/aifirewall/baseline.go
   - cli/pkg/auth/credentials.go
 checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+updated: 22 Dec 2026
 ---
 
 The policy file is the one config-as-code form the AI Firewall has. Every field is on [Policy file reference](/ai-firewall/reference/policy-file/). This page is the workflow.
@@ -73,7 +73,7 @@ The changes before it have been made. Fix the cause and run `apply` again; finis
 
 ## Drift and prune
 
-Guardrails and model entries someone added in the Resolve Platform are reported as drift and left alone. Pass `--prune`, or set `spec.prune: true`, when the file is meant to be the whole policy. Without prune, deleting a line from `spec.models` does nothing: the entry stays on the server.
+Guardrails and model entries someone added in the AI Firewall app are reported as drift and left alone. Pass `--prune`, or set `spec.prune: true`, when the file is meant to be the whole policy. Without prune, deleting a line from `spec.models` does nothing: the entry stays on the server.
 
 Providers are never pruned, with or without `--prune`. A provider with an action that the file does not mention is reported as drift with the command that clears it. Removing a `deny` opens a provider, so reopening one is always written down as `action: default` or run as `vulnesis ai-firewall policy provider <slug> --clear`.
 
@@ -136,7 +136,7 @@ vulnesis ai-firewall apply --dry-run --baseline-required -o json \
            ] | length == 0'
 ```
 
-`jq -e` exits `1` when the expression is `false`, that is when there is any create, update, delete or drift. Drop the `drift` entries from the count with `select(.op != "drift")` if additions made only in the Resolve Platform are acceptable.
+`jq -e` exits `1` when the expression is `false`, that is when there is any create, update, delete or drift. Drop the `drift` entries from the count with `select(.op != "drift")` if additions made only in the AI Firewall app are acceptable.
 
 ## JSON output
 

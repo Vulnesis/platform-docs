@@ -15,7 +15,7 @@ sources:
   - ai-firewall/internal/api/handlers.go
   - cli/pkg/aifirewall/provider.go
 checked: [saas@50cedf3, vdb-site@1a06d67, ai-firewall@339de55, cli@4c8c3b7]
-updated: 02 Nov 2026
+updated: 22 Dec 2026
 ---
 
 The provider is the first path segment of the base URL: `https://guardrails.vulnes.is/{slug}/{org}/v1`. The catalog is a database table; the live list for your organisation, with your policy and key state, is printed by `vulnesis ai-firewall get`.
@@ -59,7 +59,7 @@ Every provider needs a stored key before it proxies anything (`403 provider_key_
 
 `ANTHROPIC_AUTH_TOKEN` is used rather than `ANTHROPIC_API_KEY` because it makes the SDK send `Authorization: Bearer`. Both header forms are accepted by the gateway.
 
-`vulnesis ai-firewall key set <slug>` refuses a slug outside the nine with `unknown provider`, and refuses `kiro` with a pointer to `kiro login`. Store keys for `alibaba`, `moonshot`, `minimax` and custom providers on the Resolve Platform's Connect tab, or with `providers[].key` in a [policy file](/ai-firewall/reference/policy-file/), which goes straight to the API. `policy provider <slug>` and `policy model` accept any slug.
+`vulnesis ai-firewall key set <slug>` refuses a slug outside the nine with `unknown provider`, and refuses `kiro` with a pointer to `kiro login`. Store keys for `alibaba`, `moonshot`, `minimax` and custom providers on the Connect page of the AI Firewall app, or with `providers[].key` in a [policy file](/ai-firewall/reference/policy-file/), which goes straight to the API. `policy provider <slug>` and `policy model` accept any slug.
 
 ## Kiro
 
@@ -78,7 +78,7 @@ See [Kiro](/ai-firewall/clients/kiro/) for client setup.
 
 ## Custom providers
 
-An organisation on Pro or above can register its own endpoint on the Connect tab of the [AI Firewall page](https://www.vulnes.is/resolve/ai-firewall). It is addressed by its slug like a built-in and gets the same authentication, provider policy, model policy and guardrails.
+An organisation on Pro or above can register its own endpoint on the [Connect](https://ai-firewall.vulnes.is/connect) page of the AI Firewall app. It is addressed by its slug like a built-in and gets the same authentication, provider policy, model policy and guardrails.
 
 | Setting | Allowed values |
 |---|---|

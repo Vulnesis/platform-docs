@@ -5,7 +5,7 @@ description: How the Package Firewall chooses an upstream mirror, the defaults p
 order: 1
 sources: [package-firewall/internal/upstream/mirror.go, package-firewall/internal/handler/deps.go, package-firewall/internal/ecosystem/ecosystem.go, vdb-site/api/internal/handler/package_firewall_mirrors.go, vdb-site/api/internal/handler/package_firewall_probe.go, cli/cmd/config.go]
 checked: [package-firewall@333285f, vdb-site@1a06d67, cli@4c8c3b7]
-updated: 02 Nov 2026
+updated: 22 Dec 2026
 ---
 
 Each ecosystem has an ordered list of upstream mirrors per organization. The firewall fetches from them in ascending `priority` and serves the first `2xx`.
@@ -72,9 +72,9 @@ vulnesis config set package-firewall npm https://registry.npmjs.org --enable
 vulnesis config get package-firewall
 ```
 
-Deleting a mirror is done in the Resolve Platform's **Mirrors** tab.
+Deleting a mirror is done on the [Registries](https://package-firewall.vulnes.is/registries) page of the Package Firewall app.
 
-## Checks when you add a mirror in the Resolve Platform
+## Checks when you add a mirror on the Registries page
 
 | Check | Refused when |
 |---|---|
@@ -83,7 +83,7 @@ Deleting a mirror is done in the Resolve Platform's **Mirrors** tab.
 | Loop | the host is a Vulnesis firewall host |
 | Address | the host is a literal private or reserved IP |
 
-The Resolve Platform then probes the mirror from Vulnesis servers with a request the registry should answer:
+The Package Firewall app then probes the mirror from Vulnesis servers with a request the registry should answer:
 
 | Ecosystem | Probe path appended to the mirror URL |
 |---|---|
@@ -98,4 +98,4 @@ The Resolve Platform then probes the mirror from Vulnesis servers with a request
 | `helm` | `index.yaml` |
 | others | the mirror URL itself |
 
-A mirror only your private network can reach fails the probe and can still be saved. The **Mirrors** tab also shows each ecosystem's upstream errors over the last 14 days.
+A mirror only your private network can reach fails the probe and can still be saved. The **Registries** page also shows each ecosystem's upstream errors over the last 14 days.

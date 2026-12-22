@@ -12,7 +12,7 @@ sources:
   - vdb-site/api/internal/handler/ai_firewall_providers.go
   - vdb-site/api/internal/handler/ai_firewall_provider_validate.go
 checked: [ai-firewall@339de55, vdb-api@4145f0a, vdb-site@1a06d67, cli@4c8c3b7]
-updated: 02 Nov 2026
+updated: 22 Dec 2026
 ---
 
 Provider policy decides which upstream vendors the organisation may reach through the gateway. It is checked before the request body is read, so a denied provider never sees the request and costs nothing to enforce.
@@ -73,7 +73,7 @@ This check runs at every plan. Store a key with `vulnesis ai-firewall key set <p
 
 ## Custom compatible providers
 
-An organisation on Pro can add up to 10 of its own upstreams (vLLM, LiteLLM, Ollama, llama.cpp, or a hosted OpenAI-compatible service) in the Resolve Platform's Connect tab. A custom provider gets the same provider and model policy, guardrails and logging as a built-in, and is reached at `https://guardrails.vulnes.is/<slug>/<orgUuid>/v1`.
+An organisation on Pro can add up to 10 of its own upstreams (vLLM, LiteLLM, Ollama, llama.cpp, or a hosted OpenAI-compatible service) on the [Connect](https://ai-firewall.vulnes.is/connect) page of the AI Firewall app. A custom provider gets the same provider and model policy, guardrails and logging as a built-in, and is reached at `https://guardrails.vulnes.is/<slug>/<orgUuid>/v1`.
 
 | Field | Accepted values |
 |---|---|

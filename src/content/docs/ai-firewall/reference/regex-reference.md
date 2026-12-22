@@ -10,7 +10,7 @@ sources:
   - vdb-site/api/internal/handler/ai_firewall_guardrails.go
   - website/src/components/ai-firewall/guardrails-model.ts
 checked: [ai-firewall@339de55, cli@4c8c3b7, vdb-api@4145f0a, vdb-site@1a06d67, website@ad775f3]
-updated: 02 Nov 2026
+updated: 22 Dec 2026
 ---
 
 `blocked_pattern` and `pii_redact` patterns are compiled with Go's `regexp` package, which implements RE2. Capability rules use [globs](/ai-firewall/reference/glob-reference/) instead.
@@ -66,7 +66,7 @@ A negative lookbehind that excludes a known-safe prefix becomes an alternation o
 
 | Surface | When | Result for a pattern that does not compile |
 |---|---|---|
-| Resolve Platform editor | as you type | Flags lookarounds before saving |
+| AI Firewall app editor | as you type | Flags lookarounds before saving |
 | Resolve Platform API (`POST` and `PUT /v1/ai-firewall/guardrails`) | on save, when the request includes `ruleType` | `400 pattern is not a valid regex (Go RE2 syntax ...)` |
 | CLI API (`vulnesis ai-firewall policy guardrail`) | on create, and on update when `--rule-type` is also passed | `400 pattern is not a valid regex: ...` |
 | `vulnesis ai-firewall apply` | before any server call | refuses the file, with a hint when the pattern has `(?=`, `(?!` or `(?<` |
