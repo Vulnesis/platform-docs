@@ -4,8 +4,8 @@ nav: Methods
 description: The browser device flow, ApiKey, SigV4 secret and bearer token logins, non-interactive login, and the community fallback.
 order: 2
 sources: [cli/cmd/auth.go, cli/pkg/auth/auth.go, cli/pkg/auth/credentials.go, cli/pkg/auth/community.go, vdb-site/api/internal/handler/cli_device.go]
-checked: [cli@24498404a, vdb-site@1a06d67]
-updated: 02 Nov 2026
+checked: [cli@8a43d5fd2, vdb-site@1a06d67]
+updated: 22 Dec 2026
 ---
 
 `--api-key`, `--secret` and `--token` choose the method and are mutually exclusive. With none of them, `vulnesis auth login` (or plain `vulnesis auth`) starts the browser device flow. Every login calls the API with the new credential before saving it, and saves nothing if that call fails.
@@ -77,7 +77,7 @@ An organisation-scoped HMAC secret. The CLI never sends the secret: it sends `Ap
 vulnesis auth login --secret "$VVD_SECRET" --org-id "$VVD_ORG" --store keyring
 ```
 
-The environment pair is `VVD_ORG` and `VVD_SECRET`, not the `VULNESIS_*` names. Both must be set; one alone is ignored. Login and `auth verify` prove a SigV4 secret with a full token exchange.
+The environment pair is `VVD_ORG` and `VVD_SECRET`, not the `VULNESIS_*` names. Both must be set; one alone is ignored. `auth login`, `auth verify`, `vulnesis info` and `vulnesis vdb status` exchange a SigV4 secret with the server on every run, so a token cached by an earlier command never makes them pass. The server caches an organization's secret for 60 seconds.
 
 `--secret` is not another name for `--api-key`: an ApiKey passed as `--secret` derives the wrong value and the login fails.
 

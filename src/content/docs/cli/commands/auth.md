@@ -3,7 +3,7 @@ title: auth
 description: Every flag of vulnesis auth, auth login, auth status, auth verify and auth logout.
 order: 8
 sources: [cli/cmd/auth.go, cli/internal/upload/client.go]
-checked: [cli@0aed8dbc8]
+checked: [cli@8a43d5fd2]
 updated: 22 Dec 2026
 ---
 
@@ -27,7 +27,7 @@ vulnesis auth [flags]          # the same
 | `--store-dir <dir>` | `$HOME/.vulnetix` | Write the home or keyring metadata file here, for this login only. Not read back; see [Storage](/cli/authentication/storage/#custom-directory). |
 | `--method <m>` | | Deprecated; fails when used without a credential flag |
 
-`--api-key`, `--secret` and `--token` are mutually exclusive. With none of them, the browser device flow runs. On the parent `vulnesis auth`, `--token`'s help text calls it a deprecated alias for `--api-key`, but it is handled as a bearer token, as on `auth login`.
+`--api-key`, `--secret` and `--token` are mutually exclusive. A SigV4 secret is exchanged with the server on every login; when the server refuses it, nothing is saved. With none of them, the browser device flow runs. On the parent `vulnesis auth`, `--token`'s help text calls it a deprecated alias for `--api-key`, but it is handled as a bearer token, as on `auth login`.
 
 ## auth status
 
