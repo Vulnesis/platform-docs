@@ -3,8 +3,8 @@ title: Crew node
 description: A workflow step handing work to agents on a host, covering the card, host choice, replicas, retries, the author's brief and what happens when no host is free.
 order: 13
 sources: [vdb-site/docs/factory.md, vdb-site/docs/factory-engine.md, vdb-site/docs/factory-remediation.md, vdb-site/api/internal/handler/factory_engine_node_crew.go, vdb-site/api/internal/handler/factory_engine_handoff.go, vdb-site/api/internal/handler/factory_engine_card_finding.go, belai/docs/kanban.md, vdb-site/api/internal/handler/factory_host_select.go]
-checked: [vdb-site@952c724, belai@1c4f29c]
-updated: 22 Dec 2026
+checked: [vdb-site@419ff58, belai@1c4f29c]
+updated: 23 Dec 2026
 ---
 
 A crew step is where agents do the work. The engine writes a card on the [board](/software-factory/workforce/board/), picks a host that has the repository and offers the crew or agent, and dispatches workers to it. The workers claim the card, work on it, and move it. The step finishes when the card does.
@@ -74,7 +74,10 @@ Belai has no callback, so the step reads the card:
 | waits in `review` labelled `needs-verify` and no verifier takes it within `autonomy.no_host_ttl_hours` | fails with `verify_stalled` |
 | reaches `blocked` | fails |
 | is untouched when the dispatch is refused, expires or is stopped, or the session ends | fails |
+| is held by a worker whose lease has not run out when the dispatch is refused or expires | waits until that lease ends plus one minute, then reads the card again |
 | is never claimed within `autonomy.claim_ttl_minutes` | fails with `card_unclaimed` |
+
+A worker of a crew already running over the repository can take the card before the host answers the dispatch. The step then follows that worker instead of failing, so the card is not put back in the backlog over its result. When the lease runs out with the card unfinished, the attempt fails with `dispatch_refused` or `dispatch_expired` and is retried.
 
 ### When the work is handed on
 

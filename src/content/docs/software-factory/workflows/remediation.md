@@ -4,8 +4,8 @@ nav: Remediation
 description: Several crews each try a different fix for one security issue. The issue lists their draft pull requests, and merging one closes the others.
 order: 25
 sources: [vdb-site/docs/factory-remediation.md, vdb-site/api/internal/handler/factory_engine_card_finding.go, vdb-site/api/internal/handler/factory_engine_candidates.go, vdb-site/api/internal/handler/factory_candidates_validate.go, vdb-site/api/internal/handler/factory_templates_remediation.go]
-checked: [vdb-site@952c724]
-updated: 22 Dec 2026
+checked: [vdb-site@419ff58]
+updated: 23 Dec 2026
 ---
 
 A security problem can often be fixed more than one way. With the remediation steps, one run files an issue for the problem, several crews each try a different strategy, and each attempt becomes a draft pull request. The issue lists the candidates. You merge the one you prefer and the factory closes the others.
@@ -75,7 +75,7 @@ With `ifNoBranch: skip`, a `draft_pr` step is skipped for one of two reasons:
 
 Every pull request the factory opens is recorded with its issue, branch, card and strategy. A candidate is `open`, `merged`, `closed` or `close_failed`.
 
-When you merge one candidate, the factory closes every other open candidate of the same issue with a comment that names the merged pull request. **Branches are never deleted**, so a closed attempt can be reopened. If the forge refuses a close, the candidate is marked `close_failed` and the run's `candidates.settled` event names it.
+When you merge one candidate, the factory closes every other open candidate of the same issue with a comment that names the merged pull request. **Branches are never deleted**, so a closed attempt can be reopened. If the forge refuses a close, the candidate is marked `close_failed` and the run's `candidates.settled` event names it. The issue gets a comment naming the merged pull request, the candidates closed, and any that could not be closed and are still open.
 
 ## Follow-up comments
 
@@ -99,7 +99,7 @@ Belai opens the draft pull request itself when the verifier closes the card, so 
 
 | Template | Starts on | Does |
 |---|---|---|
-| `remediation-candidates` | The label `sf:remediate` | Scans, records VEX and routes. An easy fix goes to one crew and one draft pull request. A hard one files the issue, runs two `belai:security` crews with their own cards ("smallest safe upgrade" and "replace or remove") and lists both candidates. |
+| `remediation-candidates` | The label `sf:remediate` | Scans, records VEX and routes. An easy fix goes to one crew and one draft pull request. A hard one files the issue, runs two `belai:security` crews with their own cards ("smallest safe upgrade" and "replace or remove") and lists both candidates. Each strategy brief tells a crew that cannot edit files to hand the change to the patcher as a card with the package and the exact change, since a decision alone opens no candidate. |
 | `remediation-follow-up` | A comment, factory branches included | Finds the candidate, waits for an approval, then the crew continues its card. A comment on other work sends a notification. |
 | `issue-fix` | The label `sf:fix` | Files or adopts the issue, runs one crew with its own card, and opens a draft pull request that refers to the issue. |
 

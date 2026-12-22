@@ -3,9 +3,9 @@ title: "The messaging centre: connections, routes and templates"
 nav: Messaging centre
 description: How factory events reach Slack, Teams, Discord, Google Chat, Jira, GitHub Issues and signed webhooks through connections, routes, tiers, digests and templates.
 order: 26
-sources: [vdb-site/docs/messaging.md, vdb-site/api/internal/handler/messaging_handlers.go, vdb-site/api/internal/handler/messaging_dispatcher.go, vdb-site/api/internal/handler/messaging_slack_thread.go]
-checked: [vdb-site@284f1d6]
-updated: 21 Dec 2026
+sources: [vdb-site/docs/messaging.md, vdb-site/api/internal/handler/messaging_handlers.go, vdb-site/api/internal/handler/messaging_dispatcher.go, vdb-site/api/internal/handler/messaging_slack_thread.go, vdb-site/api/internal/messaging/sender.go, vdb-site/api/internal/handler/slack_post.go]
+checked: [vdb-site@419ff58]
+updated: 23 Dec 2026
 ---
 
 The messaging centre sends Vulnesis events, including every factory notice, to your chat and ticket tools. A **connection** is one destination. A **route** says which events go to which connections, who is mentioned, and which template renders the message.
@@ -23,6 +23,12 @@ The messaging centre sends Vulnesis events, including every factory notice, to y
 | Signed webhook | A URL and signing secret | JSON, signed per Standard Webhooks |
 
 Credentials live in the Secrets Vault. Every URL you type is fetched over https only, with no redirects, and only to public addresses. **Test** sends a test message. A connection that fails its credentials three times in a row is marked broken, and you are told on another connection.
+
+### The name on Slack messages
+
+Slack messages about Software Factory events are sent with the name Strix and its icon: workflow runs, Belai sessions, Keleustes Sandbox events and the activity of agents in a sandbox. Replies to questions answered in Slack are sent as Strix too. Everything else is sent as Vulnesis. A digest is sent as Strix only when every event in it is a Software Factory event.
+
+The name needs the Slack scope `chat:write.customize`. If an older install of the app did not grant it and Slack refuses the name, the message is sent again once without it, under the app's own name.
 
 ### Signed webhooks
 
