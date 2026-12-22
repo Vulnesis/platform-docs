@@ -3,8 +3,8 @@ title: "VDB API"
 description: "The vdb-api image: its environment, health checks, resources, organization keys, and which processors each group of routes needs."
 order: 3
 sources: ["onprem-k3s/deploy/vdb-api/vdb-api.yaml", "onprem-k3s/scripts/org", "onprem-k3s/docs/operator-manual.md", "vdb-api GET /v2/spec"]
-checked: ["onprem-k3s@a194b46", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["onprem-k3s@a194b46", "vdb-api@9efc6d4"]
+updated: "22 Dec 2026"
 ---
 The VDB API serves the database over HTTPS with the same routes, parameters and plan gates as the hosted API at `api-vdb.vulnes.is`. The [endpoint reference](/vdb-api/reference/endpoints/) applies to your install; your own `GET /v2/spec` is the authoritative list for the version you run.
 
@@ -71,6 +71,18 @@ Each processor page lists its exact routes.
 `PUBLIC_BASE_URL` is the address clients use for your API; onprem-k3s sets it to your API hostname. With it set, `/v2/info` links to your own `/v2/vuln/{id}` and `/v2/raw/{source}/{id}`, and the document links in the `/redhat`, `/msrc` and `/broadcom` archives point at `/v2/archive-files/...` on your install, which serves those documents from your bucket with the same API key. Unset, those links name the hosted `vulnes.is` domain.
 
 Identifiers are matched as stored. CVE and GHSA ids and a fixed list of upper-case families (such as PYSEC, RUSTSEC, RHSA) are normalised; every other id, such as `cisco-sa-...` or `msrc_CVE-...`, must be sent in its stored case and is then found.
+
+## List routes and their cache
+
+The list routes (`/ecosystems`, `/sources`, `/metric-types`, `/exploit-sources`, `/exploit-types`, `/fix-distributions` and `/eol/categories`) answer from a computed list. An expired list is still served, for up to 23 hours after it expires, while one refresh runs.
+
+| Header or answer | Meaning |
+|---|---|
+| `X-Cache` | `fresh`, `stale` (expired, a refresh is running) or `miss` (computed for this request) |
+| `X-Data-As-Of` | when the list was computed, in Unix milliseconds |
+| `503` with `Retry-After: 30` | no list was ready within 25 seconds; retry after the wait |
+
+Each complete list is also saved to the object store and loaded when the API starts, so a restart serves lists at once (see [Object store](/onprem/components/object-store/#what-is-stored)). On the first start against a database nothing is saved yet: `/ecosystems` answers `503` until its first query finishes, which takes minutes on a full database. Ecosystem package counts count a package once, however many sources list it.
 
 ## Pointing the CLI at it
 

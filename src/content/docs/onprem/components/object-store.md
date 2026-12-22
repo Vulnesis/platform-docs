@@ -3,8 +3,8 @@ title: "Object store"
 description: "The S3-compatible bucket that holds archived upstream files, exploit content and CLI scan artifacts, and how the processors and the VDB API reach it."
 order: 2
 sources: ["onprem-k3s/deploy/garage", "onprem-k3s/scripts/s3", "onprem-k3s/deploy/processors/common.yaml", "onprem-k3s/deploy/vdb-api/vdb-api.yaml", "vdb-api /v2/raw routes"]
-checked: ["onprem-k3s@a194b46", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["onprem-k3s@a194b46", "vdb-api@9efc6d4"]
+updated: "22 Dec 2026"
 ---
 The object store keeps what does not belong in Postgres: the upstream files the processors fetched, exploit and proof-of-concept files, and what the CLI uploads with scans. Any S3-compatible store works. The reference deployment runs Garage on one node.
 
@@ -28,6 +28,7 @@ Set up in [install step 5](/onprem/install/5-provision/). Settings: [Customisati
 | Exploit and proof-of-concept files | exploit processors | `GET /v2/exploits/{exploitUuid}/archive` and its `/meta` |
 | Files that failed to parse (quarantine) | processors | not served; for your own inspection |
 | CLI scan artifacts (SARIF, insight graphs, API specs, reachability and SCA caches) | the VDB API, from `/v2/cli.*` calls | the CLI and the API |
+| Computed lists for the list routes, under `vdb-api/query-cache/v1/` | the VDB API | the VDB API when it starts; the objects can be deleted at any time, and an empty list is not saved |
 
 ### Raw routes
 
