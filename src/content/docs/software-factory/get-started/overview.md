@@ -81,7 +81,7 @@ On Community, decision steps (the System One classifier calls a workflow makes) 
 | Find out why a run is held | [Holds and blackouts](/software-factory/control/holds-and-blackouts/) |
 | Cap what one run can spend | [Budgets](/software-factory/cost/budgets/) |
 | Choose which machine a crew runs on | [Hosts and placement](/software-factory/workforce/hosts-and-placement/) |
-| Build a workflow on the canvas | [The workflow builder](/software-factory/workflows/builder/) |
+| Build a workflow in the editor | [The workflow builder](/software-factory/workflows/builder/) |
 | Understand why a run is sitting still | [How the engine walks a graph](/software-factory/runs/how-the-engine-runs/) |
 | Start, pause, cancel or retry a run | [Runs and steps](/software-factory/runs/runs-and-steps/) |
 | See how agent commits and comments are marked | [Bot attribution](/software-factory/evidence/attribution/) |

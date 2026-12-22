@@ -5,7 +5,7 @@ description: Configure npm, pnpm, Bun and both Yarn generations to resolve throu
 order: 3
 sources: [cli/pkg/packagefirewall/config.go, package-firewall/internal/ecosystem/npm/npm.go, package-firewall/internal/handler/root_dispatch.go, package-firewall/internal/ecosystem/ecosystem.go]
 checked: [cli@4c8c3b7, package-firewall@77cd1a5]
-updated: 03 Nov 2026
+updated: 23 Dec 2026
 ---
 
 | | |
@@ -56,6 +56,10 @@ npm config get registry
 npm cache clean --force
 npm install lodash
 ```
+
+The Requests page lists each blocked version with its rule. npm reads the filtered packument, so the client sees HTTP 200 and resolves an allowed version; select a row to see the rule, what the client saw and the fix for the developer.
+
+![The Requests page with blocked npm versions and one request explained: the cooldown rule, the HTTP 200 the client saw and the fix for the developer](/img/package-firewall-requests-spot-v2-dark.webp)
 
 ## Notes
 
