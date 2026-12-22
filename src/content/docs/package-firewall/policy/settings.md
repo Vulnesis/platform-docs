@@ -9,7 +9,7 @@ updated: 23 Dec 2026
 
 One policy per organization applies to every ecosystem your organization can use (the free ones and, with the Package Firewall add-on, the rest). Set it on the pages under Rules in the Package Firewall app ([Mode](https://package-firewall.vulnes.is/rules), [Threat signals](https://package-firewall.vulnes.is/rules/signals), [Score thresholds](https://package-firewall.vulnes.is/rules/thresholds) and [Release timing](https://package-firewall.vulnes.is/rules/timing)), or with `vulnesis config set package-firewall`. The proxy picks up a change within 60 seconds.
 
-![The Rules page with CVSS, EPSS and CESS score thresholds, a three day wait before trusting a new release with its block count, and version lag off](/img/package-firewall-thresholds-spot-v2-dark.webp)
+![The Score thresholds page with CVSS, EPSS and CESS thresholds, where 0 turns a rule off, and what each blocked in the last 30 days](/img/package-firewall-thresholds-spot-v3-dark.webp)
 
 ## Settings
 

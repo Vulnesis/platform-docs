@@ -9,7 +9,7 @@ updated: 23 Dec 2026
 
 The first matching step decides. Each blocked step returns the status for its reason; see [Block responses](/package-firewall/reference/responses/).
 
-![The threat signals on the Rules page, each with the HTTP status the client receives and its blocks in 30 days, above the score thresholds](/img/package-firewall-policy-spot-v2-dark.webp)
+![The Threat signals page: each signal with its switch, the HTTP status the client receives and what it blocked in the last 30 days](/img/package-firewall-policy-spot-v3-dark.webp)
 
 | # | Step | Reason | `details.rule` | Status | Allow entry waives it |
 |---|---|---|---|---|---|
