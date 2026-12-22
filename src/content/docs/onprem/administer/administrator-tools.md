@@ -4,8 +4,8 @@ nav: "Administrator tools"
 description: "The onprem-k3s commands to run after the stack is up, in order: secrets, seeding and scrubbing, organizations, keys, processors and AI models."
 order: 1
 sources: ["onprem-k3s/docs/administrator-tools.md", "onprem-k3s/docs/operator-manual.md", "onprem-k3s/README.md"]
-checked: ["onprem-k3s@a194b46"]
-updated: "16 Dec 2026"
+checked: ["onprem-k3s@c4e614f"]
+updated: "22 Dec 2026"
 ---
 These are the onprem-k3s commands an administrator runs once the stack is up, in the order to run them. [Install](/onprem/install/overview/) puts them in the full path from an empty machine: seeding is [step 6](/onprem/install/6-seed/), organizations and keys are [step 7](/onprem/install/7-organisation/), and credentials, processors and checks are [step 8](/onprem/install/8-dns-and-checks/). Each is a `just` recipe run from your workstation against the host. None of them calls a Vulnesis service.
 
@@ -32,7 +32,7 @@ Run `just auth-keys` when you want them generated with OpenSSL on your own machi
 
 Skip this step for an empty database that the processors fill themselves.
 
-To start from a copy of an existing vdb database, store its connection string as `DB_INGEST_SOURCE_URL` with `just secret-add`, then run `just db-ingest start` and follow it with `just db-ingest status` until it reports complete. The processors stay suspended while it runs. The ingest's last step runs the scrub by itself, so a finished ingest never leaves another company's organizations, members, findings or uploads on your host. `just db-scrub dry-run` afterwards shows every customer data set at zero rows.
+To start from a copy of an existing vdb database, store its connection string as `DB_INGEST_SOURCE_URL` with `just secret-add`, then run `just db-ingest start` and follow it with `just db-ingest status` until it reports complete. The processors stay suspended while it runs. The ingest's last step runs the scrub by itself, so a finished ingest never leaves another company's organizations, members, findings or uploads on your host. `just db-scrub dry-run` afterwards shows every customer data set at zero rows. Run on its own, `just db-scrub` first pauses the processors: it stops their timer, suspends the scheduled tasks and waits for running ones to end, at most 180 minutes (`SCRUB_WAIT_MINUTES`). When it exits it resumes them. It refuses at once a database that holds organizations or keys issued on your host.
 
 What the scrub does:
 

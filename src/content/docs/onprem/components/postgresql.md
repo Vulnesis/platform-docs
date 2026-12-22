@@ -4,7 +4,7 @@ description: "The database the processors write and the VDB API reads: version, 
 order: 1
 sources: ["onprem-k3s/deploy/cnpg/cluster.yaml", "onprem-k3s/deploy/cnpg/database.yaml", "onprem-k3s/versions.env", "onprem-k3s/scripts/db", "onprem-k3s/docs/operator-manual.md"]
 checked: ["onprem-k3s@a194b46"]
-updated: "16 Dec 2026"
+updated: "22 Dec 2026"
 ---
 Postgres holds everything the API serves: vulnerability records from every source, package versions, scores, exploits and detection content, lifecycle data, and your organizations and their keys. The processors write it; the VDB API reads it and writes only organization data and scan results.
 
@@ -26,6 +26,8 @@ The processors take one connection string, `DATABASE_URL`. The VDB API takes `DA
 ## Reference deployment
 
 onprem-k3s runs a CloudNativePG cluster named `vdb`, with the processor and API roles managed by the operator and passwords generated on the host. `PG_INSTANCES=2` adds a streaming replica behind the read-only service. With `DB_ALLOW` set, the database is published on :5432 with a Let's Encrypt certificate at `db.<domain>` and `db-ro.<domain>`, so tools can connect with `sslmode=verify-full`.
+
+A libpq client with a `~/.postgresql/root.crt` from another server, such as a cloud database's CA bundle, checks this certificate against it even with `sslmode=require`, and fails with "certificate verify failed". For connections to this database, set `PGSSLROOTCERT` to the cluster's CA, or to a path that does not exist.
 
 ## Tuning
 
