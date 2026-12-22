@@ -4,8 +4,8 @@ nav: "Notifications"
 description: "The optional notify service: the events processors send, the event contract, rule files, wildcard matching, recipient types and what leaves your network."
 order: 6
 sources: ["notify/README.md", "notify/rules/templates", "notify/rules/recipients.example.yaml", "onprem-k3s/deploy/notify/notify.yaml", "onprem-k3s/scripts/notify"]
-checked: ["notify@e0d8865", "onprem-k3s@bc4bfc3"]
-updated: "17 Dec 2026"
+checked: ["notify@6b90bb3", "onprem-k3s@bc4bfc3"]
+updated: "22 Dec 2026"
 ---
 Notifications are optional and off by default. When you turn them on, a small service named `notify` runs beside the VDB API. The processors post events to it, it matches each event against rule files you write, and it delivers the matches to the recipients those rules name. [Set up notifications](/onprem/administer/notifications/) has the steps.
 
@@ -113,6 +113,10 @@ Recipients are defined once, in a file with a `recipients:` map. A recipient nam
 | `ntfy` | `url_env` (includes the topic), optional `token_env` | a push notification to phones and desktops |
 | `webhook` | `url_env`, optional `token_env` (sent as Bearer), `headers`, `headers_env`, `body` | the event as JSON, or your `body` template |
 
+A `slack` recipient with `token_env` and `channel_env` can post under its own name and picture: add `sender: {name: Ops, icon: "https://example.com/icon.png"}`. Both keys are optional, and `icon` must be an https URL. A rule can set the same map under `render`; it then replaces the recipient's `sender` completely, so a rule with only `name` uses no icon. Without either, Slack shows the app's own name and icon. The Slack app needs the `chat:write.customize` scope. `sender` on any other recipient type, or on a Slack incoming webhook, rejects that recipient.
+
+A notify image older than this setting rejects `sender` as an unknown key and drops that recipient. `just notify deploy` restarts the service on the current image when the rules change, and `just notify rules` then shows whether every recipient loaded.
+
 A `webhook` with a `body` template reaches any service that takes JSON over HTTP. In onprem-k3s every variable a recipient names must start with `NOTIFY_`, because those are the secrets-file lines the service receives.
 
 ```yaml
@@ -138,6 +142,7 @@ Each rule and recipient is validated on its own before it is loaded. One that fa
 | a recipient whose variable is not set | `NOTIFY_SLACK_TOKEN` missing from the secrets file |
 | an enabled rule naming a missing or rejected recipient | |
 | a duplicate `id`, or a template that does not parse | |
+| `sender` on a recipient other than a Slack bot token, or an `icon` that is not https | `sender` on a `url_env` Slack recipient |
 
 `just notify rules` prints the counts and every rejection.
 
