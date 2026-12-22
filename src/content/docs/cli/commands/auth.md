@@ -3,8 +3,8 @@ title: auth
 description: Every flag of vulnesis auth, auth login, auth status, auth verify and auth logout.
 order: 8
 sources: [cli/cmd/auth.go, cli/internal/upload/client.go]
-checked: [cli@24498404a]
-updated: 02 Nov 2026
+checked: [cli@0aed8dbc8]
+updated: 22 Dec 2026
 ---
 
 How the methods and stores behave is on [Authentication](/cli/authentication/overview/). This page is the flag reference.
@@ -43,9 +43,9 @@ Prints the credential in use (organisation, method, source, plan, masked secret)
 vulnesis auth verify
 ```
 
-Loads the credential in use and calls an authenticated VDB endpoint (a full token exchange for SigV4). Writes nothing. Exits `0` when accepted, `1` when nothing is found (`no credentials found`) or the API refuses it (`verification failed: ...`).
+Loads the credential in use and calls an authenticated VDB endpoint. For SigV4 it also exchanges the secret for a new token with the server, so a token cached by an earlier command never makes it pass. API keys and API tokens are sent on every request. Writes nothing. Exits `0` when accepted, `1` when nothing is found (`no credentials found`) or the API refuses it (`verification failed: ...`).
 
-`auth verify` accepts `--base-url` (default `https://api-vdb.vulnes.is/v1`), but the value is not used: verification always goes to the default API.
+`--base-url` sets the API it verifies against; without it, the API the CLI is configured for is used.
 
 ## auth logout
 

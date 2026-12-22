@@ -4,8 +4,8 @@ nav: Rotation
 description: Replacing a credential without downtime in each store, proving the old one is dead, and what to do first when one leaks.
 order: 8
 sources: [cli/cmd/auth.go, cli/pkg/auth/credentials.go, cli/cmd/package_firewall.go]
-checked: [cli@24498404a]
-updated: 02 Nov 2026
+checked: [cli@0aed8dbc8]
+updated: 22 Dec 2026
 ---
 
 ## Suggested cadence
@@ -37,6 +37,7 @@ Issue the new credential before revoking the old one.
    ```sh
    VULNESIS_API_KEY="$OLD_KEY" VULNESIS_ORG_ID="$ORG" vulnesis auth verify   # must exit 1
    ```
+   The server caches an organization's SigV4 secret for 60 seconds, so wait a minute after revoking one before this check.
 
 ## Per store
 
