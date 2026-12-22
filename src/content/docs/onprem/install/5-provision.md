@@ -30,10 +30,14 @@ The stack starts in this order, and each part waits for the parts it needs:
 | 1 | base | namespaces |
 | 2 | operator | the CloudNativePG operator |
 | 3 | db | the [Postgres](/onprem/components/postgresql/) cluster and schema migrations |
-| 4 | s3 | [Garage](/onprem/components/object-store/), its buckets and keys |
-| 5 | secrets | Kubernetes Secrets from the host's secrets file |
-| 6 | api | cert-manager, the [VDB API](/onprem/components/vdb-api/) and its gateway |
-| 7 | processors | one CronJob per enabled [processor](/onprem/components/processors/); a task missing a required credential is suspended |
+| 4 | pgfast | the [fast tablespace](/onprem/administer/fast-tablespace/), when it is on |
+| 5 | s3 | [Garage](/onprem/components/object-store/), its buckets and keys |
+| 6 | secrets | Kubernetes Secrets from the host's secrets file |
+| 7 | api | cert-manager, the [VDB API](/onprem/components/vdb-api/) and its gateway |
+| 8 | notify | the [notification service](/onprem/components/notifications/), when it is on |
+| 9 | tunnel | the [Cloudflare Tunnel](/onprem/networking/cloudflare-tunnel/) connector, when it is on |
+| 10 | backup | Postgres WAL archiving and base backups, when they are on |
+| 11 | processors | one CronJob per enabled [processor](/onprem/components/processors/); a task missing a required credential is suspended |
 
 Optional parts run only when turned on, among them [Postgres backups](/onprem/administer/backups/).
 
@@ -55,7 +59,7 @@ Edit the host file, or merge a newer upstream release, then run `just nixos-swit
 
 ## Other Linux
 
-Run `just test`, then `just host-install` and `just verify host`, then `just up`. `just host-install` installs k3s, the gateway and the firewall rules; `just up` starts the same seven parts. A config change is applied by running `just up` again.
+Run `just test`, then `just host-install` and `just verify host`, then `just up`. `just host-install` installs k3s, the gateway and the firewall rules; `just up` starts the same parts, in this order. A config change is applied by running `just up` again.
 
 ## Next
 

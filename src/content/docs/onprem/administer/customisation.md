@@ -3,7 +3,7 @@ title: "Customisation reference"
 nav: "Customisation"
 description: "Every onprem-k3s setting a site can change, with its NixOS option, config variable and default, and how to switch each optional feature on or off."
 order: 2
-sources: ["onprem-k3s/nix/modules/default.nix", "onprem-k3s/config/example.env", "onprem-k3s/hosts/example.nix", "onprem-k3s/nix/modules/wireguard.nix", "onprem-k3s/nix/modules/status.nix"]
+sources: ["onprem-k3s/nix/modules/default.nix", "onprem-k3s/config/example.env", "onprem-k3s/hosts/example.nix", "onprem-k3s/nix/modules/wireguard.nix", "onprem-k3s/nix/modules/status.nix", "onprem-k3s/nix/modules/pgfast.nix"]
 checked: ["onprem-k3s@5077a5a"]
 updated: "27 Dec 2026"
 ---
@@ -24,6 +24,7 @@ Apply a change with `just nixos-switch` on NixOS, or `just up` on other Linux. O
 | Let's Encrypt certificates | on | `onprem.api.tls = "acme"` / `TLS=acme` | `selfsigned` or `none` |
 | IPv6 | off | `onprem.ipv6 = true` / `IPV6=true`, before the cluster is created | fixed once the cluster exists |
 | Postgres from outside | closed | list ranges in `onprem.db.allow` / `DB_ALLOW` | empty the list |
+| [Fast tablespace](/onprem/administer/fast-tablespace/) | off | `onprem.db.fastTablespace.enable = true` / `PG_FAST_ENABLE=true` | move its tables back, then set to false |
 | Read replica on the same host | off | `PG_INSTANCES` set to 2 or more | set to 1 |
 | More API replicas | 1 | `onprem.api.replicas` / `API_REPLICAS` | set to 1 |
 | [AI](/onprem/components/ai/) | off | set an endpoint under `onprem.processors.ai` | empty the endpoint |
@@ -82,6 +83,17 @@ On NixOS these go inside `onprem.extraConfig`; on other Linux they are variables
 | `PG_MEMORY_REQUEST`, `PG_MEMORY_LIMIT` | `6Gi`, `10Gi` | the database pod's memory |
 
 See [PostgreSQL](/onprem/components/postgresql/) and [Hardware](/onprem/get-started/hardware/#how-the-memory-divides).
+
+### Fast tablespace
+
+| NixOS option | Variable | Default | Meaning |
+|---|---|---|---|
+| `onprem.db.fastTablespace.enable` | `PG_FAST_ENABLE` | false | a second tablespace, `fast`, on a faster disk |
+| `onprem.db.fastTablespace.imageFile` | none | required | the fixed-size image file on the fast disk |
+| `onprem.db.fastTablespace.size` | `PG_FAST_SIZE` | required | the image's size, such as `<N>G`; the variable takes `<N>Gi` |
+| `onprem.db.fastTablespace.mountPoint` | `PG_FAST_DIR` | `/var/lib/onprem-pgfast` | where the image is mounted; the variable is the volume directory, `<mountPoint>/data` |
+
+One database instance only. See [Fast tablespace](/onprem/administer/fast-tablespace/).
 
 ## Backups
 

@@ -17,7 +17,7 @@ updated: "25 Dec 2026"
 | Object store disk | 200 GB | 500 GB, on its own disk or the Postgres disk |
 | Network | outbound HTTPS to the registry and every source you enable | the same, without a per-host allow-list if you can |
 
-A full database is about **1.2 TB and grows**, mostly from vulnerability records, package versions and daily score history. Postgres is the bottleneck: give it fast disk and memory before giving processors more CPU. The object store holds archived upstream files and exploit content and grows more slowly.
+A full database is about **1.2 TB and grows**, mostly from vulnerability records, package versions and daily score history. Postgres is the bottleneck: give it fast disk and memory before giving processors more CPU. The object store holds archived upstream files and exploit content and grows more slowly. When the Postgres disk is slow and a faster disk, such as the OS disk, has room to spare, a [fast tablespace](/onprem/administer/fast-tablespace/) of a fixed size on the faster disk can hold the most-read tables.
 
 The images are x86_64 (linux/amd64).
 

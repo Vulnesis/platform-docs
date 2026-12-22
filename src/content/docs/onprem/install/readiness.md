@@ -23,6 +23,7 @@ Run the install under its normal schedule for several days and watch it with [Ne
 | Watch | Healthy |
 |---|---|
 | Data disk space | growth is steady and leaves room; a full database is about 1.2 TB and grows |
+| Fast tablespace space | with the [fast tablespace](/onprem/administer/fast-tablespace/) on, `just pgfast status` shows room left in it |
 | Data disk write latency | stays low during the daily score and registry runs |
 | Memory | no pod is killed for memory; the host is not under pressure |
 | Processor runs | `just proc status` shows recent successes and no task failing repeatedly |
