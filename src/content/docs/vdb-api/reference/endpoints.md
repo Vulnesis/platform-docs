@@ -5,7 +5,7 @@ description: Every public v2 route of the VDB API, by resource, with its paramet
 order: 1
 sources: [vdb-api/main.go, vdb-api/internal/handler/openapi-v2.json, vdb-api/internal/handler/openapi-cli.json, vdb-api/internal/middleware/oasvalidate.go]
 checked: [vdb-api@df992c8]
-updated: 05 Nov 2026
+updated: 23 Dec 2026
 ---
 
 Paths are relative to `https://api-vdb.vulnes.is/v2`. This table follows the OpenAPI document, `GET /v2/spec` (an interactive reference is at [`/v2/spec/ui`](https://api-vdb.vulnes.is/v2/spec/ui)), and lists all 139 of its operations. Every route needs a [credential](/vdb-api/api/authentication/) unless marked **open**. `{identifier}` takes any [advisory id](/vdb-api/api/inputs/#advisory-ids); routes marked **inputs** also take a URL-encoded purl, CPE, TEI or SWID tag in that slot. "Input parameters" means the shared [input kinds](/vdb-api/api/inputs/#input-kinds) (`vulnId`, `package`, `ecosystem`, `version`, `vendor`, `product`, `cpe`, `purl`, `swid`, `tei`, `cel`) in the query, or in the JSON body on a `POST`.
@@ -41,7 +41,7 @@ The CLI's own routes (`/v2/cli.*`) and `POST /v2/cloud.inventory` are described 
 | Method | Path | Parameters | Returns |
 |---|---|---|---|
 | GET | `/info/{identifier}` | | CVE metadata and which sources hold it |
-| GET | `/vuln/{identifier}` | | The record in CVE JSON 5 format, per source. **inputs** |
+| GET | `/vuln/{identifier}` | | The record in CVE JSON 5 format, per source: the CVE owner's record (cve.org) first, then NVD, GitHub, OSV, then the other sources by name. **inputs** |
 | GET | `/search/vulns` | `q`*, `limit=10` ≤50, `offset=0` ≤1000, `lang=en` | Search by id, alias, title or description |
 | GET | `/identifiers` | `prefix`*, `limit=100` ≤500, `offset` | Vulnerability ids starting with a prefix |
 | GET | `/identifiers/{year}/{month}` | `limit=100` ≤500, `offset` | Vulnerability ids published in a month |
