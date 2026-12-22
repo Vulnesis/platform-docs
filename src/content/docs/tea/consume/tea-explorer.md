@@ -4,7 +4,7 @@ description: Browse Vulnesis's TEA server and your suppliers' in the Resolve Pla
 order: 5
 sources: [vdb-site/api/internal/handler/tea_provider.go, vdb-site/api/internal/handler/tea_provider_probe.go, vdb-site/api/internal/handler/tea_remote.go, vdb-site/api/internal/handler/tea_insights.go, vdb-site/api/internal/handler/entitlements.go, vdb-site/api/main.go, tea-insights/cel.go, tea-insights/inventory.go, tea-insights/README.md, website/src/pages/resolve/tea.vue, website/src/components/tea/TeaProviderDialog.vue, website/src/components/tea/TeaQueryConsole.vue, website/src/components/tea/tea-cel.ts]
 checked: [vdb-site@d2ea72f23, tea-insights@981e7a819, website@7f3b734cd]
-updated: 04 Nov 2026
+updated: 23 Dec 2026
 ---
 
 The TEA Explorer is the Resolve Platform's client for the Transparency Exchange API, at [www.vulnes.is/resolve/tea](https://www.vulnes.is/resolve/tea). It browses Vulnesis's own TEA server and any third-party TEA server you register, so you can read a supplier's products, releases and artefacts next to your own. It also runs Insights queries: a CEL expression over a provider's inventory that answers with the components it selects.
@@ -28,6 +28,8 @@ A provider picker sits at the top, with **Add a provider**. Each provider shows 
 | **Explore** | Its products, product releases, components, component releases and artefacts |
 | **Capabilities** | Each TEA operation and how the provider answered it at discovery |
 | **Query** | The Insights CEL console |
+
+![A product in Explore: its identifiers, the count of releases and pre-releases, and the release timeline with the latest release open](/img/tea-product-spot-v2-dark.webp)
 
 The Vulnesis provider is always present and cannot be removed. It uses your own session as its credential.
 
