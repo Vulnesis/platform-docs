@@ -4,7 +4,7 @@ nav: Remediation
 description: Several crews each try a different fix for one security issue. The issue lists their draft pull requests, and merging one closes the others.
 order: 25
 sources: [vdb-site/docs/factory-remediation.md, vdb-site/api/internal/handler/factory_engine_card_finding.go, vdb-site/api/internal/handler/factory_engine_candidates.go, vdb-site/api/internal/handler/factory_candidates_validate.go, vdb-site/api/internal/handler/factory_templates_remediation.go]
-checked: [vdb-site@5dd8238]
+checked: [vdb-site@952c724]
 updated: 22 Dec 2026
 ---
 
@@ -92,6 +92,8 @@ A workflow is security work when it starts from a security source or runs one of
 - **At run time**, a `draft_pr` step fails with `vex_required` when a `vex` step comes before it and none succeeded.
 
 The VEX document is stored in the run's evidence. The step also commits it to the branch as `.vulnesis/vex/factory-<run>.openvex.json` when it has write access to the repository's contents: a GitHub App installation that grants contents write, or a [forge connection](/software-factory/control/forge-connections/). Without that access no call is made, and the pull request body says the document is in the run's evidence.
+
+Belai opens the draft pull request itself when the verifier closes the card, so the step often finds one already open. It commits the document to that branch the same way, but does not edit the body of a pull request it did not open. When that commit is skipped, only the `vex.commit_skipped` event records it, with the reason `no_contents_write`, `error` or `unavailable`.
 
 ## Templates
 

@@ -2,8 +2,8 @@
 title: Crew node
 description: A workflow step handing work to agents on a host, covering the card, host choice, replicas, retries, the author's brief and what happens when no host is free.
 order: 13
-sources: [vdb-site/docs/factory.md, vdb-site/docs/factory-engine.md, vdb-site/docs/factory-remediation.md, vdb-site/api/internal/handler/factory_engine_node_crew.go, vdb-site/api/internal/handler/factory_engine_card_finding.go, belai/docs/kanban.md, vdb-site/api/internal/handler/factory_host_select.go]
-checked: [vdb-site@5dd8238, belai@1c4f29c]
+sources: [vdb-site/docs/factory.md, vdb-site/docs/factory-engine.md, vdb-site/docs/factory-remediation.md, vdb-site/api/internal/handler/factory_engine_node_crew.go, vdb-site/api/internal/handler/factory_engine_handoff.go, vdb-site/api/internal/handler/factory_engine_card_finding.go, belai/docs/kanban.md, vdb-site/api/internal/handler/factory_host_select.go]
+checked: [vdb-site@952c724, belai@1c4f29c]
 updated: 22 Dec 2026
 ---
 
@@ -79,6 +79,8 @@ Belai has no callback, so the step reads the card:
 ### When the work is handed on
 
 A worker can hand its work to another card instead of finishing it: `belai:repro` finds the cause and files a builder card for the fix, then moves its own card to `done`. The step does not end there. It follows the cards handed off from its card, up to 5 handoffs deep, and waits while any of them is unfinished. A handoff in `review` labelled `needs-verify` is still unfinished. A handoff filed from a card that carries a finding takes the same finding id and its package lines, so the verifier can write the VEX for it. When they are all in `review` or `done`, the step takes the pull request from the newest finished handoff that has one, or else the newest one's branch.
+
+The step does not wait for a handoff held behind the work's own pull request. Belai does not hand out a backlog card while another card for the same finding has an open pull request. When a finished handoff has a pull request and every unfinished one is still in `backlog`, the step ends with that pull request. The cards left in the backlog are worked after it closes, outside the run.
 
 A handoff nobody finishes within `autonomy.no_host_ttl_hours` (6 by default) fails the attempt with `handoff_stalled`, naming the card.
 

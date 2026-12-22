@@ -2,8 +2,8 @@
 title: Output node
 description: The step that writes a run's result back as draft pull requests, comments, reviews, merge conflict cards, TEA releases, VEX and notifications, with every key.
 order: 16
-sources: [vdb-site/docs/factory.md, vdb-site/docs/factory-engine.md, vdb-site/api/internal/handler/factory_engine_node_output.go, vdb-site/api/internal/handler/factory_engine_review.go, vdb-site/api/internal/handler/factory_engine_approve.go, vdb-site/api/internal/handler/factory_engine_conflicts.go]
-checked: [vdb-site@5dd8238]
+sources: [vdb-site/docs/factory.md, vdb-site/docs/factory-engine.md, vdb-site/api/internal/handler/factory_engine_node_output.go, vdb-site/api/internal/handler/factory_engine_candidates.go, vdb-site/api/internal/handler/factory_engine_review.go, vdb-site/api/internal/handler/factory_engine_approve.go, vdb-site/api/internal/handler/factory_engine_conflicts.go]
+checked: [vdb-site@952c724]
 updated: 22 Dec 2026
 ---
 
@@ -28,6 +28,8 @@ An output step writes the run's result somewhere you will see it. A skipped outp
 ## draft_pr
 
 Opens a pull request from the card's branch. It costs 1 to 3 GitHub calls. If a pull request already exists, it is recorded and not opened again.
+
+On a security run Belai opens the pull request itself when the verifier closes the card, so the step usually finds it open. The step still fails with `vex_required` when a `vex` step comes before it and none succeeded, and commits the run's VEX document to the branch as it does for a new pull request. It does not change the body of a pull request it finds open, so a skipped commit is recorded only by the `vex.commit_skipped` event. See [VEX is required](/software-factory/workflows/remediation/#vex-is-required).
 
 | Key | Values | Default |
 |---|---|---|
