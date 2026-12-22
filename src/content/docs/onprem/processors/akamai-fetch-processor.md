@@ -1,16 +1,16 @@
 ---
 title: "Akamai PSIRT advisories"
 nav: "Akamai"
-description: "Fetches Akamai's first-party security advisories (Guardicore, App & API Protector, Linode and others) from its blog pages, with optional AI enrichment."
+description: "Fetches Akamai's first-party security advisories (Guardicore, App & API Protector, Linode and others) from its advisory pages, with optional AI enrichment."
 order: 503
 group: "Vendor security advisories"
 sources: ["processors.json@7c297161", "https://www.akamai.com/blog/security"]
 checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "17 Dec 2026"
+updated: "22 Dec 2026"
 recommendedSchedule: "0 5 * * 0"
 rawEndpoint: "none"
 ---
-`akamai-fetch-processor` fetches Akamai's own vulnerability advisories, which Akamai publishes only as blog posts, and stores one record per advisory under the CVE named in the post's title.
+`akamai-fetch-processor` fetches Akamai's own vulnerability advisories, which Akamai publishes only as web pages, and stores one record per advisory under the CVE named in its title.
 
 ## At a glance
 
@@ -28,12 +28,12 @@ rawEndpoint: "none"
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `d3bd31aac42a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `d13bd29ef18a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
 
-Akamai's PSIRT publishes advisories for its own products (Guardicore, App & API Protector, Kona Site Defender, Edge DNS, EdgeWorkers, Bot Manager, and Linode since the acquisition) as blog posts under `www.akamai.com/blog/security/` and `/blog/security-research/`, with slugs of the form `advisory-cve-YYYY-NNNN-...`. Each page carries a JSON-LD `BlogPosting` block. Volume is low: roughly 5 to 15 advisories a year.
+Akamai's PSIRT publishes advisories for its own products (Guardicore, App & API Protector, Kona Site Defender, Edge DNS, EdgeWorkers, Bot Manager, and Linode since the acquisition) as web pages with slugs of the form `advisory-cve-YYYY-NNNN-...`. The older addresses under `www.akamai.com/blog/security/` and `/blog/security-research/` now serve the advisory from `/newsroom/security-advisories/`. Each page carries a JSON-LD block: a `TechArticle` on the newsroom pages, a `BlogPosting` on the older blog pages; the processor reads both. Volume is low: roughly 5 to 15 advisories a year.
 
 The processor finds advisories in Akamai's blog feed, which lists each new advisory as it is published, and follows links to other `advisory-cve-` pages it finds on each advisory. Pages are fetched six seconds apart through a client that presents a Chrome TLS fingerprint, which Akamai's bot gate expects.
 
@@ -45,7 +45,7 @@ Akamai's gate also weighs the network a request comes from. If your host's netwo
 
 ## Licence and passthrough
 
-No redistribution licence is stated for Akamai's blog, and the source is not listed in the Vulnesis licensing appendix: Akamai's website terms apply, so check the publisher's terms. Note that collection depends on passing Akamai's bot gate with a browser TLS fingerprint; decide whether that is acceptable under your own policy before enabling the task. Content is tagged with the source `akamai`. Vulnesis-derived fields: a CVSS v4.0 vector computed from the description text, and, when AI is configured, inferred CWE, ATT&CK techniques and affected-version data.
+No redistribution licence is stated for Akamai's advisory pages, and the source is not listed in the Vulnesis licensing appendix: Akamai's website terms apply, so check the publisher's terms. Note that collection depends on passing Akamai's bot gate with a browser TLS fingerprint; decide whether that is acceptable under your own policy before enabling the task. Content is tagged with the source `akamai`. Vulnesis-derived fields: a CVSS v4.0 vector computed from the description text, and, when AI is configured, inferred CWE, ATT&CK techniques and affected-version data.
 
 ## Data mapping
 

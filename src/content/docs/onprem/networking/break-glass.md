@@ -2,10 +2,10 @@
 title: "Break-glass access with WireGuard"
 nav: "Break-glass access"
 description: "Reach the host from off-site over WireGuard: host and peer settings, IPv4 port forwarding and IPv6 firewall rules on your router, checks and recovery."
-order: 6
+order: 7
 sources: ["onprem-k3s/nix/modules/wireguard.nix", "onprem-k3s/docs/operator-manual.md"]
 checked: ["onprem-k3s@5077a5a"]
-updated: "17 Dec 2026"
+updated: "22 Dec 2026"
 ---
 WireGuard gives an administrator a private path to the host's SSH from anywhere. It is the break-glass route when you are off-site or the usual management network is unavailable, and the recommended route across a WAN. One UDP port is exposed; SSH is not.
 
@@ -83,7 +83,7 @@ The WireGuard port must reach the host from the internet. What that takes depend
 
 If your provider changes the router's public address, register a dynamic-DNS name and use `ENDPOINT_NAME:51820`. WireGuard resolves the name when the tunnel starts, so restart the tunnel after the address changes.
 
-Carrier-grade NAT prevents an IPv4 port forward: the router's WAN address is then not a public address, and inbound connections never arrive. Use IPv6, or ask your provider for a public IPv4 address.
+Carrier-grade NAT prevents an IPv4 port forward: the router's WAN address is then not a public address, and inbound connections never arrive. Use IPv6, or ask your provider for a public IPv4 address. Clients of the API and the database can use a [Cloudflare Tunnel](/onprem/networking/cloudflare-tunnel/) instead, which needs no inbound port.
 
 ### IPv6: firewall rule
 

@@ -2,7 +2,7 @@
 title: "Management plane"
 nav: "Management plane"
 description: "How administrators reach a self-hosted install outside runtime traffic: SSH for every command, tunnelled dashboards, and a closed Kubernetes API."
-order: 5
+order: 6
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/nix/modules/host.nix", "onprem-k3s/nix/modules/observability.nix"]
 checked: ["onprem-k3s@a194b46"]
 updated: "17 Dec 2026"

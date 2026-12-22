@@ -6,7 +6,7 @@ order: 117
 group: "Vulnerability records"
 sources: ["processors.json@7c297161", "https://nvd.nist.gov/developers/vulnerabilities"]
 checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+updated: "22 Dec 2026"
 recommendedSchedule: "0 11 * * *"
 rawEndpoint: "none"
 ---
@@ -28,7 +28,7 @@ This processor fetches nothing from the internet. It reads the NVD records alrea
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `d3bd31aac42a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `d13bd29ef18a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -63,7 +63,7 @@ The response holds `generatedAt`, an `allTime` bucket, `yearly` buckets and the 
 ## Processing conditions and source shortcomings
 
 - Only records in state PUBLISHED with a `CVE-` id are counted.
-- The query has a 30-minute limit; on timeout the run fails and the previous figures stay in place.
+- The query has a 30-minute limit, multiplied by `QUERY_TIMEOUT_SCALE`; on timeout the run fails and the previous figures stay in place.
 - `missingCisaAdp`, `noPackageName`, `noProgramTarget`, `noRepo` and `noPlatforms` read close to 100% by construction: NVD records do not carry those CVE JSON 5 fields, and the NVD processors store no CISA ADP container for them.
 - No AI inference runs.
 - The figures describe your database, so on a fresh install without a seeded history they cover only the NVD records fetched since the processors started, and the yearly series is not comparable with the hosted figures.

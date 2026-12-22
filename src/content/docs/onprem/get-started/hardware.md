@@ -4,7 +4,7 @@ description: "Host, disk and memory requirements for the self-hosted data platfo
 order: 4
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/config/example.env", "onprem-k3s/deploy/vdb-api/vdb-api.yaml", "processors.json@7c297161"]
 checked: ["onprem-k3s@5077a5a", "vdb-manager@7c297161"]
-updated: "16 Dec 2026"
+updated: "22 Dec 2026"
 ---
 ## Requirements
 
@@ -46,10 +46,15 @@ All 160 enabled processors on their published schedules. These are upper bounds:
 | Peak concurrent memory requests | 35.5 GiB |
 | Largest single task | 1 vCPU, 7 GiB |
 
-Current at vdb-manager `d3bd31aac42a`; the live values are in [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json). A processor budget below the peak is safe: runs that do not fit wait for capacity, as long as the budget is at least the largest single task.
+Current at vdb-manager `d13bd29ef18a`; the live values are in [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json). A processor budget below the peak is safe: runs that do not fit wait for capacity, as long as the budget is at least the largest single task.
 <!-- /processors-json:generated -->
 
 Each processor runs with its CPU and memory as both request and limit, so the quota (`PROCESSORS_CPU`, `PROCESSORS_MEMORY` in onprem-k3s, or your own scheduler's limits) decides how many run at once. Runs that would exceed it wait until capacity frees, up to each run's deadline. The quota must be at least the largest single task, or that task never starts.
+
+A queue clears by itself as runs finish; the quota needs no change. While it clears:
+
+- A run that waits past its deadline fails and starts again at its next schedule.
+- The largest tasks need all of their memory free at once. With the default 12 GiB, a 7 GiB run can wait until most other runs have finished.
 
 Most load comes from a small number of tasks: the hourly and half-hourly package registry processors, the 15-minute enrichers, and a few large daily imports (NVD, MITRE CVE, VulnCheck NVD, the Ubuntu and CVE prefix imports). A subset sized for one purpose, such as distribution and ecosystem advisories for SCA only, runs comfortably within the minimum host. Each processor page gives its own sizing notes.
 

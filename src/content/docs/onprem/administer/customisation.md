@@ -5,7 +5,7 @@ description: "Every onprem-k3s setting a site can change, with its NixOS option,
 order: 2
 sources: ["onprem-k3s/nix/modules/default.nix", "onprem-k3s/config/example.env", "onprem-k3s/hosts/example.nix", "onprem-k3s/nix/modules/wireguard.nix"]
 checked: ["onprem-k3s@5077a5a"]
-updated: "17 Dec 2026"
+updated: "22 Dec 2026"
 ---
 A site customises the reference deployment through one file: `hosts/<name>.nix` on NixOS, or `config/<name>.env` on other Linux. This page lists the settings a site changes. [Install step 2](/onprem/install/2-customise/) says which to set first.
 
@@ -150,6 +150,14 @@ Recipient credentials are the `NOTIFY_*` lines of the secrets file. See [Set up 
 | `onprem.wireguard.peers` | none | administrators allowed in: `name`, `publicKey`, `allowedIPs` |
 
 See [Break-glass access](/onprem/networking/break-glass/).
+
+| NixOS option | Variable | Default | Meaning |
+|---|---|---|---|
+| `onprem.tunnel.enable` | `TUNNEL_ENABLE` | false | the Cloudflare Tunnel connector |
+| `onprem.tunnel.ingress` | `TUNNEL_INGRESS` | none | the tunnel's routes, `hostname` to `db`, `db-ro`, `api` or a `cloudflared` service, in order |
+| `onprem.tunnel.replicas` | `TUNNEL_REPLICAS` | 2 | connector pods, 1 to 4 |
+
+The tunnel's run token is the credential `CLOUDFLARE_TUNNEL_TOKEN`. See [Cloudflare Tunnel](/onprem/networking/cloudflare-tunnel/).
 
 ## Observability
 
