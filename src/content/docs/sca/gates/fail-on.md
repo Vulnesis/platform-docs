@@ -21,7 +21,7 @@ vulnesis sca --fail-on exploit=active --fail-on eol=high --fail-on cooldown=7d
 
 | Rule | Exit 1 when | Legacy flag |
 |---|---|---|
-| `low`, `medium`, `high`, `critical` | Any counted vulnerability's highest severity is at or above the level. Severity is the highest of every scoring source the VDB holds (CVSS, EPSS, Coalition ESS, SSVC). | `--severity <level>` |
+| `low`, `medium`, `high`, `critical` | Any counted vulnerability's highest severity is at or above the level. Severity is the highest of every scoring source the VDB holds (CVSS, EPSS, Coalition ESS, SSVC). The CVSS rating is the highest CVSS 3.x or 4.0 score, or a 2.0 score only when there is none. | `--severity <level>` |
 | `kev` | Same as `exploit=active` | none |
 | `exploit=poc` | Any public exploit exists, or the CVE is on any KEV list | `--exploits poc` |
 | `exploit=active` | The CVE is on the CISA, VulnCheck or EU KEV list, or is weaponised | `--exploits active` |
