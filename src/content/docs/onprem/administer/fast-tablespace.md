@@ -4,7 +4,7 @@ nav: "Fast tablespace"
 description: "Put the most-read Postgres tables in a second tablespace, fast, on a faster disk, capped at a fixed size, on NixOS or other Linux."
 order: 5
 sources: ["onprem-k3s/nix/modules/pgfast.nix", "onprem-k3s/scripts/pgfast", "onprem-k3s/scripts/up", "onprem-k3s/scripts/db", "onprem-k3s/nix/modules/default.nix", "onprem-k3s/nix/modules/stack.nix", "onprem-k3s/justfile", "onprem-k3s/config/example.env", "onprem-k3s/docs/operator-manual.md"]
-checked: ["onprem-k3s@ab64c3b"]
+checked: ["onprem-k3s@207fa19"]
 updated: "23 Dec 2026"
 ---
 The fast tablespace is a second [PostgreSQL](/onprem/components/postgresql/) tablespace, named `fast`, on a faster disk than the data directory. It is for a host whose data disk is slow and whose fast disk, often the OS disk, is too small for the whole database. You choose the tables that move to it; the rest stay on the data disk. It is off by default.
@@ -23,8 +23,8 @@ Each `just` recipe runs from your workstation against the host.
 | Variable | Default | Meaning |
 |---|---|---|
 | `PG_FAST_ENABLE` | false | the tablespace |
-| `PG_FAST_DIR` | empty | the volume directory, owned by uid 26, directly inside the mount point of the fast filesystem |
-| `PG_FAST_SIZE` | empty | the volume's size in Gi, such as `<N>Gi` |
+| `PG_FAST_DIR` | empty | the volume directory, owned by uid 26, directly inside the mount point of the fast filesystem. `just up pgfast` checks that its parent is mounted |
+| `PG_FAST_SIZE` | empty | the volume's size with its unit, as Kubernetes reads it, such as `<N>Gi`. A bare number means bytes |
 
 On NixOS the module sets the variables from the options: `PG_FAST_DIR` is `<mountPoint>/data`, and `PG_FAST_SIZE` is the image size with `Gi` in place of `G`.
 
@@ -75,6 +75,8 @@ The size of the filesystem under `PG_FAST_DIR` is the limit. On NixOS that files
 
 A larger `size` grows the image and its filesystem the next time the image is mounted, at boot. A smaller `size` is ignored: the image is never shrunk.
 
+The size recorded on the cluster and its volume claim stays at the first value. On a static host-path volume it is only a label, so leave it.
+
 On other Linux the limit is the size of the filesystem you mounted.
 
 ## Check
@@ -86,10 +88,13 @@ On other Linux the limit is the size of the filesystem you mounted.
 | `just pgfast tables` | `fast` in the last column for each table you moved |
 | `just nixos-status` | on NixOS, the `onprem-pgfast-image` and `onprem-pgfast` units listed, and neither failed |
 
-## Turn off
+## Retire it
 
-1. Move each table and index back with `ALTER TABLE ... SET TABLESPACE pg_default` and `ALTER INDEX ... SET TABLESPACE pg_default`, as in steps 3 and 4.
-2. Set `onprem.db.fastTablespace.enable = false` and run `just nixos-switch`, or set `PG_FAST_ENABLE=false` and run `just up pgfast`.
+Turning the tablespace off once tables have moved is not supported: CloudNativePG keeps a declared tablespace, and with the image unmounted Postgres cannot open the tables in it. To retire it:
+
+1. Move every table and index back with `ALTER TABLE ... SET TABLESPACE pg_default` and `ALTER INDEX ... SET TABLESPACE pg_default`, as in steps 3 and 4.
+2. Check that `just pgfast status` lists no tables or indexes.
+3. Set `onprem.db.fastTablespace.enable = false` and run `just nixos-switch`, or set `PG_FAST_ENABLE=false` and run `just up pgfast`.
 
 `just up pgfast` then reports that the cluster `vdb` still has the tablespace `fast` and leaves it as it is. Nothing in onprem-k3s drops the tablespace from the cluster, or deletes the volume or the image file.
 
