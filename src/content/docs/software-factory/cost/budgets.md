@@ -4,14 +4,14 @@ description: How factory budgets nest from the Strix allowance down to a single 
 order: 1
 sources: [vdb-site/docs/factory.md, vdb-site/docs/factory-engine.md, vdb-site/api/internal/handler/factory_budgets.go, vdb-site/api/internal/handler/factory_engine_budget.go, vdb-site/api/internal/handler/factory_agent_budget.go, website/src/shared/factory-settings.ts]
 checked: [vdb-site@284f1d6, website@a31d470]
-updated: 28 Oct 2026
+updated: 23 Dec 2026
 ---
 
 Budgets limit what the factory spends. They nest, and **the tightest one wins**: a step's budget inside its run's, inside its workflow's, inside the tenant's month, all inside your plan's Strix allowance. The engine checks before every model call and every step, and records what it spent in a ledger.
 
 The Budgets page (`/resolve/factory-budgets`) shows the tiers as nested bars, every budget, model routing, providers and usage.
 
-![The Budgets page with the nested tiers, budgets and routing](/img/sf-budgets-dark.webp)
+![The Budgets page with a budgets table showing scope, limit, use, alert levels and the action at 100%, model providers with their billing, and routing rules choosing a provider for each kind of call](/img/sf-budgets-v2-dark.webp)
 
 ## The tiers
 

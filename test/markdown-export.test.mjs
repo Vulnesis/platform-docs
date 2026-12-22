@@ -18,7 +18,7 @@ test('page links point at the Markdown twin, keeping the anchor', () => {
 });
 
 test('assets, external links and code are left alone', () => {
-  assert.equal(transformBody('![x](/img/sf-events-dark.webp)'), '![x](/img/sf-events-dark.webp)');
+  assert.equal(transformBody('![x](/img/sf-events-v2-dark.webp)'), '![x](/img/sf-events-v2-dark.webp)');
   assert.equal(transformBody('[s](/?search)'), '[s](/?search)');
   assert.equal(transformBody('[gh](https://github.com/)'), '[gh](https://github.com/)');
   assert.equal(transformBody('`[i](/cli/get-started/install/)`'), '`[i](/cli/get-started/install/)`');

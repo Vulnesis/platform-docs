@@ -4,10 +4,12 @@ description: A session is one Belai conversation on a host, how sessions are lis
 order: 5
 sources: [vdb-site/docs/factory.md, vdb-site/api/internal/handler/factory_sessions_aggregate.go, vdb-site/api/internal/handler/belai_trigger.go, website/.repo/session-trigger.md]
 checked: [vdb-site@284f1d6, website@a31d470]
-updated: 21 Dec 2026
+updated: 23 Dec 2026
 ---
 
 A **session** is one Belai conversation on one host. A crew step's workers are sessions, and so is anything you start by hand: in a terminal, in your editor, on a Keleustes Sandbox's web page, or on a Strix call. The **Sessions** tab on the Runs page lists them all, and opening one (`/resolve/factory-session`) shows its transcript.
+
+![The Sessions tab of the Runs page filtered to one repository's worktrees, listing Belai planner, builder and reviewer sessions with their crew, directory, mode and when they ended](/img/belai-sessions-spot-v2-dark.webp)
 
 ## Where a session comes from
 

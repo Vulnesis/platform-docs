@@ -4,12 +4,12 @@ description: The live feed of everything the factory does, its event kinds and t
 order: 5
 sources: [vdb-site/docs/factory.md, vdb-site/docs/factory-events.md, vdb-site/api/internal/handler/factory_events.go, vdb-site/api/internal/handler/factory_events_store.go, vdb-site/api/internal/handler/factory_events_unanswered.go, vdb-site/api/internal/handler/factory_sources_siem.go]
 checked: [vdb-site@fe1ff17]
-updated: 03 Nov 2026
+updated: 23 Dec 2026
 ---
 
 Every change in the factory writes an event in the same transaction. The Resolve Platform reads one stream per tab, and every live panel updates from it. No Resolve Platform page polls the factory on a timer. The Events page (`/resolve/factory-events`) shows the stream with filters, a chart and an inspector.
 
-![The Events page with the live list, filters and an open event](/img/sf-events-dark.webp)
+![The Events page with filters by kind, source, workflow and repository, a chart of events over time, the event list, and one GitHub event open with its fields and payload](/img/sf-events-v2-dark.webp)
 
 ## An event
 
