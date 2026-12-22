@@ -3,8 +3,8 @@ title: Global flags
 description: The flags every vulnetix command accepts, and the environment conditions that change the same behaviour.
 order: 1
 sources: [cli/cmd/root.go, cli/cmd/banner.go, cli/internal/analytics/ga4.go, cli/internal/display/context.go]
-checked: [cli@24498404a]
-updated: 02 Nov 2026
+checked: [cli@71c75322b]
+updated: 23 Dec 2026
 ---
 
 Persistent flags, accepted by every command and subcommand.
@@ -24,7 +24,7 @@ Persistent flags, accepted by every command and subcommand.
 
 ## Banner
 
-The banner (version, build, auth state, API and Package Firewall status) goes to stderr, so it never mixes with `-o json-cyclonedx` or other stdout output. It is not printed when any of these hold: `--no-banner`, `--silent`, `CI=true`, `DO_NOT_TRACK=1`, or the command is answering an agent hook.
+The banner is the Vulnesis mark and wordmark with one status line under it: the version, `signed in` or `community`, and the Package Firewall ecosystems configured on this machine (`package firewall off` when there are none), for example `v0.4.0 · signed in · package firewall: npm, PyPI`. A terminal narrower than 50 columns gets the mark with the name beside it. Without a UTF-8 locale (`LC_ALL`, `LC_CTYPE` or `LANG`), or with `TERM=dumb`, it is one plain line. Without colour the shapes are the same. It goes to stderr, so it never mixes with `-o json-cyclonedx` or other stdout output. It is not printed when any of these hold: `--no-banner`, `--silent`, `CI=true`, `DO_NOT_TRACK=1`, or the command is answering an agent hook.
 
 ## Analytics
 
