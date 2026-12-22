@@ -3,24 +3,26 @@ title: Reading the report
 description: How the terminal report groups secrets by credential, what each group means, and what --explain prints.
 order: 2
 sources: [cli/internal/report/code_secrets.go, cli/internal/report/code.go, cli/cmd/code_enrich.go, cli/internal/scanopts/surface.go]
-checked: [cli@2449840]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 The terminal report is organised by **credential**, because a credential is what you rotate. The same key written in three files is one row, and rotating it once fixes all three. Two findings are the same credential when the same rule matched and the line holds the same most-random-looking token. The token is hashed in memory to decide that. It is never printed or stored by the report.
 
 ```text
  ✖ SECRETS 5 credentials in 7 places          2 to rotate · 1 not committed · 1 can wait · 1 in tests
-   1092 rules ran · one value in several files counts once · values are never printed
+   1090 rules ran · one value in several files counts once · values are never printed
 
- ROTATE NOW · 2 credentials · committed to production code
- ──────────────────────────────────────────────────────────────────────────────────────────────
- ● CRITICAL  AWS access key ID       VNX-SEC-001  .env.example:3
+ ROTATE NOW · 2 credentials · committed to production code ─────────────────────────────────────
+
+ ◆ CRITICAL  AWS access key ID       VNX-SEC-001  .env.example:3
              committed in a1b2c3d, 41 days ago   also in deploy/prod.tfvars:14 +1 more
+ ◆ CRITICAL  GitHub or GitLab token  VNX-SEC-004  scripts/release.sh:22
+             committed in 9f8e7d6, 3 days ago
 
- NOT COMMITTED · 1 credential · remove it now and it never reaches the history
- ──────────────────────────────────────────────────────────────────────────────────────────────
- ● HIGH      Slack webhook URL       VNX-SEC-042  internal/notify/slack.go:31
+ NOT COMMITTED · 1 credential · remove it now and it never reaches the history ─────────────────
+
+ ▲ HIGH      Slack webhook URL  VNX-SEC-042  internal/notify/slack.go:31
 ```
 
 ## Groups

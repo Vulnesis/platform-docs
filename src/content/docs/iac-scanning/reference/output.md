@@ -4,8 +4,8 @@ nav: Output
 description: The --output targets, the files vulnesis iac writes, what the upload carries, and the exit codes.
 order: 3
 sources: [cli/cmd/scan.go, cli/cmd/sarif_persist.go, cli/internal/sast/sarif.go, cli/cmd/exit_codes.go, cli/pkg/vdb/api_cli.go]
-checked: [cli@2449840]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 ## `--output`
@@ -39,7 +39,7 @@ The SARIF `ruleId` is the rule id as declared (`VNX-TF-002`, `FUGUE-ARM-AS-05`).
 
 ## What is uploaded
 
-Without credentials nothing is uploaded. When you are authenticated the CLI sends the findings to `POST /v2/cli.iac` and prints `Snapshot: <url>`. A clean run still submits, so the Resolve Platform records the repository as assessed. A failed upload is a warning and does not change the exit code.
+Without credentials nothing is uploaded. When you are authenticated the CLI sends the findings to `POST /v2/cli.iac` and prints a `snapshot` line with the link. A clean run still submits, so the Resolve Platform records the repository as assessed. A failed upload is a warning and does not change the exit code.
 
 Each finding carries the rule id, name, description, severity, file, line, CWE, CWSS vector, tags, fingerprint and a code snippet read from the file: the finding's lines plus 3 non-blank lines either side by default, set with `--snippet-context` (`0` sends the rule's own one-line snippet instead).
 

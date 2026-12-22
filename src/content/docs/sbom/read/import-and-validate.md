@@ -4,8 +4,8 @@ nav: Import and validate
 description: Read CycloneDX, SPDX and in-toto wrapped SBOMs with vulnesis bom import, convert them to CycloneDX, and score field completeness with vulnesis bom validate.
 order: 1
 sources: [cli/cmd/bom.go, cli/internal/bom/read.go, cli/internal/bom/spdx_read.go, cli/internal/bom/quality.go]
-checked: [cli@4c8c3b71c]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 `vulnesis bom` reads SBOM documents, including ones produced by Syft, Trivy, cdxgen or BuildKit. Every subcommand goes through the same loader, so a format accepted by `bom import` is accepted by `bom diff`, `bom merge`, `bom tree`, `bom enrich`, the corpus queries and `vex apply --bom`.
@@ -93,13 +93,14 @@ Validation checks two things: that the document parses at its declared spec vers
 | Supplier (`supplier`, or `publisher` or `group`; `supplier` counts from CLI v4.17.1) | component |
 
 ```text
-[OK]    Unique document identifier               1/1
-[OK]    Creation timestamp                       1/1
-[OK]    Dependency graph                         1/1
-[OK]    Component version                        3/3
-[WARN]  Cryptographic hash                       1/3  missing from 2 of 3
-[WARN]  Supplier                                 1/3  missing from 2 of 3
-Completeness score: 88/100
+            Field                               Coverage  Detail
+  ──────────────────────────────────────────────────────────────────────────────
+  ✔         Unique document identifier               1/1
+  ✔         Creation timestamp                       1/1
+  ✔         Dependency graph                         1/1
+  !         Cryptographic hash                       1/3  missing from 2 of 3
+  !         Supplier                                 2/3  missing from 1 of 3
+Completeness score: 79/100
 ```
 
 The score is the mean of each field's present ratio, as a percentage. Use it to compare documents. Use the breakdown to see which field to fix. There is no NTIA or CISA branded score.

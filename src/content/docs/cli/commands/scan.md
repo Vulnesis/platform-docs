@@ -3,8 +3,8 @@ title: scan
 description: vulnesis scan runs every scanner in one pass over a directory, prints one verdict, writes one SBOM and applies one set of gates, with every flag and output.
 order: 1
 sources: [cli/cmd/scan.go, cli/cmd/scan_report.go, cli/cmd/scan_help.go, cli/internal/scanopts/surface.go, cli/internal/scanopts/failon.go, cli/internal/scanopts/deployment.go, cli/internal/scanopts/authorship.go, cli/internal/report/options.go, cli/cmd/quality_gate_enforce.go, cli/cmd/scan_jail.go]
-checked: [cli@v4.4.0, vdb-api@6df53b3]
-updated: 03 Nov 2026
+checked: [cli@c77a7656d, vdb-api@6df53b3]
+updated: 23 Dec 2026
 ---
 
 ```sh
@@ -40,20 +40,43 @@ vulnesis scan [flags]
 
 ## Reading the output
 
-The first line is the verdict, the groups say what to do, and the tail lists the files written:
+Each pass prints a headline with its verdict, groups that say what to do, and a NEXT block of commands for this result. The `wrote` lines at the end list the files written:
 
 ```text
-vulnesis scan: FINDINGS  5 advisories, 1 package, 1 need action
+ ✖ 5 advisories in 1 package          1 need action
+   1 package · 2 manifests · sca sast secrets licenses containers iac · 1.9s
 
-NEEDS ACTION
-  CRITICAL  lodash 4.17.20 -> 4.18.0   CVE-2021-23337 +4   KEV weaponized SSVC-act   ./package-lock.json
+ NEEDS ACTION · 1 package ─────────────────────────────────────────────────────
 
-vulnesis scan: CLEAN  no sast findings
-  [OK] BOM:      .vulnetix/sbom.cdx.json
-  [OK] Memory:   .vulnetix/memory.yaml
+ ◆ CRITICAL  lodash 4.17.20  → 4.18.0                                       npm
+             CVE-2021-23337 · KEV · weaponized · SSVC act
+             package-lock.json +11 · one upgrade clears 5 advisories
+
+ NEXT ─────────────────────────────────────────────────────────────────────────
+
+   vulnesis fix                    apply 1 upgrade
+   vulnesis sca --explain lodash   why each advisory applies, with the evidence
+   vulnesis scan -v                scores, version checks and match evidence
+
+
+ ✖ SAST 2 findings in 2 files          2 can wait
+   1386 of 1902 rules ran
+
+ CAN WAIT · 1 rule · 2 places · medium and low ────────────────────────────────
+
+ ○ LOW       VNX-1395        Dependency on a third-party compone…  2 in 2 files
+
+ NEXT ─────────────────────────────────────────────────────────────────────────
+
+   vulnesis sast --explain VNX-1395
+   vulnesis scan -v
+
+  ✔ wrote     .vulnesis/sbom.cdx.json  SBOM
+  ✔ wrote     .vulnesis/memory.yaml  memory
+  ✔ wrote     .vulnesis/sast.sarif  SARIF
 ```
 
-The unit is the package: the arrow is the version that clears its advisories, taken from the advisories' own ranges. When one upgrade does not clear all of them it says how many it does, for example `-> 2.31.0 (12 of 14)`.
+The unit is the package: the arrow is the version that clears its advisories, taken from the advisories' own ranges. When one upgrade does not clear all of them it says how many it does, for example `the upgrade clears 16 of 17 advisories`.
 
 | Group | Means |
 |---|---|
@@ -188,7 +211,7 @@ vulnesis scan -o dist/sbom.cdx.json -o dist/results.sarif
 vulnesis scan -o json-cyclonedx > sbom.cdx.json
 ```
 
-Whatever `-o` says, `scan` writes under `<path>/.vulnetix/`:
+Whatever `-o` says, `scan` writes under `<path>/.vulnesis/`:
 
 | File | When |
 |---|---|

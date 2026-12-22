@@ -4,8 +4,8 @@ nav: Quickstart
 description: Generate a CycloneDX SBOM with vulnesis cdx, name your organisation and supplier in it, check its completeness, and sign it in CI.
 order: 1.5
 sources: [cli/cmd/cdx.go, cli/cmd/bom.go, cli/internal/bom/quality.go, cli/internal/scanopts/authorship.go, cli/internal/cdx/authorship.go, cli/sbom/action.yml]
-checked: [cli@v4.17.1]
-updated: 04 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 This page takes a repository from no SBOM to a signed CycloneDX document that says who made it. Every step but the last runs locally with no network calls.
@@ -24,18 +24,18 @@ From the repository root:
 vulnesis cdx
 ```
 
-The document is written to `.vulnetix/sbom.cdx.json`, and the terminal summarises what went into it:
+The document is written to `.vulnesis/sbom.cdx.json`, and the terminal summarises what went into it:
 
 ```text
-CYCLONEDX INVENTORY
+  CYCLONEDX INVENTORY ────────────────────────────────────────────────────────
 
-  Wrote /home/dev/acme/.vulnetix/sbom.cdx.json
+  Wrote /home/dev/acme/.vulnesis/sbom.cdx.json
   Packages: 1  manifest=1
   Files: 2 manifest/CI/shell input(s), 0 ELF binary component(s)
   Binaries: 0 artefact(s) examined, 0 package(s) recovered from embedded metadata
   Graph: 1 dependency edge set(s); Licenses: 1 component(s)
-  AIBOM: 17 tool(s), 0 SDK(s), 0 model(s)
-  CBOM: 1 crypto asset(s), 0 library component(s), 0 certificate(s)
+  AIBOM: 2 tool(s), 0 SDK(s), 0 model(s)
+  CBOM: 0 crypto asset(s), 0 library component(s), 0 certificate(s)
 ```
 
 Add `--no-aibom --no-cbom` to keep packages only.
@@ -53,18 +53,22 @@ The document is validated against the CycloneDX schema before it is written. A b
 ## 3. Check its completeness
 
 ```bash
-vulnesis bom validate .vulnetix/sbom.cdx.json
+vulnesis bom validate .vulnesis/sbom.cdx.json
 ```
 
 Each field shows how many components carry it. An abridged report:
 
 ```text
-[OK] sbom.cdx.json parsed as cyclonedx 1.7 (19 components)
+  SBOM VALIDATION ────────────────────────────────────────────────────────────
 
-[OK]      Unique document identifier               1/1
-[OK]      Dependency graph                         1/1
-[WARN]    Cryptographic hash                      1/19  missing from 18 of 19
-Completeness score: 73/100
+✔ sbom.cdx.json parsed as cyclonedx 1.7 (3 components)
+
+            Field                               Coverage  Detail
+  ──────────────────────────────────────────────────────────────────────────────
+  ✔         Unique document identifier               1/1
+  ✔         Dependency graph                         1/1
+  !         Cryptographic hash                       1/3  missing from 2 of 3
+Completeness score: 79/100
 ```
 
 Add `--min-score 70` to exit `1` below a score.

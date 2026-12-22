@@ -3,37 +3,38 @@ title: Reading the results
 description: How the SAST terminal report groups findings by rule, how --explain shows the evidence for a rule or file, and how test and vendored code are recognised.
 order: 1
 sources: [cli/internal/report/code.go, cli/internal/report/testdata/code_rules_110.golden, cli/cmd/scan_explain.go, cli/internal/testsuite/attribute.go, cli/internal/testsuite/detect.go, cli/internal/scanopts/surface.go]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
-In a terminal, `vulnesis sast` groups findings by rule, the way the dependency report groups by package. Each rule appears once, with how many places it fired, then its top files and line numbers:
+In a terminal, `vulnesis sast` groups findings by rule, the way the dependency report groups by package. Each rule appears once, with how many places it fired, then its top files and line numbers. The mark before the severity is `◆` for critical, `▲` for high, `●` for medium and `○` for low:
 
 ```text
  ✖ SAST 19 findings in 8 files          15 need action · 1 can wait · 2 in tests · 1 vendored
    1 rule needs action · 774 of 2865 rules ran
 
- NEEDS ACTION · 1 rule · 15 places · production code
- ────────────────────────────────────────────────────────────────────────────────────────────────
- ● HIGH      VNX-GO-014    Lock() without a deferred Unlock()                       15 in 4 files
+ NEEDS ACTION · 1 rule · 15 places · production code ───────────────────────────────────────────
+
+ ▲ HIGH      VNX-GO-014      Lock() without a deferred Unlock()                     15 in 4 files
              internal/lsp/server.go   10   172 184 251 268 287 322 351 378 518 601
              internal/lsp/sca.go       3   231 247 252
              cmd/root.go               1   66
              + 1 more file
 
- CAN WAIT · 1 rule · 1 place · medium and low
- ────────────────────────────────────────────────────────────────────────────────────────────────
- ● MEDIUM    VNX-1325      make() sized from len()                                cmd/scan.go:103
+ CAN WAIT · 1 rule · 1 place · medium and low ──────────────────────────────────────────────────
 
- IN TESTS · 2 high-severity places · listed, not ranked
- ────────────────────────────────────────────────────────────────────────────────────────────────
+ ● MEDIUM    VNX-1325        make() sized from len()                              cmd/scan.go:103
+
+ IN TESTS · 2 high-severity places · listed, not ranked ────────────────────────────────────────
+
              VNX-GO-014 2
 
- VENDORED · 1 place · third-party files in the tree
- ────────────────────────────────────────────────────────────────────────────────────────────────
+ VENDORED · 1 place · third-party files in the tree ────────────────────────────────────────────
+
              schemas/third_party/    1   VNX-CRYPTO-004 ×1
 
- NEXT
+ NEXT ──────────────────────────────────────────────────────────────────────────────────────────
+
    vulnesis sast --explain VNX-GO-014            the rule, and all 15 places with the matched code
    vulnesis sast -v                              one snippet per rule, and every file it fired in
    vulnesis sast --show tests                    rank test code with the rest

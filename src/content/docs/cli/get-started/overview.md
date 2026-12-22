@@ -3,9 +3,9 @@ title: Vulnesis CLI
 nav: Overview
 description: The vulnesis binary runs every Vulnesis scanner, signs in to your organisation, publishes results from CI, and is the entry point for most Vulnesis products.
 order: 1
-sources: [cli/cmd/root.go, cli/cmd/exit_codes.go, cli/pkg/auth/credentials.go, cli/cmd/config_documents.go]
-checked: [cli@24498404a]
-updated: 04 Nov 2026
+sources: [cli/cmd/root.go, cli/cmd/exit_codes.go, cli/pkg/auth/credentials.go, cli/cmd/config_documents.go, cli/cmd/help.go]
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 The Vulnesis CLI is for developers and CI pipelines that need to scan code, dependencies and infrastructure where the code lives, and gate a build on the result. It is the way in to most Vulnesis products: the scanners, SBOMs, VEX, signing and the firewalls all start from a `vulnesis` command. Read this segment for what every command shares, and the product's own segment for one scanner's behaviour.
@@ -24,7 +24,7 @@ Without signing in, VDB lookups use the shared community credential at community
 
 ## Product map
 
-Every top-level command in `vulnesis --help`, and the docs segment that owns it.
+Every top-level command in `vulnesis help --all`, and the docs segment that owns it.
 
 | Command | What it does | Documented in |
 |---|---|---|

@@ -3,9 +3,9 @@ title: Credential precedence
 nav: Precedence
 description: The order in which the CLI reads credential sources, what makes a source complete or unusable, and how to see which one is in use.
 order: 3
-sources: [cli/pkg/auth/credentials.go, cli/pkg/auth/netrc.go, cli/cmd/auth.go, cli/cmd/status_summary.go, cli/cmd/vdb.go]
-checked: [cli@24498404a]
-updated: 02 Nov 2026
+sources: [cli/pkg/auth/credentials.go, cli/pkg/auth/netrc.go, cli/cmd/auth.go, cli/cmd/status_summary.go, cli/cmd/vdb.go, cli/cmd/auth_status_render.go]
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 The CLI reads these sources in order and uses the first complete one. Sources are never merged.
@@ -51,29 +51,40 @@ vulnesis auth status
 ```
 
 ```text
-AUTH STATE
+  ✔ Signed in                                                     Unknown plan
+    Organization  00000000-0000-0000-0000-000000000000
+    Method        apikey
+    Source        Environment
+    ApiKey        docs...-key
+    API           https://api-vdb.vulnes.is (default)
 
-[OK] Authenticated
-  Organization: 8ff8f1e4-0000-4000-8000-000000000000
-  Method:       apikey
-  Source:       Environment
-  Plan:         [PRO]
-  ApiKey:       ****
+  CREDENTIAL SOURCES  1 of 7 set ─────────────────────────────────────────────
 
-CREDENTIAL SOURCES
+    · env      VULNESIS_API_TOKEN                                      not set
+    ✔ env      VULNESIS_API_KEY + VULNESIS_ORG_ID                       active
+    · env      VVD_ORG + VVD_SECRET                                    not set
+    · project  .vulnesis/credentials.json                              not set
+    · home     ~/.vulnesis/credentials.json                            not set
+    · keyring                                                          not set
+    · netrc    ~/.netrc machine packages.vulnes.is                     not set
 
-  [FAIL] env VULNESIS_API_TOKEN not set
-  [OK] env VULNESIS_API_KEY + VULNESIS_ORG_ID active
-  [FAIL] env VVD_ORG + VVD_SECRET not set
-  [FAIL] project .vulnetix/credentials.json not set
-  [FAIL] home /home/you/.vulnetix/credentials.json not set
-  [FAIL] keyring not set
-  [FAIL] netrc /home/you/.netrc machine packages.vulnes.is not set
+  PACKAGE FIREWALL  0 of 23 ecosystems configured ────────────────────────────
+
+    Free      Arch Linux
+    Add-on    Go · npm · PyPI · Cargo · RubyGems · Hex · pub.dev · Maven
+              NuGet · Composer · Conan · Conda · CRAN · Julia · Docker / OCI
+              Debian / Ubuntu · RPM · Alpine · Helm · Chef · Terraform
+              Homebrew
+
+  NEXT ───────────────────────────────────────────────────────────────────────
+
+    vulnesis auth verify        check the credential with the server
+    vulnesis package-firewall   configure an ecosystem
 ```
 
-`Source` is one of `Environment`, `Project file`, `Home file`, `Keyring`, `netrc` or `Community`. Each source row is `set`, `not set`, `unusable` (with the reason) or `active`. A third section lists the package managers configured against the Package Firewall.
+`Source` is one of `Environment`, `Project file`, `Home file`, `Keyring`, `netrc` or `Community`. Each CREDENTIAL SOURCES row is `set`, `not set`, `unusable` (with the reason) or `active`. PACKAGE FIREWALL lists the ecosystems configured on this machine, then the rest in `Free` and `Add-on` groups. With no credential found, the headline is `Community, not signed in`.
 
-`auth status` reports what was found, not whether it works. An invalid key still shows `Authenticated`, with `Plan: [UNKNOWN]` because the plan lookup failed. To prove the credential, run `auth verify`:
+`auth status` reports what was found, not whether it works. An invalid key still shows `Signed in`, with `Unknown plan` because the plan lookup failed. To prove the credential, run `auth verify`:
 
 ```sh
 vulnesis auth verify     # exit 0: the API accepted it; exit 1: it did not, or nothing was found
@@ -84,7 +95,7 @@ vulnesis auth verify     # exit 0: the API accepted it; exit 1: it did not, or n
 Where a pipeline must not quietly drop to community access, check the source before scanning:
 
 ```sh
-vulnesis auth status | grep -Eq '^ +Source: +Environment$' \
+vulnesis auth status | grep -Eq '^ +Source +Environment$' \
   || { echo "expected an environment credential"; exit 1; }
 vulnesis auth verify
 ```

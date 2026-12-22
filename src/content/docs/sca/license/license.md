@@ -3,9 +3,9 @@ title: vulnesis license
 nav: vulnesis license
 description: How package licences are resolved, the rules and conflict matrix they are evaluated against, the output formats, and how licence checks run inside a scan.
 order: 1
-sources: [cli/cmd/license.go, cli/cmd/license_policy.go, cli/cmd/stored_licenses.go, cli/cmd/scan.go, cli/internal/license/detect.go, cli/internal/license/evaluate.go, cli/internal/license/category.go, cli/internal/license/policy.go, cli/internal/license/registries.go, cli/internal/license/types.go]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+sources: [cli/cmd/license.go, cli/cmd/license_policy.go, cli/cmd/stored_licenses.go, cli/cmd/scan.go, cli/internal/license/detect.go, cli/internal/license/evaluate.go, cli/internal/license/category.go, cli/internal/license/policy.go, cli/internal/license/registries.go, cli/internal/license/types.go, cli/cmd/license_render.go]
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 ```bash
@@ -94,7 +94,7 @@ Dependencies in a scope the policy ignores (for example `dev`, `test`) produce n
 
 | `-o` | Output |
 |---|---|
-| (none) | Package count, licence and category breakdown, OSI, FSF and deprecated badges, the package table by manifest, conflicts, findings by severity |
+| (none) | A headline with the finding, package, conflict and distinct-licence counts; CATEGORIES, packages per category; CHECKS, one column of counts for OSI approved, FSF libre, deprecated and no licence found; FINDINGS, one row per rule; NEXT. `-v` adds PACKAGES, a table of every package with its file, licence, category and source. |
 | `json` | The full CycloneDX BOM after the merge. Each finding is a `vulnerabilities` entry with source `vulnetix-license-analyzer` and properties `vulnetix:license-category` (the rule), `vulnetix:license-spdx-id`, `vulnetix:license-severity`, `vulnetix:source-file`, `vulnetix:evidence-N:rule`, `vulnetix:evidence-N:result`. |
 | `json-spdx` | A standalone SPDX 2.3 document: `packages[]` with `licenseConcluded` and `licenseDeclared`, `relationships[]`, `extractedLicensingInfos[]`, purls as external references |
 

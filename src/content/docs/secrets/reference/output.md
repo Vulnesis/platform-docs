@@ -4,8 +4,8 @@ nav: Output
 description: The --output targets, the files vulnesis secrets writes, what each upload carries, and the exit codes.
 order: 3
 sources: [cli/cmd/scan.go, cli/cmd/sarif_persist.go, cli/internal/sast/sarif.go, cli/internal/sast/rules/lib_secrets.rego, cli/cmd/exit_codes.go, cli/pkg/vdb/api_cli.go]
-checked: [cli@2449840]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 ## `--output`
@@ -52,7 +52,7 @@ The `ruleId` is the Vulnesis rule id (`VNX-SEC-001`). Findings from history, bin
 
 ## What is uploaded
 
-Without credentials nothing is uploaded. When you are authenticated, the CLI sends one submission to `POST /v2/cli.secrets` after the scan, then prints `Snapshot: <url>`. A clean run still submits, so the Resolve Platform shows the repository as assessed with zero findings. A failed upload prints a warning and does not change the exit code.
+Without credentials nothing is uploaded. When you are authenticated, the CLI sends one submission to `POST /v2/cli.secrets` after the scan, then prints a `snapshot` line with the link. A clean run still submits, so the Resolve Platform shows the repository as assessed with zero findings. A failed upload prints a warning and does not change the exit code.
 
 Each finding carries the rule id, name and description, severity, file and line, CWE, CWSS vector, tags, fingerprint, test-suite attribution and a code snippet. The snippet comes from one of two places:
 

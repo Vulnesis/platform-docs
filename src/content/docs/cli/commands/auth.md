@@ -2,9 +2,9 @@
 title: auth
 description: Every flag of vulnesis auth, auth login, auth status, auth verify and auth logout.
 order: 8
-sources: [cli/cmd/auth.go, cli/internal/upload/client.go]
-checked: [cli@8a43d5fd2]
-updated: 22 Dec 2026
+sources: [cli/cmd/auth.go, cli/internal/upload/client.go, cli/cmd/auth_status_render.go]
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 How the methods and stores behave is on [Authentication](/cli/authentication/overview/). This page is the flag reference.
@@ -35,7 +35,7 @@ vulnesis auth [flags]          # the same
 vulnesis auth status [--base-url <url>]
 ```
 
-Prints the credential in use (organisation, method, source, plan, masked secret), every source's state, and the Package Firewall ecosystems. `--base-url` (default `https://api-vdb.vulnes.is/v1`) is where the plan is looked up, with a 3-second limit. Always exits `0`; it does not prove the credential works.
+Prints the credential in use (organisation, method, source, plan, masked secret) under a `Signed in` headline, or `Community, not signed in` when there is none, then every source's state, and the Package Firewall ecosystems: the configured ones, then the rest in `Free` and `Add-on` groups. `--base-url` (default `https://api-vdb.vulnes.is/v1`) is where the plan is looked up, with a 3-second limit. Always exits `0`; it does not prove the credential works.
 
 ## auth verify
 

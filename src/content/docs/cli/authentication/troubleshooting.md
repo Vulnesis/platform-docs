@@ -3,12 +3,12 @@ title: Troubleshooting authentication
 nav: Troubleshooting
 description: Every authentication error the CLI prints, what causes it and the fix, plus the failures that print no error at all.
 order: 9
-sources: [cli/cmd/auth.go, cli/pkg/auth/credentials.go, cli/pkg/auth/keyring.go, cli/pkg/auth/netrc.go, cli/cmd/upload.go, cli/cmd/gha.go]
-checked: [cli@24498404a]
-updated: 02 Nov 2026
+sources: [cli/cmd/auth.go, cli/pkg/auth/credentials.go, cli/pkg/auth/keyring.go, cli/pkg/auth/netrc.go, cli/cmd/upload.go, cli/cmd/gha.go, cli/internal/notice/notice.go]
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
-Errors print as `Error: <message>` on stderr, and the command exits `1`.
+Errors go to stderr: `✖ error` and the message on a terminal, `Error: <message>` in a pipe or CI log. The command exits `1`.
 
 ## Error messages
 
@@ -47,7 +47,7 @@ These do not stop resolution; the source is skipped and the next one is tried.
 
 **Logged in, but the CLI acts as someone else or as community.** An environment variable outranks the login: `VULNESIS_API_TOKEN` beats everything, and `VULNESIS_API_KEY` with `VULNESIS_ORG_ID` beats both files. `env | grep -E 'VULNESIS_|VVD_'`.
 
-**Logged out, still signed in.** `auth logout` clears the files and keychain entries only. Check the `Source:` line: an environment variable, or netrc (`vulnesis package-firewall uninstall --all --remove-credentials`).
+**Logged out, still signed in.** `auth logout` clears the files and keychain entries only. Check the `Source` line: an environment variable, or netrc (`vulnesis package-firewall uninstall --all --remove-credentials`).
 
 **Works locally, community in CI.** The secret name is misspelt, or the platform did not export it. Azure Pipelines does not pass secret variables to a step unless mapped in `env:`. Assert the source: [Precedence](/cli/authentication/precedence/#asserting-the-source-in-a-pipeline).
 
@@ -55,7 +55,7 @@ These do not stop resolution; the source is skipped and the next one is tried.
 
 **Uploads stopped after restoring a backup.** The restore widened `~/.netrc`, so it is refused. `chmod 600 ~/.netrc; chmod 700 ~/.vulnetix; chmod 600 ~/.vulnetix/credentials.json`.
 
-**`auth status` says Authenticated, `auth verify` fails.** `status` does not test the credential (a failed plan lookup shows `Plan: [UNKNOWN]`). The key was revoked or rotated: log in again.
+**`auth status` says Signed in, `auth verify` fails.** `status` does not test the credential (a failed plan lookup shows `Unknown plan`). The key was revoked or rotated: log in again.
 
 **`--store-dir` login is not found later.** Nothing reads `--store-dir`. Set `VULNESIS_CREDENTIALS_DIR` to the same directory.
 

@@ -3,8 +3,8 @@ title: Quickstart
 description: Scan a repository for hard-coded credentials, read the result, and fail a CI job when one is found.
 order: 2
 sources: [cli/cmd/specialized_scans.go, cli/cmd/scan.go, cli/internal/scanopts/surface.go, cli/internal/scanopts/failon.go, cli/cmd/exit_codes.go]
-checked: [cli@2449840]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 You need the Vulnesis CLI on your `PATH` ([installing the CLI](/cli/get-started/install/)). No sign-in is needed: without credentials the scan runs and reports locally.
@@ -28,19 +28,22 @@ vulnesis secrets --depth 10
 The terminal report groups findings by credential: one row per distinct value, however many files hold it.
 
 ```text
- ✖ SECRETS 2 credentials in 3 places          1 to rotate · 1 not committed
-   1092 rules ran · one value in several files counts once · values are never printed
+ ✖ SECRETS 7 credentials in 7 places          7 to rotate
+   1090 of 1902 rules ran · one value in several files counts once
+   values are never printed
 
- ROTATE NOW · 1 credential · committed to production code
- ──────────────────────────────────────────────────────────────────────────────
- ● CRITICAL  AWS access key ID       VNX-SEC-001  deploy/prod.tfvars:14
-             committed in a1b2c3d, 41 days ago   also in .env.example:3
+ ROTATE NOW · 7 credentials · committed to production code ────────────────────
+
+ ◆ CRITICAL  Database connection string …  VNX-SEC-008     src/secrets.env:16
+             committed in 45177c3, 4 months ago
+ ◆ CRITICAL  PostgreSQL connection strin…  VNX-SEC-061     src/secrets.env:16
+             committed in 45177c3, 4 months ago
 ```
 
 Ask for the rotation steps and every place the credential appears:
 
 ```bash
-vulnesis secrets --explain VNX-SEC-001
+vulnesis secrets --explain VNX-SEC-008
 ```
 
 [Reading the report](/secrets/guides/reading-the-report/) explains each group.

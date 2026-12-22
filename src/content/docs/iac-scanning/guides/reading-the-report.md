@@ -3,8 +3,8 @@ title: Reading the report
 description: How the terminal report groups IaC findings by resource, folds duplicate findings from several rule packs, and what --explain prints.
 order: 2
 sources: [cli/internal/report/code_resources.go, cli/internal/report/code.go, cli/cmd/code_enrich.go]
-checked: [cli@2449840]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 The report is organised by **resource**, the thing you change in the file: `aws_s3_bucket.logs`, `Deployment/api`, `module.net`. The resource is read from the file after the scan:
@@ -20,11 +20,17 @@ The report is organised by **resource**, the thing you change in the file: `aws_
  ✖ IAC 7 problems on 3 resources in 4 files          4 need action · 3 can wait · 1 in tests
    9 findings · 2 folded as the same problem · 774 of 2865 rules ran
 
- NEEDS ACTION · 4 problems on 3 resources
- ────────────────────────────────────────────────────────────────────────────────────────────────
+ NEEDS ACTION · 4 problems on 3 resources ──────────────────────────────────────────────────────
+
+ Deployment/api  k8s/api.yaml:1                                                         1 problem
+  ◆ CRITICAL  Container runs privileged        :24    VNX-DOCKER-005
+
  aws_s3_bucket.logs  infra/storage.tf:12                                               2 problems
-  ● HIGH      No server-side encryption        :12    TRIVY-S3-ENC
-  ● HIGH      Bucket is publicly readable      :15    VNX-TF-001 · KICS-S3-ACL · REGULA-S3-1
+  ▲ HIGH      No server-side encryption        :12    TRIVY-S3-ENC
+  ▲ HIGH      Bucket is publicly readable      :15    VNX-TF-001 · KICS-S3-ACL · REGULA-S3-1
+
+ aws_db_instance.main  infra/db.tf:3                                                    1 problem
+  ▲ HIGH      Database is publicly accessible  :9     VNX-TF-003
 ```
 
 ## Folding

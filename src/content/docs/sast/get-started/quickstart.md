@@ -4,8 +4,8 @@ nav: Quickstart
 description: Run vulnesis sast on a project, read one finding, fail a build on high severity, and upload SARIF to GitHub code scanning.
 order: 2
 sources: [cli/cmd/specialized_scans.go, cli/cmd/scan.go, cli/internal/scanopts/surface.go, cli/cmd/exit_codes.go, cli/internal/sast/input.go]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 You need the Vulnesis CLI on your `PATH` (see [/cli/](/cli/) for install). No account is needed: without credentials the scan runs fully and uploads nothing of yours.
@@ -22,13 +22,12 @@ vulnesis sast --depth 10
 A run on a small Flask app prints, in a pipe or CI:
 
 ```text
-vulnesis sast: FINDINGS  3 sast findings in 1 file, 2 need action, 1 can wait
+vulnesis sast: FINDINGS  2 sast findings in 1 file, 2 need action, 0 can wait
 
   HIGH      app/main.py:5  VNX-PY-003  pickle.loads() unpickles data, which can execute arbitrary code; use json or another data-only format for anything that crosses a trust boundary
   HIGH      app/main.py:8  VNX-PY-007  call() runs a command line built from non-constant text through the shell; pass an argument list with shell=False, or shlex.quote() every interpolated value
-  LOW       app/main.py:8  VNX-1100  Process launched through a hard-coded OS-specific shell with no platform check in this file; isolate the call behind a platform check or adapter, or run the program directly without a shell
-  [OK] Memory:   ./.vulnetix/memory.yaml
-  [OK] SARIF:    ./.vulnetix/sast.sarif
+  [OK] wrote     .vulnesis/memory.yaml  memory
+  [OK] wrote     .vulnesis/sast.sarif  SARIF
 ```
 
 In a terminal the same findings are grouped by rule (see [Reading the results](/sast/guides/reading-results/)).
@@ -93,7 +92,7 @@ jobs:
           sarif_file: vulnetix-sast.sarif
 ```
 
-Write SARIF with `-o <file>.sarif` in CI rather than relying on `.vulnetix/sast.sarif`, which is deleted on a clean run. `-o` writes the file on every run, so the upload step always has something to send.
+Write SARIF with `-o <file>.sarif` in CI rather than relying on `.vulnesis/sast.sarif`, which is deleted on a clean run. `-o` writes the file on every run, so the upload step always has something to send.
 
 ## Next
 

@@ -4,8 +4,8 @@ nav: Flags, output and cache
 description: The flags every vulnesis vdb command takes, the order credentials are looked up in, output formats and JSON formatting, the local response cache, and retries.
 order: 2
 sources: [cli/cmd/vdb.go, cli/cmd/root.go, cli/pkg/auth/credentials.go, cli/pkg/auth/auth.go, cli/pkg/vdb/client.go, cli/pkg/vdb/api.go, cli/pkg/vdb/api_v2.go, cli/pkg/cache/cache.go]
-checked: [cli@4c8c3b71c]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 ## Global flags
@@ -85,7 +85,7 @@ vulnesis vdb vuln CVE-2021-44228 -o json --silent | jq '.[0].cveMetadata'
 
 | `-o` | Output |
 |---|---|
-| `pretty` | Human-readable summary (default) |
+| `pretty` | Human-readable summary (default). `vdb vuln` prints the id and severity, title and description, then SCORES (CVSS, EPSS, SSVC, an `Exploited` line, published date, vector), a CISA KEV section with the due date and required action when the CVE is listed, affected packages, attack paths and references |
 | `json` | The API's JSON, re-indented. Takes the indent and highlight flags |
 | `yaml` | The same data as YAML |
 | A path | On commands with `-o <file>` in [their flags](/vdb-api/cli/commands/), writes the response body to that file |

@@ -3,8 +3,8 @@ title: Quickstart
 description: Scan a Terraform repository for misconfigurations, add a rule pack, and fail a CI job on high findings.
 order: 2
 sources: [cli/cmd/specialized_scans.go, cli/cmd/scan.go, cli/internal/sast/rules/vnx-tf-001.rego, cli/internal/sast/rules/vnx-tf-002.rego, cli/internal/scanopts/failon.go]
-checked: [cli@2449840]
-updated: 02 Nov 2026
+checked: [cli@c77a7656d]
+updated: 23 Dec 2026
 ---
 
 You need the Vulnesis CLI on your `PATH` ([installing the CLI](/cli/get-started/install/)). No sign-in is needed.
@@ -40,13 +40,17 @@ the report has one row per resource:
 
 ```text
  ✖ IAC 2 problems on 2 resources in 1 file          2 need action
+   2 findings · 7 of 1902 rules ran
 
- NEEDS ACTION · 2 problems on 2 resources
- ────────────────────────────────────────────────────────────────────────────────
- aws_s3_bucket_acl.logs  infra/storage/main.tf:1                       1 problem
-  ● HIGH      Terraform S3 bucket or object with a public ACL   :3    VNX-TF-001
- aws_security_group.admin  infra/storage/main.tf:6                     1 problem
-  ● HIGH      Terraform AWS security group with unrestricted …  :11   VNX-TF-002
+ NEEDS ACTION · 2 problems on 2 resources ─────────────────────────────────────
+
+ aws_s3_bucket_acl.logs  infra/storage/main.tf:1                      1 problem
+  ▲ HIGH Terraform S3 bucket or object with a public ACL
+    :3 VNX-TF-001
+
+ aws_security_group.admin  infra/storage/main.tf:6                    1 problem
+  ▲ HIGH Terraform AWS security group with unrestricted ingress (0.0.0.0/0)
+    :11 VNX-TF-002
 ```
 
 Show every problem in one file with its lines:
