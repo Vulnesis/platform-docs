@@ -32,7 +32,7 @@ A family (tools, MCP servers, skills or clients) that has any `*_allow` rule is 
 
 | Where | What |
 |---|---|
-| AI Firewall app | [Approvals](https://ai-firewall.vulnes.is/approvals?tab=waiting) page, **Held now** list. Each entry shows the identity, its kind, the client it came from, the time left before the timeout, and a **Review** link. |
+| AI Firewall app | [Approvals](https://ai-firewall.vulnes.is/approvals?tab=waiting) page, **Waiting** tab. Each entry shows the identity, its kind, the client it came from, the time left before the timeout, and a **Review** link. |
 | Software Factory | Each new hold publishes a `capability.held` source event; a workflow can turn it into a review card. The Resolve Platform links to workflow templates matching "ai capability" and to [Checkpoints](/software-factory/decisions/checkpoints/). |
 | Guardian | Each hold is forwarded to the SIEM as a product event |
 | API | `GET /ai-firewall/holds?state=held` |
