@@ -5,10 +5,12 @@ description: How factory settings are stored as one revisioned document per tena
 order: 7
 sources: [vdb-site/docs/factory.md, vdb-site/api/internal/handler/factory_settings_store.go, website/src/shared/factory-settings.ts]
 checked: [vdb-site@597344c, website@58b9ffa, belai@8aa7760]
-updated: 28 Oct 2026
+updated: 23 Dec 2026
 ---
 
 All factory settings live in one document per tenant. The Settings page (`/resolve/factory-settings`) edits it. You can change many keys and save them together: the page counts your unsaved changes and offers **Save** and **Discard**. Only owners and admins can save.
+
+![The Settings page: the numbered list of sections on the left, the factory kill switch and A2A blackout at the top, then the Scope and orgs section with its keys](/img/sf-settings-v2-dark.webp)
 
 Every key, with its type, allowed values and default, is in the [settings reference](/software-factory/reference/settings/). This page explains how the document behaves.
 

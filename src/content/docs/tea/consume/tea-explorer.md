@@ -9,6 +9,8 @@ updated: 23 Dec 2026
 
 The TEA Explorer is the Resolve Platform's client for the Transparency Exchange API, at [www.vulnes.is/resolve/tea](https://www.vulnes.is/resolve/tea). It browses Vulnesis's own TEA server and any third-party TEA server you register, so you can read a supplier's products, releases and artefacts next to your own. It also runs Insights queries: a CEL expression over a provider's inventory that answers with the components it selects.
 
+![The TEA Explorer home for the Vulnesis provider: 31,498 components in the transparency log, 382 carrying advisories, the Explore, Capabilities and Query views, and four Where to go cards for Open source, First party, Components and Publish](/img/tea-spot-v3-dark.webp)
+
 ## Plans
 
 | What | Plan |
@@ -64,6 +66,8 @@ Removing a provider deletes its stored credential with it. Removing is allowed o
 ## Insights queries
 
 Insights is a separate OWASP specification from the TEA object API, and a provider may leave it out. When it does, the Query view says **This provider has no Insights API**. Vulnesis serves it at `POST https://www.vulnes.is/insights/static`, with the same credentials as its TEA API.
+
+![Five Insights tiles, each with the CEL query behind its count: components, direct dependencies, carrying advisories, scored by OSSF and with SLSA provenance. Below them, components by ecosystem and the direct and transitive split](/img/tea-insights-spot-v3-dark.webp)
 
 An expression is a boolean predicate over one product and one of its components. The server evaluates it across the inventory and returns the components it selected as a CycloneDX document (CycloneDX 1.6 by default; ask for another with `Accept: application/vnd.cyclonedx+json; version=1.7`).
 
