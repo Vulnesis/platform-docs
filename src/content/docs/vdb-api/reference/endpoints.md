@@ -173,7 +173,7 @@ The CLI's own routes (`/v2/cli.*`) and `POST /v2/cloud.inventory` are described 
 | GET | `/sources` | Vulnerability data sources |
 | GET | `/metric-types` | Scoring metric types with record counts |
 | GET | `/exploit-sources` | Exploit reference sources with counts |
-| GET | `/exploit-types` | Exploit-DB exploit types with counts |
+| GET | `/exploit-types` | Exploit-DB exploit types with counts. An Exploit-DB record takes its type, platform, author, date, title and verified flag from Exploit-DB's published catalogue when it is processed. |
 | GET | `/fix-distributions` | Linux distributions with fix advisories |
 
 ## Statistics and trends
