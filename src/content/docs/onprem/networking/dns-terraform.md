@@ -4,8 +4,8 @@ nav: "DNS with Terraform"
 description: "A sample Terraform configuration that creates an install's DNS records on Cloudflare, including what Let's Encrypt validates through."
 order: 3
 sources: ["onprem-k3s/examples/dns-cloudflare/README.md", "onprem-k3s/examples/dns-cloudflare/main.tf", "onprem-k3s/examples/dns-cloudflare/variables.tf", "onprem-k3s/scripts/dns"]
-checked: ["onprem-k3s@bda4b32"]
-updated: "17 Dec 2026"
+checked: ["onprem-k3s@a11704a"]
+updated: "22 Dec 2026"
 ---
 The repository carries a sample Terraform configuration, `examples/dns-cloudflare`, that creates the records from [DNS](/onprem/networking/dns/#the-records) in a Cloudflare zone you own. It runs on your workstation with Terraform 1.6 or later, or OpenTofu. Creating the same records by hand gives the same result, and nothing else in the install uses Terraform or Cloudflare.
 
@@ -38,13 +38,17 @@ With `onprem.api.tls = "acme"` / `TLS=acme`, cert-manager answers HTTP-01 on por
 |---|---|---|
 | `zone_id` | the zone's ID, from its Overview page in Cloudflare | `0123456789abcdef0123456789abcdef` |
 | `domain` | `onprem.domain` / `DOMAIN` | `example.com` |
-| `public_ipv4` | the A value `just dns` prints | `192.0.2.10` |
+| `public_ipv4` | the A value `just dns` prints; empty creates no A records | `192.0.2.10` |
 | `public_ipv6` | the AAAA value `just dns` prints; empty creates no AAAA records | `2001:db8::10` |
 | `api_hostname` | `onprem.api.hostname` / `API_HOSTNAME`, when not the default | `vdb.example.com` |
 | `db_hostname` | `onprem.db.hostname` / `DB_HOSTNAME`, when not the default | `pg.example.com` |
 | `db_ro_hostname` | `onprem.db.readHostname` / `DB_RO_HOSTNAME`, when not the default | `pg-ro.example.com` |
 | `ttl` | record TTL in seconds | `300` |
 | `caa` | `false` when the zone's CAA records are managed elsewhere | `true` |
+
+The plan stops when both `public_ipv4` and `public_ipv6` are empty.
+
+A host behind carrier-grade NAT has no inbound IPv4: leave `public_ipv4` empty and set `public_ipv6`. Let's Encrypt then validates over IPv6, so port 80 must be open to the host's IPv6 address, and clients reach the API over IPv6 only. `just dns` still prints A lines and `just dns --check` reports them `MISSING`; both are expected. For IPv4 clients, use the [Cloudflare Tunnel](/onprem/networking/cloudflare-tunnel/).
 
 Copy `terraform.tfvars.example` to `terraform.tfvars`, which Git ignores, and set the values there.
 
