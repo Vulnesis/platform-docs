@@ -4,7 +4,7 @@ description: The Resolve Platform page that lists the AI coding agents, SDKs and
 order: 2
 sources: [website/src/pages/resolve/ai-inventory.vue, website/src/pages/resolve/ai-inventory-detail.vue, website/src/components/ai/AiPostureHeader.vue, website/src/components/ai/ObservedCapabilities.vue, website/src/components/ai/ComplianceSnapshots.vue, website/src/shared/plan-features.ts, website/src/shared/console-nav.ts, vdb-site/api/main.go]
 checked: [website@7f3b734cd, vdb-site@d2ea72f23]
-updated: 05 Nov 2026
+updated: 23 Dec 2026
 ---
 
 **Resolve › Inventory › AI Inventory** (`/resolve/ai-inventory`) answers "what AI do we have?": the AI coding agents, AI SDKs and models declared across your repositories, and the tools and MCP servers your agents were seen carrying at runtime. Use it to find AI usage nobody declared, and as evidence for an AI framework.
@@ -47,6 +47,8 @@ Opening a snapshot (`/resolve/ai-inventory/<uuid>`) shows the repository, branch
 | **AI Infrastructure** | Serving runtimes, training frameworks, vector databases, accelerators and agent platforms declared in IaC |
 | **Data & Model Artifacts** | Datasets and model weights mounted or referenced by AI workloads |
 | **Conventions** | Shared instruction and ignore conventions in the repository |
+
+![An AI-BOM scan's detail with the snapshot strip, component totals, AI Firewall filters and an AI coding agent with its evidence](/img/ai-inventory-snapshot-spot-v2-dark.webp)
 
 Each component lists its provider, version, number of uses and the evidence behind it. A model not in the known-model catalogue is marked. Filter by AI Firewall governance: **All**, **Allowed**, **Denied** or **Ungoverned**. **Ignore this component** opens a [suppression](/vulnerability-management/findings/suppressions/) for it, and **Delete scan** removes the snapshot with its components and evidence.
 

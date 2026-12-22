@@ -4,7 +4,7 @@ description: The Resolve Platform page listing the algorithms, certificates and 
 order: 3
 sources: [website/src/pages/resolve/crypto-inventory.vue, website/src/pages/resolve/crypto-inventory-detail.vue, website/src/shared/crypto-standards.ts, website/src/shared/plan-features.ts, website/src/shared/plan-pages.ts, website/src/shared/console-nav.ts, vdb-site/api/main.go]
 checked: [website@7f3b734cd, vdb-site@d2ea72f23]
-updated: 05 Nov 2026
+updated: 23 Dec 2026
 ---
 
 **Resolve › Inventory › Crypto Inventory** (`/resolve/crypto-inventory`) lists the cryptographic algorithms, certificates and crypto libraries found across your repositories, each classified for post-quantum posture. Use it to see which repositories still depend on quantum-vulnerable or deprecated cryptography, and to plan the migration.
@@ -31,6 +31,8 @@ A snapshot row shows the date, branch, the scanning tool and version, the catalo
 ## Scan detail
 
 `/resolve/crypto-inventory/<uuid>` shows the repository, branch, commit, tool and serial number, then the totals: **Components**, **Algorithms**, **Certificates**, **Libraries** and **Evidence**. A **Post-quantum readiness** meter breaks the algorithms into **Quantum-safe**, **Hybrid**, **Quantum-vulnerable** and **Deprecated**.
+
+![A CBOM scan's detail with the snapshot strip, totals, the post-quantum readiness meter, the compliance lens and the first algorithms](/img/crypto-inventory-snapshot-spot-v2-dark.webp)
 
 ### Compliance lens
 

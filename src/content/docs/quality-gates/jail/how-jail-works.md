@@ -22,6 +22,8 @@ A repository is jailed when it breaches a rule in the organization's Jail policy
 
 Rules are authored in the Resolve Platform at [resolve.vulnes.is/settings/release-jails](https://resolve.vulnes.is/settings/release-jails). See [Rules](/quality-gates/jail/rules/). An organization with no policy reports `no policy` and exits `0`.
 
+![The Release Jails policy editor with status, enforcement, staleness settings and sample repositories graded against the rules](/img/jail-spot-v2-dark.webp)
+
 ## Latest state only
 
 Each rule is evaluated against the newest scan of each tool, within each category. A repository scanned nightly for a year contributes one result per tool, not 365; otherwise every accumulated threshold would breach for good.

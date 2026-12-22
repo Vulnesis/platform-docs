@@ -5,12 +5,14 @@ order: 1
 nav: Feeds
 sources: [vdb-site/docs/addons.md, saas/prisma/models/detection-rule-feeds.prisma, vdb-site/api/internal/handler/detection_rule_feeds.go, vdb-site/api/internal/handler/detection_rule_feeds_publish.go, vdb-site/api/internal/handler/defence_formats.go, website/src/pages/resolve/virtual-patching.vue]
 checked: [vdb-site@1a06d67, saas@50cedf3, website@ad775f3]
-updated: 25 Nov 2026
+updated: 23 Dec 2026
 ---
 
 A detection rule feed is a set of rules your organisation picks, published as files under one URL. Third-party tools fetch the files without authentication. The Vulnesis runtime sensor fetches the same feed and verifies its signature.
 
 Feeds are on the **Your Feeds** tab of `/resolve/virtual-patching` in the Resolve Platform.
+
+![The Virtual Patching page with the rule cart, formats by where a request meets them and two published feeds](/img/virtual-patching-v2-dark.webp)
 
 ## One format per feed
 

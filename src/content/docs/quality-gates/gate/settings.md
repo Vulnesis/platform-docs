@@ -5,10 +5,12 @@ description: Every Quality Gate field with its scan flag, API field, QualityGate
 order: 1
 sources: [saas/prisma/models/quality-gate.prisma, vdb-site/api/internal/handler/quality_gate.go, cli/cmd/config.go, cli/cmd/quality_gate_enforce.go, cli/cmd/scan.go, config-schemas/schemas/QualityGate.schema.json]
 checked: [cli@4c8c3b7, vdb-site@1a06d67, saas@50cedf37, config-schemas@9bda9e1]
-updated: 02 Nov 2026
+updated: 23 Dec 2026
 ---
 
 The gate is one `CliQualityGateConfig` row per organization. The nine enforcement settings are nullable: `null` means the organization has not set it, and the scan flag (or its default) applies.
+
+![The Quality Gate settings form beside a sample of ten dependencies graded against it](/img/quality-gate-v2-dark.webp)
 
 ## Enforcement settings
 
