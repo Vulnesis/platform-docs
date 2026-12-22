@@ -45,7 +45,7 @@ Pass exactly one of `--allow`, `--deny`, `--remove`, and exactly one of `--provi
 
 The [Models](https://ai-firewall.vulnes.is/models) page of the AI Firewall app shows each model's state with the same rules: Open, Allowed, Denied, "Refused: not on allowlist" and "Refused: provider denied".
 
-![The Models page listing 13 providers with their model counts, whether a key is stored, requests and refusals in 7 days, and a Default, Allow or Deny policy for each](/img/ai-firewall-v2-dark.webp)
+![The Models page under Rules in the grouped menu, listing providers with their model counts, whether a key is stored, requests and refusals in 7 days, and a Default, Allow or Deny policy for each](/img/ai-firewall-v3-dark.webp)
 
 Deleted catalog rows still count: a `deny` stays in force for a model the provider has delisted, and an allowlist made only of delisted models still puts the provider in allowlist mode.
 
