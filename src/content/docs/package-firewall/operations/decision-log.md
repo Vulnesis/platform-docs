@@ -4,7 +4,7 @@ description: What the Package Firewall records for each request, with actions, r
 order: 2
 sources: [saas/prisma/models/package-firewall.prisma, package-firewall/internal/db/logger.go, package-firewall/internal/db/decision.go, package-firewall/internal/handler/decision_log.go, package-firewall/internal/handler/ecosystem_handler.go, vdb-site/api/internal/handler/package_firewall_logs.go, vdb-site/api/internal/handler/package_firewall_log_stats.go, vdb-site/api/internal/handler/package_firewall_insights.go, package-firewall/.repo/maintenance_mode.md]
 checked: [package-firewall@901bcfb, vdb-site@1a06d67, saas@50cedf37]
-updated: 22 Dec 2026
+updated: 23 Dec 2026
 ---
 
 Every request the firewall decides on writes a row to the organization's decision log. Open it on the [Requests](https://package-firewall.vulnes.is/requests) page of the Package Firewall app. Links from other pages of the app open it already filtered.
@@ -63,7 +63,7 @@ The [Home](https://package-firewall.vulnes.is/) page of the Package Firewall app
 - weekly decisions for the last 26 weeks;
 - the packages blocked most often, with per-package traffic sparklines.
 
-Wildcard malware advisories (`WARN`) waiting for an allow or deny decision are in the **Suggestions** lane of the [Review](https://package-firewall.vulnes.is/review) page.
+Wildcard malware advisories (`WARN`) waiting for an allow or deny decision are on the [Review › Warned](https://package-firewall.vulnes.is/review/warned) page.
 
 ## Seeing a decision without the Package Firewall app
 

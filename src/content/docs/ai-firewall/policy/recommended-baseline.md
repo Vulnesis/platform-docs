@@ -11,7 +11,7 @@ sources:
   - cli/pkg/aifirewall/baseline.go
   - website/src/components/ai-firewall/GuardrailBlueprints.vue
 checked: [vdb-api@4145f0a, vdb-site@1a06d67, cli@4c8c3b7, website@ad775f3]
-updated: 22 Dec 2026
+updated: 23 Dec 2026
 ---
 
 The baseline is a set of guardrails Vulnesis maintains: secret patterns, prompt-injection phrasing, PII redaction, a runaway-conversation cap and agent capability flags. It is served by the API rather than built into the CLI, so it changes without a CLI release. It contains guardrails only, never provider or model allow and deny entries.
@@ -82,7 +82,7 @@ Every other rule flags or blocks from the moment it is applied. The agent capabi
 | Route | Behaviour |
 |---|---|
 | `vulnesis ai-firewall apply` | Composes the baseline into the file's guardrails unless `--no-baseline` or `spec.baseline.enabled: false` |
-| AI Firewall app, Content rules and Agents pages | Blueprints panel: Add one rule, or Add all the organisation does not already have |
+| AI Firewall app, Content rules and agent rule pages | Blueprints panel: Add one rule, or Add all the organisation does not already have |
 | `vulnesis ai-firewall export` | Writes `spec.baseline.enabled: false`, so re-applying a snapshot adds nothing |
 
 Composition rules in `apply`:

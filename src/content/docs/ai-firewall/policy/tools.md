@@ -13,7 +13,7 @@ sources:
   - website/src/components/ai-firewall/capability-view.ts
   - website/src/components/ai-firewall/capability-model.ts
 checked: [ai-firewall@339de55, vdb-api@4145f0a, website@ad775f3]
-updated: 22 Dec 2026
+updated: 23 Dec 2026
 ---
 
 Agent APIs are stateless, so a client sends its full tool list on every turn. The gateway reads that list, records it in the [inventory](/ai-firewall/operations/inventory/), and checks it against capability rules before any content rule runs. Capability rules need the Business plan.
@@ -101,7 +101,7 @@ Verbs are a useful middle ground: `mcp__*__delete_*` matches every MCP tool whos
 
 ## In the AI Firewall app
 
-The [Agents](https://ai-firewall.vulnes.is/agents?kind=tool) page with `?kind=tool` lists the tools in the inventory with Deny and Allow buttons, and a form for a pattern. A rule written there is named `Deny <pattern>` or `Allow <pattern>`, at priority 100, enabled. Deny rules can flag, strip or block.
+The [Inventory › Tools](https://ai-firewall.vulnes.is/agents/tools) page lists the tools in the inventory with Deny and Allow buttons. [Rules › Tools](https://ai-firewall.vulnes.is/agent-rules/tools) lists the tool rules and has a form for a pattern. A rule written on either page is named `Deny <pattern>` or `Allow <pattern>`, at priority 100, enabled. Deny rules can flag, strip or block.
 
 ## In a policy file
 

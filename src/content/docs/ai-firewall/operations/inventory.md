@@ -44,7 +44,7 @@ The gateway hashes each request's capability set together with the client and re
 
 ## AI Firewall app
 
-The [Agents](https://ai-firewall.vulnes.is/agents?kind=mcp) page of the AI Firewall app shows the inventory, one view per kind: MCP servers (`?kind=mcp`), tools (`?kind=tool`), clients (`?kind=client`) and skills (`?kind=skill`). Each row offers the rule to write against it.
+The Inventory pages of the AI Firewall app show the inventory: [Everything seen](https://ai-firewall.vulnes.is/agents), then one page per kind: [MCP servers](https://ai-firewall.vulnes.is/agents/mcp-servers), [Tools](https://ai-firewall.vulnes.is/agents/tools), [Skills](https://ai-firewall.vulnes.is/agents/skills) and [Clients](https://ai-firewall.vulnes.is/agents/clients). Each row offers the rule to write against it.
 
 ![The Agents page inventory with clients and tools seen by the gateway, their evidence, last sighting, observations and outcome](/img/ai-firewall-agents-spot-v2-dark.webp)
 

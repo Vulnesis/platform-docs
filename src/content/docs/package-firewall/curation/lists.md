@@ -4,10 +4,10 @@ description: How Package Firewall allow and deny entries match packages and vers
 order: 1
 sources: [package-firewall/internal/types/types.go, package-firewall/internal/policy/condition.go, package-firewall/internal/policy/checker.go, package-firewall/internal/handler/curation_gate.go, package-firewall/internal/handler/proxy.go, vdb-site/api/internal/handler/package_firewall_namespaces.go, vdb-site/api/internal/handler/package_firewall_lists.go, saas/prisma/models/package-firewall.prisma]
 checked: [package-firewall@77cd1a5, vdb-site@1a06d67, saas@50cedf37]
-updated: 22 Dec 2026
+updated: 23 Dec 2026
 ---
 
-Each organization has one allow list and one deny list, curated on the [Allow and deny lists](https://package-firewall.vulnes.is/lists) page of the Package Firewall app. They can also be written as a [`PackageList`](/platform-iac/kinds/package-list/) document and applied with `vulnesis config apply`.
+Each organization has one allow list and one deny list, curated on the [Rules › Allow list](https://package-firewall.vulnes.is/lists) and [Rules › Deny list](https://package-firewall.vulnes.is/lists/deny) pages of the Package Firewall app. They can also be written as a [`PackageList`](/platform-iac/kinds/package-list/) document and applied with `vulnesis config apply`.
 
 ## Entry fields
 

@@ -9,7 +9,7 @@ sources:
   - ai-firewall/internal/wire/capability.go
   - ai-firewall/internal/policy/capability.go
 checked: [ai-firewall@339de55]
-updated: 22 Dec 2026
+updated: 23 Dec 2026
 ---
 
 An MCP server reaches the gateway in one of two shapes, and a rule written for one does nothing to the other.
@@ -90,7 +90,7 @@ This puts the MCP family into allowlist mode: every remote server except `jira` 
 
 ## In the AI Firewall app
 
-The [Agents](https://ai-firewall.vulnes.is/agents?kind=mcp) page with `?kind=mcp` lists remote servers from the inventory with Deny and Allow buttons. With `?kind=tool` it lists every tool, local MCP tools included.
+The [Inventory › MCP servers](https://ai-firewall.vulnes.is/agents/mcp-servers) page lists remote servers from the inventory with Deny and Allow buttons. [Inventory › Tools](https://ai-firewall.vulnes.is/agents/tools) lists every tool, local MCP tools included. The rules themselves are on [Rules › MCP servers](https://ai-firewall.vulnes.is/agent-rules/mcp-servers) and [Rules › Tools](https://ai-firewall.vulnes.is/agent-rules/tools).
 
 ## Related
 

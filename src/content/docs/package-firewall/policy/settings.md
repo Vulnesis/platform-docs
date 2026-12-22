@@ -7,7 +7,7 @@ checked: [package-firewall@77cd1a5, cli@4c8c3b7, vdb-site@1a06d67, saas@50cedf37
 updated: 23 Dec 2026
 ---
 
-One policy per organization applies to every ecosystem your organization can use (the free ones and, with the Package Firewall add-on, the rest). Set it on the [Rules](https://package-firewall.vulnes.is/rules) page of the Package Firewall app, or with `vulnesis config set package-firewall`. The proxy picks up a change within 60 seconds.
+One policy per organization applies to every ecosystem your organization can use (the free ones and, with the Package Firewall add-on, the rest). Set it on the pages under Rules in the Package Firewall app ([Mode](https://package-firewall.vulnes.is/rules), [Threat signals](https://package-firewall.vulnes.is/rules/signals), [Score thresholds](https://package-firewall.vulnes.is/rules/thresholds) and [Release timing](https://package-firewall.vulnes.is/rules/timing)), or with `vulnesis config set package-firewall`. The proxy picks up a change within 60 seconds.
 
 ![The Rules page with CVSS, EPSS and CESS score thresholds, a three day wait before trusting a new release with its block count, and version lag off](/img/package-firewall-thresholds-spot-v2-dark.webp)
 
@@ -47,7 +47,7 @@ The order these are checked in, and what an allow entry waives, is on [Evaluatio
 
 ### Per-ecosystem mode
 
-An ecosystem can override the org mode, for example `npm` in `allowlist_only` while `go` stays in `warn`. Set it on the [Rules](https://package-firewall.vulnes.is/rules) page. The Package Firewall app calls `PUT package-firewall/ecosystem-policy` on the Vulnesis API with `{"ecosystem": "npm", "enforcementMode": "allowlist_only"}`; `"enforcementMode": null` clears the override and the ecosystem inherits the org mode.
+An ecosystem can override the org mode, for example `npm` in `allowlist_only` while `go` stays in `warn`. Set it on the [Rules › Mode](https://package-firewall.vulnes.is/rules) page. The Package Firewall app calls `PUT package-firewall/ecosystem-policy` on the Vulnesis API with `{"ecosystem": "npm", "enforcementMode": "allowlist_only"}`; `"enforcementMode": null` clears the override and the ecosystem inherits the org mode.
 
 ## Cooldown
 

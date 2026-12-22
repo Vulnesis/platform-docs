@@ -12,7 +12,7 @@ sources:
   - website/src/components/ai-firewall/AiHoldSettings.vue
   - website/src/pages/resolve/ai-firewall.vue
 checked: [ai-firewall@339de55, vdb-site@1a06d67, website@ad775f3]
-updated: 22 Dec 2026
+updated: 23 Dec 2026
 ---
 
 With the hold for review on, a capability that no rule names and nobody has reviewed is held until a person decides. Turning it on and choosing the timeout is covered on [Hold for review](/ai-firewall/policy/hold-for-review/). This page is about the queue.
@@ -32,7 +32,7 @@ A family (tools, MCP servers, skills or clients) that has any `*_allow` rule is 
 
 | Where | What |
 |---|---|
-| AI Firewall app | [Approvals](https://ai-firewall.vulnes.is/approvals?tab=waiting) page, **Waiting** tab. Each entry shows the identity, its kind, the client it came from, the time left before the timeout, and a **Review** link. |
+| AI Firewall app | [Approvals › Waiting](https://ai-firewall.vulnes.is/approvals) page. Each entry shows the identity, its kind, the client it came from, the time left before the timeout, and a **Review** link. |
 | Software Factory | Each new hold publishes a `capability.held` source event; a workflow can turn it into a review card. The Resolve Platform links to workflow templates matching "ai capability" and to [Checkpoints](/software-factory/decisions/checkpoints/). |
 | Guardian | Each hold is forwarded to the SIEM as a product event |
 | API | `GET /ai-firewall/holds?state=held` |
@@ -50,7 +50,7 @@ An owner or admin approves or denies. Other members get `403 only an owner or ad
 
 The decision applies to the capability for every client, not only the one it was first seen from. It also closes the capability's Software Factory sighting and review card. The gateway's policy cache is 30 seconds, so a decision can take that long to take effect.
 
-To undo a denial, delete the `Denied on review: …` rule in the rules view of the [Agents](https://ai-firewall.vulnes.is/agents?view=rules) page, or with `vulnesis ai-firewall policy guardrail "<name>" --uuid <uuid> --delete`.
+To undo a denial, delete the `Denied on review: …` rule on the [Rules › All agent rules](https://ai-firewall.vulnes.is/agent-rules) page, or with `vulnesis ai-firewall policy guardrail "<name>" --uuid <uuid> --delete`.
 
 ## The timeout
 

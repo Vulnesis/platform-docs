@@ -5,14 +5,14 @@ description: What the Package Firewall proxy does, the ecosystems it fronts, whi
 order: 1
 sources: [package-firewall/internal/ecosystem/ecosystem.go, package-firewall/internal/handler/ecosystem_handler.go, cli/pkg/packagefirewall/ecosystem.go, cli/cmd/package_firewall.go, cli/cmd/config.go]
 checked: [package-firewall@333285f, cli@4c8c3b7]
-updated: 22 Dec 2026
+updated: 23 Dec 2026
 ---
 
 The Package Firewall is for organisations that want to decide which package versions developers, build machines and CI can install, across every ecosystem they use. It acts at install time: a malicious, exploited or too-new version is removed from the metadata or refused before it is downloaded. [SCA](/sca/) works after the fact on the dependencies your manifests and lockfiles already declare, so use SCA to find and fix what is in a project and the firewall to stop a bad version getting in.
 
 The Package Firewall is an authenticating proxy at `https://packages.vulnes.is`. You point a package manager at it instead of the public registry. For every request it checks your organization's credentials and add-on, fetches the document from an upstream mirror, applies your organization's policy and curation lists, and then serves, filters or refuses the response.
 
-Policy is per organization and applies to every ecosystem your organization can use. You configure it on the [Rules](https://package-firewall.vulnes.is/rules) page of the Package Firewall app or with `vulnesis config set package-firewall`.
+Policy is per organization and applies to every ecosystem your organization can use. You configure it on the pages under Rules in the Package Firewall app, starting at [Mode](https://package-firewall.vulnes.is/rules), or with `vulnesis config set package-firewall`.
 
 ## Ecosystems
 

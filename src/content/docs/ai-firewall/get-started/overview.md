@@ -66,17 +66,23 @@ The gateway and the key vault are on every plan. Policy is what paid plans add. 
 
 ## In the AI Firewall app
 
-The AI Firewall app is at [ai-firewall.vulnes.is](https://ai-firewall.vulnes.is/). Its pages:
+The AI Firewall app is at [ai-firewall.vulnes.is](https://ai-firewall.vulnes.is/). Its menu groups the pages under Approvals, Rules and Inventory; every page has its own address:
 
 | Page | Address | Covers |
 |---|---|---|
 | [Home](https://ai-firewall.vulnes.is/) | `/` | Policy state, gateway endpoint, activity |
-| [Connect](https://ai-firewall.vulnes.is/connect) | `/connect` | API key, provider keys, custom providers, the request logging switch |
-| [Models](https://ai-firewall.vulnes.is/models) | `/models` | Provider and model allow/deny |
-| [Content rules](https://ai-firewall.vulnes.is/content-rules) | `/content-rules` | Text guardrails (block, redact, flag) and their baseline |
-| [Agents](https://ai-firewall.vulnes.is/agents?kind=mcp) | `/agents?kind=mcp`, `tool`, `client` or `skill`; `/agents?view=rules` | Inventory; MCP server, tool, client and skill rules, including those written by review decisions |
-| [Approvals](https://ai-firewall.vulnes.is/approvals) | `/approvals` | Hold settings, held requests and their history |
 | [Requests](https://ai-firewall.vulnes.is/requests) | `/requests` | The request log |
+| [Connect](https://ai-firewall.vulnes.is/connect) | `/connect` | API key, provider keys, custom providers, the request logging switch |
+| [Approvals › Waiting](https://ai-firewall.vulnes.is/approvals) | `/approvals` | Hold settings and held requests |
+| [Approvals › Decided](https://ai-firewall.vulnes.is/approvals/history) | `/approvals/history` | Past review decisions |
+| [Rules › Models](https://ai-firewall.vulnes.is/models) | `/models` | Provider and model allow/deny |
+| [Rules › Content](https://ai-firewall.vulnes.is/content-rules) | `/content-rules` | Text guardrails (block, redact, flag) and their baseline |
+| [Rules › All agent rules](https://ai-firewall.vulnes.is/agent-rules) | `/agent-rules` | Every MCP server, tool, skill and client rule, including those written by review decisions |
+| Rules › MCP servers, Tools, Skills, Clients | `/agent-rules/mcp-servers`, `/agent-rules/tools`, `/agent-rules/skills`, `/agent-rules/clients` | One kind's rules, with a form for a new one |
+| [Inventory › Everything seen](https://ai-firewall.vulnes.is/agents) | `/agents` | Every MCP server, tool, skill and client the gateway has seen |
+| Inventory › MCP servers, Tools, Skills, Clients | `/agents/mcp-servers`, `/agents/tools`, `/agents/skills`, `/agents/clients` | One kind's inventory, with the rule to write against each row |
+
+Addresses with the old `?view=`, `?kind=` and `?tab=` forms still work and open the matching page.
 
 ## Find the page for your task
 

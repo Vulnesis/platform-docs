@@ -14,7 +14,7 @@ sources:
   - vdb-api/internal/handler/ai_firewall_rules.go
   - website/src/pages/resolve/ai-firewall-tabs.ts
 checked: [ai-firewall@7958921, vdb-api@4145f0a, website@ad775f3]
-updated: 22 Dec 2026
+updated: 23 Dec 2026
 ---
 
 An organisation's AI Firewall policy has four layers. The gateway checks them in a fixed order on every inference request, and the first refusal ends the request before anything reaches the provider.
@@ -98,8 +98,8 @@ Guardrails, capability rules, hold settings and review approvals are cached per 
 | Providers | Models (`/models`) | `vulnesis ai-firewall policy provider` | `spec.providers` |
 | Models | Models (`/models`) | `vulnesis ai-firewall policy model` | `spec.models` |
 | Content guardrails (block, redact, flag) | Content rules (`/content-rules`) | `vulnesis ai-firewall policy guardrail` | `spec.guardrails` |
-| MCP, tool, client and skill rules, including rules written by a review decision | Agents (`/agents?kind=mcp`, `tool`, `client`, `skill`; every rule under `/agents?view=rules`) | `vulnesis ai-firewall policy guardrail --rule-type tool_deny` and so on | `spec.guardrails` |
-| Hold for review | Approvals (`/approvals`) | none | none |
-| Recommended baseline | Blueprints panels on Content rules and Agents | `vulnesis ai-firewall baseline`, `apply` | `spec.baseline` |
+| MCP, tool, client and skill rules, including rules written by a review decision | Rules › MCP servers, Tools, Skills, Clients (`/agent-rules/mcp-servers`, `/agent-rules/tools`, `/agent-rules/skills`, `/agent-rules/clients`; every rule on `/agent-rules`) | `vulnesis ai-firewall policy guardrail --rule-type tool_deny` and so on | `spec.guardrails` |
+| Hold for review | Approvals › Waiting (`/approvals`) | none | none |
+| Recommended baseline | Blueprints panels on Content rules and the agent rule pages | `vulnesis ai-firewall baseline`, `apply` | `spec.baseline` |
 
 The policy file is described field by field on [Policy file reference](/ai-firewall/reference/policy-file/).
