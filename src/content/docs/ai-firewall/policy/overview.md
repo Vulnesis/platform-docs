@@ -13,8 +13,8 @@ sources:
   - ai-firewall/internal/config/config.go
   - vdb-api/internal/handler/ai_firewall_rules.go
   - website/src/pages/resolve/ai-firewall-tabs.ts
-checked: [ai-firewall@339de55, vdb-api@4145f0a, website@ad775f3]
-updated: 02 Nov 2026
+checked: [ai-firewall@7958921, vdb-api@4145f0a, website@ad775f3]
+updated: 22 Dec 2026
 ---
 
 An organisation's AI Firewall policy has four layers. The gateway checks them in a fixed order on every inference request, and the first refusal ends the request before anything reaches the provider.
@@ -51,7 +51,7 @@ Each step either passes the request on or answers it. Status codes and `code` va
 | 15 | Content rules in ascending priority | `403 request_blocked`, or `403 delimiter_tampered` |
 | 16 | The (possibly rewritten) request is forwarded with the provider key | provider errors are relayed |
 
-Every response, refusals included, carries `X-Vulnetix-Firewall-Request-Id`. An evaluated request also carries `X-Vulnetix-Firewall-Decision` (`allow`, `flag`, `redact` or `block`) and, when rules matched, `X-Vulnetix-Firewall-Rules`. See [Response headers](/ai-firewall/reference/headers/).
+Every response, refusals included, carries `X-Vulnetix-Firewall-Request-Id`, the id the request log stores for the request. An evaluated request also carries `X-Vulnetix-Firewall-Decision` (`allow`, `flag`, `redact` or `block`) and, when rules matched, `X-Vulnetix-Firewall-Rules`. See [Response headers](/ai-firewall/reference/headers/).
 
 > [!CAREFUL] Priority orders rules within a plane, not across planes
 > All capability rules run before any content rule. A content rule at priority `1` still runs after a capability rule at priority `999`. Within each plane, rules run in ascending `priority`, ties broken by name.

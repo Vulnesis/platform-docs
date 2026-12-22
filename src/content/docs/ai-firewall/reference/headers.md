@@ -10,8 +10,8 @@ sources:
   - ai-firewall/internal/api/nonces.go
   - ai-firewall/internal/delimiters/delimiters.go
   - ai-firewall/internal/client/client.go
-checked: [ai-firewall@339de55]
-updated: 02 Nov 2026
+checked: [ai-firewall@7958921]
+updated: 22 Dec 2026
 ---
 
 The response headers carry facts about what the firewall did: a decision, rule names, counts and a request id. They never carry the text a rule matched, so a client can show the user what happened without the gateway repeating what it caught.
@@ -20,7 +20,7 @@ The response headers carry facts about what the firewall did: a decision, rule n
 
 | Header | Set on | Value |
 |---|---|---|
-| `X-Vulnetix-Firewall-Request-Id` | Inference routes (chat, responses, messages, count_tokens, Kiro generate), `GET /v1/nonces`, `GET /v1/ListAvailableModels`, `POST /guardrails/{org}/v1/evaluate`, refusals included | A random UUIDv4. Quote it to support. Not set on `GET /v1/models`, `/healthz` or `/readyz`. |
+| `X-Vulnetix-Firewall-Request-Id` | Every response the gateway writes: inference, models, nonces, evaluate, `/healthz`, `/readyz`, 404s and errors | `req_` and 32 lowercase hex characters (128 random bits), for example `req_3f9a0c7e52d14b6a8e1f07c2d9b4a615`. The gateway always mints it and ignores one sent by the client. The request log stores the same id. Quote it to support. |
 | `X-Vulnetix-Firewall-Decision` | Every request the guardrails evaluated | `allow`, `flag`, `redact` or `block`. `redact` wins over `flag` when both matched. Absent on refusals that happen before evaluation (auth, provider, model, body errors). |
 | `X-Vulnetix-Firewall-Rules` | When at least one named rule matched | Matched rule names, each percent-encoded (commas as `%2C`), comma-joined. At most 8 names and 512 bytes; names that do not fit are left out. |
 | `X-Vulnetix-Firewall-Redactions` | When at least one violation had action `redact` | Count of redacting violations |

@@ -4,8 +4,8 @@ nav: curl
 description: "The gateway's wire format with no SDK in the way: one request per surface, streaming, the response headers, and handling a refusal in a shell script."
 order: 12
 sources: [ai-firewall/internal/api/server.go, ai-firewall/internal/api/handlers.go, ai-firewall/internal/api/codec.go, ai-firewall/internal/api/headers.go, ai-firewall/internal/policy/engine.go, cli/pkg/aifirewall/templates/sh-curl.tmpl, ai-firewall/website/content/docs/sdks/curl-http.md]
-checked: [ai-firewall@339de55, cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [ai-firewall@7958921, cli@4c8c3b7]
+updated: 22 Dec 2026
 ---
 
 Every example reads two variables:
@@ -77,7 +77,7 @@ curl -sS --no-buffer "https://guardrails.vulnes.is/openai/$VULNESIS_ORG_ID/v1/ch
 | `X-Vulnetix-Firewall-Rules` | Comma-separated, percent-encoded names of matched rules, at most 8 names and 512 bytes. Never the matched text. |
 | `X-Vulnetix-Firewall-Redactions` | Number of redactions, when any |
 | `X-Vulnetix-Firewall-Stripped` | Number of capabilities stripped from the request, when any |
-| `X-Vulnetix-Firewall-Request-Id` | A random UUID for this request, set on every response including refusals |
+| `X-Vulnetix-Firewall-Request-Id` | `req_` and 32 lowercase hex characters, set on every response the gateway writes, refusals included. The request log shows the same id. |
 | `X-Vulnetix-Firewall-Nonce` | Nonce verification report, when the request carried sealed blocks |
 
 Details in [Response headers](/ai-firewall/reference/headers/).

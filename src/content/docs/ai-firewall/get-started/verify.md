@@ -9,8 +9,8 @@ sources:
   - ai-firewall/internal/api/evaluate.go
   - ai-firewall/internal/api/server.go
   - ai-firewall/internal/api/handlers.go
-checked: [cli@4c8c3b7, ai-firewall@339de55]
-updated: 02 Nov 2026
+checked: [cli@4c8c3b7, ai-firewall@7958921]
+updated: 22 Dec 2026
 ---
 
 A client you believe is firewalled and is not is worse than one you know is not. Check four things, from cheapest to most thorough.
@@ -29,14 +29,14 @@ Every response that passes through the gateway, allowed or refused, carries:
 
 | Header | Value |
 |---|---|
-| `X-Vulnetix-Firewall-Request-Id` | A UUID for this request. Quote it to support. |
+| `X-Vulnetix-Firewall-Request-Id` | `req_` and 32 lowercase hex characters. Quote it to support. |
 | `X-Vulnetix-Firewall-Decision` | `allow`, `flag`, `redact` or `block` |
 | `X-Vulnetix-Firewall-Rules` | Names of the rules that matched, percent-encoded, comma-separated, at most 8 names and 512 bytes |
 | `X-Vulnetix-Firewall-Redactions` | Number of redacting matches, when there were any |
 | `X-Vulnetix-Firewall-Stripped` | Number of tools or MCP servers removed, when any were |
 | `X-Vulnetix-Firewall-Nonce` | Sealed-block verification result, when the request carried sealed blocks |
 
-The request id is set on every inference response, including early refusals; the decision headers appear once the guardrails have run. A response with no `X-Vulnetix-Firewall-Request-Id` did not come from the gateway.
+The request id is set on every response the gateway writes: inference, models, nonces, `/healthz`, 404s and errors. The request log stores the same id, so one quoted value finds the row. The decision headers appear once the guardrails have run. A response with no `X-Vulnetix-Firewall-Request-Id` did not come from the gateway.
 
 ```bash
 curl -s -o /dev/null -D - "https://guardrails.vulnes.is/openai/$VULNESIS_ORG_ID/v1/chat/completions" \
