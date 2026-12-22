@@ -55,7 +55,7 @@ Message: `Package published <RFC 3339 time> is within <N> days cooldown period`.
 
 ### plan
 
-`<Display> firewall requires the Package Firewall add-on`, for example `npm firewall requires the Package Firewall add-on`. The body adds `"upgrade": "https://www.vulnes.is/resolve/billing#addons"`. The reason stays `plan` so the decision log and existing filters keep working.
+<span id="addon_required"></span>`<Display> firewall requires the Package Firewall add-on`, for example `npm firewall requires the Package Firewall add-on`. The body adds `"upgrade": "https://www.vulnes.is/resolve/billing#addons"`. The reason stays `plan` so the decision log and existing filters keep working.
 
 ## Rules
 
@@ -96,7 +96,7 @@ A wildcard malware advisory carries `malware_wildcard`. A `version_lag` decision
 | `404 Not Found` | The adapter does not recognise the path, or the upstream said `404`. |
 | `410 Gone` | Passed through from upstream. |
 | `500 Internal Server Error` | The organization config could not be loaded, or an upstream body could not be read. |
-| `502 Bad Gateway` | No active mirror answered. Body `{"error": "upstream fetch failed", "reason": "..."}`. |
+| <span id="upstream_error"></span>`502 Bad Gateway` | No active mirror answered. Body `{"error": "upstream fetch failed", "reason": "..."}`. |
 | `503 Service Unavailable` | `Authentication backend unavailable`. Retry. |
 
 ## Response headers
