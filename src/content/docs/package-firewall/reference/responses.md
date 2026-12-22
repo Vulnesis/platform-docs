@@ -25,6 +25,8 @@ A block returns the same status, body and headers for every ecosystem. Most pack
 
 In filtered ecosystems a blocked version is usually removed from the metadata, so a normal resolve never sees an error. You get the status when you request that exact version, for example from a lockfile.
 
+The reason is also the decision log's `reasonCode`. Three more codes appear only in the log; see [Decision log](/package-firewall/operations/decision-log/#reason-codes).
+
 ### malware
 
 Exact-version malware records, known-bad artifact digests and inline malware-scan verdicts. An inline scan refusal carries only `"details": {"rule": "malscan"}`. A record that covers every version (`*`) does not block; it is served as an advisory and logged `WARN`.
@@ -55,7 +57,7 @@ Message: `Package published <RFC 3339 time> is within <N> days cooldown period`.
 
 ### plan
 
-<span id="addon_required"></span>`<Display> firewall requires the Package Firewall add-on`, for example `npm firewall requires the Package Firewall add-on`. The body adds `"upgrade": "https://www.vulnes.is/resolve/billing#addons"`. The reason stays `plan` so the decision log and existing filters keep working.
+<span id="addon_required"></span>`<Display> firewall requires the Package Firewall add-on`, for example `npm firewall requires the Package Firewall add-on`. The body adds `"upgrade": "https://www.vulnes.is/resolve/billing#addons"`. The reason stays `plan` in the headers and body; the decision log records `addon_required`.
 
 ## Rules
 
@@ -96,7 +98,7 @@ A wildcard malware advisory carries `malware_wildcard`. A `version_lag` decision
 | `404 Not Found` | The adapter does not recognise the path, or the upstream said `404`. |
 | `410 Gone` | Passed through from upstream. |
 | `500 Internal Server Error` | The organization config could not be loaded, or an upstream body could not be read. |
-| <span id="upstream_error"></span>`502 Bad Gateway` | No active mirror answered. Body `{"error": "upstream fetch failed", "reason": "..."}`. |
+| <span id="upstream_error"></span>`502 Bad Gateway` | No active mirror answered. Body `{"error": "upstream fetch failed", "reason": "..."}`. Logged `ERROR` with code `upstream_error`. |
 | `503 Service Unavailable` | `Authentication backend unavailable`. Retry. |
 
 ## Response headers
