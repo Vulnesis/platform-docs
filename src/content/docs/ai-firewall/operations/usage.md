@@ -25,7 +25,7 @@ The gateway does not meter, bill or cap usage. Token counts are the provider's o
 |---|---|---|
 | [Home](https://ai-firewall.vulnes.is/) page of the AI Firewall app | Weekly gateway activity: total, blocked, redacted and flagged requests | 52 weeks |
 | [Models](https://ai-firewall.vulnes.is/models) page | Requests refused by provider or model policy, per week | 52 weeks |
-| [Content rules](https://ai-firewall.vulnes.is/content-rules) page | Hits per guardrail with its action | 30 days |
+| [Content rules](https://ai-firewall.vulnes.is/content-rules) page | Hits per content rule with its action | 30 days |
 | [Requests](https://ai-firewall.vulnes.is/requests) page | Decisions per bucket, top blocking or redacting rules, top providers and clients, totals | `24h`, `7d`, `30d`, `90d` |
 
 ## GET /ai-firewall/stats

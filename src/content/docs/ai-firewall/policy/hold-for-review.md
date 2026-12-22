@@ -67,6 +67,8 @@ The first time a capability is held for a client, the gateway records it (`AiFir
 | Approve | Recorded as `allowed`. The capability passes from the next request. No `*_allow` rule is written, so approving one MCP server does not put the MCP family into allowlist mode. |
 | Deny | Writes a `*_deny` guardrail named `Denied on review: <identity>` with action `block`, priority 100 and the identity as its pattern. A denied tool or MCP server is then refused, not stripped: every request that still offers it gets `403`. Change the rule to `strip` if sessions should carry on without it. |
 
+A `Denied on review` rule, like a `Hold timed out` rule, is a capability rule. It is listed in the rules view of the [Agents](https://ai-firewall.vulnes.is/agents?view=rules) page, where it can be edited or deleted.
+
 The decision is made with `POST /v1/ai-firewall/capabilities/review` and the body `{"kind": "tool", "identity": "mcp__jira__create_issue", "client": "claude-code", "decision": "approve"}`. `kind` is `tool`, `mcp_server`, `skill` or `client`; `decision` is `approve` or `deny`; `identity` is at most 300 characters. An approval applies to that identity for every client.
 
 `GET /v1/ai-firewall/holds?state=held` lists up to 500 holds, newest first; `state` is `held`, `allowed`, `denied` or `expired`.

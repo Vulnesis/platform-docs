@@ -61,8 +61,9 @@ The [Home](https://package-firewall.vulnes.is/) page of the Package Firewall app
 
 - block counts per rule for the last 30 days;
 - weekly decisions for the last 26 weeks;
-- the packages blocked most often, with per-package traffic sparklines;
-- wildcard malware advisories (`WARN`) waiting for an allow or deny decision.
+- the packages blocked most often, with per-package traffic sparklines.
+
+Wildcard malware advisories (`WARN`) waiting for an allow or deny decision are in the **Suggestions** lane of the [Review](https://package-firewall.vulnes.is/review) page.
 
 ## Seeing a decision without the Package Firewall app
 

@@ -5,7 +5,7 @@ description: The product switcher, each product's menu and settings, the account
 order: 1.7
 sources: [website/src/shared/console-nav.ts, website/src/shared/products.ts, website/src/layouts/components/AppSidebar.vue, website/src/layouts/components/AppAccountMenu.vue, website/src/pages/resolve/settings.vue, website/src/pages/resolve/preferences.vue]
 checked: [website@c8b7d332]
-updated: 25 Nov 2026
+updated: 22 Dec 2026
 ---
 
 The sidebar shows one product's menu at a time. A switcher at the top of the sidebar picks the product, and organisation and personal pages are in the account menu at the top right. No page moved or changed address; only where its link lives changed.
@@ -27,7 +27,7 @@ Resolve's settings are the last link in its menu. The Software Factory and Guard
 
 | Settings | Pages |
 |---|---|
-| Resolve settings (`/resolve/settings`) | Policies: Quality Gate, Remediation Policy, Risk Prioritization, SSVC Decisions, Suppression Policies, Release Jails. Protection: Package Firewall, Malware Curation, AI Firewall, Sensor Provisioning, API Specs. Connections: Integrations, Messaging, GitHub posture, Risky GitHub events, Private Registries, Secrets Vault. Then logs and quota, and the subscription. |
+| Resolve settings (`/resolve/settings`) | Policies: Quality Gate, Remediation Policy, Risk Prioritization, SSVC Decisions, Suppression Policies, Release Jails. Protection: Package Firewall, Malware verdicts, AI Firewall, Sensor Provisioning, API Specs. Connections: Integrations, Messaging, GitHub posture, Risky GitHub events, Private Registries, Secrets Vault. Then logs and quota, and the subscription. |
 | Software Factory settings (`/resolve/factory-settings`) | Factory settings, Keleustes Sandboxes, Machines, Launch configs, Budgets and usage, Trust and provenance, Audit ledger, Secrets Vault. Machines and Launch configs open those tabs of the Keleustes Sandboxes page. |
 | Guardian settings (`/resolve/guardian/settings`) | Sources and ingest tokens, today's ingest against the pack, the audit log, the subscription. Attack surface: API Specs, Attack Surface, GitHub posture. Threat intel: Intel Feeds, Sensor Provisioning, Malware Curation. Connections: Integrations, Messaging. The attack surface and threat intel groups show without a Guardian pack. |
 

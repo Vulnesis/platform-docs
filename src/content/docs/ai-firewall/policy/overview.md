@@ -97,8 +97,8 @@ Guardrails, capability rules, hold settings and review approvals are cached per 
 |---|---|---|---|
 | Providers | Models (`/models`) | `vulnesis ai-firewall policy provider` | `spec.providers` |
 | Models | Models (`/models`) | `vulnesis ai-firewall policy model` | `spec.models` |
-| Content guardrails | Content rules (`/content-rules`) | `vulnesis ai-firewall policy guardrail` | `spec.guardrails` |
-| MCP, tool, client and skill rules | Agents (`/agents?kind=mcp`, `tool`, `client`, `skill`) | `vulnesis ai-firewall policy guardrail --rule-type tool_deny` and so on | `spec.guardrails` |
+| Content guardrails (block, redact, flag) | Content rules (`/content-rules`) | `vulnesis ai-firewall policy guardrail` | `spec.guardrails` |
+| MCP, tool, client and skill rules, including rules written by a review decision | Agents (`/agents?kind=mcp`, `tool`, `client`, `skill`; every rule under `/agents?view=rules`) | `vulnesis ai-firewall policy guardrail --rule-type tool_deny` and so on | `spec.guardrails` |
 | Hold for review | Approvals (`/approvals`) | none | none |
 | Recommended baseline | Blueprints panels on Content rules and Agents | `vulnesis ai-firewall baseline`, `apply` | `spec.baseline` |
 

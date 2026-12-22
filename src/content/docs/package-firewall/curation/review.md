@@ -18,7 +18,7 @@ Set on the [Review](https://package-firewall.vulnes.is/review) page; read by the
 | Re-review a decision after | `staleDecisionDays` | `90` | it was decided or last reviewed more than N days ago |
 | Flag an entry unused after | `staleUsageDays` | `90` | no matching request has been seen for N days |
 
-Flagged entries fill the review queue on the **Review** page. Reviewing an entry stamps `reviewedAt` and `reviewedBy` without changing the decision.
+Flagged entries fill the review queue on the **Review** page. Reviewing an entry stamps `reviewedAt` and `reviewedBy` without changing the decision. The **Suggestions** lane of the same page lists wildcard malware advisories (`WARN`) waiting for an allow or deny decision.
 
 ## Bulk actions
 

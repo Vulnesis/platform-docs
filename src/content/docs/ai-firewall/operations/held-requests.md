@@ -32,7 +32,7 @@ A family (tools, MCP servers, skills or clients) that has any `*_allow` rule is 
 
 | Where | What |
 |---|---|
-| AI Firewall app | [Approvals](https://ai-firewall.vulnes.is/approvals) page, **Held now** list. Each entry shows the identity, its kind, the client it came from, the time left before the timeout, and a **Review** link. |
+| AI Firewall app | [Approvals](https://ai-firewall.vulnes.is/approvals?tab=waiting) page, **Held now** list. Each entry shows the identity, its kind, the client it came from, the time left before the timeout, and a **Review** link. |
 | Software Factory | Each new hold publishes a `capability.held` source event; a workflow can turn it into a review card. The Resolve Platform links to workflow templates matching "ai capability" and to [Checkpoints](/software-factory/decisions/checkpoints/). |
 | Guardian | Each hold is forwarded to the SIEM as a product event |
 | API | `GET /ai-firewall/holds?state=held` |
@@ -50,7 +50,7 @@ An owner or admin approves or denies. Other members get `403 only an owner or ad
 
 The decision applies to the capability for every client, not only the one it was first seen from. It also closes the capability's Software Factory sighting and review card. The gateway's policy cache is 30 seconds, so a decision can take that long to take effect.
 
-To undo a denial, delete the `Denied on review: …` guardrail on the Content rules page, or with `vulnesis ai-firewall policy guardrail "<name>" --uuid <uuid> --delete`.
+To undo a denial, delete the `Denied on review: …` rule in the rules view of the [Agents](https://ai-firewall.vulnes.is/agents?view=rules) page, or with `vulnesis ai-firewall policy guardrail "<name>" --uuid <uuid> --delete`.
 
 ## The timeout
 

@@ -73,8 +73,8 @@ The AI Firewall app is at [ai-firewall.vulnes.is](https://ai-firewall.vulnes.is/
 | [Home](https://ai-firewall.vulnes.is/) | `/` | Policy state, gateway endpoint, activity |
 | [Connect](https://ai-firewall.vulnes.is/connect) | `/connect` | API key, provider keys, custom providers, the request logging switch |
 | [Models](https://ai-firewall.vulnes.is/models) | `/models` | Provider and model allow/deny |
-| [Content rules](https://ai-firewall.vulnes.is/content-rules) | `/content-rules` | Content rules and the baseline |
-| [Agents](https://ai-firewall.vulnes.is/agents?kind=mcp) | `/agents?kind=mcp`, `tool`, `client` or `skill` | MCP server, tool, client and skill rules and inventory |
+| [Content rules](https://ai-firewall.vulnes.is/content-rules) | `/content-rules` | Text guardrails (block, redact, flag) and their baseline |
+| [Agents](https://ai-firewall.vulnes.is/agents?kind=mcp) | `/agents?kind=mcp`, `tool`, `client` or `skill`; `/agents?view=rules` | Inventory; MCP server, tool, client and skill rules, including those written by review decisions |
 | [Approvals](https://ai-firewall.vulnes.is/approvals) | `/approvals` | Hold settings, held requests and their history |
 | [Requests](https://ai-firewall.vulnes.is/requests) | `/requests` | The request log |
 
