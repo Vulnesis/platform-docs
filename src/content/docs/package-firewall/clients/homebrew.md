@@ -4,7 +4,7 @@ description: Route Homebrew's formula API and bottle downloads through the Packa
 order: 16
 sources: [cli/pkg/packagefirewall/config.go, package-firewall/internal/ecosystem/homebrew/homebrew.go, package-firewall/internal/ecosystem/homebrew_bottle/homebrew_bottle.go, package-firewall/internal/ecosystem/ecosystem.go, package-firewall/internal/fw/fw.go]
 checked: [cli@4c8c3b7, package-firewall@333285f]
-updated: 03 Nov 2026
+updated: 23 Dec 2026
 ---
 
 | | |
@@ -58,3 +58,7 @@ $ HOMEBREW_CURL_VERBOSE=1 brew upgrade node
 ```
 
 A malware hit inside the whole-catalogue `formula.json` is recorded as a `WARN` and filtered entry by entry rather than refusing the whole index.
+
+## Malware in third-party taps
+
+Anyone can copy a well-known formula or cask into a tap of their own. Malware the Vulnesis registry scanners find in a third-party tap is published under the name Homebrew resolves it by, `owner/tap/name` (for example `cask-m/install/docker`). The bare name, `docker`, always means the official package, so a malicious copy in a tap does not flag it. When an advisory published under the bare name is corrected to the tap's name, the official package loses its malware flag too, unless another malicious advisory still covers it.

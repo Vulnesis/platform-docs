@@ -4,7 +4,7 @@ description: "OS distributions, language ecosystem advisories, and package-level
 order: 8
 sources: [vdb-site/website/content/sources/ecosystem-patch-intelligence.md]
 checked: [vdb-site@9a1f96b]
-updated: 24 Nov 2026
+updated: 23 Dec 2026
 ---
 **The challenge:** Every OS, distribution, and language ecosystem publishes patches on different timelines with different identifiers. Tracking fix availability across your dependency tree means checking dozens of advisory feeds manually.
 
@@ -79,7 +79,7 @@ updated: 24 Nov 2026
 
 |   | Source | Description |
 |---|---|---|
-| <img src="/images/vdb-sources/depsdev.png" width="24" height="24" alt=""> | deps.dev Packages | Google deps.dev. Package dependency graphs, version metadata, and transitive dependency analysis. |
+| <img src="/images/vdb-sources/depsdev.png" width="24" height="24" alt=""> | deps.dev Packages | Google Open Source Insights (deps.dev). Publish dates, licences, source repositories, build provenance and declared dependencies of Cargo, Go, Maven, npm, NuGet, PyPI and RubyGems releases, refreshed hourly. |
 | <img src="/images/vdb-sources/openssf-scorecard.png" width="24" height="24" alt=""> | OpenSSF Scorecard | OpenSSF Security Scorecard. Automated security health metrics for open source projects (branch protection, CI/CD, dependency updates). |
 | <img src="/images/vdb-sources/bpkg.png" width="24" height="24" alt=""> | bpkg | Bash package manager security data. Shell script package vulnerability tracking. |
 
