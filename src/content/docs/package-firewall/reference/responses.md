@@ -1,11 +1,11 @@
 ---
 title: Block responses and status codes
 nav: Block responses
-description: Every HTTP status the Package Firewall returns, the block reasons behind them, the JSON body, and the X-Vulnetix-Firewall response headers.
+description: Every HTTP status the Package Firewall returns, the reason codes and rules behind them, the JSON body, and the X-Vulnetix-Firewall response headers.
 order: 1
 sources: [package-firewall/internal/fw/fw.go, package-firewall/internal/handler/ecosystem_handler.go, package-firewall/internal/handler/proxy.go, package-firewall/internal/policy/checker.go, package-firewall/.repo/maintenance_mode.md]
-checked: [package-firewall@333285f]
-updated: 03 Nov 2026
+checked: [package-firewall@901bcfb]
+updated: 22 Dec 2026
 ---
 
 A block returns the same status, body and headers for every ecosystem. Most package managers show only the status code; the headers carry the reason.
@@ -27,11 +27,11 @@ In filtered ecosystems a blocked version is usually removed from the metadata, s
 
 ### malware
 
-Exact-version malware records, known-bad artifact digests and inline malware-scan verdicts. A record that covers every version (`*`) does not block; it is served as an advisory and logged `WARN`.
+Exact-version malware records, known-bad artifact digests and inline malware-scan verdicts. An inline scan refusal carries only `"details": {"rule": "malscan"}`. A record that covers every version (`*`) does not block; it is served as an advisory and logged `WARN`.
 
 ### vuln
 
-The message names the signal, for example `package CVE is in CISA KEV or VulnCheck KEV` or `CVSS score 9.8 meets or exceeds threshold 8.0`.
+The message names the signal, for example `package CVE is in CISA KEV or VulnCheck KEV` or `CVSS score 9.8 meets or exceeds threshold 8.0`. `details.rule` names it too. A `cvss`, `epss` or `cess` block adds `details.score`, the score that tripped the rule, and `details.threshold`, the organization's limit.
 
 ### bad_actor
 
@@ -57,17 +57,36 @@ Message: `Package published <RFC 3339 time> is within <N> days cooldown period`.
 
 `<Display> firewall requires the Package Firewall add-on`, for example `npm firewall requires the Package Firewall add-on`. The body adds `"upgrade": "https://www.vulnes.is/resolve/billing#addons"`. The reason stays `plan` so the decision log and existing filters keep working.
 
+## Rules
+
+`details.rule` in the JSON body names the rule that fired within a reason.
+
+| Reason | `details.rule` |
+|---|---|
+| `malware` | `malware` (exact-version record), `known_bad_hash` (artifact digest), `malscan` (inline scan verdict) |
+| `vuln` | `kev`, `weaponized`, `active_exploitation`, `poc`, `cvss`, `epss`, `cess` |
+| `bad_actor` | `bad_actor` |
+| `cooldown` | `cooldown` |
+| `eol` | `eol`, `version_lag` |
+| `denylisted`, `not_allowlisted`, `plan` | none |
+
+A wildcard malware advisory carries `malware_wildcard`. A `version_lag` decision also carries `details.versionLag`, the configured lag.
+
 ## JSON body
 
 ```json
 {
   "error": "blocked by policy",
   "reason": "CVSS score 9.8 meets or exceeds threshold 8.0",
-  "details": { "module": "example", "version": "2.0.0", "cvss": 9.8, "epss": 0.00452, "cess": 0 }
+  "details": {
+    "module": "example", "version": "2.0.0",
+    "cvss": 9.8, "epss": 0.00452, "cess": 0,
+    "rule": "cvss", "score": 9.8, "threshold": 8
+  }
 }
 ```
 
-A plan block has `"error": "upgrade required"` and `"upgrade": "https://www.vulnes.is/resolve/billing#addons"`.
+`cvss`, `epss` and `cess` are the highest scores found for the version. `score` and `threshold` appear only on a score rule. A plan block has `"error": "upgrade required"` and `"upgrade": "https://www.vulnes.is/resolve/billing#addons"`.
 
 ## Other statuses
 
