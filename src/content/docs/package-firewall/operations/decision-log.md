@@ -20,8 +20,8 @@ Every request the firewall decides on writes a row to the organization's decisio
 | `action` | `PASS`, `BLOCK`, `WARN`, `ERROR` |
 | `reason` | The block or advisory message, for example `package CVE is in CISA KEV or VulnCheck KEV` |
 | `reasonCode` | The [reason code](#reason-codes), or empty for a plain `PASS` |
-| `details` | The rule's structured context as JSON: `rule` (see [Rules](/package-firewall/reference/responses/#rules)), plus fields such as `score` and `threshold` |
-| `upstreamUrl`, `upstreamPosition` | The mirror that answered and its place in the mirror order |
+| `details` | The decision's context as JSON: `rule` (see [Rules](/package-firewall/reference/responses/#rules)), `module`, `version`, whichever of `cvss`, `epss` and `cess` are known, and `score` and `threshold` on a score rule; empty for a plain `PASS` |
+| `upstreamUrl`, `upstreamPosition` | The mirror that answered and its place in the mirror order, counted from 1 |
 | `latencyMs` | How long the request took |
 | `statusCode` | The HTTP status the client was sent |
 | `repoFullName` | The repository named in the [credential](/package-firewall/get-started/authentication/#naming-the-repository), or empty |
