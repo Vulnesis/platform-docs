@@ -3,8 +3,8 @@ title: CLI flags, output and cache
 nav: Flags, output and cache
 description: The flags every vulnesis vdb command takes, the order credentials are looked up in, output formats and JSON formatting, the local response cache, and retries.
 order: 2
-sources: [cli/cmd/vdb.go, cli/cmd/root.go, cli/pkg/auth/credentials.go, cli/pkg/auth/auth.go, cli/pkg/vdb/client.go, cli/pkg/vdb/api.go, cli/pkg/vdb/api_v2.go, cli/pkg/cache/cache.go]
-checked: [cli@c77a7656d]
+sources: [cli/cmd/vdb.go, cli/internal/display/render.go, cli/cmd/root.go, cli/pkg/auth/credentials.go, cli/pkg/auth/auth.go, cli/pkg/vdb/client.go, cli/pkg/vdb/api.go, cli/pkg/vdb/api_v2.go, cli/pkg/cache/cache.go]
+checked: [cli@0a8bd159b]
 updated: 23 Dec 2026
 ---
 
@@ -85,7 +85,7 @@ vulnesis vdb vuln CVE-2021-44228 -o json --silent | jq '.[0].cveMetadata'
 
 | `-o` | Output |
 |---|---|
-| `pretty` | Human-readable summary (default). `vdb vuln` prints the id and severity, title and description, then SCORES (CVSS, EPSS, SSVC, an `Exploited` line, published date, vector), a CISA KEV section with the due date and required action when the CVE is listed, affected packages, attack paths and references |
+| `pretty` | Human-readable summary (default). `vdb vuln` prints the id and severity, title and description, then SCORES (CVSS, EPSS, SSVC, an `Exploited` line, published date, vector), a CISA KEV section with the due date and required action when the CVE is listed, affected packages, attack paths and references. The CVSS score, severity, vector and version all come from one metric: the first CVSS 4.0, 3.1 or 3.0 score in the CNA container of the CVE's own record (the one that names its assigner), then in the ADP containers, then in the other records' CNA containers, and a CVSS 2.0 score only when none of them has a newer one |
 | `json` | The API's JSON, re-indented. Takes the indent and highlight flags |
 | `yaml` | The same data as YAML |
 | A path | On commands with `-o <file>` in [their flags](/vdb-api/cli/commands/), writes the response body to that file |
