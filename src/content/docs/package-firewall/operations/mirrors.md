@@ -5,10 +5,12 @@ description: How the Package Firewall chooses an upstream mirror, the defaults p
 order: 1
 sources: [package-firewall/internal/upstream/mirror.go, package-firewall/internal/handler/deps.go, package-firewall/internal/ecosystem/ecosystem.go, vdb-site/api/internal/handler/package_firewall_mirrors.go, vdb-site/api/internal/handler/package_firewall_probe.go, cli/cmd/config.go]
 checked: [package-firewall@333285f, vdb-site@1a06d67, cli@4c8c3b7]
-updated: 22 Dec 2026
+updated: 23 Dec 2026
 ---
 
 Each ecosystem has an ordered list of upstream mirrors per organization. The firewall fetches from them in ascending `priority` and serves the first `2xx`.
+
+![The Registries page with PyPI selected, its upstream chain with pypi.org answering, and known public PyPI mirrors to add as last](/img/package-firewall-mirrors-spot-v2-dark.webp)
 
 ## How a mirror is chosen
 

@@ -1,16 +1,16 @@
 ---
 title: The workflow builder
 nav: Builder
-description: The canvas you build workflows on. The node palette, which agents a step can dispatch, the decision inspector's statistics, and the handoff map.
+description: The editor you build workflows in. The node palette, which agents a step can dispatch, the decision inspector's statistics, and the handoff map.
 order: 2
 sources: [vdb-site/docs/factory.md, vdb-site/api/internal/handler/factory_palette.go]
 checked: [vdb-site@284f1d6, website@a31d470]
-updated: 28 Oct 2026
+updated: 23 Dec 2026
 ---
 
-The builder is the canvas on the Workflows page. You drag steps from the palette, connect them, and edit each one in the inspector on the right. Changes are saved to the draft. See [Workflow graphs](/software-factory/workflows/graphs/) for saving, publishing and dry runs.
+The builder is the editor on the Workflows page. It shows the workflow as cards in run order, with the artifact passed between two cards named on the connector. Choose a palette item to add a step after the selected card, or drag it onto a card. Select a card to edit it in the inspector on the right; the selected card has **Move up**, **Move down** and **Delete**. Changes are saved to the draft. See [Workflow graphs](/software-factory/workflows/graphs/) for saving, publishing and dry runs.
 
-![The workflow builder with a graph on the canvas and the step inspector open](/img/sf-workflow-builder-dark.webp)
+![The workflow builder with the default pull request review workflow, its webhook trigger for pull requests from this repository selected and open in the inspector](/img/sf-workflow-builder-v2-dark.webp)
 
 ## The palette
 

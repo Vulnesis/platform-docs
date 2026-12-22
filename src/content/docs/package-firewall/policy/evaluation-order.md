@@ -4,10 +4,12 @@ description: The order the Package Firewall checks a package version, what each 
 order: 2
 sources: [package-firewall/internal/policy/checker.go, package-firewall/internal/handler/curation_gate.go, package-firewall/internal/handler/ecosystem_handler.go, package-firewall/internal/fw/fw.go]
 checked: [package-firewall@901bcfb]
-updated: 22 Dec 2026
+updated: 23 Dec 2026
 ---
 
 The first matching step decides. Each blocked step returns the status for its reason; see [Block responses](/package-firewall/reference/responses/).
+
+![The threat signals on the Rules page, each with the HTTP status the client receives and its blocks in 30 days, above the score thresholds](/img/package-firewall-policy-spot-v2-dark.webp)
 
 | # | Step | Reason | `details.rule` | Status | Allow entry waives it |
 |---|---|---|---|---|---|

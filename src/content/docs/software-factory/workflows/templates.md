@@ -4,12 +4,12 @@ description: Ready-made workflows you start from. How the Templates page ranks s
 order: 24
 sources: [vdb-site/docs/factory.md, vdb-site/api/internal/handler/factory_templates.go, vdb-site/api/internal/handler/factory_templates_events.go, vdb-site/api/internal/handler/factory_templates_signals.go]
 checked: [vdb-site@284f1d6, website@a31d470]
-updated: 21 Dec 2026
+updated: 23 Dec 2026
 ---
 
 A template is a complete workflow (triggers, steps, limits) that passes the same strict checks as anything you publish. The Templates page (`/resolve/factory-templates`) lists them by category: Security, Testing, Delivery, Hygiene, Provenance and Operations. The [template catalogue](/software-factory/reference/templates/) lists every one by id.
 
-![The Templates page with suggested templates and their flows](/img/sf-templates-dark.webp)
+![The Templates page with template cards showing each one's steps, trigger, token range per run and output](/img/sf-templates-v2-dark.webp)
 
 ## Using a template
 

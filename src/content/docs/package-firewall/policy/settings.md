@@ -4,10 +4,12 @@ description: Every Package Firewall policy setting, its CLI flag, API field and 
 order: 1
 sources: [saas/prisma/models/package-firewall.prisma, cli/cmd/config.go, vdb-site/api/internal/handler/package_firewall.go, vdb-site/api/internal/handler/package_firewall_lists.go, package-firewall/internal/types/types.go, package-firewall/internal/policy/checker.go, package-firewall/internal/handler/ecosystem_handler.go, package-firewall/internal/handler/proxy.go, package-firewall/internal/ecosystem/ecosystem.go]
 checked: [package-firewall@77cd1a5, cli@4c8c3b7, vdb-site@1a06d67, saas@50cedf37]
-updated: 22 Dec 2026
+updated: 23 Dec 2026
 ---
 
 One policy per organization applies to every ecosystem your organization can use (the free ones and, with the Package Firewall add-on, the rest). Set it on the [Rules](https://package-firewall.vulnes.is/rules) page of the Package Firewall app, or with `vulnesis config set package-firewall`. The proxy picks up a change within 60 seconds.
+
+![The Rules page with CVSS, EPSS and CESS score thresholds, a three day wait before trusting a new release with its block count, and version lag off](/img/package-firewall-thresholds-spot-v2-dark.webp)
 
 ## Settings
 
