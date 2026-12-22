@@ -3,7 +3,7 @@ title: Reading the results
 description: How the SAST terminal report groups findings by rule, how --explain shows the evidence for a rule or file, and how test and vendored code are recognised.
 order: 1
 sources: [cli/internal/report/code.go, cli/internal/report/testdata/code_rules_110.golden, cli/cmd/scan_explain.go, cli/internal/testsuite/attribute.go, cli/internal/testsuite/detect.go, cli/internal/scanopts/surface.go]
-checked: [cli@c77a7656d]
+checked: [cli@c46c6c7a9]
 updated: 23 Dec 2026
 ---
 
@@ -35,8 +35,8 @@ In a terminal, `vulnesis sast` groups findings by rule, the way the dependency r
 
  NEXT ──────────────────────────────────────────────────────────────────────────────────────────
 
-   vulnesis sast --explain VNX-GO-014            the rule, and all 15 places with the matched code
-   vulnesis sast -v                              one snippet per rule, and every file it fired in
+   vulnesis sast --explain VNX-GO-014            the rule, and the code in 15 places
+   vulnesis sast -v                              a snippet per rule, and every file
    vulnesis sast --show tests                    rank test code with the rest
    vulnesis sast --exclude schemas/third_party/  stop scanning code you did not write
 ```

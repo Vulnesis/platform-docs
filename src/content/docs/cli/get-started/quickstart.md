@@ -3,7 +3,7 @@ title: Quickstart
 description: Scan a project, read the result, replay it offline, and turn it into a failing check, in five commands.
 order: 3
 sources: [cli/cmd/scan.go, cli/cmd/report.go, cli/internal/scanopts/surface.go, cli/cmd/exit_codes.go]
-checked: [cli@c77a7656d]
+checked: [cli@c46c6c7a9]
 updated: 23 Dec 2026
 ---
 
@@ -60,8 +60,8 @@ vulnesis scan
 
  NEXT ─────────────────────────────────────────────────────────────────────────
 
-   vulnesis sast --explain VNX-1395
-   vulnesis scan -v
+   vulnesis sast --explain VNX-1395  the rule, and the code in 2 places
+   vulnesis scan -v                  a snippet per rule, and every file
 
   ✔ wrote     .vulnesis/sbom.cdx.json  SBOM
   ✔ wrote     .vulnesis/memory.yaml  memory

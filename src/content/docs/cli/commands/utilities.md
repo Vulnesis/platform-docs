@@ -4,7 +4,7 @@ nav: Utilities
 description: vulnesis with no command, vulnesis version, vulnesis update and vulnesis env.
 order: 10
 sources: [cli/cmd/root.go, cli/cmd/version.go, cli/cmd/update.go, cli/cmd/env.go, cli/internal/update/updater.go, cli/internal/config/config.go, cli/cmd/env_render.go]
-checked: [cli@c77a7656d]
+checked: [cli@c46c6c7a9]
 updated: 23 Dec 2026
 ---
 
@@ -22,7 +22,7 @@ Prints the banner, then runs an authentication health check. Each source is chec
    ██  ██      ▀▄ ▄▀ █  █ █ █  █ █▄▄█ █▄▄▄ █ █▄▄▄
      ██         ▀▄▀  █▄▄█ █ █  █ █▄▄▄ ▄▄▄█ █ ▄▄▄█
 
-  v0.5.0 · community · package firewall off
+  v0.5.1 · community · package firewall off
 
   ✔ Authentication healthcheck  ━━━━━━━━━━━━━━━━━━━━━━━━  6 of 6  authentication healthcheck complete
 

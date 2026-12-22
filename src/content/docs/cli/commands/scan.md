@@ -3,7 +3,7 @@ title: scan
 description: vulnesis scan runs every scanner in one pass over a directory, prints one verdict, writes one SBOM and applies one set of gates, with every flag and output.
 order: 1
 sources: [cli/cmd/scan.go, cli/cmd/scan_report.go, cli/cmd/scan_help.go, cli/internal/scanopts/surface.go, cli/internal/scanopts/failon.go, cli/internal/scanopts/deployment.go, cli/internal/scanopts/authorship.go, cli/internal/report/options.go, cli/cmd/quality_gate_enforce.go, cli/cmd/scan_jail.go]
-checked: [cli@c77a7656d, vdb-api@6df53b3]
+checked: [cli@c46c6c7a9, vdb-api@6df53b3]
 updated: 23 Dec 2026
 ---
 
@@ -68,8 +68,8 @@ Each pass prints a headline with its verdict, groups that say what to do, and a 
 
  NEXT ─────────────────────────────────────────────────────────────────────────
 
-   vulnesis sast --explain VNX-1395
-   vulnesis scan -v
+   vulnesis sast --explain VNX-1395  the rule, and the code in 2 places
+   vulnesis scan -v                  a snippet per rule, and every file
 
   ✔ wrote     .vulnesis/sbom.cdx.json  SBOM
   ✔ wrote     .vulnesis/memory.yaml  memory
