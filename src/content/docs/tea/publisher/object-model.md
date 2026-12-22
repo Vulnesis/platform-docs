@@ -5,7 +5,7 @@ description: The products, components, releases, collections, artifacts and dist
 order: 1
 sources: [saas/prisma/models/tea-publisher.prisma, vdb-site/api/internal/handler/tea_publisher_handlers.go, vdb-site/api/internal/handler/tea_publisher_update.go, vdb-site/api/internal/handler/tea_ids.go, tea-spec/spec/publisher/README.md]
 checked: [saas@50cedf37, vdb-site@1a06d67, tea-spec@6c93819]
-updated: 02 Nov 2026
+updated: 23 Dec 2026
 ---
 
 Everything you publish is stored per organisation and served through the same API as the objects projected from your scans. A consumer cannot tell the two apart.
@@ -50,6 +50,8 @@ A product is what somebody buys or installs. A component is a thing that ships. 
 ## Collections
 
 A collection is the versioned list of artifacts for one release. Its UUID is the release UUID, and exactly one of the product release or component release owns it.
+
+![Collection v2 of the Vulnesis/belai v0.5.1 product release, marked latest after an artifact was added: a bill of materials and an attestation, each with its media type and SHA-256](/img/tea-release-spot-v2-dark.webp)
 
 | Field | Notes |
 |---|---|

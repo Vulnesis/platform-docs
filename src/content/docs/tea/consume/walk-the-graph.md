@@ -4,7 +4,7 @@ description: List products, follow a product release to its component releases, 
 order: 2
 sources: [vdb-site/api/internal/handler/tea_v1_routes.go, vdb-site/api/internal/handler/tea_v1_catalogue.go, tea-spec/spec/openapi.yaml]
 checked: [vdb-site@1a06d67, tea-spec@6c93819]
-updated: 02 Nov 2026
+updated: 23 Dec 2026
 ---
 
 These requests are unauthenticated and return Vulnesis's public records. Responses are trimmed. Base: `https://www.vulnes.is/tea/v1.0.0`.
@@ -117,6 +117,8 @@ curl -s 'https://www.vulnes.is/tea/v1.0.0/componentRelease/e5a33f26-8056-5f16-a9
 | `distributions` | How to obtain the release: files with checksums, and channels such as Homebrew with no single file |
 | `latestCollection` | The evidence about the release: SBOMs, VEX, attestations |
 | `latestCollection.uuid` | The same as the release UUID. Collections are versioned, not separately identified. |
+
+![The Vulnesis/cli v0.5.1 component release in the TEA Explorer: its distributions, each with a download link and a SHA-256 checksum](/img/tea-component-release-spot-v2-dark.webp)
 
 > [!CAREFUL] Distribution checksums are the publisher's claim
 > Vulnesis does not host distribution files. Check the checksum against the file you download.

@@ -5,7 +5,7 @@ description: Vulnesis runs an OWASP Transparency Exchange API server for SBOMs, 
 order: 1
 sources: [vdb-site/api/internal/handler/tea_routes.go, vdb-site/api/internal/handler/tea_v1_routes.go, vdb-site/api/main.go, saas/prisma/models/tea-publisher.prisma, cli/cmd/tea.go, cli/pkg/tea/client.go, tea-spec/README.md]
 checked: [vdb-site@1a06d67, saas@50cedf37, cli@4c8c3b71c, tea-spec@6c93819]
-updated: 04 Nov 2026
+updated: 23 Dec 2026
 ---
 
 TEA is for software producers who must hand customers, regulators or the public the SBOMs, VEX and attestations for each release, and for consumers who want to fetch that evidence from a standard API, starting from one identifier. Uploading an SBOM with [`vulnesis upload`](/cli/commands/upload/) or a scan puts it in your own organisation for your own findings. Publishing to TEA makes it available to people outside your organisation, release by release, under an access policy you set.
@@ -61,6 +61,8 @@ Both answer through the same API, so a consumer cannot tell which half an object
 ## Resolve Platform
 
 The TEA Explorer and publishing workspace are at `https://www.vulnes.is/resolve/tea` and `https://www.vulnes.is/resolve/tea/publish`. Publishing requires the Pro plan or above.
+
+![The publish form with the repository Vulnesis/belai picked and version 0.1.0 set, beside the list of the 4 writes it will make. It is a draft: nothing is written yet, and the release stays private to your organisation](/img/tea-publish-spot-v2-dark.webp)
 
 ## GitHub Actions
 
