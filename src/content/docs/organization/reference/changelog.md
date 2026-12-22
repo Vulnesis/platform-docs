@@ -1,0 +1,19 @@
+---
+title: Changelog
+nav: Changelog
+description: Changes to the Vulnesis service that can change your scan results, with the date each took effect, what you may notice and what to do.
+order: 2
+sources: [vdb-api/internal/handler/cvss_pick.go, vdb-api/internal/handler/v2_cli_sca.go, vdb-api/internal/handler/v2_triage.go, vdb-api/internal/handler/v2_remediation_plan.go]
+checked: [vdb-api@d848eed, cli@0a8bd159b]
+updated: 23 Dec 2026
+---
+
+Changes to the Vulnesis service that can change your results.
+
+## DATE_PLACEHOLDER: Corrected severity ratings
+
+Some vulnerabilities have two CVSS ratings: one on the old 2.0 scale and one on the current 3.x or 4.0 scale. Since 26 May 2026, our scans could use the 2.0 rating when its number was higher. The 2.0 scale has no critical level, so some critical vulnerabilities were reported as high. A smaller number were rated too high. Scans now use the 3.x or 4.0 rating whenever there is one.
+
+What you may notice: a [quality gate](/quality-gates/get-started/overview/) that blocks critical vulnerabilities may stop a build that passed before. A gate that blocks high or medium may pass a build that it stopped before.
+
+What to do: run your scans again and review any new critical results. The correction is in our service, so scans need no CLI update. If you run Vulnesis on your own servers, [update the API image](/onprem/components/vdb-api/#image) to get it. Results saved earlier keep their old rating. Separately, the on-screen rating in `vdb vuln` could also be wrong; [CLI v0.5.3](/cli/get-started/install/) corrects that.
