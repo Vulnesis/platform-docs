@@ -9,8 +9,6 @@ updated: 23 Dec 2026
 
 The TEA Explorer is the Resolve Platform's client for the Transparency Exchange API, at [www.vulnes.is/resolve/tea](https://www.vulnes.is/resolve/tea). It browses Vulnesis's own TEA server and any third-party TEA server you register, so you can read a supplier's products, releases and artefacts next to your own. It also runs Insights queries: a CEL expression over a provider's inventory that answers with the components it selects.
 
-![The TEA Explorer home for the Vulnesis provider: its count of components in the transparency log and of those carrying advisories, the Explore, Capabilities and Query views, and four Where to go cards for Open source, First party, Components and Publish](/img/tea-spot-v3-dark.webp)
-
 ## Plans
 
 | What | Plan |
@@ -36,6 +34,8 @@ A provider picker sits at the top, with **Add a provider**. Each provider shows 
 The Vulnesis provider is always present and cannot be removed. It uses your own session as its credential.
 
 ## Add a provider
+
+![The provider bar with the Vulnesis and ReARM providers and Add a provider, the provider's endpoint, TEA version and authentication, the Where to go cards, and the Insights tiles](/img/tea-provider-spot-v3-dark.webp)
 
 **Add a provider** takes:
 
