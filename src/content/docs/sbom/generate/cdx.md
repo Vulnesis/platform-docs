@@ -3,7 +3,7 @@ title: vulnesis cdx
 description: Generate one local CycloneDX SBOM from manifests, installed packages, container files, pipelines, scripts and compiled binaries, with no network calls.
 order: 1
 sources: [cli/cmd/cdx.go, cli/internal/scanopts/deployment.go, cli/internal/scanopts/authorship.go, cli/internal/cdx/authorship.go, cli/internal/cdx/local.go, cli/internal/cdx/cyclonedx.go]
-checked: [cli@0a8bd159b]
+checked: [cli@77b5ced67]
 updated: 23 Dec 2026
 ---
 
@@ -142,7 +142,7 @@ A component inferred from a command is graded as an inference: the command may b
 
 ## Existing findings are kept
 
-The default output path is the same file `vulnesis scan` and `vulnesis sca` use as scan memory. Those scans write each CVSS rating with the `method` of its vector's CVSS version: `CVSSv4`, `CVSSv31`, `CVSSv3` or `CVSSv2`. When that file already carries `vulnerabilities`, including VEX analysis, `cdx` copies those entries into the new document. A component one of them references that this run did not find again is kept and marked `vulnetix:sbom/carried-over`. An inventory run never deletes finding history.
+The default output path is the same file `vulnesis scan` and `vulnesis sca` use as scan memory. Those scans write each CVSS rating with its `vector` and the `method` of that vector's CVSS version: `CVSSv4`, `CVSSv31`, `CVSSv3` or `CVSSv2`. A rating the file already holds keeps its vector when `cdx` copies it. When that file already carries `vulnerabilities`, including VEX analysis, `cdx` copies those entries into the new document. A component one of them references that this run did not find again is kept and marked `vulnetix:sbom/carried-over`. An inventory run never deletes finding history.
 
 ## Signature sidecars
 
