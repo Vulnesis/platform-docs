@@ -4,7 +4,7 @@ description: "The S3-compatible bucket that holds archived upstream files, explo
 order: 2
 sources: ["onprem-k3s/deploy/garage", "onprem-k3s/scripts/s3", "onprem-k3s/deploy/processors/common.yaml", "onprem-k3s/deploy/vdb-api/vdb-api.yaml", "vdb-api /v2/raw routes"]
 checked: ["onprem-k3s@a194b46", "vdb-api@9efc6d4"]
-updated: "23 Dec 2026"
+updated: 24 Dec 2026
 ---
 The object store keeps what does not belong in Postgres: the upstream files the processors fetched, exploit and proof-of-concept files, and what the CLI uploads with scans. Any S3-compatible store works. The reference deployment runs Garage on one node.
 
@@ -52,7 +52,7 @@ onprem-k3s sets `ORIGIN_PROXY` to `stored-first` in `deploy/vdb-api/vdb-api.yaml
 
 Set `stored-only` for an install without internet access. With a publisher allowed, the API contacts only `raw.githubusercontent.com` (MITRE CVE and GHSA), `api.osv.dev`, `euvdservices.enisa.europa.eu`, `security.access.redhat.com` and `msrc.microsoft.com`, over HTTPS, and sends no customer header, id or key.
 
-A record that is neither stored nor published answers 404. When no copy is stored and the publisher fails, the answer is 503 with `Retry-After`, never 404. `X-Vulnetix-Sha256` is the SHA-256 of the bytes sent, and `X-Vulnetix-Source-Url` names the publisher's address when the record came from there.
+A record that is neither stored nor published answers 404. When no copy is stored and the publisher fails, the answer is 503 with `Retry-After`, never 404. `X-Vulnetix-Sha256` is the SHA-256 of the bytes sent. `X-Vulnetix-Source-Url` names the publisher's address when the record came from there, and `/v2/raw` sends `X-Vulnetix-R2-Path` instead when your stored copy answered. The `/v2/archive-files/` documents send none of these headers.
 
 `/v2/raw/sources` reports whether each source is available. The newest archived version of a stored record is returned. Each processor page states what it archives.
 
