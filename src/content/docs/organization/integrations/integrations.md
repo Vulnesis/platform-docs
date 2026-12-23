@@ -25,6 +25,8 @@ A gated part of `GET /v1/integrations` comes back empty with an `_entitlements` 
 
 The Vulnesis GitHub App gives Vulnesis read access to your repositories and, where you grant it, write access for issues, pull requests and alert dismissals. Repository scope, code scanning alerts, GitHub Issues delivery, the manifest curator and the Software Factory all use it.
 
+A [board](/software-factory/workforce/board/) project can link to a repository through the App to [mirror its cards to issues](/software-factory/control/issue-mirroring/). That needs the App's write access to issues (`canWriteIssues` below).
+
 ### Installing
 
 1. **Integrations › GitHub › Install** (`GET /v1/integrations/github/install/start` returns the URL). The install carries a signed state, so the installation is bound to your organisation when GitHub sends you back.

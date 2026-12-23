@@ -53,7 +53,7 @@ Cards a workflow's crew step writes carry a factory summary on the Board: the ru
 
 **Send to workflow** on selected cards starts a run of a published workflow for each card, sent as one request per repository. A card that does not say which repository it belongs to cannot be sent.
 
-A card's **GitHub** tab shows its issue and the sync history, and the drawer's **Sync now** syncs it (1 to 3 GitHub calls). **Classify** tags a finished card that has a pull request with the kind of change it made (a fix for a scanner finding of a given kind, or an ordinary defect), asked of Jev.
+A card's **GitHub** tab shows its issue and the sync history, and under **Earlier issues** links the issues it synced with before its project was linked to another repository or unlinked, and the drawer's **Sync now** syncs it (1 to 3 GitHub calls). **Classify** tags a finished card that has a pull request with the kind of change it made (a fix for a scanner finding of a given kind, or an ordinary defect), asked of Jev.
 
 ## Quality and duplicates
 

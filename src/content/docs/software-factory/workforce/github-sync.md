@@ -5,7 +5,7 @@ description: How a board card and an issue on GitHub, GHES, Gitea, Forgejo or Gi
 order: 11
 sources: [vdb-site/docs/belai-github-sync.md, website/.repo/belai-github-sync.md, vdb-site/api/internal/handler/belai_github.go, vdb-site/api/internal/handler/belai_github_engine.go]
 checked: [vdb-site@597344c, website@58b9ffa]
-updated: 28 Oct 2026
+updated: 23 Dec 2026
 ---
 
 A board card and a GitHub issue can be kept as one record that either side can edit. GitHub is optional: a board with nothing bound works as before. The [Issue mirroring](/software-factory/control/issue-mirroring/) section of the Repos page is where you see and change every binding; this page explains the sync itself.
@@ -16,11 +16,11 @@ A binding signs in one of two ways:
 
 | Sign-in | How |
 |---|---|
-| GitHub App | Your installation's token, cached for 40 minutes |
+| GitHub App | Your installation's token, cached for 40 minutes. The installation needs write access to issues. |
 | A token in the Secrets Vault | The first `GITHUB_TOKEN` entry in your vault that can write issues on the repository. Its entry is remembered on the binding. |
 | A forge connection | For a repository on GHES, Gitea, Forgejo or GitLab: the [connection's](/software-factory/control/forge-connections/) bot, with `via: "connection"`. Its own webhooks bring the issue events, so the binding makes no hook. |
 
-If no sign-in can write issues, the binding's status is `lost_access`.
+Linking a project is refused with "has issues turned off, or this sign-in cannot write them" when the repository has issues turned off or the sign-in cannot write them. If a linked sign-in later loses that access, the binding's status is `lost_access`.
 
 > [!CAREFUL] What differs off GitHub
 > Issue deliveries match a binding by host and name, so a Gitea issue never reaches a GitHub binding of the same name. Gitea, Forgejo and GitLab issues have no close reason, so the card keeps "not planned" on the board only. Gitea names labels by id; the factory resolves them, and creates a missing one.
@@ -79,6 +79,8 @@ At most 30 issues are created per binding per pass, because GitHub throttles cre
 ## Projects and repositories
 
 A card's project key is the checkout it was filed in, so the same repository checked out on two machines, or in two worktrees, has two keys. The sync binds a key to a repository, and the settings list folds the keys of one repository into one row, so each repository is listed once.
+
+Linking a project to a different repository, or removing its link, starts fresh. Its cards stop syncing with the old issues, and the issues and cards themselves are not changed. A repository webhook the sync made for a token binding is removed. Each card's GitHub tab lists the issues it used to sync with under **Earlier issues**. A renamed or transferred repository keeps its links.
 
 ## When it fails
 

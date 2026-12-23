@@ -4,7 +4,7 @@ description: How a board card and a GitHub issue are kept as one record, what ea
 order: 3
 sources: [vdb-site/docs/factory.md, vdb-site/docs/belai-github-sync.md, vdb-site/api/internal/handler/factory_repos.go]
 checked: [vdb-site@597344c]
-updated: 28 Oct 2026
+updated: 23 Dec 2026
 ---
 
 When mirroring is on, a [board](/software-factory/workforce/board/) card and its GitHub issue are one record that either side can edit. The Repos page has an **Issue mirroring** section that shows every binding at once. This page explains what it shows. The sync itself is described in [Issue sync](/software-factory/workforce/github-sync/).
@@ -31,6 +31,8 @@ A **binding** ties one board project to one repository. Its **mode** is the repo
 | `off` | None. The binding stays but sends nothing. |
 
 **Inbound** decides whether a new issue on GitHub becomes a card in Review.
+
+A binding signs in through the GitHub App, which needs write access to issues, or a `GITHUB_TOKEN` from your vault. Binding a project to a different repository, or stopping its mirroring, starts fresh: its cards stop syncing with the old issues, and neither the issues nor the cards change. A card's GitHub tab lists those old issues under **Earlier issues**. A renamed or transferred repository keeps its binding.
 
 Each binding row shows a status and how changes reach it:
 
