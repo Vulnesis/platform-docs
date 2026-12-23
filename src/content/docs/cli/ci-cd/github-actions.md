@@ -414,7 +414,7 @@ The action installs the CLI with the install script (checking its checksum and, 
 | `tea-version` | No | the tag, on a tag run | Release version |
 | `tea-date` | No | | Release date (RFC 3339). Set it for a version that is not a git tag, so a re-run republishes the same release. |
 | `tea-pre-release` | No | `false` | Mark as a pre-release |
-| `tea-visibility` | No | private | `private`, `shared` or `public`. Public cannot be undone. |
+| `tea-visibility` | No | none | `private`, `shared` or `public`. Public cannot be undone. `private` is stored as `internal`: the CLI cannot set `private` yet. |
 | `tea-dry-run` | No | `false` | Print what would be published, publish nothing |
 | `config-path` | No | `.vulnesis/config` | Documents, one file or directory per line |
 | `config-manager` | No | `gitops:<owner/repo>` | Manager the documents are declared by |

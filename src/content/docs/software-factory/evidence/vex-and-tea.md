@@ -4,7 +4,7 @@ nav: VEX and TEA
 description: How the security crew's verdicts become OpenVEX documents, and how releases are published to the Transparency Exchange.
 order: 11
 sources: [belai/internal/vex, vdb-site/docs/factory.md, vdb-site/docs/factory-engine.md]
-checked: [belai@35506b9, vdb-site@284f1d6]
+checked: [belai@35506b9, vdb-site@6deecb0]
 updated: 23 Dec 2026
 ---
 
@@ -27,7 +27,7 @@ The Transparency Exchange (TEA) publishes your releases with their SBOMs and att
 | `tea.publish` | `on_release_tag`, `on_merge_main`, `never` | `on_release_tag` | When the factory publishes |
 | A repository's **TEA publish** switch | on, off | | Whether this repository publishes at all |
 | A `tea_publish` output's `when` | the same values | | Overrides the tenant setting for that workflow |
-| A `tea_publish` output's `visibility` | `private`, `public` | | Who can read the release |
+| A `tea_publish` output's `visibility` | `internal`, `private`, `public` | `internal` | Who can read the release. A run publishes `private` as `internal`. |
 
 TEA releases appear in a run's evidence, in the scanner matrix with how stale each is, and as `tea` events. The `sf:sbom` label builds the SBOM at HEAD and publishes it.
 

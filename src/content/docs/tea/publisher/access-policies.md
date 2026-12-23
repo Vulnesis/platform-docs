@@ -1,23 +1,32 @@
 ---
 title: Access policies
-description: How private, shared and public visibility is declared on TEA objects, inherited and narrowed from product to artifact, and shared with named organisations.
+description: The four TEA access levels, internal, shared, private and public, and how they are declared, inherited, narrowed and shared with named organisations.
 order: 2
 sources: [saas/prisma/models/tea-publisher.prisma, vdb-site/api/internal/handler/tea_publisher_access.go, vdb-site/api/internal/handler/tea_publisher_handlers.go, vdb-site/api/internal/handler/tea_repo_visibility.go, cli/pkg/tea/objects.go]
-checked: [saas@50cedf37, vdb-site@1a06d67, cli@4c8c3b71c]
-updated: 02 Nov 2026
+checked: [saas@50cedf37, vdb-site@6deecb0, cli@4c8c3b71c]
+updated: 23 Dec 2026
 ---
 
 TEA says how transparency data is fetched, not who may fetch it. The Vulnesis publisher adds an access policy to every object it stores.
 
-## Visibility
+## Levels
 
-| Value | Who can read |
-|---|---|
-| `private` | Your organisation only. The default when nothing on the chain declares a policy. |
-| `shared` | Your organisation and the organisations named in `sharedWith`. Readers must authenticate. |
-| `public` | Anyone, without a credential |
+A record your organisation publishes has one of four levels, narrowest first.
+
+| Level | Who can read it | Can be narrowed later |
+|---|---|---|
+| `internal` | Your organisation only. The default when nothing on the chain declares a policy. | It is the narrowest |
+| `shared` | Your organisation and the organisations named in `sharedWith`, once they sign in | Yes. You can revoke a grant at any time. |
+| `private` | Anyone signed in to a Vulnesis account, free accounts included, by direct link | Yes, for new readers. Anything already fetched stays fetched. |
+| `public` | Anyone, without signing in | Yes, for new readers. Anything already fetched, mirrored or cached stays out. |
+
+Records set to `private` before 23 Dec 2026 meant your organisation only. They are now `internal`, so nobody gained access.
 
 The wire format is lowercase; the server also accepts uppercase. Any other value is `400 INVALID_REQUEST`.
+
+## Choosing a level in Resolve
+
+The publish form at `https://www.vulnes.is/resolve/tea/publish` and the sharing control on a published object offer the four levels as **Internal**, **Shared**, **Private** and **Public**. Internal is the default. Public needs a tick box to confirm before it can be saved. Publishing requires the Pro plan or above.
 
 ## Inheritance
 
@@ -27,7 +36,7 @@ A policy attaches to one object: a product, component, product release, componen
 artifact → collection → release → product (or component)
 ```
 
-The effective visibility is the narrowest declaration anywhere on that chain, not the nearest. An artifact declared `public` under a product later set to `private` is private.
+The effective visibility is the narrowest declaration anywhere on that chain, not the nearest. An artifact declared `public` under a product later set to `internal` is internal.
 
 | Rule | Effect |
 |---|---|
@@ -37,7 +46,7 @@ The effective visibility is the narrowest declaration anywhere on that chain, no
 | `shared` at several levels | The grants intersect, and the earliest expiry applies. A grant on a child cannot create an entitlement its parent withheld. |
 
 > [!WHY] Narrow only
-> If a child could widen, marking a product private would promise nothing: any artifact under it could be made public on its own.
+> If a child could widen, marking a product internal would promise nothing: any artifact under it could be made public on its own.
 
 ## Share grants
 
@@ -48,9 +57,11 @@ The effective visibility is the narrowest declaration anywhere on that chain, no
 | `grantedAt` | RFC 3339, set by the server |
 | `expiresAt` | RFC 3339, optional. A value that does not parse is treated as already expired. |
 
-## Making an object public
+## Confirming private and public
 
 `PUT /accessPolicy/{uuid}` with `visibility: public` requires `?confirm=public`. Without it the server answers `400 INVALID_REQUEST`: whatever is fetched while an object is public stays fetched. `vulnesis tea share --visibility public` and `tea release --visibility public` add the parameter for you.
+
+`visibility: private` requires `?confirm=authenticated`. Without it the policy is stored as `internal`; see [HTTP API](/tea/publisher/http-api/#private-records). The CLI cannot set `private` yet; see [Publishing with the CLI](/tea/cli/publishing/#tea-share).
 
 ## Reading a policy
 
@@ -60,8 +71,9 @@ The effective visibility is the narrowest declaration anywhere on that chain, no
 {
   "uuid": "6502fa11-6497-5ee2-8182-72f2caa3d549",
   "declared": { "visibility": "public" },
-  "effective": { "visibility": "private" },
-  "inheritedFrom": "54e8820d-0803-5a4f-858d-88a279486564"
+  "effective": { "visibility": "internal" },
+  "inheritedFrom": "54e8820d-0803-5a4f-858d-88a279486564",
+  "audience": "organization"
 }
 ```
 
@@ -70,6 +82,8 @@ The effective visibility is the narrowest declaration anywhere on that chain, no
 | `declared` | The object's own policy. Absent when it inherits. |
 | `effective` | What is enforced |
 | `inheritedFrom` | The object whose declaration made `effective` narrower, when one did |
+| `audience` | Who can read the object: `organization`, `named`, `authenticated` or `public` |
+| `notice` | In a `PUT` answer, when the level stored is not the level sent |
 | `source`, `repository` | For a scan-derived record: `source: "repository"` and the `owner/name` whose visibility it follows |
 
 The gap between `declared` and `effective` is where accidental disclosure hides, so both are reported.

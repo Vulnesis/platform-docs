@@ -5,7 +5,7 @@ description: Read a product's releases and artifacts from a TEA server with vuln
 order: 1.5
 sources: [cli/cmd/tea.go, cli/cmd/tea_release.go, cli/pkg/tea/client.go, cli/tea-release/action.yml]
 checked: [cli@v4.17.1]
-updated: 04 Nov 2026
+updated: 23 Dec 2026
 ---
 
 This page reads a published release from the Vulnesis TEA server, then publishes a release of your own with its SBOM and VEX.
@@ -114,4 +114,4 @@ Without a visibility the release stays readable only inside your organisation. A
 - [tea release](/tea/cli/release/) for checksums, install channels and re-runs.
 - [Reading with the CLI](/tea/cli/reading/) for paging, TEIs and other servers.
 - [Catalogues and authentication](/tea/consume/catalogues-and-auth/) for the open source catalogue.
-- [Access policies](/tea/publisher/access-policies/) for `private`, `shared` and `public`.
+- [Access policies](/tea/publisher/access-policies/) for `internal`, `shared`, `private` and `public`.

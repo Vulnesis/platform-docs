@@ -3,7 +3,7 @@ title: Output node
 description: The step that writes a run's result back as draft pull requests, comments, reviews, merge conflict cards, TEA releases, VEX and notifications, with every key.
 order: 16
 sources: [vdb-site/docs/factory.md, vdb-site/docs/factory-engine.md, vdb-site/api/internal/handler/factory_engine_node_output.go, vdb-site/api/internal/handler/factory_engine_candidates.go, vdb-site/api/internal/handler/factory_engine_review.go, vdb-site/api/internal/handler/factory_engine_approve.go, vdb-site/api/internal/handler/factory_engine_conflicts.go]
-checked: [vdb-site@952c724]
+checked: [vdb-site@6deecb0]
 updated: 23 Dec 2026
 ---
 
@@ -90,7 +90,7 @@ Publishes to the Transparency Exchange when the repository has TEA on and `when`
 | Key | Values |
 |---|---|
 | `when` | `on_release_tag`, `on_merge_main`, `never` |
-| `visibility` | `private`, `public` |
+| `visibility` | `internal` (default), `private`, `public`. A run publishes `private` as `internal`. |
 
 ## vex
 

@@ -98,7 +98,6 @@ jobs:
           tea-files: |
             .vulnesis/sbom.cdx.json
           tea-version: ${{ github.event.release.tag_name }}
-          tea-visibility: private
 ```
 
 `artifact-name` uploads every file the command wrote as one workflow artifact. `attest: true` attests those files with GitHub artifact attestations.
@@ -108,6 +107,7 @@ jobs:
 - `tea-files` is one path or glob per line, and each becomes a positional argument.
 - `tea-product` defaults to the repository. `tea-purl` defaults to `pkg:github/<tea-product>`. `tea-version` defaults to the tag on a tag run.
 - Set `tea-date` for a version that is not a git tag, so a re-run republishes the same release instead of creating another.
+- Without `tea-visibility` a new release is `internal`. `tea-visibility: private` is stored as `internal`: the CLI cannot set `private` yet.
 - `tea-visibility: public` cannot be undone. Use `tea-dry-run: true` first.
 - Artifact upload, attestation and release assets act on files the command wrote. `tea release` publishes files you name, so attest those files in an earlier step.
 

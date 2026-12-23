@@ -4,8 +4,8 @@ nav: HTTP API
 description: Every TEA publication route the Vulnesis server serves at /tea/v1 and /tea/v0.4.0, with request bodies, idempotency, size limits, error codes and HTTP statuses.
 order: 4
 sources: [vdb-site/api/internal/handler/tea_routes.go, vdb-site/api/internal/handler/tea_publisher_handlers.go, vdb-site/api/internal/handler/tea_publisher_update.go, vdb-site/api/internal/handler/tea_publisher_distributions.go, vdb-site/api/internal/handler/tea_publisher_access.go, vdb-site/api/internal/handler/tea_publisher_util.go, vdb-site/api/internal/handler/entitlements.go, tea-spec/spec/publisher/overlay.yaml]
-checked: [vdb-site@1a06d67, tea-spec@6c93819]
-updated: 02 Nov 2026
+checked: [vdb-site@6deecb0, tea-spec@6c93819]
+updated: 23 Dec 2026
 ---
 
 The publication operations are a Vulnesis extension described by the publisher overlay in `tea-spec/spec/publisher/`. They are served beside the consumption API at `https://www.vulnes.is/tea/v1` and `https://www.vulnes.is/tea/v0.4.0`, and not at `/tea/v1.0.0`.
@@ -47,7 +47,7 @@ Send an `Authorization` header (`ApiKey <orgId>:<hmac>`, Basic, or Bearer). Writ
 | `GET /publications` | `listTeaPublications` | |
 | `GET /publications/{uuid}/releases` | `listTeaPublishedReleases` | |
 | `GET /accessPolicy/{uuid}` | `getTeaAccessPolicy` | |
-| `PUT /accessPolicy/{uuid}` | `setTeaAccessPolicy` | `visibility`, `sharedWith`, `publishTo`. `?confirm=public` to go public. |
+| `PUT /accessPolicy/{uuid}` | `setTeaAccessPolicy` | `visibility`, `sharedWith`, `publishTo`. `?confirm=public` for `public`, `?confirm=authenticated` for `private`. |
 
 The four `/publicationTargets` operations are declared by the overlay and not served; see [Publication targets](/tea/publisher/publication-targets/). `DELETE` answers `204`.
 
@@ -69,6 +69,15 @@ curl -s -X PUT "$BASE/artifact/$ARTIFACT/format/0/content" -H "$AUTH" \
   --data-binary @widget.cdx.json
 ```
 
+## Private records
+
+`private` opens a record to every signed-in Vulnesis account, so it needs `?confirm=authenticated` on the request, at `/tea/v1` and at `/tea/v0.4.0`. Without it the policy is stored as `internal`.
+
+- On `PUT /accessPolicy/{uuid}`, the answer then has `effective.visibility: internal`, `audience: organization` and a `notice` that says so and how to repeat the request.
+- On a create or update that carries `accessPolicy`, the same parameter applies. The answer carries no `notice`; read the level back with `GET /accessPolicy/{uuid}`.
+
+`internal` and `shared` need no parameter. See [Access policies](/tea/publisher/access-policies/#levels).
+
 ## Idempotency
 
 Every create accepts an `Idempotency-Key` header. A retry with the same key and the same body returns the first result. The same key with a different body is rejected with `409 VERSION_CONFLICT`, because that is a client bug rather than a retry. `vulnesis tea` sends a key derived from each object's identity.
@@ -89,7 +98,7 @@ Every error is `{ "error": "<code>", "message": "<text>", "field": "<json pointe
 
 | Status | `error` | Typical cause |
 |---|---|---|
-| `400` | `INVALID_REQUEST` | A missing or invalid field, an empty body, `public` without `?confirm=public` |
+| `400` | `INVALID_REQUEST` | A missing or invalid field, an empty body, `public` without `?confirm=public`, a `visibility` other than `internal`, `shared`, `private` or `public` |
 | `400` | `CHECKSUM_MISMATCH` | Uploaded bytes do not match `Content-Digest` |
 | `401` | `UNAUTHORIZED` | No credential, unknown organisation |
 | `403` | `FORBIDDEN` | Plan does not include publishing |
