@@ -80,7 +80,7 @@ At most 30 issues are created per binding per pass, because GitHub throttles cre
 
 A card's project key is the checkout it was filed in, so the same repository checked out on two machines, or in two worktrees, has two keys. The sync binds a key to a repository, and the settings list folds the keys of one repository into one row, so each repository is listed once.
 
-Linking a project to a different repository, or removing its link, starts fresh. Its cards stop syncing with the old issues, and the issues and cards themselves are not changed. A repository webhook the sync made for a token binding is removed. Each card's GitHub tab lists the issues it used to sync with under **Earlier issues**. A renamed or transferred repository keeps its links.
+Linking a project to a different repository, or removing its link, starts fresh. Its cards stop syncing with the old issues, and the issues and cards themselves are not changed. A repository webhook the sync made for a token binding is removed while GitHub still accepts the token; with a revoked or expired token it stays until you delete it in the repository's GitHub settings. Each card's GitHub tab lists the issues it used to sync with under **Earlier issues**. A renamed or transferred repository keeps its links.
 
 ## When it fails
 
