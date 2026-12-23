@@ -4,7 +4,7 @@ nav: "8. DNS and checks"
 description: "Publish the DNS records, get the certificates issued, add source credentials, confirm the processors run, check a CLI scan is saved, run every check."
 order: 10
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/scripts/dns", "onprem-k3s/secrets.tsv", "onprem-k3s/schema/migrations", "vdb-api/internal/handler/v2_packages_org.go"]
-checked: ["onprem-k3s@d5e5d0f", "vdb-api@dca17ef"]
+checked: ["onprem-k3s@a194b46", "onprem-k3s@d5e5d0f", "vdb-api@dca17ef"]
 updated: "24 Dec 2026"
 ---
 This step makes the install reachable by name, gives the processors their source credentials, and proves each layer works.
