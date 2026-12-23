@@ -53,8 +53,8 @@ product ──releases──▶ product release ──components[]──▶ comp
 
 | Source | What appears | Visibility |
 |---|---|---|
-| Your scan history | A product per repository you scanned, with releases and the SBOM, VEX and findings documents each scan produced. Derived on read; nothing is stored. | Follows the repository: `public` if CI last reported it public, otherwise `private` |
-| Objects you publish | Products, components, releases, collections, artifacts and distributions you create with `vulnesis tea` or the API | Your [access policy](/tea/publisher/access-policies/), `private` until you change it |
+| Your scan history | A product per repository you scanned, with releases and the SBOM, VEX and findings documents each scan produced. Derived on read; nothing is stored. | Follows the repository: `public` if CI last reported it public, `private` (your organisation only) if CI reported it private, otherwise `internal` |
+| Objects you publish | Products, components, releases, collections, artifacts and distributions you create with `vulnesis tea` or the API | Your [access policy](/tea/publisher/access-policies/), `internal` until you change it |
 
 Both answer through the same API, so a consumer cannot tell which half an object came from.
 
@@ -62,7 +62,7 @@ Both answer through the same API, so a consumer cannot tell which half an object
 
 The TEA Explorer and publishing workspace are at `https://www.vulnes.is/resolve/tea` and `https://www.vulnes.is/resolve/tea/publish`. Anyone can browse and search the Explorer without an account. Publishing requires the Pro plan or above.
 
-![The publish form with the repository Vulnesis/belai picked and version 0.1.0 set, beside the list of the 4 writes it will make. It is a draft: nothing is written yet, and the release stays private to your organisation](/img/tea-publish-spot-v2-dark.webp)
+![The publish form with the repository Vulnesis/belai picked and version 0.1.0 set, beside the list of the 4 writes it will make. It is a draft: nothing is written yet, and the release stays internal to your organisation](/img/tea-publish-spot-v2-dark.webp)
 
 ## GitHub Actions
 

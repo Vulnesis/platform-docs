@@ -25,7 +25,7 @@ A `pkg:npm/...` or `pkg:pypi/...` purl finds nothing in the open source catalogu
 
 ## What a credential changes
 
-A credential only ever widens what you see: objects your organisation published or scanned, and objects shared with it, in addition to the public ones. It is never needed to read public records from the first-party root, or anything in the open source catalogue. On the open source root a valid credential lifts the signed-out limit.
+A credential only ever widens what you see: objects your organisation published or scanned, objects shared with it, and other organisations' private objects by direct link, in addition to the public ones. It is never needed to read public records from the first-party root, or anything in the open source catalogue. On the open source root a valid credential lifts the signed-out limit.
 
 If you send a credential it must be valid. An unrecognised one is refused with `401`, not downgraded to anonymous, so a stale key fails loudly instead of silently hiding releases.
 
@@ -48,7 +48,7 @@ Without a credential, the open source root allows 300 requests a minute per visi
 
 | Request | Answer | Why |
 |---|---|---|
-| A private object, or one shared with someone else | `404 OBJECT_UNKNOWN` | Saying an object exists but is not yours is itself a disclosure. It also stops a caller probing another tenant's UUIDs. |
+| An internal object, one shared with someone else, or a private object when signed out | `404 OBJECT_UNKNOWN` | Saying an object exists but is not yours is itself a disclosure. It also stops a caller probing another tenant's UUIDs. |
 | An unknown path | `404 OBJECT_UNKNOWN` | The error shape a TEA client can parse |
 | Another tenant's scan-derived records | absent | An inference drawn from scanning someone's code is not published |
 
@@ -61,9 +61,10 @@ The first-party root also projects your own scan history into TEA objects. These
 | What CI last reported for the repository | Visibility |
 |---|---|
 | `public` | `public` |
-| `private`, `internal`, nothing, or any other value | `private` |
+| `private` | `private`, readable only by your organisation |
+| `internal`, nothing, or any other value | `internal` |
 
-The CLI reads `repository.visibility` from the GitHub Actions event and sends it with every scan. The latest report wins. A local run that reports nothing is skipped rather than read as unknown.
+The CLI reads `repository.visibility` from the GitHub Actions event and sends it with every scan. The latest report wins. What GitHub reports for the repository can narrow this, never widen it. A local run that reports nothing is skipped rather than read as unknown.
 
 > [!CAREFUL] Public scan-derived records are not yet served anonymously
 > A public repository's scan-derived records are labelled `public`, but the anonymous catalogue still serves published objects only. To make a release readable without a credential today, publish it with [`tea release`](/tea/cli/release/) and `--visibility public`.
