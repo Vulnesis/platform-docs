@@ -33,6 +33,8 @@ Explore opens with a **Search** box (**Name, PURL or TEI**) and two buttons, **S
 
 Signed out, with no account, only the Vulnesis provider and Explore are offered, and the lens reads **Open to browse and search, no account needed**. The lists, the product, component, release, collection and artifact pages, and their downloads all open. Insights queries and your organisation's own records need you to sign in.
 
+![TEA Explorer signed out: the Open lens, the Search box with Search products and Search components, and the Open source, First party, Components and Publish cards, with Publish marked Requires Pro](/img/tea-open-spot-dark.webp)
+
 ![A product in Explore: its identifiers, the count of releases and pre-releases, and the release timeline with the latest release open](/img/tea-product-spot-v2-dark.webp)
 
 The Vulnesis provider is always present and cannot be removed. Signed in, it uses your own session as its credential; signed out, it sends none.
