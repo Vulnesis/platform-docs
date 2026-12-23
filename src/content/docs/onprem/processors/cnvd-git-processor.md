@@ -5,8 +5,8 @@ description: "Imports China's CNVD vulnerability records, keyed on CNVD-YYYY-NNN
 order: 112
 group: "Vulnerability records"
 sources: ["processors.json@7c297161", "https://helga.circl.lu/vulnerability-lookup/CNVD-Dump"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 3 * * *"
 rawEndpoint: "none"
 ---
@@ -58,7 +58,7 @@ CNVD content is proprietary to its publisher and CNVD's terms prohibit bulk expo
 
 - The record is always keyed on the CNVD number; CVE ids from the `cves` block become aliases, never the primary id. Records with no `number` are skipped.
 - Each record is skipped when its content hash matches the stored copy, so unchanged records cost no writes.
-- A run that stops at its soft deadline (about 10% before the expected duration) keeps its position at the first dump file it did not reach and reports the run as truncated; the next run continues from there.
+- A run that stops at its soft deadline (about 10% before the expected duration) reports `task.truncated` and leaves the head unrecorded, so the next run walks the same head again and skips stored records by hash. When files fail, the head is not recorded as done: the next run walks the same head again, up to three walks in all, after which the failures wait for the next upstream change. Stored files are skipped by hash, so a repeat walk is cheap.
 - When a previous run exists, only files changed in the last three days are read. On a fresh shallow clone the processor cannot diff history: if the newest upstream commit is under three days old the run finds no files and exits without work; otherwise it reads every file and relies on the content hash.
 - No AI enrichment runs for this source.
 - CNVD publishes a Chinese severity label (`serverity`: 低, 中, 高, 超危) and no CVSS vector. The label is not carried into `metrics`, so CNVD records have no severity in the API, and the description-derived Vulnesis score, which matches English keywords, rarely fires on Chinese text.

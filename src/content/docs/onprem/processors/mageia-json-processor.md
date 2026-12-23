@@ -5,8 +5,8 @@ description: "Mageia MGASA security advisories in OSV form, stored as MAGEIA-YYY
 order: 311
 group: "Linux distributions"
 sources: ["processors.json@7c297161", "https://advisories.mageia.org/"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 */6 * * *"
 rawEndpoint: "none"
 ---
@@ -58,9 +58,9 @@ Mageia does not state a redistribution licence for the advisory files; check the
 ## Processing conditions and source shortcomings
 
 - Only `MGASA-` entries are processed; duplicates in the index are dropped.
-- A scheduled run takes index entries modified in the last 48 hours. With `--backfill`, it takes every entry.
-- An advisory id already stored is skipped. A later revision of a stored advisory is therefore not picked up, even though the 48-hour window finds it.
-- A run exits early when the previous run finished less than 24 hours ago.
+- Each run reads every advisory that is not stored, or whose `modified` time is later than when it was last read, newest change first. Revisions of stored advisories are picked up.
+- A run that reaches its time limit reports `task.truncated` with a `remaining` count, and the next run continues with what is left. An advisory that fails is tried again on the next run, then after 2, 4, 8 and 16 days, then every 30.
+- A run exits early when the previous completed run finished less than 24 hours ago. A run cut short does not count as completed.
 - `fixed` becomes an unaffected version and `introduced` an affected one. The release number in `ecosystem` is not kept on the version; when Mageia gives a purl it is stored as the `collectionURL`.
 - Nothing is sent to AI.
 - Mageia's ids repeat across advisory types (`MGASA-2014-0121` and `MGAA-2014-0121`), which is why bug-fix advisories are excluded.
@@ -78,13 +78,13 @@ Mageia does not state a redistribution licence for the advisory files; check the
 
 ## Scheduling
 
-Recommended `0 */6 * * *`. The published weekly schedule only sees advisories modified in the 48 hours before each run and loses the other five days. The 24-hour freshness check also skips a daily run that starts a few minutes short of 24 hours after the last one finished. Running every six hours makes a real run happen every 24 to 30 hours, inside the 48-hour window; the skipped runs cost one database query. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
+Recommended `0 */6 * * *`. The published weekly schedule misses nothing, since every advisory changed since its last read is due, but shows a new advisory up to a week late. The 24-hour freshness check skips a daily run that starts a few minutes short of 24 hours after the last one finished; running every six hours makes a real run happen every 24 to 30 hours, and the skipped runs cost one database query. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
-A fresh install loads only the last 48 hours. To load history, run the image once with the `--backfill` argument, for example as a one-off Job copied from the CronJob with that argument added. Rerunning it is safe: stored advisories are skipped.
+A fresh install loads the whole history over its first runs, continuing where each run stopped. The `--backfill` argument runs to completion with no soft deadline and no freshness check.
 
 ## Hardware
 
-The published CPU and memory fit. A scheduled run downloads the index (a few MB) and a few advisory files. A backfill downloads several thousand small files. Writable `/tmp` is enough. Database growth is one record per advisory, several thousand in total.
+The published CPU and memory fit. A run downloads the index (a few MB) and the advisory files that are due; the first runs download several thousand small files. Writable `/tmp` is enough. Database growth is one record per advisory, several thousand in total.
 
 ## Depends on and feeds
 

@@ -5,8 +5,8 @@ description: "Imports Zero Day Initiative published advisories from ZDI's yearly
 order: 814
 group: "Exploits and detection content"
 sources: ["processors.json@7c297161", "https://www.zerodayinitiative.com/advisories/published/"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 */6 * * *"
 rawEndpoint: "none"
 ---
@@ -56,7 +56,8 @@ ZDI publishes no explicit licence for its advisories or feed; check Trend Micro'
 
 ## Processing conditions and source shortcomings
 
-- Scheduled runs read only the current year's feed. The whole feed is hashed; if it has not changed since the last run, the year is skipped. Unchanged advisories within a changed feed are also skipped.
+- Scheduled runs read the current year's feed, and during January the previous year's too, newest first. The whole feed is hashed; if it has not changed since the last complete read, the year is skipped. Unchanged advisories within a changed feed are also skipped.
+- A year is marked as read only when every advisory was reached and none failed, so the next run stores what is missing. A run cut short reports `task.truncated` with the number left.
 - Advisories with no CVE id are kept under their `ZDI-YY-NNN` id; they gain the CVE only if ZDI later edits the item and the feed is reprocessed.
 - Two ZDI advisories that list the same first CVE share one `zdi` record, so the later one replaces the earlier.
 - The attack vector, authentication and user-interaction phrases in the description are recognised but not stored. ZDI publishes a score without a vector.
@@ -75,7 +76,7 @@ ZDI publishes no explicit licence for its advisories or feed; check Trend Micro'
 
 Every six hours, as published; ZDI publishes in daily batches, and unchanged feeds exit after a single download. Runs never overlap (Kubernetes `Forbid`). Running hourly costs one small download per run. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
-Scheduled runs never load earlier years. For history, run the same image once as a one-off job with `--start-year 2005` (add `--force` to reprocess unchanged feeds). In early January, a one-off run with `--start-year` set to the previous year picks up advisories published or edited after that year's last scheduled run.
+Scheduled runs never load earlier years. For history, run the same image once as a one-off job with `--start-year 2005` (add `--force` to reprocess unchanged feeds).
 
 ## Hardware
 

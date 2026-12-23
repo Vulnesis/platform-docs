@@ -4,9 +4,9 @@ nav: "NCSC-NL"
 description: "Imports Dutch NCSC advisories in CSAF 2.0 as one NCSC record per advisory, with Dutch text, affected products, scores and links to the CVEs it covers."
 order: 618
 group: "Government and CERT advisories"
-sources: ["processors.json@7c297161", "https://advisories.ncsc.nl/csaf/v2/index.txt"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+sources: ["processors.json@7c297161", "https://advisories.ncsc.nl/csaf/v2/changes.csv"]
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 13 * * *"
 rawEndpoint: "none"
 ---
@@ -33,7 +33,7 @@ Current at vdb-manager `98949aae5936`. The values change with each release: read
 
 ## Source
 
-NCSC-NL publishes security advisories (ids such as `NCSC-2026-0098`) as CSAF 2.0 JSON, listed in a plain-text index at [advisories.ncsc.nl](https://advisories.ncsc.nl/csaf/v2/index.txt). The index holds about 6,000 advisories, several new ones appear each week, and existing advisories are revised. One advisory often bundles many CVEs from one or more vendors.
+NCSC-NL publishes security advisories (ids such as `NCSC-2026-0098`) as CSAF 2.0 JSON, listed with their change times in [advisories.ncsc.nl](https://advisories.ncsc.nl/csaf/v2/changes.csv). The index holds about 6,000 advisories, several new ones appear each week, and existing advisories are revised. One advisory often bundles many CVEs from one or more vendors.
 
 Outbound host: `advisories.ncsc.nl` (HTTPS). No account or key. Nothing is cloned.
 
@@ -60,9 +60,9 @@ NCSC-NL states that no rights can be derived from its advisories, and the [licen
 - One record per advisory. Descriptions, scores, CWEs, products and references from all its vulnerabilities are merged and deduplicated, so a score in the record can belong to any of the bundled CVEs.
 - The CVE ids are written as aliases. A link to a CVE record is made only if that CVE already exists in your database when the advisory is stored.
 - Each advisory also gets a GCVE issuance, `GCVE-110-NCSC-{year}-{number}`.
-- If the index file is unchanged, the run exits early. Otherwise every advisory is downloaded again, one at a time, and only changed ones are stored.
-- If the run reaches its time budget part-way through, it still marks the index as processed. The advisories it did not reach wait until NCSC-NL next changes the index.
-- Advisories answering 403, 404 or 410 are kept as `DEFERRED` placeholders.
+- An advisory is downloaded, one at a time, only when it has not been read since its last change; a run with nothing due ends early. An unchanged advisory is not written again.
+- Due advisories are read newest change first. A run cut short reports `task.truncated` with the number left, and the next run continues with those. An advisory that cannot be read or stored is tried again on the next run, then after 2, 4, 8 and 16 days, then every 30, without blocking the others.
+- Advisories answering 403, 404 or 410 are kept as `DEFERRED` placeholders and tried again later; an advisory already stored with content keeps it.
 - Affected entries are names only, with versions inside the product text; there are no ranges or fixed versions.
 - Vulnesis derives a CVSS v4.0 vector from the description using English keyword rules, which suit Dutch text poorly, and the API labels it with source `ncsc-nl`.
 - The advisory-per-record model fits how NCSC-NL publishes, but per-CVE questions need the alias step, and merged scores cannot be attributed to a single CVE.
@@ -82,13 +82,13 @@ See the [endpoint reference](/vdb-api/reference/endpoints/).
 
 ## Scheduling
 
-Recommended: `0 13 * * *` (daily). NCSC-NL publishes a few advisories a week, so daily is enough, and the published schedule is already right. Do not run it more often: every index change downloads all advisories again at about two a second, which takes close to the whole time budget.
+Recommended: `0 13 * * *` (daily). NCSC-NL publishes a few advisories a week, so daily is enough, and the published schedule is already right. Running more often costs a download of `changes.csv` and the advisories changed since their last read.
 
 To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 
-The published CPU and memory fit; the work is sequential and network-bound. A writable `/tmp` is enough. A run with a changed index downloads about 6,000 small JSON files. Database growth is a few thousand records plus alias links. The first run may stop at its time budget, and because the index is still marked as processed, you may want to run it once by hand with no time budget (unset `EXPECTED_DURATION_MINUTES`) to get full coverage.
+The published CPU and memory fit; the work is sequential and network-bound. A writable `/tmp` is enough. The first pass downloads about 6,000 small JSON files; later runs download the changed ones. Database growth is a few thousand records plus alias links. The first pass may stop at its time budget; the next run continues with the advisories not yet read.
 
 ## Depends on and feeds
 

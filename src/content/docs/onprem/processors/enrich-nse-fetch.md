@@ -5,8 +5,8 @@ description: "Finds Nmap NSE scripts on GitHub that name a vulnerability id and 
 order: 810
 group: "Exploits and detection content"
 sources: ["processors.json@7c297161", "https://docs.github.com/en/rest/search/search#search-code"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 3 * * *"
 rawEndpoint: "`/v2/exploits/{exploitUuid}/archive`"
 ---
@@ -33,7 +33,7 @@ Current at vdb-manager `98949aae5936`. The values change with each release: read
 
 ## Source
 
-There is no curated feed. The source is GitHub code search over every public repository, queried as `extension:nse` plus an id prefix and year (for example `CVE-2026-`), for the prefixes `CVE-`, `GHSA-`, `CNVD-`, `BDU-` and `OSEC-` and every year from 1999 to next year. New scripts appear a few times a month; the total is in the low thousands. For each hit the processor reads the file through the contents API and looks up the file's first commit for a publication date.
+There is no curated feed. The source is GitHub code search over every public repository, queried as `extension:nse` plus an id prefix and year (for example `CVE-2026-`), for the prefixes `CVE-`, `GHSA-`, `CNVD-`, `BDU-` and `OSEC-` and every year from 1999 to next year. GHSA ids carry no year, so `GHSA-` gets a single query. A query with more than 1,000 results is split in two by file size, as often as needed, and the split is remembered. New scripts appear a few times a month; the total is in the low thousands. For each hit the processor reads the file through the contents API and looks up the file's first commit for a publication date.
 
 Outbound host: `api.github.com`. No git clone. GitHub credentials are required because code search does not work anonymously; the published manifest supplies a GitHub App (`GITHUB_APP_ID`, `APP_PRIVATE_KEY`).
 
@@ -54,12 +54,13 @@ Each script keeps the licence of the repository it came from, which is often non
 
 ## Processing conditions and source shortcomings
 
-- Search results are read newest-indexed first, up to 1,000 per query. A query stops at the first file it has already processed with the same content, so later runs only read what is new.
+- GitHub ignores sort order on code search, so every query is read to its end. Queries read longest ago go first, alternating the current year with the rest, and each is marked only when read to its end, so a run cut short reports `truncated` with the number of queries left and the next run continues.
+- A file is marked processed only when its handling succeeded; a failure is retried the next time its query comes round. A file GitHub lists but no longer serves (404) is marked as gone.
 - Files that mention `vulners` are skipped: those scripts query an online vulnerability list and name hundreds of CVEs without exploiting any.
 - Files that name no plausible id are skipped. Ids are canonicalised; implausible ones are dropped.
 - Every record gets `type` `exploit`, `poc.platform` `network` and `poc.category` `exploit`.
 - A CVE id not yet in your VDB gets a minimal reserved record so the link is kept; the [MITRE CVE processor](/onprem/processors/mitre-cve-json-processor/) fills it in when the CVE is published.
-- GitHub rate limits pause the run until the limit resets rather than failing it.
+- Code search allows 10 requests a minute. The run sleeps to the reset, or ends when the reset falls after its deadline. It leaves 1,000 calls of the hourly API budget to other users of the same credential.
 - Copies of one script in several repositories become separate exploit records, so a CVE can show many near-identical NSE entries.
 - A script that merely mentions a CVE in a comment is linked the same way as one that exploits it. The text match cannot tell a check from an exploit.
 
@@ -74,7 +75,7 @@ Each script keeps the licence of the repository it came from, which is often non
 
 ## Scheduling
 
-Daily at 03:00 UTC, as published. NSE scripts appear slowly and incremental runs stop each query at the first known file, so a daily pass catches everything new. A lock makes a second run exit at once if another started less than eight minutes earlier, and Kubernetes `Forbid` stops overlapping jobs. Running more often costs around 140 search calls per run against GitHub's code search limit for little gain. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
+Daily at 03:00 UTC, as published. NSE scripts appear slowly, and each run reads the queries read longest ago, so every query is read again over successive runs. A lock makes a second run exit at once if another started less than eight minutes earlier, and Kubernetes `Forbid` stops overlapping jobs. Running more often spends more of GitHub's code search limit for little gain. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 ## Hardware
 

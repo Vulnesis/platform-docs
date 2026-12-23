@@ -5,8 +5,8 @@ description: "YARA detection rules found on public GitHub that name a CVE, GHSA,
 order: 808
 group: "Exploits and detection content"
 sources: ["processors.json@7c297161", "https://docs.github.com/en/rest/search/search#search-code"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 6 * * *"
 rawEndpoint: "`/v2/exploits/{exploitUuid}/archive`"
 ---
@@ -33,7 +33,7 @@ Current at vdb-manager `98949aae5936`. The values change with each release: read
 
 ## Source
 
-There is no single publisher. The source is GitHub Code Search over all public repositories, queried with one search per id prefix (`CVE-`, `GHSA-`), year (1999 to next year) and extension (`yar`, `yara`), about 120 searches, each read up to 10 pages of 100 results, newest indexed first. New and edited rule files appear daily across a few hundred repositories; the hosted corpus holds several thousand rules.
+There is no single publisher. The source is GitHub Code Search over all public repositories, queried with one search per year (1999 to next year) and extension (`yar`, `yara`) for `CVE-`, and one per extension for `GHSA-`, whose ids carry no year. A search with more than 1,000 results is split in two by file size, as often as needed, and the split is remembered. GitHub ignores sort order on code search, so each search is read to its end, up to 10 pages of 100. New and edited rule files appear daily across a few hundred repositories; the hosted corpus holds several thousand rules.
 
 Outbound host: `api.github.com` (code search, file contents, commit history). Nothing is cloned to the scratch volume.
 
@@ -60,11 +60,11 @@ Each repository carries its own licence, and many carry none, which means all ri
 
 - A file that mentions none of `CVE-`, `GHSA-`, `CNVD-`, `BDU-`, `OSEC-` is skipped. Only `CVE-` and `GHSA-` drive the searches; the other prefixes are picked up from files those searches return.
 - Each rule is linked to the ids in its own text; a rule with none inherits the ids of its file.
-- A file whose content has not changed since the last run is not re-read. Within each search, the walk stops at the first unchanged file, so older files behind it that were never stored are not reached on that run.
-- A file that yields no parseable rule is recorded and skipped; failures are counted and reported at the end of the run.
+- A file whose blob is unchanged since it was processed is not re-read. Searches read longest ago go first, alternating the current year with the rest, and each is marked only when read to its end, so a run cut short reports `truncated` with the number of searches left and the next run continues.
+- A file that yields no parseable rule is recorded and skipped; failures are counted and reported at the end of the run. A file whose contents or storage failed is not marked processed and is retried the next time its search comes round; a search that fails is read again by a later run. The walk leaves 1,000 calls of the hourly API budget to other users of the same credential.
 - The per-file exploit entry is linked only to CVEs, minting a `RESERVED` record for a well-formed CVE id with no record. GHSA, CNVD, BDU and OSEC ids are linked to the rules only.
 - A vulnerability id in a comment or reference URL is treated as what the rule detects. Some links are therefore context, not detection.
-- GitHub Code Search returns at most 1,000 results per query and indexes only default branches, so coverage is partial. `dateUpdated` repeats the first commit date and does not show later edits.
+- GitHub Code Search indexes only default branches, so coverage is partial. `dateUpdated` repeats the first commit date and does not show later edits.
 
 ## API endpoints
 
@@ -77,11 +77,11 @@ Each repository carries its own licence, and many carry none, which means all ri
 
 ## Scheduling
 
-Recommended `0 6 * * *`: daily, and the published schedule is already right. GitHub's code search rate limit sets the pace, so more frequent runs mostly wait. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap, and a database lock also stops a second copy. A run stops cleanly about ten minutes before its expected duration; the next run picks up because unchanged files are recognised.
+Recommended `0 6 * * *`: daily, and the published schedule is already right. GitHub's code search rate limit sets the pace, so more frequent runs mostly wait. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap, and a database lock also stops a second copy. A run stops cleanly at its soft deadline, or when a rate limit outlasts it, and the next run continues with the searches not yet read to the end.
 
 ## Hardware
 
-The published CPU and memory fit. Writable `/tmp` is enough. Network is many small API calls, a few megabytes per run. The first run may not cover every search before it stops; the next runs continue, and later runs mostly stop early on unchanged files. Database growth is thousands of rules and archived files.
+The published CPU and memory fit. Writable `/tmp` is enough. Network is many small API calls, a few megabytes per run. The first run may not cover every search before it stops; the next runs continue, and later runs skip unchanged files by blob hash. Database growth is thousands of rules and archived files.
 
 ## Depends on and feeds
 

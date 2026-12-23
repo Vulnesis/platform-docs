@@ -4,9 +4,9 @@ nav: "Open-Xchange"
 description: "Imports Open-Xchange App Suite CSAF advisories per CVE, with CVSS, CWE, affected products and references."
 order: 524
 group: "Vendor security advisories"
-sources: ["processors.json@7c297161", "https://documentation.open-xchange.com/appsuite/security/advisories/csaf/index.txt"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+sources: ["processors.json@7c297161", "https://documentation.open-xchange.com/appsuite/security/advisories/csaf/changes.csv"]
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 3 * * SAT"
 rawEndpoint: "none"
 ---
@@ -33,7 +33,7 @@ Current at vdb-manager `98949aae5936`. The values change with each release: read
 
 ## Source
 
-Open-Xchange GmbH publishes CSAF 2.0 advisories (`OXAS-ADV-YYYY-NNNN`) with a plain-text `index.txt` listing each document's path. Each advisory covers one to six CVEs. Open-Xchange publishes a few advisory documents a year, usually tied to App Suite releases; the index holds under twenty documents.
+Open-Xchange GmbH publishes CSAF 2.0 advisories (`OXAS-ADV-YYYY-NNNN`) with a `changes.csv` listing each document's path and change time. Each advisory covers one to six CVEs. Open-Xchange publishes a few advisory documents a year, usually tied to App Suite releases; the index holds under twenty documents.
 
 Outbound host: `documentation.open-xchange.com`. Nothing is cloned. Fetches run in a small pool of workers at about five requests a second.
 
@@ -56,9 +56,9 @@ The documents are Open-Xchange content. The Vulnesis [licensing appendix](/vdb-a
 
 ## Processing conditions and source shortcomings
 
-- The index is hashed; if it has not changed, the run exits at once.
-- Each advisory is hashed and compared with the record of its first CVE; unchanged advisories are skipped.
-- An index entry whose document answers 403, 404 or 410 is stored as a placeholder in state `DEFERRED`, with no title or text.
+- An advisory is downloaded only when it has not been read since its last change; a run with nothing due exits at once. Nothing is written when every CVE of an advisory is already stored with its hash.
+- Due advisories are read newest change first. A run cut short reports `task.truncated` with the number left, and the next run continues with those. An advisory that cannot be read or stored is tried again on the next run, then after 2, 4, 8 and 16 days, then every 30, without blocking the others.
+- A listed document that answers 403, 404 or 410 is stored as a placeholder in state `DEFERRED`, with no title or text. It is tried again later; an advisory already stored with content keeps it.
 - A CVSS v4.0 vector derived by keyword rules from the description is added beside Open-Xchange's CVSS v3 score.
 - No CRIT records: App Suite is customer-run software, not a cloud resource type.
 - `first_fixed` product statuses and the CPE strings in the product tree are not stored, so the API lists affected products but not the release that fixes them, and the products do not match by CPE.
@@ -74,11 +74,11 @@ The documents are Open-Xchange content. The Vulnesis [licensing appendix](/vdb-a
 
 ## Scheduling
 
-Recommended `0 3 * * SAT` (UTC), the published schedule; a few advisories a year need no more. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler and keep runs from overlapping. An unchanged index costs one small request, so daily runs would be cheap.
+Recommended `0 3 * * SAT` (UTC), the published schedule; a few advisories a year need no more. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler and keep runs from overlapping. A run with nothing due costs one small request, so daily runs would be cheap.
 
 ## Hardware
 
-The published CPU and memory fit with room to spare. Network per run is the index plus any changed advisories, well under 1 MB. Writable `/tmp` only. Database growth: under a hundred records.
+The published CPU and memory fit with room to spare. Network per run is `changes.csv` plus any changed advisories, well under 1 MB. Writable `/tmp` only. Database growth: under a hundred records.
 
 ## Depends on and feeds
 

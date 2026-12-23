@@ -5,12 +5,12 @@ description: "Imports CERT/CC vulnerability notes (VU#) from kb.cert.org as CERT
 order: 615
 group: "Government and CERT advisories"
 sources: ["processors.json@7c297161", "https://kb.cert.org/vuls/api/"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "30 6 * * *"
 rawEndpoint: "none"
 ---
-`certcc-json-processor` reads the CERT Coordination Center's vulnerability notes for the current month and adds one `certcc` record per note, keyed `CERTCC-{year}-{idnumber}`, with the note's CVEs as aliases. Read the first-run warning under Processing conditions before you rely on it for history.
+`certcc-json-processor` reads the CERT Coordination Center's vulnerability notes month by month and adds one `certcc` record per note, keyed `CERTCC-{year}-{idnumber}`, with the note's CVEs as aliases. Daily runs walk the whole archive since 2000 about every two weeks.
 
 ## At a glance
 
@@ -55,14 +55,15 @@ The [licensing appendix](/vdb-api/sources/licensing/) records Carnegie Mellon's 
 
 ## Processing conditions and source shortcomings
 
-- Each scheduled run fetches only the current calendar month. There is no history on a fresh install: the archive since 2000 is only loaded by a backfill mode the CronJob does not use. Older notes arrive only through their CVE ids in other sources.
-- A note is stored once. Notes already in the database are skipped on later runs, so CERT/CC revisions to a note are not picked up.
-- The run on the first of a month looks only at the new month. A note published on the last day of a month after that day's run is never fetched.
-- The processor records when it last ran and does its work once a day, so extra runs on the same day do nothing.
+- Each run fetches this month and the one before, then the next 24 older months from a saved position, starting again at the newest after September 2000. A fresh install has the whole archive after about two weeks of daily runs.
+- A note whose content changed since it was stored is written again, so CERT/CC revisions are picked up on the next lap. Unchanged notes are not rewritten.
+- This month failing to load ends the run with an error. An older month that fails is reported and read again on the next lap.
+- A run that reaches its time limit reports `task.truncated` with `monthsLeft`, and the next run continues from the month it stopped in.
+- The processor records when it last ran and does its work once a day, so extra runs on the same day do nothing unless the last run was cut short.
 - Only CVSS v2 base vectors are kept; CVSS v3 vectors in the same field are dropped. CERT/CC's own CAM and VRDA assessments and the temporal and environmental CVSS values are stored, but the API does not return them.
 - No CWE and no affected products are recorded, and no Vulnesis-derived score is added.
 - CVE aliases link to CVE records only if those exist when the note is stored. Each note also gets a GCVE issuance.
-- Notes are long, well-written English prose and useful context, but the structured fields are sparse, and the month-only fetch makes coverage depend on the install date.
+- Notes are long, well-written English prose and useful context, but the structured fields are sparse.
 
 ## API endpoints
 
@@ -78,13 +79,13 @@ See the [endpoint reference](/vdb-api/reference/endpoints/).
 
 ## Scheduling
 
-Recommended: `30 6 * * *` (daily). CERT/CC publishes a few notes a month and the processor does its work once a day, so the published schedule is right and more frequent runs exit at once. To reduce the month-boundary gap, a daily time late in the UTC day (for example `30 23 * * *`) catches more of the month's last day.
+Recommended: `30 6 * * *` (daily). CERT/CC publishes a few notes a month and the processor does its work once a day, so the published schedule is right and more frequent runs exit at once.
 
 To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 
-The published CPU and memory are generous: a run makes one request and stores a few records in under a minute. A writable `/tmp` is enough; there is no scratch data. Database growth is a handful of records a month.
+The published CPU and memory are generous: a run makes about 26 requests, one per month, and writes only new or changed notes. A writable `/tmp` is enough; there is no scratch data. Database growth is a handful of records a month.
 
 ## Depends on and feeds
 

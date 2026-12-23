@@ -5,8 +5,8 @@ description: "Imports Microsoft's per-CVE CSAF and VEX advisories: CVSS, CWE, af
 order: 520
 group: "Vendor security advisories"
 sources: ["processors.json@7c297161", "https://msrc.microsoft.com/csaf/advisories/changes.csv"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "30 19 * * *"
 rawEndpoint: "none"
 ---
@@ -59,14 +59,14 @@ The documents are published by Microsoft under its website terms of use and carr
 
 ## Processing conditions and source shortcomings
 
-- A run exits at once if `changes.csv` is byte-identical to the last run's.
-- When it has changed, every listed CSAF document is downloaded again and hashed; only changed documents are stored. The change times in `changes.csv` are not used to skip downloads.
+- `changes.csv` gives each document a change time. A document is downloaded only when it has not been read since its last change, newest change first; a run with nothing due reads only `changes.csv` and ends. An unchanged document is not written again.
+- Due advisories are read newest change first. A run cut short reports `task.truncated` with the number left, and the next run continues with those. An advisory that cannot be read or stored is tried again on the next run, then after 2, 4, 8 and 16 days, then every 30, without blocking the others.
 - A document is in a Patch Tuesday when its initial release date is the second Tuesday of a month (revisions do not move it).
 - VEX statuses override the CSAF statuses for the same products; VEX remediations are added.
-- With the LLM gateway configured ([Bring your own AI](/onprem/components/ai/)), each changed advisory gets CWE, ATT&CK, affected-function and tree-sitter inference. Without it these fields stay empty.
+- With the LLM gateway configured ([Bring your own AI](/onprem/components/ai/)), each stored advisory gets CWE, ATT&CK, affected-function and tree-sitter inference after every due advisory is stored, in the time left; the run stats give `aiEnriched` and `aiNotReached`. Without it these fields stay empty.
 - CRIT records for Azure services are not produced on the published command; adding `--emit-crit=true` to the processor's arguments turns them on.
 - The record is keyed on `msrc_CVE-...`, so CVE records reach MSRC content through `x_aliases`. A `msrc_CVE-` id is found by direct lookup when sent in its stored case.
-- `csafUrl`, `vexUrl` and `manifestUrl` in the MSRC routes link the archived documents. With `PUBLIC_BASE_URL` set (onprem-k3s sets it to your API hostname), these links point at `/v2/archive-files/...` on your own API, served from your bucket.
+- `csafUrl`, `vexUrl` and `manifestUrl` in the MSRC routes link the archived documents. With `PUBLIC_BASE_URL` set (onprem-k3s sets it to your API hostname), these links point at `/v2/archive-files/...` on your own API, served from your bucket. Each run writes the `manifest.json` that `manifestUrl` links to for every archive date that has none or whose documents changed, so earlier dates are filled in too.
 - Affected products are Microsoft product names (for example "Windows Server 2022"), with KB build numbers rather than version ranges.
 
 ## API endpoints
@@ -79,11 +79,11 @@ The documents are published by Microsoft under its website terms of use and carr
 
 ## Scheduling
 
-Recommended `30 19 * * *` (UTC): after the Patch Tuesday release, so a release lands the same day. The published 16:00 UTC run is before the release and picks it up a day late. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler and keep runs from overlapping. Because any change to `changes.csv` (most days) triggers a full re-download, each extra run costs about an hour of fetching; add an extra Tuesday evening run rather than hourly runs.
+Recommended `30 19 * * *` (UTC): after the Patch Tuesday release, so a release lands the same day. The published 16:00 UTC run is before the release and picks it up a day late. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler and keep runs from overlapping. Each run downloads only the documents changed since their last read, so extra runs are cheap; a Tuesday evening run catches the release the same day.
 
 ## Hardware
 
-The published CPU and memory fit; fetching is rate-limited to about three requests a second, so more CPU does not help. A full pass of about 11,500 documents takes close to an hour and transfers hundreds of MB. The first run can stop at its time budget and the next run continues from stored hashes. Writable `/tmp` only. Database growth: about 11,500 advisories with tens of thousands of product and KB rows.
+The published CPU and memory fit; fetching is rate-limited to about three requests a second, so more CPU does not help. A full pass of about 11,500 documents takes close to an hour and transfers hundreds of MB. The first run can stop at its time budget and the next run continues with the documents not yet read; later runs fetch only changed documents. Writable `/tmp` only. Database growth: about 11,500 advisories with tens of thousands of product and KB rows.
 
 ## Depends on and feeds
 

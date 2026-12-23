@@ -5,8 +5,8 @@ description: "Loads ABB PSIRT security advisories from ABB's public CSAF 2.0 fee
 order: 501
 group: "Vendor security advisories"
 sources: ["processors.json@7c297161", "https://psirt.abb.com/csaf/abb-csaf-feed-tlp-white.json"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 4 * * *"
 rawEndpoint: "none"
 ---
@@ -56,13 +56,13 @@ ABB marks the feed TLP:WHITE (unrestricted disclosure). The Vulnesis licensing a
 
 ## Processing conditions and source shortcomings
 
-- If the feed index is byte-identical to the last run, the run ends after one request.
-- Each advisory is hashed; an advisory whose content is unchanged since it was last stored is skipped.
+- The feed gives each advisory a change date but no hash, so the run notes when it last read each advisory. An advisory is due until it has been read after its last change; dates carry no time, so it is read again until 48 hours after its date. A run with nothing due ends after one request.
+- An advisory is written only when one of its CVEs is not stored with the advisory's hash.
 - A CSAF vulnerability entry without a `cve` value is skipped. Multi-CVE advisories become one record per CVE, all sharing the advisory title and link.
 - Remediation links with category `vendor_fix` or `patch` are typed as patch references; others as vendor references. URLs containing exploit or proof-of-concept wording are typed as exploit references.
-- An advisory URL that answers 403, 404 or 410 is stored as a placeholder in state `DEFERRED`, keyed on the feed entry id, with no title or content. If an advisory that was stored earlier later starts returning one of those codes, its title and raw content are cleared.
+- An advisory URL that answers 403, 404 or 410 is stored as a placeholder in state `DEFERRED`, keyed on the feed entry id, with no title or content. It is tried again later; an advisory already stored with content keeps it.
 - Affected products carry the product name only. ABB's `product_tree` often embeds version text in the name, but no structured version ranges or fixed versions are produced.
-- The feed hash is saved even when a run stops at its time limit, so advisories not reached are picked up only when the feed index next changes.
+- Due advisories are read newest change first. A run cut short reports `task.truncated` with the number left, and the next run continues with those. An advisory that cannot be read or stored is tried again on the next run, then after 2, 4, 8 and 16 days, then every 30, without blocking the others.
 
 ## API endpoints
 
@@ -75,7 +75,7 @@ ABB marks the feed TLP:WHITE (unrestricted disclosure). The Vulnesis licensing a
 
 ## Scheduling
 
-Recommended: `0 4 * * *` (daily, 04:00 UTC). ABB publishes irregularly and an unchanged feed costs one HTTP request, so daily polling picks up new advisories within a day at almost no cost. The published schedule (weekly) is safe but can leave a new advisory unseen for up to a week.
+Recommended: `0 4 * * *` (daily, 04:00 UTC). ABB publishes irregularly and a run with nothing due costs one HTTP request, so daily polling picks up new advisories within a day at almost no cost. The published schedule (weekly) is safe but can leave a new advisory unseen for up to a week.
 
 To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap: a run still going blocks the next one.
 

@@ -5,8 +5,8 @@ description: "Scrapes vendor product lifecycle pages that endoflife.date does no
 order: 904
 group: "Scoring, lifecycle and enrichment"
 sources: ["processors.json@7c297161", "https://www.virtuozzo.com/server-docs/product-lifecycle-policy/", "https://scientificlinux.org/"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 5 * * MON"
 rawEndpoint: "none"
 ---
@@ -61,7 +61,7 @@ These are vendor web pages with no stated data licence; dates and product names 
 - Virtuozzo rows whose label is not in the processor's fixed product list are logged and skipped, so a product the vendor adds to the page is not picked up until the processor image is updated.
 - The Windows and non-Windows rows for Parallels Virtual Automation are merged into one product, with the platform recorded on the Windows releases.
 - `is*` flags are computed from the dates on the day of the fetch.
-- Each product's releases are replaced as a set on every fetch. A scrape that fails for one vendor is recorded and the other vendor still runs; the run then exits non-zero.
+- Each product's releases are replaced as a set on every fetch. A scrape that fails for one vendor is recorded and the other vendor still runs; the run then exits non-zero and is not recorded as complete, so the next scheduled run scrapes again. A run that reaches its time limit saves the next vendor as its resume position, reports `truncated` with the number left, and the next run continues from there.
 - No purl or CPE identifiers are produced, so these products are found by name through `/v2/eol/products` but are not matched to SBOM components by identifier.
 - HTML scraping breaks silently when a vendor redesigns the page; watch for non-zero exits.
 

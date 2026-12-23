@@ -5,7 +5,7 @@ description: "Loads ENISA EUVD records and the links between EUVD ids and their 
 order: 105
 group: "Vulnerability records"
 sources: ["processors.json@7c297161", "https://euvd.enisa.europa.eu/"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
 updated: "24 Dec 2026"
 recommendedSchedule: "0 3 * * *"
 rawEndpoint: "`/v2/raw/euvd/{cveId}`"
@@ -52,8 +52,8 @@ ENISA permits reuse of its published content with acknowledgement of the source;
 
 ## Processing conditions and source shortcomings
 
-- Each run reads the records updated from 24 hours before the previous completed run up to today. The window never reaches back more than 7 days, and a first run covers only the last 7 days. A fresh install therefore does not load the whole EUVD catalogue unless the database was seeded with a database ingest; no full-catalogue task ships in the manifest.
-- A run cut short by its soft deadline saves its position and the next run continues the same window backward; the window only advances when a run finishes it.
+- Each run reads the records updated from 24 hours before the start of the previous completed pass up to today, however far back that is, so an outage loses nothing. A first run covers only the last 7 days. A fresh install therefore does not load the whole EUVD catalogue unless the database was seeded with a database ingest; no full-catalogue task ships in the manifest.
+- Results come newest first. A run cut short by its soft deadline saves the oldest day and page it reached and reports `task.truncated` with `pagesLeft`; the next run continues there and then reads what changed since the pass began. A page that fails is tried again after the others; while a page or record is missing the window does not advance, so the next run covers it again, for up to 14 days after the last completed pass.
 - When a record lists more than one CVE in `aliases`, it is a bundle of co-listed CVEs, not one vulnerability with many names, so all its CVE aliases are dropped. GHSA, PWNO and EUVD aliases are kept.
 - For each CVE alias, an empty placeholder CVE record is created if none exists, to be filled by [MITRE CVE](/onprem/processors/mitre-cve-json-processor/).
 - `description`, `baseScore` and `baseScoreVersion` are read and discarded. Each record is always stored as `PUBLISHED`.
@@ -71,7 +71,7 @@ ENISA permits reuse of its published content with acknowledgement of the source;
 
 ## Scheduling
 
-Recommended `0 3 * * *`: EUVD changes daily, and the 24-hour overlap means one run a day loses nothing. The published schedule is already right. Keep the gap between runs well under 7 days: after a longer outage, changes older than 7 days are never read. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. Running more often re-reads the overlap each time and costs little.
+Recommended `0 3 * * *`: EUVD changes daily, and the 24-hour overlap means one run a day loses nothing. The published schedule is already right. After an outage the next runs read everything changed since the last completed pass, continuing across runs when it does not fit in one. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. Running more often re-reads the overlap each time and costs little.
 
 ## Hardware
 

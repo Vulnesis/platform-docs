@@ -5,8 +5,8 @@ description: "Security bugs filed in Gentoo Bugzilla, each stored as a GENTOO-YY
 order: 310
 group: "Linux distributions"
 sources: ["processors.json@7c297161", "https://bugs.gentoo.org/"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "15 */12 * * *"
 rawEndpoint: "none"
 ---
@@ -33,7 +33,7 @@ Current at vdb-manager `98949aae5936`. The values change with each release: read
 
 ## Source
 
-Gentoo's [Bugzilla](https://bugs.gentoo.org/) tracks security issues under product "Gentoo Security", component "Vulnerabilities". The processor reads the Bugzilla Atom feed filtered to that product and component and to bugs created in the last day. Each entry carries the bug title (usually `category/package-version: problem`) and an HTML summary with status and severity. Gentoo files security bugs continuously, typically a handful a day.
+Gentoo's [Bugzilla](https://bugs.gentoo.org/) tracks security issues under product "Gentoo Security", component "Vulnerabilities". The processor reads the Bugzilla Atom feed filtered to that product and component, one request per creation year from this year back to 2000, which keeps each answer below the 10,000 entries Bugzilla sends at most. Each entry carries the bug title (usually `category/package-version: problem`) and an HTML summary with status and severity. Gentoo files security bugs continuously, typically a handful a day.
 
 Egress: `bugs.gentoo.org` over HTTPS. No git clone.
 
@@ -56,12 +56,12 @@ Gentoo publishes no explicit redistribution licence for Bugzilla bug content; ch
 
 - Entries whose product is not "Gentoo Security" or component not "Vulnerabilities" are skipped.
 - A bug already stored is skipped unless its content hash (id, update time, summary) has changed.
-- The year in the identifier is the current year at run time, not the bug's creation year. A bug created on 31 December and read on 1 January gets the next year's id, and a later backfill would store it again under its real year.
+- The year in the identifier is the one already issued for that bug, else the creation year of the feed it was read from.
 - The version in the title is kept only in the stored raw record; no affected version range is written. Status and resolution do not change the record state, which is always `PUBLISHED`.
 - Nothing is sent to AI.
 - This is a bug tracker, not Gentoo's GLSA advisories. There are no fixed versions, and the version in the title is free text.
 - CVE ids appear in titles only sometimes, so many records cannot be joined to a CVE.
-- The feed covers bugs created in the last day only. Later edits to an older bug are not seen.
+- Every run reads every year, under 30 requests, so a later edit to an old bug is seen on the next run. A year whose feed fails is reported and read again on the next run.
 
 ## API endpoints
 
@@ -75,13 +75,13 @@ Gentoo publishes no explicit redistribution licence for Bugzilla bug content; ch
 
 ## Scheduling
 
-Recommended `15 */12 * * *`. The feed only lists bugs created in the last 24 hours, so the published weekly schedule loses about six days of bugs in every seven. Two runs a day overlap the window; bugs seen twice are skipped cheaply. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
+Recommended `15 */12 * * *`. Every run reads every year, so no schedule misses a bug; the published weekly schedule shows a new bug up to a week late, and two runs a day keep it within half a day. Stored, unchanged bugs are skipped cheaply. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
-A fresh install loads only the last day. To load history, run the image once with the `--backfill` argument, for example as a one-off Job copied from the CronJob with that argument added. Backfill reads one feed per year since 2000 and may outlast the Job time limit; rerunning it is safe, as stored, unchanged bugs are skipped.
+A fresh install loads the whole history on its first runs. A run that reaches its time limit reports `task.truncated` with the number of years left, and the next run passes over what is stored and goes further. The `--backfill` argument runs to completion with no soft deadline.
 
 ## Hardware
 
-The published CPU and memory fit with room to spare. A scheduled run downloads a feed of a few hundred kilobytes; a backfill downloads one feed per year. Writable `/tmp` is enough. Database growth is one record per security bug, in the tens of thousands after a full backfill.
+The published CPU and memory fit with room to spare. Every run downloads one feed per year, under 30 requests. Writable `/tmp` is enough. Database growth is one record per security bug, in the tens of thousands once the history is loaded.
 
 ## Depends on and feeds
 

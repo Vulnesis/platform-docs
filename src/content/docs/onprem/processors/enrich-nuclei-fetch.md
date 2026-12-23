@@ -5,7 +5,7 @@ description: "Checks each CVE for a ProjectDiscovery Nuclei template and Exploit
 order: 809
 group: "Exploits and detection content"
 sources: ["processors.json@7c297161", "https://github.com/projectdiscovery/nuclei-templates"]
-checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+checked: ["vdb-manager@98949aae", "vdb-api@0eee17f"]
 updated: "24 Dec 2026"
 recommendedSchedule: "0 * * * *"
 rawEndpoint: "`/v2/exploits/{exploitUuid}/archive`"
@@ -61,7 +61,7 @@ Nuclei templates are MIT licensed; keep the copyright notice if you redistribute
 - Exploit-DB entries keep the title, type, platform, author, date, port and verified flag from the search answer; the raw file's header fills only what the answer lacks.
 - Exploit records that other processors already wrote for the CVE are linked to it as well.
 - Bodies are archived only when an object store bucket is configured; otherwise the record holds the URL alone.
-- The `/v2/vuln/{identifier}/nuclei` route and the `nuclei` and `exploitdb` filters on `/v2/exploits` read template and Exploit-DB markers that this processor does not set, so on a fresh install they return nothing even when this processor has found templates. Use `/v2/exploits/{identifier}` instead.
+- Exploit-DB hits fill the reference's `exploitDb*` columns (id, author, date, platform, type, port, verified), so they appear in the `exploitdb` filter on `/v2/exploits` and the `exploitDb` block of `/v2/exploits/{identifier}`. A Nuclei hit is stored as a `NUCLEI` reference with the template URL and as an exploit record; the `/v2/vuln/{identifier}/nuclei` route and the `nuclei` filter on `/v2/exploits` read a template path column that this processor leaves empty, so read Nuclei hits from the exploit records on `/v2/exploits/{identifier}`.
 - Path probing misses templates that ProjectDiscovery files under another protocol directory or renames.
 
 ## API endpoints

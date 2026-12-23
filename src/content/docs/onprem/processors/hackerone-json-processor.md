@@ -5,8 +5,8 @@ description: "Imports publicly disclosed HackerOne bug bounty reports as H1- rec
 order: 812
 group: "Exploits and detection content"
 sources: ["processors.json@7c297161", "https://hackerone.com/hacktivity"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "15 6 * * *"
 rawEndpoint: "none"
 ---
@@ -58,12 +58,12 @@ Report content belongs to the reporting researcher under HackerOne's Finder term
 
 ## Processing conditions and source shortcomings
 
-- The first run has no date filter and walks the full history; HackerOne errors at about 5,000 results deep, so the processor restarts below the oldest disclosure it has seen. Later runs ask only for reports disclosed since the previous run.
+- Each run first reads every report disclosed since 24 hours before the last run that read all recent reports (30 days back on the first run). With the time left it reads the whole history backwards by disclosure time, saving its place after each page, and starts the history again 30 days after finishing it, because old reports are edited. HackerOne errors at about 5,000 results deep, so the walk starts a new query at the oldest disclosure time it has seen.
 - Every report is stored whatever its `substate`, including `informative`, `not-applicable` and `duplicate`. The `substate` is shown, not used as a filter.
 - A CVSS vector is built only when all eight components are present; otherwise only the rating and score are stored.
 - Each CVE id in `cve_ids` gets a minimal placeholder record if it is not in your VDB.
 - Every upstream record is archived to the object store when a bucket is configured.
-- A run that hits its time budget, or a page that fails twice, ends the run normally and the next run starts after that run's end time, so reports between are skipped until a full re-run.
+- A run that reaches its time limit reports `task.truncated`. Recent reports are marked as read only when their end was reached, and the history walk continues from its saved place. An error at the start of a query fails the run and leaves recent reports unmarked; the history walk passes over that day so it cannot block older reports.
 - Most disclosed reports carry no CVE id, no vector and no body, so the `H1-` records are thin: a title, a programme and a rating.
 - Bug bounty entries are matched to a CVE by text, so a lookup for `CVE-2024-1234` can also return reports that name `CVE-2024-12345`.
 
@@ -77,11 +77,11 @@ Report content belongs to the reporting researcher under HackerOne's Finder term
 
 ## Scheduling
 
-Recommended `15 6 * * *` (UTC), the published schedule: disclosures arrive at tens a day, and each run asks for the reports disclosed since the previous one. Runs never overlap (Kubernetes `Forbid`). To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
+Recommended `15 6 * * *` (UTC), the published schedule: disclosures arrive at tens a day, and each run reads the reports disclosed since the last complete read before it continues the history. Runs never overlap (Kubernetes `Forbid`). To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 ## Hardware
 
-The published CPU and memory fit. Only `/tmp` is used. Incremental runs fetch a few pages, well under a megabyte. The first run walks the whole history in a few hundred pages and may need more than one run. Database growth is one vulnerability record, one bug bounty entry and one exploit record per report.
+The published CPU and memory fit. Only `/tmp` is used. Recent reports are a few pages, well under a megabyte. The history is a few hundred pages, read across runs and again every 30 days. Database growth is one vulnerability record, one bug bounty entry and one exploit record per report.
 
 ## Depends on and feeds
 

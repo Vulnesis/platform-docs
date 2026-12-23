@@ -5,8 +5,8 @@ description: "Fetches CVEs NVD changed since the last run, keeping NVD scores, C
 order: 102
 group: "Vulnerability records"
 sources: ["processors.json@7c297161", "https://nvd.nist.gov/developers/vulnerabilities"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "30 3/6 * * *"
 rawEndpoint: "none"
 ---
@@ -57,7 +57,8 @@ NVD data is a US government work and is not subject to copyright. NVD asks users
 
 ## Processing conditions and source shortcomings
 
-- The window starts one hour before the last successful run and reaches back at most seven days. On the very first run, or after a gap longer than seven days, it covers only the last eight hours or seven days respectively; older changes are not fetched.
+- The walk starts one hour before the position the last run reached and goes to now in windows of at most seven days, oldest first, however long ago that position is. The very first run covers the last eight hours. If the position cannot be read the run fails instead of guessing a window.
+- The position moves to the end of each window as it is stored. When the deadline or a failed batch cuts a window short, it moves only to the last record stored, and the next run continues there. A window in which no record could be stored is an error and leaves the position. A run with windows left reports `truncated`.
 - Mapping is the same as [NVD recent](/onprem/processors/nist-nvd-recent-json-processor/): `Primary` metrics and weaknesses become the CNA container, `Secondary` ones ADP; only vulnerable CPE matches are kept; platform CPEs, `negate` flags, `vendorComments`, evaluator notes and the CISA KEV fields in the record are dropped; `versionStartExcluding` is stored as an inclusive start.
 - Each update replaces the CPE ranges stored before for that product.
 - If the run stops before storing the whole window, the processor does not mark the run done, so the next run starts from the same point.
@@ -69,11 +70,11 @@ NVD data is a US government work and is not subject to copyright. NVD asks users
 - `/v2/vuln/{identifier}`: the record with `x_dataSource: "nist-nvd"`; `/v2/info/{identifier}` lists `nist-nvd` in `sources`.
 - `/v2/vuln/{identifier}/affected`, `/timeline`, `/cwe-guidance`, `/attack-techniques`, `/v2/triage`, and `/v1/vuln/{identifier}/tree-sitter`.
 
-**Raw endpoint:** none. Each record is archived to the object store as JSON but no route serves it.
+**Raw endpoint:** none. Each new or changed record is archived to the object store as JSON (a record whose hash matches the stored one is already there), but no route serves it.
 
 ## Scheduling
 
-Recommended: `30 3/6 * * *`, the published schedule, offset three hours from NVD recent so the two do not hit the NVD rate limit together. The window is anchored on the last run, so running more often just makes each window smaller. Do not leave it off for more than seven days, or the changes in between are lost. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
+Recommended: `30 3/6 * * *`, the published schedule, offset three hours from NVD recent so the two do not hit the NVD rate limit together. The window is anchored on the last run, so running more often just makes each window smaller. After an outage the next runs walk from where the last one stopped, a week at a time; new CVEs are in this feed too, so the walk also recovers what NVD recent missed. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

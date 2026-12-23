@@ -5,8 +5,8 @@ description: "Imports RustSec advisories for crates.io and the Rust standard lib
 order: 206
 group: "Ecosystem advisory databases"
 sources: ["processors.json@7c297161", "https://github.com/rustsec/advisory-db"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 4 * * *"
 rawEndpoint: "none"
 ---
@@ -64,7 +64,7 @@ The repository places its content in the public domain under CC0 1.0, so there a
 - `informational` advisories (unmaintained, unsound, notice) are stored with an `[INFORMATIONAL: ...]` prefix on the description, not dropped.
 - `withdrawn` advisories are kept with `state` `REJECTED`, dated by the withdrawal.
 - A fenced code block under a heading containing "PoC", "proof of concept", "reproduce" or "exploit" creates an exploit entry linked to every CVE the advisory names. Only a hash and size of the code are kept; the code itself is in the archived Markdown file, not in the API.
-- An unchanged repository HEAD exits early; otherwise only changed files are written. A run that stops at its time budget keeps its position at the first file it did not reach and reports the run as truncated; the next run continues from there.
+- An unchanged repository HEAD exits early; otherwise only changed files are written. A run that stops at its time limit reports `task.truncated` and leaves the head unrecorded, so the next run walks the same head again and skips stored files by hash. When files fail, the head is not recorded as done: the next run walks the same head again, up to three walks in all, after which the failures wait for the next upstream change. Stored files are skipped by hash, so a repeat walk is cheap.
 - No AI enrichment runs here.
 - Many advisories have no CVE and no CVSS vector, so they show no severity unless another source covers the same id.
 - Informational advisories describe maintenance status, not a vulnerability; they appear in scan results beside real vulnerabilities and need the description prefix to tell them apart.

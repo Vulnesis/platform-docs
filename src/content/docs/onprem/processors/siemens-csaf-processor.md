@@ -5,8 +5,8 @@ description: "Siemens ProductCERT security advisories (SSA-) from the TLP:WHITE 
 order: 529
 group: "Vendor security advisories"
 sources: ["processors.json@7c297161", "https://cert-portal.siemens.com/productcert/csaf/ssa-feed-tlp-white.json"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 3 * * *"
 rawEndpoint: "none"
 ---
@@ -57,8 +57,8 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists Siemens CSAF under r
 
 ## Processing conditions and source shortcomings
 
-- If the feed index is byte-for-byte unchanged since the last run, the run ends without fetching any advisory.
-- An advisory is rewritten only when its CSAF document's hash changes.
+- The feed gives each advisory a change date but no hash, so the run notes when it last read each advisory. An advisory is downloaded only when it has not been read since its last change; a run with nothing due fetches no advisory. An advisory is rewritten only when its CSAF document's hash changes.
+- Due advisories are read newest change first. A run cut short reports `task.truncated` with the number left, and the next run continues with those. An advisory that cannot be read or stored is tried again on the next run, then after 2, 4, 8 and 16 days, then every 30, without blocking the others.
 - All vulnerabilities in one advisory are merged into the single SSA record; each CVE becomes an alias, so several SSAs can point at the same CVE.
 - Remediations of category `vendor_fix` or patch become patch references; external references with exploit or PoC in the URL become exploit references.
 - An advisory that answers 404 or 410 is stored as a placeholder in state `DEFERRED` with only its id and URL, and is retried after 30 days. A 404 never overwrites an advisory already stored with content.
@@ -74,7 +74,7 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists Siemens CSAF under r
 
 ## Scheduling
 
-Recommended: `0 3 * * *`. An unchanged index costs one request, so daily runs are cheap and pick up Patch Day releases and revisions within a day; the weekly published schedule lags by up to six days. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run that stops at its time budget still records the index as seen, so the remaining advisories wait until Siemens next changes the index; a daily schedule keeps that wait short.
+Recommended: `0 3 * * *`. A run with nothing due costs one request, so daily runs are cheap and pick up Patch Day releases and revisions within a day; the weekly published schedule lags by up to six days. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run that stops at its time budget is continued by the next one.
 
 ## Hardware
 

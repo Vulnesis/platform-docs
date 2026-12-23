@@ -5,8 +5,8 @@ description: "Fetches CVEs NVD published in the last eight days: NVD CVSS scores
 order: 103
 group: "Vulnerability records"
 sources: ["processors.json@7c297161", "https://nvd.nist.gov/developers/vulnerabilities"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "30 0/6 * * *"
 rawEndpoint: "none"
 ---
@@ -72,7 +72,7 @@ NVD data is a US government work and is not subject to copyright. NVD asks users
 - `/v2/vuln/{identifier}`: one record with `x_dataSource: "nist-nvd"`; `/v2/info/{identifier}` lists `nist-nvd` in `sources`.
 - `/v2/vuln/{identifier}/affected`, `/timeline`, `/cwe-guidance`, `/attack-techniques`, `/tree-sitter`, `/v2/triage`, `/v2/search/vulns`.
 
-**Raw endpoint:** none. Each record is archived to the object store as JSON but no route serves it; `nist-nvd` appears in `/v2/raw/sources` only as a bundle source and cannot be retrieved per record.
+**Raw endpoint:** none. Each new or changed record is archived to the object store as JSON (every record is stored again, but one whose hash matches the stored one is not archived again), but no route serves it; `nist-nvd` appears in `/v2/raw/sources` only as a bundle source and cannot be retrieved per record.
 
 ## Scheduling
 

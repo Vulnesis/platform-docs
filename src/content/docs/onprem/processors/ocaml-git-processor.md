@@ -5,8 +5,8 @@ description: "Imports OSEC advisories for opam packages, with version constraint
 order: 209
 group: "Ecosystem advisory databases"
 sources: ["processors.json@7c297161", "https://github.com/ocaml/security-advisories"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 3 * * MON"
 rawEndpoint: "none"
 ---
@@ -62,7 +62,7 @@ The Vulnesis licensing appendix lists the OCaml advisory database under Creative
 - `events` commit hashes become commit references, not ranges.
 - Any fenced code block tagged with a programming language creates an exploit entry: "the advisory contains code", not a verified exploit.
 - No AI enrichment runs in this processor.
-- A run that stops at its time limit keeps its position at the first file it did not reach and reports the run as truncated; the next run continues from there.
+- A run that stops at its time limit reports `task.truncated` and leaves the head unrecorded, so the next run walks the same head again and skips stored files by hash. When files fail, the head is not recorded as done: the next run walks the same head again, up to three walks in all, after which the failures wait for the next upstream change. Stored files are skipped by hash, so a repeat walk is cheap.
 - `>` is stored as inclusive, so the boundary version itself is wrongly shown as affected; `!=` exclusions are lost. Opam versions are labelled `semver` although opam ordering differs.
 - An advisory whose block cannot be parsed is skipped with a log line and no record.
 

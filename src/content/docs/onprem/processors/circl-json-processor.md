@@ -5,7 +5,7 @@ description: "Loads CIRCL Vulnerability-Lookup CVE records, the advisories it li
 order: 107
 group: "Vulnerability records"
 sources: ["processors.json@7c297161", "https://vulnerability.circl.lu/"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
 updated: "24 Dec 2026"
 recommendedSchedule: "0 1 * * *"
 rawEndpoint: "none"
@@ -55,9 +55,10 @@ Sighting `type` maps to `category`: `exploited` to `weaponised`, `seen` to `soci
 
 ## Processing conditions and source shortcomings
 
-- Four phases per run: new sightings, records CIRCL updated since the last run, up to 1,000 published CVEs from the last 365 days that have no `circl` record yet (newest first), and the 250 least recently fetched `circl` records.
+- Four phases per run: new sightings, records CIRCL updated since the last run, up to 1,000 published CVEs that have no `circl` record yet, and the 250 least recently fetched `circl` records.
 - A record is written only when CIRCL's response differs from the stored one.
-- A first run starts the update and sighting lists 2 days back. Older CVEs arrive only through the 1,000-a-run missing phase, so a fresh install without a database ingest takes many runs to fill. `CIRCL_MISSING_LIMIT` raises the per-run limit.
+- A first run starts the update and sighting lists 2 days back. Older CVEs arrive through the missing phase: a quarter of its 1,000 are the newest, from the last 30 days, and the rest come from a walk through every year, newest first, that continues from a saved position and starts again after the oldest. A fresh install without a database ingest takes many runs to fill. `CIRCL_MISSING_LIMIT` raises the per-run limit.
+- CIRCL answers 404 for some CVEs; the walk passes them and asks again on its next lap. Ten failures in a row end the walk at the last CVE that got an answer.
 - A response over 16 MiB is fetched again without linked advisories; those CVEs get no linked documents from CIRCL.
 - A linked record keyed by a CVE id is not stored (it would overwrite CIRCL's own copy); it only adds an alias. When a linked bulletin lists several CVEs, co-listed CVEs are not made aliases of each other.
 - Linked records in formats without a dedicated mapper (for example GSD, VARIoT, PYSEC) keep only top-level id, title, description and date, which those formats mostly lack.
@@ -76,7 +77,7 @@ Sighting `type` maps to `category`: `exploited` to `weaponised`, `seen` to `soci
 
 ## Scheduling
 
-Recommended `0 1 * * *`: the update list is read from a saved cursor, so a daily run sees every change. The published schedule is already right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run stopped by its soft deadline saves its page and the next run continues. Running more often costs one request per changed record and moves the missing and rotation phases faster.
+Recommended `0 1 * * *`: the update list is read from a saved cursor, so a daily run sees every change. The published schedule is already right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run stopped by its soft deadline reports `task.truncated`, saves its page and the next run continues. Running more often costs one request per changed record and moves the missing and rotation phases faster.
 
 ## Hardware
 

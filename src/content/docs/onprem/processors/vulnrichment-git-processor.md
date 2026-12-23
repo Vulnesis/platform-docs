@@ -5,8 +5,8 @@ description: "CISA's ADP enrichment of CVE records: SSVC decision points, CVSS, 
 order: 111
 group: "Vulnerability records"
 sources: ["processors.json@7c297161", "https://github.com/cisagov/vulnrichment"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 6 * * *"
 rawEndpoint: "none"
 ---
@@ -58,7 +58,7 @@ Vulnrichment is a US government work and is published under CC0 1.0: no restrict
 
 - The CVE id is rewritten to `CISA-{year}-{n}` so CISA's copy does not overwrite the CVE record from the CVE list; the CVE id is linked as an alias. Look the record up by its `CISA-` id; a CVE lookup shows it in `x_aliases`. Affected-package counts fold `CISA-` ids onto the CVE.
 - The run exits early when the repository head is the one it last finished. Otherwise it narrows to files changed in the last three days (all files on the first run) and skips files whose hash it already stored.
-- A run stops at its time budget. The head is recorded only after a full walk, so an unfinished run is continued by the next one.
+- A run stops at its time budget and reports `task.truncated`. The head is recorded only after a full walk, so an unfinished run is continued by the next one. When files fail, the head is not recorded as done: the next run walks the same head again, up to three walks in all, after which the failures wait for the next upstream change. Stored files are skipped by hash, so a repeat walk is cheap.
 - A file that fails to parse or store is skipped and quarantined to the object store; the rest of the batch continues.
 - No AI enrichment runs on these records.
 - The CNA container is a copy of the CVE list record, so the same descriptions and references appear twice per CVE; the value is in CISA's ADP container.

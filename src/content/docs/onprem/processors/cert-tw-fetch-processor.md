@@ -5,8 +5,8 @@ description: "Scrapes TWCERT/CC vulnerability notes (TVN ids) from the Taiwan CE
 order: 611
 group: "Government and CERT advisories"
 sources: ["processors.json@7c297161", "https://www.twcert.org.tw/tw/lp-132-1.html"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 10 * * *"
 rawEndpoint: "none"
 ---
@@ -57,9 +57,9 @@ The site states no licence for the notes; the Vulnesis licensing appendix lists 
 
 - The record id is the TVN id, not the CVE. A CVE lookup finds the TWCERT record through the alias; it does not add a `cert-tw` record under the CVE itself.
 - Notes without a CVE are stored too, under their TVN id.
-- A note already stored is never fetched again, so later corrections on the TWCERT site are not picked up.
-- If a detail page cannot be fetched, a stub is stored from the listing row (title and CVE ids only, no description, no date) and, because the TVN id is now known, it is not retried. Look for `cert-tw` records with an empty description after network trouble.
-- Pagination stops after two consecutive listing pages whose notes are all stored. On an empty database every page is walked until the run's time budget ends, so the full history (about two thousand notes) takes several runs.
+- Every run reads the whole listing, about 20 pages. The listing gives no change time, so a stored note's detail pages are read again once they are 30 days old, which picks up TWCERT corrections. Notes not stored yet come first.
+- If a detail page cannot be fetched, a note not stored yet is stored from the listing row (title and CVE ids only, no description, no date), and the page is tried again on the next run, then after 2, 4, 8 and 16 days, then every 30 until it succeeds.
+- A run that reaches its time limit reports `task.truncated` with a `remaining` count, and the next run continues with the notes left. On an empty database the full history (about two thousand notes) takes several runs.
 - A score without a vector is labelled CVSS v2.0.
 - No affected product rows are written; "Affected Products" is free text appended to the description, in Chinese for both languages.
 - No AI calls are made.
@@ -76,11 +76,11 @@ The site states no licence for the notes; the Vulnesis licensing appendix lists 
 
 ## Scheduling
 
-Recommended: `0 10 * * *` (UTC), 18:00 in Taiwan, after the day's notes are posted. The published schedule runs at 14:00 Taiwan time and can miss notes posted that afternoon until the next day; either is acceptable for a source this small. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. An incremental run reads two or three listing pages and stops, so running more often costs little.
+Recommended: `0 10 * * *` (UTC), 18:00 in Taiwan, after the day's notes are posted. The published schedule runs at 14:00 Taiwan time and can miss notes posted that afternoon until the next day; either is acceptable for a source this small. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. Every run reads the listing, about 20 requests, and then only the notes that are due, so running more often costs little.
 
 ## Hardware
 
-The published CPU and memory are ample. No scratch disk beyond a writable `/tmp`. An incremental run makes a handful of requests; each new note costs two page fetches and about two seconds of pacing. The database gains one record per note, a few thousand in total.
+The published CPU and memory are ample. No scratch disk beyond a writable `/tmp`. A run makes about 20 listing requests; each due note costs two page fetches and about two seconds of pacing. The database gains one record per note, a few thousand in total.
 
 ## Depends on and feeds
 

@@ -5,8 +5,8 @@ description: "Suricata IDS rules from community GitHub feeds that reference CVE,
 order: 806
 group: "Exploits and detection content"
 sources: ["processors.json@7c297161", "https://github.com/daffainfo/suricata-rules", "https://github.com/quadrantsec/suricata-rules"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 10 * * 1"
 rawEndpoint: "none"
 ---
@@ -65,7 +65,7 @@ The rule text is served as published, tagged `community-suricata`. Neither repos
 - Only rules with a CVE, CNVD or GHSA reference are kept. Commented-out rules are kept and marked `disabled`.
 - A year with no file answers 404; that is expected and skipped without an error.
 - CVE references get an empty per-source vulnerability record tagged `community-suricata` so the link can be stored, and an exploit link. CNVD and GHSA ids are linked to the rule only, so a CNVD-only rule appears in the Snort rule routes but not in the exploit routes.
-- A rule id already stored is skipped on later runs, so upstream revisions and deletions are not reflected.
+- A rule is skipped only when the stored revision is at least the published one, so a rule its author revised (a new `rev`) is stored again. A run that reaches its time limit reports `truncated` with the number of rules left, and the next run continues because stored rules are skipped. Rules deleted upstream stay.
 - Unlike the Snort sibling, a run where every download fails finishes without an error and stores nothing. Watch the run logs for fetch failures.
 - The daffainfo rules are mostly simple HTTP URI matches written per CVE, without `metadata`, so `confidence`, `signatureSeverity` and MITRE ids are usually empty and false positive rates are not stated.
 - The CNVD series links to identifiers that often have no English description elsewhere in the database unless the CNVD processor runs.

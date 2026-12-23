@@ -5,8 +5,8 @@ description: "Imports every GitHub Security Advisory (reviewed and unreviewed) w
 order: 201
 group: "Ecosystem advisory databases"
 sources: ["processors.json@7c297161", "https://github.com/github/advisory-database"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "30 */6 * * *"
 rawEndpoint: "`/v2/raw/ghsa/{cveId}`"
 ---
@@ -63,7 +63,7 @@ The database is published under CC-BY 4.0: redistribution is permitted with attr
 - An `introduced` with no `fixed` is stored as open-ended, so unfixed packages still match in scans.
 - An unchanged repository HEAD exits early. Otherwise every file is hashed and only changed files are written.
 - When an AI gateway is configured, stored advisories get CWE, ATT&CK, affected-routine and tree-sitter inference, plus a GHSA-only proof-of-concept search. Inference is time-boxed, so a catch-up run leaves some records un-enriched.
-- A run fails only if fewer than 95% of files store successfully.
+- The run reports `task.errored` when at least 5 files failed and they were 1% or more of the files that needed storing. A failed file leaves the head unrecorded, so the next run tries it again. A run cut short reports `task.truncated`, and the next run continues with the files left, since there is no time window: every file whose hash differs from the stored one is due.
 - Unreviewed advisories are NVD copies, mostly without ecosystem data, so many records carry no `affected` package.
 
 ## API endpoints
@@ -80,7 +80,7 @@ The database is published under CC-BY 4.0: redistribution is permitted with attr
 
 Recommended: `30 */6 * * *`. Upstream changes many times a day; the published daily schedule works if a day of lag is acceptable. A changed HEAD costs a pull, a hash of every file and a load of all stored hashes (minutes on a large database), so running more often than every few hours is wasteful. Runs never overlap. A run stopped by its time budget leaves the repository marker unset, so the next run continues.
 
-The first load is slow: about one second per advisory was measured against a remote database, over 100 hours for the full set, and each run stops before its expected duration. For the first load, run it hourly or raise its expected duration (which sets both the internal budget and the Kubernetes deadline). To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
+The first load is slow: about one second per advisory was measured against a remote database, over 100 hours for the full set, and each run stops before its expected duration and the next one continues. To finish the first load sooner, run it hourly or raise its expected duration (which sets both the internal budget and the Kubernetes deadline). To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler.
 
 ## Hardware
 

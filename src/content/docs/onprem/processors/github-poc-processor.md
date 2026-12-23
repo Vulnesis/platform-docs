@@ -5,8 +5,8 @@ description: "Finds public proof-of-concept exploits and Nuclei templates on Git
 order: 802
 group: "Exploits and detection content"
 sources: ["processors.json@7c297161", "https://github.com/nomi-sec/PoC-in-GitHub"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 4 * * *"
 rawEndpoint: "`/v2/exploits/{exploitUuid}/archive`"
 ---
@@ -38,9 +38,9 @@ GitHub hosts most public proof-of-concept code. The processor runs four passes i
 1. [nomi-sec/PoC-in-GitHub](https://github.com/nomi-sec/PoC-in-GitHub): one JSON file per CVE listing PoC repositories, updated several times a day.
 2. [projectdiscovery/nuclei-templates](https://github.com/projectdiscovery/nuclei-templates): CVE templates, updated daily.
 3. GitHub repository search for repositories named or described with `CVE-<year>-` or `GHSA-` ids, years 2015 to next year.
-4. GitHub code search, sharded by year, id prefix and file extension so each query stays under GitHub's 1,000-result cap.
+4. GitHub code search for `CVE-` ids, one query per year and file extension, up to about 481 queries. A query with more than 1,000 results contributes its 1,000 best matches.
 
-Outbound hosts: `api.github.com` and `raw.githubusercontent.com`. Nothing is cloned. It needs a GitHub App of your own (`GITHUB_APP_ID`, `APP_PRIVATE_KEY`) installed on any account; onprem-k3s applies the task suspended until both are set. Code search is rate-limited by GitHub to 30 requests a minute, which sets the run length.
+Outbound hosts: `api.github.com` and `raw.githubusercontent.com`. Nothing is cloned. It needs a GitHub App of your own (`GITHUB_APP_ID`, `APP_PRIVATE_KEY`) installed on any account; onprem-k3s applies the task suspended until both are set. Code search is rate-limited by GitHub to 10 requests a minute, which sets the run length, and the run leaves 1,000 calls of the hourly API budget to other users of the same credential.
 
 ## Licence and passthrough
 
@@ -61,7 +61,8 @@ Each PoC repository carries its own licence, and many carry none, which reserves
 
 - Ids taken from file names must look like real ids; malformed ones (wrong digit count, impossible years) are skipped.
 - Code search hits in test suites (`test/`, `__tests__/`, `*_test.go`, `node_modules/` and similar) are skipped, because scanners' own unit tests are full of CVE ids. A PoC shipped as a test file is lost as a result.
-- Files with no vulnerability id are skipped. Each file's git blob hash is recorded so unchanged files are not fetched again.
+- Files with no vulnerability id are skipped. Each file's git blob hash is recorded so unchanged files are not fetched again. A file is marked processed only when its handling succeeded; a failure is retried the next time its query comes round.
+- Code search queries are read to their end, longest ago first, alternating the current year with the rest. Each is marked when read to its end, so the next run continues a run that was cut short; a run with queries left reports `truncated` with their number. With AI enrichment configured, code search gets two thirds of the time left so enrichment always runs.
 - Entries link only to vulnerabilities already in your database.
 - A lock stops a second run from starting while one is active, in addition to your scheduler's no-overlap rule.
 - When AI enrichment is configured, new exploits go through the shared AI passes (CWE and ATT&CK inference), and linked GHSA advisories get the GHSA proof-of-concept pass; work left at the time budget waits for the next run.
@@ -82,7 +83,7 @@ Recommended: `0 4 * * *`. Code search is slow under GitHub's rate limits, and ne
 
 ## Hardware
 
-The published CPU and memory fit. No scratch disk beyond a writable `/tmp`. Network volume is a few thousand GitHub API calls and raw file downloads per run. The first run backfills tens of thousands of exploit entries and takes several runs to finish; later runs add tens to hundreds.
+The published CPU and memory fit. No scratch disk beyond a writable `/tmp`. Network volume is a few thousand GitHub API calls and raw file downloads per run. The first full pass backfills tens of thousands of exploit entries and takes many daily runs; later runs add tens to hundreds.
 
 ## Depends on and feeds
 

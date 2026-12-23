@@ -5,8 +5,8 @@ description: "Imports CERT-FR (ANSSI) alertes and avis from their JSON feeds: Fr
 order: 616
 group: "Government and CERT advisories"
 sources: ["processors.json@7c297161", "https://cert.ssi.gouv.fr/avis/json/"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 1 * * *"
 rawEndpoint: "none"
 ---
@@ -60,9 +60,9 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists CERT-FR under vendor
 - Co-listed CVEs are not made aliases of each other; a bulletin bundles separate bugs.
 - The derived CVSS v4.0 vector is added only when the advisory lists a single CVE. It uses English keyword rules on French text, so treat it as unreliable; the API labels it with source `cert-fr`.
 - A CVE cited by several advisories keeps one `cert-fr` record, overwritten by the last advisory stored.
-- Every run downloads every advisory in both indexes and skips storing those whose content has not changed. The index's `last_revision_date` is not used to avoid the download.
+- The indexes give each advisory a `last_revision_date`. An advisory is downloaded only when it has not been read since its last revision, newest first, and written only when one of its CVEs is not stored with the advisory's hash. A first full pass reads about 18,500 advisories and takes a few daily runs.
 - `affected_systems_content` (free-text version ranges) is not mapped, so there are no versions or fixed versions.
-- A run exits as failed if any single advisory fails to fetch or store.
+- If either index fails to load, the run stops with an error, so a partial list is never treated as complete. An advisory that cannot be read or stored is tried again on the next run, then after 2, 4, 8 and 16 days, then every 30, without blocking the others. The run reports `task.errored` when at least 5 advisories failed and they were 1% or more of those tried.
 - CERT-FR adds no CVSS or CWE of its own; its value is the French summary and the curated list of vendor bulletin links.
 
 ## API endpoints
@@ -78,13 +78,13 @@ See the [endpoint reference](/vdb-api/reference/endpoints/).
 
 ## Scheduling
 
-Recommended: `0 1 * * *` (daily). CERT-FR publishes avis on working days; daily is enough, and the published schedule is already right. Running more often is not cheap: every run re-downloads the full indexes and every advisory in them at up to five requests a second.
+Recommended: `0 1 * * *` (daily). CERT-FR publishes avis on working days; daily is enough, and the published schedule is already right. Running more often costs the two index downloads and the advisories revised since the last read, at up to five requests a second.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run that reaches its time budget stops fetching; unchanged and unreached advisories are both picked up on the next run.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run that reaches its time budget stops fetching and reports `task.truncated` with the number left; the next run continues with them.
 
 ## Hardware
 
-The published CPU and memory fit. A writable `/tmp` is enough. Each run downloads every advisory document listed in the two indexes, a few thousand small JSON files. Database growth is in the tens of thousands of records at full coverage, since each avis lists many CVEs.
+The published CPU and memory fit. A writable `/tmp` is enough. Each run downloads the two indexes and the advisories revised since their last read; the first pass downloads about 18,500 small JSON files. Database growth is in the tens of thousands of records at full coverage, since each avis lists many CVEs.
 
 ## Depends on and feeds
 

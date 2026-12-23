@@ -5,8 +5,8 @@ description: "Imports Nozomi Networks PSIRT advisories (NN-YYYY:N-N) for its OT 
 order: 521
 group: "Vendor security advisories"
 sources: ["processors.json@7c297161", "https://security.nozominetworks.com/rss.xml"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 7 * * MON"
 rawEndpoint: "none"
 ---
@@ -53,17 +53,17 @@ The feed states no licence. The Vulnesis [licensing appendix](/vdb-api/sources/l
 
 ## Processing conditions and source shortcomings
 
-- Only items whose title matches the `NN-YYYY:N-N` pattern are imported. "Security notices" items (third-party issues with a CVE in the title) are skipped.
+- Advisories are items whose title matches the `NN-YYYY:N-N` pattern. "Security notices" items (Nozomi's research on other vendors' software, with a CVE in the title) are stored under that CVE, with no product and no affected vendor; a notice without a CVE is skipped.
 - Each advisory is hashed from its title, guid, link and date; unchanged ones are skipped.
 - The first product name found in the summary is recorded; an advisory naming two products (Guardian/CMC) records one.
 - A CVSS v4.0 vector derived by keyword rules from the summary is added to the metrics.
 - No CRIT records: the products are customer-run appliances.
-- The feed carries no CVE ids for Nozomi's own advisories, so the records are not linked to CVEs; a CVE lookup does not show them.
+- The feed carries no CVE ids for Nozomi's own advisories, so those records are not linked to CVEs; a CVE lookup shows only the security notices.
 - The fixed version is in the summary prose ("before 26.5.0") and is not parsed into a version range, and Nozomi's own CVSS score (on the advisory page) is not fetched.
 
 ## API endpoints
 
-- [`/v2/vuln/{identifier}`](/vdb-api/reference/endpoints/) with the `NN-` id: a record with `x_dataSource` `nozomi`.
+- [`/v2/vuln/{identifier}`](/vdb-api/reference/endpoints/) with the `NN-` id: a record with `x_dataSource` `nozomi`. With a CVE id, the security notice for that CVE.
 - [`/v2/vuln/{identifier}/affected`](/vdb-api/reference/endpoints/): the Nozomi product.
 - [`/v2/search/vulns`](/vdb-api/reference/endpoints/): find advisories by id or summary text.
 

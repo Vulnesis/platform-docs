@@ -5,8 +5,8 @@ description: "Imports the endoflife.date catalogue of products, release cycles, 
 order: 905
 group: "Scoring, lifecycle and enrichment"
 sources: ["processors.json@7c297161", "https://endoflife.date/api/v1/products/full"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 3 * * *"
 rawEndpoint: "none"
 ---
@@ -55,7 +55,8 @@ The endoflife.date project publishes its content under the MIT licence; check th
 
 ## Processing conditions and source shortcomings
 
-- Each product is written on its own; a product that fails to store is quarantined to the object store and the rest continue. The run then exits non-zero.
+- Each product is written on its own; a product that fails to store is quarantined to the object store and the rest continue. The run then exits non-zero. A run with product errors is not recorded as complete, so the next run fetches again.
+- A run that reaches its time limit saves the next product as its resume position, reports `truncated` with the number left, and the next run continues from that product.
 - A product's releases and identifiers are replaced as a set on every run, so a release or identifier removed upstream disappears from the VDB.
 - The `is*` flags are stored as endoflife.date computed them on the day of the run; the API does not recompute them from the dates. A release that passes its `eolFrom` date reads as supported until the next successful run.
 - Matching depends on upstream identifiers. Many products carry only a generic purl (for example `pkg:generic/...`) or none, so an SBOM component that does not match an identifier gets no EOL answer even when the product is listed.

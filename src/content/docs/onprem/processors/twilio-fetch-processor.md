@@ -5,8 +5,8 @@ description: "Twilio Trust Center security updates and security-related changelo
 order: 534
 group: "Vendor security advisories"
 sources: ["processors.json@7c297161", "https://security.twilio.com/"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 5 * * TUE"
 rawEndpoint: "none"
 ---
@@ -56,12 +56,13 @@ Twilio is not listed in the [licensing appendix](/vdb-api/sources/licensing/), a
 ## Processing conditions and source shortcomings
 
 - If the combined content of both pages is unchanged since the last run, the run ends without writing.
+- The Trust Center sits behind bot protection that answers a client claiming to be a browser with HTTP 403, so the processor identifies itself as the Vulnesis crawler, which is served the page. Update cards are read from the page's embedded data (`__NEXT_DATA__`), with the server-rendered cards as a fallback for the older layout; topics Twilio marks hidden are skipped.
 - Changelog entries are kept only when the title or description contains a security keyword (security, vulnerability, CVE, certificate, TLS, phishing, authentication, injection and similar).
 - An item already stored is matched by its URL and keeps its identifier; `--force` reprocesses without minting a new id.
 - Items without a CVE get the next `TWILIO-` sequence number for their year and a GCVE issuance record.
 - The published task passes `--emit-crit=true`: each item becomes a cloud resource (CRIT) record under provider `twilio`, with the service picked from product keywords (Authy, SendGrid, Segment, Flex, Messaging, Voice, Verify and others; default `platform`). Fix status is `fixed`, `not_affected` or `under_investigation` from wording in the text.
 - No CVSS, CWE or affected versions are stored. A Trust Center item with no parseable date is stored with a zero date.
-- The keyword filter admits ordinary announcements (certificate rotations, authentication feature changes) as security records, and the Trust Center layout is scraped without a stable structure, so expect a few noisy records.
+- The keyword filter admits ordinary announcements (certificate rotations, authentication feature changes) as security records, and the Trust Center's embedded page data has no published schema, so expect a few noisy records.
 
 ## API endpoints
 

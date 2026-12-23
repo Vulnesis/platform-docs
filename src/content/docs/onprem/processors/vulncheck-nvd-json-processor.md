@@ -5,7 +5,7 @@ description: "Loads VulnCheck's NVD 2.0 backup, NVD records with VulnCheck's bac
 order: 104
 group: "Vulnerability records"
 sources: ["processors.json@7c297161", "https://api.vulncheck.com/v3/backup/nist-nvd2"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
 updated: "24 Dec 2026"
 recommendedSchedule: "30 8 * * *"
 rawEndpoint: "none"
@@ -57,7 +57,7 @@ NVD content is a US government work. The VulnCheck additions and the backup serv
 ## Processing conditions and source shortcomings
 
 - Chunks are walked in reverse order, the most recent CVE ids first, so recent CVEs are stored before older ones when a run runs out of time.
-- A record whose bytes are unchanged since the last run is skipped without a write. If the whole backup is byte-identical to the last completed one, the run exits early.
+- A record whose bytes are unchanged since the last run is skipped without a write. If the whole backup is byte-identical to the last completed one, the run exits early. A backup is marked complete only when every chunk was read and every record stored; a run cut short reports `task.truncated` with the number of chunks left, and a record that fails is tried again on the next run.
 - Only CPE matches marked vulnerable are kept; platform-only CPEs ("running on") and the AND/OR structure of NVD configurations are dropped, so vendor and product are taken from each vulnerable CPE alone. Each update replaces the record's earlier version ranges.
 - A record is stored as `REJECTED` when NVD marks it so; it is not deleted.
 - When AI is configured, CWE and ATT&CK inference, affected-routine and tree-sitter enrichment run once after ingest, stopping at the run's soft deadline. Without AI, records are stored and those fields stay empty.

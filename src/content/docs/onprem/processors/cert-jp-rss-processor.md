@@ -5,8 +5,8 @@ description: "Imports JVN iPedia vulnerability entries from JPCERT/CC and IPA, w
 order: 607
 group: "Government and CERT advisories"
 sources: ["processors.json@7c297161", "https://jvndb.jvn.jp/en/"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "30 10 * * *"
 rawEndpoint: "none"
 ---
@@ -57,10 +57,11 @@ The Vulnesis licensing appendix lists JVN under "redistribution restrictions app
 ## Processing conditions and source shortcomings
 
 - Entries with no CVE reference are skipped. JVN-only entries (JVNDB ids without a CVE) never reach the API.
-- An entry naming several CVEs produces a full record for each CVE with the same text, scores and products. The CVEs are not aliased to one another, and the JVNDB id is attached as an alias only when the entry names one CVE.
-- The Japanese feed is optional: if it fails to download, the run continues in English only.
+- An entry naming several CVEs produces a full record for each CVE with the same text, scores and products. Each CVE has exactly one `cert-jp` record: when several entries list it, the most recently modified one owns the record. The CVEs are not aliased to one another, and the JVNDB id is attached as an alias only when the entry names one CVE.
+- The Japanese feed is optional. If it fails to download, new CVEs are stored in English at once, and stored records whose only change would be a missing translation wait for a run that has both languages.
 - A scheduled run reads the current year's feed plus the "recent" and "new" feeds. Earlier years are only read when the image is started with `--start-year` (and `--end-year`), which onprem-k3s does not pass.
-- The processor records a hash of each English and Japanese feed pair and skips the pair when neither changed. When either changed, every entry in that feed is stored again, because the per-entry hash is the feed hash.
+- The processor records a hash of each English and Japanese feed pair and skips the feeds when none changed. When one changed, each record is compared with a hash of its own entry in both languages, so only edited entries are written again. The current year and the "recent" and "new" feeds are read as one group, because they mostly repeat each other.
+- A run that reaches its time limit reports `task.truncated`, and the next run skips what was stored. The feed hashes are recorded only when every record was stored and none was waiting for a translation.
 - CVSS entries other than versions 2.0, 3.0 and 3.1 are dropped. CWE labels in `sec:references` and non-CVE references are not stored.
 - No AI calls are made, although the manifest passes AI settings to the task.
 - `sec:cpe` gives vendor and product only, so `affected` entries from this source have no version ranges and cannot drive a fix lookup.
@@ -78,7 +79,7 @@ The Vulnesis licensing appendix lists JVN under "redistribution restrictions app
 
 ## Scheduling
 
-Recommended: `30 10 * * *` (UTC). JVN publishes during Japanese business hours (about 00:00 to 09:00 UTC), so a run at 10:30 UTC picks up the day's entries; the published schedule is already right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run against unchanged feeds exits after the download; a changed feed rewrites the whole current-year set, so running more often than daily costs a full rewrite each time JVN edits anything.
+Recommended: `30 10 * * *` (UTC). JVN publishes during Japanese business hours (about 00:00 to 09:00 UTC), so a run at 10:30 UTC picks up the day's entries; the published schedule is already right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run against unchanged feeds exits after the download; a changed feed writes only the entries that changed, so more frequent runs are cheap.
 
 ## Hardware
 

@@ -5,8 +5,8 @@ description: "Imports the vulnerabilities Snyk lists as disclosed on security.sn
 order: 114
 group: "Vulnerability records"
 sources: ["processors.json@7c297161", "https://security.snyk.io/disclosed-vulnerabilities"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 4 * * *"
 rawEndpoint: "none"
 ---
@@ -33,7 +33,7 @@ Current at vdb-manager `98949aae5936`. The values change with each release: read
 
 ## Source
 
-Snyk publishes its research disclosures at [security.snyk.io/disclosed-vulnerabilities](https://security.snyk.io/disclosed-vulnerabilities), newest first, ten per listing page, and one HTML page per vulnerability with the record embedded as page data. The corpus is a few thousand records and grows by a handful a week. There is no feed or API, so the processor reads the HTML.
+Snyk publishes its research disclosures at [security.snyk.io/disclosed-vulnerabilities](https://security.snyk.io/disclosed-vulnerabilities), roughly newest first, ten per listing page, and one HTML page per vulnerability with the record embedded as page data. The corpus is a few thousand records and grows by a handful a week. There is no feed or API, so the processor reads the HTML.
 
 Outbound hosts: `security.snyk.io`. The malware attribution pass after each run also calls package registries (`registry.npmjs.org`, `pypi.org`, `rubygems.org`, `crates.io`, `api.nuget.org`, `repo.packagist.org`), `github.com`, `gitlab.com`, `bitbucket.org` and `hub.docker.com`. Without a GitHub credential (none is given to this task) GitHub lookups are limited to 60 an hour.
 
@@ -59,9 +59,9 @@ The pages are subject to Snyk's website terms; the [licensing appendix](/vdb-api
 
 ## Processing conditions and source shortcomings
 
-- Each run walks listing pages from page 1 and fetches detail pages only for `SNYK-` ids not already stored, pausing 0.6 to 0.9 seconds between detail pages. It stops after five consecutive listing pages with nothing new, or at the soft deadline.
+- Every run reads the whole listing, about 360 pages of 10, because the listing is not strictly newest first. Records not yet stored are fetched first, in listing order, pausing 0.6 to 0.9 seconds between detail pages. Stored records not read for 30 days come next, longest ago first, up to 500 a run, so Snyk's later edits (new CVE, changed ranges) are picked up in about seven weekly runs.
+- A run that ends at the soft deadline with records missing reports `task.truncated` with a `remaining` count, and the next run continues with them. A record that fails stays missing and is tried again on every run. A listing page that fails is passed over, three in a row end the walk, and a run that reads no identifiers at all reports `task.errored`.
 - A run that finds the previous run still active (a lock refreshed every 5 minutes) exits without work.
-- Records already stored are never fetched again, so later edits by Snyk (new CVE, changed ranges) are not picked up.
 - After ingest, malicious records not yet attributed go through threat-actor attribution. Set `MALWARE_ACTORS=false` to turn this off; `MALWARE_ACTOR_BATCH` sets the batch size (default 150).
 - No AI enrichment runs for this source.
 - Aliases, CWE ids, vectors and version ranges are taken from every matching string in the page data, not from named fields, so a page that mentions another vulnerability can add an alias or range that does not belong to the record.
@@ -77,11 +77,11 @@ The pages are subject to Snyk's website terms; the [licensing appendix](/vdb-api
 
 ## Scheduling
 
-Recommended `0 4 * * *` (UTC), daily instead of the published weekly schedule: new disclosures appear on page 1, and a run with nothing new costs about five listing requests. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
+Recommended `0 4 * * *` (UTC), daily instead of the published weekly schedule: a run with nothing new reads the listing, about 360 requests, and up to 500 stored records due for a fresh read. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 
-The published CPU and memory fit. Scratch disk use is negligible. The first run fetches every disclosed record, a few thousand pages, and takes most of the expected duration; later runs make tens of requests. Database growth is a few thousand records.
+The published CPU and memory fit. Scratch disk use is negligible. The first run fetches every disclosed record, a few thousand pages, and takes most of the expected duration; later runs read the listing and up to 500 detail pages. Database growth is a few thousand records.
 
 ## Depends on and feeds
 

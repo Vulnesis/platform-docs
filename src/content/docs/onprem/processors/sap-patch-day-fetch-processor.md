@@ -5,8 +5,8 @@ description: "SAP Security Notes from the public monthly Patch Day pages, stored
 order: 526
 group: "Vendor security advisories"
 sources: ["processors.json@7c297161", "https://support.sap.com/en/my-support/knowledge-base/security-notes-news.html"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 16 * * TUE"
 rawEndpoint: "none"
 ---
@@ -54,14 +54,14 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists SAP under restricted
 
 ## Processing conditions and source shortcomings
 
-- The published task runs with `--mode=current`: it fetches only the current month's page. A month whose page is not yet published returns not found and the run ends without error.
-- `--mode=backfill` walks the yearly pages from 2021 and every month of the current year. A fresh install needs one backfill run to get history; the published schedule never does it.
-- A note is rewritten only when its title, product, versions, severity, score or CVE list changes.
+- Every run reads every page SAP publishes, newest first: this year's monthly pages, last December, then the yearly pages back to 2021, about 18 requests with a pause between them. A page not yet published, or removed, answers not found and is skipped. `--mode=current` (the published task) and `--mode=backfill` read the same pages, so a fresh install loads the history on its first run.
+- SAP lists a revised note again on a later page, so the newest listing is used and older listings of the same note are ignored. A note is rewritten only when its title, product, versions, severity, score or CVE list changes.
+- A run that reaches its time limit reports `task.truncated` with `pagesLeft`; the next run skips the stored notes by hash.
 - Header rows and repeated note numbers on one page are skipped.
 - CVE-less rows (for example malicious package notices) are stored under their `SAP-` id with no alias.
 - The CVSS score and severity are not stored as metrics, and product and versions are not stored as affected entries: both reach the API only inside the description text.
 - The published task passes `--emit-crit=true`, so notes whose product maps to an SAP cloud or on-premise service also produce cloud resource (CRIT) records. Their confidence is capped at medium because the note body is not readable.
-- Version lists are free text ("SAP_BW 750, 752, 753") with no ranges or fixed versions, so the API cannot answer "is my version affected" for SAP. Notes revised on a past month's page after the month ends are not picked up in current mode.
+- Version lists are free text ("SAP_BW 750, 752, 753") with no ranges or fixed versions, so the API cannot answer "is my version affected" for SAP.
 
 ## API endpoints
 
@@ -73,11 +73,11 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists SAP under restricted
 
 ## Scheduling
 
-Recommended: `0 16 * * TUE`, the published schedule. It catches Patch Day on the afternoon it is released and any out-of-band notes SAP adds to the month's page during later weeks. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. For the one-off history load, run the same image once with the argument `--mode=backfill` and `--emit-crit=true`. Runs never overlap. Unchanged notes are skipped, so extra runs cost one page request each.
+Recommended: `0 16 * * TUE`, the published schedule. It catches Patch Day on the afternoon it is released and any out-of-band notes SAP adds to the month's page during later weeks. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. Unchanged notes are skipped, so extra runs cost about 18 page requests each.
 
 ## Hardware
 
-The published CPU and memory fit both modes. A backfill downloads about a dozen HTML pages; a current-mode run downloads one. No scratch disk is used. The source adds a few hundred records after a backfill and a handful each month.
+The published CPU and memory fit. Every run downloads about 18 HTML pages. No scratch disk is used. The source adds a few hundred records on the first run and a handful each month.
 
 ## Depends on and feeds
 

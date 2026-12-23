@@ -5,8 +5,8 @@ description: "Imports Cisco PSIRT advisories (cisco-sa-*) from Cisco's CVRF docu
 order: 508
 group: "Vendor security advisories"
 sources: ["processors.json@7c297161", "https://sec.cloudapps.cisco.com/security/center/cvrfListing.x"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "20 18 * * *"
 rawEndpoint: "none"
 ---
@@ -58,9 +58,8 @@ Advisory text, scores and product names are served as published, tagged `cisco`.
 
 ## Processing conditions and source shortcomings
 
-- The listing is hashed. If it has not changed since the last run, the run exits without fetching any advisory.
-- When the listing has changed, every advisory XML is downloaded again and hashed; only advisories whose bytes changed are stored.
-- An advisory that fails to parse is set aside and recorded by hash, so the same broken document is not retried until Cisco changes it.
+- The listing gives each advisory a last-updated date but no hash. An advisory is downloaded only when it has not been read since that date; a run with nothing due reads only the listing. Only advisories whose XML bytes changed are stored.
+- Due advisories are read newest change first. A run cut short reports `task.truncated` with the number left, and the next run continues with those. An advisory that cannot be fetched, parsed or stored is tried again on the next run, then after 2, 4, 8 and 16 days, then every 30, without blocking the others.
 - `Draft` status maps to `DRAFT`; everything else is `PUBLISHED`.
 - Each CVE and each Cisco Bug ID becomes an alias. A Bug ID that no other source knows gets a bare placeholder record under `cisco` with no title and no date; exclude these when counting advisories.
 - Remediation text is stored as extra descriptions prefixed `[Remediation: <type>]`. Bug tracker links are tagged `issue`, fix and update URLs `patch`.
@@ -82,7 +81,7 @@ Recommended `20 18 * * *` (UTC): Cisco publishes during US business hours, so an
 
 ## Hardware
 
-The published CPU and memory fit. Advisories are processed one at a time with a short pause between requests. The first run downloads the whole archive (several thousand documents, tens to a few hundred MB) and may stop at its time budget; later runs continue from the stored hashes. Needs a writable `/tmp`; nothing is written to the scratch volume. Adds several thousand advisory records plus alias rows.
+The published CPU and memory fit. Advisories are processed one at a time with a short pause between requests. The first run downloads the whole archive (several thousand documents, tens to a few hundred MB) and may stop at its time budget; later runs continue with the advisories not yet read. Needs a writable `/tmp`; nothing is written to the scratch volume. Adds several thousand advisory records plus alias rows.
 
 ## Depends on and feeds
 

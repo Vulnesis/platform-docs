@@ -5,8 +5,8 @@ description: "Imports Docker's OSV advisories for the packages inside Docker Har
 order: 212
 group: "Ecosystem advisory databases"
 sources: ["processors.json@7c297161", "https://github.com/docker-hardened-images/advisories"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 5 * * *"
 rawEndpoint: "none"
 ---
@@ -60,7 +60,7 @@ The Vulnesis licensing appendix lists Docker Hardened Images data under Apache 2
 - A range with no fix is stored as affected from its `introduced` version onward (`lessThan` `*`). `withdrawn` advisories get state `REJECTED`. Malicious-package records are skipped.
 - With AI configured, each stored record goes through CWE and ATT&CK inference, affected-function extraction and tree-sitter query generation after its batch commits; with AI off, those fields stay empty.
 - Ranges and packages are added or updated, never deleted.
-- The repository head is recorded as done even when some files failed to store; those files are retried only after the next upstream commit. A run cut short by its time limit does not record the head.
+- When files fail, the head is not recorded as done: the next run walks the same head again, up to three walks in all, after which the failures wait for the next upstream change. Stored files are skipped by hash, so a repeat walk is cheap. A run cut short by its time limit reports `task.truncated` and does not record the head.
 - The `DHI` ecosystem has no registry URL in the VDB, so these entries carry an empty `collectionURL` and no ecosystem on `/fixes/registry`; filter by package name, not by ecosystem.
 - `database_specific.source_package` (the file or upstream package that carries the flaw, such as a DLL) is kept only in the stored raw record, not as an API field.
 

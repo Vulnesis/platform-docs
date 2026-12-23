@@ -5,8 +5,8 @@ description: "CVE-referencing Snort rules from the Proofpoint Emerging Threats O
 order: 807
 group: "Exploits and detection content"
 sources: ["processors.json@7c297161", "https://rules.emergingthreats.net/open/snort-2.9.0/emerging-all.rules"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 8 * * *"
 rawEndpoint: "none"
 ---
@@ -62,7 +62,7 @@ ET Open rules with SIDs 2000000 to 2099999 are under a BSD licence; SIDs 2100000
 - Only rules with a CVE, CNVD or GHSA reference are kept; the rest of the ruleset is discarded while streaming.
 - Commented-out rules are kept and marked `disabled`. ET ships many rules disabled by default, so check `disabled` before deploying.
 - Each CVE reference gets an empty per-source vulnerability record tagged `emergingthreats` if needed, so the link can be stored. It has no title or dates.
-- A rule id already stored is skipped on later runs. ET revises rules often (a new `rev`); those revisions, and rules ET retires, are not reflected after the first store.
+- A rule is skipped only when the stored revision is at least the published one, so a rule its author revised (a new `rev`) is stored again. A run that reaches its time limit reports `truncated` with the number of rules left, and the next run continues because stored rules are skipped. ET revises rules often, so each run stores the revised ones; rules ET retires stay.
 - A download failure (after three attempts) fails the run.
 - Only the Snort 2.9 file is read. Suricata-only ET rules and the Snort 3 ruleset are not collected.
 - ET references CVEs selectively; many rules for an exploited product carry only a URL reference and are dropped.
@@ -83,7 +83,7 @@ Recommended `0 8 * * *`: daily matches the ET release cadence, and the published
 
 ## Hardware
 
-The published CPU and memory fit; the file is streamed and only vulnerability-bearing rules are held in memory. Writable `/tmp` is enough. Network per run is about 45 MB. The first run stores several thousand rules and takes longest; later runs store only new SIDs and finish in minutes. Database growth is several thousand rule and exploit records.
+The published CPU and memory fit; the file is streamed and only vulnerability-bearing rules are held in memory. Writable `/tmp` is enough. Network per run is about 45 MB. The first run stores several thousand rules and takes longest; later runs store only new and revised rules and finish in minutes. Database growth is several thousand rule and exploit records.
 
 ## Depends on and feeds
 

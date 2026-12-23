@@ -5,8 +5,8 @@ description: "Anchore's CPE and version-range enrichment for recent CVEs, often 
 order: 110
 group: "Vulnerability records"
 sources: ["processors.json@7c297161", "https://github.com/anchore/cve-data-enrichment"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 7 * * *"
 rawEndpoint: "none"
 ---
@@ -56,7 +56,7 @@ The repository is published openly on GitHub; the Vulnesis licensing appendix li
 ## Processing conditions and source shortcomings
 
 - The CVE id is rewritten to `ANCHORE-{year}-{n}` so Anchore's view does not overwrite the CNA record; the CVE id is linked as an alias. Look the record up by its `ANCHORE-` id; a CVE lookup shows it in `x_aliases`. Affected-package counts fold `ANCHORE-` ids onto the CVE so one vulnerability is counted once.
-- The run exits early when the repository head is the one it processed last time. Otherwise it narrows to files changed in the last three days (all files on the first run), then skips files whose hash it has already stored.
+- The run exits early when the repository head is the one it processed last time. Otherwise it narrows to files changed in the last three days (all files on the first run), then skips files whose hash it has already stored. When files fail, the head is not recorded as done: the next run walks the same head again, up to three walks in all, after which the failures wait for the next upstream change. Stored files are skipped by hash, so a repeat walk is cheap. A run cut short reports `task.truncated` and leaves the head unrecorded, so the next run continues.
 - Each record's version list replaces the earlier copy, so a corrected range does not leave the old one behind.
 - A missing `datePublished` falls back to `dateUpdated`, then to the year in the CVE id.
 - The title is the description cut to 500 characters.

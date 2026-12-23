@@ -5,8 +5,8 @@ description: "Snort IDS rules from community GitHub rulesets that reference a CV
 order: 805
 group: "Exploits and detection content"
 sources: ["processors.json@7c297161", "https://github.com/travisbgreen/hunting-rules", "https://github.com/thereisnotime/Snort-Rules"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 9 * * 1"
 rawEndpoint: "none"
 ---
@@ -60,7 +60,7 @@ The rule text is served as published, tagged `community-snort`. Neither reposito
 - Only rules with at least one CVE, CNVD or GHSA reference are kept; the rest are discarded.
 - Commented-out rules (`#alert ...`) are kept and marked `disabled`; the exploit entry title gets a `[disabled]` suffix.
 - For each CVE reference, an empty per-source vulnerability record tagged `community-snort` is created if needed so the link can be stored. It has no title or dates.
-- A rule id already stored is skipped on later runs. Upstream revisions of an existing rule (a new `rev`) are not picked up, and rules deleted upstream stay.
+- A rule is skipped only when the stored revision is at least the published one, so a rule its author revised (a new `rev`) is stored again. A run that reaches its time limit reports `truncated` with the number of rules left, and the next run continues because stored rules are skipped. Rules deleted upstream stay.
 - A file that fails to download is skipped and the run continues; the run fails only when all 16 files fail.
 - The URL list is fixed in the image. New files added to either repository are not collected.
 - Community rules rarely carry `metadata` fields, so `confidence`, `signatureSeverity` and MITRE ids are often empty compared with Emerging Threats rules.
@@ -77,7 +77,7 @@ The rule text is served as published, tagged `community-snort`. Neither reposito
 
 ## Scheduling
 
-Recommended `0 9 * * 1`: weekly is enough for repositories that change a few times a year. The published daily schedule also works and costs little, because a run with nothing new downloads a few megabytes and skips every stored rule. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
+Recommended `0 9 * * 1`: weekly is enough for repositories that change a few times a year. The published daily schedule also works and costs little, because a run with nothing new downloads a few megabytes and skips every stored rule at its current revision. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 

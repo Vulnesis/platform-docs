@@ -5,8 +5,8 @@ description: "Imports HSEC advisories for Hackage packages and GHC components, w
 order: 208
 group: "Ecosystem advisory databases"
 sources: ["processors.json@7c297161", "https://github.com/haskell/security-advisories"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 4 * * *"
 rawEndpoint: "none"
 ---
@@ -62,7 +62,7 @@ The Vulnesis licensing appendix lists the Haskell advisory database under Creati
 - Any fenced code block tagged with a programming language (including `haskell`) creates an exploit entry. This means "the advisory contains code", not a verified exploit.
 - Records keyed on an `HSEC-` id get a GCVE identifier.
 - No AI enrichment runs in this processor.
-- A run that stops at its time limit keeps its position at the first file it did not reach and reports the run as truncated; the next run continues from there.
+- A run that stops at its time limit reports `task.truncated` and leaves the head unrecorded, so the next run walks the same head again and skips stored files by hash. When files fail, the head is not recorded as done: the next run walks the same head again, up to three walks in all, after which the failures wait for the next upstream change. Stored files are skipped by hash, so a repeat walk is cheap.
 - The TOML has no publication date, so it is taken from the file's first git commit. The clone is depth 1, so every file reports the latest commit's date. Where another source holds the same CVE the earlier date wins; HSEC-only records carry the date of the first import's latest commit, not the advisory's real date.
 - Version ranges are per package, not per declaration, so affected functions are bounded only by the package range.
 

@@ -5,8 +5,8 @@ description: "Looks up Coalition ESS exploit usage probability, CVSS and exploit
 order: 903
 group: "Scoring, lifecycle and enrichment"
 sources: ["processors.json@7c297161", "https://ess.coalitioninc.com/"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "*/30 * * * *"
 rawEndpoint: "none"
 ---
@@ -55,12 +55,12 @@ Coalition publishes ESS free to view; it does not state an open data licence. Ch
 
 ## Processing conditions and source shortcomings
 
-- Only `CVE-` ids are queued. Never-processed CVEs go first, newest id first; once all have been seen, the least recently processed are refreshed.
-- A CVE that Coalition answers with 404 or 403 is skipped and not retried until its turn in the refresh cycle. Network errors leave it for a later run.
+- Only `CVE-` ids are queued. CVEs that failed or were interrupted go first, up to three attempts and at most a fifth of each batch; then never-processed CVEs, newest id first; once all have been seen, the least recently processed are refreshed.
+- A CVE that Coalition answers with 404 or 403 is skipped and not retried until its turn in the refresh cycle. A network error counts as a failure and is retried on a later run; after the third attempt it waits for its turn in the refresh cycle.
 - CVSS is stored only when Coalition gives a vector string; a version other than 3.0, 3.1 or 4.x is filed as 3.1.
 - Coalition's own `epss`, repository counts and mention counts are not stored.
 - One score per CVE per day: a second fetch on the same day overwrites it.
-- Each run stops at its time budget and exits when another run began less than 8 minutes earlier.
+- Each run stops at its time budget and reports `truncated` with the number left; CVEs it did not reach stay first in line for the next run. A run exits when another run began less than 8 minutes earlier.
 - At 50 CVEs per run the first pass over a full CVE corpus (about 300,000 ids) takes months, and each CVE is then refreshed only once per cycle, so `x_cess.date` can be months old. Treat CESS as a slow-moving second opinion beside EPSS, not a daily signal.
 - The appended "[Coalition visibility: ...]" text mixes data into the description, so search on description text will match those tags.
 

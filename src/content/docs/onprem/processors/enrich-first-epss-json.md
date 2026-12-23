@@ -1,12 +1,12 @@
 ---
 title: "FIRST EPSS scores (API gap fill)"
 nav: "EPSS gap fill"
-description: "Looks up FIRST EPSS exploit probability scores for recently published CVEs that have no EPSS score in the VDB yet."
+description: "Looks up FIRST EPSS exploit probability scores for CVEs that have no EPSS score in the VDB yet, newest first, working back through the backlog."
 order: 901
 group: "Scoring, lifecycle and enrichment"
 sources: ["processors.json@7c297161", "https://api.first.org/data/v1/epss"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "22 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 * * * *"
 rawEndpoint: "none"
 ---
@@ -55,7 +55,8 @@ FIRST offers EPSS free of charge and asks users to cite it; check FIRST's EPSS u
 ## Processing conditions and source shortcomings
 
 - Only ids of the form `CVE-YYYY-NNNN` with a publication date are considered, and only those with no EPSS score at all. A CVE that already has any score is never asked about again by this processor; ongoing daily scores come from [epss-csv-backfill](/onprem/processors/epss-csv-backfill/).
-- Each run takes the 50 most recently published unscored CVEs. CVEs FIRST has not scored yet are skipped and stay at the head of the queue, so on a day with more than 50 new CVEs most runs score nothing until FIRST's next model run.
+- Each run asks about up to 50 unscored CVEs: half from CVEs published in the last 30 days, half from every CVE, newest first. Each half continues from where the last run stopped and starts again at the newest when it reaches the end, so the backlog of older unscored CVEs is worked through over successive runs. CVEs FIRST has not scored yet are asked about again when the walk comes round to them and never hold back the CVEs behind them.
+- One search looks through at most 20,000 rows, so a run may ask about fewer than 50. When the API call or the store fails, both positions stay where they were and the next run asks about the same CVEs.
 - A score or percentile that does not parse as a number is skipped. When FIRST omits the date, the run date is used.
 - A run exits immediately when another run started less than 8 minutes earlier.
 - The search for unscored CVEs has a 60-second deadline, multiplied by `QUERY_TIMEOUT_SCALE`. It takes about 2 seconds in normal load; while many runs saturate a slow data disk it can pass the deadline, the run fails, and the next hourly run retries.
@@ -74,7 +75,7 @@ FIRST offers EPSS free of charge and asks users to cite it; check FIRST's EPSS u
 
 Recommended: `0 * * * *` (hourly). FIRST publishes new scores once a day, so more frequent runs only repeat the same lookup; the published schedule is already right. If you run [epss-csv-backfill](/onprem/processors/epss-csv-backfill/) daily, this processor is optional.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run with nothing to score exits after one database query, so extra runs cost very little.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. Extra runs cost two small database queries and at most two HTTP requests.
 
 ## Hardware
 

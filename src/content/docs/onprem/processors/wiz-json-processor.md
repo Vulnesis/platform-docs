@@ -5,8 +5,8 @@ description: "Looks up CVE and GHSA ids already in the VDB on the Wiz vulnerabil
 order: 115
 group: "Vulnerability records"
 sources: ["processors.json@7c297161", "https://www.wiz.io/vulnerability-database"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 */6 * * *"
 rawEndpoint: "none"
 ---
@@ -55,9 +55,10 @@ The pages are subject to Wiz's website terms; the [licensing appendix](/vdb-api/
 
 ## Processing conditions and source shortcomings
 
-- Candidates are ids starting `CVE-` or `GHSA-` with no `wiz` record, walked newest to oldest from a saved cursor, up to 1,000 per run with a 0.6 to 0.9 second pause between requests. When the cursor reaches the oldest id it restarts from the newest.
+- Candidates are ids starting `CVE-` or `GHSA-` with no `wiz` record, up to 1,000 per run with a 0.6 to 0.9 second pause between requests, shared between two walks. The head walk goes forward from the last id it reached to the newest, so new CVEs are asked about within a run or two; the first run starts 7 days back. The backlog sweep uses the rest of the limit and goes backward from its own saved position, restarting from the newest when it reaches the oldest id.
+- A run stopped by its time limit or by ten consecutive errors reports `truncated`, and the next run continues from the saved positions. After an error streak the position is saved before it, so those ids are asked about again.
 - Before the sweep, the run fetches a canary page (`CVE-2024-3094`) and fails if it cannot extract a full record, so a site change shows as a failed run rather than a run of misses.
-- A 404 stores nothing and the id stays a candidate for the next sweep. Ten consecutive errors stop the run; 429 and 5xx responses are retried with backoff.
+- A 404 stores nothing, does not count as an error, and the id stays a candidate for the next sweep. 429 and 5xx responses are retried with backoff.
 - Once an id has a `wiz` record it is never fetched again, so later Wiz edits are not picked up.
 - The task runs with `--emit-crit=true`. Records that name a cloud provider, service and resource type are staged as CRIT candidates in the object store; this processor does not publish them itself. Records it cannot match are offered to [crit-inference-processor](/onprem/processors/crit-inference-processor/), whose results appear labelled `wiz:ai`.
 - No AI enrichment runs in this processor.
@@ -78,7 +79,7 @@ Recommended `0 */6 * * *` (UTC), the published schedule. Each run is a bounded s
 
 ## Hardware
 
-The published CPU and memory fit; a run is mostly waiting on the request pause, about 15 minutes for 1,000 ids. No scratch disk beyond `/tmp`. Network volume is up to 1,000 page payloads per run. A full sweep over a few hundred thousand ids takes weeks at four runs a day and adds tens of thousands of records.
+The published CPU and memory fit; a run is mostly waiting on the request pause, about 15 minutes for 1,000 ids. No scratch disk beyond `/tmp`. Network volume is up to 1,000 page payloads per run. A full backlog sweep over a few hundred thousand ids takes months at four runs a day and adds tens of thousands of records.
 
 ## Depends on and feeds
 

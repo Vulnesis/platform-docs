@@ -5,8 +5,8 @@ description: "Adds Docker Hardened Images OpenVEX assessments to Docker advisori
 order: 910
 group: "Scoring, lifecycle and enrichment"
 sources: ["processors.json@7c297161", "https://github.com/docker-hardened-images/advisories"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "30 5 * * *"
 rawEndpoint: "none"
 ---
@@ -55,7 +55,7 @@ The advisories repository is published under Apache 2.0; keep the licence notice
 - `not_affected` and `fixed` both become `unaffected`; `affected` stays `affected`; `under_investigation` and any other value become `unknown`.
 - Statements are de-duplicated per CVE and document. Only the top-level image purl is recorded; OS package subcomponents in a statement are ignored.
 - `justification` on `not_affected` statements is read but not stored, so the API shows that an image is unaffected but not why.
-- The repository head is recorded after a successful run. If it has not moved, the next run exits at once. Otherwise only files changed in the last three days are processed (all files on the first run).
+- Each run takes the recently changed files and a full pass over every document in turn, and keeps the path the pass has reached, so a run cut short reports `task.truncated` with the number of files left and the next run continues from there. The repository head is recorded only when a pass reaches the last file; if it has not moved since, the next run exits at once. A document that failed, or whose CVE was not stored yet, is read again by the next pass.
 - Documents that hit a database lock are retried once after the rest of the run; a document that still fails makes the run exit non-zero.
 - VEX statements name the image, not a version or digest, so the API's affected entry says "this image" without telling you which build the assessment covers.
 - `fixed` and `not_affected` collapse to the same `unaffected` status, which loses the difference between "never vulnerable" and "patched in a newer build".

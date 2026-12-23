@@ -5,8 +5,8 @@ description: "Loads VMware Security Advisories (VMSA) from VMware's public GitHu
 order: 507
 group: "Vendor security advisories"
 sources: ["processors.json@7c297161", "https://github.com/vmware/vcf-security-and-compliance-guidelines"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 3 * * 0"
 rawEndpoint: "none"
 ---
@@ -36,9 +36,9 @@ Current at vdb-manager `98949aae5936`. The values change with each release: read
 Broadcom's own advisory portals cannot be read without a browser session, so the processor uses public, structured alternatives:
 
 - **VMSA advisories:** the markdown pages in VMware's [vcf-security-and-compliance-guidelines](https://github.com/vmware/vcf-security-and-compliance-guidelines) repository. This is a curated subset of advisories (vSphere and VCF focused), not the full VMSA archive. It changes a few times a month.
-- **Tanzu enrichment:** Ubuntu Security Notices (two years back), BOSH Linux stemcell releases, and ten Cloud Foundry buildpacks' release notes.
+- **Tanzu enrichment:** Ubuntu Security Notices, BOSH Linux stemcell releases, and ten Cloud Foundry buildpacks' release notes.
 
-Outbound hosts: `api.github.com`, `raw.githubusercontent.com`, `ubuntu.com` (HTTPS). Nothing is cloned. The published manifest passes no GitHub credentials to this task, so GitHub reads are anonymous (60 API requests an hour per egress address); a run uses a few dozen.
+Outbound hosts: `api.github.com`, `raw.githubusercontent.com`, `ubuntu.com` (HTTPS). Nothing is cloned. The published manifest passes no GitHub credentials to this task, so GitHub reads are anonymous (60 API requests an hour per egress address); a run uses a few dozen, more while the history pass pages through older releases.
 
 ## Licence and passthrough
 
@@ -60,9 +60,10 @@ None of these sources is listed in the Vulnesis licensing appendix. The VMware r
 ## Processing conditions and source shortcomings
 
 - The CVE is always the primary id; the VMSA id and the other CVEs in the same advisory are aliases.
-- Advisories without a CVE are skipped. Advisories whose content is unchanged since the last run are not stored again, but their CRIT records are re-published every run.
+- Advisories without a CVE are skipped. Advisories whose content is unchanged and whose CVEs are all stored are not stored again, but their CRIT records are re-published every run.
 - Advisories with no parseable date are stored with publication date zero (1 January 1970); this affects many 2021 and 2022 advisories.
 - No CVSS score or CWE is read from the pages, and no score is derived from the text, because the text is advisory-level rather than per CVE.
+- Older releases do not change, so they are read once. Until that history pass is done, each run reads every release both upstreams still serve (up to 1,000 per GitHub repository) and every Ubuntu notice, newest first, and saves how far back it got; a run cut short reports `truncated` and the next continues. Each run also covers the last 60 days, so new releases do not wait for the history. Once the pass is done, runs read only the newest releases and the last two years of Ubuntu notices.
 - Tanzu rows never create a vulnerability record of their own. They are attached only to CVEs that already have a VMSA record from this processor, so stemcell and buildpack CVEs that VMware's repository does not cover are dropped.
 - CRIT: VMware services are matched from the text; buildpacks are marked "rolling replace", stemcells "rebuild and redeploy", everything else "version update". Unmatched advisories are queued for [CRIT inference](/onprem/processors/crit-inference-processor/).
 - Coverage is the main weakness. The repository is a curated subset and buildpack release notes rarely name CVEs, so expect gaps against Broadcom's full VMSA list.
@@ -78,13 +79,13 @@ None of these sources is listed in the Vulnesis licensing appendix. The VMware r
 
 ## Scheduling
 
-Recommended: `0 3 * * 0` (Sunday 03:00 UTC), the published schedule. The VMware repository changes a few times a month and each run re-reads two years of Ubuntu notices and all release lists, so weekly is the right cost.
+Recommended: `0 3 * * 0` (Sunday 03:00 UTC), the published schedule. The VMware repository changes a few times a month and each run re-reads two years of Ubuntu notices and the newest releases, so weekly is the right cost. The history pass takes about 35 minutes of each run and finishes in one to three weekly runs.
 
 To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 
-The published CPU and memory fit. No scratch disk beyond writable `/tmp`. Network volume is a few tens of megabytes per run, mostly paged Ubuntu notices. Database growth is a few hundred records plus affected rows.
+The published CPU and memory fit. No scratch disk beyond writable `/tmp`. Network volume is a few tens of megabytes per run, mostly paged Ubuntu notices, and more during the history pass. Database growth is a few hundred records plus affected rows.
 
 ## Depends on and feeds
 

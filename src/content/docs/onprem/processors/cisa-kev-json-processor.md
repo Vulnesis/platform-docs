@@ -5,8 +5,8 @@ description: "Loads the CISA Known Exploited Vulnerabilities catalogue into the 
 order: 701
 group: "Known exploited and threat activity"
 sources: ["processors.json@7c297161", "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "30 1 * * *"
 rawEndpoint: "none"
 ---
@@ -74,7 +74,7 @@ The catalogue is a US government work, which Vulnesis lists as public domain (17
 - `/v2/vuln/{identifier}/remediation-plan`: a KEV deadline with `source: "cisa-kev"`.
 - `/v2/exploits` (`inKev`) and the CLI's SCA enrichment KEV flags.
 
-**Raw endpoint:** none. Each entry is archived to the object store as JSON, but the API does not serve it. CISA KEV is a bundle source, so its records are not retrievable one at a time through the raw routes.
+**Raw endpoint:** none. Each new or changed entry is archived to the object store as JSON, but the API does not serve it. CISA KEV is a bundle source, so its records are not retrievable one at a time through the raw routes.
 
 ## Scheduling
 

@@ -5,8 +5,8 @@ description: "Imports GitLab's Gemnasium dependency-scanning advisories: package
 order: 203
 group: "Ecosystem advisory databases"
 sources: ["processors.json@7c297161", "https://gitlab.com/gitlab-org/security-products/gemnasium-db"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 3 * * *"
 rawEndpoint: "none"
 ---
@@ -64,7 +64,7 @@ gemnasium-db is published under GitLab's own terms, and GitLab offers a delayed 
 - Advisories marked CWE-506 or titled as malicious or compromised packages are stored flagged as malicious and passed to threat-actor attribution.
 - An unchanged repository HEAD exits early; otherwise only files whose content changed are written. Advisories deleted upstream stay in the VDB.
 - No AI enrichment runs here.
-- A run stopped by its time budget keeps its position at the first file it did not reach and reports the run as truncated; the next run continues from there.
+- A run that stops at its time limit reports `task.truncated` and leaves the head unrecorded, so the next run walks the same head again and skips stored files by hash. When files fail, the head is not recorded as done: the next run walks the same head again, up to three walks in all, after which the failures wait for the next upstream change. Stored files are skipped by hash, so a repeat walk is cheap.
 - One file per package per advisory means a multi-package vulnerability arrives as many files; they are merged under one CVE id, so per-package provenance depends on the package name.
 - Range strings are hand-written and occasionally use syntax the parser does not know; those advisories appear with no version range.
 

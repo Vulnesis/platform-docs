@@ -5,12 +5,12 @@ description: "Daily IoT vulnerability records and exploit entries from the VARIo
 order: 108
 group: "Vulnerability records"
 sources: ["processors.json@7c297161", "https://www.variotdbs.pl/"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 6,18 * * *"
 rawEndpoint: "none"
 ---
-`variot-json-processor` pulls the vulnerability and exploit records that changed in VARIoT over the last day and stores them as `variot` records, with exploit entries linked to their CVEs.
+`variot-json-processor` pulls the vulnerability and exploit records that changed in VARIoT since the last window it finished and stores them as `variot` records, with exploit entries linked to their CVEs.
 
 ## At a glance
 
@@ -58,7 +58,8 @@ VARIoT data is published under CC BY-NC-SA 4.0: attribution is required, commerc
 
 ## Processing conditions and source shortcomings
 
-- Each run asks for records changed since 25 hours before the run started. There is no stored cursor: a missed or failed day leaves a gap that only a later edit upstream fills.
+- Each run reads updates from a saved position up to now, in windows of a week, vulnerabilities and then exploits. The position moves only past a window whose pages were all read and stored, so a missed or failed day is read on the next run. The first run starts a week before the newest stored record, or a week ago on an empty database.
+- A window that fails, or does not fit in the run, is tried again on the next run at half the size; after five attempts that fail with an error it is reported and passed over. A run that ends at the soft deadline reports `task.truncated` with `daysLeft`.
 - Vulnerability entries with no `cve` value are skipped, so VARIoT-only (`VAR-`) entries never appear.
 - External ids other than NVD's become aliases (for example JVNDB and CNVD ids).
 - Patch URLs are kept as references of type fix; the VARIoT page for the entry is added as the advisory reference.
@@ -78,13 +79,13 @@ VARIoT data is published under CC BY-NC-SA 4.0: attribution is required, commerc
 
 ## Scheduling
 
-Recommended: `0 6,18 * * *`. VARIoT changes daily, and the 25-hour window means a single daily run that fails or is skipped loses a day; two runs give overlap at little cost, since a run fetches only one day of changes. The published schedule runs once a day.
+Recommended: `0 6,18 * * *`. VARIoT changes daily and each run continues from its saved position, so a failed or skipped run loses nothing; two runs a day halve the delay at little cost. The published schedule runs once a day.
 
 To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap: a run still going blocks the next.
 
 ## Hardware
 
-The published CPU and memory are enough; a run handles one day of records, typically tens to a few hundred. Network volume per run is small (a few MB). Database growth is small: VARIoT holds tens of thousands of CVE entries in total, but this processor only ever sees the last day's changes, so a new install never backfills history.
+The published CPU and memory are enough; a run handles the records changed since the last one, typically tens to a few hundred a day. Network volume per run is small (a few MB). Database growth is small: VARIoT holds tens of thousands of CVE entries in total, but this processor reads changes from a week before its first run onward, so a new install does not load older history.
 
 ## Depends on and feeds
 

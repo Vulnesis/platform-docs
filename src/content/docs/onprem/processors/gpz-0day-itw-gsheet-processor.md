@@ -5,8 +5,8 @@ description: "Loads Google Project Zero's spreadsheet of 0-days exploited in the
 order: 707
 group: "Known exploited and threat activity"
 sources: ["processors.json@7c297161", "https://docs.google.com/spreadsheets/d/1lkNJ0uQwbeC1ZTRrxdtuPLCIl7mlUreoKfSIgajnSyY"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 5 * * *"
 rawEndpoint: "none"
 ---
@@ -58,6 +58,7 @@ The sheet is published openly with no stated licence; treat it as Google content
 - The sentinel `???` in date and URL columns is treated as unknown.
 - Bug types without a mapping keep only the description, with no CWE.
 - Rows are written in batches of 100; rows that fail are quarantined to the object store, and the CSV is archived there.
+- The sheet is marked as read only when every row was reached and none failed; otherwise the next run reads it again and stores what is missing. A run cut short reports `task.truncated` with the number of rows left.
 - The sheet is hand-maintained. Date Discovered is unknown for most rows, so dates rest on the patch date; vulnerability types are free text; there is no affected-version data, so these records say "exploited", not "which versions".
 
 ## API endpoints

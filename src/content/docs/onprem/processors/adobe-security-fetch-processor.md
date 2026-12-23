@@ -5,8 +5,8 @@ description: "Scrapes Adobe's security bulletin pages for per-CVE scores, CWEs a
 order: 502
 group: "Vendor security advisories"
 sources: ["processors.json@7c297161", "https://www.adobe.com/trust/security"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "17 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 6 * * 3"
 rawEndpoint: "none"
 ---
@@ -56,7 +56,7 @@ Adobe's bulletins are published on its website under Adobe's general terms of us
 
 ## Processing conditions and source shortcomings
 
-- Every run downloads every bulletin page; pages unchanged since they were stored are then skipped.
+- Every run downloads every bulletin page, because the list does not say when a bulletin changed. A bulletin is skipped only when every CVE in it was stored from a page with the same hash, so a CVE that failed to store is tried again.
 - Bulletins Adobe no longer lists in the Trust Center are not collected. Records already stored from them stay.
 - A multi-CVE bulletin becomes one record per CVE. Legacy bulletins without a CVE are stored under their `APSB`/`APSA` id.
 - If no date can be parsed, the record is stored with publication date zero (1 January 1970).
@@ -78,7 +78,7 @@ Adobe's bulletins are published on its website under Adobe's general terms of us
 
 Recommended: `0 6 * * 3` (Wednesday 06:00 UTC), the morning after Adobe's release day. The published schedule runs on Monday, which leaves a Patch Tuesday bulletin unseen for six days. Every run downloads all bulletin pages, so a daily schedule costs about 150 page fetches a day; weekly after release day is the better trade.
 
-To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run that reaches its time limit stops cleanly and the next run starts again from the top of the index.
+To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run that reaches its time limit reports `task.truncated` with a `remaining` count and does not mark the source as read. The next run passes over the stored bulletins, about a second a page, and goes further.
 
 ## Hardware
 
