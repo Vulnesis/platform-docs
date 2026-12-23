@@ -5,7 +5,7 @@ description: "Scans every newly published Go module version for malicious code a
 order: 415
 group: "Package registries"
 sources: ["processors.json@7c297161", "https://index.golang.org/index"]
-checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+checked: ["vdb-manager@0186262c", "vdb-api@eb3f16f"]
 updated: "24 Dec 2026"
 recommendedSchedule: "30 * * * *"
 rawEndpoint: "none"
@@ -28,7 +28,7 @@ This processor follows the public Go module index, records each newly published 
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `0186262cd297`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -63,6 +63,7 @@ The index and proxy are Google services under the Go module mirror's terms; modu
 - A version a reviewer has cleared is never re-flagged.
 - Go has no registry publisher accounts, so attribution is limited to the claimed GitHub project and embedded emails.
 - Static matching also fires on security tooling and installers; such detections rest on text patterns, so they are held for review unless the decision model confirms them.
+- Advisory numbers continue from the highest number ever issued for the year, counting withdrawn numbers and those held for review, so a withdrawn number is never given to another package. When that number cannot be read, the run issues none and ends with `task.errored`.
 
 ## API endpoints
 

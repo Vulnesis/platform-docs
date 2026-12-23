@@ -5,7 +5,7 @@ description: "CVE-referencing Snort rules from the Proofpoint Emerging Threats O
 order: 807
 group: "Exploits and detection content"
 sources: ["processors.json@7c297161", "https://rules.emergingthreats.net/open/snort-2.9.0/emerging-all.rules"]
-checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+checked: ["vdb-manager@0186262c", "vdb-api@eb3f16f"]
 updated: "24 Dec 2026"
 recommendedSchedule: "0 8 * * *"
 rawEndpoint: "none"
@@ -28,7 +28,7 @@ This processor downloads the Emerging Threats Open ruleset for Snort 2.9, keeps 
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `0186262cd297`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

@@ -5,7 +5,7 @@ description: "Loads attacker IP sightings per CVE from CrowdSec's public feeds a
 order: 705
 group: "Known exploited and threat activity"
 sources: ["processors.json@7c297161", "https://cti.api.crowdsec.net/v2/smoke/search"]
-checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+checked: ["vdb-manager@0186262c", "vdb-api@eb3f16f"]
 updated: "24 Dec 2026"
 recommendedSchedule: "30 20 * * *"
 rawEndpoint: "none"
@@ -28,7 +28,7 @@ This processor records which IP addresses CrowdSec's sensor network has seen exp
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `0186262cd297`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

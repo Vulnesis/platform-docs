@@ -5,7 +5,7 @@ description: "Watches the Julia General registry for new package versions, recor
 order: 214
 group: "Ecosystem advisory databases"
 sources: ["processors.json@7c297161", "https://github.com/JuliaRegistries/General"]
-checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+checked: ["vdb-manager@0186262c", "vdb-api@eb3f16f"]
 updated: "24 Dec 2026"
 recommendedSchedule: "45 2 * * *"
 rawEndpoint: "none"
@@ -28,7 +28,7 @@ This processor does not import an advisory database. It watches the Julia Genera
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `0186262cd297`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -64,6 +64,7 @@ The General registry metadata is published under the MIT licence; check the repo
 - Without GitHub App credentials the task runs in a reduced mode: versions are recorded, but no build scripts are fetched, so detection has nothing to scan. Use your own GitHub App.
 - A run stopped by the time budget or a GitHub rate limit saves its place before the first unfinished package, and the next run continues from there. When the commit walk finishes with time left, the run scans registered packages whose newest version is not yet recorded, so the whole registry fills in over successive runs; `backlogLeft` in the run stats counts what is still to do. A full pass needs about 25,000 GitHub API requests, several hours of an App's hourly limit.
 - Only `deps/build.jl` is scanned. Malicious code in a package's `src/`, loaded at `using` time, is not detected.
+- Advisory numbers continue from the highest number ever issued for the year, counting withdrawn numbers and those held for review, so a withdrawn number is never given to another package. When that number cannot be read, the run issues none and ends with `task.errored`.
 
 ## API endpoints
 

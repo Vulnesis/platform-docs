@@ -5,7 +5,7 @@ description: "Tracks updated Elixir and Erlang packages on Hex.pm, records their
 order: 403
 group: "Package registries"
 sources: ["processors.json@7c297161", "https://hex.pm/api/packages"]
-checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+checked: ["vdb-manager@0186262c", "vdb-api@eb3f16f"]
 updated: "24 Dec 2026"
 recommendedSchedule: "0 * * * *"
 rawEndpoint: "none"
@@ -28,7 +28,7 @@ rawEndpoint: "none"
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `0186262cd297`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 
@@ -63,6 +63,7 @@ Metadata comes from Hex.pm under its terms of service; check the publisher's ter
 - Reviewer-cleared and Vulnesis-published versions are never filed. Declared maintainers are never recorded as threat actors.
 - A run cut short keeps its position at the first package it did not reach and reports the run as truncated; the next run continues from there.
 - Elixir builds legitimately run commands from `mix.exs` (native compilers, asset builds), so detections resting on such text patterns are held for review unless the decision model confirms them.
+- Advisory numbers continue from the highest number ever issued for the year, counting withdrawn numbers and those held for review, so a withdrawn number is never given to another package. When that number cannot be read, the run issues none and ends with `task.errored`.
 
 ## API endpoints
 

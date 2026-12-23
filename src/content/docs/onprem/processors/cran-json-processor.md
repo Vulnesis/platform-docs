@@ -5,7 +5,7 @@ description: "Tracks new R package releases on CRAN, records each package's late
 order: 402
 group: "Package registries"
 sources: ["processors.json@7c297161", "https://crandb.r-pkg.org/-/pkgreleases"]
-checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+checked: ["vdb-manager@0186262c", "vdb-api@eb3f16f"]
 updated: "24 Dec 2026"
 recommendedSchedule: "10 * * * *"
 rawEndpoint: "none"
@@ -28,7 +28,7 @@ rawEndpoint: "none"
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `0186262cd297`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -62,6 +62,7 @@ Each package is under its own `License` and is scanned, not served. crandb state
 - Reviewer-cleared and Vulnesis-published versions are never filed. The declared `Maintainer`, author and emails are never recorded as threat actors.
 - A run cut short keeps its position at the first release it did not reach and reports the run as truncated; the next run continues from there. More than 200 releases between runs (after downtime, say) leaves the older releases unprocessed. History before the first run is not backfilled.
 - R packages with compiled code legitimately call `system()` in `configure`, so detections resting on such text patterns are held for review unless the decision model confirms them. Review held versions and new `GCVE-110-CRAN` records.
+- Advisory numbers continue from the highest number ever issued for the year, counting withdrawn numbers and those held for review, so a withdrawn number is never given to another package. When that number cannot be read, the run issues none and ends with `task.errored`.
 
 ## API endpoints
 

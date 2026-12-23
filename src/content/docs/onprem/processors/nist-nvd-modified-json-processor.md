@@ -5,7 +5,7 @@ description: "Fetches CVEs NVD changed since the last run, keeping NVD scores, C
 order: 102
 group: "Vulnerability records"
 sources: ["processors.json@7c297161", "https://nvd.nist.gov/developers/vulnerabilities"]
-checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+checked: ["vdb-manager@0186262c", "vdb-api@eb3f16f"]
 updated: "24 Dec 2026"
 recommendedSchedule: "30 3/6 * * *"
 rawEndpoint: "none"
@@ -28,7 +28,7 @@ This processor keeps NVD records current. NVD adds its analysis (CVSS, CPE confi
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `0186262cd297`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

@@ -5,7 +5,7 @@ description: "Follows the PyPI changelog, records each changed project's latest 
 order: 409
 group: "Package registries"
 sources: ["processors.json@7c297161", "https://pypi.org"]
-checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+checked: ["vdb-manager@0186262c", "vdb-api@eb3f16f"]
 updated: "24 Dec 2026"
 recommendedSchedule: "0/30 * * * *"
 rawEndpoint: "none"
@@ -28,7 +28,7 @@ This processor follows PyPI's changelog, records the latest release of every pro
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `0186262cd297`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -62,6 +62,7 @@ PyPI metadata is published under the PyPI terms of use; package contents are lic
 - Each record notes whether the project is also on conda-forge.
 - A run that hits its time budget keeps its position at the first project it did not reach and reports the run as truncated; the next run continues from there.
 - `source` `pypi` is shared with the PyPA advisory database ingest. Filter on the `GCVE-110-PYPI-` prefix to see only this processor's records.
+- Advisory numbers continue from the highest number ever issued for the year, counting withdrawn numbers and those held for review, so a withdrawn number is never given to another package. When that number cannot be read, the run issues none and ends with `task.errored`.
 
 ## API endpoints
 

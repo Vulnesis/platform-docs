@@ -5,7 +5,7 @@ description: "Tracks newly published Maven Central artifacts, records their vers
 order: 404
 group: "Package registries"
 sources: ["processors.json@7c297161", "https://search.maven.org/solrsearch/select"]
-checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+checked: ["vdb-manager@0186262c", "vdb-api@eb3f16f"]
 updated: "24 Dec 2026"
 recommendedSchedule: "5,25,45 * * * *"
 rawEndpoint: "none"
@@ -28,7 +28,7 @@ rawEndpoint: "none"
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `0186262cd297`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 
@@ -63,6 +63,7 @@ Maven Central content is under Sonatype's repository terms, which discourage hea
 - Reviewer-cleared and Vulnesis-published versions are never filed. Declared publishers are never recorded as threat actors.
 - `search.maven.org` is Sonatype's legacy search index, and Vulnesis observed it stop receiving new artifacts in mid-2026. When it is stale, runs record nothing; check that runs report a non-zero `scanned` count.
 - `/v2/malware/maven/{package}` returns these advisories.
+- Advisory numbers continue from the highest number ever issued for the year, counting withdrawn numbers and those held for review, so a withdrawn number is never given to another package. When that number cannot be read, the run issues none and ends with `task.errored`.
 
 ## API endpoints
 

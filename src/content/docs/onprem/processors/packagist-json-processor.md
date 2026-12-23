@@ -5,7 +5,7 @@ description: "Follows the Packagist changes feed, records each changed PHP packa
 order: 407
 group: "Package registries"
 sources: ["processors.json@7c297161", "https://packagist.org/metadata/changes.json"]
-checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+checked: ["vdb-manager@0186262c", "vdb-api@eb3f16f"]
 updated: "24 Dec 2026"
 recommendedSchedule: "20 * * * *"
 rawEndpoint: "none"
@@ -28,7 +28,7 @@ This processor follows Packagist's changes feed, records the latest stable versi
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `0186262cd297`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -61,6 +61,7 @@ Packagist metadata is published under Packagist's terms; package code is license
 - Each detection is settled before it is published. With a decision endpoint configured (see [AI](/onprem/components/ai/)), a harmless answer drops it. Strong evidence, such as a known-bad hash or address or install-hook behaviour, is published unless the model clears it. Text patterns alone (`P-`, `G-`, `SA-` rules) or a name close to a popular package (`B-TYPOSQUAT`) are published when the model confirms them or the text shows the package acting, such as an install hook calling a bare IP address or decoded text piped into a shell. Otherwise the detection is held for review: the package version keeps its findings and the run stats count it in `heldForReview`. Without an endpoint (the on-prem default) such detections are held.
 - Packagist hosts metadata, not code. The scanned ZIP is whatever the source repository serves for that tag, so a repository rewritten after publication can differ from what users installed earlier.
 - The PHP shell-execution rules are anchored so that ordinary calls such as `curl_exec` do not match; reviewer clearance is the remedy for residual false positives.
+- Advisory numbers continue from the highest number ever issued for the year, counting withdrawn numbers and those held for review, so a withdrawn number is never given to another package. When that number cannot be read, the run issues none and ends with `task.errored`.
 
 ## API endpoints
 

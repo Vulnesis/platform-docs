@@ -5,7 +5,7 @@ description: "Follows the NuGet v3 catalog, records each changed package's lates
 order: 406
 group: "Package registries"
 sources: ["processors.json@7c297161", "https://api.nuget.org/v3/catalog0/index.json"]
-checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+checked: ["vdb-manager@0186262c", "vdb-api@eb3f16f"]
 updated: "24 Dec 2026"
 recommendedSchedule: "35 * * * *"
 rawEndpoint: "none"
@@ -28,7 +28,7 @@ This processor follows the NuGet.org catalog, records the latest version of ever
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `0186262cd297`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -61,6 +61,7 @@ Catalog metadata is published under the NuGet.org terms of use; package contents
 - A catalog page that fails to download stops the run rather than being skipped, and the position only moves past a commit once every entry in it is handled, so nothing is lost when a run stops early.
 - NuGet `authors` is free text, not an account, so it says little about who published a package; attribution relies on the separate pass.
 - Modern SDK-style packages rarely ship PowerShell hooks, so most detections come from MSBuild files and source samples, which are bounded; a payload deep in a large package can be missed.
+- Advisory numbers continue from the highest number ever issued for the year, counting withdrawn numbers and those held for review, so a withdrawn number is never given to another package. When that number cannot be read, the run issues none and ends with `task.errored`.
 
 ## API endpoints
 

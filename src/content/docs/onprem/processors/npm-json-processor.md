@@ -5,7 +5,7 @@ description: "Follows the npm change feed, records each changed package's latest
 order: 405
 group: "Package registries"
 sources: ["processors.json@7c297161", "https://replicate.npmjs.com/_changes"]
-checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+checked: ["vdb-manager@0186262c", "vdb-api@eb3f16f"]
 updated: "24 Dec 2026"
 recommendedSchedule: "0/30 * * * *"
 rawEndpoint: "none"
@@ -28,7 +28,7 @@ This processor follows the npm registry's change feed, records the latest versio
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `0186262cd297`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -64,6 +64,7 @@ Registry metadata is published under npm's terms of use; package contents are li
 - A malicious tarball still downloadable is captured, encrypted and kept in your object store as a sample.
 - The feed outpaces one run. Runs end at their time budget almost every time and resume from the saved position, so the VDB trails the registry head.
 - Build tooling that downloads and runs binaries at install time can match evidence rules; reviewer clearance is the remedy.
+- Advisory numbers continue from the highest number ever issued for the year, counting withdrawn numbers and those held for review, so a withdrawn number is never given to another package. When that number cannot be read, the run issues none and ends with `task.errored`.
 
 ## API endpoints
 

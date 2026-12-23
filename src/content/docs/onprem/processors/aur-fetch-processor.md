@@ -5,7 +5,7 @@ description: "Walks recently modified AUR packages, records each one's version a
 order: 411
 group: "Package registries"
 sources: ["processors.json@7c297161", "https://aur.archlinux.org/packages"]
-checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+checked: ["vdb-manager@0186262c", "vdb-api@eb3f16f"]
 updated: "24 Dec 2026"
 recommendedSchedule: "50 * * * *"
 rawEndpoint: "none"
@@ -28,7 +28,7 @@ This processor walks the Arch User Repository newest-modified first, records eve
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `0186262cd297`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -61,6 +61,7 @@ AUR recipes are user submissions under the terms Arch Linux sets for the AUR; ch
 - Reporting verdicts to OpenSourceMalware is off, and the published task gives it no credential, so nothing leaves your network that way.
 - AUR recipes are unreviewed and usually fetch binaries or sources from elsewhere. The scan sees the recipe, not what it downloads, so a payload hosted upstream is caught only through its URL or hash.
 - The AUR has no version ranges; every advisory affects all versions of the package.
+- Advisory numbers continue from the highest number ever issued for the year, counting withdrawn numbers and those held for review, so a withdrawn number is never given to another package. When that number cannot be read, the run issues none and ends with `task.errored`.
 
 ## API endpoints
 

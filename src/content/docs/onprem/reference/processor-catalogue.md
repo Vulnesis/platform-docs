@@ -3,11 +3,11 @@ title: "Processor catalogue"
 nav: "Catalogue"
 description: "Every processor in processors.json, with its published and recommended schedule, CPU, memory, credentials and raw API endpoint."
 order: 1
-sources: ["processors.json@98949aae"]
-checked: ["vdb-manager@98949aae"]
+sources: ["processors.json@0186262c"]
+checked: ["vdb-manager@0186262c"]
 generated: true
 ---
-This catalogue lists the 159 enabled processors in vdb-manager's processors.json at `98949aae5936`. Schedules are cron in UTC. Recommended schedules come from each processor's page, where the reasoning is given. The live list, with current images, schedules and resources, is [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json); a pinned deployment reads `https://vulnes.is/marketing/downloads/onprem-k3s/processors/<vdb-manager commit>.json`.
+This catalogue lists the 159 enabled processors in vdb-manager's processors.json at `0186262cd297`. Schedules are cron in UTC. Recommended schedules come from each processor's page, where the reasoning is given. The live list, with current images, schedules and resources, is [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json); a pinned deployment reads `https://vulnes.is/marketing/downloads/onprem-k3s/processors/<vdb-manager commit>.json`.
 
 Credentials are those a task cannot run without; a task missing one is applied suspended. Optional credentials and AI settings are on each page. A raw endpoint is the route that returns a source record as fetched; see [object store](/onprem/components/object-store/#raw-routes).
 
