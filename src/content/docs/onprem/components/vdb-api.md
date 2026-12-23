@@ -4,7 +4,7 @@ description: "The vdb-api image: its environment, health checks, resources, orga
 order: 3
 sources: ["onprem-k3s/deploy/vdb-api/vdb-api.yaml", "onprem-k3s/scripts/org", "onprem-k3s/docs/operator-manual.md", "vdb-api GET /v2/spec"]
 checked: ["onprem-k3s@a194b46", "vdb-api@9efc6d4"]
-updated: "22 Dec 2026"
+updated: "23 Dec 2026"
 ---
 The VDB API serves the database over HTTPS with the same routes, parameters and plan gates as the hosted API at `api-vdb.vulnes.is`. The [endpoint reference](/vdb-api/reference/endpoints/) applies to your install; your own `GET /v2/spec` is the authoritative list for the version you run.
 
@@ -31,6 +31,7 @@ It runs as uid 65532 with a read-only root filesystem and needs a writable `/tmp
 | `AUTH_LOCAL_KEY` | 32 random bytes, hex. Seals every organization secret. Back it up: a new one invalidates every key |
 | `JWT_SECRET` | 32 random bytes, hex. Signs the 15-minute session tokens from `/v2/auth/token` |
 | `SNAPSHOT_BASE_URL`, `PUBLIC_BASE_URL` | `https://<your API hostname>`, so links the API writes point at your install |
+| `ORIGIN_PROXY` | `stored-first`: public records come from your bucket, and from their publisher only when none is stored (see [Object store](/onprem/components/object-store/#raw-routes)) |
 | `AI_FIREWALL_BASE_URL` | set and empty: no hosted AI Firewall gateway is advertised |
 | `SSL_CERT_FILE` | `/etc/ssl/certs/ca-certificates.crt`, the system bundle, for outbound TLS |
 | `PORT`, `LOG_LEVEL` | `3000`, `info` |
@@ -69,6 +70,8 @@ A route answers from whatever the enabled processors have written; with a source
 Each processor page lists its exact routes.
 
 `PUBLIC_BASE_URL` is the address clients use for your API; onprem-k3s sets it to your API hostname. With it set, `/v2/info` links to your own `/v2/vuln/{id}` and `/v2/raw/{source}/{id}`, and the document links in the `/redhat`, `/msrc` and `/broadcom` archives point at `/v2/archive-files/...` on your install, which serves those documents from your bucket with the same API key. Unset, those links name the hosted `vulnes.is` domain.
+
+`ORIGIN_PROXY` sets where `/v2/raw` and `/v2/archive-files` read a public record. onprem-k3s sets `stored-first`: your stored copy, then the publisher when none is stored. `stored-only` never contacts a publisher; use it on an install without internet access. Unset or `origin` asks the publisher first, as the hosted API does.
 
 Identifiers are matched as stored. CVE and GHSA ids and a fixed list of upper-case families (such as PYSEC, RUSTSEC, RHSA) are normalised; every other id, such as `cisco-sa-...` or `msrc_CVE-...`, must be sent in its stored case and is then found.
 

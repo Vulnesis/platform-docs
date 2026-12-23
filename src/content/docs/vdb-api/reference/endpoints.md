@@ -219,9 +219,18 @@ The CLI's own routes (`/v2/cli.*`) and `POST /v2/cloud.inventory` are described 
 | GET | `/google/projects` | Google open source projects with CVE counts |
 | GET | `/google/project-zero/recent` | Recent Project Zero in-the-wild entries |
 | GET | `/raw/sources` | Sources whose raw upstream records are archived. **Business** |
-| GET | `/raw/{source}/{cveId}` | The raw upstream advisory bytes, `{source}` one of `mitre-cve`, `ghsa`, `osv`, `euvd`, `nist-nvd`, `vulncheck-nvd`, `vulncheck-kev`, `cisa-kev`. **Business** |
+| GET | `/raw/{source}/{cveId}` | One public record as its publisher serves it, `{source}` one of `mitre-cve`, `ghsa`, `osv`, `euvd`; `nist-nvd`, `vulncheck-nvd`, `vulncheck-kev`, `cisa-kev` are bundles and answer `400`. **Business** |
 
 For each vendor, `/archives` lists the months that have advisories, and `/archive/{month}` returns that vendor's advisories for one month, with `{month}` as `YYYY-MM`. Another format is `400` `Invalid month. Use YYYY-MM`. Neither takes query parameters.
+
+### Raw records and archive links
+
+`/raw/{source}/{cveId}` and the Red Hat and MSRC document links in the archives (`csafUrl`, `vexUrl`) are fetched from the record's publisher when you ask, and fall back to our stored copy when the publisher fails or has withdrawn the record. The `manifest.json` files and the Broadcom documents always come from our stored copy.
+
+- A dated link returns the publisher's current version of the document, not the file as it was on that date.
+- `csafSha256` in the archive lists is the SHA-256 of the copy we ingested, so it can differ from the file the link returns.
+- `X-Vulnetix-Sha256` is the SHA-256 of the bytes sent. `X-Vulnetix-Source-Url` is the publisher's address, and is absent when the stored copy answered.
+- `404` means the publisher has no such record and we hold no copy. `503` with `Retry-After` means the publisher could not answer and no copy was available: try again after that time. It never means the record does not exist.
 
 ## Cloud
 

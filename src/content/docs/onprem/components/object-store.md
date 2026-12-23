@@ -4,7 +4,7 @@ description: "The S3-compatible bucket that holds archived upstream files, explo
 order: 2
 sources: ["onprem-k3s/deploy/garage", "onprem-k3s/scripts/s3", "onprem-k3s/deploy/processors/common.yaml", "onprem-k3s/deploy/vdb-api/vdb-api.yaml", "vdb-api /v2/raw routes"]
 checked: ["onprem-k3s@a194b46", "vdb-api@9efc6d4"]
-updated: "22 Dec 2026"
+updated: "23 Dec 2026"
 ---
 The object store keeps what does not belong in Postgres: the upstream files the processors fetched, exploit and proof-of-concept files, and what the CLI uploads with scans. Any S3-compatible store works. The reference deployment runs Garage on one node.
 
@@ -32,9 +32,9 @@ Set up in [install step 5](/onprem/install/5-provision/). Settings: [Customisati
 
 ### Raw routes
 
-The API defines `GET /v2/raw/{source}/{cveId}` to return an upstream record as fetched, for MITRE CVE, GHSA, OSV and EUVD, and `GET /v2/raw/sources` to list those and the NVD, VulnCheck and CISA KEV bundle archives (Business plan or above). The per-record routes:
+The API defines `GET /v2/raw/{source}/{cveId}` to return one public record, for MITRE CVE, GHSA, OSV and EUVD, and `GET /v2/raw/sources` to list those and the NVD, VulnCheck and CISA KEV bundle archives (Business plan or above). The per-record routes:
 
-| Source | Request by | Works for |
+| Source | Request by | Stored copy for |
 |---|---|---|
 | `mitre-cve` | CVE id | every MITRE record already loaded |
 | `osv` | the advisory's own id | every archived OSV record |
@@ -42,7 +42,19 @@ The API defines `GET /v2/raw/{source}/{cveId}` to return an upstream record as f
 | `euvd` | EUVD id, or a CVE aliased to one | every record the processor has stored |
 | `nist-nvd`, `vulncheck-nvd`, `vulncheck-kev`, `cisa-kev` | not retrievable per record (400) | listed only; nothing writes these bundle archives self-hosted |
 
-`/v2/raw/sources` reports whether each source is available. The newest archived version of a record is returned. Each processor page states what it archives.
+onprem-k3s sets `ORIGIN_PROXY` to `stored-first` in `deploy/vdb-api/vdb-api.yaml`: the API reads your stored copy first and asks the record's publisher only when the bucket holds none. The Red Hat and MSRC documents under `/v2/archive-files/` work the same way. Nothing fetched from a publisher is written to the bucket.
+
+| `ORIGIN_PROXY` | Order |
+|---|---|
+| unset or `origin` | the publisher, then the stored copy |
+| `stored-first` | the stored copy, then the publisher |
+| `stored-only` | the stored copy only; no publisher is contacted. Any other value also means this |
+
+Set `stored-only` for an install without internet access. With a publisher allowed, the API contacts only `raw.githubusercontent.com` (MITRE CVE and GHSA), `api.osv.dev`, `euvdservices.enisa.europa.eu`, `security.access.redhat.com` and `msrc.microsoft.com`, over HTTPS, and sends no customer header, id or key.
+
+A record that is neither stored nor published answers 404. When no copy is stored and the publisher fails, the answer is 503 with `Retry-After`, never 404. `X-Vulnetix-Sha256` is the SHA-256 of the bytes sent, and `X-Vulnetix-Source-Url` names the publisher's address when the record came from there.
+
+`/v2/raw/sources` reports whether each source is available. The newest archived version of a stored record is returned. Each processor page states what it archives.
 
 ## Reference deployment
 
