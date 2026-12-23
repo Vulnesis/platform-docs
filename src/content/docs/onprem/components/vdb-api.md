@@ -3,8 +3,8 @@ title: "VDB API"
 description: "The vdb-api image: its environment, health checks, resources, organization keys, and which processors each group of routes needs."
 order: 3
 sources: ["onprem-k3s/deploy/vdb-api/vdb-api.yaml", "onprem-k3s/scripts/org", "onprem-k3s/docs/operator-manual.md", "vdb-api GET /v2/spec"]
-checked: ["onprem-k3s@a194b46", "vdb-api@9efc6d4"]
-updated: "23 Dec 2026"
+checked: ["onprem-k3s@d5e5d0f", "vdb-api@dca17ef", "cli@384bd0028"]
+updated: "24 Dec 2026"
 ---
 The VDB API serves the database over HTTPS with the same routes, parameters and plan gates as the hosted API at `api-vdb.vulnes.is`. The [endpoint reference](/vdb-api/reference/endpoints/) applies to your install; your own `GET /v2/spec` is the authoritative list for the version you run.
 
@@ -42,8 +42,8 @@ Leave the hosted-only settings unset; each falls back on its own: KMS signing an
 
 Keys are issued on your install and never involve Vulnesis. In onprem-k3s:
 
-- `just org-add NAME [plan]` creates an organization (plan `enterprise` unless given: `community`, `pro`, `business` or `enterprise`).
-- `just org-key create ORG_UUID` prints the secret and API key once; `rotate` replaces it (the old one stops within a minute); `revoke` removes it; `just org-list` lists organizations, their members and plans.
+- `just org-add NAME [plan]` creates an organization (plan `enterprise` unless given: `community`, `pro`, `teams`, `business` or `enterprise`).
+- `just org-key create ORG_UUID` prints the secret, the API key and the `Authorization` header once; clients use the API key, not the secret; `rotate` replaces it (the old one stops within a minute); `revoke` removes it; `just org-list` lists organizations, their members and plans.
 - `just member-add ORG_UUID NAME` adds a member: a principal of the organization with its own UUID and key, so one client can be revoked without touching the others.
 - `just auth-keys` (optional, before any key is issued) generates `AUTH_LOCAL_KEY` and `JWT_SECRET` with OpenSSL on your machine; otherwise the host generates them.
 
@@ -87,6 +87,18 @@ The list routes (`/ecosystems`, `/sources`, `/metric-types`, `/exploit-sources`,
 
 Each complete list is also saved to the object store and loaded when the API starts, so a restart serves lists at once (see [Object store](/onprem/components/object-store/#what-is-stored)). On the first start against a database nothing is saved yet: `/ecosystems` answers `503` until its first query finishes, which takes minutes on a full database. Ecosystem package counts count a package once, however many sources list it.
 
-## Pointing the CLI at it
+## Point the CLI at your install
 
-Set `VULNESIS_API_URL` to `https://<your API hostname>` and authenticate the CLI with one of your organization keys. `vulnesis scan`, the SCA enrichment, quality gates and every `vulnesis vdb` command then use your install.
+Depends on: an organization and its API key from [install step 7](/onprem/install/7-organisation/), and the API name resolving ([step 8](/onprem/install/8-dns-and-checks/)).
+
+Set three environment variables where the CLI runs:
+
+| Variable | Value |
+|---|---|
+| `VULNESIS_API_URL` | your API address, such as `https://api.example.com` |
+| `VULNESIS_ORG_ID` | the organization's UUID, such as `00000000-0000-0000-0000-000000000000` |
+| `VULNESIS_API_KEY` | the `api key` line that `just org-key create` printed, not the `secret` line |
+
+`vulnesis scan`, the SCA enrichment, quality gates and every `vulnesis vdb` command then use your install, and each scan is saved to the organization in your install's own database ([PostgreSQL](/onprem/components/postgresql/)). Alternatively, `vulnesis auth login --api-url https://api.example.com --org-id ORG_UUID --api-key API_KEY` stores the key and saves the address for later commands.
+
+Check: `vulnesis auth status` shows the environment as the credential source and your API address, and [a scan is saved](/onprem/install/8-dns-and-checks/#check-that-a-scan-is-saved).

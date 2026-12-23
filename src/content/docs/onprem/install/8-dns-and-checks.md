@@ -1,11 +1,11 @@
 ---
 title: "8. DNS, credentials and checks"
 nav: "8. DNS and checks"
-description: "Publish the DNS records, get the certificates issued, add third-party source credentials, confirm the processors run and run every check."
+description: "Publish the DNS records, get the certificates issued, add source credentials, confirm the processors run, check a CLI scan is saved, run every check."
 order: 10
-sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/scripts/dns", "onprem-k3s/secrets.tsv"]
-checked: ["onprem-k3s@a194b46"]
-updated: "17 Dec 2026"
+sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/scripts/dns", "onprem-k3s/secrets.tsv", "onprem-k3s/schema/migrations", "vdb-api/internal/handler/v2_packages_org.go"]
+checked: ["onprem-k3s@d5e5d0f", "vdb-api@dca17ef"]
+updated: "24 Dec 2026"
 ---
 This step makes the install reachable by name, gives the processors their source credentials, and proves each layer works.
 
@@ -54,6 +54,25 @@ Most processors need no credential. A task whose required key is missing is sche
 
 [Processors](/onprem/components/processors/#credentials-and-suspension) lists which tasks need which key, and each processor page names its own.
 
+## Check that a scan is saved
+
+A scan from the Vulnesis CLI is saved to the organization whose key it uses, in your install's own database ([PostgreSQL](/onprem/components/postgresql/)).
+
+Depends on:
+
+- `just verify db` lists `0006_licence_acknowledgement` among the migrations applied. Without it, a scan that lists any licence is not saved, and the API logs `[cli.sca] background save failed` or `[cli.sca] persistence failed`. Run `just db migrate` to apply it.
+- An organization and its API key from [step 7](/onprem/install/7-organisation/).
+- The Vulnesis CLI pointed at your install ([Point the CLI at your install](/onprem/components/vdb-api/#point-the-cli-at-your-install)).
+
+Steps:
+
+1. In a project with a dependency manifest, run `vulnesis scan`.
+2. Pick a package from that project that the organization has not scanned before.
+3. Request `GET /v2/packages/org?q=PACKAGE` on the API name with `Authorization: ApiKey ORG_UUID:API_KEY`.
+4. The API saves the scan after it answers the CLI, so the first requests can return no rows. Wait and repeat until the package is listed.
+
+Use `/v2/packages/org` for this check, not `/v2/packages/org-stats`, whose counts are cached.
+
 ## Check
 
 Run each check. All must pass.
@@ -71,6 +90,7 @@ Run each check. All must pass.
 | `/ready` on the API name | 200. It returns 503 while the caches warm |
 | A request with your key, such as `/v2/vuln/CVE-2021-44228/affected` | data is returned |
 | `just proc status` | no task is suspended for a key you supplied |
+| [A scan is saved](#check-that-a-scan-is-saved): `GET /v2/packages/org?q=PACKAGE` after `vulnesis scan` | the package is listed |
 
 `just verify` with no argument runs the five layer checks together. They run on the host; `just verify-from-here` is the only one that tests the path from outside.
 

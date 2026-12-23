@@ -5,7 +5,7 @@ description: "What to check on a self-hosted install daily, weekly and after a c
 order: 5
 sources: ["onprem-k3s/scripts/verify", "onprem-k3s/docs/operator-manual.md"]
 checked: ["onprem-k3s@b211ccd"]
-updated: "23 Dec 2026"
+updated: "24 Dec 2026"
 ---
 A healthy install needs little attention. These checks catch the few things that go wrong slowly: a disk filling, a source that stopped answering, a certificate that did not renew.
 
@@ -20,6 +20,7 @@ A healthy install needs little attention. These checks catch the few things that
 | After `just nixos-switch` or `just up` | `just nixos-status`, then `just verify` | every stack part finished; every layer passes |
 | After a network or DNS change | `just dns --check`, `just verify-from-here`, then `/health` on the API name from outside | every record `OK`; ports 80 and 443 answer; 200 |
 | After adding a credential | `just secrets-sync`, `just proc apply`, then `just proc status` | the task is no longer `suspended: needs KEY` |
+| After `just db migrate` or a VDB API update | `vulnesis scan` in a project, then `GET /v2/packages/org?q=PACKAGE` for a package new to the organization ([scan saved](/onprem/install/8-dns-and-checks/#check-that-a-scan-is-saved)) | the package is listed once the save finishes |
 
 With the [notification service](/onprem/administer/notifications/) enabled and a rule for failed runs, a failure reaches you as it happens, which replaces the daily look at `just proc status`. [Host alerts](/onprem/observability/alerts/) does the same for the Netdata alerts.
 
@@ -43,6 +44,7 @@ A failed processor Job is kept for 7 days, or until three newer failures of the 
 |---|---|---|
 | The API returns 503 | `just verify api` | the API pod is not ready (image or credential), or `/ready` is still warming its caches |
 | The trend or archive-list routes return 503 | `just proc status` | summary-processor has not succeeded yet; start it with `just proc run summary-processor` |
+| A CLI scan is not saved | `just verify db`, then the API log for `[cli.sca] background save failed` or `[cli.sca] persistence failed` | a migration is missing, such as `0006_licence_acknowledgement`: run `just db migrate` |
 | Clients cannot connect, the host is healthy | `just dns --check`, then `/health` on the API name from outside your network | a record points elsewhere, the router does not forward ports 80 and 443, or `onprem.api.httpAllow` / `HTTP_ALLOW` excludes the client |
 | The browser reports an invalid certificate | `just verify api` | the certificate was not issued: port 80 is not reachable from the internet, or the DNS record is missing |
 | A pod is in `ImagePullBackOff` | `just k get pods -A` | the registry username or key is wrong, or the registry is unreachable; correct it and run `just secrets-sync` |

@@ -4,8 +4,8 @@ nav: "7. Organization"
 description: "Create the organization that holds your VDB API credentials, add members, issue keys, and the alternative for enterprise sign-in."
 order: 9
 sources: ["onprem-k3s/docs/administrator-tools.md", "onprem-k3s/docs/operator-manual.md"]
-checked: ["onprem-k3s@a194b46"]
-updated: "17 Dec 2026"
+checked: ["onprem-k3s@d5e5d0f", "vdb-api@dca17ef"]
+updated: "24 Dec 2026"
 ---
 Your VDB API checks its own keys. An organization of your choosing holds the credentials every client uses to authenticate.
 
@@ -19,10 +19,10 @@ Your VDB API checks its own keys. An organization of your choosing holds the cre
 1. Optional, and only before the first key: run `just auth-keys` to generate the API's sealing and signing secrets on your workstation, for example to keep a copy in escrow. Otherwise the host has already generated them.
 2. Run `just org-add "Example Corp"`. It prints the organization's UUID. The plan is `enterprise` unless you name another as a second argument.
 3. Optional: run `just member-add ORG_UUID NAME` for each person, team or pipeline that should have its own key. It prints the member's UUID.
-4. Run `just org-key create UUID` for the organization and for each member. It prints the secret and the API key once.
+4. Run `just org-key create UUID` for the organization and for each member. It prints the secret, the API key and the `Authorization` header once. Clients use the `api key` line, not the `secret` line.
 5. Store each key in your secret manager. A lost key is rotated, not recovered.
 
-Clients send `Authorization: ApiKey UUID:API_KEY`, or sign with SigV4. [VDB API](/onprem/components/vdb-api/#pointing-the-cli-at-it) shows how to point the Vulnesis CLI at your install.
+Clients send `Authorization: ApiKey UUID:API_KEY`, or sign with SigV4. [VDB API](/onprem/components/vdb-api/#point-the-cli-at-your-install) shows how to point the Vulnesis CLI at your install.
 
 ## Check
 
