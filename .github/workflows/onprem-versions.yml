@@ -1,0 +1,55 @@
+name: On-prem versions
+# Rewrites the self-hosted versions page when a version has been released. Once
+# a day it reads the public release list; only a changed list makes a commit and
+# a Pages deploy, so most days do nothing. If the list cannot be read the run
+# fails and the page stays as it is. GITHUB_TOKEN does everything: its commits
+# start no workflow, so the deploy is started here.
+on:
+  schedule:
+    - cron: '43 18 * * *' # daily, 18:43 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: onprem-versions
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update the versions page
+    runs-on: [self-hosted, Linux, X64, vulnesis-cf]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Regenerate
+        run: |
+          node scripts/gen-onprem-versions.mjs --fetch
+          node --test test/onprem-versions.test.mjs
+
+      # Through the API, so the commit is signed by GitHub.
+      - name: Commit and deploy a change
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          files=(scripts/onprem-releases.json src/content/docs/onprem/reference/versions.md)
+          if [ -z "$(git status --porcelain -- "${files[@]}")" ]; then echo "no change"; exit 0; fi
+          version=$(jq -er .channels.latest scripts/onprem-releases.json)
+          jq -n --arg repo "$GITHUB_REPOSITORY" --arg head "$(git rev-parse HEAD)" \
+            --arg subject "docs(onprem): list the self-hosted versions, latest $version" \
+            --arg p1 "${files[0]}" --arg c1 "$(base64 -w0 "${files[0]}")" \
+            --arg p2 "${files[1]}" --arg c2 "$(base64 -w0 "${files[1]}")" '
+            {query: "mutation($i: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $i) { commit { oid } } }",
+             variables: {i: {branch: {repositoryNameWithOwner: $repo, branchName: "main"}, expectedHeadOid: $head,
+               message: {headline: $subject},
+               fileChanges: {additions: [{path: $p1, contents: $c1}, {path: $p2, contents: $c2}]}}}}' |
+            gh api graphql --input - --jq '.data.createCommitOnBranch.commit.oid'
+          gh workflow run pages.yml --ref main

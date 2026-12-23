@@ -5,7 +5,7 @@ description: "Get the organization UUID and key that pull the images from the Vu
 order: 4
 sources: ["onprem-k3s/README.md", "onprem-k3s/docs/operator-manual.md"]
 checked: ["onprem-k3s@a194b46"]
-updated: "17 Dec 2026"
+updated: "23 Dec 2026"
 ---
 The VDB API and processor images are pulled from `packages.vulnes.is/vulnesis` with a credential tied to the Self-hosted licence.
 
@@ -19,7 +19,7 @@ The VDB API and processor images are pulled from `packages.vulnes.is/vulnesis` w
 1. Ask your Vulnesis admin for the organization UUID and its key.
 2. Set the UUID as `onprem.images.registryUsername` / `REGISTRY_USERNAME` and commit it.
 3. Store the key in your secret manager. It goes into the host's secrets file as `REGISTRY_PASSWORD` at [step 5](/onprem/install/5-provision/). Never commit it.
-4. Choose the image versions. `onprem.images.vdbApiTag` / `VDB_API_TAG` and `onprem.images.processorsTag` / `PROCESSORS_TAG` default to `main`, which follows releases. Set each to a commit for a repeatable deployment.
+4. Choose the image versions. `onprem.images.vdbApiTag` / `VDB_API_TAG` and `onprem.images.processorsTag` / `PROCESSORS_TAG` default to `main`, the newest build. For a repeatable deployment, set each to a commit: a vdb-api commit for the API, a vdb-manager commit for the processors.
 
 ## Check
 
