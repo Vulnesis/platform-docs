@@ -6,7 +6,7 @@ order: 702
 group: "Known exploited and threat activity"
 sources: ["processors.json@7c297161", "https://github.com/enisaeu/CNW"]
 checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+updated: "24 Dec 2026"
 recommendedSchedule: "30 8 * * *"
 rawEndpoint: "none"
 ---
@@ -65,7 +65,7 @@ Vulnesis lists ENISA EU KEV under CC-BY 4.0. Check the repository's own licence 
 ## API endpoints
 
 - `/v2/kev` with `source=enisa`, and in the default listing.
-- `/v2/vuln/{identifier}/kev`: an `entries[]` item with `source: "enisa"`. The remediation plan's `inCisaKev` also turns true for an ENISA-only CVE.
+- `/v2/vuln/{identifier}/kev`: an `entries[]` item with `source: "enisa"`. An ENISA-only CVE sets `inKev`, and leaves `inCisaKev` false on this route, the remediation plan and `/v2/exploits`.
 - `/v2/vulnetix-kev` with `include=enisa` adds the ENISA rows. CVEs that ENISA lists are left out of the Vulnetix catalogue itself.
 - `/v2/triage`: `inKev`, `kevSource=enisa`.
 - The CLI's SCA enrichment KEV flags.

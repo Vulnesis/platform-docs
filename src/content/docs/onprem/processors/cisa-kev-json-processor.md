@@ -68,7 +68,7 @@ The catalogue is a US government work, which Vulnesis lists as public domain (17
 ## API endpoints
 
 - `/v2/kev` with `source=CISA`, and in the default all-sources listing.
-- `/v2/vuln/{identifier}/kev`: an `entries[]` item with `source: "CISA"`, plus `inKev` and `inCisaKev`.
+- `/v2/vuln/{identifier}/kev`: an `entries[]` item with `source: "CISA"`, plus `inKev` and `inCisaKev`. `inCisaKev` is true only for CVEs on CISA's list; `inKev` is true for any KEV list.
 - `/v2/vulnetix-kev` with `include=cisa` adds CISA rows. Without it, CVEs that CISA lists are left out of the Vulnetix catalogue.
 - `/v2/triage`: `inKev`, `kevSource=CISA`, `sort=kev-due`.
 - `/v2/vuln/{identifier}/remediation-plan`: a KEV deadline with `source: "cisa-kev"`.
