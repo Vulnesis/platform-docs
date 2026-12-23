@@ -47,7 +47,7 @@ The product and component lists filter by catalogue: **All**, **Published** and 
 
 Signed out, with no account, only the Vulnesis provider and Explore are offered, and the lens reads **Open to browse and search, no account needed**. The lists, the product, component, release, collection and artifact pages, and their downloads all open. Insights queries, `private` and shared records, and your organisation's own records need you to sign in.
 
-![TEA Explorer signed out: the Open lens, the Search box with Search products and Search components, and the Open source, First party, Components and Publish cards, with Publish marked Requires Pro](/img/tea-open-spot-dark.webp)
+![TEA Explorer signed out: Open to browse and search with no account needed, the Search box with Search products and Search components, and the Open source, Published, Components and Publish cards, with Publish marked Requires Pro](/img/tea-open-spot-v2-dark.webp)
 
 ![A product in Explore: its identifiers, the count of releases and pre-releases, and the release timeline with the latest release open](/img/tea-product-spot-v2-dark.webp)
 
