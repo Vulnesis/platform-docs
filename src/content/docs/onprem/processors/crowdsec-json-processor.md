@@ -5,8 +5,8 @@ description: "Loads attacker IP sightings per CVE from CrowdSec's public feeds a
 order: 705
 group: "Known exploited and threat activity"
 sources: ["processors.json@7c297161", "https://cti.api.crowdsec.net/v2/smoke/search"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "30 20 * * *"
 rawEndpoint: "none"
 ---
@@ -28,7 +28,7 @@ This processor records which IP addresses CrowdSec's sensor network has seen exp
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `d13bd29ef18a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -63,11 +63,12 @@ CrowdSec data is not open data. The CTI API needs a CrowdSec account and an API 
 ## Processing conditions and source shortcomings
 
 - Only `CVE-` identifiers are queried. A CVE that is not yet in your VDB is skipped when it appears in a public feed.
-- CTI queries go in priority order: CVEs in a KEV catalogue never queried, then exploit-linked CVEs, then CVEs published in the last 30 days, then 30 to 90 days, then all others newest first, and finally a re-check of the least recently queried CVE.
-- A run stops after 50 successful CTI responses, three consecutive rate-limit responses (with a 60-second pause after each), or when no CVE is left.
+- CTI queries go in priority order, newest published first within each: CVEs in a KEV catalogue without an answer, then exploit-linked CVEs, then all other CVEs, and finally a re-check of the CVE whose last answer is oldest.
+- A run stops after 50 answered CTI queries, three failures in a row (with a 60-second pause after a rate-limit response), or when no CVE is left.
 - Attack details naming a different CVE are removed, so each sighting stays specific to its CVE.
-- Sightings are keyed so that re-runs do not duplicate them. Feed failures do not stop the API phase.
-- A rate-limited or refused CTI query is recorded as if the CVE had been checked, so that CVE drops out of the new-CVE queue and only returns through the slow re-check cycle. With 50 queries a day, coverage of your catalogue grows by weeks and years, not hours. Expect most CVEs to have no CrowdSec data.
+- Sightings are keyed so that re-runs do not duplicate them. The feeds are read before the first CTI query and need no key; a feed failure does not stop the next feed or the API phase.
+- Only an answer counts as a check. A rate-limited CVE is queried again on a later run; one refused for another reason waits 30 days. With 50 answers a day, coverage of your catalogue grows over weeks and years, not hours. Expect most CVEs to have no CrowdSec data.
+- The run reports failed (`task.errored`) when a public feed cannot be fetched or read, or none of its entries is stored, and when no CTI query was answered and the last refusal was not a rate limit, such as a refused key. Rate-limit responses alone do not fail it: the run completes, and its stats name the last refusal in `lastFailure`.
 
 ## API endpoints
 

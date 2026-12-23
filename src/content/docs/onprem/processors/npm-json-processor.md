@@ -5,8 +5,8 @@ description: "Follows the npm change feed, records each changed package's latest
 order: 405
 group: "Package registries"
 sources: ["processors.json@7c297161", "https://replicate.npmjs.com/_changes"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0/30 * * * *"
 rawEndpoint: "none"
 ---
@@ -28,7 +28,7 @@ This processor follows the npm registry's change feed, records the latest versio
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `d13bd29ef18a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -60,7 +60,7 @@ Registry metadata is published under npm's terms of use; package contents are li
 - Dual-use code execution without evidence becomes a vulnerability advisory (`GCVE-110-VULN-NPM-`), never malware.
 - Versions your reviewers cleared as false positives are never flagged again.
 - The package's own declared author, maintainers and emails are never recorded as threat actors. An attribution pass (up to 150 new advisories per run) links actors only on a substantive basis.
-- With a SystemOne endpoint configured, a decision model may drop a detection only when near-certain it is safe; without one (the on-prem default) every detection is kept.
+- Each detection is settled before it is published. With a decision endpoint configured (see [AI](/onprem/components/ai/)), a harmless answer drops it. Strong evidence, such as a known-bad hash or address or install-hook behaviour, is published unless the model clears it. Text patterns alone (`P-`, `G-`, `SA-` rules) or a name close to a popular package (`B-TYPOSQUAT`) are published when the model confirms them or the text shows the package acting, such as an install hook calling a bare IP address or decoded text piped into a shell. Otherwise the detection is held for review: the package version keeps its findings and the run stats count it in `heldForReview`. Without an endpoint (the on-prem default) such detections are held.
 - A malicious tarball still downloadable is captured, encrypted and kept in your object store as a sample.
 - The feed outpaces one run. Runs end at their time budget almost every time and resume from the saved position, so the VDB trails the registry head.
 - Build tooling that downloads and runs binaries at install time can match evidence rules; reviewer clearance is the remedy.
@@ -72,7 +72,7 @@ Registry metadata is published under npm's terms of use; package contents are li
 - `/v2/packages/search`, `/v2/ecosystems` counts, Safe Harbour data in `/v2/packages/safety-matrix`.
 - `/v2/malware/{ecosystem}/{package}` with `npm` returns these advisories.
 
-**Raw endpoint:** none: the scanned scripts and sources are archived to the object store but not served by the API.
+**Raw endpoint:** none. Package text is not kept: each scan's detections, with a snippet of up to 1,000 bytes per match, are saved on the package version in the database. A scan that could not finish or be saved keeps its text in the object store under `pending-malware-scan/npm-json-processor/` for up to 3 days and is scanned again after a day.
 
 ## Scheduling
 

@@ -5,8 +5,8 @@ description: "Imports IBM Support security bulletins per CVE, with the affected 
 order: 518
 group: "Vendor security advisories"
 sources: ["processors.json@7c297161", "https://www.ibm.com/support/pages/securityapp/api/site/datalist"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 7 * * *"
 rawEndpoint: "none"
 ---
@@ -21,19 +21,19 @@ Imports IBM's security bulletins, which tell IBM customers which IBM product (Db
 | Image | `go-processors:ibm-security-bulletins-json-processor-<commit>` from your registry |
 | Acquisition | json |
 | Published schedule | `0 7 * * *` UTC, daily at 07:00 |
-| CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
+| CPU and memory | 0.5 vCPU, 2 GiB (request and limit) |
 | Run time | about 60 min expected; stopped after 240 min |
 | Required credentials | none |
 | Optional credentials | none |
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `d13bd29ef18a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
 
-IBM Support publishes security bulletins as pages under `ibm.com/support/pages/node/{nid}` and exposes a public JSON listing used by its security bulletin search. The listing returns one row per bulletin and CVE pair with the bulletin `nid`, `title`, `field_cve_id`, `field_product`, `field_oc_code` (IBM product code), a textual severity in `field_cvss_base_score` and `field_pub_date`. IBM publishes dozens of bulletins a day. The endpoint only ever returns the most recent rows (about 1,000, roughly six days); it ignores paging and date parameters.
+IBM Support publishes security bulletins as pages under `ibm.com/support/pages/node/{nid}` and exposes a public JSON listing used by its security bulletin search. The listing returns one row per bulletin and CVE pair with the bulletin `nid`, `title`, `field_cve_id`, `field_product`, `field_oc_code` (IBM product code), a textual severity in `field_cvss_base_score` and `field_pub_date`. IBM publishes dozens of bulletins a day. The endpoint only ever returns the most recent rows (about 1,000, roughly six days); it ignores paging and date parameters. The listing also names every CVE any bulletin covers; for each one without an IBM record the processor asks IBM Support search (`/support/pages/securityapp/api/search`), which reaches the whole history.
 
 Outbound host: `www.ibm.com`. Nothing is cloned.
 
@@ -62,7 +62,7 @@ The bulletins are IBM content under IBM's website terms of use; no open licence 
 - CRIT staging is on in the published command: product codes and names are matched to IBM services; cloud-managed ones are marked automatic, on-premises ones version updates. Bulletins with no mapped product are offered to CRIT inference.
 - IBM's listing has no CVSS vector, only a severity word. The API therefore shows a fixed representative score with a null vector, which ranks all IBM "High" items equally.
 - The description is the bulletin title only; the remediation text and fixed fix packs are on the IBM page, which is not fetched.
-- History is limited to about six days. If the processor is down longer than that, the bulletins published in the gap are never imported.
+- History comes from the search pass: missing CVEs newest first, one request every two seconds at most, continuing after the last CVE that got an answer. The newest bulletin gives the title and date; every bulletin naming the CVE gives a reference and an affected product. No CRIT candidates are staged from history. Five failures in a row end the pass.
 
 ## API endpoints
 
@@ -75,11 +75,11 @@ The bulletins are IBM content under IBM's website terms of use; no open licence 
 
 ## Scheduling
 
-Recommended `0 7 * * *` (UTC), the published schedule. Daily keeps five days of slack inside IBM's six-day window; do not run it less often than every three days. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler and keep runs from overlapping. Each run is one listing request and writes only changed bulletins, so twice daily is also cheap. Watch for failed runs: a week of failures loses data for good.
+Recommended `0 7 * * *` (UTC), the published schedule. Daily keeps the listing well inside IBM's six-day window, and the search pass picks up any bulletin that falls out of it. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler and keep runs from overlapping. Each run is one listing request plus history lookups in the time left, and writes only changed bulletins.
 
 ## Hardware
 
-The published CPU and memory fit. One listing request of a few hundred KB per run. Writable `/tmp` only. Database growth is steady: a few hundred CVE records a week, tens of thousands a year. A new install starts with only the last six days.
+The published 0.5 vCPU and 2 GiB are sized for reading the full listing answer; keep them. One listing request per run, then up to one search request every two seconds. Writable `/tmp` only. Database growth is steady: a few hundred CVE records a week, tens of thousands a year. A new install fills its history through the search pass, a few hundred CVEs a day.
 
 ## Depends on and feeds
 

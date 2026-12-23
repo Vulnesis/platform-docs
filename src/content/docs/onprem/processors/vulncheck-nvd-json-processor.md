@@ -6,7 +6,7 @@ order: 104
 group: "Vulnerability records"
 sources: ["processors.json@7c297161", "https://api.vulncheck.com/v3/backup/nist-nvd2"]
 checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+updated: "24 Dec 2026"
 recommendedSchedule: "30 8 * * *"
 rawEndpoint: "none"
 ---
@@ -28,7 +28,7 @@ This processor downloads VulnCheck's NVD 2.0 backup and stores every changed CVE
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `d13bd29ef18a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -84,7 +84,6 @@ The archive is streamed to `/tmp` and needs about 0.5 GB of scratch; chunks are 
 
 - Needs nothing first. It shares the VulnCheck account with [VulnCheck KEV](/onprem/processors/vulncheck-kev-json-processor/).
 - Complements [NIST NVD recent](/onprem/processors/nist-nvd-recent-json-processor/) and [NIST NVD modified](/onprem/processors/nist-nvd-modified-json-processor/).
-- Its records are included in the [CVE prefix export](/onprem/processors/cveprefix-json-processor/).
 
 ## Use cases
 

@@ -47,6 +47,8 @@ export default defineConfig({
     '/vex/suppression/vex-sources-planned': '/platform-iac/guides/vex-sources/',
     // On-prem observability became its own section.
     '/onprem/administer/observability': '/onprem/observability/overview/',
+    // The prefix export is not in the published processor schedule.
+    '/onprem/processors/cveprefix-json-processor': '/onprem/reference/processor-catalogue/',
     // Pix became Strix, and Pix Sandboxes became Keleustes Sandboxes, the
     // hosted side of Keleustes. Every old address keeps landing.
     '/pix': '/strix/',

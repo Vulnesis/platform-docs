@@ -5,8 +5,8 @@ description: "Follows the NuGet v3 catalog, records each changed package's lates
 order: 406
 group: "Package registries"
 sources: ["processors.json@7c297161", "https://api.nuget.org/v3/catalog0/index.json"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "35 * * * *"
 rawEndpoint: "none"
 ---
@@ -28,7 +28,7 @@ This processor follows the NuGet.org catalog, records the latest version of ever
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `d13bd29ef18a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -57,7 +57,7 @@ Catalog metadata is published under the NuGet.org terms of use; package contents
 - Evidence rules for .NET include PowerShell download-and-execute, `Invoke-Expression` of decoded payloads, `-EncodedCommand`, MSBuild inline tasks that run code, and credential or environment exfiltration. An advisory needs one piece of evidence, a known-bad owner, or two weaker signals together; reputation alone never publishes.
 - Dual-use code execution without evidence becomes a vulnerability advisory (`GCVE-110-VULN-NUGET-`), never malware.
 - Versions your reviewers cleared as false positives are never flagged again. The package's declared authors and emails are never recorded as threat actors; an attribution pass links actors only on a substantive basis.
-- With a SystemOne endpoint configured, a decision model may drop a detection only when near-certain it is safe; without one (the on-prem default) every detection is kept.
+- Each detection is settled before it is published. With a decision endpoint configured (see [AI](/onprem/components/ai/)), a harmless answer drops it. Strong evidence, such as a known-bad hash or address or install-hook behaviour, is published unless the model clears it. Text patterns alone (`P-`, `G-`, `SA-` rules) or a name close to a popular package (`B-TYPOSQUAT`) are published when the model confirms them or the text shows the package acting, such as an install hook calling a bare IP address or decoded text piped into a shell. Otherwise the detection is held for review: the package version keeps its findings and the run stats count it in `heldForReview`. Without an endpoint (the on-prem default) such detections are held.
 - A catalog page that fails to download stops the run rather than being skipped, and the position only moves past a commit once every entry in it is handled, so nothing is lost when a run stops early.
 - NuGet `authors` is free text, not an account, so it says little about who published a package; attribution relies on the separate pass.
 - Modern SDK-style packages rarely ship PowerShell hooks, so most detections come from MSBuild files and source samples, which are bounded; a payload deep in a large package can be missed.
@@ -69,7 +69,7 @@ Catalog metadata is published under the NuGet.org terms of use; package contents
 - `/v2/cli.sca` flags a malicious dependency through the package-version link.
 - `/v2/packages/search`, `/v2/ecosystems` counts, Safe Harbour data in `/v2/packages/safety-matrix`.
 
-**Raw endpoint:** none: the scanned sources are archived to the object store but not served by the API.
+**Raw endpoint:** none. Package text is not kept: each scan's detections, with a snippet of up to 1,000 bytes per match, are saved on the package version in the database. A scan that could not finish or be saved keeps its text in the object store under `pending-malware-scan/nuget-json-processor/` for up to 3 days and is scanned again after a day.
 
 ## Scheduling
 

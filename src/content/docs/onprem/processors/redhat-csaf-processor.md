@@ -5,8 +5,8 @@ description: "Red Hat security, bug-fix and enhancement advisories plus per-CVE 
 order: 312
 group: "Linux distributions"
 sources: ["processors.json@7c297161", "https://security.access.redhat.com/data/csaf/v2/"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "17 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "30 13 * * *"
 rawEndpoint: "none"
 ---
@@ -22,13 +22,13 @@ rawEndpoint: "none"
 | Acquisition | csaf |
 | Published schedule | `30 13 * * *` UTC, daily at 13:30 |
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
-| Run time | about 90 min expected; stopped after 360 min |
+| Run time | about 240 min expected; stopped after 960 min |
 | Required credentials | none |
 | Optional credentials | none |
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `d13bd29ef18a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -60,11 +60,12 @@ Red Hat publishes its security data, including CSAF and VEX, under Creative Comm
 - An advisory is stored under its own id; each CVE it fixes becomes an alias, and content from all its vulnerabilities is merged into the one record.
 - Statuses are normalised: `known_affected` to affected, `fixed` and `first_fixed` to fixed, `known_not_affected` and the not-present or not-in-execute-path flags to not affected. Flag labels survive only in the archived document.
 - A VEX document updates the statuses of matching stored advisories. With no match it becomes a CVE-keyed record, deleted once an advisory for that CVE arrives.
-- Unchanged advisories are skipped by content hash; VEX is always re-applied. An unchanged `changes.csv` skips the whole tree.
+- Each run reads the documents listed in `changes.csv` that changed since they were last read, newest change first, so a run that reaches its deadline is continued by the next. VEX documents are read once no advisory is left. Unchanged advisories are not written again, and storing an advisory makes the VEX documents of its CVEs due again, so their statuses reach the new record.
+- A document that cannot be read or stored is tried again on the next run, then after 2, 4, 8 and 16 days, then every 30, without holding up the others.
 - The published CronJob reads `changes.csv`, not `index.txt`. A full history load needs a one-off run with the `-mode backfill` argument, which has no time limit.
 - A first run with tens of thousands of advisories to fetch can be stopped at the task's memory limit. Progress is kept, and the next scheduled run continues and completes at the same limit.
 - Each advisory is also counted under `redhat-hardened` in `/v2/alpine/registries`.
-- With AI configured, each stored advisory is queued for CWE, ATT&CK, affected-code and tree-sitter inference.
+- With AI configured, each stored advisory is queued for CWE, ATT&CK, affected-code and tree-sitter inference, which runs after both trees in the time left.
 - Fixed builds are encoded in product names and version branches, so versions read as RPM NEVRA strings, not ranges.
 - One CVE often appears under several advisories (RHEL 8, RHEL 9, OpenShift).
 
@@ -79,7 +80,7 @@ Red Hat publishes its security data, including CSAF and VEX, under Creative Comm
 
 ## Scheduling
 
-Daily at `30 13 * * *` UTC matches Red Hat's working-day cadence; the published schedule is right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run stops starting fetches shortly before its expected duration, and unchanged trees exit early, so extra runs cost little.
+Daily at `30 13 * * *` UTC matches Red Hat's working-day cadence; the published schedule is right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run stops taking documents at its soft deadline and reports how many are left in each tree; a run with nothing due ends early, so extra runs cost little.
 
 ## Hardware
 

@@ -5,8 +5,8 @@ description: "Tracks new R package releases on CRAN, records each package's late
 order: 402
 group: "Package registries"
 sources: ["processors.json@7c297161", "https://crandb.r-pkg.org/-/pkgreleases"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "10 * * * *"
 rawEndpoint: "none"
 ---
@@ -28,7 +28,7 @@ rawEndpoint: "none"
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `d13bd29ef18a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -58,9 +58,10 @@ Each package is under its own `License` and is scanned, not served. crandb state
 - Only the latest version of each released package is recorded. A package whose tarball CRAN has archived is recorded from metadata without a scan.
 - Scanning covers `configure`, `configure.win`, `cleanup`, `src/Makevars` (run at install time), `DESCRIPTION`, `NAMESPACE` and `.R` files, bounded in size, plus a known-bad domain, IP and URL match.
 - A malware advisory needs factual evidence; weak signals alone never file one. A dual-use capability without evidence becomes a weakness advisory (`GCVE-110-VULN-CRAN-...`), unless OpenSSF lists that release as malicious.
-- A configured, switched-on decision endpoint may clear a detection it is nearly certain is benign; without one every detection is kept. Reviewer-cleared and Vulnesis-published versions are never filed. The declared `Maintainer`, author and emails are never recorded as threat actors.
+- Each detection is settled before it is published. With a decision endpoint configured (see [AI](/onprem/components/ai/)), a harmless answer drops it. Strong evidence, such as a known-bad hash or address or install-hook behaviour, is published unless the model clears it. Text patterns alone (`P-`, `G-`, `SA-` rules) or a name close to a popular package (`B-TYPOSQUAT`) are published when the model confirms them or the text shows the package acting, such as an install hook calling a bare IP address or decoded text piped into a shell. Otherwise the detection is held for review: the package version keeps its findings and the run stats count it in `heldForReview`. Without an endpoint (the on-prem default) such detections are held.
+- Reviewer-cleared and Vulnesis-published versions are never filed. The declared `Maintainer`, author and emails are never recorded as threat actors.
 - A run cut short keeps its position at the first release it did not reach and reports the run as truncated; the next run continues from there. More than 200 releases between runs (after downtime, say) leaves the older releases unprocessed. History before the first run is not backfilled.
-- R packages with compiled code legitimately call `system()` in `configure`, so this ecosystem is prone to false positives. Use a decision endpoint or review new `GCVE-110-CRAN` records.
+- R packages with compiled code legitimately call `system()` in `configure`, so detections resting on such text patterns are held for review unless the decision model confirms them. Review held versions and new `GCVE-110-CRAN` records.
 
 ## API endpoints
 
@@ -69,7 +70,7 @@ Each package is under its own `License` and is scanned, not served. crandb state
 - `/v2/cli.sca`: the malware flag on R dependencies.
 - `/v2/malware/{ecosystem}/{package}` does not accept `cran`.
 
-**Raw endpoint:** none: the scanned source text is archived to the object store but not served by the API.
+**Raw endpoint:** none. Package text is not kept: each scan's detections, with a snippet of up to 1,000 bytes per match, are saved on the package version in the database. A scan that could not finish or be saved keeps its text in the object store under `pending-malware-scan/cran-json-processor/` for up to 3 days and is scanned again after a day.
 
 ## Scheduling
 

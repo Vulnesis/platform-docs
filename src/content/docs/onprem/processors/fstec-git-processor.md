@@ -5,9 +5,9 @@ description: "Imports Russia's FSTEC BDU records, keyed on BDU ids, with their C
 order: 113
 group: "Vulnerability records"
 sources: ["processors.json@7c297161", "https://helga.circl.lu/vulnerability-lookup/FSTEC-Dump"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
-recommendedSchedule: "0 4 * * WED"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
+recommendedSchedule: "0 4 * * *"
 rawEndpoint: "none"
 ---
 `fstec-git-processor` loads the FSTEC BDU, Russia's national vulnerability database, giving you `BDU:` identifiers, an independent CVSS opinion and cross-references to CVE and GHSA ids.
@@ -20,7 +20,7 @@ rawEndpoint: "none"
 | Task | `fstec-git-processor` |
 | Image | `go-processors:fstec-git-processor-<commit>` from your registry |
 | Acquisition | git |
-| Published schedule | `0 4 * * WED` UTC, weekly on Wednesday at 04:00 |
+| Published schedule | `0 4 * * *` UTC, daily at 04:00 |
 | CPU and memory | 0.25 vCPU, 1 GiB (request and limit) |
 | Run time | about 45 min expected; stopped after 180 min |
 | Required credentials | none |
@@ -28,12 +28,12 @@ rawEndpoint: "none"
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `d13bd29ef18a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
 
-The BDU is published by Russia's Federal Service for Technical and Export Control at [bdu.fstec.ru](https://bdu.fstec.ru/). The processor reads CIRCL's git mirror, [FSTEC-Dump](https://helga.circl.lu/vulnerability-lookup/FSTEC-Dump), which holds one JSON file per advisory (about 83,000, from 2011 on) with Russian field names and Russian text. The mirror has not committed since March 2026, so the data is frozen at that point.
+The BDU is published by Russia's Federal Service for Technical and Export Control at [bdu.fstec.ru](https://bdu.fstec.ru/). The processor reads CIRCL's git mirror, [FSTEC-Dump](https://helga.circl.lu/vulnerability-lookup/FSTEC-Dump), which holds one JSON file per advisory (about 104,000 in December 2026, from 2011 on) with Russian field names and Russian text. The mirror has not committed since March 2026, so the data is frozen at that point.
 
 The scratch volume is the work directory. The first run starts from the copy of the mirror built into the image and then pulls; later runs pull. The only outbound host is `helga.circl.lu`.
 
@@ -61,8 +61,8 @@ The BDU is a Russian government publication; the [licensing appendix](/vdb-api/s
 - The BDU id is the primary id; CVE and GHSA ids found in the cross-reference field become aliases.
 - States `Устарела`, `Архивная` and `Удалена` map to `REJECTED`; anything else is `PUBLISHED`.
 - Scores are parsed from the Russian severity sentence, converting the decimal comma. A `CVSS:3.0` vector is kept as v3.0, any other v3 vector as v3.1.
-- Files whose content hash is unchanged are skipped. Each file is written in its own transaction with up to three attempts.
-- If the mirror's commit equals the one last processed, the run exits at once. The run stops at its soft deadline and still records the commit as processed, so a truncated run is not resumed until the mirror changes.
+- Each run compares every file's hash with the stored one and stores only files that differ, newest advisory first, then the backlog. Each file is written in its own transaction with up to three attempts.
+- The mirror's commit is recorded only when no file is left and none failed, and an unchanged recorded commit ends the run at once. A run that reaches its soft deadline reports truncated with the number of files left, and the next run continues with them.
 - No AI enrichment runs for this source.
 - `Версия ПО` (affected versions) and `Наличие эксплойта` (exploit availability) are not mapped, so BDU rows carry vendor and product with no version ranges and never match a package version in a scan.
 - All text is Russian, and the mirror is the only path in, so the feed is only as fresh as CIRCL's copy.
@@ -77,11 +77,11 @@ The BDU is a Russian government publication; the [licensing appendix](/vdb-api/s
 
 ## Scheduling
 
-Recommended `0 4 * * WED` (UTC), the published schedule: the mirror is frozen, and an unchanged mirror exits after the pull. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
+Recommended `0 4 * * *` (UTC), the published schedule: each run stores about 1,800 advisories in its time and the next continues, so a daily run clears a backlog quickly, and once nothing is left an unchanged mirror exits after the pull. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap.
 
 ## Hardware
 
-The published CPU and memory fit steady-state runs. Writable `/tmp` and the scratch volume need room for a working copy of about 83,000 small files. The first run writes every record and will not finish inside the published expected duration; because a truncated run is marked done, raise the expected duration (and the Job deadline) for the first run, or the database keeps only part of the BDU until the mirror next changes. It adds about 83,000 records.
+The published CPU and memory fit steady-state runs. Writable `/tmp` and the scratch volume need room for a working copy of about 83,000 small files. A new install stores the BDU over successive daily runs, about 1,800 advisories each, until every file is stored. It adds about 104,000 records.
 
 ## Depends on and feeds
 

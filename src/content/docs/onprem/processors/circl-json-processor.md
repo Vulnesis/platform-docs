@@ -6,7 +6,7 @@ order: 107
 group: "Vulnerability records"
 sources: ["processors.json@7c297161", "https://vulnerability.circl.lu/"]
 checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+updated: "24 Dec 2026"
 recommendedSchedule: "0 1 * * *"
 rawEndpoint: "none"
 ---
@@ -28,7 +28,7 @@ This processor keeps a `circl` copy of each CVE from CIRCL's Vulnerability-Looku
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `d13bd29ef18a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -86,7 +86,6 @@ The published CPU and memory fit; the 16 MiB response cap exists to keep a singl
 
 - [MITRE CVE](/onprem/processors/mitre-cve-json-processor/) first: the missing phase looks for published CVE Program records without a `circl` copy.
 - Sightings feed [the summary processor](/onprem/processors/summary-processor/) for exploit trends.
-- Its records are included in the [CVE prefix export](/onprem/processors/cveprefix-json-processor/).
 
 ## Use cases
 

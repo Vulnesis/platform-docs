@@ -5,9 +5,9 @@ description: "Fetches the latest malicious package and repository reports from t
 order: 711
 group: "Known exploited and threat activity"
 sources: ["processors.json@7c297161", "https://opensourcemalware.com"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
-recommendedSchedule: "15 */2 * * *"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
+recommendedSchedule: "20 * * * *"
 rawEndpoint: "none"
 ---
 `osm-json-processor` pulls the newest community malware reports from OpenSourceMalware.com and records each one as a malicious-package advisory with an `OSM-YYYY-N` id, its indicators of compromise and, where it can resolve one, the author behind it.
@@ -20,15 +20,15 @@ rawEndpoint: "none"
 | Task | `osm-json-processor` |
 | Image | `go-processors:osm-json-processor-<commit>` from your registry |
 | Acquisition | json |
-| Published schedule | `0 9 * * *` UTC, daily at 09:00 |
+| Published schedule | `20 * * * *` UTC, hourly at :20 |
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
-| Run time | about 60 min expected; stopped after 240 min |
+| Run time | about 55 min expected; stopped after 220 min |
 | Required credentials | `OSM_API_TOKEN` |
 | Optional credentials | none |
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `d13bd29ef18a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -61,7 +61,7 @@ The API needs an account and token, and its use is governed by OpenSourceMalware
 - Packages published by Vulnesis itself, and package versions cleared as false positives, are skipped before an id is minted.
 - A run within an hour of the last successful run exits without fetching.
 - After ingest, up to 150 unattributed threats per run go through threat-actor attribution. A compromised maintainer is recorded as the victim; a repository the package merely claims to be is kept as the impersonation trap, never as the actor.
-- Each run sees only the latest 100 reports per category, with no paging. A burst of more than 100 reports in one category between runs is partly missed, so run frequency decides completeness.
+- Each run reads the newest 100 reports per category; the hourly schedule keeps that window ahead of new reports. When a full page holds no stored report, the run logs a warning and names the category in `possibleGaps`. `failedEcosystems` names categories that could not be read; a run that reads none reports an error. A run that reaches its soft deadline reports truncated with the number left.
 - Severity has three effective levels, so the derived CVSS score says little beyond "malicious". `version_info` is free text and often names one version or none.
 
 ## API endpoints
@@ -75,7 +75,7 @@ The API needs an account and token, and its use is governed by OpenSourceMalware
 
 ## Scheduling
 
-Recommended: `15 */2 * * *`. Each run covers only the latest 100 reports per category, so running every two hours keeps bursts from slipping past. The published schedule (daily) can miss reports during busy periods. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap, and a run within an hour of the last one exits at once, so running more often costs 13 API calls per run.
+Recommended `20 * * * *`, the published hourly schedule. Each run covers the latest 100 reports per category, so hourly runs keep bursts from slipping past. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap, and a run within an hour of the last one exits at once. Each run makes 13 API calls, 312 a day at the published schedule.
 
 ## Hardware
 

@@ -5,8 +5,8 @@ description: "Walks recently modified AUR packages, records each one's version a
 order: 411
 group: "Package registries"
 sources: ["processors.json@7c297161", "https://aur.archlinux.org/packages"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "50 * * * *"
 rawEndpoint: "none"
 ---
@@ -28,7 +28,7 @@ This processor walks the Arch User Repository newest-modified first, records eve
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `d13bd29ef18a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -57,7 +57,7 @@ AUR recipes are user submissions under the terms Arch Linux sets for the AUR; ch
 - An advisory needs one piece of evidence (download-and-execute, reverse shell, credential theft, obfuscated payloads, GTFOBins abuse, typosquatting, a malicious diff, a known-bad file hash), a known-bad owner, or two weaker signals together, such as a high-entropy payload plus an orphan takeover. Votes, popularity and package age are context only. Dual-use code execution without evidence becomes a vulnerability advisory (`GCVE-110-VULN-AUR-`).
 - File hashes from a detection become known-bad for later runs and for package checks.
 - Versions your reviewers cleared as false positives are never flagged again. The maintainer, submitter, commit authors and emails found in the package are never recorded as threat actors; an attribution pass links actors only on a substantive basis. A declared GitHub upstream is recorded as the impersonated project.
-- With a SystemOne endpoint configured, a decision model may drop a detection only when near-certain it is safe; without one (the on-prem default) every detection is kept.
+- Each detection is settled before it is published. With a decision endpoint configured (see [AI](/onprem/components/ai/)), a harmless answer drops it. Strong evidence, such as a known-bad hash or address or install-hook behaviour, is published unless the model clears it. Text patterns alone (`P-`, `G-`, `SA-` rules) or a name close to a popular package (`B-TYPOSQUAT`) are published when the model confirms them or the text shows the package acting, such as an install hook calling a bare IP address or decoded text piped into a shell. Otherwise the detection is held for review: the package version keeps its findings and the run stats count it in `heldForReview`. Without an endpoint (the on-prem default) such detections are held.
 - Reporting verdicts to OpenSourceMalware is off, and the published task gives it no credential, so nothing leaves your network that way.
 - AUR recipes are unreviewed and usually fetch binaries or sources from elsewhere. The scan sees the recipe, not what it downloads, so a payload hosted upstream is caught only through its URL or hash.
 - The AUR has no version ranges; every advisory affects all versions of the package.
@@ -69,7 +69,7 @@ AUR recipes are user submissions under the terms Arch Linux sets for the AUR; ch
 - `/v2/cli.sca` flags a malicious dependency through the package-version link.
 - `/v2/packages/search` and `/v2/ecosystems` counts.
 
-**Raw endpoint:** none: the scanned files are archived to the object store but not served by the API.
+**Raw endpoint:** none. Package text is not kept: each scan's detections, with a snippet of up to 1,000 bytes per match, are saved on the package version in the database. A scan that could not finish or be saved keeps its text in the object store under `pending-malware-scan/aur-fetch-processor/` for up to 3 days and is scanned again after a day.
 
 ## Scheduling
 

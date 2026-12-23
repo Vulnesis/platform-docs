@@ -5,8 +5,8 @@ description: "Follows the PyPI changelog, records each changed project's latest 
 order: 409
 group: "Package registries"
 sources: ["processors.json@7c297161", "https://pypi.org"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0/30 * * * *"
 rawEndpoint: "none"
 ---
@@ -28,7 +28,7 @@ This processor follows PyPI's changelog, records the latest release of every pro
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `d13bd29ef18a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -58,7 +58,7 @@ PyPI metadata is published under the PyPI terms of use; package contents are lic
 - An advisory needs one piece of factual evidence (`exec` of a decoded payload, install-time downloads or shell commands, host reconnaissance sent to the network), a known-bad owner, or two weaker signals together. Reputation alone never publishes.
 - Dual-use code execution without evidence, such as `exec(compile(...))`, becomes a vulnerability advisory (`GCVE-110-VULN-PYPI-`) with a conservative CVSS vector and no indicators or actors.
 - Versions your reviewers cleared as false positives are never flagged again. The project's declared author, maintainer and emails are never recorded as threat actors; an attribution pass links actors only on a substantive basis.
-- With a SystemOne endpoint configured, a decision model may drop a detection only when near-certain it is safe; without one (the on-prem default) every detection is kept.
+- Each detection is settled before it is published. With a decision endpoint configured (see [AI](/onprem/components/ai/)), a harmless answer drops it. Strong evidence, such as a known-bad hash or address or install-hook behaviour, is published unless the model clears it. Text patterns alone (`P-`, `G-`, `SA-` rules) or a name close to a popular package (`B-TYPOSQUAT`) are published when the model confirms them or the text shows the package acting, such as an install hook calling a bare IP address or decoded text piped into a shell. Otherwise the detection is held for review: the package version keeps its findings and the run stats count it in `heldForReview`. Without an endpoint (the on-prem default) such detections are held.
 - Each record notes whether the project is also on conda-forge.
 - A run that hits its time budget keeps its position at the first project it did not reach and reports the run as truncated; the next run continues from there.
 - `source` `pypi` is shared with the PyPA advisory database ingest. Filter on the `GCVE-110-PYPI-` prefix to see only this processor's records.
@@ -70,7 +70,7 @@ PyPI metadata is published under the PyPI terms of use; package contents are lic
 - `/v2/cli.sca` flags a malicious dependency through the package-version link.
 - `/v2/packages/search`, `/v2/ecosystems` counts, Safe Harbour data in `/v2/packages/safety-matrix`.
 
-**Raw endpoint:** none: the scanned sources are archived to the object store but not served by the API.
+**Raw endpoint:** none. Package text is not kept: each scan's detections, with a snippet of up to 1,000 bytes per match, are saved on the package version in the database. A scan that could not finish or be saved keeps its text in the object store under `pending-malware-scan/pypi-json-processor/` for up to 3 days and is scanned again after a day.
 
 ## Scheduling
 

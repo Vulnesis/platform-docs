@@ -5,8 +5,8 @@ description: "Records Homebrew formulae, casks and third-party taps, and publish
 order: 412
 group: "Package registries"
 sources: ["processors.json@7c297161", "https://formulae.brew.sh/api/"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 10 * * *"
 rawEndpoint: "none"
 ---
@@ -28,7 +28,7 @@ This processor records every Homebrew formula and cask, plus formulae found in t
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `d13bd29ef18a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -57,9 +57,11 @@ The homebrew-core and homebrew-cask repositories are published under the BSD 2-C
 - Taps are found by GitHub repository search, newest push first, down to the saved position; the position never moves past a tap that failed, so it is retried. Without GitHub App credentials, tap discovery is off.
 - The whole Ruby class body is scanned, since install logic can sit anywhere. Install counts are context; a list of popular formulae drives typosquat checks.
 - An advisory needs one piece of evidence, a known-bad owner, or two weaker signals together; reputation alone never publishes. Dual-use code execution without evidence becomes a vulnerability advisory (`GCVE-110-VULN-BREW-`).
-- A re-flagged item reuses its existing advisory id instead of minting another.
+- A re-flagged item reuses its existing advisory id, including one published from the same tap under the bare name.
+- An advisory about a third-party tap's package names it as Homebrew does, `owner/tap/name`, with the tap's repository as its collection; the bare name always means the official formula or cask. Packages without findings keep their bare name.
+- A one-off run with the argument `--tap owner/homebrew-name` scans that tap alone and leaves the saved position as it is. It moves an advisory published under the bare name to the tap's name: the id stays, and the official package loses the link and its malware flag unless another malicious advisory covers it.
 - Items your reviewers cleared as false positives are never flagged again. Tap owners, commit authors and embedded emails are never recorded as threat actors by the scan; an attribution pass links actors only on a substantive basis.
-- With a SystemOne endpoint configured, a decision model may drop a detection only when near-certain it is safe; without one (the on-prem default) every detection is kept.
+- Each detection is settled before it is published. With a decision endpoint configured (see [AI](/onprem/components/ai/)), a harmless answer drops it. Strong evidence, such as a known-bad hash or address or install-hook behaviour, is published unless the model clears it. Text patterns alone (`P-`, `G-`, `SA-` rules) or a name close to a popular package (`B-TYPOSQUAT`) are published when the model confirms them or the text shows the package acting, such as an install hook calling a bare IP address or decoded text piped into a shell. Otherwise the detection is held for review: the package version keeps its findings and the run stats count it in `heldForReview`. Without an endpoint (the on-prem default) such detections are held.
 - Core and cask are curated, so real detections concentrate in third-party taps, which depend on GitHub search. Search returns a limited number of results per query, so a busy day can push taps out of reach.
 - Casks mostly download vendor binaries; the scan sees the cask's Ruby, not the binary.
 
@@ -70,7 +72,7 @@ The homebrew-core and homebrew-cask repositories are published under the BSD 2-C
 - `/v2/cli.sca` flags a malicious dependency through the package-version link.
 - `/v2/packages/search` and `/v2/ecosystems` counts (`homebrew`, `homebrew-cask`).
 
-**Raw endpoint:** none: the scanned sources are archived to the object store but not served by the API.
+**Raw endpoint:** none. Package text is not kept: each scan's detections, with a snippet of up to 1,000 bytes per match, are saved on the package version in the database. A scan that could not finish or be saved keeps its text in the object store under `pending-malware-scan/homebrew-fetch-processor/` for up to 3 days and is scanned again after a day.
 
 ## Scheduling
 

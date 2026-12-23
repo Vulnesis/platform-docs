@@ -5,8 +5,8 @@ description: "Checks each CVE for a ProjectDiscovery Nuclei template and Exploit
 order: 809
 group: "Exploits and detection content"
 sources: ["processors.json@7c297161", "https://github.com/projectdiscovery/nuclei-templates"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "0 * * * *"
 rawEndpoint: "`/v2/exploits/{exploitUuid}/archive`"
 ---
@@ -28,7 +28,7 @@ This processor walks the CVEs already in your VDB and asks two places whether a 
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `d13bd29ef18a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -54,10 +54,11 @@ Nuclei templates are MIT licensed; keep the copyright notice if you redistribute
 
 ## Processing conditions and source shortcomings
 
-- Each run takes up to 1,000 vulnerability ids: never-checked `CVE-` ids first (newest id first), then `GHSA-` ids, then the least recently checked for a refresh. All are claimed at the start; ids not reached before the run's time budget wait for the refresh pass.
+- Each run takes up to 1,000 vulnerability ids: never-checked `CVE-` ids first (newest id first), then `GHSA-` ids, then the least recently checked for a refresh. An id is marked when work on it starts; ids the run did not reach stay unprocessed, and the run reports truncated with their number.
 - The Nuclei check runs only for `CVE-` ids with a year between 2000 and 2099, and only under the `http`, `network` and `javascript` directories. Templates filed elsewhere in the repository (for example `code`, `file`, `dns` or `ssl`) are not found. `GHSA-` ids get only the Exploit-DB search.
 - The template is matched by file name only; it is not parsed, so no severity, tags or matcher details are stored.
-- Exploit-DB answers that are not JSON (such as a bot challenge page) are skipped silently, so a blocked egress path looks like "no exploit".
+- An Exploit-DB answer that is not the expected JSON (such as a bot challenge page), or a search or file fetch that fails, fails that id. Failed ids are tried again on later runs, up to three attempts, using at most a fifth of each batch.
+- Exploit-DB entries keep the title, type, platform, author, date, port and verified flag from the search answer; the raw file's header fills only what the answer lacks.
 - Exploit records that other processors already wrote for the CVE are linked to it as well.
 - Bodies are archived only when an object store bucket is configured; otherwise the record holds the URL alone.
 - The `/v2/vuln/{identifier}/nuclei` route and the `nuclei` and `exploitdb` filters on `/v2/exploits` read template and Exploit-DB markers that this processor does not set, so on a fresh install they return nothing even when this processor has found templates. Use `/v2/exploits/{identifier}` instead.

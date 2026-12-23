@@ -5,8 +5,8 @@ description: "Clones the ConanCenter recipe index, records each changed recipe's
 order: 413
 group: "Package registries"
 sources: ["processors.json@7c297161", "https://github.com/conan-io/conan-center-index"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "15 2 * * *"
 rawEndpoint: "none"
 ---
@@ -28,7 +28,7 @@ This processor clones the ConanCenter index, records the newest version of each 
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `d13bd29ef18a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -57,7 +57,7 @@ conan-center-index is published under the MIT licence; the libraries the recipes
 - `conanfile.py` runs at `conan install` and build time and goes to the install-script rules; the YAML files go to source-URL and indicator rules.
 - An advisory needs one piece of evidence, a known-bad owner, or two weaker signals together; reputation alone never publishes. Dual-use code execution without evidence becomes a vulnerability advisory (`GCVE-110-VULN-CONAN-`).
 - Versions your reviewers cleared as false positives are never flagged again. Commit authors and emails are never recorded as threat actors; an attribution pass links actors only on a substantive basis.
-- With a SystemOne endpoint configured, a decision model may drop a detection only when near-certain it is safe; without one (the on-prem default) every detection is kept.
+- Each detection is settled before it is published. With a decision endpoint configured (see [AI](/onprem/components/ai/)), a harmless answer drops it. Strong evidence, such as a known-bad hash or address or install-hook behaviour, is published unless the model clears it. Text patterns alone (`P-`, `G-`, `SA-` rules) or a name close to a popular package (`B-TYPOSQUAT`) are published when the model confirms them or the text shows the package acting, such as an install hook calling a bare IP address or decoded text piped into a shell. Otherwise the detection is held for review: the package version keeps its findings and the run stats count it in `heldForReview`. Without an endpoint (the on-prem default) such detections are held.
 - A run cut short by its time budget keeps its position at the first recipe it did not reach and reports the run as truncated; the next run continues from there.
 - With the published setup each run starts from a fresh depth-1 clone, which has no history to compare against the saved commit. The first run enumerates the tree; later runs find no changed recipes. Keep the clone on a persistent volume with `--repo-dir` so pulls build up history.
 - Recipes are reviewed before merge, so malware here is unlikely; the value is coverage of the C and C++ supply chain in package lookups.
@@ -69,7 +69,7 @@ conan-center-index is published under the MIT licence; the libraries the recipes
 - `/v2/cli.sca` flags a malicious dependency through the package-version link.
 - `/v2/packages/search` and `/v2/ecosystems` counts.
 
-**Raw endpoint:** none: the scanned recipe files are archived to the object store but not served by the API.
+**Raw endpoint:** none. Package text is not kept: each scan's detections, with a snippet of up to 1,000 bytes per match, are saved on the package version in the database. A scan that could not finish or be saved keeps its text in the object store under `pending-malware-scan/conan-git-processor/` for up to 3 days and is scanned again after a day.
 
 ## Scheduling
 

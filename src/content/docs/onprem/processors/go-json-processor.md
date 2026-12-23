@@ -5,8 +5,8 @@ description: "Scans every newly published Go module version for malicious code a
 order: 415
 group: "Package registries"
 sources: ["processors.json@7c297161", "https://index.golang.org/index"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "30 * * * *"
 rawEndpoint: "none"
 ---
@@ -28,7 +28,7 @@ This processor follows the public Go module index, records each newly published 
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `d13bd29ef18a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -59,10 +59,10 @@ The index and proxy are Google services under the Go module mirror's terms; modu
 - A run stops itself shortly before its expected duration and saves the cursor. On a busy index most runs end this way, so the install can lag the index head.
 - An advisory is written only on factual evidence (shell execution, decode-then-exec, `//go:generate` downloads, credential exfiltration, a known-bad indicator), a known-bad owner, or two independent corroborating signals. Weak signals are kept as context on the package version.
 - Dual-use code (an `exec` with no sign of malice) becomes a vulnerability candidate with a conservative CVSS vector, not a malware record, and names no threat actor.
-- With a SystemOne decision endpoint configured, a detection is dropped only on a near-certain "legitimate" answer; with it off, every detection is kept. The gate asks the decision model, never a language model.
+- Each detection is settled before it is published. With a decision endpoint configured (see [AI](/onprem/components/ai/)), a harmless answer drops it. Strong evidence, such as a known-bad hash or address or install-hook behaviour, is published unless the model clears it. Text patterns alone (`P-`, `G-`, `SA-` rules) or a name close to a popular package (`B-TYPOSQUAT`) are published when the model confirms them or the text shows the package acting, such as an install hook calling a bare IP address or decoded text piped into a shell. Otherwise the detection is held for review: the package version keeps its findings and the run stats count it in `heldForReview`. Without an endpoint (the on-prem default) such detections are held. The gate asks the decision model, never a language model.
 - A version a reviewer has cleared is never re-flagged.
 - Go has no registry publisher accounts, so attribution is limited to the claimed GitHub project and embedded emails.
-- Static matching over-fires on security tooling and installers; expect false positives without the decision endpoint.
+- Static matching also fires on security tooling and installers; such detections rest on text patterns, so they are held for review unless the decision model confirms them.
 
 ## API endpoints
 
@@ -71,7 +71,7 @@ The index and proxy are Google services under the Go module mirror's terms; modu
 - `/v2/gcve` and `/v2/gcve/{year}/{month}` list the issued identifiers.
 - `/v2/cli.sca` with malware included.
 
-**Raw endpoint:** none: the scanned source text is archived to the object store per module version but not served by the API.
+**Raw endpoint:** none. Package text is not kept: each scan's detections, with a snippet of up to 1,000 bytes per match, are saved on the package version in the database. A scan that could not finish or be saved keeps its text in the object store under `pending-malware-scan/go-json-processor/` for up to 3 days and is scanned again after a day.
 
 ## Scheduling
 

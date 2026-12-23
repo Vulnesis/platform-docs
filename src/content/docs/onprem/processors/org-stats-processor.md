@@ -5,12 +5,12 @@ description: "Precomputes per-organisation and per-repository findings counts (o
 order: 953
 group: "Derived and organisation data"
 sources: ["processors.json@7c297161"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
-recommendedSchedule: "20 * * * *"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
+recommendedSchedule: "*/15 * * * *"
 rawEndpoint: "none"
 ---
-This processor fetches nothing. For each organisation with findings it counts open, fixable, exploitable, malware, end-of-life, aged and triaged findings, organisation-wide and per repository, and stores the result for a findings dashboard. On a self-hosted install no vdb-api route reads these counts; see Use cases before you keep it enabled.
+This processor fetches nothing. For each organisation with findings it counts open, fixable, exploitable, malware, end-of-life, aged and triaged findings, organisation-wide and per repository, and stores the result for a findings dashboard. On a self-hosted install no vdb-api route reads these counts; see Use cases.
 
 ## At a glance
 
@@ -28,7 +28,7 @@ This processor fetches nothing. For each organisation with findings it counts op
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `d13bd29ef18a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -59,11 +59,10 @@ The counts are stored for dashboards and not returned by any vdb-api route.
 
 ## Processing conditions and source shortcomings
 
-- Organisations are taken oldest-computed first, up to the published batch size (`DASHBOARD_ORG_BATCH_SIZE`) per run.
-- An organisation is skipped until every one of its findings has a fresh fact from [dashboard facts](/onprem/processors/cve-dashboard-facts-processor/). Until then the run reports no work and names the organisation in its log.
+- Organisations are taken oldest-computed first, up to the published batch size (`DASHBOARD_ORG_BATCH_SIZE`) per run, and only when due. Stats stay valid for 20 times the time they took to compute, up to two hours, plus 20 minutes, and are due when 20 minutes are left: an organisation computed in two seconds is refreshed on every run, one that takes 90 seconds about every half hour.
+- Each run first computes the facts that findings from the last three hours still lack (at most 500 vulnerability ids), so new findings do not wait for the hourly [dashboard facts](/onprem/processors/cve-dashboard-facts-processor/) run. An organisation is skipped while more than 1% of its findings lack a fact, because a missing fact would count as no fix and not exploitable; the run names it in its log. An organisation that fails is reported without stopping the others.
 - Findings with no repository count in the organisation total but get no repository entry.
 - A lighter copy of each payload is also stored with the catalogue-dependent counts (fixable, unfixable, exploitable) zeroed.
-- The coverage gate is all-or-nothing. A large estate whose facts cannot all be fresh at once (see the dashboard facts page) never gets statistics.
 - The EOL match compares version prefixes by text, so packages whose version scheme differs from the release cycle name are missed.
 
 ## API endpoints
@@ -74,7 +73,7 @@ The counts are stored for dashboards and not returned by any vdb-api route.
 
 ## Scheduling
 
-Recommended `20 * * * *` if you keep it: hourly, after the hourly [dashboard facts](/onprem/processors/cve-dashboard-facts-processor/) run. The published schedule runs every 15 minutes, which mostly recomputes counts that have not changed. If you do not use the counts, switch both processors off with `PROCESSORS_DISABLED`. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap; the processor also holds a database session lock. Every run recomputes each selected organisation in full, so frequency costs database time linearly.
+Recommended `*/15 * * * *`, the published schedule: each organisation is recomputed only when its stats are due, so frequent runs cost little and count new findings sooner. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap; the processor also holds a database session lock.
 
 ## Hardware
 
@@ -82,7 +81,7 @@ The published CPU and memory fit. No scratch disk. The load is on the database: 
 
 ## Depends on and feeds
 
-- Needs [dashboard facts](/onprem/processors/cve-dashboard-facts-processor/) to have covered an organisation's findings, and CLI uploads.
+- Needs facts from [dashboard facts](/onprem/processors/cve-dashboard-facts-processor/) for at least 99% of an organisation's findings, and CLI uploads.
 - Uses end-of-life data from [EOL](/onprem/processors/eol-json-processor/) and rules from the Snort and YARA processors for the EOL and detection-blind counts.
 
 ## Use cases

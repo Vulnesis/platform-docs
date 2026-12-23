@@ -5,8 +5,8 @@ description: "Rocky Linux security advisories (RLSA) from the Apollo errata API,
 order: 314
 group: "Linux distributions"
 sources: ["processors.json@7c297161", "https://apollo.build.resf.org"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "30 14 * * *"
 rawEndpoint: "none"
 ---
@@ -22,13 +22,13 @@ rawEndpoint: "none"
 | Acquisition | json |
 | Published schedule | `30 14 * * *` UTC, daily at 14:30 |
 | CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
-| Run time | about 90 min expected; stopped after 360 min |
+| Run time | about 240 min expected; stopped after 960 min |
 | Required credentials | none |
 | Optional credentials | none |
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `d13bd29ef18a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -60,9 +60,9 @@ Apollo does not state a data licence. The advisory text is largely derived from 
 
 - Both feeds are stored under separate source values. The advisory feed gives one record per CVE listed, with the RLSA id as an alias; other CVEs in the same advisory are not aliased to each other. The OSV feed gives one record per RLSA id with its CVEs as aliases.
 - Each package NEVRA becomes an affected range from `0` to below that build, per product and package.
-- The processor records a hash of each advisory and skips unchanged ones. Each record is written in its own transaction with up to three attempts.
-- A run stops starting new work shortly before its expected duration.
-- Pagination stops when a page holds fewer than 200 entries. If Apollo serves smaller pages, as earlier measurements suggested (a cap of 50), each run reads only the newest pages and older advisories are never loaded.
+- Every run walks both feeds to the end, newest first, taking the page count from the totals Apollo reports. OSV advisories whose hash is unchanged are skipped; an advisory-feed entry is read again when its `updated_at` is later than the mark saved for it. Each record is written in its own transaction with up to three attempts.
+- A run stops at its soft deadline, and the OSV feed may use at most half of it. A run that did not reach the end of a feed reports truncated and the next continues past what is stored. A failed page is read again on the next run; a failed advisory is tried again after 12 hours, then after 2, 4, 8 and 16 days, then every 30.
+- Listing takes time: a page takes 3 to 20 seconds and the two feeds have about 400 pages, so reading them uses around 40 minutes of the run even when nothing changed.
 - Rocky lists CVEs in OSV `upstream`, not `aliases`, and gives only CVSS v3 per CVE. Fixed versions are exact builds, so a host on an older Rocky minor release matches by RPM comparison, not by release name.
 
 ## API endpoints
@@ -76,7 +76,7 @@ Apollo does not state a data licence. The advisory text is largely derived from 
 
 ## Scheduling
 
-Daily at `30 14 * * *` UTC suits Rocky's cadence of a few advisories a day, and the published schedule is already right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. Unchanged advisories are skipped after download, so a run always fetches the pages it reads; running more often adds API traffic but little database work.
+Daily at `30 14 * * *` UTC suits Rocky's cadence of a few advisories a day, and the published schedule is already right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. Every run lists both feeds in full, so running more often adds about 40 minutes of API reads per run but little database work.
 
 ## Hardware
 

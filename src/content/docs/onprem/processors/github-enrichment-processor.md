@@ -5,8 +5,8 @@ description: "Fills in metadata, releases, activity and OpenSSF Scorecard result
 order: 908
 group: "Scoring, lifecycle and enrichment"
 sources: ["processors.json@7c297161", "https://api.github.com"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "*/15 * * * *"
 rawEndpoint: "none"
 ---
@@ -28,12 +28,12 @@ This processor works through a queue of GitHub repositories your VDB knows about
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `d13bd29ef18a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
 
-The [GitHub REST API](https://docs.github.com/en/rest) for public repositories, plus the [OpenSSF Scorecard API](https://api.securityscorecards.dev) for each repository's scorecard. Repositories enter the queue in two ways: a CLI scan sent to your vdb-api whose project has a GitHub remote, and [deps.dev package enrichment](/onprem/processors/enrich-googleosi-json/) when a package links to a GitHub source repository. Repository data on GitHub changes continuously.
+The [GitHub REST API](https://docs.github.com/en/rest) for public repositories, plus the [OpenSSF Scorecard API](https://api.securityscorecards.dev) for each repository's scorecard. Repositories enter the queue in two ways: a CLI scan sent to your vdb-api whose project has a GitHub remote, and [deps.dev package enrichment](/onprem/processors/enrich-googleosi-json/) when a package's current release names a GitHub source repository not yet known. Repository data on GitHub changes continuously.
 
 Each run takes the batch size set by `GITHUB_ENRICH_BATCH` (1 to 100; the published value is in the table above), oldest first. Per repository it makes roughly 10 to 60 API calls: repository, owner, branches, contributors, languages, all releases (up to 20 pages), the newest 100 issues, comments and pull requests, reviews for 20 pull requests, workflows and runs, check suites on the default branch, and deployments. Outbound hosts: `api.github.com` and `api.securityscorecards.dev`. No git clone.
 
@@ -68,7 +68,7 @@ Releases, issues, pull requests, workflow runs, check runs and deployments are s
 - `/v2/scorecard/search` and `/v2/vuln/{identifier}/scorecard` (scorecards linked to a vulnerability by other processors).
 - `/v2/packages/search`: repository URL for packages linked to a GitHub repository.
 
-**Raw endpoint:** none: each successful API response is archived to the object store per repository and day, but not served by the API.
+**Raw endpoint:** none. API responses are not archived by default; the fields used are stored in the database. Setting `GITHUB_PAYLOAD_ARCHIVE=true` on the task archives each successful response to the object store per repository and day, not served by the API.
 
 ## Scheduling
 

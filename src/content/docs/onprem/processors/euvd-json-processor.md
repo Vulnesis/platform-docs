@@ -6,7 +6,7 @@ order: 105
 group: "Vulnerability records"
 sources: ["processors.json@7c297161", "https://euvd.enisa.europa.eu/"]
 checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+updated: "24 Dec 2026"
 recommendedSchedule: "0 3 * * *"
 rawEndpoint: "`/v2/raw/euvd/{cveId}`"
 ---
@@ -28,7 +28,7 @@ This processor reads the EUVD records ENISA changed since its last run and store
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `d13bd29ef18a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -81,7 +81,6 @@ The published CPU and memory fit with room to spare; pages are processed one at 
 
 - Run [MITRE CVE](/onprem/processors/mitre-cve-json-processor/) so the CVE placeholders it creates are filled.
 - Related: [ENISA EU KEV](/onprem/processors/eukev-json-processor/) loads ENISA's exploited-vulnerability list.
-- Its records are included in the [CVE prefix export](/onprem/processors/cveprefix-json-processor/) as an `EUVD` prefix.
 
 ## Use cases
 

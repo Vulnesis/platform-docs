@@ -5,8 +5,8 @@ description: "Reads the Alpine edge package indexes, records each newly built ap
 order: 414
 group: "Package registries"
 sources: ["processors.json@7c297161", "https://dl-cdn.alpinelinux.org/alpine/edge/"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+checked: ["vdb-manager@98949aae", "vdb-api@eb3f16f"]
+updated: "24 Dec 2026"
 recommendedSchedule: "15 * * * *"
 rawEndpoint: "none"
 ---
@@ -28,7 +28,7 @@ This processor reads the Alpine Linux edge package indexes, records every packag
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `d13bd29ef18a`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `98949aae5936`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -57,7 +57,7 @@ Package indexes and aports recipes are published by the Alpine Linux project und
 - The `APKBUILD` is fetched from the aports `master` branch, best effort. `.pre-install` and `.post-install` scripts ship inside the binary package, not the index, and are not scanned.
 - An advisory needs one piece of evidence, a known-bad owner, or two weaker signals together; reputation alone never publishes. Dual-use code execution without evidence becomes a vulnerability advisory (`GCVE-110-VULN-APK-`).
 - Versions your reviewers cleared as false positives are never flagged again. Maintainers and emails are never recorded as threat actors; an attribution pass links actors only on a substantive basis.
-- With a SystemOne endpoint configured, a decision model may drop a detection only when near-certain it is safe; without one (the on-prem default) every detection is kept.
+- Each detection is settled before it is published. With a decision endpoint configured (see [AI](/onprem/components/ai/)), a harmless answer drops it. Strong evidence, such as a known-bad hash or address or install-hook behaviour, is published unless the model clears it. Text patterns alone (`P-`, `G-`, `SA-` rules) or a name close to a popular package (`B-TYPOSQUAT`) are published when the model confirms them or the text shows the package acting, such as an install hook calling a bare IP address or decoded text piped into a shell. Otherwise the detection is held for review: the package version keeps its findings and the run stats count it in `heldForReview`. Without an endpoint (the on-prem default) such detections are held.
 - A run cut short by its time budget keeps its position at the first package it did not reach and reports the run as truncated; the next run continues from there.
 - Only `edge` on `x86_64` is read. Packages that exist only on stable branches or other architectures are not tracked, and the recipe on `master` may differ from the one a stable build used.
 
@@ -68,7 +68,7 @@ Package indexes and aports recipes are published by the Alpine Linux project und
 - `/v2/cli.sca` flags a malicious dependency through the package-version link.
 - `/v2/packages/search`, `/v2/ecosystems` counts and package-version data in `/v2/packages/safety-matrix`, under ecosystem `alpine`.
 
-**Raw endpoint:** none: the scanned recipes are archived to the object store but not served by the API.
+**Raw endpoint:** none. Package text is not kept: each scan's detections, with a snippet of up to 1,000 bytes per match, are saved on the package version in the database. A scan that could not finish or be saved keeps its text in the object store under `pending-malware-scan/alpine-apk-fetch-processor/` for up to 3 days and is scanned again after a day.
 
 ## Scheduling
 
