@@ -3,9 +3,9 @@ title: Agent questions, answers and permission offers
 nav: Questions and permissions
 description: When an agent stops to ask, the four kinds of question, how to answer them, permission rules, and the AI Firewall rules Belai offers for a stated permission.
 order: 16
-sources: [belai/docs/fleet.md, belai/docs/firewall-permissions.md, vdb-site/api/internal/handler/belai_answers.go, vdb-site/api/internal/handler/belai_open_asks.go, vdb-site/api/internal/handler/belai_permission_offers.go]
+sources: [belai/docs/fleet.md, belai/docs/firewall-permissions.md, vdb-site/api/internal/handler/belai_answers.go, vdb-site/api/internal/handler/belai_open_asks.go, vdb-site/api/internal/handler/belai_permission_offers.go, vdb-site/api/internal/handler/ask_chat.go]
 checked: [belai@35506b9, vdb-site@284f1d6, website@a31d470]
-updated: 21 Dec 2026
+updated: 23 Dec 2026
 ---
 
 An agent stops to ask when it needs a person. Its session waits, the question shows as a `question` checkpoint on [Checkpoints](/software-factory/decisions/checkpoints/) and in Needs you, and you answer it from wherever you are.
@@ -34,7 +34,7 @@ The first answer wins: once one is applied or in flight, a second is refused.
 A question or an approval can also be answered where your team already talks.
 
 - **An issue comment.** When a question is filed as an issue, the first comment from someone the forge trusts on that repository (an owner, member or collaborator) answers it, and the factory replies on the issue. An approval needs the commenter to be a mapped member of your organisation.
-- **Slack, Discord, Microsoft Teams and Google Chat.** Turn on **Accept replies** for the connection in the [messaging centre](/software-factory/workforce/messaging-centre/#accept-replies). A reply in the run's thread, or the connection's answer command, answers the question.
+- **Slack, Discord, Microsoft Teams and Google Chat.** Turn on **Accept replies** for the connection in the [messaging centre](/software-factory/workforce/messaging-centre/#accept-replies). A reply in the run's thread, or the connection's answer command, answers the question. On Slack, a message that mentions the app, or one in its agent panel, never answers or approves, even with the question's code: type the code without the mention. Those messages go to [Strix in Slack](/software-factory/strix/strix-in-slack/).
 
 Every reply is checked against the provider's signature before anything is looked up, and the chat user must be linked to a member under **Identities**. An unlinked user is refused. The first answer still wins.
 

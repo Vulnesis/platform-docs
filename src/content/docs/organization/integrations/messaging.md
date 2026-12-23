@@ -4,7 +4,7 @@ description: Send scan findings, Guardian alerts, factory events and account act
 order: 2
 sources: [vdb-site/docs/messaging.md, vdb-site/api/internal/handler/messaging_handlers.go, vdb-site/api/internal/handler/messaging_dispatcher.go, vdb-site/api/internal/handler/messaging_send.go, vdb-site/api/internal/handler/messaging_store.go, vdb-site/api/internal/messaging/catalogue.go, vdb-site/api/internal/messaging/match.go, cli/website/content/docs/enterprise/messaging.md]
 checked: [vdb-site@1a06d67, cli@4c8c3b7]
-updated: 02 Nov 2026
+updated: 23 Dec 2026
 ---
 
 The messaging centre (**Resolve settings › Messaging**, `/resolve/messaging`) sends Vulnesis events to the tools your team uses. A **connection** is one destination. A **route** says which events go to which connections, who is mentioned and which **template** words the message.
@@ -176,3 +176,4 @@ These routes take the Resolve Platform session only, not an API key. Request bod
 - [Signed webhooks](/organization/integrations/signed-webhooks/)
 - [Notifications](/organization/integrations/notifications/) for push to browsers and phones
 - [Integrations](/organization/integrations/integrations/)
+- [Strix in Slack](/software-factory/strix/strix-in-slack/) to ask Strix about the factory from Slack

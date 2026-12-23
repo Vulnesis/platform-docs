@@ -2,9 +2,9 @@
 title: Integrations
 description: What the Integrations page connects, how a GitHub App installation binds to your organisation, forge connections, chat providers, and the plan each needs.
 order: 1
-sources: [vdb-site/api/internal/handler/integrations.go, vdb-site/api/internal/handler/integrations_github.go, vdb-site/api/internal/handler/github_installations.go, vdb-site/api/internal/handler/integrations_rules.go, vdb-site/api/internal/handler/entitlements.go, vdb-site/docs/github-app-installations.md, vdb-site/docs/github-capabilities.md, vdb-site/api/main.go]
+sources: [vdb-site/api/internal/handler/integrations.go, vdb-site/api/internal/handler/integrations_slack.go, vdb-site/api/internal/handler/ask_chat_slack.go, vdb-site/api/internal/handler/integrations_github.go, vdb-site/api/internal/handler/github_installations.go, vdb-site/api/internal/handler/integrations_rules.go, vdb-site/api/internal/handler/entitlements.go, vdb-site/docs/github-app-installations.md, vdb-site/docs/github-capabilities.md, vdb-site/api/main.go]
 checked: [vdb-site@1a06d67]
-updated: 02 Nov 2026
+updated: 23 Dec 2026
 ---
 
 **Resolve settings › Integrations** (`/resolve/integrations`) connects Vulnesis to your source forges, chat and ticket tools, cloud accounts and registries. Credentials you give it are stored in the [secrets vault](/organization/security/secrets-vault/) as connector entries.
@@ -72,7 +72,7 @@ GitHub Enterprise Server, Gitea, Forgejo and GitLab connect as **forge connectio
 
 ## Chat, tickets and webhooks
 
-Slack is connected from Integrations with **Add to Slack** (`GET /v1/integrations/slack/oauth/start`). The install asks for `users:read` and `users:read.email` so members can be looked up by email for mentions. Discord and Google Chat webhook URLs can also be added here (`POST /v1/integrations/discord`, `POST /v1/integrations/google-chat`; Discord URLs must start `https://discord.com/api/webhooks/`).
+Slack is connected from Integrations with **Add to Slack** (`GET /v1/integrations/slack/oauth/start`). The install asks for `users:read` and `users:read.email` so members can be looked up by email for mentions, and `app_mentions:read`, `im:history` and `assistant:write` so members can [ask Strix in Slack](/software-factory/strix/strix-in-slack/). A workspace connected before 23 Dec 2026 has no `assistant:write`: reconnect with **Add to Slack** to get Strix's agent panel. When the app is removed from the workspace and its token no longer works, the connection becomes `credential_revoked` and your organisation is told (`messaging.connection.credential_revoked`). Reconnecting Slack makes it active again. Discord and Google Chat webhook URLs can also be added here (`POST /v1/integrations/discord`, `POST /v1/integrations/google-chat`; Discord URLs must start `https://discord.com/api/webhooks/`).
 
 Everything about what is sent where is in the messaging centre: [Messaging](/organization/integrations/messaging/).
 

@@ -2,8 +2,8 @@
 title: Strix
 description: Strix is Vulnesis for coding agents, with hooks and skills in your own agent, five subagents, and voice calls with Strix, the Vulnesis assistant.
 order: 1
-sources: [pix-ai-coding-assistant/README.md, pix-ai-coding-assistant/.claude-plugin/marketplace.json, pix-ai-coding-assistant/vulnetix/hooks/hooks.json, cli/cmd/agent.go, cli/cmd/skills.go, vdb-site/api/internal/handler/belai_items_validate_launch.go, website/sandbox-worker/src/egress.ts, website/src/worker/call/routes.ts]
-checked: [pix-ai-coding-assistant@7aebf02, cli@c77a7656d, vdb-site@1a06d67, website@ad775f3]
+sources: [pix-ai-coding-assistant/README.md, pix-ai-coding-assistant/.claude-plugin/marketplace.json, pix-ai-coding-assistant/vulnetix/hooks/hooks.json, cli/cmd/agent.go, cli/cmd/skills.go, vdb-site/api/internal/libraryitem/validate_launch.go, vdb-site/api/internal/handler/ask_chat_strix.go, website/sandbox-worker/src/egress.ts, website/src/worker/call/routes.ts]
+checked: [pix-ai-coding-assistant@7aebf02, cli@c77a7656d, vdb-site@1f9f91d, website@ad775f3]
 updated: 23 Dec 2026
 ---
 
@@ -20,6 +20,7 @@ Strix is the name for the Vulnesis pieces that work alongside a coding agent. So
 | Subagents | Claude Code, from the plugin | 5 multi-step workflows with their own context: bulk triage, upgrades, PR review, compliance bundles, incident response | [Subagents](/strix/agents/overview/) |
 | Keleustes Sandboxes | A container Vulnesis runs per purchase | A Belai host that is always online, with your repositories cloned, a hostname egress policy and a launch configuration | [Keleustes Sandboxes](/keleustes/sandboxes/overview/) |
 | Strix calls | The Resolve Platform's `/call` page | Talk to Strix, the factory's coordinator: ask how work is going, start or stop sessions, with a read-back before anything starts | [Voice calls](/strix/calls/voice-calls/) |
+| Strix in Slack | A Slack channel or the Vulnesis app's agent panel | Ask Strix about the factory: runs, what waits on a person, your live sessions. It only reads. | [Strix in Slack](/software-factory/strix/strix-in-slack/) |
 
 Looking a vulnerability up is not a Strix skill. That is the [MCP server](/mcp-server/) (`https://mcp.vulnes.is/mcp`) and the CLI's own `vulnesis vdb` subcommands. Every Strix skill exists because it needs the repository, needs you, or needs a sequence of steps.
 
@@ -41,6 +42,7 @@ No credential is needed. The CLI falls back to the shared Community tier: reads 
 - State a skill or hook writes lives in `.vulnesis/` in the repository. See [Repository files](/strix/reference/repository-files/).
 - A Keleustes Sandbox runs [Belai](/software-factory/belai/install-and-sign-in/), the agent harness the Software Factory dispatches to. Its machine settings and installed items come from a [launch configuration](/keleustes/sandboxes/launch-configurations/); its outbound traffic goes through the [egress policy](/keleustes/sandboxes/egress/).
 - A Strix call drives the same factory by voice. The factory's own docs cover [what you can ask on a call](/software-factory/strix/calling-strix/) and [every voice tool](/software-factory/strix/voice-tools/).
+- Strix in Slack reads the same factory and changes nothing. A linked member mentions the app in a channel, where only they see the answer, or asks in the app's agent panel. See [Strix in Slack](/software-factory/strix/strix-in-slack/).
 
 ## Find the page for your task
 
@@ -55,6 +57,7 @@ No credential is needed. The CLI falls back to the shared Community tier: reads 
 | Give every sandbox the same agents, packs and allowed hosts | [Launch configurations](/keleustes/sandboxes/launch-configurations/) |
 | Let a sandbox reach `*.pythonhosted.org` and nothing else new | [Egress policy](/keleustes/sandboxes/egress/) |
 | Check on the factory from my phone | [Voice calls](/strix/calls/voice-calls/) |
+| Ask what is waiting for me from Slack | [Strix in Slack](/software-factory/strix/strix-in-slack/) |
 | Fix a hook that says nothing | [Troubleshooting](/strix/get-started/troubleshooting/) |
 | Look up a flag of `vulnesis agent` or `vulnesis skills` | [CLI commands](/strix/reference/commands/) |
 

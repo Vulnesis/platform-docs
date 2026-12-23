@@ -3,7 +3,7 @@ title: "The messaging centre: connections, routes and templates"
 nav: Messaging centre
 description: How factory events reach Slack, Teams, Discord, Google Chat, Jira, GitHub Issues and signed webhooks through connections, routes, tiers, digests and templates.
 order: 26
-sources: [vdb-site/docs/messaging.md, vdb-site/api/internal/handler/messaging_handlers.go, vdb-site/api/internal/handler/messaging_dispatcher.go, vdb-site/api/internal/handler/messaging_slack_thread.go, vdb-site/api/internal/messaging/sender.go, vdb-site/api/internal/handler/slack_post.go]
+sources: [vdb-site/docs/messaging.md, vdb-site/api/internal/handler/messaging_handlers.go, vdb-site/api/internal/handler/messaging_dispatcher.go, vdb-site/api/internal/handler/messaging_slack_thread.go, vdb-site/api/internal/messaging/sender.go, vdb-site/api/internal/handler/slack_post.go, vdb-site/api/internal/handler/ask_chat.go]
 checked: [vdb-site@419ff58]
 updated: 23 Dec 2026
 ---
@@ -74,7 +74,7 @@ A Slack, Discord, Microsoft Teams or Google Chat connection can take answers to 
 | Microsoft Teams | An outgoing webhook | The webhook's HMAC token |
 | Google Chat | The Chat app's HTTP endpoint URL | Google's signed token |
 
-A reply answers only the question its thread or command names, only once, and only from a chat user linked to a member under **People**. See [Answering from an issue or a chat](/software-factory/workforce/questions-and-permissions/#answering-from-an-issue-or-a-chat).
+A reply answers only the question its thread or command names, only once, and only from a chat user linked to a member under **People**. On Slack, a message that mentions the app never answers or approves, even with a question's code: type the code without the mention. A mention is a question for [Strix in Slack](/software-factory/strix/strix-in-slack/), which only reads. See [Answering from an issue or a chat](/software-factory/workforce/questions-and-permissions/#answering-from-an-issue-or-a-chat).
 
 ## People
 
