@@ -4,7 +4,7 @@ nav: Changelog
 description: Changes to the Vulnesis service that can change your scan results, with the date each took effect, what you may notice and what to do.
 order: 2
 sources: [vdb-api/internal/handler/cvss_pick.go, vdb-api/internal/handler/v2_cli_sca.go, vdb-api/internal/handler/v2_triage.go, vdb-api/internal/handler/v2_remediation_plan.go]
-checked: [vdb-api@0eee17f, cli@0a8bd159b]
+checked: [vdb-api@d848eed, vdb-api@0eee17f, cli@0a8bd159b]
 updated: 24 Dec 2026
 ---
 
