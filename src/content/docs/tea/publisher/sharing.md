@@ -29,7 +29,7 @@ Secret-scan reports, raw manifests and analysis reports are never shared.
 
 ## Sharing in Resolve
 
-Sharing needs the Pro plan or above.
+Sharing needs the Pro plan or above, and the **Share** button shows only to Pro publishers.
 
 1. Open your own product, component, product release, component release or artifact page in Resolve and select **Share**.
 2. For a published record, add a label and an expiry if you want them, then select **Create share link**. Select **Copy share link** and send it.
