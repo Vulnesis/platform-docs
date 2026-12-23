@@ -3,9 +3,9 @@ title: Errors and plan-gated answers
 nav: Errors
 description: The VDB API's error bodies and HTTP status codes, which to retry, and how answers above your plan return 200 with nulled fields or a planLocked marker.
 order: 5
-sources: [vdb-api/internal/handler/openapi-v2.json, vdb-api/internal/middleware/oasvalidate.go, vdb-api/internal/middleware/auth.go, vdb-api/internal/middleware/ratelimit.go, vdb-api/internal/middleware/maintenance.go, vdb-api/internal/middleware/clientabort.go, vdb-api/internal/middleware/profilter.go, vdb-api/internal/handler/entitlements.go, vdb-api/internal/handler/catchall.go, vdb-api/internal/inputs/inputs.go, cli/pkg/vdb/client.go]
-checked: [vdb-api@df992c8, cli@4c8c3b71c]
-updated: 05 Nov 2026
+sources: [vdb-api/internal/handler/product.go, vdb-api/internal/handler/vuln.go, vdb-api/internal/handler/openapi-v2.json, vdb-api/internal/middleware/oasvalidate.go, vdb-api/internal/middleware/auth.go, vdb-api/internal/middleware/ratelimit.go, vdb-api/internal/middleware/maintenance.go, vdb-api/internal/middleware/clientabort.go, vdb-api/internal/middleware/profilter.go, vdb-api/internal/handler/entitlements.go, vdb-api/internal/handler/catchall.go, vdb-api/internal/inputs/inputs.go, cli/pkg/vdb/client.go]
+checked: [vdb-api@df992c8, vdb-api@27d1ccf, cli@4c8c3b71c]
+updated: 24 Dec 2026
 ---
 
 ## Error bodies
@@ -61,7 +61,7 @@ The `/v2/cli.*` routes, `/v2/cloud.inventory` and the `/v2/scan/*` uploads are n
 | 499 | The client closed the connection before the answer; recorded server-side, never seen by the client | |
 | 500 | Server error | Yes, with backoff |
 | 502, 504 | Gateway error or timeout | Yes, with backoff |
-| 503 | `authentication backend temporarily unavailable` (with `Retry-After: 2`), or maintenance mode | Yes, after `Retry-After` |
+| 503 | `authentication backend temporarily unavailable` (with `Retry-After: 2`); a package lookup or vulnerability record whose reads failed or ran out of time (with `Retry-After: 5` and `Cache-Control: no-store`, never an empty or partial answer); or maintenance mode | Yes, after `Retry-After` |
 
 The CLI retries `429`, `502`, `503`, `504` and connection timeouts or resets, at most twice, waiting `Retry-After` when the API sends it.
 
