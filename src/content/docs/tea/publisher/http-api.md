@@ -48,6 +48,10 @@ Send an `Authorization` header (`ApiKey <orgId>:<hmac>`, Basic, or Bearer). Writ
 | `GET /publications/{uuid}/releases` | `listTeaPublishedReleases` | |
 | `GET /accessPolicy/{uuid}` | `getTeaAccessPolicy` | |
 | `PUT /accessPolicy/{uuid}` | `setTeaAccessPolicy` | `visibility`, `sharedWith`, `publishTo`. `?confirm=public` for `public`, `?confirm=authenticated` for `private`. |
+| `POST /shares` | | `kind`, `objectUuid`, `expiresAt`, `label`, `organizationUuid`, `organizationName`; see [Sharing](/tea/publisher/sharing/#api) |
+| `GET /shares?objectUuid=` | | |
+| `DELETE /shares/{uuid}` | | Any plan |
+| `POST /shareTicket/{uuid}` | | `X-TEA-Share` header, no credential |
 
 The four `/publicationTargets` operations are declared by the overlay and not served; see [Publication targets](/tea/publisher/publication-targets/). `DELETE` answers `204`.
 

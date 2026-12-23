@@ -68,6 +68,10 @@ Without a credential, the open source and Published roots each allow 300 request
 
 The 1.0.0 specification asks for `401` with a Bearer challenge when an anonymous caller asks for an object it may not read. The Vulnesis server answers `404` instead, and declares that deviation in its conformance report.
 
+## Reading with a share
+
+A share link opens one record, and what is beneath it, without signing in. Send its token as `X-TEA-Share: <token>` on a first-party read, and download artifacts with a ticket from `POST /shareTicket/{uuid}` as `?ticket=<ticket>`. An organisation granted a record reads it signed in, here and in the Published catalogue. See [Sharing](/tea/publisher/sharing/#opening-a-share-link).
+
 ## Scan-derived records
 
 The first-party root also projects your own scan history into TEA objects. These have no access policy of their own: their visibility is the visibility of the git repository they describe.

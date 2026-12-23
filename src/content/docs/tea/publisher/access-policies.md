@@ -52,6 +52,8 @@ The effective visibility is the narrowest declaration anywhere on that chain, no
 
 ## Share grants
 
+These are the `sharedWith` grants of a `shared` record. A page from a private repository has no policy and is granted to named organisations instead, and a published record can also be opened with a share link; see [Sharing](/tea/publisher/sharing/).
+
 | Field | Notes |
 |---|---|
 | `organizationUuid` | A Vulnesis organisation UUID, the identity a reader authenticates as |
