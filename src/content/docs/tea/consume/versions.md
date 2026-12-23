@@ -5,7 +5,7 @@ description: The differences between the TEA 1.0.0 and 0.4.0 responses the Vulne
 order: 4
 sources: [vdb-site/api/internal/handler/tea_v1_routes.go, vdb-site/api/internal/handler/tea_v1_common.go, vdb-site/api/internal/handler/tea_routes.go, vdb-site/api/internal/handler/tea_versions.go, cli/pkg/tea/versions.go]
 checked: [vdb-site@1a06d67, cli@4c8c3b71c]
-updated: 02 Nov 2026
+updated: 23 Dec 2026
 ---
 
 The server serves both versions, and its discovery document lists both. Use 1.0.0 when your client speaks it. It is the default of `vulnesis tea` and the TEA Explorer. 0.4.0 stays at its own path for clients and publishers that pin it. The CLI reads both and shows one shape.
@@ -34,6 +34,7 @@ Publication is a Vulnesis extension, not part of either version.
 | `/tea/v1.0.0` | No. It serves the specification and nothing else. |
 | `/tea/v1` | Yes, beside the 1.0.0 consumption API |
 | `/tea/v0.4.0` | Yes, beside the 0.4.0 consumption API |
+| `/tea/exchange/...` | No |
 | `/tea/public/...` | No |
 
 `vulnesis tea` publishes to `/tea/v1` whichever root it reads from.

@@ -17,7 +17,7 @@ A record your organisation publishes has one of four levels, narrowest first.
 |---|---|---|
 | `internal` | Your organisation only. The default when nothing on the chain declares a policy. | It is the narrowest |
 | `shared` | Your organisation and the organisations named in `sharedWith`, once they sign in | Yes. You can revoke a grant at any time. |
-| `private` | Anyone signed in to a Vulnesis account, free accounts included, by direct link | Yes, for new readers. Anything already fetched stays fetched. |
+| `private` | Anyone signed in to a Vulnesis account, free accounts included. Listed and searchable in the [Published catalogue](/tea/consume/catalogues-and-auth/#published-catalogue). | Yes, for new readers. Anything already fetched stays fetched. |
 | `public` | Anyone, without signing in | Yes, for new readers. Anything already fetched, mirrored or cached stays out. |
 
 Records set to `private` before 23 Dec 2026 meant your organisation only. They are now `internal`, so nobody gained access.

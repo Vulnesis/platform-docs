@@ -1,31 +1,45 @@
 ---
 title: Catalogues and authentication
 nav: Catalogues and auth
-description: The first-party and open source TEA catalogues Vulnesis serves, what anonymous callers see, accepted credential schemes, and why private objects answer 404.
+description: The first-party, Published and open source TEA catalogues, what each caller sees, accepted credential schemes, and why private objects answer 404.
 order: 3
-sources: [vdb-site/api/internal/handler/tea_routes.go, vdb-site/api/internal/handler/tea_visitor.go, vdb-site/api/internal/handler/tea_v1_routes.go, vdb-site/api/internal/handler/tea_published_index.go, vdb-site/api/internal/handler/tea_repo_visibility.go, vdb-site/docs/tea/repo-visibility.md, cli/cmd/tea.go, cli/pkg/tea/client.go]
-checked: [vdb-site@2a2724f, cli@4c8c3b71c]
+sources: [vdb-site/api/internal/handler/tea_routes.go, vdb-site/api/internal/handler/tea_visitor.go, vdb-site/api/internal/handler/tea_v1_routes.go, vdb-site/api/internal/handler/tea_catalogue.go, vdb-site/api/internal/handler/tea_exchange.go, vdb-site/api/internal/handler/tea_repo_visibility.go, vdb-site/docs/tea/exchange-catalogue.md, vdb-site/docs/tea/repo-visibility.md, cli/cmd/tea.go, cli/pkg/tea/client.go]
+checked: [vdb-site@85053ef, cli@4c8c3b71c]
 updated: 23 Dec 2026
 ---
 
-## Two catalogues
+## Three catalogues
 
-| | First party | Open source |
-|---|---|---|
-| Root (1.0.0) | `https://www.vulnes.is/tea/v1.0.0` | `https://www.vulnes.is/tea/public/v1.0.0` |
-| Root (0.4.0) | `https://www.vulnes.is/tea/v0.4.0` | `https://www.vulnes.is/tea/public/v0.4.0` |
-| Holds | Vulnesis's own products, and your organisation's scans and publications | The most-starred public GitHub projects, at most 1,500 |
-| Anonymous request | Public objects only | Every object, at most 300 requests a minute per visitor |
-| Plan to read | None | None, and no account |
-| Identifiers | TEI and PURL | A TEI and a `pkg:github/owner/repo` PURL only |
-| Accepts publication | Yes, at `/tea/v1` and `/tea/v0.4.0` | No |
-| CLI | `vulnesis tea products` | `vulnesis tea --catalogue public products` |
+| | First party | Published | Open source |
+|---|---|---|---|
+| Root (1.0.0) | `https://www.vulnes.is/tea/v1.0.0` | `https://www.vulnes.is/tea/exchange/v1.0.0`, also `/tea/exchange/v1` | `https://www.vulnes.is/tea/public/v1.0.0` |
+| Root (0.4.0) | `https://www.vulnes.is/tea/v0.4.0` | `https://www.vulnes.is/tea/exchange/v0.4.0` | `https://www.vulnes.is/tea/public/v0.4.0` |
+| Holds | Vulnesis's own products, and your organisation's scans and publications | What every publisher has opened to the caller | The most-starred public GitHub projects, at most 1,500 |
+| Anonymous request | The same as Published | Public records of every publisher, at most 300 requests a minute per visitor | Every object, at most 300 requests a minute per visitor |
+| Plan to read | None | None, and no account | None, and no account |
+| Identifiers | TEI and PURL | TEI and PURL | A TEI and a `pkg:github/owner/repo` PURL only |
+| Accepts publication | Yes, at `/tea/v1` and `/tea/v0.4.0` | No | No |
+| CLI | `vulnesis tea products` | None | `vulnesis tea --catalogue public products` |
 
 A `pkg:npm/...` or `pkg:pypi/...` purl finds nothing in the open source catalogue: its projects carry GitHub purls only.
 
+## Published catalogue
+
+The Published root lists software its own publisher has put in the log for others to read, whichever organisation published it. It is read only.
+
+| Caller | Listed, searched and readable |
+|---|---|
+| No credential | `public` records of every publisher |
+| Signed in, any plan | `public` and `private` records of every publisher, and records shared with your organisation |
+
+- Every list endpoint and its search parameters cover the same records, so a `private` record turns up in a search and a list as well as by direct link.
+- Your own organisation's records appear as other readers see them. Its `internal` records are on the first-party root only.
+- A publisher's change can take up to a minute to show.
+- Without a credential the limit is 300 requests a minute per visitor; see [Signed-out limit](#signed-out-limit).
+
 ## What a credential changes
 
-A credential only ever widens what you see: objects your organisation published or scanned, objects shared with it, and other organisations' private objects by direct link, in addition to the public ones. It is never needed to read public records from the first-party root, or anything in the open source catalogue. On the open source root a valid credential lifts the signed-out limit.
+A credential only ever widens what you see. On the first-party root it gives you your organisation's own catalogue: objects it published or scanned, plus other organisations' objects you may read, by direct link. On the Published root it adds `private` records and those shared with your organisation to the public ones. It is never needed to read public records, or anything in the open source catalogue. On the open source and Published roots a valid credential lifts the signed-out limit.
 
 If you send a credential it must be valid. An unrecognised one is refused with `401`, not downgraded to anonymous, so a stale key fails loudly instead of silently hiding releases.
 
@@ -42,7 +56,7 @@ curl -s -H "Authorization: ApiKey $VULNESIS_ORG_ID:$VULNESIS_API_KEY" \
 
 ## Signed-out limit
 
-Without a credential, the open source root allows 300 requests a minute per visitor. Past that it answers `429` with `Retry-After`, the seconds until you can send again. A request with a valid credential is not counted.
+Without a credential, the open source and Published roots each allow 300 requests a minute per visitor. Past that a root answers `429` with `Retry-After`, the seconds until you can send again. A request with a valid credential is not counted.
 
 ## What you will not find
 
@@ -64,10 +78,10 @@ The first-party root also projects your own scan history into TEA objects. These
 | `private` | `private`, readable only by your organisation |
 | `internal`, nothing, or any other value | `internal` |
 
-The CLI reads `repository.visibility` from the GitHub Actions event and sends it with every scan. The latest report wins. What GitHub reports for the repository can narrow this, never widen it. A local run that reports nothing is skipped rather than read as unknown.
+The CLI reads `repository.visibility` from the GitHub Actions event and sends it with every scan. The latest report wins. What GitHub reports for the repository can narrow this, never widen it. A public repository reads as `internal` until your organisation's Vulnesis GitHub App installation includes it. A local run that reports nothing is skipped rather than read as unknown.
 
-> [!CAREFUL] Public scan-derived records are not yet served anonymously
-> A public repository's scan-derived records are labelled `public`, but the anonymous catalogue still serves published objects only. To make a release readable without a credential today, publish it with [`tea release`](/tea/cli/release/) and `--visibility public`.
+> [!CAREFUL] Public scan-derived records stay in your organisation
+> A public repository's scan-derived records are labelled `public`, but neither the first-party nor the Published catalogue serves them to other readers. To make a release readable without a credential, publish it with [`tea release`](/tea/cli/release/) and `--visibility public`.
 
 ## CLI credential rules
 

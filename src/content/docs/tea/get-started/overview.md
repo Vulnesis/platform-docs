@@ -3,8 +3,8 @@ title: Transparency Exchange (TEA)
 nav: Overview
 description: Vulnesis runs an OWASP Transparency Exchange API server for SBOMs, VEX, attestations and download links, and vulnesis tea reads and publishes to TEA servers.
 order: 1
-sources: [vdb-site/api/internal/handler/tea_routes.go, vdb-site/api/internal/handler/tea_v1_routes.go, vdb-site/api/main.go, saas/prisma/models/tea-publisher.prisma, cli/cmd/tea.go, cli/pkg/tea/client.go, tea-spec/README.md]
-checked: [vdb-site@2a2724f, saas@50cedf37, cli@4c8c3b71c, tea-spec@6c93819]
+sources: [vdb-site/api/internal/handler/tea_routes.go, vdb-site/api/internal/handler/tea_v1_routes.go, vdb-site/api/internal/handler/tea_exchange.go, vdb-site/api/internal/handler/tea_repo_visibility.go, vdb-site/api/main.go, saas/prisma/models/tea-publisher.prisma, cli/cmd/tea.go, cli/pkg/tea/client.go, tea-spec/README.md]
+checked: [vdb-site@85053ef, saas@50cedf37, cli@4c8c3b71c, tea-spec@6c93819]
 updated: 23 Dec 2026
 ---
 
@@ -32,6 +32,8 @@ The Transparency Exchange API (TEA) is an OWASP specification for finding a rele
 | `https://www.vulnes.is/tea/v1.0.0` | TEA 1.0.0 consumption API, exactly as specified |
 | `https://www.vulnes.is/tea/v1` | The stable alias: 1.0.0, plus the publication operations |
 | `https://www.vulnes.is/tea/v0.4.0` | TEA 0.4.0 consumption API, plus the publication operations |
+| `https://www.vulnes.is/tea/exchange/v1.0.0`, `/tea/exchange/v1` | The Published catalogue at 1.0.0: what every publisher has opened to the caller. Read only, no credential needed. |
+| `https://www.vulnes.is/tea/exchange/v0.4.0` | The Published catalogue at 0.4.0. Read only, no credential needed. |
 | `https://www.vulnes.is/tea/public/v1.0.0`, `/tea/public/v1` | The open source catalogue at 1.0.0. Read only, no credential needed. |
 | `https://www.vulnes.is/tea/public/v0.4.0` | The open source catalogue at 0.4.0. Read only, no credential needed. |
 | `https://vulnes.is/.well-known/tea` | The discovery document |
@@ -53,7 +55,7 @@ product ──releases──▶ product release ──components[]──▶ comp
 
 | Source | What appears | Visibility |
 |---|---|---|
-| Your scan history | A product per repository you scanned, with releases and the SBOM, VEX and findings documents each scan produced. Derived on read; nothing is stored. | Follows the repository: `public` if CI last reported it public, `private` (your organisation only) if CI reported it private, otherwise `internal` |
+| Your scan history | A product per repository you scanned, with releases and the SBOM, VEX and findings documents each scan produced. Derived on read; nothing is stored. | Follows the repository: `public` if CI last reported it public and your Vulnesis GitHub App installation includes it, `private` (your organisation only) if CI reported it private, otherwise `internal` |
 | Objects you publish | Products, components, releases, collections, artifacts and distributions you create with `vulnesis tea` or the API | Your [access policy](/tea/publisher/access-policies/), `internal` until you change it |
 
 Both answer through the same API, so a consumer cannot tell which half an object came from.

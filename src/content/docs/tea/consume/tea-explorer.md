@@ -2,8 +2,8 @@
 title: TEA Explorer
 description: Browse Vulnesis's TEA server and your suppliers' in the Resolve Platform, register third-party TEA providers, and query a provider's Insights API with CEL.
 order: 5
-sources: [vdb-site/api/internal/handler/tea_provider.go, vdb-site/api/internal/handler/tea_provider_probe.go, vdb-site/api/internal/handler/tea_remote.go, vdb-site/api/internal/handler/tea_insights.go, vdb-site/api/internal/handler/entitlements.go, vdb-site/api/main.go, tea-insights/cel.go, tea-insights/inventory.go, tea-insights/README.md, website/src/pages/resolve/tea.vue, website/src/components/tea/TeaProviderDialog.vue, website/src/components/tea/TeaQueryConsole.vue, website/src/components/tea/tea-cel.ts]
-checked: [vdb-site@2a2724f, tea-insights@981e7a819, website@dea7421e]
+sources: [vdb-site/api/internal/handler/tea_provider.go, vdb-site/api/internal/handler/tea_provider_probe.go, vdb-site/api/internal/handler/tea_remote.go, vdb-site/api/internal/handler/tea_insights.go, vdb-site/api/internal/handler/entitlements.go, vdb-site/api/main.go, tea-insights/cel.go, tea-insights/inventory.go, tea-insights/README.md, website/src/pages/resolve/tea.vue, website/src/shared/tea-hub.ts, website/src/components/tea/TeaCatalogueBench.vue, website/src/components/tea/TeaFirstPartyNotice.vue, website/src/components/tea/TeaProviderDialog.vue, website/src/components/tea/TeaQueryConsole.vue, website/src/components/tea/tea-cel.ts]
+checked: [vdb-site@85053ef, tea-insights@981e7a819, website@ed312622]
 updated: 23 Dec 2026
 ---
 
@@ -13,11 +13,13 @@ The TEA Explorer is the Resolve Platform's client for the Transparency Exchange 
 
 | What | Plan |
 |---|---|
-| Browse and search the Vulnesis provider and the open-source catalogue | no account needed |
+| Browse and search the Published and open-source catalogues | no account needed |
+| Published records that are `private` or shared with your organisation | every plan, signed in |
+| First party: your organisation's own records, internal ones included | Pro and above |
 | Insights queries against the Vulnesis provider | every plan, signed in |
 | Register, refresh and query third-party providers | Pro and above |
 
-Below Pro, the provider list holds only Vulnesis, and the page shows **Add your suppliers' TEA endpoints with Pro**. Publishing is separate; see the [Publisher](/tea/publisher/http-api/) pages.
+Below Pro, a signed-in reader gets the Published catalogue where a Pro reader gets their own organisation's records, and the lists say **You are seeing records publishers opened to you**. Pro readers have Published as an extra filter. Below Pro, the provider list holds only Vulnesis, and the page shows **Add your suppliers' TEA endpoints with Pro**. Publishing is separate; see the [Publisher](/tea/publisher/http-api/) pages.
 
 ## The page
 
@@ -29,9 +31,21 @@ A provider picker sits at the top, with **Add a provider**. Each provider shows 
 | **Capabilities** | Each TEA operation and how the provider answered it at discovery |
 | **Query** | The Insights CEL console |
 
-Explore opens with a **Search** box (**Name, PURL or TEI**) and two buttons, **Search products** and **Search components**, each opening that list filtered by your words. Below it, the Vulnesis provider has the cards **Open source**, **First party**, **Components** and **Publish**. **Publish** shows **Requires Pro** until you have Pro.
+Explore opens with a **Search** box (**Name, PURL or TEI**) and two buttons, **Search products** and **Search components**, each opening that list filtered by your words. Below it, the Vulnesis provider has these cards:
 
-Signed out, with no account, only the Vulnesis provider and Explore are offered, and the lens reads **Open to browse and search, no account needed**. The lists, the product, component, release, collection and artifact pages, and their downloads all open. Insights queries and your organisation's own records need you to sign in.
+| Card | Signed out | Signed in |
+|---|---|---|
+| **Open source** | Yes | Yes |
+| **Published** | Yes | Yes |
+| **First party** | No | Yes, **Requires Pro** below Pro |
+| **Components** | Yes | Yes |
+| **Publish** | Yes, **Requires Pro** | Yes, **Requires Pro** below Pro |
+
+Signed out, **Published** reads "Software its own publisher has put in the log for everyone to read, in the same objects and schemas as the open-source catalogue." Signed in, it covers public records, private records open to every signed-in account, and anything shared with your organisation.
+
+The product and component lists filter by catalogue: **All**, **Published** and **Open source**, with **First party** as well on Pro.
+
+Signed out, with no account, only the Vulnesis provider and Explore are offered, and the lens reads **Open to browse and search, no account needed**. The lists, the product, component, release, collection and artifact pages, and their downloads all open. Insights queries, `private` and shared records, and your organisation's own records need you to sign in.
 
 ![TEA Explorer signed out: the Open lens, the Search box with Search products and Search components, and the Open source, First party, Components and Publish cards, with Publish marked Requires Pro](/img/tea-open-spot-dark.webp)
 
