@@ -61,7 +61,7 @@ The `/v2/cli.*` routes, `/v2/cloud.inventory` and the `/v2/scan/*` uploads are n
 | 499 | The client closed the connection before the answer; recorded server-side, never seen by the client | |
 | 500 | Server error | Yes, with backoff |
 | 502, 504 | Gateway error or timeout | Yes, with backoff |
-| 503 | `authentication backend temporarily unavailable` (with `Retry-After: 2`); a package lookup or vulnerability record whose reads failed or ran out of time (with `Retry-After: 5` and `Cache-Control: no-store`, never an empty or partial answer); or maintenance mode | Yes, after `Retry-After` |
+| 503 | `authentication backend temporarily unavailable` (with `Retry-After: 2`); a package lookup or vulnerability record whose reads failed or ran out of time (with `Retry-After: 5` and `Cache-Control: no-store`); or maintenance mode | Yes, after `Retry-After` |
 
 The CLI retries `429`, `502`, `503`, `504` and connection timeouts or resets, at most twice, waiting `Retry-After` when the API sends it.
 
