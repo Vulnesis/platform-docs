@@ -5,10 +5,18 @@ description: Changes to the Vulnesis service that can change your scan results, 
 order: 2
 sources: [vdb-api/internal/handler/cvss_pick.go, vdb-api/internal/handler/v2_cli_sca.go, vdb-api/internal/handler/v2_triage.go, vdb-api/internal/handler/v2_remediation_plan.go]
 checked: [vdb-api@d848eed, cli@0a8bd159b]
-updated: 23 Dec 2026
+updated: 24 Dec 2026
 ---
 
 Changes to the Vulnesis service that can change your results.
+
+## DATE-TBD: Scans name known fixes
+
+Scans now name the version that fixes a finding, when we know one for that package. Before, scans always reported no fix.
+
+What you may notice: when we know no fix, a scan still reports `no_fix`, so `--fail-on unprotected` and policy rules on `no_fix` work as before. They may match fewer findings, because more fixes are known. Rules on `fixAvailability == 'available'` may start to match.
+
+What to do: some earlier findings named a version of a Linux package as the fix for a library; scan again to correct them. The change is in our service, so scans need no CLI update.
 
 ## 22 Dec 2026: Corrected severity ratings
 
