@@ -229,7 +229,7 @@ For each vendor, `/archives` lists the months that have advisories, and `/archiv
 
 - A dated link returns the publisher's current version of the document, not the file as it was on that date.
 - `csafSha256` in the archive lists is the SHA-256 of the copy we ingested, so it can differ from the file the link returns.
-- `X-Vulnetix-Sha256` is the SHA-256 of the bytes sent. `X-Vulnetix-Source-Url` is the publisher's address, and is absent when the stored copy answered.
+- On `/raw`, `X-Vulnetix-Sha256` is the SHA-256 of the bytes sent, and `X-Vulnetix-Source-Url` is the publisher's address, absent when the stored copy answered. The archive document links send neither header.
 - `404` means the publisher has no such record and we hold no copy. `503` with `Retry-After` means the publisher could not answer and no copy was available: try again after that time. It never means the record does not exist.
 
 ## Cloud
