@@ -3,12 +3,20 @@ title: Changelog
 nav: Changelog
 description: Changes to the Vulnesis service that can change your scan results, with the date each took effect, what you may notice and what to do.
 order: 2
-sources: [vdb-api/internal/handler/cvss_pick.go, vdb-api/internal/handler/v2_cli_sca.go, vdb-api/internal/handler/v2_triage.go, vdb-api/internal/handler/v2_remediation_plan.go]
-checked: [vdb-api@d848eed, vdb-api@0eee17f, cli@0a8bd159b]
+sources: [vdb-api/internal/handler/cvss_pick.go, vdb-api/internal/handler/v2_cli_sca.go, vdb-api/internal/handler/v2_scan.go, vdb-api/internal/handler/v2_triage.go, vdb-api/internal/handler/v2_remediation_plan.go]
+checked: [vdb-api@d8fe8f2, vdb-api@d848eed, vdb-api@0eee17f, cli@0a8bd159b]
 updated: 24 Dec 2026
 ---
 
 Changes to the Vulnesis service that can change your results.
+
+## 24 Dec 2026: SPDX scans need a version
+
+`POST /v2/scan/spdx` now accepts SPDX 2.2 and 2.3 JSON documents only, and reads the version from the field `spdxVersion`. Before, it did not check the version.
+
+What you may notice: a document without `spdxVersion`, or in SPDX 3.0, is refused with status 400 and `not an SPDX 2.2 or 2.3 JSON document`.
+
+What to do: send the document as your SBOM tool wrote it; `spdxVersion` is a required field of SPDX 2. If your tool writes SPDX 3.0, set it to 2.3. The current CLI does not use this route, so it needs no update.
 
 ## 24 Dec 2026: Scans name known fixes
 

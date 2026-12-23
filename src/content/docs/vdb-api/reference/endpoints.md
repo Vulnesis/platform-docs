@@ -148,11 +148,13 @@ The CLI's own routes (`/v2/cli.*`) and `POST /v2/cloud.inventory` are described 
 
 ## SBOM and manifest scanning
 
+Each scan is saved to your organisation, like a scan by the CLI: it appears in your scanner results and its findings count in your figures. There is no trial mode. A document that is refused is not saved.
+
 | Method | Path | Body | Returns |
 |---|---|---|---|
 | POST | `/scan/manifest` | `multipart/form-data`: `file`*, `type`* (`package.json`, `package-lock.json`, `requirements.txt`, `Pipfile.lock`, `go.sum`, `go.mod`, `Cargo.lock`, `Gemfile.lock`, `pom.xml`, `composer.lock`, `yarn.lock`, `pnpm-lock.yaml`), `ecosystem`. 10 MiB, 5,000 dependencies | A CycloneDX 1.6 document of the vulnerabilities found. Pro fields (`reachability`) |
-| POST | `/scan/spdx` | SPDX JSON document | Matches for every package in the document. Pro fields |
-| POST | `/scan/cyclonedx` | CycloneDX JSON BOM | Matches for every component in the BOM. Pro fields |
+| POST | `/scan/spdx` | SPDX 2.2 or 2.3 JSON document with its `spdxVersion`; anything else is 400. 10 MiB, 5,000 packages | Matches for every package in the document. Pro fields |
+| POST | `/scan/cyclonedx` | CycloneDX JSON BOM. 10 MiB, 5,000 components | Matches for every component in the BOM. Pro fields |
 
 ## End of life
 
