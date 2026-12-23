@@ -4,7 +4,7 @@ nav: Overview
 description: Vulnesis runs an OWASP Transparency Exchange API server for SBOMs, VEX, attestations and download links, and vulnesis tea reads and publishes to TEA servers.
 order: 1
 sources: [vdb-site/api/internal/handler/tea_routes.go, vdb-site/api/internal/handler/tea_v1_routes.go, vdb-site/api/main.go, saas/prisma/models/tea-publisher.prisma, cli/cmd/tea.go, cli/pkg/tea/client.go, tea-spec/README.md]
-checked: [vdb-site@1a06d67, saas@50cedf37, cli@4c8c3b71c, tea-spec@6c93819]
+checked: [vdb-site@2a2724f, saas@50cedf37, cli@4c8c3b71c, tea-spec@6c93819]
 updated: 23 Dec 2026
 ---
 
@@ -32,8 +32,8 @@ The Transparency Exchange API (TEA) is an OWASP specification for finding a rele
 | `https://www.vulnes.is/tea/v1.0.0` | TEA 1.0.0 consumption API, exactly as specified |
 | `https://www.vulnes.is/tea/v1` | The stable alias: 1.0.0, plus the publication operations |
 | `https://www.vulnes.is/tea/v0.4.0` | TEA 0.4.0 consumption API, plus the publication operations |
-| `https://www.vulnes.is/tea/public/v1.0.0`, `/tea/public/v1` | The open source catalogue at 1.0.0. Read only. |
-| `https://www.vulnes.is/tea/public/v0.4.0` | The open source catalogue at 0.4.0. Read only. |
+| `https://www.vulnes.is/tea/public/v1.0.0`, `/tea/public/v1` | The open source catalogue at 1.0.0. Read only, no credential needed. |
+| `https://www.vulnes.is/tea/public/v0.4.0` | The open source catalogue at 0.4.0. Read only, no credential needed. |
 | `https://vulnes.is/.well-known/tea` | The discovery document |
 
 ## The object graph
@@ -60,7 +60,7 @@ Both answer through the same API, so a consumer cannot tell which half an object
 
 ## Resolve Platform
 
-The TEA Explorer and publishing workspace are at `https://www.vulnes.is/resolve/tea` and `https://www.vulnes.is/resolve/tea/publish`. Publishing requires the Pro plan or above.
+The TEA Explorer and publishing workspace are at `https://www.vulnes.is/resolve/tea` and `https://www.vulnes.is/resolve/tea/publish`. Anyone can browse and search the Explorer without an account. Publishing requires the Pro plan or above.
 
 ![The publish form with the repository Vulnesis/belai picked and version 0.1.0 set, beside the list of the 4 writes it will make. It is a draft: nothing is written yet, and the release stays private to your organisation](/img/tea-publish-spot-v2-dark.webp)
 

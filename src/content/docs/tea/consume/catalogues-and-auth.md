@@ -3,9 +3,9 @@ title: Catalogues and authentication
 nav: Catalogues and auth
 description: The first-party and open source TEA catalogues Vulnesis serves, what anonymous callers see, accepted credential schemes, and why private objects answer 404.
 order: 3
-sources: [vdb-site/api/internal/handler/tea_routes.go, vdb-site/api/internal/handler/tea_v1_routes.go, vdb-site/api/internal/handler/tea_published_index.go, vdb-site/api/internal/handler/tea_repo_visibility.go, vdb-site/docs/tea/repo-visibility.md, cli/cmd/tea.go, cli/pkg/tea/client.go]
-checked: [vdb-site@1a06d67, cli@4c8c3b71c]
-updated: 02 Nov 2026
+sources: [vdb-site/api/internal/handler/tea_routes.go, vdb-site/api/internal/handler/tea_visitor.go, vdb-site/api/internal/handler/tea_v1_routes.go, vdb-site/api/internal/handler/tea_published_index.go, vdb-site/api/internal/handler/tea_repo_visibility.go, vdb-site/docs/tea/repo-visibility.md, cli/cmd/tea.go, cli/pkg/tea/client.go]
+checked: [vdb-site@2a2724f, cli@4c8c3b71c]
+updated: 23 Dec 2026
 ---
 
 ## Two catalogues
@@ -14,9 +14,9 @@ updated: 02 Nov 2026
 |---|---|---|
 | Root (1.0.0) | `https://www.vulnes.is/tea/v1.0.0` | `https://www.vulnes.is/tea/public/v1.0.0` |
 | Root (0.4.0) | `https://www.vulnes.is/tea/v0.4.0` | `https://www.vulnes.is/tea/public/v0.4.0` |
-| Holds | Vulnesis's own products, and your organisation's scans and publications | The most-starred GitHub projects, at most 1,500 |
-| Anonymous request | Public objects only | `401` |
-| Plan to read | None | None; any valid API key, including a community-tier key |
+| Holds | Vulnesis's own products, and your organisation's scans and publications | The most-starred public GitHub projects, at most 1,500 |
+| Anonymous request | Public objects only | Every object, at most 300 requests a minute per visitor |
+| Plan to read | None | None, and no account |
 | Identifiers | TEI and PURL | A TEI and a `pkg:github/owner/repo` PURL only |
 | Accepts publication | Yes, at `/tea/v1` and `/tea/v0.4.0` | No |
 | CLI | `vulnesis tea products` | `vulnesis tea --catalogue public products` |
@@ -25,7 +25,7 @@ A `pkg:npm/...` or `pkg:pypi/...` purl finds nothing in the open source catalogu
 
 ## What a credential changes
 
-A credential only ever widens what you see: objects your organisation published or scanned, and objects shared with it, in addition to the public ones. It is never needed to read public records from the first-party root.
+A credential only ever widens what you see: objects your organisation published or scanned, and objects shared with it, in addition to the public ones. It is never needed to read public records from the first-party root, or anything in the open source catalogue. On the open source root a valid credential lifts the signed-out limit.
 
 If you send a credential it must be valid. An unrecognised one is refused with `401`, not downgraded to anonymous, so a stale key fails loudly instead of silently hiding releases.
 
@@ -39,6 +39,10 @@ If you send a credential it must be valid. An unrecognised one is refused with `
 curl -s -H "Authorization: ApiKey $VULNESIS_ORG_ID:$VULNESIS_API_KEY" \
   'https://www.vulnes.is/tea/public/v1.0.0/products?idType=PURL&idValue=pkg%3Agithub%2Fprefix-dev%2Fpixi'
 ```
+
+## Signed-out limit
+
+Without a credential, the open source root allows 300 requests a minute per visitor. Past that it answers `429` with `Retry-After`, the seconds until you can send again. A request with a valid credential is not counted.
 
 ## What you will not find
 
