@@ -121,7 +121,7 @@ export function page(list) {
     '',
     '## How long a version stays',
     '',
-    'The newest version of the current major and the newest version of the previous major stay available. An earlier version is withdrawn after a newer one replaces it. To keep one longer, mirror its images into your own registry; see [Access](/onprem/get-started/access/#pulling-the-images).',
+    'The newest version of the current major and the newest version of the previous major stay available. Every other version is withdrawn as soon as a newer one replaces it, without a grace period. For example, when 2.5.0 is released, 2.4 and every 2.4 version are withdrawn: an install pinned to one of them must move to a newer version, or pull from its own mirror. To mirror the images, see [Access](/onprem/get-started/access/#pulling-the-images).',
     '',
     `Current at ${latest.version}. The live list is [releases.json](${LIVE_URL}).`,
     '',

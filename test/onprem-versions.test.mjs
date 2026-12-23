@@ -21,6 +21,7 @@ test('one major: no stable row, and the page says when there will be one', () =>
   assert.match(p, /\| `1\.0` \|/);
   assert.doesNotMatch(p, /\| `stable` \|/);
   assert.match(p, /published with the second major version/);
+  assert.match(p, /when 2\.5\.0 is released, 2\.4 and every 2\.4 version are withdrawn/);
 });
 
 test('two majors: stable is listed and a withdrawn version is not', () => {
