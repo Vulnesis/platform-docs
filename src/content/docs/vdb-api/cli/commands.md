@@ -5,7 +5,7 @@ description: Every vulnesis vdb subcommand with its arguments, its own flags and
 order: 1
 sources: [cli/cmd/vdb.go, cli/cmd/vdb_v2.go, cli/cmd/vdb_kev.go, cli/cmd/vdb_eol.go, cli/cmd/vdb_exploits_poc.go, cli/cmd/vdb_defences.go, cli/cmd/vdb_snort_rules.go, cli/cmd/vdb_yara_rules.go, cli/cmd/vdb_attack_techniques.go, cli/cmd/vdb_iocs.go, cli/cmd/vdb_vex.go, cli/cmd/vdb_triage.go, cli/cmd/vdb_raw.go, cli/cmd/vdb_nuclei.go, cli/cmd/vdb_msrc.go, cli/cmd/vdb_ai.go, cli/cmd/vdb_trends.go, cli/cmd/vdb_sightings.go, cli/cmd/vdb_reachability.go, cli/cmd/vdb_zz_inputs.go, cli/pkg/vdb/api_v2.go, vdb-api/main.go]
 checked: [cli@c77a7656d, vdb-api@4145f0a]
-updated: 23 Dec 2026
+updated: 24 Dec 2026
 ---
 
 `vulnesis vdb <command>` calls the [VDB API](/vdb-api/). Every command takes the [global flags](/vdb-api/cli/flags-and-output/) (`-o`, `--org-id`, `--api-key`, `--no-cache` and the rest). The tables list only each command's own flags.
@@ -135,7 +135,7 @@ updated: 23 Dec 2026
 | `vdb msrc patch-tuesdays` | `-o <file>` | `/msrc/patch-tuesdays` |
 | `vdb msrc patch-tuesday <YYYY-MM>` | `-o <file>` | `/msrc/patch-tuesday/{date}` |
 | `vdb raw sources` | `-o <file>` | `/raw/sources` (Business) |
-| `vdb raw get <CVE-ID>` | `--source` (`mitre-cve`, `ghsa`, `osv`, `euvd`, ...), `-o <file>`. **inputs** | `/raw/{source}/{cveId}` (Business) |
+| `vdb raw get <CVE-ID>` | `--source` (`mitre-cve`, `ghsa`, `osv`, `euvd`, ...), `-o <file>`. **inputs** | `/raw/{source}/{cveId}` (Business): the publisher's current record, see [Raw records and archive links](/vdb-api/reference/endpoints/#raw-records-and-archive-links) |
 | `vdb cloud-locators` | `--vendor`, `--product` | `/cloud-locators` |
 
 ## Service and local commands

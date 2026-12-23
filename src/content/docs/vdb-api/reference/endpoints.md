@@ -5,7 +5,7 @@ description: Every public v2 route of the VDB API, by resource, with its paramet
 order: 1
 sources: [vdb-api/main.go, vdb-api/internal/handler/openapi-v2.json, vdb-api/internal/handler/openapi-cli.json, vdb-api/internal/middleware/oasvalidate.go]
 checked: [vdb-api@df992c8]
-updated: 23 Dec 2026
+updated: 24 Dec 2026
 ---
 
 Paths are relative to `https://api-vdb.vulnes.is/v2`. This table follows the OpenAPI document, `GET /v2/spec` (an interactive reference is at [`/v2/spec/ui`](https://api-vdb.vulnes.is/v2/spec/ui)), and lists all 139 of its operations. Every route needs a [credential](/vdb-api/api/authentication/) unless marked **open**. `{identifier}` takes any [advisory id](/vdb-api/api/inputs/#advisory-ids); routes marked **inputs** also take a URL-encoded purl, CPE, TEI or SWID tag in that slot. "Input parameters" means the shared [input kinds](/vdb-api/api/inputs/#input-kinds) (`vulnId`, `package`, `ecosystem`, `version`, `vendor`, `product`, `cpe`, `purl`, `swid`, `tei`, `cel`) in the query, or in the JSON body on a `POST`.
@@ -227,7 +227,7 @@ For each vendor, `/archives` lists the months that have advisories, and `/archiv
 
 `/raw/{source}/{cveId}` and the Red Hat and MSRC document links in the archives (`csafUrl`, `vexUrl`) are fetched from the record's publisher when you ask, and fall back to our stored copy when the publisher fails or has withdrawn the record. The `manifest.json` files and the Broadcom documents always come from our stored copy.
 
-- A dated link returns the publisher's current version of the document, not the file as it was on that date.
+- A record fetched from its publisher is the publisher's current text, not the text as we first received it, so it can differ from an earlier download. A dated archive link likewise returns the current document, not the file as it was on that date.
 - `csafSha256` in the archive lists is the SHA-256 of the copy we ingested, so it can differ from the file the link returns.
 - On `/raw`, `X-Vulnetix-Sha256` is the SHA-256 of the bytes sent, and `X-Vulnetix-Source-Url` is the publisher's address, absent when the stored copy answered. The archive document links send neither header.
 - `404` means the publisher has no such record and we hold no copy. `503` with `Retry-After` means the publisher could not answer and no copy was available: try again after that time. It never means the record does not exist. The archive document links answer `502` or `503` in that case, and both mean try again.
