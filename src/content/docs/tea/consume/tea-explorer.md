@@ -49,7 +49,7 @@ Signed out, with no account, only the Vulnesis provider and Explore are offered,
 
 ![TEA Explorer signed out: Open to browse and search with no account needed, the Search box with Search products and Search components, and the Open source, Published, Components and Publish cards, with Publish marked Requires Pro](/img/tea-open-spot-v2-dark.webp)
 
-![A product in Explore: its identifiers, the count of releases and pre-releases, and the release timeline with the latest release open](/img/tea-product-spot-v2-dark.webp)
+![A product in Explore: its access level, the Open latest release, Share and Copy link buttons, its identifiers, and the count of releases and pre-releases](/img/tea-product-spot-v3-dark.webp)
 
 The Vulnesis provider is always present and cannot be removed. Signed in, it uses your own session as its credential; signed out, it sends none.
 
