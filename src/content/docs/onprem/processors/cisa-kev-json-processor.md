@@ -5,7 +5,7 @@ description: "Loads the CISA Known Exploited Vulnerabilities catalogue into the 
 order: 701
 group: "Known exploited and threat activity"
 sources: ["processors.json@7c297161", "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
-checked: ["vdb-manager@0186262c", "vdb-api@940939e"]
+checked: ["vdb-manager@0186262c", "vdb-api@8f961c28"]
 updated: "24 Dec 2026"
 recommendedSchedule: "30 1 * * *"
 rawEndpoint: "none"

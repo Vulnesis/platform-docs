@@ -5,7 +5,7 @@ description: "Loads ENISA's EU Known Exploited Vulnerabilities list into the VDB
 order: 702
 group: "Known exploited and threat activity"
 sources: ["processors.json@7c297161", "https://github.com/enisaeu/CNW"]
-checked: ["vdb-manager@7c297161", "vdb-api@940939e"]
+checked: ["vdb-manager@7c297161", "vdb-api@8f961c28"]
 updated: "24 Dec 2026"
 recommendedSchedule: "30 8 * * *"
 rawEndpoint: "none"
