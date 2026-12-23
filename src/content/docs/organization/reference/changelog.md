@@ -4,13 +4,13 @@ nav: Changelog
 description: Changes to the Vulnesis service that can change your scan results, with the date each took effect, what you may notice and what to do.
 order: 2
 sources: [vdb-api/internal/handler/cvss_pick.go, vdb-api/internal/handler/v2_cli_sca.go, vdb-api/internal/handler/v2_triage.go, vdb-api/internal/handler/v2_remediation_plan.go]
-checked: [vdb-api@d848eed, cli@0a8bd159b]
+checked: [vdb-api@0eee17f, cli@0a8bd159b]
 updated: 24 Dec 2026
 ---
 
 Changes to the Vulnesis service that can change your results.
 
-## DATE-TBD: Scans name known fixes
+## 24 Dec 2026: Scans name known fixes
 
 Scans now name the version that fixes a finding, when we know one for that package. Before, scans always reported no fix.
 
