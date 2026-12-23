@@ -28,6 +28,8 @@ The wire format is lowercase; the server also accepts uppercase. Any other value
 
 The publish form at `https://www.vulnes.is/resolve/tea/publish` and the sharing control on a published object offer the four levels as **Internal**, **Shared**, **Private** and **Public**. Internal is the default. Public needs a tick box to confirm before it can be saved. Publishing requires the Pro plan or above.
 
+![The Who can read it step of the publish form, with Internal, Shared, Private and Public and Internal chosen](/img/tea-publish-levels-spot-dark.webp)
+
 ## Inheritance
 
 A policy attaches to one object: a product, component, product release, component release, collection or artifact. An object with no policy of its own inherits.

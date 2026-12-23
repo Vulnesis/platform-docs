@@ -62,7 +62,7 @@ Both answer through the same API, so a consumer cannot tell which half an object
 
 The TEA Explorer and publishing workspace are at `https://www.vulnes.is/resolve/tea` and `https://www.vulnes.is/resolve/tea/publish`. Anyone can browse and search the Explorer without an account. Publishing requires the Pro plan or above.
 
-![The publish form with the repository Vulnesis/belai picked and version 0.1.0 set, beside the list of the 4 writes it will make. It is a draft: nothing is written yet, and the release stays internal to your organisation](/img/tea-publish-spot-v2-dark.webp)
+![The publish form with a repository and version set, beside the list of the writes it will make. It is a draft: nothing is written yet, and the release stays internal to your organisation](/img/tea-publish-spot-v3-dark.webp)
 
 ## GitHub Actions
 
