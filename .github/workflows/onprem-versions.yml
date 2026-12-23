@@ -1,9 +1,10 @@
 name: On-prem versions
-# Rewrites the self-hosted versions page when a version has been released. Once
-# a day it reads the public release list; only a changed list makes a commit and
-# a Pages deploy, so most days do nothing. If the list cannot be read the run
-# fails and the page stays as it is. GITHUB_TOKEN does everything: its commits
-# start no workflow, so the deploy is started here.
+# Prepares the self-hosted versions page when a version has been released. Once a
+# day it reads the public release list; only a changed list does anything. It
+# puts the new page on the branch onprem-versions/<latest version> and never
+# touches main: pushes to main are timed by hand, so whoever makes the next one
+# takes the branch with it. The run summary names it. If the list cannot be read
+# the run fails and nothing changes.
 on:
   schedule:
     - cron: '43 18 * * *' # daily, 18:43 UTC
@@ -11,7 +12,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 concurrency:
   group: onprem-versions
@@ -34,22 +34,31 @@ jobs:
           node scripts/gen-onprem-versions.mjs --fetch
           node --test test/onprem-versions.test.mjs
 
-      # Through the API, so the commit is signed by GitHub.
-      - name: Commit and deploy a change
+      # Through the API, so the commit is signed by GitHub. The branch belongs to
+      # this workflow: it always restarts from main with one commit.
+      - name: Put a change on a branch
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           files=(scripts/onprem-releases.json src/content/docs/onprem/reference/versions.md)
-          if [ -z "$(git status --porcelain -- "${files[@]}")" ]; then echo "no change"; exit 0; fi
+          git add -- "${files[@]}" 2>/dev/null || { echo "no version has been released"; exit 0; }
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
           version=$(jq -er .channels.latest scripts/onprem-releases.json)
-          jq -n --arg repo "$GITHUB_REPOSITORY" --arg head "$(git rev-parse HEAD)" \
+          branch=onprem-versions/$version head=$(git rev-parse HEAD)
+          if git fetch -q --depth 1 origin "$branch" 2>/dev/null; then
+            if git diff --cached --quiet FETCH_HEAD -- "${files[@]}"; then echo "$branch already has it"; exit 0; fi
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/$branch" -f sha="$head" -F force=true --silent
+          else
+            gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/$branch" -f sha="$head" --silent
+          fi
+          jq -n --arg repo "$GITHUB_REPOSITORY" --arg branch "$branch" --arg head "$head" \
             --arg subject "docs(onprem): list the self-hosted versions, latest $version" \
             --arg p1 "${files[0]}" --arg c1 "$(base64 -w0 "${files[0]}")" \
             --arg p2 "${files[1]}" --arg c2 "$(base64 -w0 "${files[1]}")" '
             {query: "mutation($i: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $i) { commit { oid } } }",
-             variables: {i: {branch: {repositoryNameWithOwner: $repo, branchName: "main"}, expectedHeadOid: $head,
+             variables: {i: {branch: {repositoryNameWithOwner: $repo, branchName: $branch}, expectedHeadOid: $head,
                message: {headline: $subject},
                fileChanges: {additions: [{path: $p1, contents: $c1}, {path: $p2, contents: $c2}]}}}}' |
-            gh api graphql --input - --jq '.data.createCommitOnBranch.commit.oid'
-          gh workflow run pages.yml --ref main
+            gh api graphql --input - --jq '.data.createCommitOnBranch.commit.oid' > "$RUNNER_TEMP/commit"
+          echo "The versions page for $version is ready to merge: branch $branch, commit $(cat "$RUNNER_TEMP/commit")." | tee -a "$GITHUB_STEP_SUMMARY"
