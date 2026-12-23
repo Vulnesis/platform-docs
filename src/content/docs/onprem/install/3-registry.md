@@ -19,7 +19,7 @@ The VDB API and processor images are pulled from `packages.vulnes.is/vulnesis` w
 1. Ask your Vulnesis admin for the organization UUID and its key.
 2. Set the UUID as `onprem.images.registryUsername` / `REGISTRY_USERNAME` and commit it.
 3. Store the key in your secret manager. It goes into the host's secrets file as `REGISTRY_PASSWORD` at [step 5](/onprem/install/5-provision/). Never commit it.
-4. Choose the image versions. `onprem.images.vdbApiTag` / `VDB_API_TAG` and `onprem.images.processorsTag` / `PROCESSORS_TAG` default to `main`, the newest build. For a repeatable deployment, set each to a commit: a vdb-api commit for the API, a vdb-manager commit for the processors.
+4. Choose the image versions. `onprem.images.vdbApiTag` / `VDB_API_TAG` and `onprem.images.processorsTag` / `PROCESSORS_TAG` default to `main`, the newest build. For a repeatable deployment, set each to a commit: a vdb-api commit for the API, a vdb-manager commit for the processors. With a full commit or an exact version, the VDB API and notify restart from the copy already on the server, including after a reboot, while the registry is unreachable; with `main` or another moving tag, a restarted pod needs the registry. A server that has never pulled the image, or has had it cleaned up, needs the registry either way.
 
 ## Check
 

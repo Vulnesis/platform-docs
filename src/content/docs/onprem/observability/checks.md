@@ -5,7 +5,7 @@ description: "What to check on a self-hosted install daily, weekly and after a c
 order: 5
 sources: ["onprem-k3s/scripts/verify", "onprem-k3s/docs/operator-manual.md"]
 checked: ["onprem-k3s@b211ccd"]
-updated: "17 Dec 2026"
+updated: "23 Dec 2026"
 ---
 A healthy install needs little attention. These checks catch the few things that go wrong slowly: a disk filling, a source that stopped answering, a certificate that did not renew.
 
@@ -46,6 +46,7 @@ A failed processor Job is kept for 7 days, or until three newer failures of the 
 | Clients cannot connect, the host is healthy | `just dns --check`, then `/health` on the API name from outside your network | a record points elsewhere, the router does not forward ports 80 and 443, or `onprem.api.httpAllow` / `HTTP_ALLOW` excludes the client |
 | The browser reports an invalid certificate | `just verify api` | the certificate was not issued: port 80 is not reachable from the internet, or the DNS record is missing |
 | A pod is in `ImagePullBackOff` | `just k get pods -A` | the registry username or key is wrong, or the registry is unreachable; correct it and run `just secrets-sync` |
+| A restarted VDB API or notify pod is in `ImagePullBackOff` while the registry is down | `just k get pods -A` | the tag is `main` or another moving tag, which pulls on every restart; pin a full commit or an exact version ([choose the image versions](/onprem/install/3-registry/)) so the next restart uses the copy on the server |
 | A processor shows `suspended: needs KEY` | `just proc status` | a required credential is not in the secrets file |
 | A processor fails on every run | Headlamp, the Job's log | its source is unreachable from your network, or its credential was rejected |
 | A processor ends with a statement timeout | Netdata, data disk latency | slow storage: raise `onprem.processors.writeStatementTimeout` / `PROCESSORS_WRITE_STATEMENT_TIMEOUT` |
