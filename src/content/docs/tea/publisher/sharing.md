@@ -24,7 +24,7 @@ A share covers its object and what is beneath it. A link to a release does not o
 
 The level is checked on every read. Making a record `internal` closes the shares already handed out; opening it again reopens them, unless they were revoked.
 
-Secret-scan reports, raw manifests and analysis reports are never shared. A findings report from a private repository reaches the organisations it is shared with as a [rebuilt copy](/tea/publisher/access-policies/#findings-reports-outside-your-organisation), without source snippets.
+Secret-scan reports, the VEX a scan writes when earlier findings disappear, raw manifests and analysis reports are never shared. A findings report from a private repository reaches the organisations it is shared with as a [rebuilt copy](/tea/publisher/access-policies/#findings-reports-outside-your-organisation), without source snippets.
 
 `GET /accessPolicy/{uuid}` says which applies in `shareable`: `open`, `link`, `organizations` or `none`.
 

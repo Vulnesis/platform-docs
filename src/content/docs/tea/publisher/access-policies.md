@@ -101,13 +101,13 @@ A record projected from your scans has no policy. Its visibility is its reposito
 Because you made a repository public, its records are public. Anyone can list, search and read them in the [Published catalogue](/tea/consume/catalogues-and-auth/#published-catalogue), signed out included. All three must hold:
 
 1. CI reports the repository as `public`.
-2. Your organisation's active Vulnesis GitHub App installation lists the repository.
+2. Your organisation's active Vulnesis GitHub App installation lists the repository, and that list was read from GitHub within the last 24 hours. It is read every six hours; while it is older, the records stay in your organisation, including ones already public.
 3. GitHub says the repository is public.
 
-Otherwise the records stay in your organisation, and `GET /accessPolicy/{uuid}` carries a `notice` when the installation does not list the repository.
+Otherwise the records stay in your organisation, and `GET /accessPolicy/{uuid}` carries a `notice` when the installation does not list the repository. A published product with the same name as the repository also applies its own access policy to the scanned commits, so an `internal` product keeps them in your organisation.
 
 - **Published:** SBOMs, CBOMs, AI BOMs, VEX and findings reports.
-- **Always kept inside your organisation:** secret-scan reports, raw manifests and analysis reports. Other readers get `404` for them.
+- **Always kept inside your organisation:** secret-scan reports, the VEX a scan writes when earlier findings disappear, raw manifests and analysis reports. Other readers get `404` for them.
 
 ### Findings reports outside your organisation
 

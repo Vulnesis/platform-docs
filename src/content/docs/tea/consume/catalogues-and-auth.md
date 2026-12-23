@@ -84,7 +84,7 @@ The first-party root also projects your own scan history into TEA objects. These
 
 The CLI reads `repository.visibility` from the GitHub Actions event and sends it with every scan. The latest report wins. What GitHub reports for the repository can narrow this, never widen it. A public repository reads as `internal` until your organisation's Vulnesis GitHub App installation includes it. A local run that reports nothing is skipped rather than read as unknown.
 
-Because you made a repository public, its SBOMs, CBOMs, AI BOMs, VEX and findings reports are public, and anyone can read them signed out. Secret-scan reports, raw manifests and analysis reports stay in your organisation, and findings reports leave as a rebuilt copy without source snippets. See [Records of a public repository](/tea/publisher/access-policies/#records-of-a-public-repository) for what must hold and how to stop.
+Because you made a repository public, its SBOMs, CBOMs, AI BOMs, VEX and findings reports are public, and anyone can read them signed out. Secret-scan reports, the VEX a scan writes when earlier findings disappear, raw manifests and analysis reports stay in your organisation, and findings reports leave as a rebuilt copy without source snippets. See [Records of a public repository](/tea/publisher/access-policies/#records-of-a-public-repository) for what must hold and how to stop.
 
 ## CLI credential rules
 
