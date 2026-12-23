@@ -61,7 +61,7 @@ Nuclei templates are MIT licensed; keep the copyright notice if you redistribute
 - Exploit-DB entries keep the title, type, platform, author, date, port and verified flag from the search answer; the raw file's header fills only what the answer lacks.
 - Exploit records that other processors already wrote for the CVE are linked to it as well.
 - Bodies are archived only when an object store bucket is configured; otherwise the record holds the URL alone.
-- Exploit-DB hits fill the reference's `exploitDb*` columns (id, author, date, platform, type, port, verified), so they appear in the `exploitdb` filter on `/v2/exploits` and the `exploitDb` block of `/v2/exploits/{identifier}`. A Nuclei hit is stored as a `NUCLEI` reference with the template URL and as an exploit record; the `/v2/vuln/{identifier}/nuclei` route and the `nuclei` filter on `/v2/exploits` read a template path column that this processor leaves empty, so read Nuclei hits from the exploit records on `/v2/exploits/{identifier}`.
+- Exploit-DB hits fill the reference's `exploitDb*` columns (id, author, date, platform, type, port, verified), so they appear in the `exploitdb` filter on `/v2/exploits` and the `exploitDb` block of `/v2/exploits/{identifier}`. A Nuclei hit is stored as a `NUCLEI` reference with the template URL and as an exploit record, which `/v2/exploits/{identifier}` returns.
 - Path probing misses templates that ProjectDiscovery files under another protocol directory or renames.
 
 ## API endpoints
