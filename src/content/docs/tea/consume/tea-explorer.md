@@ -55,7 +55,7 @@ The Vulnesis provider is always present and cannot be removed. Signed in, it use
 
 ## Add a provider
 
-![The provider bar with the Vulnesis and ReARM providers and Add a provider, the provider's endpoint, TEA version and authentication, the Where to go cards, and the Insights tiles](/img/tea-provider-spot-v3-dark.webp)
+![The provider bar with the Vulnesis and ReARM providers and Add a provider, the count of components carrying advisories, the provider endpoint, TEA versions and authentication, the Explore, Capabilities and Query tabs, the Open source, Published, First party, Components and Publish cards, and the Insights tiles with their CEL queries](/img/tea-provider-spot-v6-dark.webp)
 
 **Add a provider** takes:
 
