@@ -4,7 +4,7 @@ nav: Catalogues and auth
 description: The first-party, Published and open source TEA catalogues, what each caller sees, accepted credential schemes, and why private objects answer 404.
 order: 3
 sources: [vdb-site/api/internal/handler/tea_routes.go, vdb-site/api/internal/handler/tea_visitor.go, vdb-site/api/internal/handler/tea_v1_routes.go, vdb-site/api/internal/handler/tea_catalogue.go, vdb-site/api/internal/handler/tea_exchange.go, vdb-site/api/internal/handler/tea_repo_visibility.go, vdb-site/docs/tea/exchange-catalogue.md, vdb-site/docs/tea/repo-visibility.md, cli/cmd/tea.go, cli/pkg/tea/client.go]
-checked: [vdb-site@85053ef, cli@4c8c3b71c]
+checked: [vdb-site@257b562, cli@4c8c3b71c]
 updated: 23 Dec 2026
 ---
 
@@ -29,7 +29,7 @@ The Published root lists software its own publisher has put in the log for other
 
 | Caller | Listed, searched and readable |
 |---|---|
-| No credential | `public` records of every publisher |
+| No credential | `public` records of every publisher, including the records of their [public repositories](#scan-derived-records) |
 | Signed in, any plan | `public` and `private` records of every publisher, and records shared with your organisation |
 
 - Every list endpoint and its search parameters cover the same records, so a `private` record turns up in a search and a list as well as by direct link.
@@ -64,7 +64,7 @@ Without a credential, the open source and Published roots each allow 300 request
 |---|---|---|
 | An internal object, one shared with someone else, or a private object when signed out | `404 OBJECT_UNKNOWN` | Saying an object exists but is not yours is itself a disclosure. It also stops a caller probing another tenant's UUIDs. |
 | An unknown path | `404 OBJECT_UNKNOWN` | The error shape a TEA client can parse |
-| Another tenant's scan-derived records | absent | An inference drawn from scanning someone's code is not published |
+| Another tenant's scan-derived records, unless its repository is public | absent | An inference drawn from scanning someone's private code is not published |
 
 The 1.0.0 specification asks for `401` with a Bearer challenge when an anonymous caller asks for an object it may not read. The Vulnesis server answers `404` instead, and declares that deviation in its conformance report.
 
@@ -78,14 +78,13 @@ The first-party root also projects your own scan history into TEA objects. These
 
 | What CI last reported for the repository | Visibility |
 |---|---|
-| `public` | `public` |
-| `private` | `private`, readable only by your organisation |
+| `public` | `public`, listed and searchable in the Published catalogue |
+| `private` | `private`, readable only by your organisation and organisations it is shared with |
 | `internal`, nothing, or any other value | `internal` |
 
 The CLI reads `repository.visibility` from the GitHub Actions event and sends it with every scan. The latest report wins. What GitHub reports for the repository can narrow this, never widen it. A public repository reads as `internal` until your organisation's Vulnesis GitHub App installation includes it. A local run that reports nothing is skipped rather than read as unknown.
 
-> [!CAREFUL] Public scan-derived records stay in your organisation
-> A public repository's scan-derived records are labelled `public`, but neither the first-party nor the Published catalogue serves them to other readers. To make a release readable without a credential, publish it with [`tea release`](/tea/cli/release/) and `--visibility public`.
+Because you made a repository public, its SBOMs, CBOMs, AI BOMs, VEX and findings reports are public, and anyone can read them signed out. Secret-scan reports, raw manifests and analysis reports stay in your organisation, and findings reports leave as a rebuilt copy without source snippets. See [Records of a public repository](/tea/publisher/access-policies/#records-of-a-public-repository) for what must hold and how to stop.
 
 ## CLI credential rules
 

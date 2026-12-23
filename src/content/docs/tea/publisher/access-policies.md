@@ -1,9 +1,9 @@
 ---
 title: Access policies
-description: The four TEA access levels, internal, shared, private and public, and how they are declared, inherited, narrowed and shared with named organisations.
+description: The four TEA access levels, how they are declared, inherited, narrowed and shared, and what a public repository publishes.
 order: 2
-sources: [saas/prisma/models/tea-publisher.prisma, vdb-site/api/internal/handler/tea_publisher_access.go, vdb-site/api/internal/handler/tea_publisher_handlers.go, vdb-site/api/internal/handler/tea_repo_visibility.go, cli/pkg/tea/objects.go]
-checked: [saas@50cedf37, vdb-site@6deecb0, cli@4c8c3b71c]
+sources: [saas/prisma/models/tea-publisher.prisma, vdb-site/api/internal/handler/tea_publisher_access.go, vdb-site/api/internal/handler/tea_publisher_handlers.go, vdb-site/api/internal/handler/tea_repo_visibility.go, vdb-site/api/internal/handler/tea_exchange.go, vdb-site/api/internal/handler/tea_published_sarif.go, vdb-site/docs/tea/repo-visibility.md, cli/pkg/tea/objects.go]
+checked: [saas@50cedf37, vdb-site@257b562, cli@4c8c3b71c]
 updated: 23 Dec 2026
 ---
 
@@ -95,6 +95,27 @@ The gap between `declared` and `effective` is where accidental disclosure hides,
 ## Scan-derived records
 
 A record projected from your scans has no policy. Its visibility is its repository's (see [Catalogues and authentication](/tea/consume/catalogues-and-auth/#scan-derived-records)). `PUT /accessPolicy/{uuid}` on one answers `409 INVALID_REQUEST` and names the repository; change the repository's visibility instead.
+
+### Records of a public repository
+
+Because you made a repository public, its records are public. Anyone can list, search and read them in the [Published catalogue](/tea/consume/catalogues-and-auth/#published-catalogue), signed out included. All three must hold:
+
+1. CI reports the repository as `public`.
+2. Your organisation's active Vulnesis GitHub App installation lists the repository.
+3. GitHub says the repository is public.
+
+Otherwise the records stay in your organisation, and `GET /accessPolicy/{uuid}` carries a `notice` when the installation does not list the repository.
+
+- **Published:** SBOMs, CBOMs, AI BOMs, VEX and findings reports.
+- **Always kept inside your organisation:** secret-scan reports, raw manifests and analysis reports. Other readers get `404` for them.
+
+### Findings reports outside your organisation
+
+A findings report (SARIF) leaves as a rebuilt copy: its rules, and for each finding the rule, severity, file and line. It has no source snippets, no tool messages and no findings from secret-detection rules. Organisations a private repository is [shared with](/tea/publisher/sharing/) get the same copy.
+
+### Stopping
+
+Make the repository private, or remove it from the GitHub App installation. Its records close within about a minute of GitHub's webhook. Copies already downloaded cannot be recalled.
 
 ## Mirroring
 

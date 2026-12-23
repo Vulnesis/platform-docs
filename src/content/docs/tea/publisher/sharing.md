@@ -4,7 +4,7 @@ nav: Sharing
 description: Share one TEA record outside your organisation with a share link or a named grant, revoke it, and open a shared record in Resolve or through the API.
 order: 5
 sources: [vdb-site/docs/tea/sharing.md, vdb-site/api/internal/handler/tea_share.go, vdb-site/api/internal/handler/tea_routes.go, vdb-site/api/internal/handler/tea_publisher_handlers.go, website/src/components/tea/TeaShareDialog.vue, website/src/components/tea/TeaActions.vue, website/src/composables/useTeaShareDownload.ts, website/index.html]
-checked: [vdb-site@2b7bff6, website@117c32a7]
+checked: [vdb-site@257b562, website@117c32a7]
 updated: 23 Dec 2026
 ---
 
@@ -16,6 +16,7 @@ Sharing lets somebody outside your organisation read one record, and what is ben
 |---|---|---|
 | Published | `public` | None needed. Copy the address. |
 | Published | `private` or `shared` | A share link. It opens without signing in. |
+| Page from a public repository | `public` | None needed. Copy the address. See [Records of a public repository](/tea/publisher/access-policies/#records-of-a-public-repository). |
 | Page from a private repository | `private` | A grant to named organisations, whose members sign in |
 | Published, or from a repository | `internal` | None. Copy the address for members of your own organisation. |
 
@@ -23,7 +24,7 @@ A share covers its object and what is beneath it. A link to a release does not o
 
 The level is checked on every read. Making a record `internal` closes the shares already handed out; opening it again reopens them, unless they were revoked.
 
-Secret-scan reports, raw manifests and analysis reports are never shared.
+Secret-scan reports, raw manifests and analysis reports are never shared. A findings report from a private repository reaches the organisations it is shared with as a [rebuilt copy](/tea/publisher/access-policies/#findings-reports-outside-your-organisation), without source snippets.
 
 `GET /accessPolicy/{uuid}` says which applies in `shareable`: `open`, `link`, `organizations` or `none`.
 
