@@ -5,7 +5,7 @@ description: "The onprem-k3s commands to run after the stack is up, in order: se
 order: 1
 sources: ["onprem-k3s/docs/administrator-tools.md", "onprem-k3s/docs/operator-manual.md", "onprem-k3s/README.md"]
 checked: ["onprem-k3s@c4e614f"]
-updated: "22 Dec 2026"
+updated: "25 Dec 2026"
 ---
 These are the onprem-k3s commands an administrator runs once the stack is up, in the order to run them. [Install](/onprem/install/overview/) puts them in the full path from an empty machine: seeding is [step 6](/onprem/install/6-seed/), organizations and keys are [step 7](/onprem/install/7-organisation/), and credentials, processors and checks are [step 8](/onprem/install/8-dns-and-checks/). Each is a `just` recipe run from your workstation against the host. None of them calls a Vulnesis service.
 
@@ -30,7 +30,7 @@ Run `just auth-keys` when you want them generated with OpenSSL on your own machi
 
 ## 2. Seed the database and remove the source's customer data
 
-Skip this step for an empty database that the processors fill themselves.
+**Seeding isn't available yet.** Contact us before you plan an installation that needs existing data. Skip this step for an empty database that [the processors fill](/onprem/install/backfill/) themselves.
 
 To start from a copy of an existing vdb database, store its connection string as `DB_INGEST_SOURCE_URL` with `just secret-add`, then run `just db-ingest start` and follow it with `just db-ingest status` until it reports complete. The processors stay suspended while it runs. The ingest's last step runs the scrub by itself, so a finished ingest never leaves another company's organizations, members, findings or uploads on your host. `just db-scrub dry-run` afterwards shows every customer data set at zero rows. Run on its own, `just db-scrub` first pauses the processors: it stops their timer, suspends the scheduled tasks and waits for running ones to end, at most 180 minutes (`SCRUB_WAIT_MINUTES`). When it exits it resumes them. It refuses at once a database that holds organizations or keys issued on your host.
 
@@ -40,7 +40,7 @@ What the scrub does:
 |---|---|---|
 | Customer | organizations, members, subscriptions, findings, triage, suppressions, scans, SBOM and SARIF uploads, containers, cloud resources, insights, firewall settings, access logs | emptied |
 | Mixed | source repositories and their GitHub data, dependencies, stored files and links, AI call logs, malware indicators, the AI catalogue, triage policies, licences | only customer rows and fields are removed, by the rules below |
-| Kept | advisories, affected products, metrics, exploits, KEV, EPSS, malware intelligence, registries, EOL, rules, feed ledgers | never written |
+| Kept | advisories, affected products, metrics, exploits, KEV, EPSS, malware intelligence, registries, EOL, rules, feed ledgers | never written, apart from the addresses of people (below) |
 
 The rules for mixed data:
 
@@ -49,9 +49,10 @@ The rules for mixed data:
 - **Stored files and links.** Customer uploads go. The processors' own advisory, exploit and rule files stay.
 - **AI call logs.** Calls made for advisory enrichment stay. Chat, calls made for an organization, and unknown activities go.
 - **Malware indicators.** Indicators from a customer's scan, or managed by a customer, go. Feed indicators stay.
+- **E-mail addresses of people.** Every record stays. The addresses of people are emptied.
 - **AI catalogue, triage policies, licences.** Entries a customer defined go. The built-in ones stay.
 
-The scrub is one transaction that proves its own result before it commits: every customer data set is empty, no kept record still points at a removed one, and no mixed rule still matches. A failed check rolls everything back, and the ingest stops with the processors still suspended.
+The scrub empties part of the addresses first, in batches that are each committed. A stopped run continues where it left off, with `just db-ingest finish` or `just db-scrub apply`. The rest is one transaction that proves its own result before it commits: every customer data set is empty, no kept record still points at a removed one, and no mixed rule still matches. A failed check rolls that transaction back, and the ingest stops with the processors still suspended. The copy still contains personal data from public sources.
 
 The scrub refuses to run on a database that already holds organizations issued on this host, which is why it comes before step 3. `just db-ingest start` refuses for the same reason unless you set `FORCE=1`, which replaces them.
 

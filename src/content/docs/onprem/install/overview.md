@@ -5,7 +5,7 @@ description: "The eight steps from an empty machine to a checked install: who do
 order: 1
 sources: ["onprem-k3s/README.md", "onprem-k3s/docs/operator-manual.md", "onprem-k3s/docs/administrator-tools.md"]
 checked: ["onprem-k3s@5077a5a"]
-updated: "17 Dec 2026"
+updated: "25 Dec 2026"
 ---
 The install is eight steps, run in order from a workstation against one host. Each step page has the same parts: **Before you start**, **Steps**, **Check**, and **Next**.
 
@@ -18,11 +18,11 @@ The install is eight steps, run in order from a workstation against one host. Ea
 | [3. Get registry access](/onprem/install/3-registry/) | a Vulnesis admin provisions the key; you set it | the [Self-hosted licence](/onprem/get-started/access/) |
 | [4. Prepare the hardware and NixOS host](/onprem/install/4-host/) | you | a machine that meets [Hardware](/onprem/get-started/hardware/) |
 | [5. Provision the cluster](/onprem/install/5-provision/) | you | steps 2, 3 and 4 |
-| [6. Seed the data](/onprem/install/6-seed/) (optional) | a Vulnesis admin, with you | step 5, and no organization created yet |
+| [6. Seed the data](/onprem/install/6-seed/) (not available yet) | a Vulnesis admin, with you | step 5, and no organization created yet |
 | [7. Create your organization and keys](/onprem/install/7-organisation/) | you | step 6 finished or skipped |
 | [8. DNS, credentials and checks](/onprem/install/8-dns-and-checks/) | you | control of your DNS zone, optionally with the [Terraform sample](/onprem/networking/dns-terraform/) |
 
-Step 6 is the only step that cannot be done later. It replaces the database contents and takes up to 5 hours on NVMe, 35 hours on SSD and 80 hours on spinning disks. The alternative is to [backfill with the processors](/onprem/install/backfill/).
+Seeding isn't available yet. Contact us before you plan an installation that needs existing data. Step 6 is the only step that cannot be done later. It replaces the database contents and takes up to 5 hours on NVMe, 35 hours on SSD and 80 hours on spinning disks. The alternative is to [backfill with the processors](/onprem/install/backfill/).
 
 ## Conventions
 

@@ -4,7 +4,7 @@ description: "Host, disk and memory requirements for the self-hosted data platfo
 order: 4
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/config/example.env", "onprem-k3s/deploy/vdb-api/vdb-api.yaml", "processors.json@7c297161"]
 checked: ["onprem-k3s@5077a5a", "vdb-manager@7c297161"]
-updated: "22 Dec 2026"
+updated: "25 Dec 2026"
 ---
 ## Requirements
 
@@ -60,7 +60,7 @@ Most load comes from a small number of tasks: the hourly and half-hourly package
 
 ## Seeding time by disk type
 
-[Seeding](/onprem/install/6-seed/) copies a full database and rebuilds its indexes. Write IOPS on the data disk is the limit, because of the data layout and the indexing.
+[Seeding](/onprem/install/6-seed/) isn't available yet. It copies a full database and rebuilds its indexes. Write IOPS on the data disk is the limit, because of the data layout and the indexing.
 
 | Data disk | Up to |
 |---|---|
