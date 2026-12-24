@@ -5,13 +5,13 @@ description: "When the data is ready, what to watch during a soak period, and wh
 order: 11
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/config/example.env"]
 checked: ["onprem-k3s@5077a5a"]
-updated: "17 Dec 2026"
+updated: "25 Dec 2026"
 ---
 The install is complete when [step 8](/onprem/install/8-dns-and-checks/) passes. It is ready for production once the data is in, it has run steadily, and it can be restored.
 
 ## When the data is sufficiently seeded
 
-- Seeding finished, or the [backfill](/onprem/install/backfill/) groups each have a last success in `just proc status`.
+- The [backfill](/onprem/install/backfill/) groups each have a last success in `just proc status`. Once seeding is available, a finished seed is the alternative.
 - summary-processor has succeeded, so the trend and archive-list routes answer.
 - `/ready` returns 200.
 - Requests for an old and a recent vulnerability both return data.

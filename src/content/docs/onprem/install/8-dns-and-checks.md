@@ -5,7 +5,7 @@ description: "Publish the DNS records, get the certificates issued, add source c
 order: 10
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/scripts/dns", "onprem-k3s/secrets.tsv", "onprem-k3s/schema/migrations", "vdb-api/internal/handler/v2_packages_org.go"]
 checked: ["onprem-k3s@a194b46", "onprem-k3s@d5e5d0f", "vdb-api@dca17ef"]
-updated: "24 Dec 2026"
+updated: "25 Dec 2026"
 ---
 This step makes the install reachable by name, gives the processors their source credentials, and proves each layer works.
 
@@ -39,7 +39,7 @@ Most processors need no credential. A task whose required key is missing is sche
 
 1. Add each key with `just secret-add`, one `KEY=value` line on its standard input.
 2. Run `just secrets-sync`.
-3. Run `just proc apply`. It applies the schedule again with the new credentials, and resumes the processors after seeding.
+3. Run `just proc apply`. It applies the schedule again with the new credentials, and resumes the processors if they were paused.
 4. Run `just proc status`. A task still waiting shows `suspended: needs KEY`.
 
 | Key | Source |

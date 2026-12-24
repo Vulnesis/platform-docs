@@ -9,7 +9,7 @@ updated: "25 Dec 2026"
 ---
 **Seeding isn't available yet.** Contact us before you plan an installation that needs existing data. Without a seed, [the processors fill the database](/onprem/install/backfill/).
 
-Seeding copies a full vulnerability database into yours, so the API answers with complete data as soon as the copy ends. A Vulnesis admin runs it with you.
+Seeding copies a full vulnerability database into yours, so the API answers with complete data as soon as the copy ends. When seeding is available, a Vulnesis admin runs it with you.
 
 **Seeding is destructive and is possible only at this stage.** It replaces the contents of the database, and it refuses to start while an organization with an issued key exists. Decide now.
 
