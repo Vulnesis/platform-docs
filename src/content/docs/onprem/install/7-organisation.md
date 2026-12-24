@@ -5,13 +5,12 @@ description: "Create the organization that holds your VDB API credentials, add m
 order: 9
 sources: ["onprem-k3s/docs/administrator-tools.md", "onprem-k3s/docs/operator-manual.md"]
 checked: ["onprem-k3s@d5e5d0f", "vdb-api@dca17ef"]
-updated: "24 Dec 2026"
+updated: "25 Dec 2026"
 ---
 Your VDB API checks its own keys. An organization of your choosing holds the credentials every client uses to authenticate.
 
 ## Before you start
 
-- [Step 6](/onprem/install/6-seed/) is finished, or you chose not to seed. Seeding refuses to run once an organization exists.
 - `just db status` shows the database healthy.
 
 ## Steps

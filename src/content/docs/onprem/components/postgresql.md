@@ -8,7 +8,7 @@ updated: "25 Dec 2026"
 ---
 Postgres holds everything the API serves: vulnerability records from every source, package versions, scores, exploits and detection content, lifecycle data, and your organizations and their keys. The processors write it; the VDB API reads it and writes only organization data and scan results.
 
-Set up in [install step 5](/onprem/install/5-provision/), optionally filled in [step 6](/onprem/install/6-seed/). Settings: [Customisation](/onprem/administer/customisation/#database). Access from outside: [Runtime traffic](/onprem/networking/runtime-traffic/).
+Set up in [install step 5](/onprem/install/5-provision/). Settings: [Customisation](/onprem/administer/customisation/#database). Access from outside: [Runtime traffic](/onprem/networking/runtime-traffic/).
 
 ## Contract
 
@@ -60,5 +60,5 @@ A full database is about 1.2 TB and grows every day. The largest contributors ar
 
 ## Seeding and backups
 
-- **Seeding.** Seeding isn't available yet. Contact us before you plan an installation that needs existing data. Seeding copies every table from an existing vdb database instead of waiting for the processors ([Administrator tools](/onprem/administer/administrator-tools/), step 2). Processors stay suspended while it runs. The ingest ends with a scrub that removes the source's customer data (organizations, members, findings, uploads, private repositories) and empties the addresses of people: part of the addresses in committed batches, then the rest in one checked transaction. It keeps every record, and refuses a database that already holds organizations issued on your host. The seeded database still contains personal data from public sources.
+- **Seeding.** Seeding isn't available yet. Contact us before you plan an installation that needs existing data. Seeding copies every table from an existing vdb database instead of waiting for the processors ([Administrator tools](/onprem/administer/administrator-tools/), step 2). Processors stay suspended while it runs. The ingest ends with a scrub that removes the source's customer data (organizations, members, findings, uploads, private repositories) and empties the addresses of people: part of the addresses in committed batches, then the rest in one checked transaction. It keeps the records that held them, and refuses a database that already holds organizations issued on your host. The seeded database still contains personal data from public sources.
 - **Backups.** The reference deployment configures none. Add CloudNativePG's backup to an S3 bucket you control, or regular `pg_dump` runs, and back up the generated credentials (database roles, object store keys, `JWT_SECRET`, `AUTH_LOCAL_KEY`) with them: a new `AUTH_LOCAL_KEY` invalidates every issued API key.

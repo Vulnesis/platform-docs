@@ -5,7 +5,7 @@ description: "What reaches the install and what it reaches while it runs: API an
 order: 4
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/nix/modules/host.nix", "onprem-k3s/versions.env"]
 checked: ["onprem-k3s@a194b46"]
-updated: "23 Dec 2026"
+updated: "25 Dec 2026"
 ---
 At runtime, clients connect inbound to the API and optionally to Postgres, and the host connects outbound to fetch images and data.
 
@@ -41,7 +41,6 @@ The host and its pods connect outbound over HTTPS, and use your network's DNS an
 | Your egress relay | when a task has its proxy settings, on that task's schedule | fetching a source through [another network](/onprem/components/processors/#egress-proxy-for-a-source) |
 | Your AI endpoints | when configured | [AI](/onprem/components/ai/) |
 | Your notification recipients | when [notifications](/onprem/components/notifications/) are on and a rule matches | delivering the message |
-| The seeding source, Postgres over TLS | during [seeding](/onprem/install/6-seed/) only | the database copy |
 
 With IPv6 on, processors connect to a source over IPv6 first and try IPv4 only when that fails, for web requests, the object store, git clones and the database.
 

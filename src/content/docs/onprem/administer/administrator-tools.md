@@ -49,7 +49,7 @@ The rules for mixed data:
 - **Stored files and links.** Customer uploads go. The processors' own advisory, exploit and rule files stay.
 - **AI call logs.** Calls made for advisory enrichment stay. Chat, calls made for an organization, and unknown activities go.
 - **Malware indicators.** Indicators from a customer's scan, or managed by a customer, go. Feed indicators stay.
-- **E-mail addresses of people.** Every record stays. The addresses of people are emptied.
+- **E-mail addresses of people.** The records stay; the addresses of people in them are emptied.
 - **AI catalogue, triage policies, licences.** Entries a customer defined go. The built-in ones stay.
 
 The scrub empties part of the addresses first, in batches that are each committed. A stopped run continues where it left off, with `just db-ingest finish` or `just db-scrub apply`. The rest is one transaction that proves its own result before it commits: every customer data set is empty, no kept record still points at a removed one, and no mixed rule still matches. A failed check rolls that transaction back, and the ingest stops with the processors still suspended. The copy still contains personal data from public sources.

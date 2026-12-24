@@ -27,7 +27,6 @@ Write IOPS on the data disk is the limit. The data layout and the index rebuild 
 
 - [Step 5](/onprem/install/5-provision/) is done and `just db status` shows the database healthy.
 - No organization has been created.
-- A Vulnesis admin has agreed a time and supplies the read-only source connection.
 - Your host can open a connection to the source's address.
 
 ## Steps
@@ -35,7 +34,7 @@ Write IOPS on the data disk is the limit. The data layout and the index rebuild 
 1. Store the connection string from the Vulnesis admin as `DB_INGEST_SOURCE_URL` with `just secret-add`.
 2. Run `just db-ingest start`. It runs on the host as a service, so you can disconnect. The processors are suspended while it runs.
 3. Run `just db-ingest status` to follow it: tables done and failed, bytes copied and the last log lines. `just db-ingest stop` stops it; `just db-ingest start` then resumes with the remaining tables.
-4. Let it finish. After the copy it rebuilds the indexes, removes the source's customer data, empties the addresses of people, and resets sequences and statistics, without further input. Every record is kept.
+4. Let it finish. After the copy it rebuilds the indexes, removes the source's customer data, empties the addresses of people, and resets sequences and statistics, without further input. The records it keeps stay whole apart from those addresses.
 5. Run `just db-scrub dry-run` to review what the customer-data removal did. It changes nothing: it counts the addresses that an apply still empties in batches without emptying them. Only `just db-scrub apply`, which `just db-ingest finish` runs, empties them, and it does not finish while any remain.
 6. Remove the `DB_INGEST_SOURCE_URL` line from the host's secrets file.
 
