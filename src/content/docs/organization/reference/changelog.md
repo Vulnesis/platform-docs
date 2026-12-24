@@ -12,7 +12,7 @@ Changes to the Vulnesis service that can change your results.
 
 ## 25 Dec 2026: Threat actor route answers from the malware record
 
-`GET /v2/vuln/{identifier}/threat-actors` now answers `isMalicious: true` for every id that a source publishes as malware. Before, it did so only when Vulnesis also had an actor, an indicator or a claimed repository for it. About 264,000 malware ids that answered `false` now answer `true`. When the records cannot be read, the answer is `503`, not `false`. The answer is about the record, not about one version of a package; to ask about a version, use the malware flag of [`GET /v2/packages/safety-matrix`](/vdb-api/reference/endpoints/#packages-and-products) with `version`.
+`GET /v2/vuln/{identifier}/threat-actors` now answers `isMalicious: true` for every id that a source publishes as malware. Before, it did so only when Vulnesis also had an actor, an indicator or a claimed repository for it. About 264,000 malware ids that answered `false` now answer `true`. When the records cannot be read, the answer is `503`, not `false`. The answer is about the record, not about one version of a package; to ask about a version on a Pro plan, use the malware flag of [`GET /v2/packages/safety-matrix`](/vdb-api/reference/endpoints/#packages-and-products) with `version`.
 
 What to do: if you stored earlier answers of this route, read them again.
 
