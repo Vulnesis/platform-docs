@@ -43,6 +43,8 @@ vulnesis scan --evaluate-sca --no-licenses --no-sast --no-containers --no-secret
 
 Credentials are optional. With none configured the CLI uses the shared community credentials: lookups work, but nothing is persisted and no org quality gate applies. Sign in with `vulnesis auth login` (see [Authentication](/cli/authentication/overview/)) to record scans and apply your organisation's policy.
 
+A recorded scan includes the paths of all manifest files found in the scanned folder and in the current commit, also of those that no packages were read from. The platform uses them to tell a deleted manifest from one that was not read. The paths are relative to the git root.
+
 ## Files a scan writes
 
 | Path | Written by | Content |
