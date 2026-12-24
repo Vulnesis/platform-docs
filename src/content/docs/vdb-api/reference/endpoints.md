@@ -5,7 +5,7 @@ description: Every public v2 route of the VDB API, by resource, with its paramet
 order: 1
 sources: [vdb-api/main.go, vdb-api/internal/handler/openapi-v2.json, vdb-api/internal/handler/malware_registry.go, vdb-api/internal/handler/package_versions.go, vdb-api/internal/handler/safe_harbour.go, vdb-api/internal/handler/v2_packages.go, vdb-api/internal/handler/v2_packages_org.go, vdb-api/internal/handler/affected_scope.go, vdb-api/internal/handler/npm_alias.go, vdb-api/internal/handler/npm_scope.go, vdb-api/internal/handler/openapi-cli.json, vdb-api/internal/middleware/oasvalidate.go]
 checked: [vdb-api@d4be416]
-updated: 24 Dec 2026
+updated: "25 Dec 2026"
 ---
 
 Paths are relative to `https://api-vdb.vulnes.is/v2`. This table follows the OpenAPI document, `GET /v2/spec` (an interactive reference is at [`/v2/spec/ui`](https://api-vdb.vulnes.is/v2/spec/ui)), and lists all 139 of its operations. Every route needs a [credential](/vdb-api/api/authentication/) unless marked **open**. `{identifier}` takes any [advisory id](/vdb-api/api/inputs/#advisory-ids); routes marked **inputs** also take a URL-encoded purl, CPE, TEI or SWID tag in that slot. "Input parameters" means the shared [input kinds](/vdb-api/api/inputs/#input-kinds) (`vulnId`, `package`, `ecosystem`, `version`, `vendor`, `product`, `cpe`, `purl`, `swid`, `tei`, `cel`) in the query, or in the JSON body on a `POST`.
@@ -78,7 +78,7 @@ The CLI's own routes (`/v2/cli.*`) and `POST /v2/cloud.inventory` are described 
 | GET | `/vuln/{identifier}/iocs` | | IOC pivots: CrowdSec sightings and Shadowserver counts. **inputs**, Pro fields |
 | GET | `/iocs` | `cveId`, `country`, `asn`, `behavior`, `reputation`, `since`, `format=json` (`json`, `stix`, `csv`), `limit=100` ≤500, `offset`, input parameters | IOC sighting search. Pro fields; `format=stix` is **Pro** |
 | GET | `/vuln/{identifier}/sightings` | | Merged in-the-wild observation timeline. **inputs**, Pro fields |
-| GET | `/vuln/{identifier}/threat-actors` | | Threat actors behind a malicious package, with their key fingerprints, IOCs and impersonated repositories. **inputs**, Pro fields |
+| GET | `/vuln/{identifier}/threat-actors` | | Threat actors behind a malicious package, with their key fingerprints, IOCs and impersonated repositories. `isMalicious` is true when a source publishes the id as malware, or when an actor, indicator or repository comes from a record that is not withdrawn; `503` when this cannot be read. **inputs**, Pro fields |
 | GET | `/triage` | `minEpss` 0 to 1, `minEpssPercentile` 0 to 100, `minCess` 0 to 10, `minCvss` 0 to 10, `severity` (`critical`, `high`, `medium`, `low`), `inKev` (`true`, `false`, `1`, `0`), `kevSource` (`CISA`, `vulnetix`, `enisa`, `vulncheck`; repeatable), `cwe`, `vendor`, `product`, `since`, `windowDays` 1 to 30, `sort=cvss` (`epss`, `cess`, `cvss`, `published`, `kev-due`), `limit=100` ≤200, `offset` | Score-driven triage feed |
 | GET | `/exploit-trends` | | Global exploit-intelligence trends |
 

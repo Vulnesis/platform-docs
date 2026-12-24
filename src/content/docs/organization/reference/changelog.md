@@ -10,6 +10,12 @@ updated: 25 Dec 2026
 
 Changes to the Vulnesis service that can change your results.
 
+## 25 Dec 2026: Threat actor route answers from the malware record
+
+`GET /v2/vuln/{identifier}/threat-actors` now answers `isMalicious: true` for every id that a source publishes as malware. Before, it did so only when Vulnesis also had an actor, an indicator or a claimed repository for it. About 264,000 malware ids that answered `false` now answer `true`. When the records cannot be read, the answer is `503`, not `false`.
+
+What to do: if you stored earlier answers of this route, read them again.
+
 ## 25 Dec 2026: VEX statements match the exact package
 
 [CLI v0.6.2](/cli/get-started/install/) matches a VEX `not_affected` or `fixed` statement to each package by its ecosystem, its whole name and its version. Before, a statement could also hide the same vulnerability in another package of the same SBOM entry, in another version, or in a package with the same short name in another scope, distribution or ecosystem.
