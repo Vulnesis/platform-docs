@@ -3,9 +3,9 @@ title: Go modules
 nav: Go
 description: Point the go command at the Package Firewall's module proxy with GOPROXY and GOAUTH, and what each @v request is checked for.
 order: 1
-sources: [cli/cmd/package_firewall.go, cli/internal/managedfile/shell.go, package-firewall/internal/handler/proxy.go, package-firewall/internal/ecosystem/ecosystem.go]
-checked: [cli@v4.10.2, package-firewall@77cd1a5]
-updated: 04 Nov 2026
+sources: [cli/cmd/package_firewall.go, cli/internal/managedfile/shell.go, package-firewall/internal/handler/proxy.go, package-firewall/internal/upstream/mirror.go, package-firewall/internal/ecosystem/ecosystem.go]
+checked: [cli@v4.10.2, package-firewall@d92b256]
+updated: 24 Dec 2026
 ---
 
 | | |
@@ -83,6 +83,8 @@ go get rsc.io/quote@v1.5.2
 | `@v/<version>.info` | deny list, allowlist-only, policy, then cooldown against the `Time` in the upstream `.info` |
 | `@v/<version>.mod`, `@v/<version>.zip` | deny list, allowlist-only, policy |
 | `@v/list`, `@latest` | deny list and allowlist-only only. The version list is not filtered. |
+
+A version with capital letters, such as `v1.0.0-RC1`, is requested as `v1.0.0-!r!c1`. It is checked and logged under its real name. A wrongly escaped version gets `404`.
 
 Because the list is not filtered, `go get example.com/mod@latest` fails with the block status when the newest version is blocked or inside the cooldown. Pin an older version, wait out the cooldown, or add an [allow entry](/package-firewall/curation/lists/). On Go any allow entry waives the cooldown, including one for a single version; a namespace entry such as `github.com/acme/*` covers every module under it.
 

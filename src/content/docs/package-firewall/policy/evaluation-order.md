@@ -2,9 +2,9 @@
 title: Evaluation order
 description: The order the Package Firewall checks a package version, what each step returns, and which steps an allow entry waives.
 order: 2
-sources: [package-firewall/internal/policy/checker.go, package-firewall/internal/handler/curation_gate.go, package-firewall/internal/handler/ecosystem_handler.go, package-firewall/internal/fw/fw.go]
-checked: [package-firewall@901bcfb]
-updated: 23 Dec 2026
+sources: [package-firewall/internal/policy/checker.go, package-firewall/internal/handler/other_names.go, package-firewall/internal/handler/curation_gate.go, package-firewall/internal/handler/ecosystem_handler.go, package-firewall/internal/fw/fw.go]
+checked: [package-firewall@d92b256]
+updated: 24 Dec 2026
 ---
 
 The first matching step decides. Each blocked step returns the status for its reason; see [Block responses](/package-firewall/reference/responses/).
@@ -27,6 +27,8 @@ The first matching step decides. Each blocked step returns the status for its re
 | 12 | End of life | `eol` | `eol` | `422` | yes |
 | 13 | Version lag (filtered metadata only) | `eol` | `version_lag` | `422` | yes |
 | 14 | Cooldown | `cooldown` | `cooldown` | `425` (Go) or removed from metadata | yes on Go only |
+
+With `allowlist_only`, when a Helm chart file name can stand for several charts, the one with an allow entry counts, provided its version has three numbers.
 
 Then the mode applies: in `warn`, any block from steps 3 to 14 is served as an advisory and logged `WARN`.
 
