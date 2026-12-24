@@ -4,7 +4,7 @@ description: vulnesis scan runs every scanner in one pass over a directory, prin
 order: 1
 sources: [cli/cmd/scan.go, cli/cmd/scan_report.go, cli/cmd/scan_help.go, cli/internal/scanopts/surface.go, cli/internal/scanopts/failon.go, cli/internal/scanopts/deployment.go, cli/internal/scanopts/authorship.go, cli/internal/report/options.go, cli/cmd/quality_gate_enforce.go, cli/cmd/scan_jail.go]
 checked: [cli@0a8bd159b, vdb-api@6df53b3]
-updated: 23 Dec 2026
+updated: 25 Dec 2026
 ---
 
 ```sh
@@ -249,7 +249,7 @@ Nothing is inferred from branch names.
 | `--vex <file, dir or https URL>` | As `--vex-file`; an `https://` URL is downloaded for the run (repeatable, CLI v4.2.0 and later) |
 | `--no-vex` | Ignore `--vex-file`, `--vex`, the `VexSource` documents declared in `.vulnesis/config` and the statements the Resolve Platform holds |
 
-A scan also reads the `path` and `urls` sources of the declared [`VexSource`](/platform-iac/kinds/vex-source/) documents. An authenticated scan also applies the statements the Resolve Platform holds for the repository, including those of `tea`, `s3` and `git` sources (CLI v4.4.0); community mode applies none from the Resolve Platform. See [VEX in a scan](/vex/scans/vex-file/) and [VEX](/vex/).
+A scan also reads the `path` and `urls` sources of the declared [`VexSource`](/platform-iac/kinds/vex-source/) documents. An authenticated scan also applies the statements the Resolve Platform holds for the repository, including those of `tea`, `s3` and `git` sources (CLI v4.4.0); community mode applies none from the Resolve Platform. A `not_affected` or `fixed` statement closes the finding of each package it names, by ecosystem, whole name and version, so `--fail-on` and `--severity` still count the same vulnerability in any other package (CLI v0.6.2). See [VEX in a scan](/vex/scans/vex-file/) and [VEX](/vex/).
 
 ## SSVC decisions
 

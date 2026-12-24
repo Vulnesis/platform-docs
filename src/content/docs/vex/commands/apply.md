@@ -2,9 +2,9 @@
 title: vulnesis vex apply
 description: Apply OpenVEX, CycloneDX VEX and CSAF VEX statements to an SBOM, annotate each matched vulnerability, and gate CI on the count that survives VEX.
 order: 1
-sources: [cli/cmd/vex.go, cli/internal/vex/apply.go, cli/cmd/vex_ingest.go]
-checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+sources: [cli/cmd/vex.go, cli/internal/vex/apply.go, cli/internal/vex/match.go, cli/internal/cdx/normalize.go, cli/internal/cdx/parts.go, cli/cmd/vex_ingest.go]
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 ```bash
@@ -33,7 +33,7 @@ A directory is read one level deep. Every `.json` file in it is tried, and files
 
 ## What changes in the SBOM
 
-Nothing is removed. Each vulnerability a statement reaches gains a CycloneDX `analysis` block with the status and, for `not_affected`, the justification, plus these properties:
+Nothing is removed. A statement reaches the packages it names, matched by ecosystem, whole name and version; see [Which packages a statement reaches](/vex/get-started/matching/#which-packages-a-statement-reaches). Each vulnerability it reaches gains a CycloneDX `analysis` block with the status, the author's impact or action statement in `detail` and, for `not_affected`, the justification. A CycloneDX justification goes in `justification`; any other, such as an OpenVEX one, is kept in `detail`. The entry also gains these properties:
 
 | Property | Value |
 |---|---|
@@ -42,6 +42,8 @@ Nothing is removed. Each vulnerability a statement reaches gains a CycloneDX `an
 | `vulnetix:vex/match-basis` | Which [match basis](/vex/get-started/matching/) applied |
 | `vulnetix:vex/explain` | A sentence saying why it matched |
 | `vulnetix:vex/document-id` | The document's own identifier |
+
+An entry that lists several packages for one vulnerability is split when a statement is about only some of them, so each package gets its own answer. Each part after the first takes the entry's `bom-ref` followed by `#vex-2`, `#vex-3` and so on.
 
 ## Counts
 
@@ -53,7 +55,7 @@ Annotated            1  statement attached, still live
 Effective            2  what remains to act on
 ```
 
-Only `not_affected` and `fixed` suppress. An `affected` statement attaches its action statement but closes nothing. `--fail-on-effective` gates on Effective, the count that survives VEX.
+Only `not_affected` and `fixed` suppress. An `affected` statement attaches its action statement but closes nothing. `--fail-on-effective` gates on Effective, the count that survives VEX. A statement suppresses only the packages it names, so the same vulnerability in another package counts toward Effective.
 
 The run also reports how many statements matched no finding.
 

@@ -3,9 +3,9 @@ title: VEX in a scan
 nav: --vex and --vex-file
 description: Apply third-party VEX to a scan with --vex-file, --vex, VexSource documents and Resolve Platform statements so quality gates honour them, and read the summary.
 order: 1
-sources: [cli/cmd/scan.go, cli/cmd/vex.go, cli/cmd/vex_sources.go, cli/cmd/suppress.go, cli/internal/vex/console.go, cli/internal/scanopts/fromcobra.go, cli/internal/vex/read.go, cli/docs/vex-sources.md]
-checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+sources: [cli/cmd/scan.go, cli/cmd/vex.go, cli/cmd/vex_sources.go, cli/cmd/suppress.go, cli/internal/vex/console.go, cli/internal/vex/match.go, cli/internal/vex/apply.go, cli/internal/scanopts/fromcobra.go, cli/internal/vex/read.go, cli/docs/vex-sources.md]
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 `--vex-file`, `--vex` and `--no-vex` are registered on every scan command: `scan`, `sca`, `sast`, `secrets`, `containers` and `iac`. `--vex` and the VexSource documents are in CLI v4.2.0 and later; `--vex-file` and `--no-vex` are older.
@@ -92,7 +92,7 @@ Reading VEX from documents needs no Vulnesis credentials and no VDB request. A f
 
 ## Where it is applied
 
-The statements are matched against the package vulnerabilities in the scan's SBOM, once, immediately before the quality gates. Every gate therefore honours VEX. Only `not_affected` and `fixed` statements hide a finding; `affected` and `under_investigation` never do (see the [status mapping](/vex/#status-mapping)). A finding closed by a `not_affected` or `fixed` statement is removed from the gate input but stays in the SBOM with its `analysis` block, and the SBOM file is rewritten with the annotations.
+The statements are matched against the package vulnerabilities in the scan's SBOM, once, immediately before the quality gates. Every gate therefore honours VEX. A statement closes the finding of each package it names, by ecosystem, whole name and version, and the same vulnerability in any other package stays open (CLI v0.6.2). See [Which packages a statement reaches](/vex/get-started/matching/#which-packages-a-statement-reaches). Only `not_affected` and `fixed` statements hide a finding; `affected` and `under_investigation` never do (see the [status mapping](/vex/#status-mapping)). A finding closed by a `not_affected` or `fixed` statement is removed from the gate input but stays in the SBOM with its `analysis` block, and the SBOM file is rewritten with the annotations.
 
 A document that cannot be read or parsed fails the scan, rather than silently letting the gate run with fewer statements than you asked for.
 
@@ -106,6 +106,8 @@ VEX: 12 statement(s) from 1 document(s), 12 hidden as VEX not affected, 0 effect
 
   1 packages | 0 vulnerabilities | 12 hidden as VEX not affected
 ```
+
+When statements matched no finding, a `note:` line counts them, and another counts those that name only a container image: such a statement must name the package as a subcomponent of the image.
 
 The label is "VEX not affected" or "VEX fixed", never "suppressed by rule". A VEX statement is its author's assertion, not an ignore rule your team wrote, and these findings are not reported to Vulnesis as rule applications.
 

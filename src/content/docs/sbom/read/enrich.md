@@ -4,7 +4,7 @@ description: Resolve missing licences, attach VDB vulnerabilities and apply VEX 
 order: 4
 sources: [cli/cmd/bom_enrich.go, cli/cmd/bom_enrich_vdb.go, cli/cmd/vex_ingest.go, vdb-cyclonedx/properties.go]
 checked: [cli@4c8c3b71c, vdb-cyclonedx@eaf787c]
-updated: 02 Nov 2026
+updated: 25 Dec 2026
 ---
 
 `vulnesis bom enrich` reads an SBOM, adds what it can, and writes a standards-valid CycloneDX document. The output is still an SBOM, not a Vulnesis report.
@@ -42,7 +42,7 @@ vulnesis bom enrich sbom.cdx.json --out enriched.cdx.json --keep-original --sign
 | Vulnerabilities | Adds known vulnerabilities from the Vulnesis VDB as CycloneDX `vulnerabilities` entries, with ratings, EPSS and KEV context | An unreachable or unauthenticated VDB is a warning, not a failure |
 | VEX | Folds the statements from `--vex` into each entry's `analysis` block, using the same matcher as [`vex apply`](/vex/commands/apply/) | Skipped when no `--vex` is given |
 
-When VEX was applied, the statements are also written to `<out without extension>.openvex.json` for consumers that want them separately. If you are authenticated, the VEX documents are sent to Vulnesis with origin `bom_enrich`. See [VEX sent to Vulnesis](/vex/suppression/sent-to-vulnetix/).
+When VEX was applied, the statements are also written to `<out without extension>.openvex.json` for consumers that want them separately: one statement per package, with the author's justification and impact or action statement, and the reason the CLI matched it in `status_notes` (CLI v0.6.2). If you are authenticated, the VEX documents are sent to Vulnesis with origin `bom_enrich`. See [VEX sent to Vulnesis](/vex/suppression/sent-to-vulnetix/).
 
 ## What the output records
 
