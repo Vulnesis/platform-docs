@@ -36,7 +36,7 @@ To deploy the bootstrap stack with Terraform or OpenTofu instead, use the [`aws-
 
 ## The policy
 
-The generated policy has six statements. Every resource is scoped to the names the stacks create, except where AWS has no resource form for the action. The full list is on [Permissions](/cloud-security/aws/permissions/#the-deploy-policy).
+The generated policy has seven statements. Every resource is scoped to the names the stacks create, except where AWS has no resource form for the action. The full list is on [Permissions](/cloud-security/aws/permissions/#the-deploy-policy).
 
 | Sid | Covers |
 |---|---|
@@ -44,7 +44,8 @@ The generated policy has six statements. Every resource is scoped to the names t
 | `ManageVulnetixStacks` | CloudFormation create, update, delete, describe and drift detection on the stacks `vulnetix-security-bootstrap` and `vulnetix-security-pipeline` only |
 | `ValidateTemplates` | `cloudformation:ValidateTemplate` |
 | `CreateTheAccessRole` | IAM role and inline policy management on the roles `VulnetixSecurityAuditor` and `vulnetix-reporter-execution` only |
-| `CreateTheLogBucket` | Bucket and object management on `vulnetix-cloudtrail-<your-account-id>` only |
+| `CreateTheLogBucket` | Create the bucket `vulnetix-cloudtrail-<your-account-id>` |
+| `ManageTheLogBucket` | Manage that bucket and its objects, only while your account owns it |
 | `CreateTheLoggingPipeline` | CloudTrail, EventBridge, SQS, Lambda, CloudWatch Logs, Security Hub and Secrets Manager actions the pipeline stack uses, on `*` |
 
 > [!WHY] Why the pipeline statement is on `*`

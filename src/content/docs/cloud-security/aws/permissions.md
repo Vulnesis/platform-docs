@@ -24,7 +24,8 @@ This role is not read-only: CloudFormation runs as it when it builds the pipelin
 | `CloudFormationStacks` | `CreateStack`, `UpdateStack`, `DeleteStack`, `DescribeStacks`, `DescribeStackEvents`, `DescribeStackResource(s)`, `GetTemplate`, `GetTemplateSummary`, `DetectStackDrift`, `DetectStackResourceDrift`, `DescribeStackDriftDetectionStatus`, `DescribeStackResourceDrifts` | Stacks `vulnetix-security-bootstrap` and `vulnetix-security-pipeline` in this account |
 | `CloudFormationValidate` | `cloudformation:ValidateTemplate` | `*` |
 | `CloudTrail` | `CreateTrail`, `DeleteTrail`, `DescribeTrails`, `GetTrail`, `GetTrailStatus`, `StartLogging`, `StopLogging`, `UpdateTrail`, `AddTags`, `ListTags`, `RemoveTags`, `PutEventSelectors`, `GetEventSelectors` | `*` |
-| `LogBucket` | Bucket create, delete, list, ACL, location, policy, public access block, encryption, ownership controls, tagging; `GetObject`, `PutObject`, `DeleteObject`, `DeleteObjectVersion` | `vulnetix-cloudtrail-<your-account-id>` and its objects |
+| `LogBucketCreate` | `CreateBucket` | `vulnetix-cloudtrail-<your-account-id>` |
+| `LogBucket` | Bucket delete, list, ACL, location, policy, public access block, encryption, ownership controls, tagging; `GetObject`, `PutObject`, `DeleteObject`, `DeleteObjectVersion` | `vulnetix-cloudtrail-<your-account-id>` and its objects, only while your account owns the bucket |
 | `SecurityHub` | `DescribeHub`, `EnableSecurityHub`, `GetFindings`, `BatchGetFindings`, `BatchImportFindings` | `*` |
 | `EventBridge` | `PutRule`, `DeleteRule`, `DescribeRule`, `PutTargets`, `RemoveTargets`, `ListTargetsByRule`, tag actions | Rule `vulnetix-cloudtrail-to-reporter` |
 | `ReporterQueue` | `CreateQueue`, `DeleteQueue`, `GetQueueUrl`, `GetQueueAttributes`, `SetQueueAttributes`, tag actions | Queue `vulnetix-security-reporter` |
@@ -47,8 +48,8 @@ The probe's role. It always carries the AWS managed policies **`SecurityAudit`**
 | `vulnetix-reporter-logs` | Write to its own log group |
 | `vulnetix-reporter-secrets` | Read `vulnetix/vdb-credentials` |
 | `vulnetix-reporter-queue` | Receive, delete and send on its own queue |
-| `vulnetix-reporter-logdata` | `cloudtrail:GetTrailStatus`, `DescribeTrails`; list the Vulnesis bucket and read its objects |
-| `vulnetix-reporter-state` | Write and delete under `vulnetix/state/` in the Vulnesis bucket |
+| `vulnetix-reporter-logdata` | `cloudtrail:GetTrailStatus`, `DescribeTrails`; list the Vulnesis bucket and read its objects, only while your account owns the bucket |
+| `vulnetix-reporter-state` | Write and delete under `vulnetix/state/` in the Vulnesis bucket, and list that prefix, only while your account owns the bucket |
 | `vulnetix-reporter-discovery` | `tag:GetResources`, `GetTagKeys`, `GetTagValues`, `ec2:DescribeRegions`, `cloudtrail:LookupEvents`, `cloudformation:DescribeStacks` |
 
 ### Per-source inline policies
@@ -94,15 +95,18 @@ The policy for the [access key connector](/cloud-security/aws/connect-access-key
         "iam:UpdateAssumeRolePolicy"],
       "Resource": ["arn:aws:iam::<your-account-id>:role/VulnetixSecurityAuditor",
         "arn:aws:iam::<your-account-id>:role/vulnetix-reporter-execution"] },
-    { "Sid": "CreateTheLogBucket", "Effect": "Allow",
-      "Action": ["s3:CreateBucket", "s3:DeleteBucket", "s3:ListBucket", "s3:ListBucketVersions", "s3:GetBucketAcl",
+    { "Sid": "CreateTheLogBucket", "Effect": "Allow", "Action": "s3:CreateBucket",
+      "Resource": "arn:aws:s3:::vulnetix-cloudtrail-<your-account-id>" },
+    { "Sid": "ManageTheLogBucket", "Effect": "Allow",
+      "Action": ["s3:DeleteBucket", "s3:ListBucket", "s3:ListBucketVersions", "s3:GetBucketAcl",
         "s3:GetBucketLocation", "s3:GetBucketPolicy", "s3:PutBucketPolicy", "s3:DeleteBucketPolicy",
         "s3:GetBucketPublicAccessBlock", "s3:PutBucketPublicAccessBlock", "s3:GetEncryptionConfiguration",
         "s3:PutEncryptionConfiguration", "s3:GetBucketOwnershipControls", "s3:PutBucketOwnershipControls",
         "s3:GetBucketTagging", "s3:PutBucketTagging", "s3:GetObject", "s3:PutObject", "s3:DeleteObject",
         "s3:DeleteObjectVersion"],
       "Resource": ["arn:aws:s3:::vulnetix-cloudtrail-<your-account-id>",
-        "arn:aws:s3:::vulnetix-cloudtrail-<your-account-id>/*"] },
+        "arn:aws:s3:::vulnetix-cloudtrail-<your-account-id>/*"],
+      "Condition": { "StringEquals": { "aws:ResourceAccount": "<your-account-id>" } } },
     { "Sid": "CreateTheLoggingPipeline", "Effect": "Allow",
       "Action": ["cloudtrail:CreateTrail", "cloudtrail:DeleteTrail", "cloudtrail:UpdateTrail", "cloudtrail:DescribeTrails",
         "cloudtrail:GetTrail", "cloudtrail:GetTrailStatus", "cloudtrail:StartLogging", "cloudtrail:StopLogging",
