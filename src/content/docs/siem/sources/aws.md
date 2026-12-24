@@ -4,7 +4,7 @@ description: Ship VPC flow logs, Route 53 Resolver query logs and CloudTrail eve
 order: 1
 sources: [siem/aws/vulnetix-siem.yaml, siem/aws/vulnetix-guardian-readonly.yaml, siem/worker/src/api/sources.ts, siem/worker/src/ingest/routes.ts, siem/worker/src/ingest/decode.ts, siem/worker/src/normalise/aws.ts]
 checked: [siem@e0f71fa]
-updated: 02 Nov 2026
+updated: 25 Dec 2026
 ---
 
 Guardian takes AWS logs by push. You deploy a CloudFormation stack that creates Firehose streams pointing at `https://ingest.vulnes.is/v1/ingest/aws/<kind>`. Vulnesis holds no AWS credentials for delivery and the stack grants Vulnesis no access to the account.
@@ -21,8 +21,6 @@ Both templates are served without sign-in:
 |---|---|
 | Delivery | `https://guardian.vulnes.is/v1/templates/vulnetix-siem.yaml` |
 | Investigation role | `https://guardian.vulnes.is/v1/templates/vulnetix-guardian-readonly.yaml` |
-
-**Guardian > Sources** also shows a CloudFormation quick-create link for each. The delivery link names the stack only, so the token never sits in a URL or your browser history: you paste it into the form. The role link fills in `ExternalId` with your organisation id. The Resolve Platform opens in the region you last used.
 
 ## The delivery stack
 

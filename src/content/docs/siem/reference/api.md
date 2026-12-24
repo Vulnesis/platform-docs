@@ -4,7 +4,7 @@ description: Every route of the Guardian console API and the ingest host, authen
 order: 1
 sources: [siem/worker/src/api/routes.ts, siem/worker/src/api/context.ts, siem/worker/src/api/http.ts, siem/worker/src/auth.ts, siem/worker/src/index.ts, siem/docs/api.md]
 checked: [siem@e0f71fa]
-updated: 02 Nov 2026
+updated: 25 Dec 2026
 ---
 
 Guardian has two hosts:
@@ -57,7 +57,7 @@ All paths are under `https://guardian.vulnes.is/v1/guardian`.
 | `POST /sends/{id}/preview`, `POST /sends/{id}/send-now` | Preview, send now | [Scheduled reports](/siem/alerts/scheduled-reports/#api) |
 | `GET /sources` | Ingest tokens, Cloudflare jobs, datasets offered | [Ingest tokens](/siem/sources/ingest-tokens/) |
 | `POST /sources/tokens`; `DELETE /sources/tokens/{id}` | Create (shown once) or revoke a token | [Ingest tokens](/siem/sources/ingest-tokens/) |
-| `GET /sources/aws` | Template links, quick-create links, CLI commands, your external id | [AWS](/siem/sources/aws/) |
+| `GET /sources/aws` | Template links, CLI commands, your external id | [AWS](/siem/sources/aws/) |
 | `POST /sources/cloudflare/check` | `{ apiToken, accountId? }`: permission check | [Cloudflare](/siem/sources/cloudflare/#token-permissions) |
 | `POST /sources/cloudflare` | `{ apiToken, accountId, zoneIds, datasets }`: create Logpush jobs | [Cloudflare](/siem/sources/cloudflare/) |
 | `POST /sources/cloudflare/remove` | `{ apiToken, ids }`: delete jobs | [Cloudflare](/siem/sources/cloudflare/#remove-jobs) |
