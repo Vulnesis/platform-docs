@@ -5,7 +5,7 @@ description: "Redistribution terms for each intelligence source aggregated by th
 order: 20
 sources: [vdb-site/website/content/licensing/_index.md]
 checked: [vdb-site@9a1f96b]
-updated: 16 Dec 2026
+updated: 25 Dec 2026
 ---
 The Vulnesis Vulnerability Database aggregates data from 150+ upstream sources. Each record is served with its origin tagged, and the upstream source's licence terms apply to that record's content. This appendix groups sources by their redistribution terms.
 
@@ -45,6 +45,7 @@ Creative Commons Attribution licences. Redistribution permitted with attribution
 - [OCaml Advisory](/vdb-api/sources/ecosystem-patch-intelligence/)
 - [RConsortium Advisory](/vdb-api/sources/ecosystem-patch-intelligence/)
 - [Canonical/Ubuntu Advisory](/vdb-api/sources/ecosystem-patch-intelligence/) (CC BY-SA 4.0: attribution to Canonical, and adapted material carries the same licence)
+- [Alpine SecDB](/vdb-api/sources/ecosystem-patch-intelligence/) ([CC BY-SA 4.0](https://secdb.alpinelinux.org/license.txt): attribution to Alpine, and adapted material carries the same licence)
 - [Global Security Database](/vdb-api/sources/ecosystem-patch-intelligence/)
 
 ## CC0 and open data
@@ -62,6 +63,13 @@ Creative Commons Attribution-NonCommercial-ShareAlike. Redistribution permitted 
 
 - [VARIoT](/vdb-api/sources/vulnerability-intelligence/) (CC-BY-NC-SA-4.0, EU-funded IoT project; commercial redistribution prohibited)
 
+## Non-commercial, or the publisher's licence for scanners
+
+- [Chainguard Security Data](/vdb-api/sources/supply-chain-protection/)
+- [Wolfi Security Data](/vdb-api/sources/supply-chain-protection/)
+
+Chainguard [licenses both](https://github.com/chainguard-dev/vulnerability-scanner-support/blob/main/docs/foundational_concepts.md#security-feeds) under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/), which allows neither commercial use nor sharing adapted versions. Providers of software composition analysis fall under the [Chainguard License for Commercial Scanners](https://www.chainguard.dev/legal/chainguard-license-for-commercial-scanners) instead. That licence cannot be passed on, so check Chainguard's terms before you redistribute this data.
+
 ## Apache 2.0, MIT and other open source licences
 
 Standard open source licences. Redistribution permitted under licence terms.
@@ -70,8 +78,6 @@ Standard open source licences. Redistribution permitted under licence terms.
 - [ProjectDiscovery Nuclei](/vdb-api/sources/exploit-intelligence/) (MIT)
 - [Rapid7 Metasploit Framework](/vdb-api/sources/exploit-intelligence/) (BSD)
 - [Emerging Threats ET Open](/vdb-api/sources/exploit-intelligence/) (BSD for SIDs 2000000–2099999; GPL for SIDs 2100000–2103999)
-- [Chainguard Security Data](/vdb-api/sources/supply-chain-protection/)
-- [Wolfi Security Data](/vdb-api/sources/supply-chain-protection/)
 - [in-toto](/vdb-api/sources/supply-chain-protection/) (Apache 2.0)
 - [Docker Hardened Images](/vdb-api/sources/supply-chain-protection/) (Apache 2.0)
 - [Gemnasium Advisory (GitLab)](/vdb-api/sources/ecosystem-patch-intelligence/)
@@ -104,7 +110,6 @@ Vendor-published advisories where redistribution is permitted or implied through
 - [CERT-CA](/vdb-api/sources/government-cyber-defence/) (Open Government Licence, Canada)
 - [NCSC-FI](/vdb-api/sources/government-cyber-defence/)
 - [Debian Security Advisories](/vdb-api/sources/ecosystem-patch-intelligence/)
-- [Alpine SecDB](/vdb-api/sources/ecosystem-patch-intelligence/)
 - [AlmaLinux Advisory](/vdb-api/sources/ecosystem-patch-intelligence/)
 - [RockyLinux Advisory](/vdb-api/sources/ecosystem-patch-intelligence/)
 - [Oracle Linux](/vdb-api/sources/ecosystem-patch-intelligence/)

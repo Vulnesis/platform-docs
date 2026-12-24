@@ -6,7 +6,7 @@ order: 309
 group: "Linux distributions"
 sources: ["processors.json@7c297161", "https://packages.wolfi.dev/os/security.json"]
 checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+updated: "25 Dec 2026"
 recommendedSchedule: "0 9 * * *"
 rawEndpoint: "none"
 ---
@@ -39,7 +39,7 @@ Egress: `packages.wolfi.dev` over HTTPS, no credential. Nothing is cloned.
 
 ## Licence and passthrough
 
-The Wolfi advisories repository is published under Apache 2.0; the feed itself carries no licence statement, so check the publisher's terms. Package names and fixed versions are served as published, marked as a Wolfi contribution on the CVE record of another source. No description, score or Vulnesis-derived field is added. If you redistribute API output, attribute these ranges to Wolfi.
+The feed itself carries no licence statement. Chainguard [licenses it](https://github.com/chainguard-dev/vulnerability-scanner-support/blob/main/docs/foundational_concepts.md#security-feeds) under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/); for providers of software composition analysis the [Chainguard License for Commercial Scanners](https://www.chainguard.dev/legal/chainguard-license-for-commercial-scanners) applies instead. The processor downloads the feed to your own database, so check which of the two covers your use before you run it or redistribute the data. The [Wolfi advisories repository](https://github.com/wolfi-dev/advisories/blob/main/LICENSE) names the same two licences. Package names and fixed versions are served as published, marked as a Wolfi contribution on the CVE record of another source. No description, score or Vulnesis-derived field is added. If you redistribute API output, attribute these ranges to Wolfi.
 
 ## Data mapping
 

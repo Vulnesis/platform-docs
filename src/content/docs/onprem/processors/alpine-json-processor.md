@@ -6,7 +6,7 @@ order: 304
 group: "Linux distributions"
 sources: ["processors.json@7c297161", "https://secdb.alpinelinux.org/"]
 checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+updated: "25 Dec 2026"
 recommendedSchedule: "0 5 * * *"
 rawEndpoint: "none"
 ---
@@ -39,7 +39,7 @@ Egress: `secdb.alpinelinux.org` over HTTPS. Nothing is cloned.
 
 ## Licence and passthrough
 
-Alpine does not state a licence on the secdb feeds; the Vulnesis licensing appendix lists Alpine SecDB under vendor terms where redistribution is generally permitted with attribution. Check the publisher's terms. The package names and fixed versions are served as published. The processor writes no description, score or record of its own: its rows are attached to the CVE record of another source, marked as an Alpine contribution. If you redistribute API output, attribute these ranges to Alpine.
+Alpine publishes the secdb feeds under [CC BY-SA 4.0](https://secdb.alpinelinux.org/license.txt): attribution to Alpine, and adapted material carries the same licence. The package names and fixed versions are served as published. The processor writes no description, score or record of its own: its rows are attached to the CVE record of another source, marked as an Alpine contribution. If you redistribute API output, attribute these ranges to Alpine.
 
 ## Data mapping
 
