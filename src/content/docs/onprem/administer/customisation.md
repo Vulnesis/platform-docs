@@ -76,7 +76,7 @@ On NixOS these go inside `onprem.extraConfig`; on other Linux they are variables
 |---|---|---|
 | `PG_INSTANCES` | 1 | database instances; 2 or more adds replicas behind the read-only name |
 | `PG_STORAGE` | `1500Gi` | the volume's size label; the database can grow to fill the data disk |
-| `PG_STORAGE_CLASS` | `local-path` | the storage class of the database volumes; it applies to volumes created after a change, so a running database stays where it is |
+| `PG_STORAGE_CLASS` | `local-path` | the storage class of the database volumes; it applies to volumes created after a change, so a running database stays where it is. See [Move the database to another disk](/onprem/components/postgresql/#move-the-database-to-another-disk) |
 | `PG_MAX_CONNECTIONS` | 200 | Postgres's connection limit, 3 of them kept for superusers. See [Connections](/onprem/components/postgresql/#connections) |
 | `PG_SHARED_BUFFERS` | `4GB` | Postgres shared memory |
 | `PG_EFFECTIVE_CACHE_SIZE` | `12GB` | the planner's estimate of cache available |

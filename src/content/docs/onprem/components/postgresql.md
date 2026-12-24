@@ -70,7 +70,31 @@ Queries slower than 2 seconds are logged, and `pg_stat_statements` keeps the 10,
 
 ## Storage and growth
 
-A full database is about 1.2 TB and grows every day. The largest contributors are the daily score history (EPSS for every CVE, every day), package versions from the registry processors, and multi-source vulnerability records. A subset of processors grows proportionally less. Keep at least 30% free: vacuum and index rebuilds need room. In the reference deployment the volume is a local path under `DATA_DIR` (storage class `local-path`, set by `PG_STORAGE_CLASS`); its size label `PG_STORAGE` is not enforced, so Postgres can fill the disk. A new storage class applies only to volumes created after the change: the running database stays on its volume. See [Customisation](/onprem/administer/customisation/#database).
+A full database is about 1.2 TB and grows every day. The largest contributors are the daily score history (EPSS for every CVE, every day), package versions from the registry processors, and multi-source vulnerability records. A subset of processors grows proportionally less. Keep at least 30% free: vacuum and index rebuilds need room. In the reference deployment the volume is a local path under `DATA_DIR` (storage class `local-path`, set by `PG_STORAGE_CLASS`); its size label `PG_STORAGE` is not enforced, so Postgres can fill the disk. A new storage class applies only to volumes created after the change: the running database stays on its volume. To move it, see [Move the database to another disk](#move-the-database-to-another-disk). Settings: [Customisation](/onprem/administer/customisation/#database).
+
+## Move the database to another disk
+
+A temporary second instance on the new disk clones the primary and streams from it. You promote it, and the old instance stays as a replica until you are sure. Postgres keeps serving throughout; only the promotion is a short break in writes.
+
+Before you start:
+
+- The CloudNativePG `kubectl cnpg` plugin on the host, for the status and promote steps.
+- The fast tablespace off: move its tables back to `pg_default` and turn it off first.
+- Memory for a second database instance (`PG_MEMORY_REQUEST`, up to `PG_MEMORY_LIMIT`; see [Hardware](/onprem/get-started/hardware/#how-the-memory-divides)).
+- The new disk mounted on the host, for example at `/srv/pg-new`.
+- The processors paused while the clone runs: it reads the whole database from the old disk. See [Processors](/onprem/components/processors/).
+
+Steps:
+
+1. Keep the old volume when its claim is removed. In namespace `vdb-data`, find the volume bound to claim `vdb-1` and set its reclaim policy to `Retain`.
+2. Give the new disk a static volume. Create a StorageClass with provisioner `kubernetes.io/no-provisioner`, binding mode `WaitForFirstConsumer` and reclaim policy `Retain`. Create a PersistentVolume of that class with its local path set to the mount, a node affinity to this node, and reclaim policy `Retain`. Its capacity must be at least `PG_STORAGE`, or the claim never binds; like `local-path`, the figure is only a label. The Garage volumes in `deploy/garage/volumes.yaml` are a model.
+3. Set `PG_STORAGE_CLASS` to the new class and `PG_INSTANCES` to 2 (inside `onprem.extraConfig` on NixOS), then apply with `just nixos-switch`, or `just db deploy` on other Linux. The running instance stays where it is. The deploy waits up to 30 minutes for the cluster and may give up during a large clone; that is harmless.
+4. Watch `kubectl cnpg status vdb -n vdb-data` until the new instance (`vdb-2`, or the next number) is streaming with a replication lag of 0. The clone first waits for a checkpoint and can look idle for up to 15 minutes. Resume the processors once it streams.
+5. Promote the new instance with `kubectl cnpg promote`. Check that the status names it the primary and the old instance a streaming replica, and that the API answers ([Checks](/onprem/observability/checks/)).
+6. Keep the old instance as a replica for as long as you want a way back: promoting it again returns the database to the old disk.
+7. Set `PG_INSTANCES` back to 1 and apply. CloudNativePG removes the replica, now the old instance, and its claim. Its volume stays as Released: delete the volume and its directory on the old disk when you no longer want them. Leave `PG_STORAGE_CLASS` on the new class.
+
+Until step 5, the way back is `PG_INSTANCES=1` with `PG_STORAGE_CLASS` as it was, which removes the new instance (the highest number). Then delete the Released static volume and create it again, empty, before another attempt.
 
 When the data disk is slow and a faster disk is too small for the whole database, a second tablespace on the faster disk, capped at a fixed size, can hold the most-read tables: see [Fast tablespace](/onprem/administer/fast-tablespace/).
 
