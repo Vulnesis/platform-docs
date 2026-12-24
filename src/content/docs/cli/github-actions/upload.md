@@ -4,7 +4,7 @@ nav: "upload"
 description: "The Vulnesis/cli/upload GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 3
 sources: [cli/upload/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/upload.md]
-checked: [cli@db5640c7a]
+checked: [cli@v4.24.2]
 updated: 25 Dec 2026
 ---
 

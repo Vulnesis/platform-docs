@@ -4,7 +4,7 @@ description: Run vulnesis-sensor in the same Kubernetes pod or ECS task as your 
 order: 2
 nav: Sidecar (EKS, ECS)
 sources: [cli/deploy/sensor/kubernetes-sidecar.yaml, cli/deploy/sensor/ecs-sidecar.json, cli/deploy/sensor/Dockerfile, cli/cmd/vulnetix-sensor/main.go]
-checked: [cli@db5640c7a]
+checked: [cli@4c8c3b7]
 updated: 25 Dec 2026
 ---
 

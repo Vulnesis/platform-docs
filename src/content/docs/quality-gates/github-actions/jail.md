@@ -4,7 +4,7 @@ nav: "jail"
 description: "The Vulnesis/cli/jail GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 1
 sources: [cli/jail/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/jail.md]
-checked: [cli@db5640c7a]
+checked: [cli@v4.24.2]
 updated: 25 Dec 2026
 ---
 

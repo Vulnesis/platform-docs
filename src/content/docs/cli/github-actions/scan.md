@@ -4,7 +4,7 @@ nav: "scan"
 description: "The Vulnesis/cli/scan GitHub Action: inputs, outputs and a workflow."
 order: 94
 sources: [cli/scan/action.yml, cli/tools/actiongen/spec.go, cli/tools/actiongen/catalog.go]
-checked: [cli@db5640c7a]
+checked: [cli@v4.24.2]
 updated: 25 Dec 2026
 generated: true
 ---

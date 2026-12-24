@@ -4,7 +4,7 @@ nav: Containers
 description: Build an image with the Vulnesis CLI, run it against a mounted project with Docker or rootless Podman, and run scans as Kubernetes Jobs and CronJobs.
 order: 9
 sources: [cli/install.sh, cli/Dockerfile, cli/internal/config/config.go, cli/cmd/memory_limit.go]
-checked: [cli@db5640c7a]
+checked: [cli@c77a7656d]
 updated: 25 Dec 2026
 ---
 

@@ -4,7 +4,7 @@ nav: "containers"
 description: "The Vulnesis/cli/containers GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 2
 sources: [cli/containers/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/containers.md]
-checked: [cli@db5640c7a]
+checked: [cli@c77a7656d]
 updated: 25 Dec 2026
 ---
 

@@ -3,7 +3,7 @@ title: Granular actions
 description: Run one job per language or package manager with sast/<language> and sca/<manager>, and keep coverage whole with a rest step.
 order: 3
 sources: [cli/tools/actiongen/catalog.go, cli/internal/sast/language_scope.go, cli/internal/scan/package_manager.go, cli/cmd/scan_scope.go]
-checked: [cli@db5640c7a]
+checked: [cli@c77a7656d]
 updated: 25 Dec 2026
 ---
 

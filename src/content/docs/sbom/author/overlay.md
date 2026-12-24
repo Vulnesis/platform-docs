@@ -4,7 +4,7 @@ nav: Overlay files
 description: Merge your own CycloneDX fragment into the document the CLI writes, to add suppliers, services, annotations and vulnerability analysis, and how members merge.
 order: 5
 sources: [cli/internal/cdx/overlay.go, cli/internal/cdx/authorship.go, cli/internal/cdx/merge.go, cli/cmd/cdx.go, cli/cmd/scan.go, cli/tools/actiongen/spec.go, vdb-cyclonedx/rawpassthrough.go]
-checked: [cli@db5640c7a, vdb-cyclonedx@v0.17.0]
+checked: [cli@c77a7656d, vdb-cyclonedx@v0.17.0]
 updated: 25 Dec 2026
 ---
 

@@ -4,7 +4,7 @@ nav: "ignore-sync"
 description: "The Vulnesis/cli/ignore-sync GitHub Action: inputs, outputs and a workflow."
 order: 56
 sources: [cli/ignore-sync/action.yml, cli/tools/actiongen/spec.go, cli/tools/actiongen/catalog.go]
-checked: [cli@db5640c7a]
+checked: [cli@v4.24.2]
 updated: 25 Dec 2026
 generated: true
 ---

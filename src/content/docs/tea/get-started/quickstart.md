@@ -4,7 +4,7 @@ nav: Quickstart
 description: Read a product's releases and artifacts from a TEA server with vulnesis tea, then publish your own release with tea release or the tea-release action.
 order: 1.5
 sources: [cli/cmd/tea.go, cli/cmd/tea_release.go, cli/pkg/tea/client.go, cli/tea-release/action.yml]
-checked: [cli@db5640c7a]
+checked: [cli@v4.17.1]
 updated: 25 Dec 2026
 ---
 

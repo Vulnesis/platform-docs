@@ -4,7 +4,7 @@ nav: "license"
 description: "The Vulnesis/cli/license GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 3
 sources: [cli/license/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/license.md]
-checked: [cli@db5640c7a]
+checked: [cli@c77a7656d]
 updated: 25 Dec 2026
 ---
 

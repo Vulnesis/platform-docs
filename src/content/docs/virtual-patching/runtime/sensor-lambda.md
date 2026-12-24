@@ -4,7 +4,7 @@ description: Add the vulnesis-sensor layer to a function so API Gateway and func
 order: 4
 nav: Lambda layer
 sources: [cli/cmd/vulnetix-sensor/lambda.go, cli/deploy/sensor/lambda/build-layer.sh, cli/deploy/sensor/lambda/wrapper, cli/deploy/sensor/lambda/extensions/vulnetix-sensor, cli/internal/sensor/lambdaext/lambdaext.go, cli/.github/workflows/release.yml]
-checked: [cli@db5640c7a]
+checked: [cli@4c8c3b7]
 updated: 25 Dec 2026
 ---
 

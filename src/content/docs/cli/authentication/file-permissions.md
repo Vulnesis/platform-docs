@@ -4,7 +4,7 @@ nav: File permissions
 description: The modes the CLI sets on credential files, what it checks on read, and how to keep credentials out of repositories, images, logs and shell history.
 order: 7
 sources: [cli/pkg/auth/credentials.go, cli/pkg/auth/netrc.go, cli/pkg/auth/keyring.go]
-checked: [cli@db5640c7a]
+checked: [cli@c77a7656d]
 updated: 25 Dec 2026
 ---
 

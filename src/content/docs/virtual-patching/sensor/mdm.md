@@ -4,7 +4,7 @@ description: Enrol vulnesis-sensor on managed Linux devices with no sign-in, usi
 order: 3
 nav: MDM
 sources: [vdb-site/docs/sensor-provisioning-api.md, cli/cmd/vulnetix-sensor/provision_cmds.go, cli/internal/sensor/provision/client.go, cli/deploy/sensor/install.sh]
-checked: [cli@db5640c7a, vdb-site@1a06d67]
+checked: [cli@4c8c3b7, vdb-site@1a06d67]
 updated: 25 Dec 2026
 ---
 

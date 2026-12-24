@@ -4,7 +4,7 @@ nav: "Overview"
 description: "What every CI pipeline needs: installing the CLI, credentials, choosing commands and outputs, gating, exit codes and publishing other tools' reports."
 order: 1
 sources: [cli/install.sh, cli/action.yml, cli/cmd/scan.go, cli/cmd/upload.go, cli/cmd/gha.go, cli/internal/config/config.go, cli/internal/scanopts/failon.go, cli/cmd/exit_codes.go, cli/Dockerfile]
-checked: [cli@db5640c7a]
+checked: [cli@c77a7656d]
 updated: 25 Dec 2026
 ---
 

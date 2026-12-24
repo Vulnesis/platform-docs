@@ -4,7 +4,7 @@ nav: Versions and channels
 description: How install.sh and the GitHub Actions choose a CLI version, what a major channel is, how a release moves the tag, and what the restart at 0.0.1 changed.
 order: 12
 sources: [cli/install.sh, cli/action-lib/install.sh, cli/.github/workflows/release.yml, cli/docs/PUBLISHING.md, cli/action.yml]
-checked: [cli@db5640c7a]
+checked: [cli@v4.0.0]
 updated: 25 Dec 2026
 ---
 

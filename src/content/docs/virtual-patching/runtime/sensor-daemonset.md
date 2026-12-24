@@ -4,7 +4,7 @@ description: Run vulnesis-sensor on every Kubernetes node beside Tetragon, to ch
 order: 3
 nav: DaemonSet (Tetragon)
 sources: [cli/deploy/sensor/kubernetes-node-daemonset.yaml, cli/deploy/sensor/README.md, cli/cmd/vulnetix-sensor/main.go]
-checked: [cli@db5640c7a]
+checked: [cli@4c8c3b7]
 updated: 25 Dec 2026
 ---
 

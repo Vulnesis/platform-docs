@@ -4,7 +4,7 @@ nav: "sast/java"
 description: "The Vulnesis/cli/sast/java GitHub Action: inputs, outputs and a workflow."
 order: 66
 sources: [cli/sast/java/action.yml, cli/tools/actiongen/spec.go, cli/tools/actiongen/catalog.go]
-checked: [cli@db5640c7a]
+checked: [cli@v4.24.2]
 updated: 25 Dec 2026
 generated: true
 ---

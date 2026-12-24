@@ -4,7 +4,7 @@ nav: Corporate proxy
 description: The hosts Vulnesis tools reach, the proxy and TLS environment variables the CLI honours, timeouts and retries, and CI examples behind a proxy.
 order: 1
 sources: [cli/pkg/vdb/client.go, cli/pkg/vdb/http_trace.go, cli/cmd/root.go, cli/cmd/auth.go, cli/cmd/scan.go, cli/cmd/cli_sca.go, cli/install.sh, cli/action.yml, cli/internal/sensor/siem/siem.go, cli/website/content/docs/enterprise/corporate-proxy.md]
-checked: [cli@db5640c7a]
+checked: [cli@4c8c3b7]
 updated: 25 Dec 2026
 ---
 

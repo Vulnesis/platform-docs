@@ -3,7 +3,7 @@ title: Lockfiles and pinning
 description: Use the Vulnesis actions with GitHub Actions lockfiles and SHA pins, and how each action ref selects the CLI binary it installs.
 order: 3
 sources: [cli/action-lib/install.sh, cli/.github/workflows/auto-version.yml, cli/.github/workflows/release.yml]
-checked: [cli@db5640c7a]
+checked: [cli@v4.23.0]
 updated: 25 Dec 2026
 ---
 

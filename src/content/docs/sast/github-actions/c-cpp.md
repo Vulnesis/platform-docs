@@ -4,7 +4,7 @@ nav: "sast/c-cpp"
 description: "The Vulnesis/cli/sast/c-cpp GitHub Action: inputs, outputs and a workflow."
 order: 63
 sources: [cli/sast/c-cpp/action.yml, cli/tools/actiongen/spec.go, cli/tools/actiongen/catalog.go]
-checked: [cli@db5640c7a]
+checked: [cli@v4.24.2]
 updated: 25 Dec 2026
 generated: true
 ---

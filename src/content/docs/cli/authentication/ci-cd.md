@@ -4,7 +4,7 @@ nav: In CI/CD
 description: Which credential to give a pipeline, how to pass it without writing it to disk or logs, and how to fail fast when it is missing.
 order: 6
 sources: [cli/pkg/auth/credentials.go, cli/cmd/auth.go, cli/action.yml, cli/internal/config/config.go]
-checked: [cli@db5640c7a]
+checked: [cli@c77a7656d]
 updated: 25 Dec 2026
 ---
 

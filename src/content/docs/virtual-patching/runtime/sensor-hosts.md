@@ -4,7 +4,7 @@ description: Install vulnesis-sensor as a systemd service on EC2 or EMR with SSM
 order: 5
 nav: EC2, EMR, exec guard
 sources: [cli/deploy/sensor/install.sh, cli/deploy/sensor/ssm-document.yaml, cli/deploy/sensor/README.md, cli/cmd/vulnesis-sensor/main.go, cli/internal/sensor/execguard]
-checked: [cli@db5640c7a]
+checked: [cli@4c8c3b7]
 updated: 25 Dec 2026
 ---
 

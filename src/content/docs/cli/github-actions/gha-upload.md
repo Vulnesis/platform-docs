@@ -4,7 +4,7 @@ nav: "gha-upload"
 description: "The Vulnesis/cli/gha-upload GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 4
 sources: [cli/gha-upload/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/gha-upload.md]
-checked: [cli@db5640c7a]
+checked: [cli@v4.24.2]
 updated: 25 Dec 2026
 ---
 

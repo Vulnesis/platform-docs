@@ -4,7 +4,7 @@ nav: Quickstart
 description: Generate a CycloneDX SBOM with vulnesis cdx, name your organisation and supplier in it, check its completeness, and sign it in CI.
 order: 1.5
 sources: [cli/cmd/cdx.go, cli/cmd/bom.go, cli/internal/bom/quality.go, cli/internal/scanopts/authorship.go, cli/internal/cdx/authorship.go, cli/sbom/action.yml]
-checked: [cli@db5640c7a]
+checked: [cli@c77a7656d]
 updated: 25 Dec 2026
 ---
 

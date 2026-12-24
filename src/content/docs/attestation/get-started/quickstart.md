@@ -4,7 +4,7 @@ nav: Quickstart
 description: Sign an SBOM in GitHub Actions with the runner's OIDC identity, then verify it with vulnesis attest verify pinned to that workflow and issuer.
 order: 1.5
 sources: [cli/sbom/action.yml, cli/attest/action.yml, cli/cmd/attest.go, cli/internal/attest/verify.go, cli/internal/cdxsign/sign.go]
-checked: [cli@db5640c7a]
+checked: [cli@c77a7656d]
 updated: 25 Dec 2026
 ---
 

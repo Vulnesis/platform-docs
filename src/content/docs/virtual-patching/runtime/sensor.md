@@ -4,7 +4,7 @@ description: What vulnesis-sensor runs, its monitor, guard and enforce modes, ho
 order: 1
 nav: Sensor overview
 sources: [cli/cmd/vulnetix-sensor/main.go, cli/deploy/sensor/README.md, vdb-site/docs/sensor-provisioning-api.md, cli/internal/sensor/decide/decide.go, cli/internal/sensor/engine/engine.go, cli/internal/sensor/feed/feed.go, vdb-site/docs/runtime-sensor-api.md, vdb-site/api/main.go, vdb-site/docs/sensor-feeds-api.md]
-checked: [cli@db5640c7a, vdb-site@1a06d67]
+checked: [cli@4c8c3b7, vdb-site@1a06d67]
 updated: 25 Dec 2026
 ---
 

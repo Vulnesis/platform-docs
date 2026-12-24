@@ -4,7 +4,7 @@ nav: "sca/bun"
 description: "The Vulnesis/cli/sca/bun GitHub Action: inputs, outputs and a workflow."
 order: 75
 sources: [cli/sca/bun/action.yml, cli/tools/actiongen/spec.go, cli/tools/actiongen/catalog.go]
-checked: [cli@db5640c7a]
+checked: [cli@v4.24.2]
 updated: 25 Dec 2026
 generated: true
 ---

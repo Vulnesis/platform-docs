@@ -4,7 +4,7 @@ description: Enroll vulnesis-sensor on fleets of Linux hosts from cloud-init, SS
 order: 4
 nav: At scale
 sources: [vdb-site/docs/sensor-provisioning-api.md, cli/deploy/sensor/install.sh, cli/deploy/sensor/ssm-document.yaml, cli/deploy/sensor/README.md, cli/cmd/vulnetix-sensor/main.go]
-checked: [cli@db5640c7a, vdb-site@1a06d67]
+checked: [cli@4c8c3b7, vdb-site@1a06d67]
 updated: 25 Dec 2026
 ---
 

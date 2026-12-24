@@ -3,7 +3,7 @@ title: The CLI binary
 description: How the extension chooses, downloads and verifies the `vulnetix` binary, and how to use a vetted binary, an internal mirror, a proxy or a shared install.
 order: 1
 sources: [vulnetix-vscode/src/cli/resolve.ts, vulnetix-vscode/src/cli/download.ts, vulnetix-vscode/src/cli/checksums.ts, vulnetix-vscode/src/cli/assets.ts, vulnetix-vscode/src/cli/version.ts, vulnetix-vscode/src/constants.ts, vulnetix-vscode/package.json, cli/cmd/lsp.go, cli/pkg/vdb/client.go]
-checked: [vulnetix-vscode@9ad08fa, cli@db5640c7a]
+checked: [vulnetix-vscode@9ad08fa, cli@4c8c3b7]
 updated: 25 Dec 2026
 status: available
 ---
