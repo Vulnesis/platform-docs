@@ -4,7 +4,7 @@ description: Every Package Firewall policy setting, its CLI flag, API field and 
 order: 1
 sources: [saas/prisma/models/package-firewall.prisma, cli/cmd/config.go, vdb-site/api/internal/handler/package_firewall.go, vdb-site/api/internal/handler/package_firewall_lists.go, package-firewall/internal/types/types.go, package-firewall/internal/policy/checker.go, package-firewall/internal/handler/ecosystem_handler.go, package-firewall/internal/handler/proxy.go, package-firewall/internal/ecosystem/ecosystem.go]
 checked: [package-firewall@77cd1a5, cli@4c8c3b7, vdb-site@1a06d67, saas@50cedf37]
-updated: 23 Dec 2026
+updated: 24 Dec 2026
 ---
 
 One policy per organization applies to every ecosystem your organization can use (the free ones and, with the Package Firewall add-on, the rest). Set it on the pages under Rules in the Package Firewall app ([Mode](https://package-firewall.vulnes.is/rules), [Threat signals](https://package-firewall.vulnes.is/rules/signals), [Score thresholds](https://package-firewall.vulnes.is/rules/thresholds) and [Release timing](https://package-firewall.vulnes.is/rules/timing)), or with `vulnesis config set package-firewall`. The proxy picks up a change within 60 seconds.
@@ -51,13 +51,13 @@ An ecosystem can override the org mode, for example `npm` in `allowlist_only` wh
 
 ## Cooldown
 
-Cooldown holds back new releases for N days, as a quarantine against compromised or mistaken publishes. Where it applies depends on how the ecosystem is served:
+Cooldown holds back new releases for N days, as a quarantine against compromised or mistaken publishes. It applies to the ecosystems in this table:
 
 | Ecosystems | How cooldown works |
 |---|---|
 | Go | `@v/<version>.info` returns `425 Too Early` with `Retry-After` (seconds left) and `X-Vulnetix-Firewall-Published-At`. An allow entry for the module or its namespace waives it. |
-| npm, PyPI, Cargo, RubyGems, pub.dev, NuGet, Composer, Helm, Chef, AUR | Versions inside the window are removed from the metadata and logged as `BLOCK` with `within cooldown window`. The resolver picks an older version. |
-| Every other ecosystem | Not enforced: either the registry has no publish time (Maven, CRAN, Conan, Julia, Terraform, Homebrew, OS and container ecosystems) or the ecosystem is gated rather than filtered (Hex, Conda). |
+| npm, PyPI, Cargo, pub.dev, NuGet, Composer, Helm, Chef, AUR | Versions inside the window are removed from the metadata and logged as `BLOCK` with `within cooldown window`. The resolver picks an older version. |
+| RubyGems | The same, in the versions API (`/api/v1/versions/<gem>.json`). Bundler's compact index has no publish times, so the cooldown cannot hold a version back there. |
 
 > [!CAREFUL] Cooldown and pinned versions outside Go
 > In filtered ecosystems the cooldown only edits metadata. A lockfile that already pins a version inside the window downloads it, because artifact requests are not checked against the cooldown. An allow entry that covers every version of a package (its own `*` entry or a namespace entry) turns the metadata cooldown off for that package; an entry for one exact version does not.

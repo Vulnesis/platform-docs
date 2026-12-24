@@ -5,7 +5,7 @@ description: What the Package Firewall proxy does, the ecosystems it fronts, whi
 order: 1
 sources: [package-firewall/internal/ecosystem/ecosystem.go, package-firewall/internal/handler/ecosystem_handler.go, cli/pkg/packagefirewall/ecosystem.go, cli/cmd/package_firewall.go, cli/cmd/config.go]
 checked: [package-firewall@333285f, cli@4c8c3b7]
-updated: 23 Dec 2026
+updated: 24 Dec 2026
 ---
 
 The Package Firewall is for organisations that want to decide which package versions developers, build machines and CI can install, across every ecosystem they use. It acts at install time: a malicious, exploited or too-new version is removed from the metadata or refused before it is downloaded. [SCA](/sca/) works after the fact on the dependencies your manifests and lockfiles already declare, so use SCA to find and fix what is in a project and the firewall to stop a bad version getting in.
@@ -27,7 +27,7 @@ Each ecosystem has a route prefix under `https://packages.vulnes.is`. Go is serv
 | [npm](/package-firewall/clients/npm/) | `npm` | `/npm` | filter | Add-on | yes | `npm` |
 | [PyPI](/package-firewall/clients/pypi/) | `pypi` | `/pypi` | filter | Add-on | yes | `pypi` |
 | [Cargo](/package-firewall/clients/cargo/) | `cargo` | `/cargo` | filter | Add-on | yes | `cargo` |
-| [RubyGems](/package-firewall/clients/rubygems/) | `gem` | `/gem` | filter | Add-on | yes | `gem` |
+| [RubyGems](/package-firewall/clients/rubygems/) | `gem` | `/gem` | filter | Add-on | versions API only | `gem` |
 | [Hex](/package-firewall/clients/hex/) | `hex` | `/hex` | gate | Add-on | no | `hex` |
 | [pub.dev](/package-firewall/clients/pub/) | `pub` | `/pub` | filter | Add-on | yes | `pub` |
 | [Maven and Gradle](/package-firewall/clients/maven/) | `maven` | `/maven` | filter | Add-on | no | `maven` |

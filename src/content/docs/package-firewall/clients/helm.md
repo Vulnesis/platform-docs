@@ -1,9 +1,9 @@
 ---
 title: Helm
-description: Add the Package Firewall as a Helm chart repository, and set the chart repository it fronts.
+description: Add the Package Firewall as a Helm chart repository, set the repository it fronts, and see how it filters or refuses index.yaml.
 order: 22
-sources: [cli/pkg/packagefirewall/config.go, package-firewall/internal/ecosystem/helm/helm.go, package-firewall/internal/handler/other_names.go, package-firewall/internal/ecosystem/ecosystem.go, cli/cmd/config.go]
-checked: [cli@4c8c3b7, package-firewall@d92b256]
+sources: [cli/pkg/packagefirewall/config.go, package-firewall/internal/ecosystem/helm/helm.go, package-firewall/internal/ecosystem/helm/index.go, package-firewall/internal/handler/index_share.go, package-firewall/internal/handler/other_names.go, package-firewall/internal/ecosystem/ecosystem.go, cli/cmd/config.go]
+checked: [cli@4c8c3b7, package-firewall@cd0bd39]
 updated: 24 Dec 2026
 ---
 
@@ -12,7 +12,7 @@ updated: 24 Dec 2026
 | Repository URL | `https://packages.vulnes.is/helm` |
 | Ecosystem ID | `helm` |
 | Plan | Add-on |
-| Mode | filter: `index.yaml` is filtered; `.tgz` and `.tar.gz` chart downloads are checked |
+| Mode | filter: `index.yaml` is filtered; `.tgz` and `.tar.gz` chart files requested from the firewall are checked |
 | Cooldown | yes, from each chart version's `created` time |
 | Default mirror | `https://evgkrsk.github.io/nxs-universal-chart` |
 
@@ -74,3 +74,27 @@ Extra slashes in a path are fine.
 A chart file is `<name>-<version>.tgz`, and both parts can contain `-`. When more than one `-` is followed by a digit, as in `my-2-app-9.9.9.tgz`, every possible split of name and version is checked (`my-2-app` 9.9.9 and `my` 2-app-9.9.9). A block on any of them blocks the download with that block's status, such as `423` for malware or `403` for a deny entry.
 
 Each version is checked with and without a leading `v`: an entry for `1.2.3` also covers `v1.2.3`.
+
+## Index filtering
+
+Blocked chart versions, and versions inside the cooldown, are removed from `index.yaml`. In an index written the way `helm repo index` writes it, all other text stays exactly as the repository wrote it. An index of up to 2 MB in another form, such as JSON or YAML with aliases across versions, is read as a whole and written back as YAML with every other field kept.
+
+An index the firewall cannot check is refused, never passed on unfiltered. The answer is `502` with `"error": "the list cannot be checked"`, the cause in `reason`, and the mirror's `host` and the index size in `bytes` under `details`:
+
+| Cause | Remedy |
+|---|---|
+| The index is over 64 MB | Serve a smaller index |
+| The index is over 2 MB and not written the way Helm writes it | Write it with `helm repo index`, or serve a smaller one |
+| A field appears twice, a field name is written in a form clients read differently, aliases expand to too much text, or the text is not YAML | Write it with `helm repo index` |
+
+When many large indexes are being checked at once, the answer is `503` with the same message and `Retry-After: 10`. Retry the request.
+
+## Self-hosted settings
+
+These environment variables of the package firewall set the limits above. Values are whole MB.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `HELM_INDEX_MEMORY_MB` | `128` | Memory for all index requests together |
+| `HELM_INDEX_MAX_MB` | `64` | Largest index |
+| `HELM_INDEX_WHOLE_MAX_MB` | `2` | Largest index read as a whole. Reading one takes about 100 times its size in memory. |
