@@ -3,8 +3,8 @@ title: Endpoint reference
 nav: Endpoints
 description: Every public v2 route of the VDB API, by resource, with its parameters, defaults, caps and plan gates. Paths are relative to https://api-vdb.vulnes.is/v2.
 order: 1
-sources: [vdb-api/main.go, vdb-api/internal/handler/openapi-v2.json, vdb-api/internal/handler/malware_registry.go, vdb-api/internal/handler/npm_alias.go, vdb-api/internal/handler/npm_scope.go, vdb-api/internal/handler/openapi-cli.json, vdb-api/internal/middleware/oasvalidate.go]
-checked: [vdb-api@9b964a8]
+sources: [vdb-api/main.go, vdb-api/internal/handler/openapi-v2.json, vdb-api/internal/handler/malware_registry.go, vdb-api/internal/handler/package_versions.go, vdb-api/internal/handler/safe_harbour.go, vdb-api/internal/handler/v2_packages.go, vdb-api/internal/handler/v2_packages_org.go, vdb-api/internal/handler/affected_scope.go, vdb-api/internal/handler/npm_alias.go, vdb-api/internal/handler/npm_scope.go, vdb-api/internal/handler/openapi-cli.json, vdb-api/internal/middleware/oasvalidate.go]
+checked: [vdb-api@d4be416]
 updated: 24 Dec 2026
 ---
 
@@ -141,6 +141,12 @@ The CLI's own routes (`/v2/cli.*`) and `POST /v2/cloud.inventory` are described 
 | GET | `/malware/{ecosystem}/{package}` | `{ecosystem}` one of `npm`, `pypi`, `go`, `golang`, `maven`, `cargo`, `crates`, `rubygems`, `nuget`, `packagist`, `composer`, `pub`, `hex`, `vscode`, `openvsx` | Known malware for a package, with threat-actor attribution. Pro fields |
 
 Malware flags are per registry: a malware record of one registry does not mark a package of the same name in another, and a record that names no registry counts everywhere. In `/packages/search`, `/packages` and `/packages/org`, `isMalware` says a live malware record names the package, and `malwareEcosystems` lists the registries whose package of that name has one. In a scan, an npm alias (`npm:<name>@<range>`) is judged by the package it installs, and npm names keep their scope.
+
+In registries that publish version numbers (npm, PyPI, Maven, Go, Cargo, NuGet, RubyGems, Packagist, Pub, Hex), the version lists of `/product/{name}`, `/{package}/versions`, `/{ecosystem}/{package}/versions` and `/packages/enrichment`, their Safe Harbour `recommendedVersions`, and the safety matrix leave out full git commit hashes (40 or 64 hex digits).
+
+In `/packages/search`, `/packages` and `/packages/org`, `degraded: true` means part of the answer could not be read, and `unavailableSources` names that part. A field that could not be read is `null`, not `false` or `0`: for example `isMalware` (`malware`), `vulnCount` and `inCisaKev` (`vulnerability-counts`), `versionCount` (`versions`) and `inOrg` (`organisation`). When `/packages` lists recent packages (`q` shorter than 3 characters), `recent-packages` means an empty list is inconclusive. `/packages/stats` names a nightly value it could not read in `unavailableSources`, and answers `503` when the totals cannot be read. `/packages/org` and `/packages/org-stats` answer `503` with `Retry-After: 30` when your organisation cannot be looked up.
+
+With an `ecosystem`, the safety matrix counts an advisory from a distribution feed (Debian, Ubuntu, Alpine, Red Hat, SUSE, Gentoo, Arch Linux, Homebrew and others) only for that distribution's builds. An advisory about the upstream project counts for every ecosystem.
 
 ## Inputs
 

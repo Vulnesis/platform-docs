@@ -11,7 +11,8 @@ sources:
   - vdb-api/internal/handler/package_search.go
   - vdb-api/internal/handler/malware_registry.go
   - vdb-api/internal/handler/pick_scan_state.go
-checked: [mcp-server@0609914, vdb-api@9b964a8]
+  - vdb-api/internal/handler/package_versions.go
+checked: [mcp-server@0609914, vdb-api@d4be416]
 updated: 24 Dec 2026
 ---
 
@@ -54,7 +55,7 @@ Every advisory id affecting a package, as `cveIds` (up to 300) and a per-version
 
 ## `vulnetix_package_versions`
 
-Every version the VDB knows (up to 200 per page), with the sources that reported each. An entry with an empty ecosystem is a CVE-affected version that does not map onto a registry release.
+Every version the VDB knows (up to 200 per page), with the sources that reported each. An entry with an empty ecosystem is a CVE-affected version that does not map onto a registry release. In registries that publish version numbers, full git commit hashes are left out.
 
 ## `vulnetix_purl`
 

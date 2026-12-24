@@ -3,9 +3,9 @@ title: VDB API troubleshooting
 nav: Troubleshooting
 description: The VDB API and vulnesis vdb errors you are most likely to see, what causes each one and how to fix it, including answers that look wrong but are not errors.
 order: 50
-sources: [vdb-api/internal/middleware/auth.go, vdb-api/internal/middleware/ratelimit.go, vdb-api/main.go, vdb-api/internal/handler/v2_cli_handlers.go, cli/pkg/vdb/client.go, cli/pkg/vdb/api_v2.go, cli/cmd/vdb.go, cli/cmd/vdb_v2.go, cli/cmd/vdb_zz_inputs.go]
-checked: [vdb-api@c81369489, cli@v4.17.1]
-updated: 04 Nov 2026
+sources: [vdb-api/internal/middleware/auth.go, vdb-api/internal/middleware/ratelimit.go, vdb-api/internal/middleware/subscription.go, vdb-api/main.go, vdb-api/internal/handler/v2_cli_handlers.go, cli/pkg/vdb/client.go, cli/pkg/vdb/api_v2.go, cli/cmd/vdb.go, cli/cmd/vdb_v2.go, cli/cmd/vdb_zz_inputs.go]
+checked: [vdb-api@c81369489, vdb-api@d4be416, cli@v4.17.1]
+updated: 24 Dec 2026
 ---
 
 The API answers errors as JSON with an `error` field. The CLI prints them as `Error: API error (<status>): <error>` on stderr and exits `1`; the full list of statuses is on [Errors and plan-gated answers](/vdb-api/api/errors/).
@@ -27,7 +27,7 @@ The API answers errors as JSON with an `error` field. The CLI prints them as `Er
 | `429` `Daily rate limit exceeded` with `Limit: 50 requests per day. Resets in 7 hours.` | The key used its quota for the rolling 24 hours | Wait, or move to a plan with more requests. Pace against `RateLimit-Remaining`. See [Rate limits](/vdb-api/api/rate-limits/#at-the-limit) |
 | Quota is still gone after the `RateLimit-Reset` time | The window is a rolling 24 hours; `RateLimit-Reset` always quotes the next 00:00 UTC | Count from when the requests were made, not from the header |
 | A `vdb` command waits for minutes or hours, showing a rate-limit countdown on stderr | On a `429` the CLI waits for `Retry-After`, otherwise `RateLimit-Reset` | Run the CLI under a timeout in CI. `-v` also prints each retry |
-| `request failed after 2 retries: HTTP 503` | `authentication backend temporarily unavailable` or maintenance mode, still failing after two retries | Try again later. The key is not invalid. Maintenance refuses writes only; see [Maintenance mode](/vdb-api/api/errors/#maintenance-mode) |
+| `request failed after 2 retries: HTTP 503` | `authentication backend temporarily unavailable`, `Your organisation could not be looked up; try again shortly`, or maintenance mode, still failing after two retries | Try again later. The key is not invalid. Maintenance refuses writes only; see [Maintenance mode](/vdb-api/api/errors/#maintenance-mode) |
 
 ## Results look wrong
 

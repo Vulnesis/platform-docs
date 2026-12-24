@@ -2,9 +2,9 @@
 title: VEX sent to Vulnesis
 description: Which commands send VEX to /v2/cli.vex-ingest, how false-positive and won't-fix statements become suppression rules, and the limits and fields of each request.
 order: 3
-sources: [cli/cmd/vex_ingest.go, cli/pkg/vdb/api_cli_vex_ingest.go, cli/cmd/suppress_report.go, cli/pkg/vdb/identity_header.go, cli/internal/ghactx/oidc.go, vdb-api/internal/handler/v2_cli_vex_ingest.go, vdb-sca-match/suppression/ingest.go, vdb-cyclonedx/vexrules/classify.go]
-checked: [cli@c77a7656d, vdb-api@4145f0a, vdb-sca-match@ec6757e, vdb-cyclonedx@eaf787c]
-updated: 23 Dec 2026
+sources: [cli/cmd/vex_ingest.go, cli/pkg/vdb/api_cli_vex_ingest.go, cli/cmd/suppress_report.go, cli/pkg/vdb/identity_header.go, cli/internal/ghactx/oidc.go, vdb-api/internal/handler/v2_cli_vex_ingest.go, vdb-sca-match/suppression/ingest.go, vdb-cyclonedx/vexrules/classify.go, vdb-cyclonedx/vexrules/rules.go, vdb-cyclonedx/vexrules/products.go]
+checked: [cli@c77a7656d, vdb-api@4145f0a, vdb-sca-match@ec6757e, vdb-cyclonedx@28cdb28, vdb-api@a2371bc]
+updated: 24 Dec 2026
 ---
 
 When a command is authenticated, the VEX documents it read or wrote are sent, unchanged, to `POST /v2/cli.vex-ingest`. The server stores each one and classifies every statement. The CLI does not classify anything; it reports what the server did.
@@ -52,7 +52,7 @@ Before sending, the CLI drops a document that is not OpenVEX, CycloneDX or CSAF,
 | CSAF | `known_not_affected` otherwise, `known_affected` otherwise, `fixed`, `first_fixed` | Evidence, no rule |
 | CSAF | `under_investigation` | Undecided, no rule |
 
-A rule is scoped to the statement's vulnerability and package, and to the repository the document came from. A won't-fix that only prose expressed waits on the Suppression Policies page until someone approves it.
+A rule is scoped to the statement's vulnerability and package, and to the repository the document came from. A statement that names no product covers the vulnerability in every package. A product named without a usable purl (hashes only, a CPE, a `bom-ref` no component defines, a malformed purl) creates no rule. A won't-fix that only prose expressed waits on the Suppression Policies page until someone approves it.
 
 Also:
 
