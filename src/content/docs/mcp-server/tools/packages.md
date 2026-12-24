@@ -8,8 +8,11 @@ sources:
   - mcp-server/src/upstream/packages.ts
   - mcp-server/src/shaping/filters/packages.ts
   - mcp-server/DIVERGENCES.md
-checked: [mcp-server@1725a04]
-updated: 02 Nov 2026
+  - vdb-api/internal/handler/package_search.go
+  - vdb-api/internal/handler/malware_registry.go
+  - vdb-api/internal/handler/pick_scan_state.go
+checked: [mcp-server@0609914, vdb-api@75f24e1]
+updated: 24 Dec 2026
 ---
 
 Ecosystem values for every package tool: `npm`, `pypi`, `go`, `cargo`, `rubygems`, `maven`, `packagist`, `nuget`. The ecosystem is a resolution hint sent as a query parameter. Full parameters: [Tool reference](/mcp-server/reference/tools/).
@@ -25,9 +28,10 @@ The check to run before adding a dependency. Each of up to `limit` packages (def
 | `exploitationSignals` | CrowdSec sightings, exploit count, CISA and VulnCheck KEV membership |
 | `eolStatus` | End-of-life status |
 | `scorecardScore` | OpenSSF scorecard |
+| `isMalware` | A live malware record names the package in the registry you asked for (`ecosystem`), or names no registry. A record about a package of the same name in another registry does not count. Without `ecosystem`, a record in any registry the package is in sets it. Null when not known |
 | `safeHarbour` | `recommendedVersions`, and `picks` when the ecosystem is known |
 | `versionCount` | Versions the VDB knows |
-| `versions` | Only with `includeVersions: true`: up to 10, each with its own `safeHarbour` |
+| `versions` | Only with `includeVersions: true`: up to 10, each with its own `safeHarbour`, judged by that version's own registry |
 
 `safeHarbour.picks`:
 
@@ -65,5 +69,7 @@ Resolves one purl, such as `pkg:npm/lodash@4.17.21` or `pkg:maven/org.apache.log
 | `no-version-in-purl` | The purl has no version, so the answer is package-level |
 
 `risk` carries `vulnerabilityCount`, `safeHarbourScore`, `maxSeverity`, `maxCvssScore`, `maxThreatExposure`, `exploitCount`, `inKev` and `isMalware`. Also returned: `hasMalware`, `scorecard`, `eol`, `advisories` and the package-level `safeHarbour`.
+
+Malware answers are per registry: `risk.isMalware` and `hasMalware` read the versions of the purl's registry, so malware in a package of the same name in another registry does not set them.
 
 purl types are mapped to VDB ecosystems: `golang` to `go`, `gem` to `rubygems`, `composer` to `packagist`, `crates` to `cargo`. Qualifiers and subpaths are dropped.
