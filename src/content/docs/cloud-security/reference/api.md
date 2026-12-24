@@ -15,7 +15,7 @@ The Resolve Platform calls these on the Vulnesis site API, under `https://www.vu
 | Method | Path | Does |
 |---|---|---|
 | `GET` | `/v1/integrations/aws` | The connection, or `{"connection": null}` |
-| `DELETE` | `/v1/integrations/aws[?force=true]` | Disconnect, one step per call |
+| `DELETE` | `/v1/integrations/aws[?force=true][&keepBucket=true]` | Disconnect, one step per call |
 | `POST` | `/v1/integrations/aws/iam-user` | Connect with an access key |
 | `GET` | `/v1/integrations/aws/policy` | The deploy policy to attach |
 | `PATCH` | `/v1/integrations/aws/advanced` | Private reporting opt-in, `{"enabled": bool}` |
