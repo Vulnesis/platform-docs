@@ -72,4 +72,4 @@ The same disk decides how the large daily runs perform afterwards. Size the mach
 
 ## First load
 
-Processors that import a whole source (a git repository or a full catalogue) read all of it on their first run, which takes far longer than later runs; a large first run can hit its deadline and take several runs to catch up. Others read only a recent window on every run, so their history comes from seeding, not from the first runs (see [Processors](/onprem/components/processors/#history-on-a-new-install)). To start faster, seed the database from an existing copy (the operator manual's "Seeding the database from an existing one"), then let the processors keep it current.
+Processors that import a whole source (a git repository or a full catalogue) read all of it on their first run, which takes far longer than later runs; a large first run can hit its deadline and take several runs to catch up. Others read only a recent window on every run, so their first runs bring no history (see [Processors](/onprem/components/processors/#history-on-a-new-install)). [Seeding](/onprem/install/6-seed/) isn't available yet.

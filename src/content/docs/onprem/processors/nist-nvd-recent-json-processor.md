@@ -6,7 +6,7 @@ order: 103
 group: "Vulnerability records"
 sources: ["processors.json@7c297161", "https://nvd.nist.gov/developers/vulnerabilities"]
 checked: ["vdb-manager@0186262c", "vdb-api@eb3f16f"]
-updated: "24 Dec 2026"
+updated: "25 Dec 2026"
 recommendedSchedule: "30 0/6 * * *"
 rawEndpoint: "none"
 ---
@@ -84,7 +84,7 @@ The published resources fit; the window is a few thousand records at most and is
 
 ## Depends on and feeds
 
-Runs independently. It shares the `nist-nvd` records with [NVD modified](/onprem/processors/nist-nvd-modified-json-processor/), which keeps them current after publication. Older NVD records are not loaded by either processor: seed the database from an existing one (onprem-k3s `db-ingest`) for history. [NVD deep dive](/onprem/processors/nvd-deepdive-processor/) measures these records.
+Runs independently. It shares the `nist-nvd` records with [NVD modified](/onprem/processors/nist-nvd-modified-json-processor/), which keeps them current after publication. Older NVD records are not loaded by either processor. [Seeding](/onprem/install/6-seed/) isn't available yet. [NVD deep dive](/onprem/processors/nvd-deepdive-processor/) measures these records.
 
 ## Use cases
 

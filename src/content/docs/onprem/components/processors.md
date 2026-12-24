@@ -4,7 +4,7 @@ description: "How processor images run: processors.json, the runtime contract, c
 order: 4
 sources: ["processors.json@d3bd31aa", "onprem-k3s/scripts/processors", "onprem-k3s/deploy/processors/common.yaml", "onprem-k3s/secrets.tsv", "vdb-manager/scripts/processors-manifest/exclude.tsv"]
 checked: ["onprem-k3s@f379ed3", "vdb-manager@d3bd31aa"]
-updated: "17 Dec 2026"
+updated: "25 Dec 2026"
 ---
 A processor is a short-lived job that fetches one source, maps it into the database and exits. Each has its own image and runs on a schedule. They are independent: run all of them, or only those your use needs.
 
@@ -110,7 +110,7 @@ Check: the run's log has a line at the start naming the source and `egress`, wit
 
 ## History on a new install
 
-Many processors read only a recent window of their source on scheduled runs (the last day, week or month, or a rolling feed) and some take their history only from a backfill mode that `processors.json` does not run. A new install therefore fills forward from the day it starts, not backwards. Each processor page says how far back it reaches. For full history, seed the database from an existing copy (see [PostgreSQL](/onprem/components/postgresql/#seeding-and-backups)), or run the backfill your fork needs by overriding that task's arguments for one run.
+Many processors read only a recent window of their source on scheduled runs (the last day, week or month, or a rolling feed) and some take their history only from a backfill mode that `processors.json` does not run. A new install therefore fills forward from the day it starts, not backwards. Each processor page says how far back it reaches. For full history, run the backfill your fork needs by overriding that task's arguments for one run. [Seeding](/onprem/install/6-seed/) isn't available yet.
 
 ## Choosing a subset
 
