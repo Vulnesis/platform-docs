@@ -11,7 +11,7 @@ sources:
   - vdb-api/internal/handler/package_search.go
   - vdb-api/internal/handler/malware_registry.go
   - vdb-api/internal/handler/pick_scan_state.go
-checked: [mcp-server@0609914, vdb-api@75f24e1]
+checked: [mcp-server@0609914, vdb-api@9b964a8]
 updated: 24 Dec 2026
 ---
 
@@ -28,7 +28,7 @@ The check to run before adding a dependency. Each of up to `limit` packages (def
 | `exploitationSignals` | CrowdSec sightings, exploit count, CISA and VulnCheck KEV membership |
 | `eolStatus` | End-of-life status |
 | `scorecardScore` | OpenSSF scorecard |
-| `isMalware` | A live malware record names the package in the registry you asked for (`ecosystem`), or names no registry. A record about a package of the same name in another registry does not count. Without `ecosystem`, a record in any registry the package is in sets it. Null when not known |
+| `isMalware` | Whether a live malware record names this package, not whether a given version is malware. It reads the registry you asked for (`ecosystem`), or every registry the package is in when no `ecosystem` is given. A record of one registry does not mark a package of the same name in another; a record that names no registry counts everywhere. Null when not known |
 | `safeHarbour` | `recommendedVersions`, and `picks` when the ecosystem is known |
 | `versionCount` | Versions the VDB knows |
 | `versions` | Only with `includeVersions: true`: up to 10, each with its own `safeHarbour`, judged by that version's own registry |

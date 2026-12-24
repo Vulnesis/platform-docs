@@ -3,8 +3,8 @@ title: Endpoint reference
 nav: Endpoints
 description: Every public v2 route of the VDB API, by resource, with its parameters, defaults, caps and plan gates. Paths are relative to https://api-vdb.vulnes.is/v2.
 order: 1
-sources: [vdb-api/main.go, vdb-api/internal/handler/openapi-v2.json, vdb-api/internal/handler/openapi-cli.json, vdb-api/internal/middleware/oasvalidate.go]
-checked: [vdb-api@df992c8]
+sources: [vdb-api/main.go, vdb-api/internal/handler/openapi-v2.json, vdb-api/internal/handler/malware_registry.go, vdb-api/internal/handler/npm_alias.go, vdb-api/internal/handler/npm_scope.go, vdb-api/internal/handler/openapi-cli.json, vdb-api/internal/middleware/oasvalidate.go]
+checked: [vdb-api@9b964a8]
 updated: 24 Dec 2026
 ---
 
@@ -139,6 +139,8 @@ The CLI's own routes (`/v2/cli.*`) and `POST /v2/cloud.inventory` are described 
 | POST | `/packages/refresh` | JSON body: `packages`* (1 to 50, each `name`*, `ecosystem`*, `version`) | Refresh packages from their registries and recompute Safe Harbour. Pro per package; per-package cooldown and per-organisation daily cap |
 | GET | `/packages/free-demo` | | Packages whose Safe Harbour data is free on every plan. **Open** |
 | GET | `/malware/{ecosystem}/{package}` | `{ecosystem}` one of `npm`, `pypi`, `go`, `golang`, `maven`, `cargo`, `crates`, `rubygems`, `nuget`, `packagist`, `composer`, `pub`, `hex`, `vscode`, `openvsx` | Known malware for a package, with threat-actor attribution. Pro fields |
+
+Malware flags are per registry: a malware record of one registry does not mark a package of the same name in another, and a record that names no registry counts everywhere. In `/packages/search`, `/packages` and `/packages/org`, `isMalware` says a live malware record names the package, and `malwareEcosystems` lists the registries whose package of that name has one. In a scan, an npm alias (`npm:<name>@<range>`) is judged by the package it installs, and npm names keep their scope.
 
 ## Inputs
 
