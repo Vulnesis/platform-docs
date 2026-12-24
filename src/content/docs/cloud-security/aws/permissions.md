@@ -72,7 +72,11 @@ Each is attached only while its source is on, and the presence of the policy on 
 
 ## The deploy policy
 
-The policy for the [access key connector](/cloud-security/aws/connect-access-key/) and for the `VulnetixCloudscanDeploy` role. Get the current document with `GET /v1/integrations/aws/policy`. Replace `<your-account-id>` before you attach it.
+The policy for the [access key connector](/cloud-security/aws/connect-access-key/) and for the `VulnetixCloudscanDeploy` role. Get the current document with `GET /v1/integrations/aws/policy`. Replace `<your-account-id>` before you attach it, and leave `${aws:PrincipalAccount}` as it is: AWS fills it in.
+
+For the IAM user, create a customer managed policy from it. It has about 4,400 characters, more than the 2,048 AWS allows in the inline policies of a user.
+
+In Terraform write `$${aws:PrincipalAccount}`, and inside `Fn::Sub` in CloudFormation `${!aws:PrincipalAccount}`, or the text is replaced before it reaches AWS.
 
 ```json
 {
@@ -111,7 +115,7 @@ The policy for the [access key connector](/cloud-security/aws/connect-access-key
         "s3:DeleteObjectVersion"],
       "Resource": ["arn:aws:s3:::vulnetix-cloudtrail-<your-account-id>",
         "arn:aws:s3:::vulnetix-cloudtrail-<your-account-id>/*"],
-      "Condition": { "StringEquals": { "aws:ResourceAccount": "<your-account-id>" } } },
+      "Condition": { "StringEquals": { "aws:ResourceAccount": "${aws:PrincipalAccount}" } } },
     { "Sid": "CreateTheLoggingPipeline", "Effect": "Allow",
       "Action": ["cloudtrail:CreateTrail", "cloudtrail:DeleteTrail", "cloudtrail:UpdateTrail", "cloudtrail:DescribeTrails",
         "cloudtrail:GetTrail", "cloudtrail:GetTrailStatus", "cloudtrail:StartLogging", "cloudtrail:StopLogging",

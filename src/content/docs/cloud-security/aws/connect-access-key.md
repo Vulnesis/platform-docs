@@ -14,7 +14,7 @@ To deploy the bootstrap stack with Terraform or OpenTofu instead, use the [`aws-
 
 ## Steps
 
-1. Create an IAM user for Vulnesis in the account and attach the policy the drawer shows. It is generated from the stacks, so it cannot drift from what they need. Fetch it yourself with `GET /v1/integrations/aws/policy`; before a key is accepted, the account id in its ARNs is `*`.
+1. Create a customer managed policy from the JSON the drawer shows, then an IAM user for Vulnesis with that policy attached. As an inline policy of a user it is too long for AWS. It is generated from the stacks, so it cannot drift from what they need. Fetch it yourself with `GET /v1/integrations/aws/policy`; before a key is accepted, the account id in its ARNs is `*`.
 2. Create an access key for that user.
 3. In the Resolve Platform, open **Integrations > AWS**, choose **Access key**, and enter the access key id, the secret access key and the region to deploy into.
 4. Vulnesis calls `sts:GetCallerIdentity` with the key. The account id comes from that answer, never from the form, so a key can only connect the account it belongs to.
