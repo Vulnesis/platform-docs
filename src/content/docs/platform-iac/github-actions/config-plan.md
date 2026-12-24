@@ -4,8 +4,8 @@ nav: "config-plan"
 description: "The Vulnesis/cli/config-plan GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 1
 sources: [cli/config-plan/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/config-plan.md]
-checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 Installs the CLI, plans the [Platform IaC](/platform-iac/) documents against the config engine, writes the plan to the job summary and, on a pull request, to one comment. With `validate-only: true` it runs [`vulnesis config validate`](/platform-iac/cli/validate/) offline instead.
@@ -13,7 +13,7 @@ Installs the CLI, plans the [Platform IaC](/platform-iac/) documents against the
 ```yaml
 steps:
   - uses: actions/checkout@v5
-  - uses: Vulnesis/cli/config-plan@v0.0.1
+  - uses: Vulnesis/cli/config-plan@v0
     with:
       org-id: ${{ secrets.VULNESIS_ORG_ID }}
       api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -76,7 +76,7 @@ jobs:
       pull-requests: write     # the plan comment
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/config-plan@v0.0.1
+      - uses: Vulnesis/cli/config-plan@v0
         id: plan
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}

@@ -3,9 +3,9 @@ title: Sensor on hosts, and the exec guard
 description: Install vulnesis-sensor as a systemd service on EC2 or EMR with SSM, and use vulnesis-sensor run to refuse execs where there is no eBPF, such as Fargate.
 order: 5
 nav: EC2, EMR, exec guard
-sources: [cli/deploy/sensor/install.sh, cli/deploy/sensor/ssm-document.yaml, cli/deploy/sensor/README.md, cli/cmd/vulnetix-sensor/main.go, cli/internal/sensor/execguard]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+sources: [cli/deploy/sensor/install.sh, cli/deploy/sensor/ssm-document.yaml, cli/deploy/sensor/README.md, cli/cmd/vulnesis-sensor/main.go, cli/internal/sensor/execguard]
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 ## Enroll instead
@@ -14,11 +14,11 @@ updated: 02 Nov 2026
 
 ```bash
 # A person, after vulnesis auth login --store home
-curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.0.1/deploy/sensor/install.sh \
+curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.6.2/deploy/sensor/install.sh \
   | sudo sh -s -- --enroll --from-cli-login
 
 # A host, with an MDM integration key in /etc/vulnesis-sensor/mdm.key
-curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.0.1/deploy/sensor/install.sh \
+curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.6.2/deploy/sensor/install.sh \
   | sudo sh -s -- --enroll --mdm-key /etc/vulnesis-sensor/mdm.key --integration <integration-uuid> --kid <kid>
 ```
 
@@ -27,7 +27,7 @@ See [Your own laptop](/virtual-patching/sensor/byod-laptop/) and [At scale](/vir
 ## Any Linux host
 
 ```bash
-VERSION=v0.0.1 ARCH=amd64     # or arm64
+VERSION=v0.6.2 ARCH=amd64     # or arm64
 curl -fsSLO "https://github.com/Vulnesis/cli/releases/download/$VERSION/vulnesis-sensor-linux-$ARCH"
 curl -fsSL "https://github.com/Vulnesis/cli/releases/download/$VERSION/checksums.txt" \
   | grep " \*\?vulnesis-sensor-linux-$ARCH\$" | sha256sum -c -
@@ -45,7 +45,7 @@ install.sh <version> <feed-url> <feed-key> [mode] [listen] [upstream]
 
 | Argument | Default | |
 |---|---|---|
-| `version` | required | A CLI release tag, e.g. `v0.0.1` |
+| `version` | required | A CLI release tag, e.g. `v0.6.2` |
 | `feed-url` | required | A published feed URL |
 | `feed-key` | required | The feed public key, base64 |
 | `mode` | `monitor` | `monitor`, `guard` or `enforce` |
@@ -55,9 +55,9 @@ The unit always starts the egress proxy on `127.0.0.1:3128`; set `HTTPS_PROXY` f
 
 ```bash
 sudo install -m 0600 /dev/null /etc/vulnesis-sensor.env
-printf 'VULNETIX_ORG_ID=%s\nVULNETIX_API_KEY=%s\n' "<org-uuid>" "<hmac>" | sudo tee /etc/vulnesis-sensor.env >/dev/null
-curl -fsSLO https://raw.githubusercontent.com/Vulnesis/cli/v0.0.1/deploy/sensor/install.sh
-sudo sh install.sh v0.0.1 https://vulnes.is/feeds/<org-uuid>/<feed-uuid> <feed-key> monitor
+printf 'VULNESIS_ORG_ID=%s\nVULNESIS_API_KEY=%s\n' "<org-uuid>" "<hmac>" | sudo tee /etc/vulnesis-sensor.env >/dev/null
+curl -fsSLO https://raw.githubusercontent.com/Vulnesis/cli/v0.6.2/deploy/sensor/install.sh
+sudo sh install.sh v0.6.2 https://vulnes.is/feeds/<org-uuid>/<feed-uuid> <feed-key> monitor
 systemctl status vulnesis-sensor
 ```
 
@@ -86,7 +86,7 @@ aws ssm create-document --name VulnetixSensorInstall --document-type Command \
 
 aws ssm send-command --document-name VulnetixSensorInstall \
   --targets Key=tag:vulnesis-sensor,Values=on \
-  --parameters Version=v0.0.1,FeedUrl=https://vulnes.is/feeds/<org-uuid>/<feed-uuid>,FeedKey=<feed-key>,Mode=monitor
+  --parameters Version=v0.6.2,FeedUrl=https://vulnes.is/feeds/<org-uuid>/<feed-uuid>,FeedKey=<feed-key>,Mode=monitor
 ```
 
 The instance role needs `secretsmanager:GetSecretValue` on the secret, and the host needs `python3` and the AWS CLI. Use a State Manager association with the same document to keep new instances covered.
@@ -105,7 +105,7 @@ Use it as the container entrypoint, with the binary copied into your image:
 
 ```dockerfile
 FROM <your app image>
-COPY --from=<registry>/vulnesis-sensor:v0.0.1 /usr/local/bin/vulnesis-sensor /usr/local/bin/vulnesis-sensor
+COPY --from=<registry>/vulnesis-sensor:v0.6.2 /usr/local/bin/vulnesis-sensor /usr/local/bin/vulnesis-sensor
 ENTRYPOINT ["/usr/local/bin/vulnesis-sensor", "run", "--mode", "guard", \
             "--feed", "https://vulnes.is/feeds/<org-uuid>/<feed-uuid>", "--"]
 CMD ["/app/server"]

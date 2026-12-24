@@ -4,8 +4,8 @@ nav: File permissions
 description: The modes the CLI sets on credential files, what it checks on read, and how to keep credentials out of repositories, images, logs and shell history.
 order: 7
 sources: [cli/pkg/auth/credentials.go, cli/pkg/auth/netrc.go, cli/pkg/auth/keyring.go]
-checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 ## What the CLI sets and checks
@@ -85,7 +85,7 @@ In order of preference:
      -e HOME=/tmp -e VULNESIS_ORG_ID \
      -v "$PWD/secrets/vulnetix_api_key:/run/secrets/vulnetix_api_key:ro" \
      -v "$PWD:/workspace" -w /workspace \
-     registry.example.com/ci/vulnesis:0.0.1 \
+     registry.example.com/ci/vulnesis:0.6.2 \
      sh -c 'VULNESIS_API_KEY="$(cat /run/secrets/vulnetix_api_key)" exec vulnesis scan'
    ```
 3. **A BuildKit secret during `docker build`**, never stored in a layer:

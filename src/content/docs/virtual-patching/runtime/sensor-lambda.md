@@ -4,8 +4,8 @@ description: Add the vulnesis-sensor layer to a function so API Gateway and func
 order: 4
 nav: Lambda layer
 sources: [cli/cmd/vulnetix-sensor/lambda.go, cli/deploy/sensor/lambda/build-layer.sh, cli/deploy/sensor/lambda/wrapper, cli/deploy/sensor/lambda/extensions/vulnetix-sensor, cli/internal/sensor/lambdaext/lambdaext.go, cli/.github/workflows/release.yml]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 Lambda has no kernel hooks and no port in front of a function, so the sensor runs as an external extension and sits on the Runtime API. When the runtime asks for its next invocation, the sensor reads the event first. An API Gateway (REST or HTTP API) or function URL event is checked as an HTTP request. A blocked or held request is answered with a `403` on the function's behalf and the handler never runs. Any other event passes through untouched.
@@ -23,7 +23,7 @@ Every CLI release attaches `vulnesis-sensor-lambda-layer-amd64.zip` and `vulnesi
 Publish it in your account, matching the function's architecture (`arm64` is Graviton, `amd64` is `x86_64`):
 
 ```bash
-VERSION=v0.0.1 ARCH=arm64
+VERSION=v0.6.2 ARCH=arm64
 curl -fsSLO "https://github.com/Vulnesis/cli/releases/download/$VERSION/vulnesis-sensor-lambda-layer-$ARCH.zip"
 curl -fsSL "https://github.com/Vulnesis/cli/releases/download/$VERSION/checksums.txt" | grep "lambda-layer-$ARCH.zip" | sha256sum -c -
 
@@ -33,7 +33,7 @@ aws lambda publish-layer-version \
   --compatible-architectures "$( [ $ARCH = arm64 ] && echo arm64 || echo x86_64 )"
 ```
 
-To build it yourself from the CLI repository: `deploy/sensor/lambda/build-layer.sh arm64 v0.0.1 dist/`.
+To build it yourself from the CLI repository: `deploy/sensor/lambda/build-layer.sh arm64 v0.6.2 dist/`.
 
 ## Configure the function
 

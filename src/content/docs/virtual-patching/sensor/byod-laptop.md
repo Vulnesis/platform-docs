@@ -4,8 +4,8 @@ description: Install vulnesis-sensor on a Linux laptop you use, enroll it with y
 order: 1
 nav: Your own laptop
 sources: [vdb-site/docs/sensor-provisioning-api.md, cli/cmd/vulnetix-sensor/main.go, cli/deploy/sensor/install.sh, cli/cmd/auth.go]
-checked: [cli@c77a7656d, vdb-site@1a06d67]
-updated: 23 Dec 2026
+checked: [cli@db5640c7a, vdb-site@1a06d67]
+updated: 25 Dec 2026
 ---
 
 Your sign-in decides which [provisioning profile](/virtual-patching/sensor/provisioning-profiles/) the laptop gets. The profile, not you, sets the sensor's mode, feeds and protection level.
@@ -32,7 +32,7 @@ The key the login mints names you as a person. A tenant org key or a service acc
 ## 3. Install and enroll
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.0.1/deploy/sensor/install.sh \
+curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.6.2/deploy/sensor/install.sh \
   | sudo sh -s -- --enroll --from-cli-login
 ```
 

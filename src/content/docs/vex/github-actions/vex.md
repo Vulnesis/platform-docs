@@ -4,8 +4,8 @@ nav: "vex"
 description: "The Vulnesis/cli/vex GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 1
 sources: [cli/vex/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/vex.md]
-checked: [cli@v4.24.2]
-updated: 03 Nov 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 Installs the CLI and runs [`vulnesis vex`](/vex/commands/ls-validate-merge/) with the subcommand in `vex-command`: `validate` (the default), `ls`, `merge` or `apply`. File names and flags go in `args`.
@@ -13,7 +13,7 @@ Installs the CLI and runs [`vulnesis vex`](/vex/commands/ls-validate-merge/) wit
 ```yaml
 steps:
   - uses: actions/checkout@v5
-  - uses: Vulnesis/cli/vex@v0.0.1
+  - uses: Vulnesis/cli/vex@v0
     with:
       org-id: ${{ secrets.VULNESIS_ORG_ID }}
       api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -76,7 +76,7 @@ jobs:
       attestations: write
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/vex@v0.0.1
+      - uses: Vulnesis/cli/vex@v0
         with:
           vex-command: validate
           args: vex/openvex.json
@@ -97,7 +97,7 @@ jobs:
 The built-in `artifact-name` and `attest` inputs are the short form. To control those steps yourself, use the outputs. The action's last step fails the job with the command's exit code, so later steps need `if: ${{ !cancelled() }}`; the example turns the failure off and re-raises it at the end.
 
 ```yaml
-      - uses: Vulnesis/cli/vex@v0.0.1
+      - uses: Vulnesis/cli/vex@v0
         id: vulnetix
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}

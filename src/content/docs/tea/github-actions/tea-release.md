@@ -4,8 +4,8 @@ nav: "tea-release"
 description: "The Vulnesis/cli/tea-release GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 1
 sources: [cli/tea-release/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/tea-release.md]
-checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 Installs the CLI and runs [`vulnesis tea release`](/tea/cli/release/), which publishes a product release and its files to the Transparency Exchange API. It needs a Pro plan.
@@ -13,7 +13,7 @@ Installs the CLI and runs [`vulnesis tea release`](/tea/cli/release/), which pub
 ```yaml
 steps:
   - uses: actions/checkout@v5
-  - uses: Vulnesis/cli/tea-release@v0.0.1
+  - uses: Vulnesis/cli/tea-release@v0
     with:
       tea-files: dist/*.cdx.json
 ```
@@ -85,13 +85,13 @@ jobs:
       attestations: write
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/sbom@v0.0.1
+      - uses: Vulnesis/cli/sbom@v0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
           artifact-name: sbom
           attest: true
-      - uses: Vulnesis/cli/tea-release@v0.0.1
+      - uses: Vulnesis/cli/tea-release@v0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}

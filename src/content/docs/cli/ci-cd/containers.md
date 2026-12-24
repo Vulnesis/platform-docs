@@ -4,8 +4,8 @@ nav: Containers
 description: Build an image with the Vulnesis CLI, run it against a mounted project with Docker or rootless Podman, and run scans as Kubernetes Jobs and CronJobs.
 order: 9
 sources: [cli/install.sh, cli/Dockerfile, cli/internal/config/config.go, cli/cmd/memory_limit.go]
-checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 Vulnesis does not publish a CLI container image. The repository's `Dockerfile` builds from source, which needs access to a private module, so build an image from the release binary instead.
@@ -14,7 +14,7 @@ Vulnesis does not publish a CLI container image. The repository's `Dockerfile` b
 
 ```dockerfile
 FROM alpine:3.20
-ARG VULNESIS_VERSION=v0.0.1
+ARG VULNESIS_VERSION=v0.6.2
 RUN apk add --no-cache ca-certificates curl git \
  && curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir /usr/local/bin --version "${VULNESIS_VERSION}" \
  && adduser -D -u 10001 scanner
@@ -24,7 +24,7 @@ ENTRYPOINT ["vulnesis"]
 ```
 
 ```sh
-docker build -t registry.example.com/ci/vulnesis:0.0.1 .
+docker build -t registry.example.com/ci/vulnesis:0.6.2 .
 ```
 
 The install step verifies the binary against the release checksums. Rebuild to update; `vulnesis update` inside a container is pointless, and the update check does not run there.
@@ -35,7 +35,7 @@ The install step verifies the binary against the release checksums. Rebuild to u
 docker run --rm \
   -e VULNESIS_ORG_ID -e VULNESIS_API_KEY \
   -v "$PWD:/workspace" \
-  registry.example.com/ci/vulnesis:0.0.1 \
+  registry.example.com/ci/vulnesis:0.6.2 \
   scan --fail-on high -o /workspace/dist/sbom.cdx.json
 ```
 
@@ -52,7 +52,7 @@ podman run --rm \
   -e VULNESIS_ORG_ID -e VULNESIS_API_KEY \
   -v "$PWD:/workspace:Z" \
   --userns=keep-id \
-  registry.example.com/ci/vulnesis:0.0.1 \
+  registry.example.com/ci/vulnesis:0.6.2 \
   scan --fail-on high
 ```
 
@@ -89,7 +89,7 @@ spec:
           volumeMounts: [{ name: workspace, mountPath: /workspace }]
       containers:
         - name: vulnetix
-          image: registry.example.com/ci/vulnesis:0.0.1
+          image: registry.example.com/ci/vulnesis:0.6.2
           args: ["scan", "--path", "/workspace", "--fail-on", "high"]
           env:
             - name: HOME

@@ -4,8 +4,8 @@ description: Run vulnesis-sensor in the same Kubernetes pod or ECS task as your 
 order: 2
 nav: Sidecar (EKS, ECS)
 sources: [cli/deploy/sensor/kubernetes-sidecar.yaml, cli/deploy/sensor/ecs-sidecar.json, cli/deploy/sensor/Dockerfile, cli/cmd/vulnetix-sensor/main.go]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 The sensor listens on the port your load balancer or Service targets, inspects each request against the feed's `MODSECURITY` and `REGEX_L7` rules, and forwards to the app on localhost. The app sends its outbound calls through the sensor's egress proxy, which checks them against the feed's `STIX` and `OPENIOC` indicators.
@@ -19,8 +19,8 @@ Build and push the image first: no image is published.
 
 ```bash
 git clone https://github.com/Vulnesis/cli && cd cli
-docker build -f deploy/sensor/Dockerfile --build-arg VERSION=v0.0.1 -t <registry>/vulnesis-sensor:v0.0.1 .
-docker push <registry>/vulnesis-sensor:v0.0.1
+docker build -f deploy/sensor/Dockerfile --build-arg VERSION=v0.6.2 -t <registry>/vulnesis-sensor:v0.6.2 .
+docker push <registry>/vulnesis-sensor:v0.6.2
 ```
 
 ## Kubernetes (EKS or any cluster)
@@ -45,7 +45,7 @@ spec:
     spec:
       containers:
         - name: vulnesis-sensor
-          image: <registry>/vulnesis-sensor:v0.0.1
+          image: <registry>/vulnesis-sensor:v0.6.2
           args:
             - --mode=guard
             - --listen=:8080
@@ -103,7 +103,7 @@ Container definitions for the task. The load balancer target group points at the
   "containerDefinitions": [
     {
       "name": "vulnesis-sensor",
-      "image": "<registry>/vulnesis-sensor:v0.0.1",
+      "image": "<registry>/vulnesis-sensor:v0.6.2",
       "essential": true,
       "portMappings": [{ "containerPort": 8080, "protocol": "tcp" }],
       "command": [

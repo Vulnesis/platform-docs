@@ -4,8 +4,8 @@ nav: Overlay files
 description: Merge your own CycloneDX fragment into the document the CLI writes, to add suppliers, services, annotations and vulnerability analysis, and how members merge.
 order: 5
 sources: [cli/internal/cdx/overlay.go, cli/internal/cdx/authorship.go, cli/internal/cdx/merge.go, cli/cmd/cdx.go, cli/cmd/scan.go, cli/tools/actiongen/spec.go, vdb-cyclonedx/rawpassthrough.go]
-checked: [cli@c77a7656d, vdb-cyclonedx@v0.17.0]
-updated: 23 Dec 2026
+checked: [cli@db5640c7a, vdb-cyclonedx@v0.17.0]
+updated: 25 Dec 2026
 ---
 
 An overlay is a CycloneDX JSON file holding the parts of the document only you know: the supplier of a dependency, the services the code calls, how complete the inventory is, a reviewer's note, a decision about a vulnerability. The CLI merges it into the document it built, then validates the result.
@@ -135,7 +135,7 @@ vulnesis bom validate .vulnesis/sbom.cdx.json
 The [sbom](/sbom/github-actions/sbom/), [aibom](/sbom/github-actions/aibom/) and [cbom](/sbom/github-actions/cbom/) actions take the values that contain spaces as inputs, one per line where several are allowed:
 
 ```yaml
-- uses: Vulnesis/cli/sbom@v0.0.1
+- uses: Vulnesis/cli/sbom@v0
   with:
     bom-manufacturer: Acme Ltd
     bom-author: |

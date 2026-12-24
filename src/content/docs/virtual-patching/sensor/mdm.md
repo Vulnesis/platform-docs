@@ -4,8 +4,8 @@ description: Enrol vulnesis-sensor on managed Linux devices with no sign-in, usi
 order: 3
 nav: MDM
 sources: [vdb-site/docs/sensor-provisioning-api.md, cli/cmd/vulnetix-sensor/provision_cmds.go, cli/internal/sensor/provision/client.go, cli/deploy/sensor/install.sh]
-checked: [cli@4c8c3b7, vdb-site@1a06d67]
-updated: 03 Nov 2026
+checked: [cli@db5640c7a, vdb-site@1a06d67]
+updated: 25 Dec 2026
 ---
 
 An MDM enrollment needs no person at the device. The MDM puts a private signing key on the device and runs the installer as root; the sensor signs its own enrollment with the key, and the site gives it a credential from the profile that lists the integration.
@@ -35,7 +35,7 @@ Every provider below runs this script as root, with `MDM_KEY` set however the pr
 #!/bin/sh
 # vulnesis-sensor-enroll.sh: run as root.
 set -eu
-VERSION=v0.0.1
+VERSION=v0.6.2
 INTEGRATION=<integration-uuid>
 KID=<kid>
 MDM_KEY="${MDM_KEY:-<private-key-base64>}"
@@ -122,7 +122,7 @@ The full Ansible playbook is on [At scale](/virtual-patching/sensor/iac/#ansible
 - ansible.builtin.copy: { dest: /etc/vulnesis-sensor/mdm.key, content: "{{ vulnetix_mdm_key }}\n", mode: "0600" }
   no_log: true
 - ansible.builtin.shell: >
-    curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.0.1/deploy/sensor/install.sh
+    curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.6.2/deploy/sensor/install.sh
     | sh -s -- --enroll --mdm-key /etc/vulnesis-sensor/mdm.key --integration {{ vulnetix_integration }} --kid {{ vulnetix_kid }}
   args: { creates: /etc/vulnesis-sensor/credential }
 ```
@@ -132,7 +132,7 @@ Puppet:
 ```puppet
 file { ['/etc/vulnesis-sensor']: ensure => directory, mode => '0755' }
 file { '/etc/vulnesis-sensor/mdm.key': content => Sensitive(lookup('vulnetix::mdm_key')), mode => '0600', show_diff => false }
-exec { 'vulnesis-sensor-enroll': command => '/bin/sh -c "curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.0.1/deploy/sensor/install.sh | sh -s -- --enroll --mdm-key /etc/vulnesis-sensor/mdm.key --integration <uuid> --kid <kid>"', creates => '/etc/vulnesis-sensor/credential', require => File['/etc/vulnesis-sensor/mdm.key'] }
+exec { 'vulnesis-sensor-enroll': command => '/bin/sh -c "curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.6.2/deploy/sensor/install.sh | sh -s -- --enroll --mdm-key /etc/vulnesis-sensor/mdm.key --integration <uuid> --kid <kid>"', creates => '/etc/vulnesis-sensor/credential', require => File['/etc/vulnesis-sensor/mdm.key'] }
 ```
 
 Chef:
@@ -140,7 +140,7 @@ Chef:
 ```ruby
 directory '/etc/vulnesis-sensor' do mode '0755' end
 file '/etc/vulnesis-sensor/mdm.key' do content data_bag_item('vulnetix', 'sensor')['mdm_key']; mode '0600'; sensitive true end
-execute 'vulnesis-sensor-enroll' do command 'curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.0.1/deploy/sensor/install.sh | sh -s -- --enroll --mdm-key /etc/vulnesis-sensor/mdm.key --integration <uuid> --kid <kid>'; creates '/etc/vulnesis-sensor/credential' end
+execute 'vulnesis-sensor-enroll' do command 'curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.6.2/deploy/sensor/install.sh | sh -s -- --enroll --mdm-key /etc/vulnesis-sensor/mdm.key --integration <uuid> --kid <kid>'; creates '/etc/vulnesis-sensor/credential' end
 ```
 
 Salt:
@@ -149,7 +149,7 @@ Salt:
 /etc/vulnesis-sensor/mdm.key:
   file.managed: [{ contents_pillar: vulnetix:mdm_key }, { mode: "0600" }, { makedirs: true }, { show_changes: false }]
 vulnesis-sensor-enroll:
-  cmd.run: [{ name: "curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.0.1/deploy/sensor/install.sh | sh -s -- --enroll --mdm-key /etc/vulnesis-sensor/mdm.key --integration <uuid> --kid <kid>" }, { creates: /etc/vulnesis-sensor/credential }, { require: [{ file: /etc/vulnesis-sensor/mdm.key }] }]
+  cmd.run: [{ name: "curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.6.2/deploy/sensor/install.sh | sh -s -- --enroll --mdm-key /etc/vulnesis-sensor/mdm.key --integration <uuid> --kid <kid>" }, { creates: /etc/vulnesis-sensor/credential }, { require: [{ file: /etc/vulnesis-sensor/mdm.key }] }]
 ```
 
 ## Jamf

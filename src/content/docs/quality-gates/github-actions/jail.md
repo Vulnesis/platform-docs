@@ -4,8 +4,8 @@ nav: "jail"
 description: "The Vulnesis/cli/jail GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 1
 sources: [cli/jail/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/jail.md]
-checked: [cli@v4.24.2]
-updated: 03 Nov 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 Installs the CLI and runs [`vulnesis jail`](/quality-gates/jail/in-ci/), which assesses the repository against the organisation's jail policy using the scan snapshots already uploaded. It needs credentials.
@@ -13,7 +13,7 @@ Installs the CLI and runs [`vulnesis jail`](/quality-gates/jail/in-ci/), which a
 ```yaml
 steps:
   - uses: actions/checkout@v5
-  - uses: Vulnesis/cli/jail@v0.0.1
+  - uses: Vulnesis/cli/jail@v0
     with:
       org-id: ${{ secrets.VULNESIS_ORG_ID }}
       api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -74,7 +74,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/sca@v0.0.1
+      - uses: Vulnesis/cli/sca@v0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -87,7 +87,7 @@ jobs:
       attestations: write
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/jail@v0.0.1
+      - uses: Vulnesis/cli/jail@v0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -111,7 +111,7 @@ jobs:
 The built-in `artifact-name` and `attest` inputs are the short form. To control those steps yourself, use the outputs. The action's last step fails the job with the command's exit code, so later steps need `if: ${{ !cancelled() }}`; the example turns the failure off and re-raises it at the end.
 
 ```yaml
-      - uses: Vulnesis/cli/jail@v0.0.1
+      - uses: Vulnesis/cli/jail@v0
         id: vulnetix
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}

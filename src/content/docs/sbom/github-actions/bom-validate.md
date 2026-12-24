@@ -4,8 +4,8 @@ nav: "bom-validate"
 description: "The Vulnesis/cli/bom-validate GitHub Action: inputs, outputs and a workflow."
 order: 46
 sources: [cli/bom-validate/action.yml, cli/tools/actiongen/spec.go, cli/tools/actiongen/catalog.go]
-checked: [cli@v4.24.2]
-updated: 06 Nov 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 generated: true
 ---
 
@@ -19,7 +19,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/bom-validate@v0.0.1
+      - uses: Vulnesis/cli/bom-validate@v0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -40,7 +40,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/bom-validate@v0.0.1
+      - uses: Vulnesis/cli/bom-validate@v0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -61,7 +61,7 @@ jobs:
       attestations: write
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/bom-validate@v0.0.1
+      - uses: Vulnesis/cli/bom-validate@v0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -81,7 +81,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/bom-validate@v0.0.1
+      - uses: Vulnesis/cli/bom-validate@v0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -99,7 +99,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/bom-validate@v0.0.1
+      - uses: Vulnesis/cli/bom-validate@v0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -117,7 +117,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/bom-validate@v0.0.1
+      - uses: Vulnesis/cli/bom-validate@v0
         with:
           fail-on-findings: false
 ```

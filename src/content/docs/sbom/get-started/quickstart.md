@@ -4,8 +4,8 @@ nav: Quickstart
 description: Generate a CycloneDX SBOM with vulnesis cdx, name your organisation and supplier in it, check its completeness, and sign it in CI.
 order: 1.5
 sources: [cli/cmd/cdx.go, cli/cmd/bom.go, cli/internal/bom/quality.go, cli/internal/scanopts/authorship.go, cli/internal/cdx/authorship.go, cli/sbom/action.yml]
-checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 This page takes a repository from no SBOM to a signed CycloneDX document that says who made it. Every step but the last runs locally with no network calls.
@@ -83,7 +83,7 @@ permissions:
   id-token: write
 steps:
   - uses: actions/checkout@v5
-  - uses: Vulnesis/cli/sbom@v0.0.1
+  - uses: Vulnesis/cli/sbom@v0
     with:
       sign: true
       bom-manufacturer: Acme Ltd

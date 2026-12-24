@@ -4,8 +4,8 @@ nav: "upload"
 description: "The Vulnesis/cli/upload GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 3
 sources: [cli/upload/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/upload.md]
-checked: [cli@v4.24.2]
-updated: 03 Nov 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 Installs the CLI and runs [`vulnesis upload`](/cli/commands/upload/), which sends one report another tool wrote (CycloneDX, SPDX, SARIF, OpenVEX or CSAF VEX) to Vulnetix. It needs credentials; community mode stores nothing.
@@ -13,7 +13,7 @@ Installs the CLI and runs [`vulnesis upload`](/cli/commands/upload/), which send
 ```yaml
 steps:
   - uses: actions/checkout@v5
-  - uses: Vulnesis/cli/upload@v0.0.1
+  - uses: Vulnesis/cli/upload@v0
     with:
       upload-file: build/sbom.cdx.json
 ```
@@ -84,7 +84,7 @@ jobs:
       - uses: actions/attest-build-provenance@v4
         with:
           subject-path: build/sbom.cdx.json
-      - uses: Vulnesis/cli/upload@v0.0.1
+      - uses: Vulnesis/cli/upload@v0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}

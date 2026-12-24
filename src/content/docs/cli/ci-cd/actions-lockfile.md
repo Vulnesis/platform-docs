@@ -3,8 +3,8 @@ title: Lockfiles and pinning
 description: Use the Vulnesis actions with GitHub Actions lockfiles and SHA pins, and how each action ref selects the CLI binary it installs.
 order: 3
 sources: [cli/action-lib/install.sh, cli/.github/workflows/auto-version.yml, cli/.github/workflows/release.yml]
-checked: [cli@v4.23.0]
-updated: 05 Nov 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 The Vulnesis actions work with GitHub's [workflow lockfile](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles), `.github/workflows/actions.lock`.
@@ -15,7 +15,7 @@ gh actions-lock
 gh actions-lock --verify
 ```
 
-Refs such as `Vulnesis/cli/sast/python@v0.0.1` narrow to the exact release, and nested paths lock like any other. The third-party actions the composites use are pinned by commit SHA and locked with them.
+Refs such as `Vulnesis/cli/sast/python@v0.6.2` narrow to the exact release, and nested paths lock like any other. The third-party actions the composites use are pinned by commit SHA and locked with them.
 
 ## Local actions
 
@@ -42,7 +42,7 @@ A lock freezes an action's commit. It does not freeze what that commit downloads
 | `version` input | Installs |
 |---|---|
 | empty (the default) | The release this action ref was cut from |
-| `v0.0.1` | That release |
+| `v0.6.2` | That release |
 | `v0` or `latest` | Whatever is newest when the job runs. A lock cannot freeze this |
 
 So leave `version` empty on a locked or SHA-pinned workflow. The action, its scripts and the binary then all come from one release.

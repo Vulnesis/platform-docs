@@ -4,8 +4,8 @@ nav: Quickstart
 description: Read a product's releases and artifacts from a TEA server with vulnesis tea, then publish your own release with tea release or the tea-release action.
 order: 1.5
 sources: [cli/cmd/tea.go, cli/cmd/tea_release.go, cli/pkg/tea/client.go, cli/tea-release/action.yml]
-checked: [cli@v4.17.1]
-updated: 23 Dec 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 This page reads a published release from the Vulnesis TEA server, then publishes a release of your own with its SBOM and VEX.
@@ -96,7 +96,7 @@ jobs:
         with:
           fetch-depth: 0          # the release date is the tagged commit's date
       # ... your build steps write dist/
-      - uses: Vulnesis/cli/tea-release@v0.0.1
+      - uses: Vulnesis/cli/tea-release@v0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}

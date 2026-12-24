@@ -4,14 +4,14 @@ nav: Install
 description: Install the vulnesis binary with the install script, Homebrew, Scoop or a direct download, keep it current, and remove it.
 order: 2
 sources: [cli/install.sh, cli/internal/update/updater.go, cli/internal/update/checker.go, cli/internal/update/state.go, cli/cmd/root.go, cli/flake.nix, cli/go.mod, cli/.github/workflows/release.yml, homebrew-tap/Formula/vulnetix.rb, homebrew-tap/Formula/crit-validate.rb, ietf-crit-spec/README.rst, scoop-bucket/bucket/vulnetix.json]
-checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 Every release publishes prebuilt binaries to [GitHub Releases](https://github.com/Vulnesis/cli/releases). The install script, Homebrew and Scoop all install those same binaries.
 
 > [!CAREFUL] Renamed from `vulnetix`
-> The binary was called `vulnetix` before release 0.0.1. It is now `vulnesis`, and versions start again at 0.0.1. The earlier releases were withdrawn and there is no `vulnetix` command. Install `vulnesis`, then change `vulnetix` to `vulnesis` in scripts and pipelines and any action ref such as `@v4` to `@v0.0.1`. Project and home `.vulnesis/` directories keep their names.
+> The binary was called `vulnetix` before release 0.0.1. It is now `vulnesis`, and versions start again at 0.0.1. The earlier releases were withdrawn and there is no `vulnetix` command. Install `vulnesis`, then change `vulnetix` to `vulnesis` in scripts and pipelines and any action ref such as `@v4` to `@v0`. Project and home `.vulnesis/` directories keep their names.
 
 | Method | Command | Platforms |
 |---|---|---|
@@ -23,7 +23,7 @@ Every release publishes prebuilt binaries to [GitHub Releases](https://github.co
 Check the install:
 
 ```sh
-vulnesis --version   # prints the bare version, e.g. 0.0.1
+vulnesis --version   # prints the bare version, e.g. 0.6.2
 vulnesis version     # version, commit, build date and Go version
 ```
 
@@ -37,7 +37,7 @@ curl -fsSL https://cli.vulnes.is/install.sh | sh
 curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
 
 # Pin a release
-curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --version v0.0.1
+curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --version v0.6.2
 
 # Refuse to install unless cosign verifies the release's signed provenance
 curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --require-provenance
@@ -46,7 +46,7 @@ curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --require-provenance
 | Option | Environment | Default | Meaning |
 |---|---|---|---|
 | `--install-dir <dir>` | `INSTALL_DIR` | `/usr/local/bin` | Where `vulnesis` is written. If the directory cannot be created or written, the script falls back to `$HOME/.local/bin` and says so. |
-| `--version <tag>` | `VERSION` | `latest` | A release tag such as `v0.0.1`, a major channel such as `v0` (the newest v0 release), or `latest`. Each is resolved to a concrete tag before downloading. See [Versions and release channels](/cli/ci-cd/versions-and-channels/). |
+| `--version <tag>` | `VERSION` | `latest` | A release tag such as `v0.6.2`, a major channel such as `v0` (the newest v0 release), or `latest`. Each is resolved to a concrete tag before downloading. See [Versions and release channels](/cli/ci-cd/versions-and-channels/). |
 | `--require-provenance` | `VULNESIS_REQUIRE_PROVENANCE=1` | off | Fail unless `cosign` is on `PATH` and the release's `provenance.sigstore.json` verifies for the downloaded binary. |
 | `--insecure-skip-verify` | `VULNESIS_INSECURE_SKIP_VERIFY=1` | off | Install without checking the checksum or the provenance, with a warning. Not recommended. Cannot be combined with `--require-provenance`. |
 | `--help` | | | Print usage, the verification rules and the analytics opt-outs. |
@@ -134,7 +134,7 @@ Open a new terminal for the `Path` change to apply.
 The checksum shows the file is the one the release lists. The provenance shows the release workflow built it: `provenance.sigstore.json` is an SLSA v1 statement whose subjects are every line of `checksums.txt`, signed keyless through Sigstore with a public Rekor entry. The signing certificate names the reusable workflow `.github/workflows/slsa-provenance.yml` in `Vulnesis/cli`, not `release.yml`.
 
 ```sh
-V=v0.0.1   # the release you downloaded
+V=v0.6.2   # the release you downloaded
 curl -fsSLO "https://github.com/Vulnesis/cli/releases/download/$V/provenance.sigstore.json"
 cosign verify-blob-attestation \
   --bundle provenance.sigstore.json --new-bundle-format \
@@ -170,7 +170,7 @@ If a new release does not show up:
 | Symptom | Check |
 |---|---|
 | `brew upgrade` or `scoop update` still installs the old version | Run `brew update` or `scoop update` first so the tap or bucket is refreshed, then check the release workflow's `update-packages` job finished |
-| `go install …@latest` installs an older version | The proxy has not indexed the tag yet. Ask for the tag (`@v0.0.1`) or wait. A stale module cache can be cleared with `go clean -modcache`. |
+| `go install …@latest` installs an older version | The proxy has not indexed the tag yet. Ask for the tag (`@v0.6.2`) or wait. A stale module cache can be cleared with `go clean -modcache`. |
 | A direct download returns 404 | The asset name is `vulnetix-<os>-<arch>` (`.exe` on Windows) with no archive; check [Release assets](#release-assets) |
 
 ## Building from source

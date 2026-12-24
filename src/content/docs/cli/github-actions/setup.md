@@ -4,8 +4,8 @@ nav: "setup"
 description: "The Vulnesis/cli/setup GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 1
 sources: [cli/setup/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/setup.md]
-checked: [cli@v4.24.2]
-updated: 03 Nov 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 Installs the Vulnesis CLI and adds it to `PATH` for the later steps of the job. It runs no command, takes no credentials and writes no files. Use it when a step needs a `vulnesis` command that none of the per-command actions covers, or when several `run:` steps share one install.
@@ -13,7 +13,7 @@ Installs the Vulnesis CLI and adds it to `PATH` for the later steps of the job. 
 ```yaml
 steps:
   - uses: actions/checkout@v5
-  - uses: Vulnesis/cli/setup@v0.0.1
+  - uses: Vulnesis/cli/setup@v0
 ```
 
 Runs no command.
@@ -56,7 +56,7 @@ jobs:
       VULNESIS_API_KEY: ${{ secrets.VULNESIS_API_KEY }}
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/setup@v0.0.1
+      - uses: Vulnesis/cli/setup@v0
       - run: vulnesis auth verify
       - name: Scan
         run: |

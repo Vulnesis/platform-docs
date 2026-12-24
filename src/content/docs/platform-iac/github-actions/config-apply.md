@@ -4,8 +4,8 @@ nav: "config-apply"
 description: "The Vulnesis/cli/config-apply GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 2
 sources: [cli/config-apply/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/config-apply.md]
-checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 Installs the CLI and applies [Platform IaC](/platform-iac/) documents through the config engine with `--auto-approve`, writing the output to the job summary.
@@ -13,7 +13,7 @@ Installs the CLI and applies [Platform IaC](/platform-iac/) documents through th
 ```yaml
 steps:
   - uses: actions/checkout@v5
-  - uses: Vulnesis/cli/config-apply@v0.0.1
+  - uses: Vulnesis/cli/config-apply@v0
     with:
       org-id: ${{ secrets.VULNESIS_ORG_ID }}
       api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -78,7 +78,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/config-apply@v0.0.1
+      - uses: Vulnesis/cli/config-apply@v0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}

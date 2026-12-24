@@ -4,8 +4,8 @@ nav: "gha-upload"
 description: "The Vulnesis/cli/gha-upload GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 4
 sources: [cli/gha-upload/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/gha-upload.md]
-checked: [cli@v4.24.2]
-updated: 03 Nov 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 Installs the CLI and runs [`vulnesis gha upload`](/cli/ci-cd/gha-command/), which finds the artifacts earlier jobs of this workflow run uploaded and sends each report to Vulnesis under the tool that produced it.
@@ -13,7 +13,7 @@ Installs the CLI and runs [`vulnesis gha upload`](/cli/ci-cd/gha-command/), whic
 ```yaml
 steps:
   - uses: actions/checkout@v5
-  - uses: Vulnesis/cli/gha-upload@v0.0.1
+  - uses: Vulnesis/cli/gha-upload@v0
     with:
       org-id: ${{ secrets.VULNESIS_ORG_ID }}
       api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -73,7 +73,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/sast@v0.0.1
+      - uses: Vulnesis/cli/sast@v0
         with:
           artifact-name: sast-reports
           fail-on-findings: false
@@ -88,7 +88,7 @@ jobs:
       attestations: write
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/gha-upload@v0.0.1
+      - uses: Vulnesis/cli/gha-upload@v0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}

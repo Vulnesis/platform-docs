@@ -4,8 +4,8 @@ nav: Corporate proxy
 description: The hosts Vulnesis tools reach, the proxy and TLS environment variables the CLI honours, timeouts and retries, and CI examples behind a proxy.
 order: 1
 sources: [cli/pkg/vdb/client.go, cli/pkg/vdb/http_trace.go, cli/cmd/root.go, cli/cmd/auth.go, cli/cmd/scan.go, cli/cmd/cli_sca.go, cli/install.sh, cli/action.yml, cli/internal/sensor/siem/siem.go, cli/website/content/docs/enterprise/corporate-proxy.md]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 The Vulnesis CLI has no proxy settings of its own. Its HTTP client uses Go's standard proxy and TLS environment, so the same variables that work for `curl` work for `vulnesis`.
@@ -92,7 +92,7 @@ curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir ~/.local/bi
 
 ### GitHub Actions on a self-hosted runner
 
-The `Vulnesis/cli@v0.0.1` action downloads the released binary with `install.sh`, so it needs `cli.vulnes.is` and `github.com`; it does not need Go.
+The `Vulnesis/cli@v0` action downloads the released binary with `install.sh`, so it needs `cli.vulnes.is` and `github.com`; it does not need Go.
 
 ```yaml
 jobs:
@@ -103,7 +103,7 @@ jobs:
       NO_PROXY: ${{ vars.CORPORATE_NO_PROXY }}
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli@v0.0.1
+      - uses: Vulnesis/cli@v0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}

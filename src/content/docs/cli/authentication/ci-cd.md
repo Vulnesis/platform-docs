@@ -4,8 +4,8 @@ nav: In CI/CD
 description: Which credential to give a pipeline, how to pass it without writing it to disk or logs, and how to fail fast when it is missing.
 order: 6
 sources: [cli/pkg/auth/credentials.go, cli/cmd/auth.go, cli/action.yml, cli/internal/config/config.go]
-checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 **Set environment variables from the platform's secret store. Do not run `vulnesis auth login` on a runner.** Environment variables are read first, persist nothing and end with the job. A login writes a plaintext `credentials.json` into a workspace that may be cached, uploaded or shared between steps, and `--store keyring` on a runner falls back to that file because there is no keychain.
@@ -89,7 +89,7 @@ spec:
       securityContext: { runAsNonRoot: true, runAsUser: 10001 }
       containers:
         - name: vulnetix
-          image: registry.example.com/ci/vulnesis:0.0.1   # your image with the CLI installed
+          image: registry.example.com/ci/vulnesis:0.6.2   # your image with the CLI installed
           securityContext:
             readOnlyRootFilesystem: true
             allowPrivilegeEscalation: false

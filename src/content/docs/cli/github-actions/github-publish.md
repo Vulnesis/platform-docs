@@ -4,8 +4,8 @@ nav: "github-publish"
 description: "The Vulnesis/cli/github-publish GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 5
 sources: [cli/github-publish/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/github-publish.md]
-checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 Installs the CLI and publishes results that already exist into GitHub: SARIF to code scanning, a CycloneDX SBOM to the dependency graph and, with `release-tag`, files to a release. It scans nothing. Use it when the scan ran in another job, in another tool, or with a command whose action cannot publish.
@@ -13,7 +13,7 @@ Installs the CLI and publishes results that already exist into GitHub: SARIF to 
 ```yaml
 steps:
   - uses: actions/checkout@v5
-  - uses: Vulnesis/cli/github-publish@v0.0.1
+  - uses: Vulnesis/cli/github-publish@v0
     with:
       org-id: ${{ secrets.VULNESIS_ORG_ID }}
       api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -82,7 +82,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/sca@v0.0.1
+      - uses: Vulnesis/cli/sca@v0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -104,7 +104,7 @@ jobs:
         with:
           name: results
           path: results
-      - uses: Vulnesis/cli/github-publish@v0.0.1
+      - uses: Vulnesis/cli/github-publish@v0
         with:
           sarif: results/sca.sarif
           sbom: results/sbom.cdx.json

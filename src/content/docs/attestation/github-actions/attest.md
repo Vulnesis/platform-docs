@@ -4,8 +4,8 @@ nav: "attest"
 description: "The Vulnesis/cli/attest GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 1
 sources: [cli/attest/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/attest.md]
-checked: [cli@v4.24.2]
-updated: 03 Nov 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 Installs the CLI and runs [`vulnesis attest verify`](/attestation/verify/attest-verify/), which verifies an artefact's signature, identity and provenance. It is the consuming side of the `attest` input the other actions offer.
@@ -13,7 +13,7 @@ Installs the CLI and runs [`vulnesis attest verify`](/attestation/verify/attest-
 ```yaml
 steps:
   - uses: actions/checkout@v5
-  - uses: Vulnesis/cli/attest@v0.0.1
+  - uses: Vulnesis/cli/attest@v0
     with:
       subject: dist/app.tar.gz
 ```
@@ -79,7 +79,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
         run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern 'sbom.cdx.json*'
-      - uses: Vulnesis/cli/attest@v0.0.1
+      - uses: Vulnesis/cli/attest@v0
         with:
           subject: sbom.cdx.json
       - name: Check the GitHub attestation

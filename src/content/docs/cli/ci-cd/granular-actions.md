@@ -3,8 +3,8 @@ title: Granular actions
 description: Run one job per language or package manager with sast/<language> and sca/<manager>, and keep coverage whole with a rest step.
 order: 3
 sources: [cli/tools/actiongen/catalog.go, cli/internal/sast/language_scope.go, cli/internal/scan/package_manager.go, cli/cmd/scan_scope.go]
-checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 `Vulnesis/cli/sast` and `Vulnesis/cli/sca` scan a whole repository in one job. The granular actions scan part of one, so a repository can run languages in parallel and gate each on its own terms.
@@ -28,13 +28,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/sast/python@v0.0.1
+      - uses: Vulnesis/cli/sast/python@v0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
           fail-on: critical
       # The rest step: everything the language jobs do not cover.
-      - uses: Vulnesis/cli/sast@v0.0.1
+      - uses: Vulnesis/cli/sast@v0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/sast/javascript@v0.0.1
+      - uses: Vulnesis/cli/sast/javascript@v0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}

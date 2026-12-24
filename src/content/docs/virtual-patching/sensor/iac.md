@@ -4,8 +4,8 @@ description: Enroll vulnesis-sensor on fleets of Linux hosts from cloud-init, SS
 order: 4
 nav: At scale
 sources: [vdb-site/docs/sensor-provisioning-api.md, cli/deploy/sensor/install.sh, cli/deploy/sensor/ssm-document.yaml, cli/deploy/sensor/README.md, cli/cmd/vulnetix-sensor/main.go]
-checked: [cli@4c8c3b7, vdb-site@1a06d67]
-updated: 02 Nov 2026
+checked: [cli@db5640c7a, vdb-site@1a06d67]
+updated: 25 Dec 2026
 ---
 
 A fleet of hosts enrolls the same way an [MDM](/virtual-patching/sensor/mdm/) does: each host holds the private key of an MDM integration, signs its own enrollment, and gets a device credential from the profile that lists that integration. No person signs in, and nothing long-lived is baked into the image: the key is fetched at boot.
@@ -59,7 +59,7 @@ write_files:
     content: |
       #!/bin/sh
       set -eu
-      VERSION=v0.0.1
+      VERSION=v0.6.2
       REGION=<region>
       INTEGRATION=<integration-uuid>
       KID=<kid>
@@ -126,7 +126,7 @@ aws ssm send-command --document-name AWS-RunShellScript \
   --parameters 'commands=[
     "install -d -m 0700 /etc/vulnesis-sensor",
     "umask 077; aws secretsmanager get-secret-value --secret-id vulnetix/sensor-mdm-key --query SecretString --output text > /etc/vulnesis-sensor/mdm.key",
-    "curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.0.1/deploy/sensor/install.sh | sh -s -- --enroll --mdm-key /etc/vulnesis-sensor/mdm.key --integration <integration-uuid> --kid <kid>"
+    "curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.6.2/deploy/sensor/install.sh | sh -s -- --enroll --mdm-key /etc/vulnesis-sensor/mdm.key --integration <integration-uuid> --kid <kid>"
   ]'
 ```
 
@@ -162,7 +162,7 @@ The EMR EC2 instance profile needs `secretsmanager:GetSecretValue` on the key an
   hosts: sensors
   become: true
   vars:
-    vulnetix_version: v0.0.1
+    vulnetix_version: v0.6.2
     vulnetix_integration: <integration-uuid>
     vulnetix_kid: <kid>
     # From Ansible Vault, or a lookup such as amazon.aws.secretsmanager_secret

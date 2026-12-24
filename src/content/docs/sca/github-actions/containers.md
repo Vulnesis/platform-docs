@@ -4,8 +4,8 @@ nav: "containers"
 description: "The Vulnesis/cli/containers GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 2
 sources: [cli/containers/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/containers.md]
-checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 Installs the CLI and runs [`vulnesis containers`](/sca/containers/containers/) on `path`: Dockerfiles, Compose files, Kubernetes manifests and Helm charts, and the images they reference. It writes `.vulnesis/containers.sarif` and published results go to code scanning under the category `vulnetix/containers/`.
@@ -13,7 +13,7 @@ Installs the CLI and runs [`vulnesis containers`](/sca/containers/containers/) o
 ```yaml
 steps:
   - uses: actions/checkout@v5
-  - uses: Vulnesis/cli/containers@v0.0.1
+  - uses: Vulnesis/cli/containers@v0
     with:
       org-id: ${{ secrets.VULNESIS_ORG_ID }}
       api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -87,7 +87,7 @@ jobs:
       attestations: write
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/containers@v0.0.1
+      - uses: Vulnesis/cli/containers@v0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -109,7 +109,7 @@ jobs:
 The built-in `artifact-name` and `attest` inputs are the short form. To control those steps yourself, use the outputs. The action's last step fails the job with the command's exit code, so later steps need `if: ${{ !cancelled() }}`; the example turns the failure off and re-raises it at the end.
 
 ```yaml
-      - uses: Vulnesis/cli/containers@v0.0.1
+      - uses: Vulnesis/cli/containers@v0
         id: vulnetix
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}

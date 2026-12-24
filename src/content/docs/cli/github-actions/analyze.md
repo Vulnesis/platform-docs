@@ -4,8 +4,8 @@ nav: "analyze"
 description: "The Vulnesis/cli/analyze GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 2
 sources: [cli/analyze/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/analyze.md]
-checked: [cli@v4.24.2]
-updated: 03 Nov 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 Installs the CLI and runs [`vulnesis analyze`](/cli/commands/analyze/), which reports the repository's technology stack, ownership and risk, and the repository metrics in [analyze metrics](/cli/commands/analyze-metrics/).
@@ -13,7 +13,7 @@ Installs the CLI and runs [`vulnesis analyze`](/cli/commands/analyze/), which re
 ```yaml
 steps:
   - uses: actions/checkout@v5
-  - uses: Vulnesis/cli/analyze@v0.0.1
+  - uses: Vulnesis/cli/analyze@v0
     with:
       org-id: ${{ secrets.VULNESIS_ORG_ID }}
       api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -81,7 +81,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - uses: Vulnesis/cli/analyze@v0.0.1
+      - uses: Vulnesis/cli/analyze@v0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -102,7 +102,7 @@ jobs:
 The built-in `artifact-name` and `attest` inputs are the short form. To control those steps yourself, use the outputs. The action's last step fails the job with the command's exit code, so later steps need `if: ${{ !cancelled() }}`; the example turns the failure off and re-raises it at the end.
 
 ```yaml
-      - uses: Vulnesis/cli/analyze@v0.0.1
+      - uses: Vulnesis/cli/analyze@v0
         id: vulnetix
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}

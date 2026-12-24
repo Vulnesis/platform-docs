@@ -4,8 +4,8 @@ description: What vulnesis-sensor runs, its monitor, guard and enforce modes, ho
 order: 1
 nav: Sensor overview
 sources: [cli/cmd/vulnetix-sensor/main.go, cli/deploy/sensor/README.md, vdb-site/docs/sensor-provisioning-api.md, cli/internal/sensor/decide/decide.go, cli/internal/sensor/engine/engine.go, cli/internal/sensor/feed/feed.go, vdb-site/docs/runtime-sensor-api.md, vdb-site/api/main.go, vdb-site/docs/sensor-feeds-api.md]
-checked: [cli@4c8c3b7, vdb-site@1a06d67]
-updated: 02 Nov 2026
+checked: [cli@db5640c7a, vdb-site@1a06d67]
+updated: 25 Dec 2026
 ---
 
 `vulnesis-sensor` is a separate binary from the `vulnesis` CLI. It runs inside or beside your workload, loads rules from one or more [detection rule feeds](/virtual-patching/feeds/detection-rule-feeds/) and indicator lists the site serves ([Rule feeds](/virtual-patching/sensor/feeds/)), and reports every match to the Resolve Platform's **Sensors** page (`/resolve/sensor`), where a person decides what it held.
@@ -13,7 +13,7 @@ updated: 02 Nov 2026
 Every release of the CLI attaches `vulnesis-sensor-linux-amd64`, `vulnesis-sensor-linux-arm64` (listed in `checksums.txt`) and the Lambda layers `vulnesis-sensor-lambda-layer-amd64.zip` and `vulnesis-sensor-lambda-layer-arm64.zip`. No container image is published: build one from `deploy/sensor/Dockerfile` in the CLI repository.
 
 ```bash
-docker build -f deploy/sensor/Dockerfile --build-arg VERSION=v0.0.1 -t <registry>/vulnesis-sensor:v0.0.1 .
+docker build -f deploy/sensor/Dockerfile --build-arg VERSION=v0.6.2 -t <registry>/vulnesis-sensor:v0.6.2 .
 ```
 
 The image is distroless, static, and runs as user `65532`.

@@ -80,7 +80,7 @@ function replaceSection(md, heading, body) {
 // Variations: one short workflow per way to use the action, written only for the
 // inputs the action really has, so a page never shows an input it lacks.
 const creds = ['org-id: ${{ secrets.VULNESIS_ORG_ID }}', 'api-key: ${{ secrets.VULNESIS_API_KEY }}'];
-const job = (dir, withLines, { permissions = ['contents: read'], extra = [], ref = 'v4' } = {}) => [
+const job = (dir, withLines, { permissions = ['contents: read'], extra = [], ref = 'v0' } = {}) => [
   '```yaml',
   'jobs:',
   '  vulnetix:',
@@ -198,7 +198,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/${dir}@v4
+      - uses: Vulnesis/cli/${dir}@v0
         with:
 ${withLines}
 \`\`\`

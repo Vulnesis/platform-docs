@@ -4,8 +4,8 @@ description: Run vulnesis-sensor on every Kubernetes node beside Tetragon, to ch
 order: 3
 nav: DaemonSet (Tetragon)
 sources: [cli/deploy/sensor/kubernetes-node-daemonset.yaml, cli/deploy/sensor/README.md, cli/cmd/vulnetix-sensor/main.go]
-checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 One sensor per node reads [Tetragon](https://tetragon.io)'s event log. For each process start it hashes the new executable from the host filesystem and checks it against the feeds' `STIX` and `OPENIOC` hashes, the `SIGMA` `process_creation` rules and the `YARA` rules.
@@ -48,7 +48,7 @@ spec:
     spec:
       containers:
         - name: vulnesis-sensor
-          image: <registry>/vulnesis-sensor:v0.0.1
+          image: <registry>/vulnesis-sensor:v0.6.2
           args:
             - --mode=monitor
             - --tetragon-export=/var/run/cilium/tetragon/tetragon.log

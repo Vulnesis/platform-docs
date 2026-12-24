@@ -4,8 +4,8 @@ nav: "sbom"
 description: "The Vulnesis/cli/sbom GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 1
 sources: [cli/sbom/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/sbom.md]
-checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+checked: [cli@db5640c7a]
+updated: 25 Dec 2026
 ---
 
 Installs the CLI and runs [`vulnesis cdx`](/sbom/generate/cdx/), which writes one CycloneDX SBOM for the directory to `.vulnesis/sbom.cdx.json`. It can sign the SBOM with the runner's OIDC identity, attest it, submit it to the GitHub dependency graph and attach it to a release.
@@ -13,7 +13,7 @@ Installs the CLI and runs [`vulnesis cdx`](/sbom/generate/cdx/), which writes on
 ```yaml
 steps:
   - uses: actions/checkout@v5
-  - uses: Vulnesis/cli/sbom@v0.0.1
+  - uses: Vulnesis/cli/sbom@v0
     with:
       org-id: ${{ secrets.VULNESIS_ORG_ID }}
       api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -89,7 +89,7 @@ jobs:
       attestations: write
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/sbom@v0.0.1
+      - uses: Vulnesis/cli/sbom@v0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -115,7 +115,7 @@ jobs:
 The built-in `artifact-name` and `attest` inputs are the short form. To control those steps yourself, use the outputs. The action's last step fails the job with the command's exit code, so later steps need `if: ${{ !cancelled() }}`; the example turns the failure off and re-raises it at the end.
 
 ```yaml
-      - uses: Vulnesis/cli/sbom@v0.0.1
+      - uses: Vulnesis/cli/sbom@v0
         id: vulnetix
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
