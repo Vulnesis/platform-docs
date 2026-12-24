@@ -51,7 +51,7 @@ By default the probe reports to Vulnesis over the public HTTPS endpoint, which n
 3. Delete the bootstrap stack with your own credentials, because it contains the role the earlier steps used.
 4. Remove the connection.
 
-If AWS refuses access to the log bucket, step 2 answers HTTP `409` with code `log_bucket_refused`. The bucket may belong to another AWS account. `DELETE /v1/integrations/aws?keepBucket=true` leaves the bucket and its objects alone and goes on with steps 3 and 4.
+If AWS refuses access to the log bucket, step 2 answers HTTP `409` with code `log_bucket_refused`. The bucket may belong to another AWS account. `DELETE /v1/integrations/aws?keepBucket=true` leaves the bucket, its policy and its objects alone and goes on with steps 3 and 4. The last answer names what stays in the account.
 
 `DELETE /v1/integrations/aws?force=true` drops the connection without reaching AWS, for when AWS refuses a step indefinitely. The answer names the stacks left behind; delete them yourself in the CloudFormation console.
 
