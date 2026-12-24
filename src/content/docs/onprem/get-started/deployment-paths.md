@@ -4,7 +4,7 @@ description: "Deploy with your own fork of onprem-k3s, which you must customise,
 order: 3
 sources: ["onprem-k3s/README.md", "onprem-k3s/docs/operator-manual.md", "onprem-k3s/config/example.env", "onprem-k3s/scripts/processors"]
 checked: ["onprem-k3s@a194b46"]
-updated: "16 Dec 2026"
+updated: "24 Dec 2026"
 ---
 ## Path 1: fork onprem-k3s
 
@@ -26,7 +26,7 @@ Once the stack is up, [Administrator tools](/onprem/administer/administrator-too
 
 ### Keeping the fork current
 
-Merge onprem-k3s releases into your fork, then `just nixos-switch` (NixOS) or `just up` (other Linux). With `PROCESSORS_TAG=main` the processors follow new releases on their own (every 6 hours on NixOS, or on `just proc apply`); a pinned tag changes only when you change it. Schema changes arrive as new migration files and are applied by `just up db`.
+Merge onprem-k3s releases into your fork, then `just nixos-switch` (NixOS) or `just up` (other Linux). With `PROCESSORS_TAG=main` the processors follow new releases on their own (every 6 hours on NixOS, or on `just proc apply`); a pinned tag changes only when you change it. Schema changes arrive as new migration files and are applied by `just up db` (see [Migrations](/onprem/components/postgresql/#migrations)).
 
 ## Path 2: run the images yourself
 

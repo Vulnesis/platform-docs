@@ -5,7 +5,7 @@ description: "Every onprem-k3s setting a site can change, with its NixOS option,
 order: 2
 sources: ["onprem-k3s/nix/modules/default.nix", "onprem-k3s/config/example.env", "onprem-k3s/hosts/example.nix", "onprem-k3s/nix/modules/wireguard.nix"]
 checked: ["onprem-k3s@5077a5a"]
-updated: "22 Dec 2026"
+updated: "24 Dec 2026"
 ---
 A site customises the reference deployment through one file: `hosts/<name>.nix` on NixOS, or `config/<name>.env` on other Linux. This page lists the settings a site changes. [Install step 2](/onprem/install/2-customise/) says which to set first.
 
@@ -72,6 +72,7 @@ On NixOS these go inside `onprem.extraConfig`; on other Linux they are variables
 |---|---|---|
 | `PG_INSTANCES` | 1 | database instances; 2 or more adds replicas behind the read-only name |
 | `PG_STORAGE` | `1500Gi` | the volume's size label; the database can grow to fill the data disk |
+| `PG_STORAGE_CLASS` | `local-path` | the storage class of the database volumes; it applies to volumes created after a change, so a running database stays where it is |
 | `PG_SHARED_BUFFERS` | `4GB` | Postgres shared memory |
 | `PG_EFFECTIVE_CACHE_SIZE` | `12GB` | the planner's estimate of cache available |
 | `PG_MEMORY_REQUEST`, `PG_MEMORY_LIMIT` | `6Gi`, `10Gi` | the database pod's memory |
