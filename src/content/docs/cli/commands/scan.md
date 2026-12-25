@@ -194,7 +194,7 @@ They still work and are hidden from `--help`. On a terminal outside CI the first
 | `--include-ignored` | off | Let SAST, secrets, container and IaC passes read gitignored paths |
 | `--only`, `--skip` | all | Passes: `sca`, `sast`, `secrets`, `licenses`, `containers`, `iac` |
 | `--reachability` | `both` | Tree-sitter reachability for the CVEs found: `direct` (the package's own directory), `transitive` (callers in the project), `both`, `off`. Needs a Pro or higher plan. |
-| `--dry-run` | off | Detect and parse files, show memory, exit. No API calls. |
+| `--dry-run` | off | Detect and parse files, show memory, exit. No API calls and no usage event. With `--sca-autofix` it shows the fix plan, which still sends the package list, the manifests and the repository context, stored as a scan when you are signed in. |
 | `--no-ci-package-analysis` | off | Skip dependencies installed by CI files (GitHub Actions, GitLab CI, CircleCI, Buildkite, Azure Pipelines, Jenkinsfiles) |
 | `--no-shell-package-analysis` | off | Skip packages installed by shell scripts |
 | `--no-malscan`, `--no-aibom`, `--no-cbom` | off | Skip those always-on passes |

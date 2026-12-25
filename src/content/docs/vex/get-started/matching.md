@@ -5,7 +5,7 @@ description: How the CLI matches a VEX statement to a finding, by the package's 
 order: 2
 sources: [cli/internal/vex/match.go, cli/internal/vex/apply.go, cli/internal/vex/read.go, cli/internal/cdx/parts.go, cli/cmd/vex.go]
 checked: [cli@db5640c7a]
-updated: 25 Dec 2026
+updated: "25 Dec 2026"
 ---
 
 `vex apply`, `bom enrich --vex` and `--vex-file`, `--vex` and declared `VexSource` documents on a scan all use one matcher. It does not require exact equality on `(vulnerability, purl)`. Exact equality is the usual reason VEX appears to do nothing: the statement is never applied and nothing reports an error.
@@ -21,11 +21,14 @@ updated: 25 Dec 2026
 
 A statement reaches the packages it names and no others (CLI v0.6.2). A package is its ecosystem, its whole name, scope or group included, and its version. A statement about `pkg:npm/%40acme/core` does not reach `pkg:npm/core`, and one about `pkg:npm/jquery` does not reach the NuGet package `jQuery`.
 
+From CLI v0.6.3 a package is compared by type, namespace, name and version, and by the qualifiers and subpath of the statement's purl: a statement with `?repository_url=`, `?arch=` or `#cmd/app` reaches only a finding whose purl says the same. The slashes of a name may be written as `%2F`. Versions are compared the way their ecosystem writes them, so `1.2.3` is `v1.2.3` for a Go module, and what follows a `+` counts: `2.0.0+cpu` is not `2.0.0+cu118`. In doubt, a finding stays open.
+
 | The statement names | It reaches |
 |---|---|
-| A purl with a version | That version, and the others in the statement's version list |
+| A purl with a version | That version, and the versions and ranges in the statement's version list |
 | A purl without a version | Every version of the package |
 | CycloneDX `affects[].versions` | The versions listed in `version`, except one whose own `status` says the opposite of the statement |
+| A range or wildcard in the version list, such as `>=1.0.0 <2.0.0` or `1.2.x` | From v0.6.3, the versions inside it, for packages from npm, Cargo, Go, NuGet, Hex, Pub, Swift, PyPI, Maven, Composer and RubyGems, whose order of versions the CLI knows |
 | A container image (`pkg:oci` or `pkg:docker`) with packages as `subcomponents` | Those packages |
 | Only a container image | No finding. The scan output says the statement must name the package as a subcomponent of the image. |
 | No product | Every package with that vulnerability |
@@ -51,3 +54,5 @@ Between statements of the same rank, the one with the newer timestamp wins. VEX 
 ## Statements that matched nothing
 
 `vex apply` lists statements that reached no finding. That is the most common reason VEX seems not to work: the documents describe a different product, or a different purl type, from the SBOM.
+
+From CLI v0.6.3 the scan output and `vex apply` also say why, with a line for each reason, such as a qualifier or subpath that the finding's purl does not have. Each line says how to write the statement instead.

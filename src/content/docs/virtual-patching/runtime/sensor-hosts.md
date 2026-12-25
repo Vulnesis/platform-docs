@@ -22,6 +22,8 @@ curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.6.2/deploy/sensor/i
   | sudo sh -s -- --enroll --mdm-key /etc/vulnesis-sensor/mdm.key --integration <integration-uuid> --kid <kid>
 ```
 
+To install a given sensor release, set `VULNESIS_SENSOR_VERSION` for the script, for example `| sudo VULNESIS_SENSOR_VERSION=v0.6.3 sh -s -- --enroll --from-cli-login`. Without it, the newest sensor is installed.
+
 See [Your own laptop](/virtual-patching/sensor/byod-laptop/) and [At scale](/virtual-patching/sensor/iac/) for cloud-init, SSM, EMR, Ansible and Terraform. The rest of this page is the install with an env file and positional arguments, which keeps working.
 
 ## Any Linux host

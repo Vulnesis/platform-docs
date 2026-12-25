@@ -61,7 +61,7 @@ What the script does, in order:
 
 On Windows the file is saved as `vulnesis` with no `.exe`. Git Bash, MSYS2 and Cygwin run it; PowerShell and cmd do not. For those, use Scoop or the `.exe` from the release.
 
-After a successful install the script sends one anonymous install event to Google Analytics: OS, architecture, version and a random id made for that install and never stored. It prints a line when it does. `VULNESIS_NO_ANALYTICS=1` or `DO_NOT_TRACK=1` turns it off.
+After a successful install the script sends one anonymous install event to Google Analytics: OS, architecture, version and a random id made for that install and never stored. It prints a line when it does. `VULNESIS_NO_ANALYTICS=1`, `VULNETIX_NO_ANALYTICS=1` (from v0.6.3) or `DO_NOT_TRACK=1` turns it off.
 
 On Alpine and other minimal images, install `curl` (or `wget`) and `ca-certificates` first: `apk add --no-cache curl ca-certificates`.
 

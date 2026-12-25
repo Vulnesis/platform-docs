@@ -5,7 +5,7 @@ description: Environment variables that started VULNETIX_ now start VULNESIS_. W
 order: 7
 sources: [cli/pkg/auth/credentials.go, cli/install.sh, cli/deploy/sensor/install.sh]
 checked: [cli@13efcebd3]
-updated: 09 Dec 2026
+updated: "25 Dec 2026"
 ---
 
 Every environment variable that started `VULNETIX_` now starts `VULNESIS_`. The rest of each name is the same, and so are the values.
@@ -19,7 +19,7 @@ Every environment variable that started `VULNETIX_` now starts `VULNESIS_`. The 
 | Vulnesis CLI and runtime sensor | v0.1.0 and earlier | v0.2.0 and later |
 | Belai | v0.5.1 and earlier | v0.6.0 and later |
 
-No version reads both. To upgrade without a gap, set both names to the same value first, upgrade, then remove the old name.
+No version reads both, except `VULNETIX_NO_ANALYTICS`: from v0.6.3 the CLI and the install script read it again and turn analytics off. To upgrade without a gap, set both names to the same value first, upgrade, then remove the old name.
 
 ## The names
 
@@ -30,7 +30,7 @@ No version reads both. To upgrade without a gap, set both names to the same valu
 | `VULNETIX_API_URL`, `VULNETIX_WEB_URL`, `VULNETIX_BRAND` | `VULNESIS_API_URL`, `VULNESIS_WEB_URL`, `VULNESIS_BRAND` | CLI, Belai |
 | `VULNETIX_PROJECT`, `_ENVIRONMENT`, `_CLUSTER`, `_NAMESPACE` | `VULNESIS_PROJECT`, `_ENVIRONMENT`, `_CLUSTER`, `_NAMESPACE` | CLI |
 | `VULNETIX_BOM_*`, `VULNETIX_COMPONENT_*` | `VULNESIS_BOM_*`, `VULNESIS_COMPONENT_*` | CLI |
-| `VULNETIX_NO_ANALYTICS` | `VULNESIS_NO_ANALYTICS` | CLI, install script |
+| `VULNETIX_NO_ANALYTICS` | `VULNESIS_NO_ANALYTICS` | CLI, install script. v0.6.3 and later read both. |
 | `VULNETIX_REQUIRE_PROVENANCE`, `VULNETIX_INSECURE_SKIP_VERIFY` | `VULNESIS_REQUIRE_PROVENANCE`, `VULNESIS_INSECURE_SKIP_VERIFY` | Install script |
 | `VULNETIX_SIEM_TOKEN`, `VULNETIX_SIEM_URL`, `VULNETIX_FEED_KEY`, `VULNETIX_ENDPOINT` | `VULNESIS_SIEM_TOKEN`, `VULNESIS_SIEM_URL`, `VULNESIS_FEED_KEY`, `VULNESIS_ENDPOINT` | Sensor |
 | `VULNETIX_SENSOR_FEEDS`, `_MODE`, `_PORT`, `_EGRESS` | `VULNESIS_SENSOR_FEEDS`, `_MODE`, `_PORT`, `_EGRESS` | Sensor on Lambda |

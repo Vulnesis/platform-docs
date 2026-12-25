@@ -4,7 +4,7 @@ description: Every environment variable the vulnesis binary reads for credential
 order: 2
 sources: [cli/pkg/auth/credentials.go, cli/cmd/root.go, cli/cmd/auth.go, cli/cmd/banner.go, cli/cmd/scan.go, cli/cmd/cli_sca.go, cli/cmd/sast_cache.go, cli/cmd/insights_graph.go, cli/cmd/malscan.go, cli/cmd/memory_limit.go, cli/cmd/profile.go, cli/internal/analytics/ga4.go, cli/internal/scanopts/deployment.go, cli/internal/scanopts/authorship.go, cli/internal/scanopts/surface.go, cli/internal/sast/engine.go, cli/internal/sast/eval_units.go, cli/internal/reachability/scanner.go, cli/internal/analyze/file_facts.go, cli/internal/analyze/forge/auth.go, cli/internal/config/config.go, cli/pkg/vdb/http_trace.go, cli/pkg/vdb/token_store.go, cli/internal/scan/binaries.go, cli/internal/license/persist.go, cli/install.sh]
 checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+updated: "25 Dec 2026"
 ---
 
 Flags win over environment variables wherever both exist. CLI v0.2.0 and later read only the names on this page. v0.1.0 and earlier read the same names starting `VULNETIX_`: see [Rename VULNETIX_* variables](/cli/reference/rename-variables/). Variables used only by one product's commands (the runtime sensor, the SIEM forwarder, the AI Firewall) are documented in that product's segment.
@@ -64,6 +64,7 @@ Fallbacks for the flags of the `scan` family, `cdx`, `aibom` and `cbom`. A flag 
 | `CI=true` | No banner; no analytics unless also under GitHub Actions; superseded-flag notes are not printed |
 | `DO_NOT_TRACK=1` | No banner, no analytics, no install-script ping |
 | `VULNESIS_NO_ANALYTICS` | Any value: no analytics. `1`: no install-script ping. |
+| `VULNETIX_NO_ANALYTICS` | From v0.6.3, the same as `VULNESIS_NO_ANALYTICS` |
 | `VULNESIS_ARTIFACT_MANIFEST` | Path of the [artifact manifest](/cli/reference/artifact-manifest/), as `--artifact-manifest` |
 | `NO_COLOR` | No colour (as `--color never`) |
 | `COLUMNS` | Output width when not a terminal and `--width` is not set |

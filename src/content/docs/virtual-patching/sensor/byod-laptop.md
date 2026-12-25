@@ -36,7 +36,7 @@ curl -fsSL https://raw.githubusercontent.com/Vulnesis/cli/v0.6.2/deploy/sensor/i
   | sudo sh -s -- --enroll --from-cli-login
 ```
 
-`install.sh --enroll` downloads `vulnesis-sensor-linux-<arch>` for that release, checks it against `checksums.txt` (a mismatch stops the install), installs it to `/usr/local/bin/vulnesis-sensor`, and then runs `vulnesis-sensor enroll --from-cli-login`. Enroll:
+`install.sh --enroll` downloads `vulnesis-sensor-linux-<arch>` of the release in `VULNESIS_SENSOR_VERSION` (for example `| sudo VULNESIS_SENSOR_VERSION=v0.6.3 sh -s -- --enroll --from-cli-login`). Without it, the newest sensor is installed. It checks the binary against `checksums.txt` (a mismatch stops the install), installs it to `/usr/local/bin/vulnesis-sensor`, and then runs `vulnesis-sensor enroll --from-cli-login`. Enroll:
 
 1. reads the credential your login wrote. Under `sudo` it reads `~/.vulnesis/credentials.json` of the user who ran `sudo` (`SUDO_USER`), not root's;
 2. calls `POST /v1/runtime/provisioning/enroll` with the sensor's host key, hostname, OS, architecture and version;

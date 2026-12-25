@@ -4,7 +4,7 @@ description: Add the Package Firewall as a Helm chart repository, set the reposi
 order: 22
 sources: [cli/pkg/packagefirewall/config.go, package-firewall/internal/ecosystem/helm/helm.go, package-firewall/internal/ecosystem/helm/index.go, package-firewall/internal/handler/index_share.go, package-firewall/internal/handler/other_names.go, package-firewall/internal/ecosystem/ecosystem.go, cli/cmd/config.go]
 checked: [cli@4c8c3b7, package-firewall@cd0bd39]
-updated: 24 Dec 2026
+updated: "25 Dec 2026"
 ---
 
 | | |
@@ -39,8 +39,9 @@ repositories:
   url: "https://packages.vulnes.is/helm"
   username: "YOUR_ORG_UUID"
   password: "YOUR_API_KEY"
-  pass_credentials_all: true
 ```
+
+If you use Helm, run `vulnesis package-firewall helm` again to refresh the repository entry.
 
 > [!CAREFUL] Other repositories are removed and macOS uses another path
 > The written file holds only the `vulnetix` repository; your earlier repositories are in the backup. Helm on macOS reads `~/Library/Preferences/helm/repositories.yaml`, so the CLI's file is not seen there. Use the manual command below on macOS.
@@ -49,7 +50,7 @@ repositories:
 
 ```bash
 helm repo add vulnetix https://packages.vulnes.is/helm \
-  --username "$VULNESIS_ORG_ID" --password "$VULNESIS_API_KEY" --pass-credentials
+  --username "$VULNESIS_ORG_ID" --password "$VULNESIS_API_KEY"
 ```
 
 ## Use and verify

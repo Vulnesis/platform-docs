@@ -5,7 +5,7 @@ description: Changes to the Vulnesis service that can change your scan results, 
 order: 2
 sources: [vdb-api/internal/handler/cvss_pick.go, vdb-api/internal/handler/v2_cli_sca.go, vdb-api/internal/handler/v2_scan.go, vdb-api/internal/handler/v2_triage.go, vdb-api/internal/handler/v2_remediation_plan.go, cli/internal/vex/match.go, cli/cmd/vex.go]
 checked: [vdb-api@d8fe8f2, vdb-api@d848eed, vdb-api@0eee17f, cli@0a8bd159b, cli@db5640c7a]
-updated: 25 Dec 2026
+updated: "25 Dec 2026"
 ---
 
 Changes to the Vulnesis service that can change your results.
@@ -23,6 +23,14 @@ What to do: if you stored earlier answers of this route, read them again.
 What you may notice: findings that were hidden this way show again, so a build with `--fail-on`, `--severity` or `vex apply --fail-on-effective` may fail. A CycloneDX statement that lists versions applies to those versions. A statement that names only a container image matches no finding, and the scan output says to name the package as a subcomponent of the image.
 
 What to do: if you use VEX, update the CLI and scan again. Review the findings that show again, and where a statement should cover them, name those packages in it. See [How statements match findings](/vex/get-started/matching/#which-packages-a-statement-reaches).
+
+## 25 Dec 2026: CLI v0.6.3
+
+[CLI v0.6.3](/cli/get-started/install/) compares the packages in a VEX statement and in a finding by type, namespace, name and version, and by the qualifiers and subpath of the statement's purl. Version ranges in a statement's version list are compared where the order of the versions is known. In doubt, a finding stays open.
+
+What you may notice: findings may show again or be hidden, so a build with `--fail-on`, `--severity` or `vex apply --fail-on-effective` may fail or pass. A statement whose purl has a qualifier or subpath, such as `?repository_url=` or `#cmd/app`, reaches only findings whose purl says the same. When a statement matches nothing, the scan output and `vex apply` say why.
+
+What to do: if you use VEX, update the CLI and scan again. See [How statements match findings](/vex/get-started/matching/#which-packages-a-statement-reaches). If you use Helm, run `vulnesis package-firewall helm` again to refresh the repository entry.
 
 ## 24 Dec 2026: SPDX scans need a version
 
