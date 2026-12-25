@@ -5,7 +5,7 @@ description: Publish scan results into GitHub code scanning, the dependency grap
 order: 6
 sources: [cli/cmd/gha_publish.go, cli/cmd/gha_publish_advisories.go, cli/cmd/gha_publish_campaigns.go, cli/cmd/scan.go, cli/internal/github, cli/internal/sast/github.go, cli/docs/github-publishing.md]
 checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+updated: "26 Dec 2026"
 ---
 
 `vulnesis gha publish` sends results the CLI already wrote into GitHub, in the formats GitHub reads itself. It is independent of sending them to Vulnesis: it needs no Vulnesis credentials, and [`gha upload`](/cli/ci-cd/gha-command/) and the scan's own upload are unaffected by it.
@@ -59,7 +59,7 @@ vulnesis scan --github-publish code-scanning,dependency-graph --github-publish-d
 vulnesis gha publish code-scanning [--path .] [--sarif <file>]... [--out-dir <dir>] [--wait 2m] [--checkout-uri <uri>] [--dry-run] [--repo] [--sha] [--ref]
 ```
 
-Uploads every `.vulnesis/*.sarif` under `--path`, or each `--sarif`. The files are merged and split into one upload per scanner kind, with the category `vulnetix/<kind>/`, so a secrets upload never closes a SAST alert. Results get GitHub's line hash fingerprint where they lack one. The files that were uploaded are written to `.vulnesis/code-scanning/<kind>.sarif`.
+Uploads every `.vulnesis/*.sarif` under `--path`, or each `--sarif`. The files are merged and split into one upload per scanner kind, with the category `vulnetix/<kind>/`, so a secrets upload never closes a SAST alert. Results get GitHub's line hash fingerprint where they lack one. Ignored malware findings are left out. The files that were uploaded are written to `.vulnesis/code-scanning/<kind>.sarif`.
 
 | Flag | Default | Meaning |
 |---|---|---|

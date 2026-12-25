@@ -5,7 +5,7 @@ description: The --fail-on rules, the legacy gate flags they replace, which find
 order: 1
 sources: [cli/internal/scanopts/failon.go, cli/internal/scanopts/surface.go, cli/internal/scan/gates.go, cli/cmd/scan.go, cli/cmd/scan_jail.go, cli/cmd/exit_codes.go, cli/cmd/jail.go]
 checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+updated: "26 Dec 2026"
 ---
 
 A gate decides the exit code. Display flags such as `--min-severity` and `--filter` never do.
@@ -31,8 +31,10 @@ vulnesis sca --fail-on exploit=active --fail-on eol=high --fail-on cooldown=7d
 | `eol=<severity>` | As `eol`, blocking from that graded severity | `--block-eol --block-eol-severity <severity>` |
 | `unpinned` | A direct dependency uses a range (`^`, `~`, `>=`, `>`, `<=`, `<`, `!=`, `*`, `latest`, `x`) instead of an exact version | `--block-unpinned` |
 | `unprotected` | A vulnerable package has no fix and no unexpired recorded control | none |
-| `lag=<n>` | An installed version is one of the `n` most recently published versions of its package | `--version-lag <n>` |
-| `cooldown=<n>d` | An installed version was published within the last `n` days. The `d` is optional. | `--cooldown <n>` |
+| `lag=<n>` | An installed version is one of the `n` highest released versions of its package | `--version-lag <n>` |
+| `cooldown=<n>d` | An installed version was published within the last `n` days, when the publish date is known. The `d` is optional. | `--cooldown <n>` |
+
+`lag` and `cooldown` check every resolved version in the tree. A version with no known publish date, or no known place among the releases, does not fail the build. It is named in a warning, and the JSON report lists it in `meta.cooldownNotChecked` or `meta.versionLagNotChecked`.
 
 When rules overlap, the strictest wins: `--fail-on high --fail-on low` fails on `low`, and `exploit=poc` beats `exploit=active`. Mixing `--fail-on` and a legacy flag never loosens a gate. For `lag` and `cooldown` the larger number wins.
 

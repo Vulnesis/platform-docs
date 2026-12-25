@@ -5,7 +5,7 @@ description: Exactly how safest, stable, latest and rolling choose a target vers
 order: 2
 sources: [vdb-sca-match/version/pick.go, vdb-sca-match/version/scheme.go, vdb-sca-match/version/ecosystems.go, vdb-api/internal/handler/safe_harbour_picks.go, cli/internal/fix/resolve.go, cli/internal/fix/plan.go]
 checked: [vdb-sca-match@ec6757e, vdb-api@4145f0a, cli@c77a7656d]
-updated: 23 Dec 2026
+updated: "26 Dec 2026"
 ---
 
 A Safe Harbour version is a release of the package with no known vulnerability, exploit or end-of-life status, and no malware report. The VDB computes four picks per package with `vdb-sca-match` and returns them in the `/v2/cli.sca` response. The CLI reads them; it does not recompute them.
@@ -39,12 +39,13 @@ The CLI then applies these rules, in order, in `ResolveTarget`:
 |---|---|
 | The server sent no pick for the strategy | Derive one from the ranked Safe Harbour versions. `rolling` uses the `stable` logic and prints `server did not return a rolling set; using stable` or `no rolling target (<reason>); using stable`. |
 | Still no target | Use the server's recommended version, if any |
-| No target at all | Skipped: `no Safe-Harbour fix version available` |
+| No target at all | Skipped: `no Safe-Harbour fix version available`, followed by whether versions were checked |
+| Target is marked as malware | Skipped: `version X is marked as malware`. No other version is picked, and no command is given. |
 | Target equals the installed version | Skipped: `target X is already installed` |
 | Target is lower than the installed version | Skipped: `target X would downgrade from Y` |
 | Target crosses more majors than `--max-major-bump` | Skipped: `target X is a new major version and the major-version cap is 0`, or `crosses more than N major version(s)` |
 
-A plan never downgrades. A `stable` pick below your version is dropped, not applied. A skipped package is written to `.vulnesis/vex-risk-accepted.json` when it has no safe version at all.
+A plan never downgrades. A `stable` pick below your version is dropped, not applied. A package is reported as having no fix available, in `.vulnesis/vex-risk-accepted.json`, only when versions were checked and all of them had findings. When the server gave no safety check of a target, the plan says so.
 
 The major-version cap also covers parent upgrades. A parent upgrade that crosses the cap is not applied; the plan falls back to a parent update or an override, or leaves the package manual with the reason, for example `the fix needs express 5.1.0, a new major version from 4.17.1, and the major-version cap is 0`.
 

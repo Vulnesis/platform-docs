@@ -5,7 +5,7 @@ description: Every Quality Gate field with its scan flag, API field, QualityGate
 order: 1
 sources: [saas/prisma/models/quality-gate.prisma, vdb-site/api/internal/handler/quality_gate.go, cli/cmd/config.go, cli/cmd/quality_gate_enforce.go, cli/cmd/scan.go, config-schemas/schemas/QualityGate.schema.json]
 checked: [cli@4c8c3b7, vdb-site@1a06d67, saas@50cedf37, config-schemas@9bda9e1]
-updated: 23 Dec 2026
+updated: "26 Dec 2026"
 ---
 
 The gate is one `CliQualityGateConfig` row per organization. The nine enforcement settings are nullable: `null` means the organization has not set it, and the scan flag (or its default) applies.
@@ -21,15 +21,15 @@ The gate is one `CliQualityGateConfig` row per organization. The nine enforcemen
 | Block malware | `--block-malware` | `--block-malware` | `blockMalware` | `spec.blockMalware` | bool | a dependency is a known malicious package, or malscan finds malware in the installed files |
 | Block unpinned | `--block-unpinned` | `--block-unpinned` | `blockUnpinned` | `spec.blockUnpinned` | bool | a direct dependency uses a range (`^`, `~`, `>=`) instead of an exact version |
 | Block EOL | `--block-eol` | `--block-eol` | `blockEol` | `spec.eol.block` | bool | a runtime or package is end of life at or above the block floor; see [EOL policy](/quality-gates/gate/eol-policy/) |
-| Cooldown | `--cooldown` | `--cooldown` | `cooldown` | `spec.cooldownDays` | integer `>= 0`, `0` off | a dependency version was published in the last N days (best effort) |
-| Version lag | `--version-lag` | `--version-lag` | `versionLag` | `spec.versionLag` | integer `>= 0`, `0` off | a dependency's installed version is one of the N most recently published versions of that package |
+| Cooldown | `--cooldown` | `--cooldown` | `cooldown` | `spec.cooldownDays` | integer `>= 0`, `0` off | a dependency version was published in the last N days, when the publish date is known |
+| Version lag | `--version-lag` | `--version-lag` | `versionLag` | `spec.versionLag` | integer `>= 0`, `0` off | a dependency's installed version is one of the N highest released versions of that package |
 | SCA autofix strategy | `--sca-autofix-strategy` | `--sca-autofix-strategy` | `scaAutofixStrategy` | `spec.scaAutofix.strategy` | `latest`, `safest`, `stable`, `rolling` | not a gate: picks the target version for `--sca-autofix` (scan default `stable`) |
 | SCA autofix max major bump | `--sca-autofix-max-major-bump` | `--sca-autofix-max-major-bump` | `scaAutofixMaxMajorBump` | `spec.scaAutofix.maxMajorBump` | integer `>= 0` | autofix refuses a target more than N majors away (`0` stays on the current major) |
 
 Autofix strategies: `latest` the newest release; `safest` the release with the fewest known vulnerabilities; `stable` the newest release past its cooldown; `rolling` the newest release that is not malware, known vulnerabilities allowed. See [SCA autofix](/sca/).
 
 > [!CAREFUL] Version lag means opposite things in the gate and the firewall
-> In the Quality Gate, `versionLag = 3` fails a dependency that is one of the 3 newest releases: it makes you wait for N later releases. In the [Package Firewall](/package-firewall/policy/settings/#version-lag), `versionLag = 3` removes versions more than 3 releases behind the newest. The `QualityGate` schema's description ("more than this many releases behind the newest") describes the firewall meaning; the CLI does what this table says.
+> In the Quality Gate, `versionLag = 3` fails a dependency that is one of the 3 highest releases: it makes you wait for N later releases. In the [Package Firewall](/package-firewall/policy/settings/#version-lag), `versionLag = 3` removes versions more than 3 releases behind the newest. The `QualityGate` schema's description ("more than this many releases behind the newest") describes the firewall meaning; the CLI does what this table says.
 
 The scan flag `--sca-autofix-max-major-bump` also takes a negative number for no limit. The organization setting cannot: the API refuses values below `0`, so leave it unset to let members choose.
 

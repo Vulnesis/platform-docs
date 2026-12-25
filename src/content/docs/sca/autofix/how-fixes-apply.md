@@ -5,7 +5,7 @@ description: The four fix methods, what is written to each manifest type, the pa
 order: 3
 sources: [cli/internal/fix/plan.go, cli/internal/fix/transitive.go, cli/internal/fix/edit.go, cli/internal/fix/commands.go, cli/cmd/fix_autofix.go, vdb-manifest/README.md, vdb-manifest/formats.go]
 checked: [cli@4c8c3b7, vdb-manifest@137ad07]
-updated: 02 Nov 2026
+updated: "26 Dec 2026"
 ---
 
 Manifest edits are text edits made by the shared `vdb-manifest` module (v0.1.0), the same code the language server and the Resolve Platform use, so a fix produces the same bytes wherever it is made. Lockfiles are never edited by hand: the package manager regenerates them, and the confirmation scan checks the result.
@@ -36,7 +36,7 @@ A direct dependency is bumped. A transitive one is fixed by the method with the 
 | `pom.xml` | `<version>`, unless it is a `${property}` | A `<dependencyManagement>` entry |
 | `Gemfile` | `gem "name", "range"` | Pins or appends a gem line |
 
-Manifests with no writer (Pipfile, `setup.py`, `setup.cfg`, Gradle, sbt, .NET, Swift, Dart, Elixir, Clojure, Conda) are left unchanged. Their fixes are listed as manual, with a command where one exists.
+Manifests with no writer (Pipfile, `setup.py`, `setup.cfg`, Gradle, sbt, .NET, Swift, Dart, Elixir, Clojure, Conda) are left unchanged. Their fixes are listed as manual, with the version to set by hand.
 
 ## The command that runs
 
@@ -56,7 +56,7 @@ Commands run in the manifest's own directory, batched once per directory.
 | Composer | `composer update <pkg> --with-dependencies` |
 | Maven | `mvn -q -DskipTests dependency:resolve` |
 
-The npm package manager is the one that wrote the lock: `package-lock.json` and `npm-shrinkwrap.json` mean npm, `yarn.lock` yarn (Berry when the lock or `packageManager` says so), `pnpm-lock.yaml` pnpm, `bun.lock` or `bun.lockb` bun. When it is not on `PATH`, another installed resolver for the ecosystem is used. With none, the fix is marked manual and nothing runs.
+The npm package manager is the one that wrote the lock: `package-lock.json` and `npm-shrinkwrap.json` mean npm, `yarn.lock` yarn (Berry when the lock or `packageManager` says so), `pnpm-lock.yaml` pnpm, `bun.lock` or `bun.lockb` bun. When it is not on `PATH`, the fix is marked manual and nothing runs, so that a second lock file is not written. With no lock file and the usual manager missing, npm and PyPI projects use another installed resolver.
 
 For Python with no lockfile, a host where `pip` is missing uses `pip3` when it is on `PATH`, then another installed resolver, and only with a command that can read the manifest: `uv pip install -r <file>` or `uv pip install .` (which need a virtual environment, unlike `uv sync`), `pipenv install -r <file>` for a requirements file, and `uv sync`, `poetry update <pkg>` or `pdm update <pkg>` for a `pyproject.toml`. A resolver that cannot read the manifest marks the fix manual: `poetry` and `pdm` cannot install a requirements file.
 

@@ -5,7 +5,7 @@ description: Which quality gate keys replace which vulnesis sca and fix flags, w
 order: 2
 sources: [cli/cmd/quality_gate_enforce.go, cli/cmd/scan.go, cli/internal/scanopts/fromcobra.go, vdb-api/internal/handler/v2_cli_quality_gate.go, saas/prisma/models/quality-gate.prisma]
 checked: [cli@4c8c3b7, vdb-api@4145f0a]
-updated: 02 Nov 2026
+updated: "26 Dec 2026"
 ---
 
 An organisation's [quality gate](/quality-gates/) is the policy for every scan its members and pipelines run. The CLI fetches it once per scan with `POST /v2/cli.quality-gate-get` and applies it before any threshold is used.
@@ -49,7 +49,7 @@ Org quality gate: applied 2 settings from org policy (org policy always wins).
 
 `--fail-on` rules are folded into the same settings as the legacy flags before the org gate is applied, so the org value replaces whichever spelling you used. `--fail-on unprotected`, `--strict`, `--accept-defended`, `--block-eol-severity` and `--jail` have no quality gate key and are never overridden.
 
-An org value of `false` for a gate switches it off even if the pipeline passed the flag. An org `cooldown` or `versionLag` of `0` disables that gate.
+An org value of `false` for a gate switches it off even if the pipeline passed the flag. An org `cooldown` or `versionLag` of `0` disables that gate, and one line on stderr says so when the flag was passed (not with `-q` or `--silent`).
 
 ## Setting the gate
 

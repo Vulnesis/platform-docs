@@ -4,7 +4,7 @@ description: Publish a whole release to TEA from a pipeline in one idempotent co
 order: 2
 sources: [cli/cmd/tea_release.go, cli/pkg/tea/objects.go]
 checked: [cli@4c8c3b71c]
-updated: 23 Dec 2026
+updated: "26 Dec 2026"
 ---
 
 ```bash
@@ -80,7 +80,8 @@ On a branch run there is no tag, so `--version` is required, or pass `--auto-ver
 | `--base-url` | the GitHub release download URL | Where the files in `--checksums` are served |
 | `--exclude` | | File name in `--checksums` to skip. Repeatable. |
 | `--channel` | | Install channel with no single file, as `name=…[,url=…][,purl=…]`. Repeatable. |
-| `--visibility` | none | `private`, `shared` or `public`, set on the product and the component. `private` is stored as `internal`: the CLI cannot set `private` yet. |
+| `--visibility` | none | `internal`, `shared`, `private` or `public`, in lower case, set on the product and the component. `private` means any signed-in user and needs `--confirm-authenticated`; without it the server stores `internal`. |
+| `--confirm-authenticated` | `false` | With `--visibility private`, open the release to any signed-in user |
 | `--org` | | Organisation UUID to share with, with `--visibility shared`. Repeatable; at least one is required for `shared`. |
 | `--dry-run` | `false` | Print what would be published, download links included, and exit |
 
@@ -105,4 +106,4 @@ A release lives under two roots: the product holds the evidence and the componen
 | Code | Meaning |
 |---|---|
 | `0` | Published, or `--dry-run` printed the plan |
-| `1` | No version could be determined, `--product` missing outside Actions, `--visibility shared` without `--org`, a server error, or `403` because the plan does not include publishing |
+| `1` | No version could be determined, `--product` missing outside Actions, `--visibility shared` without `--org`, another `--visibility` value or `--confirm-authenticated` without `private`, a server error, or `403` because the plan does not include publishing |

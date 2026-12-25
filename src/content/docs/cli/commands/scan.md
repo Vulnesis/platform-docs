@@ -4,7 +4,7 @@ description: vulnesis scan runs every scanner in one pass over a directory, prin
 order: 1
 sources: [cli/cmd/scan.go, cli/cmd/scan_report.go, cli/cmd/scan_help.go, cli/internal/scanopts/surface.go, cli/internal/scanopts/failon.go, cli/internal/scanopts/deployment.go, cli/internal/scanopts/authorship.go, cli/internal/report/options.go, cli/cmd/quality_gate_enforce.go, cli/cmd/scan_jail.go]
 checked: [cli@0a8bd159b, vdb-api@6df53b3]
-updated: 25 Dec 2026
+updated: "26 Dec 2026"
 ---
 
 ```sh
@@ -143,14 +143,18 @@ vulnesis scan --fail-on high --strict
 | `eol=<severity>` | An end-of-life component is graded at or above that severity |
 | `unpinned` | A direct dependency uses a range (`^`, `~`, `>=`) instead of an exact version |
 | `unprotected` | A finding has no fix and no recorded control |
-| `lag=<n>` | A dependency is within the `n` most recently published versions of its package |
-| `cooldown=<n>d` | A dependency version was published in the last `n` days |
+| `lag=<n>` | A dependency is one of the `n` highest released versions of its package |
+| `cooldown=<n>d` | A dependency version was published in the last `n` days, when the publish date is known |
 
 | Flag | Effect |
 |---|---|
 | `--strict` | Also count `not affected` and `likely not affected` findings |
 | `--accept-defended` | An unexpired recorded control satisfies the gates for the finding it covers |
 | `--jail` | After uploading, assess the repository against the organisation's jail policy. Exits `1` on a breach and `3` when a rule cannot be evaluated. See [Quality gates](/quality-gates/). |
+
+`lag` and `cooldown` check every resolved version in the dependency tree. A version that cannot be judged, with no known publish date or no known place among the releases, does not fail the build: it is named in a warning, ten at most with a count of the rest. The JSON report lists all of them in `meta.cooldownNotChecked` and `meta.versionLagNotChecked`.
+
+An ignore rule from the scanned repository hides a finding on a malicious package but does not clear `malware`; see [Which rules clear the malware verdict](/malware/guides/suppression/#which-rules-clear-the-malware-verdict) and [VEX and the malware gate](/vex/scans/vex-file/#vex-and-the-malware-gate).
 
 Rules combine: a comma list or a repeated flag. An unknown rule fails at once: `--fail-on: unknown rule "nonsense" (valid: ...)`.
 
@@ -205,6 +209,8 @@ They still work and are hidden from `--help`. On a terminal outside CI the first
 |---|---|
 | `-o`, `--output <target>` | Repeatable. `json-cyclonedx`, `json-sarif` or `json-report` print that document to stdout instead of the terminal view (only one per run). A path ending `.cdx.json`, `.cdx`, `.bom.json` or `.sbom.json` gets CycloneDX; `.sarif` or `.sarif.json` gets SARIF; `.report.json` gets the JSON report. Files are written in addition to the terminal view. |
 | `--disable-memory` | Do not read or write `.vulnesis/memory.yaml` |
+| `--sarif-omit-ignored` | Leave ignored findings out of `malscan.sarif` |
+| `--allow-repository-malware-rules` | Let an ignore rule or VEX from the scanned repository clear the malware gate (also `VULNESIS_ALLOW_REPOSITORY_MALWARE_RULES=true`) |
 
 ```sh
 vulnesis scan -o dist/sbom.cdx.json -o dist/results.sarif
@@ -249,7 +255,7 @@ Nothing is inferred from branch names.
 | `--vex <file, dir or https URL>` | As `--vex-file`; an `https://` URL is downloaded for the run (repeatable, CLI v4.2.0 and later) |
 | `--no-vex` | Ignore `--vex-file`, `--vex`, the `VexSource` documents declared in `.vulnesis/config` and the statements the Resolve Platform holds |
 
-A scan also reads the `path` and `urls` sources of the declared [`VexSource`](/platform-iac/kinds/vex-source/) documents. An authenticated scan also applies the statements the Resolve Platform holds for the repository, including those of `tea`, `s3` and `git` sources (CLI v4.4.0); community mode applies none from the Resolve Platform. A `not_affected` or `fixed` statement closes the finding of each package it names, by ecosystem, whole name and version, so `--fail-on` and `--severity` still count the same vulnerability in any other package (CLI v0.6.2). See [VEX in a scan](/vex/scans/vex-file/) and [VEX](/vex/).
+A scan also reads the `path` and `urls` sources of the declared [`VexSource`](/platform-iac/kinds/vex-source/) documents. For malicious packages, only some statements clear the gate; see [VEX and the malware gate](/vex/scans/vex-file/#vex-and-the-malware-gate). An authenticated scan also applies the statements the Resolve Platform holds for the repository, including those of `tea`, `s3` and `git` sources (CLI v4.4.0); community mode applies none from the Resolve Platform. A `not_affected` or `fixed` statement closes the finding of each package it names, by ecosystem, whole name and version, so `--fail-on` and `--severity` still count the same vulnerability in any other package (CLI v0.6.2). See [VEX in a scan](/vex/scans/vex-file/) and [VEX](/vex/).
 
 ## SSVC decisions
 
