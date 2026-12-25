@@ -4,7 +4,7 @@ description: "The S3-compatible bucket that holds archived upstream files, explo
 order: 2
 sources: ["onprem-k3s/deploy/garage", "onprem-k3s/scripts/s3", "onprem-k3s/deploy/processors/common.yaml", "onprem-k3s/deploy/vdb-api/vdb-api.yaml", "vdb-api /v2/raw routes"]
 checked: ["onprem-k3s@a194b46", "vdb-api@9efc6d4"]
-updated: 24 Dec 2026
+updated: "26 Dec 2026"
 ---
 The object store keeps what does not belong in Postgres: the upstream files the processors fetched, exploit and proof-of-concept files, and what the CLI uploads with scans. Any S3-compatible store works. The reference deployment runs Garage on one node.
 
@@ -59,5 +59,7 @@ A record that is neither stored nor published answers 404. When no copy is store
 ## Reference deployment
 
 Garage listens inside the cluster at `s3.garage.svc.cluster.local:3900`, with a CoreDNS rewrite so virtual-host names resolve. Its metadata and data live on host paths under `GARAGE_DIR`, which can be a disk of its own. `GARAGE_CAPACITY` is what the node offers to the layout and `GARAGE_DATA_SIZE` the volume size; start at 200 GB. The bootstrap step creates the bucket and one key per consumer, and writes them to the processor and API Secrets; no key comes from outside the host.
+
+With [backups set to `garage`](/onprem/administer/backup-mirror/), Garage also holds the Postgres backups in a bucket of their own.
 
 Garage in the reference is a single copy. Back the bucket up, or replicate it to a second store, if you need the archived files after a disk loss: the processors can re-fetch current upstream data, but not files a publisher has since removed.

@@ -5,7 +5,7 @@ description: "What reaches the install and what it reaches while it runs: API an
 order: 4
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/nix/modules/host.nix", "onprem-k3s/versions.env"]
 checked: ["onprem-k3s@a194b46"]
-updated: "25 Dec 2026"
+updated: "26 Dec 2026"
 ---
 At runtime, clients connect inbound to the API and optionally to Postgres, and the host connects outbound to fetch images and data.
 
@@ -31,13 +31,15 @@ The host and its pods connect outbound over HTTPS, and use your network's DNS an
 |---|---|---|
 | `packages.vulnes.is`, or your own registry | install, upgrade, and whenever an image is pulled again after the weekly clean-up | the VDB API and processor images |
 | The manifest URL (`vulnes.is` by default) | install, upgrade, and every 6 hours on NixOS | `processors.json` |
-| `docker.io`, `ghcr.io`, `github.com`, `k3s.io` and the other public sources of the platform components | install, upgrade and `just verify` | k3s, CloudNativePG and Postgres, Garage, cert-manager, Headlamp, and the small images the checks run |
+| `docker.io`, `ghcr.io`, `github.com`, `k3s.io` and the other public sources of the platform components | install, upgrade and `just verify` | k3s, CloudNativePG and Postgres, Garage, cert-manager, the backup plugin and mirror image, Headlamp, and the small images the checks run |
 | `cache.nixos.org` and `github.com` | each build of a NixOS host | system packages |
 | `acme-v02.api.letsencrypt.org` | certificate issue and renewal, with `acme` | certificates |
 | `checkip.amazonaws.com` | `just dns`, when `onprem.publicIPv4` is unset | detecting your public address |
 | Each enabled processor's source hosts | on each processor's schedule | the data |
 | `raw.githubusercontent.com`, `api.osv.dev`, `euvdservices.enisa.europa.eu`, `security.access.redhat.com`, `msrc.microsoft.com` | when a client asks the VDB API for a public record your bucket does not hold; never with `ORIGIN_PROXY: stored-only` | [raw records](/onprem/components/object-store/#raw-routes) from their publisher |
 | Cloudflare's tunnel network, port 7844 TCP and UDP | while the [Cloudflare Tunnel](/onprem/networking/cloudflare-tunnel/) is on | the tunnel connector |
+| Your backup store, and the [mirror](/onprem/administer/backup-mirror/) store | while [backups](/onprem/administer/backups/) are on | WAL and base backups |
+| `github.com`, or your `BACKUP_MIRROR_AGE_URL` | when a mirror job has no checked copy of age | the age release |
 | Your egress relay | when a task has its proxy settings, on that task's schedule | fetching a source through [another network](/onprem/components/processors/#egress-proxy-for-a-source) |
 | Your AI endpoints | when configured | [AI](/onprem/components/ai/) |
 | Your notification recipients | when [notifications](/onprem/components/notifications/) are on and a rule matches | delivering the message |

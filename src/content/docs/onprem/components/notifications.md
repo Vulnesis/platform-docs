@@ -5,7 +5,7 @@ description: "The optional notify service: the events processors send, the event
 order: 6
 sources: ["notify/README.md", "notify/rules/templates", "notify/rules/recipients.example.yaml", "onprem-k3s/deploy/notify/notify.yaml", "onprem-k3s/scripts/notify"]
 checked: ["notify@6b90bb3", "onprem-k3s@bc4bfc3"]
-updated: "22 Dec 2026"
+updated: "26 Dec 2026"
 ---
 Notifications are optional and off by default. When you turn them on, a small service named `notify` runs beside the VDB API. The processors post events to it, it matches each event against rule files you write, and it delivers the matches to the recipients those rules name. [Set up notifications](/onprem/administer/notifications/) has the steps.
 
@@ -23,7 +23,7 @@ With no enabled rule, the service accepts every event and drops it.
 
 ## Events
 
-On a self-hosted install the processors are the only emitter. The VDB API sends no events.
+On a self-hosted install the processors emit the events below. [Host alerts](/onprem/observability/alerts/) and [backup checks](/onprem/administer/backup-checks/#get-notified) send their own. The VDB API sends no events.
 
 | Event | Sent when | Severity |
 |---|---|---|
