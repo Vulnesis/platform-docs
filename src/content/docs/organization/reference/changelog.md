@@ -10,6 +10,14 @@ updated: "25 Dec 2026"
 
 Changes to the Vulnesis service that can change your results.
 
+## 25 Dec 2026: CLI v0.6.3
+
+[CLI v0.6.3](/cli/get-started/install/) compares the packages in a VEX statement and in a finding by type, namespace, name and version, and by the qualifiers and subpath of the statement's purl. Version ranges in a statement's version list are compared where the order of the versions is known. In doubt, a finding stays open.
+
+What you may notice: findings may show again or be hidden, so a build with `--fail-on`, `--severity` or `vex apply --fail-on-effective` may fail or pass. A statement whose purl has a qualifier or subpath, such as `?repository_url=` or `#cmd/app`, reaches only findings whose purl says the same. When a statement matches nothing, the scan output and `vex apply` say why.
+
+What to do: if you use VEX, update the CLI and scan again. See [How statements match findings](/vex/get-started/matching/#which-packages-a-statement-reaches). If you use Helm, run `vulnesis package-firewall helm` again to refresh the repository entry.
+
 ## 25 Dec 2026: Threat actor route answers from the malware record
 
 `GET /v2/vuln/{identifier}/threat-actors` now answers `isMalicious: true` for every id that a source publishes as malware. Before, it did so only when Vulnesis also had an actor, an indicator or a claimed repository for it. About 264,000 malware ids that answered `false` now answer `true`. When the records cannot be read, the answer is `503`, not `false`. The answer is about the record, not about one version of a package; to ask about a version on a Pro plan, use the malware flag of [`GET /v2/packages/safety-matrix`](/vdb-api/reference/endpoints/#packages-and-products) with `version`.
@@ -23,14 +31,6 @@ What to do: if you stored earlier answers of this route, read them again.
 What you may notice: findings that were hidden this way show again, so a build with `--fail-on`, `--severity` or `vex apply --fail-on-effective` may fail. A CycloneDX statement that lists versions applies to those versions. A statement that names only a container image matches no finding, and the scan output says to name the package as a subcomponent of the image.
 
 What to do: if you use VEX, update the CLI and scan again. Review the findings that show again, and where a statement should cover them, name those packages in it. See [How statements match findings](/vex/get-started/matching/#which-packages-a-statement-reaches).
-
-## 25 Dec 2026: CLI v0.6.3
-
-[CLI v0.6.3](/cli/get-started/install/) compares the packages in a VEX statement and in a finding by type, namespace, name and version, and by the qualifiers and subpath of the statement's purl. Version ranges in a statement's version list are compared where the order of the versions is known. In doubt, a finding stays open.
-
-What you may notice: findings may show again or be hidden, so a build with `--fail-on`, `--severity` or `vex apply --fail-on-effective` may fail or pass. A statement whose purl has a qualifier or subpath, such as `?repository_url=` or `#cmd/app`, reaches only findings whose purl says the same. When a statement matches nothing, the scan output and `vex apply` say why.
-
-What to do: if you use VEX, update the CLI and scan again. See [How statements match findings](/vex/get-started/matching/#which-packages-a-statement-reaches). If you use Helm, run `vulnesis package-firewall helm` again to refresh the repository entry.
 
 ## 24 Dec 2026: SPDX scans need a version
 
