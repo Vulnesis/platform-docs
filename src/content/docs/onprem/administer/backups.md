@@ -76,7 +76,7 @@ Use this before an upgrade or a large change.
 Running processor jobs write to the database while a base backup runs, and can fill the data disk, which stops the backup before it finishes. Pause them first.
 
 1. On NixOS, stop the timer that applies the processors again: on the host, run `sudo systemctl stop onprem-processors.timer`. Until you resume, do not run `just nixos-switch` or a full `just up` unless a step here says so.
-2. Suspend the scheduled jobs: on the host, run `sudo k3s kubectl -n vdb-proc get cronjobs -o name | xargs -I{} sudo k3s kubectl -n vdb-proc patch {} -p '{"spec":{"suspend":true}}'`.
+2. Suspend the scheduled jobs: on the host, use `sudo k3s kubectl` to set `spec.suspend` to true on every CronJob in the `vdb-proc` namespace.
 3. Start no run by hand with `just proc run`.
 4. Wait for the running jobs to end.
 
