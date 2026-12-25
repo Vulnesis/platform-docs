@@ -1,16 +1,16 @@
 ---
 title: "Go module index malware scan"
 nav: "Go modules"
-description: "Scans every newly published Go module version for malicious code and records Go package versions and Vulnesis-authored malware advisories."
+description: "Records newly published Go module versions, scans their source for malicious code within a size limit, and writes Vulnesis-authored malware advisories."
 order: 415
 group: "Package registries"
 sources: ["processors.json@7c297161", "https://index.golang.org/index"]
 checked: ["vdb-manager@0186262c", "vdb-api@eb3f16f"]
-updated: "24 Dec 2026"
+updated: "25 Dec 2026"
 recommendedSchedule: "30 * * * *"
 rawEndpoint: "none"
 ---
-This processor follows the public Go module index, records each newly published `module@version` as a Go package version, and scans the module's source for malicious behaviour. It does not read the Go vulnerability database (vuln.go.dev); Go CVE advisories arrive through the GHSA and OSV processors.
+This processor follows the public Go module index, records each newly published `module@version` as a Go package version, and scans the module's `.go` and `go.mod` files for malicious behaviour. Large modules may be scanned only in part or not at all. It does not read the Go vulnerability database (vuln.go.dev); Go CVE advisories arrive through the GHSA and OSV processors.
 
 ## At a glance
 
@@ -33,7 +33,7 @@ Current at vdb-manager `0186262cd297`. The values change with each release: read
 
 ## Source
 
-The Go module mirror (Google) publishes a time-ordered index of every module version it has fetched, as newline-delimited JSON, updated continuously. For each new version the processor reads metadata and `go.mod` from the module proxy and downloads the module zip (capped at 8 MB) to scan its `.go` files. No git clone is made.
+The Go module mirror (Google) publishes a time-ordered index of every module version it has fetched, as newline-delimited JSON, updated continuously. For each new version the processor reads metadata and `go.mod` from the module proxy and downloads the module zip to scan its `.go` and `go.mod` files; the source of a large module may not be read. The `go.mod` from the proxy is always scanned. No git clone is made.
 
 Outbound hosts: `index.golang.org`, `proxy.golang.org`, `api.github.com` (repository lookups), `vulnes.is` (the known-bad indicator feed; if unreachable, that check is skipped), and any host named in a non-GitHub module path, probed to see whether it is a Gitea or Forgejo forge. A fixed egress allow-list cannot cover the last group; blocked probes are ignored.
 
