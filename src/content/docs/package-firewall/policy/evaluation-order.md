@@ -4,7 +4,7 @@ description: The order the Package Firewall checks a package version, what each 
 order: 2
 sources: [package-firewall/internal/policy/checker.go, package-firewall/internal/handler/other_names.go, package-firewall/internal/handler/curation_gate.go, package-firewall/internal/handler/ecosystem_handler.go, package-firewall/internal/fw/fw.go]
 checked: [package-firewall@d92b256]
-updated: 24 Dec 2026
+updated: 25 Dec 2026
 ---
 
 The first matching step decides. Each blocked step returns the status for its reason; see [Block responses](/package-firewall/reference/responses/).
@@ -37,7 +37,7 @@ Then the mode applies: in `warn`, any block from steps 3 to 14 is served as an a
 - **Wildcard records.** A malware record that covers every version (`*`) is prone to false positives on current, legitimate releases. It never blocks: the request is served with `X-Vulnetix-Firewall: advisory` and an `X-Vulnetix-Firewall-Advisory` header, and logged `WARN`. Later steps still apply.
 - **Fail closed.** If the split between exact and wildcard records cannot be computed, the version is blocked as malware.
 - **Block malware off.** With `blockMalware = false`, the known-bad digest gate on metadata and the inline scan record a `WARN` with `(not blocked: org policy blockMalware=false)` instead of blocking. The digest gate on artifact paths (OCI blobs, Homebrew bottles) blocks regardless.
-- **Community false-positive consensus.** When at least one organization has marked a package version as a malware false positive, every malware gate passes it, for every organization.
+- **Cleared versions.** When Vulnesis staff have cleared a package version, the malware gates pass it for every organization. A false positive that your organization marked works for your organization only.
 - **Whole-catalogue documents.** A malware hit inside a repository-wide index (Homebrew `formula.json`, Helm `index.yaml`, Conda repodata, `APKINDEX`, CRAN `PACKAGES`) is recorded as `WARN` and filtered per entry, so one bad entry does not refuse the whole index.
 - **Attributed digests.** When a known-bad digest appears in one package's metadata and the adapter can say which releases carry it, only those releases are blocked.
 
