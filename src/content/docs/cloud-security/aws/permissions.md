@@ -104,7 +104,7 @@ In Terraform write `$${aws:PrincipalAccount}`, and inside `Fn::Sub` in CloudForm
         "iam:TagOpenIDConnectProvider"],
       "Resource": "arn:aws:iam::<your-account-id>:oidc-provider/sts.vulnes.is" },
     { "Sid": "CreateTheLogBucket", "Effect": "Allow",
-      "Action": ["s3:CreateBucket", "s3:TagResource"],
+      "Action": ["s3:CreateBucket", "s3:TagResource", "s3:PutBucketOwnershipControls"],
       "Resource": "arn:aws:s3:::vulnetix-cloudtrail-<your-account-id>" },
     { "Sid": "ManageTheLogBucket", "Effect": "Allow",
       "Action": ["s3:DeleteBucket", "s3:ListBucket", "s3:ListBucketVersions", "s3:GetBucketAcl",
