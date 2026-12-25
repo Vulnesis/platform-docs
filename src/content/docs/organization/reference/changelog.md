@@ -5,10 +5,29 @@ description: Changes to the Vulnesis service that can change your scan results, 
 order: 2
 sources: [vdb-api/internal/handler/cvss_pick.go, vdb-api/internal/handler/v2_cli_sca.go, vdb-api/internal/handler/v2_scan.go, vdb-api/internal/handler/v2_triage.go, vdb-api/internal/handler/v2_remediation_plan.go, cli/internal/vex/match.go, cli/cmd/vex.go]
 checked: [vdb-api@d8fe8f2, vdb-api@d848eed, vdb-api@0eee17f, cli@0a8bd159b, cli@db5640c7a]
-updated: "25 Dec 2026"
+updated: "26 Dec 2026"
 ---
 
 Changes to the Vulnesis service that can change your results.
+
+## 26 Dec 2026: CLI v0.7.0
+
+[CLI v0.7.0](/cli/get-started/install/) changes which builds fail, mainly through malware ignore rules, cooldown and version lag.
+
+- A malware ignore rule applies only when it has the category `malware` and names the finding. A rule for only a file, a line or a rule id no longer applies. See [Which rules clear the malware verdict](/malware/guides/suppression/#which-rules-clear-the-malware-verdict).
+- A rule from the scanned repository, one that a scan or an inline comment uploaded, or one from a `Suppression` document hides a malware finding but no longer clears `--block-malware`. An organisation rule does, also for the `malscan` exit code.
+- On `scan` and `sca`, only some VEX statements clear `--block-malware`. See [VEX and the malware gate](/vex/scans/vex-file/#vex-and-the-malware-gate).
+- `--cooldown` and `--version-lag` check every version in the dependency tree. Version lag counts the highest releases by version number.
+- Autofix never picks a version marked as malware, and calls a finding fixed only when the installed version was checked.
+- With a JSON output, autofix text goes to stderr. `--sca-autofix-manifest` with a file name that several files have stops with an error.
+- `tea share` and `tea release` accept `--visibility` only in lower case, and `tea list` JSON output is an array.
+- `malscan.sarif` has its own code scanning category.
+- Triage no longer accepts a risk by itself when no fix is known.
+- `VULNETIX_*` variables are still not read, and each one now gets a warning. An earlier `vulnetix.app` address is refused.
+
+What you may notice: malware findings that a rule used to hide show again, and `--block-malware` or `malscan` may fail. Organisation rules and indicators left out after review now change the `malscan` verdict and the malware pass of `scan`, so some builds pass that failed. A cooldown or version lag set on the command line or in your organisation's quality gate may fail a build that passed, and versions that cannot be judged are named. Code scanning closes the alerts that a clean malware scan left open. Findings that triage had accepted because no fix was known are open again. The message `N malware indicator(s) cleared by false-positive curation` now reads `N malware indicator(s) left out after review`; such an indicator is not proven harmless.
+
+What to do: update to v0.7.0 and run your pipelines. Check each malware finding that shows again, and if it is harmless add the rule again with `vulnesis ignore add --scope org`. Rename any `VULNETIX_*` variable, `VULNETIX_API_URL` first if you use your own server: without the new name, requests go to `https://api-vdb.vulnes.is`. Remove code scanning configurations of older malware categories in GitHub.
 
 ## 25 Dec 2026: CLI v0.6.4
 
