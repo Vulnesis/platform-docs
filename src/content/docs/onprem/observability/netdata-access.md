@@ -39,12 +39,12 @@ Start with the SSH tunnel. Add WireGuard when administrators work off-site. Use 
 
 ## WireGuard
 
-With WireGuard on, a listed peer opens the dashboard at the host's tunnel address, without an SSH session. The host firewall opens port 19999 on `wg0` only, and Netdata answers only the host itself and the listed peers. Every listed peer can read the host's metrics.
+Dashboard access over the tunnel is on by default when WireGuard is on. Every listed peer can open the dashboard at the host's tunnel address, without an SSH session. The host firewall opens port 19999 on `wg0` only, and Netdata answers only the host itself and the listed peers. The dashboard has no sign-in, so a peer you added only for SSH can open it too and read the host's metrics.
 
 ### Before you start
 
 - WireGuard is enabled on the host and your peer connects ([Break-glass access](/onprem/networking/break-glass/)).
-- Each peer's `allowedIPs` entry is a single address (`/32`) or a `/24`. Netdata refuses other prefixes.
+- Each peer's `allowedIPs` entry is `/32` or `/128` (a single address), or an IPv4 `/24`. Netdata allows no other prefix through.
 
 ### Steps
 
