@@ -10,6 +10,14 @@ updated: "25 Dec 2026"
 
 Changes to the Vulnesis service that can change your results.
 
+## 25 Dec 2026: CLI v0.6.4
+
+[CLI v0.6.4](/cli/get-started/install/) reads the Rust dependency tree from `Cargo.lock` only.
+
+What you may notice: without a `Cargo.lock`, no tree is shown for a Rust crate.
+
+What to do: update to v0.6.4.
+
 ## 25 Dec 2026: CLI v0.6.3
 
 [CLI v0.6.3](/cli/get-started/install/) compares the packages in a VEX statement and in a finding by type, namespace, name and version, and by the qualifiers and subpath of the statement's purl. Version ranges in a statement's version list are compared where the order of the versions is known. In doubt, a finding stays open.
