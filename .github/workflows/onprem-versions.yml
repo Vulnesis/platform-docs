@@ -20,7 +20,7 @@ concurrency:
 jobs:
   update:
     name: Update the versions page
-    runs-on: [self-hosted, Linux, X64, vulnesis-cf]
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7.0.1
