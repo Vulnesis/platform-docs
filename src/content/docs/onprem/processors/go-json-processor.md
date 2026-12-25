@@ -80,7 +80,7 @@ Recommended `30 * * * *`, the published schedule: the index never stops moving a
 
 ## Hardware
 
-The published CPU and memory fit; the known-bad indicator set (about 270,000 entries) and one module zip at a time are the main memory users. `/tmp` must be writable for the indicator feed cache. Network is the main cost, up to 8 MB per module version. Database growth is one package version per module version scanned, plus few advisories.
+The published CPU and memory fit; the known-bad indicator set (about 270,000 entries) and one module zip at a time are the main memory users. `/tmp` must be writable for the indicator feed cache. Network is the main cost, one module zip per version. Database growth is one package version per module version scanned, plus few advisories.
 
 ## Depends on and feeds
 
