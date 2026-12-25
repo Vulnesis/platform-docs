@@ -12,6 +12,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { vulnesisSurface } from './lib/brand.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const args = process.argv.slice(2);
@@ -170,14 +171,14 @@ for (const p of paths.sort()) {
     let md = prior;
     md = replaceSection(md, 'Inputs', inputTable(a.inputs));
     md = replaceSection(md, 'Outputs', outputTable(a.outputs));
-    writeFileSync(page, stamp(md));
+    writeFileSync(page, vulnesisSurface(stamp(md)));
     continue;
   }
   mkdirSync(dirname(page), { recursive: true });
   const required = Object.entries(a.inputs ?? {}).filter(([k, v]) => !v.default && /^(reference|file|files|before|after|ecosystem)$/.test(k));
   const withLines = ['org-id: ${{ secrets.VULNESIS_ORG_ID }}', 'api-key: ${{ secrets.VULNESIS_API_KEY }}',
     ...required.map(([k]) => `${k}: <${k}>`)].map((l) => `          ${l}`).join('\n');
-  writeFileSync(page, `---
+  writeFileSync(page, vulnesisSurface(`---
 title: ${JSON.stringify(`Vulnesis/cli/${dir} action`)}
 nav: ${JSON.stringify(dir)}
 description: ${JSON.stringify(`The Vulnesis/cli/${dir} GitHub Action: inputs, outputs and a workflow.`)}
@@ -211,7 +212,7 @@ ${inputTable(a.inputs)}
 ## Outputs
 
 ${outputTable(a.outputs)}
-`);
+`));
 }
 
 const index = join(root, 'src/content/docs/cli/ci-cd/github-actions.md');
@@ -220,5 +221,5 @@ const table = `<!-- catalogue:start -->\n| Action | What it does |\n|---|---|\n$
 md = md.includes('<!-- catalogue:start -->')
   ? md.replace(/<!-- catalogue:start -->[\s\S]*<!-- catalogue:end -->/, () => table)
   : md.replace('\n## Secrets\n', () => `\n## The catalogue\n\n${table}\n\n## Secrets\n`);
-writeFileSync(index, stamp(md));
+writeFileSync(index, vulnesisSurface(stamp(md)));
 console.log(`${rows.length} actions from cli@${tag}`);

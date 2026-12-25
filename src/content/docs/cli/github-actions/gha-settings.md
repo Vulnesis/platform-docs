@@ -4,8 +4,8 @@ nav: "gha-settings"
 description: "The Vulnesis/cli/gha-settings GitHub Action: inputs, outputs and a workflow."
 order: 52
 sources: [cli/gha-settings/action.yml, cli/tools/actiongen/spec.go, cli/tools/actiongen/catalog.go]
-checked: [cli@v4.24.2]
-updated: 25 Dec 2026
+checked: [cli@v0.7.0]
+updated: 26 Dec 2026
 generated: true
 ---
 
@@ -118,7 +118,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v5
-      - uses: Vulnesis/cli/gha-settings@v0
+      - uses: Vulnesis/cli/gha-settings@v0.7.0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -145,9 +145,9 @@ jobs:
 
 | Input | Description | Default |
 |---|---|---|
-| `version` | Release of the Vulnesis CLI to install. Empty installs the release this action ref was cut from, which is what a lock file or a SHA pin expects. An exact tag (v4.0.0), a major channel (v4) or latest float instead | - |
+| `version` | Release of the Vulnesis CLI to install. Empty installs the release this action ref was cut from, which is what a lock file or a SHA pin expects. An exact tag (v0.0.1), a major channel (v0) or latest float instead | - |
 | `binary-path` | Path to an already-built vulnesis binary to use instead of downloading a release | - |
-| `verify-provenance` | Verify the downloaded CLI against the signed SLSA provenance of its release with cosign, which this action installs: true or false. Every v4 release is signed; set false to install a v3 release that has no provenance.sigstore.json. The SHA-256 checksum is checked either way | `true` |
+| `verify-provenance` | Verify the downloaded CLI against the signed SLSA provenance of its release with cosign, which this action installs: true or false. Every release is signed; set false to skip the provenance check. The SHA-256 checksum is checked either way | `true` |
 | `org-id` | Vulnesis organization ID (UUID), used with api-key. Optional: without credentials the CLI runs in community mode | - |
 | `api-key` | Vulnesis API key. Passed to the CLI as VULNESIS_API_KEY, never on the command line | - |
 | `api-token` | Vulnesis API token; the server resolves the organization. Passed as VULNESIS_API_TOKEN | - |

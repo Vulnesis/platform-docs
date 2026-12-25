@@ -4,11 +4,11 @@ nav: "upload"
 description: "The Vulnesis/cli/upload GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 3
 sources: [cli/upload/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/upload.md]
-checked: [cli@v4.24.2]
+checked: [cli@v0.7.0]
 updated: 25 Dec 2026
 ---
 
-Installs the CLI and runs [`vulnesis upload`](/cli/commands/upload/), which sends one report another tool wrote (CycloneDX, SPDX, SARIF, OpenVEX or CSAF VEX) to Vulnetix. It needs credentials; community mode stores nothing.
+Installs the CLI and runs [`vulnesis upload`](/cli/commands/upload/), which sends one report another tool wrote (CycloneDX, SPDX, SARIF, OpenVEX or CSAF VEX) to Vulnesis. It needs credentials; community mode stores nothing.
 
 ```yaml
 steps:
@@ -24,9 +24,9 @@ Runs `vulnesis upload --json --file <upload-file> [--format <upload-format>]`. C
 
 | Input | Description | Default |
 |---|---|---|
-| `version` | Release of the Vulnesis CLI to install. Empty installs the release this action ref was cut from, which is what a lock file or a SHA pin expects. An exact tag (v4.0.0), a major channel (v4) or latest float instead | - |
+| `version` | Release of the Vulnesis CLI to install. Empty installs the release this action ref was cut from, which is what a lock file or a SHA pin expects. An exact tag (v0.0.1), a major channel (v0) or latest float instead | - |
 | `binary-path` | Path to an already-built vulnesis binary to use instead of downloading a release | - |
-| `verify-provenance` | Verify the downloaded CLI against the signed SLSA provenance of its release with cosign, which this action installs: true or false. Every v4 release is signed; set false to install a v3 release that has no provenance.sigstore.json. The SHA-256 checksum is checked either way | `true` |
+| `verify-provenance` | Verify the downloaded CLI against the signed SLSA provenance of its release with cosign, which this action installs: true or false. Every release is signed; set false to skip the provenance check. The SHA-256 checksum is checked either way | `true` |
 | `org-id` | Vulnesis organization ID (UUID), used with api-key. Optional: without credentials the CLI runs in community mode | - |
 | `api-key` | Vulnesis API key. Passed to the CLI as VULNESIS_API_KEY, never on the command line | - |
 | `api-token` | Vulnesis API token; the server resolves the organization. Passed as VULNESIS_API_TOKEN | - |
