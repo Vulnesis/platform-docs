@@ -45,7 +45,7 @@ The generated policy has eight statements. Every resource is scoped to the names
 | `ValidateTemplates` | `cloudformation:ValidateTemplate` |
 | `CreateTheAccessRole` | IAM role and inline policy management on the roles `VulnetixSecurityAuditor` and `vulnetix-reporter-execution` only |
 | `CreateTheTokenIssuer` | The IAM OIDC provider `sts.vulnes.is` only, whose tokens the access role trusts |
-| `CreateTheLogBucket` | Create the bucket `vulnetix-cloudtrail-<your-account-id>`, with its tags |
+| `CreateTheLogBucket` | Create the bucket `vulnetix-cloudtrail-<your-account-id>`, with its tags and object ownership |
 | `ManageTheLogBucket` | Manage that bucket and its objects, only while your account owns it |
 | `CreateTheLoggingPipeline` | CloudTrail, EventBridge, SQS, Lambda, CloudWatch Logs, Security Hub and Secrets Manager actions the pipeline stack uses, on `*` |
 
