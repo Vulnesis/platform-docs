@@ -3,9 +3,9 @@ title: "Netdata: the host"
 nav: "Netdata"
 description: "What Netdata collects on a self-hosted host, the charts and alerts to watch for Postgres and the processors, how long history is kept, and its settings."
 order: 2
-sources: ["onprem-k3s/nix/modules/observability.nix", "onprem-k3s/nix/modules/maintenance.nix"]
-checked: ["onprem-k3s@b211ccd"]
-updated: "17 Dec 2026"
+sources: ["onprem-k3s/nix/modules/observability.nix", "onprem-k3s/nix/modules/maintenance.nix", "onprem-k3s/nix/modules/wireguard.nix"]
+checked: ["onprem-k3s@82d1aaa"]
+updated: "25 Dec 2026"
 ---
 Netdata runs on every NixOS host. It collects per-second metrics for the host and each container, keeps their history on the host, and raises alerts from built-in rules. [Netdata access](/onprem/observability/netdata-access/) shows how to open it.
 
@@ -75,11 +75,12 @@ A level stops at its size cap before its time limit on a host with many metrics.
 | Setting | Default | Meaning |
 |---|---|---|
 | `onprem.observability.netdata.enable` | true | run Netdata |
+| `onprem.observability.netdata.wireguard` | follows `onprem.wireguard.enable` | with WireGuard on, serve the dashboard to its peers on the tunnel address, port 19999 |
 | `onprem.observability.netdata.claimTokenFile` | unset | a file holding a Netdata Cloud claim token |
 | `onprem.observability.netdata.notify` | false | send alerts through the notification service |
 | `onprem.observability.netdata.tailnetPort` | 19999 | Netdata's HTTPS port on your tailnet, with Tailscale enabled |
 
-Netdata listens on the host's loopback address only, and no setting changes that.
+Netdata listens on the host's loopback address. With [WireGuard](/onprem/observability/netdata-access/#wireguard) on, it also listens on the host's tunnel address.
 
 ## Related
 

@@ -5,7 +5,7 @@ description: "Every onprem-k3s setting a site can change, with its NixOS option,
 order: 2
 sources: ["onprem-k3s/nix/modules/default.nix", "onprem-k3s/config/example.env", "onprem-k3s/hosts/example.nix", "onprem-k3s/nix/modules/wireguard.nix"]
 checked: ["onprem-k3s@5077a5a"]
-updated: "24 Dec 2026"
+updated: "25 Dec 2026"
 ---
 A site customises the reference deployment through one file: `hosts/<name>.nix` on NixOS, or `config/<name>.env` on other Linux. This page lists the settings a site changes. [Install step 2](/onprem/install/2-customise/) says which to set first.
 
@@ -165,6 +165,7 @@ The tunnel's run token is the credential `CLOUDFLARE_TUNNEL_TOKEN`. See [Cloudfl
 | NixOS option | Default | Meaning |
 |---|---|---|
 | `onprem.observability.netdata.enable` | true | host metrics |
+| `onprem.observability.netdata.wireguard` | follows `onprem.wireguard.enable` | serve Netdata to [WireGuard peers](/onprem/observability/netdata-access/#wireguard) |
 | `onprem.observability.netdata.claimTokenFile` | unset | a Netdata Cloud claim token file |
 | `onprem.observability.netdata.notify` | false | send host alerts through the notification service |
 | `onprem.observability.netdata.tailnetPort` | 19999 | Netdata's port on your tailnet |
