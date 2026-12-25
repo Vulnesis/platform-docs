@@ -3,7 +3,7 @@ title: Changelog
 nav: Changelog
 description: Changes to the Vulnesis service that can change your scan results, with the date each took effect, what you may notice and what to do.
 order: 2
-sources: [vdb-api/internal/handler/cvss_pick.go, vdb-api/internal/handler/v2_cli_sca.go, vdb-api/internal/handler/v2_scan.go, vdb-api/internal/handler/v2_triage.go, vdb-api/internal/handler/v2_remediation_plan.go, cli/internal/vex/match.go, cli/cmd/vex.go]
+sources: [vdb-api/internal/handler/cvss_pick.go, vdb-api/internal/handler/v2_cli_sca.go, vdb-api/internal/handler/v2_scan.go, vdb-api/internal/handler/v2_triage.go, vdb-api/internal/handler/cli_persist_eol.go, vdb-api/internal/handler/v2_remediation_plan.go, cli/internal/vex/match.go, cli/cmd/vex.go]
 checked: [vdb-api@d8fe8f2, vdb-api@d848eed, vdb-api@0eee17f, cli@0a8bd159b, cli@db5640c7a]
 updated: "26 Dec 2026"
 ---
@@ -67,6 +67,14 @@ What to do: update to v0.7.0 and run your pipelines. Check each malware finding 
 What you may notice: without a `Cargo.lock`, no tree is shown for a Rust crate.
 
 What to do: update to v0.6.4.
+
+## 25 Dec 2026: End-of-life checks recognise more packages
+
+End-of-life checks now find a product by the address of its package, not only by its name. Angular, Next.js, Spring and Tailwind CSS are among the products that are newly recognised. Products whose support ends within the next quarter are reported too, at the severity set for that period. New findings name the date on which support ends.
+
+What you may notice: a build may stop where it passed before, but only if it uses `--fail-on eol` or `--block-eol` itself, if your organization has **Block EOL** on, or if a Jail policy has an `EOL` rule. By default only a version that is past its end-of-life date stops a scan.
+
+What to do: update the package to a supported version. To keep a build going meanwhile, leave out `--fail-on eol` or `--block-eol` in that build. To let end-of-life packages pass in all builds of your organization, an owner or admin can set the severity for ended support (`spec.eol.severities.retired`) to `high`: with `vulnesis config apply` and a [QualityGate document](/platform-iac/kinds/quality-gate/), or for now `vulnesis config set eol-policy --retired-severity high`. This replaces the severity you set before, so skip it if yours is already `high` or lower. It also covers end-of-life runtimes, and if your organization has no quality gate yet, scans start to list end-of-life findings. Builds with a lower `--block-eol-severity` still stop. For Jail, add an exemption for the repository. The change is in our service, so scans need no CLI update.
 
 ## 25 Dec 2026: CLI v0.6.3
 
