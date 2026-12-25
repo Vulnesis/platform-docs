@@ -4,7 +4,7 @@ description: "How processor images run: processors.json, the runtime contract, c
 order: 4
 sources: ["processors.json@d3bd31aa", "onprem-k3s/scripts/processors", "onprem-k3s/deploy/processors/common.yaml", "onprem-k3s/secrets.tsv", "vdb-manager/scripts/processors-manifest/exclude.tsv"]
 checked: ["onprem-k3s@f379ed3", "vdb-manager@d3bd31aa"]
-updated: "25 Dec 2026"
+updated: "26 Dec 2026"
 ---
 A processor is a short-lived job that fetches one source, maps it into the database and exits. Each has its own image and runs on a schedule. They are independent: run all of them, or only those your use needs.
 
@@ -65,6 +65,8 @@ Most processors need no credential. Some sources require a key or account of you
 | `OSM_API_TOKEN` | OpenSourceMalware |
 | `GITHUB_APP_ID`, `APP_PRIVATE_KEY` | a GitHub App of yours (the task receives the key as `GITHUB_APP_PRIVATE_KEY`), for processors that read GitHub at volume. Optional for most tasks, which skip GitHub enrichment without it; required by github-enrichment-processor, github-poc-processor, github-yara-fetch-processor and enrich-nse-fetch. `GITHUB_APP_ACCOUNT` names the account the App is installed on, and is not needed when the App has one installation |
 | AI keys | optional, see [AI](/onprem/components/ai/) |
+
+A task that `processors.json` marks `suspend` is applied suspended too, because it needs a first run by hand. `just proc status` shows it as `suspended: first run by hand`. Start that run with `just proc run TASK`. The task is scheduled once the mark is removed upstream and the manifest is applied again.
 
 The catalogue shows which tasks require which. A task whose required credential is missing cannot do its work: onprem-k3s applies it suspended and `just proc status` names the missing keys; add them to the secrets file, `just secrets-sync`, then `just proc apply`. The current key list is the fork's `secrets.tsv`.
 

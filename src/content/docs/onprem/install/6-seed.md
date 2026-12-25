@@ -5,13 +5,28 @@ description: "Not available yet. How a seed copies an existing database before y
 order: 7
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/docs/administrator-tools.md"]
 checked: ["onprem-k3s@ecf41d1"]
-updated: "25 Dec 2026"
+updated: "26 Dec 2026"
 ---
 **Seeding isn't available yet.** Contact us before you plan an installation that needs existing data. Without a seed, [the processors fill the database](/onprem/install/backfill/).
 
 Seeding copies a full vulnerability database into yours, so the API answers with complete data as soon as the copy ends. When seeding is available, a Vulnesis admin runs it with you.
 
 **Seeding is destructive and is possible only at this stage.** It replaces the contents of the database, and it refuses to start while an organization with an issued key exists. Decide now.
+
+## Leaving out Chainguard and Wolfi data
+
+Set `INGEST_LEAVE_OUT` to `chainguard wolfi` in the environment of `just db-ingest start` to leave out the data Chainguard publishes for its images and for Wolfi. Those rows are never read from the source. Both names go together. The first start keeps the choice, so set the same value on every later start; another value stops it. Scans of Wolfi and Chainguard images then lack the fixed versions.
+
+| Left out | Kept |
+|---|---|
+| both publishers' entries on CVEs, and OSV's `CGA-` records | what was read from Chainguard's public images, including `CGA-` ids in those results |
+| their packages, with the CVE links and fixed versions | reference links and file names that contain a `CGA-` id |
+| Wolfi's package index | the names of subscription images in transparency records |
+| what was read from the images of a Chainguard subscription | other sources' entries about Wolfi and Chainguard, and Chainguard's own entries in public CVE records |
+
+The processors load this data again on their next run: `chainguard-json-processor` and `wolfi-json-processor` the fixed versions, `osv-json-processor` the `CGA-` records with every other OSV source, and `distro-repo-index-processor` Wolfi's package index with those of the other distributions. Which tasks are scheduled is set by `PROCESSORS_DISABLED`, so settle it before `just proc apply`.
+
+To ingest again with another choice, wait until the present ingest's log says `COMPLETE`, remove `/var/lib/onprem-k3s/ingest` on the host, and start again.
 
 ## How long it takes
 
