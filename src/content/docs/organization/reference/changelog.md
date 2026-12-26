@@ -19,7 +19,7 @@ Changes to the Vulnesis service that can change your results.
 - npm install hooks have new [behavioural triggers](/malware/reference/detectors/#behavioural-detectors), for example for a hook that installs another package for the whole machine.
 - The exceptions for a local address and for a vendor's own install script now read every address on the line.
 - The indicator scan reads addresses in more forms, such as `https:\/\/` in JSON and `/dev/tcp/`, and reads fewer code names as hosts.
-- [`vulnesis-sensor`](/virtual-patching/sensor/feeds/) no longer treats the whole of a shared host, such as Dropbox, as bad because a URL indicator is on it.
+- [`vulnesis-sensor`](/virtual-patching/sensor/feeds/) no longer treats the whole of a shared host as bad because a URL indicator is on it.
 
 What you may notice: `malscan` or `--block-malware` may fail a build that passed, or pass one that failed. New triggers show a package as SUSPICIOUS and do not fail a build on their own. The sensor no longer matches some hosts that it matched before.
 
