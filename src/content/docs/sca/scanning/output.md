@@ -3,9 +3,9 @@ title: Output formats and views
 nav: Output
 description: The terminal views, the --output targets for CycloneDX and the JSON report, the result groups, and the display flags that never change the exit code.
 order: 3
-sources: [cli/cmd/scan.go, cli/internal/scanopts/surface.go, cli/internal/report/options.go, cli/internal/report/model.go, cli/internal/report/build.go, cli/internal/report/json.go]
+sources: [cli/cmd/scan.go, cli/internal/scanopts/surface.go, cli/internal/report/options.go, cli/internal/report/model.go, cli/internal/report/build.go, cli/internal/report/json.go, cli/internal/report/views.go, cli/internal/report/not_compared.go]
 checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+updated: "26 Dec 2026"
 ---
 
 ## `--output`
@@ -49,10 +49,35 @@ The report sorts packages by what to do, not only by severity.
 |---|---|
 | `action` | Exploited, reachable, on a KEV list, or malicious |
 | `wait` | Affected, with no signal that raises urgency |
-| `unverified` | Matched by name where the advisory's range cannot be compared with the installed version (a git commit range, for example). Still counted. |
+| `unverified` | Matched by name where the advisory's range cannot be compared with the installed version (a git commit range, for example). Still counted. Also an advisory that the distribution of an [OS package](/sca/scanning/ecosystems/#os-packages) has not confirmed, which [no gate counts](/sca/gates/fail-on/#what-the-gates-count). |
 | `protected` | Has an unexpired recorded control that blocks the attack. Still affected and counted. |
 | `monitored` | Has an unexpired recorded control that only detects, or a blocking rule in log-only mode |
 | `not_affected` | Matched by name and ruled out by version |
+
+An advisory is not confirmed when only the upstream project's version range matches an OS package: the distribution may have fixed its own build. It is tagged `not confirmed by the distribution`, is counted under that label in the summary, and shows no upgrade target from that range. The JSON report counts these in `counts.notConfirmedByDistribution`, and the SBOM marks them with the property `vulnetix:not-confirmed-by-distribution`.
+
+## Packages not compared
+
+A package that was compared with no advisory is counted and named with the reason, for example `not compared: 3 packages (2 without a known distribution, 1 lookup failed, run the scan again)`.
+
+| Reason in the JSON report | Printed as |
+|---|---|
+| `unknown_distribution` | without a known distribution |
+| `unknown_version` | without a usable version |
+| `lookup_failed` | lookup failed, run the scan again |
+| `old_server` | with a distribution that this server is too old to compare |
+
+The JSON report lists them in `meta.notCompared` (`purl`, `reason`), and the GitHub step summary counts them. Gates and exit codes do not change for them.
+
+With no findings, the first word of the `plain` view says how much was compared:
+
+| Line starts | When |
+|---|---|
+| `CLEAN` | Every package was compared, or the rest lack a resolved version, a known distribution or a usable version. The line counts those. |
+| `INCOMPLETE` | A lookup failed, or the server is too old to compare a distribution |
+| `NOT CHECKED` | No package could be compared |
+
+A scan that lost a lookup or an upload, or left a package uncompared for a reason other than its distribution or version, closes no earlier finding on the platform.
 
 ## Display flags
 

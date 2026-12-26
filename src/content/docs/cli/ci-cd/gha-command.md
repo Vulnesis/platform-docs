@@ -5,7 +5,7 @@ description: Publish every scanner report a GitHub Actions run produced, check w
 order: 4
 sources: [cli/cmd/gha.go, cli/cmd/gha_submit.go, cli/cmd/gha_setup.go, cli/internal/ghasetup/render.go, cli/internal/github]
 checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+updated: "26 Dec 2026"
 ---
 
 The posture subcommands (`gha workflows`, `actions`, `settings`, `org`, `audit`) are on [GitHub posture commands](/cli/commands/gha/).
@@ -28,6 +28,8 @@ Lists the current run's artifacts, downloads and extracts each, classifies every
 | `--no-github-api` | off | Do not call the GitHub REST API to enrich the CI context |
 
 It reads `GITHUB_TOKEN` (required), `GITHUB_REPOSITORY`, `GITHUB_RUN_ID` and `GITHUB_API_URL` from the environment. Reports written by Vulnesis's own scanners are skipped: the command that wrote them published them when it ran.
+
+From a CycloneDX or SPDX file, a package is sent with its full name, taken from its purl: the npm scope, Maven group, Composer vendor, or Go, GitHub or Swift owner path, as in `@babel/generator` (CLI v0.10.0).
 
 **It exits `1` if any file fails to publish.** A file that cannot be published says why, for example an empty SARIF left by a shell redirect that captured nothing.
 

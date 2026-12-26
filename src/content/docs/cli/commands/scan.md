@@ -2,7 +2,7 @@
 title: scan
 description: vulnesis scan runs every scanner in one pass over a directory, prints one verdict, writes one SBOM and applies one set of gates, with every flag and output.
 order: 1
-sources: [cli/cmd/scan.go, cli/cmd/scan_report.go, cli/cmd/scan_help.go, cli/internal/scanopts/surface.go, cli/internal/scanopts/failon.go, cli/internal/scanopts/deployment.go, cli/internal/scanopts/authorship.go, cli/internal/report/options.go, cli/cmd/quality_gate_enforce.go, cli/cmd/scan_jail.go]
+sources: [cli/cmd/scan.go, cli/cmd/scan_report.go, cli/cmd/scan_help.go, cli/internal/scanopts/surface.go, cli/internal/scanopts/failon.go, cli/internal/scanopts/deployment.go, cli/internal/scanopts/authorship.go, cli/internal/report/options.go, cli/cmd/quality_gate_enforce.go, cli/cmd/scan_jail.go, cli/cmd/os_purls.go]
 checked: [cli@0a8bd159b, vdb-api@6df53b3]
 updated: "26 Dec 2026"
 ---
@@ -82,12 +82,14 @@ The unit is the package: the arrow is the version that clears its advisories, ta
 |---|---|
 | `NEEDS ACTION` | Exploited, on a KEV list, reachable from your code, malicious, or SSVC `Act` |
 | `CAN WAIT` | Affected, with none of those signals |
-| `UNVERIFIED` | Matched by name, but the advisory's range cannot be compared with your version (a git commit, `*`). Still counted. |
+| `UNVERIFIED` | Matched by name, but the advisory's range cannot be compared with your version (a git commit, `*`). Still counted, except an advisory [not confirmed by the distribution](/sca/scanning/output/#result-groups). |
 | `PROTECTED` | No fix, and an unexpired recorded control blocks it. Still affected and counted. |
 | `MONITORED` | No fix, with a recorded detection or a block rule in log-only mode |
 | `NOT AFFECTED` | Matched by name and ruled out by version |
 
-Every finding also has a version verdict: `affected`, `unverified`, `likely not affected` or `not affected`. Only the first two count toward `--fail-on` unless `--strict` is set. Nothing is dropped from the SBOM, SARIF or `-o json-cyclonedx`: ruled-out findings stay there with their verdict. How the version check works is on [SCA](/sca/).
+Every finding also has a version verdict: `affected`, `unverified`, `likely not affected` or `not affected`. Only the first two count toward `--fail-on` unless `--strict` is set. An advisory that the distribution of an [OS package](/sca/scanning/ecosystems/#os-packages) has not confirmed is `unverified` and never counts. Nothing is dropped from the SBOM, SARIF or `-o json-cyclonedx`: ruled-out findings stay there with their verdict. How the version check works is on [SCA](/sca/).
+
+Packages that could not be compared with any advisory are [counted with the reason](/sca/scanning/output/#packages-not-compared).
 
 For a finding with no fix, `scan` looks up the block rules and detections built for it, in one request with a 20-second limit, and prints `block` and `detect` lines and a `vulnesis defend <id>` command. `--hide defences` skips the lookup. See [Virtual patching](/virtual-patching/).
 

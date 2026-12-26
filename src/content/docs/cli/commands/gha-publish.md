@@ -71,6 +71,8 @@ Uploads every `.vulnesis/*.sarif` under `--path`, or each `--sarif`. The files a
 | `--dry-run` | `false` | Write the per-kind SARIF and upload nothing |
 | `--repo`, `--sha`, `--ref` | from the environment | Target repository, commit and ref |
 
+A scan that publishes its own results sends no dependency results when it could compare no package with an advisory, so open alerts stay as they are.
+
 A run keeps its 25,000 most severe results, because code scanning rejects more, and says how many it dropped. The gzipped document may not exceed 10 MB. The result lines are `code scanning sast: 12 result(s) complete (vulnetix/sast/, refs/heads/main)`. The command exits non-zero when any upload fails. What the SARIF carries is in the [SARIF reference](/cli/reference/sarif/).
 
 ## dependency-graph

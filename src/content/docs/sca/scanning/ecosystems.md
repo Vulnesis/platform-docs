@@ -3,9 +3,9 @@ title: Supported ecosystems and files
 nav: Ecosystems
 description: Every manifest, lockfile, SBOM and pipeline file vulnesis sca recognises, the ecosystem it maps to, and whether it has a parser.
 order: 1
-sources: [cli/internal/scan/detector.go, cli/cmd/scan.go]
+sources: [cli/internal/scan/detector.go, cli/cmd/scan.go, cli/cmd/os_purls.go, cli/internal/sysinv/image.go]
 checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+updated: "26 Dec 2026"
 ---
 
 A file is matched in this order: exact file name, a Dockerfile or Containerfile name variant, file extension, a pip requirements name pattern, content checks (`CMakeLists.txt`, hpack `package.yaml`, Compose and Kubernetes YAML), CI path patterns, shell shebangs, and last a content sniff for arbitrarily named pip requirements files.
@@ -74,6 +74,17 @@ These are read by `vulnesis containers` and by `vulnesis scan`. `vulnesis sca` d
 | `compose.yaml`, `compose.yml`, `docker-compose.y(a)ml`, `podman-compose.y(a)ml`, or any YAML with `services:` and an `image:` or `build:` key | `docker` | Service images |
 | YAML with top-level `apiVersion:` and `kind:` | `kubernetes` | Pod-template images |
 | `Chart.yaml`, `Chart.yml` | `helm` | Chart dependencies and `values.yaml` images |
+
+## OS packages
+
+A `deb`, `rpm` or `apk` package is compared with the advisories of its own distribution. `scan` and `sca` send the distribution with the package when they can tell it (CLI v0.10.0).
+
+| Package from | Distribution taken from |
+|---|---|
+| A CycloneDX or SPDX document | The package's purl: its namespace or `distro` qualifier |
+| A Dockerfile install line (`scan` only) | The image of the stage that installs it, such as `debian:12-slim` or `node:22-alpine3.20`. A stage built `FROM` an earlier stage takes that stage's distribution. |
+
+A package with no known distribution is [not compared](/sca/scanning/output/#packages-not-compared). This includes packages installed by CI files and shell scripts, stages whose image does not say what it is built on (`python:3.12`), and a package that two stages install on different distributions.
 
 ## SBOM inputs
 

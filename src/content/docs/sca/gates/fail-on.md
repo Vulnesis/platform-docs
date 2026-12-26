@@ -3,7 +3,7 @@ title: Gates and exit codes
 nav: --fail-on
 description: The --fail-on rules, the legacy gate flags they replace, which findings each gate counts, and the exit codes a pipeline can rely on.
 order: 1
-sources: [cli/internal/scanopts/failon.go, cli/internal/scanopts/surface.go, cli/internal/scan/gates.go, cli/cmd/scan.go, cli/cmd/scan_jail.go, cli/cmd/exit_codes.go, cli/cmd/jail.go]
+sources: [cli/internal/scanopts/failon.go, cli/internal/scanopts/surface.go, cli/internal/scan/gates.go, cli/cmd/scan.go, cli/cmd/scan_jail.go, cli/cmd/exit_codes.go, cli/cmd/jail.go, cli/cmd/scan_report.go]
 checked: [cli@c77a7656d]
 updated: "26 Dec 2026"
 ---
@@ -56,6 +56,7 @@ With the default block severity `critical`, only components already past end of 
 | Finding | Counted |
 |---|---|
 | Affected, or `unverified` (range could not be compared) | yes |
+| [Not confirmed by the distribution](/sca/scanning/output/#result-groups) of an OS package | no, also with `--strict` |
 | Ruled out by version (`not affected`, `likely not affected`) | no, unless `--strict` |
 | Covered by an unexpired recorded control | yes, unless `--accept-defended` |
 | Matched by an active ignore rule (local `.vulnesis/memory.yaml` or the org's suppression rules) | no: removed before reporting |

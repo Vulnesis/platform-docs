@@ -10,6 +10,22 @@ updated: "26 Dec 2026"
 
 Changes to the Vulnesis service that can change your results.
 
+## 26 Dec 2026: CLI v0.10.0
+
+[CLI v0.10.0](/cli/get-started/install/) compares [OS packages](/sca/scanning/ecosystems/#os-packages) with the advisories of their own distribution, and says which packages it did not compare.
+
+What changed:
+
+- `scan` and `sca` send an OS package with its distribution, taken from the CycloneDX or SPDX document or from the image of the Dockerfile stage that installs it.
+- An advisory that the distribution has not confirmed shows as unverified and fails no gate, also with `--strict`.
+- A package that was compared with no advisory is [named with the reason](/sca/scanning/output/#packages-not-compared). Piped output starts `INCOMPLETE`, not `CLEAN`, when nothing is found and a lookup failed or the server is too old to compare a distribution. It starts `NOT CHECKED` when no package could be compared.
+- An incomplete scan closes no finding.
+- [`gha upload`](/cli/ci-cd/gha-command/) sends the full package name from an SBOM, such as `@babel/generator`.
+
+What you may notice: OS package findings can appear or disappear, so a gated build can change its result. A script that matches `CLEAN` may now read `INCOMPLETE` or `NOT CHECKED`. The package count after `CLEAN` counts only compared packages. Findings for packages uploaded with `gha upload` can change with the full name.
+
+What to do: update to v0.10.0 and run your pipelines. Make scripts that read piped output handle `INCOMPLETE` and `NOT CHECKED`.
+
 ## 26 Dec 2026: CLI v0.9.0
 
 [CLI v0.9.0](/cli/get-started/install/) includes v0.8.0. It ships malscan engine v0.11.1, which can change the malware verdict in both directions.
