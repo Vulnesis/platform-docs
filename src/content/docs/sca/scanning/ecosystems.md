@@ -84,7 +84,7 @@ A `deb`, `rpm` or `apk` package is compared with the advisories of its own distr
 | A CycloneDX or SPDX document | The package's purl: its namespace or `distro` qualifier |
 | A Dockerfile install line (`scan` only) | The image of the stage that installs it, such as `debian:12-slim` or `node:22-alpine3.20`. A stage built `FROM` an earlier stage takes that stage's distribution. |
 
-A package with no known distribution is [not compared](/sca/scanning/output/#packages-not-compared). This includes packages installed by CI files and shell scripts, stages whose image does not say what it is built on (`python:3.12`), and a package that two stages install on different distributions.
+A package with no known distribution is [not compared](/sca/scanning/output/#packages-not-compared).
 
 ## SBOM inputs
 
