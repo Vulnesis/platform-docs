@@ -5,7 +5,7 @@ description: "The onprem-k3s commands to run after the stack is up, in order: se
 order: 1
 sources: ["onprem-k3s/docs/administrator-tools.md", "onprem-k3s/docs/operator-manual.md", "onprem-k3s/README.md"]
 checked: ["onprem-k3s@ecf41d1"]
-updated: "25 Dec 2026"
+updated: "26 Dec 2026"
 ---
 These are the onprem-k3s commands an administrator runs once the stack is up, in the order to run them. [Install](/onprem/install/overview/) puts them in the full path from an empty machine: seeding is [step 6](/onprem/install/6-seed/), organizations and keys are [step 7](/onprem/install/7-organisation/), and credentials, processors and checks are [step 8](/onprem/install/8-dns-and-checks/). Each is a `just` recipe run from your workstation against the host. None of them calls a Vulnesis service.
 
@@ -20,7 +20,7 @@ The path assumes every organization is on the `enterprise` plan, that keys are g
 | 5 | `just org-key create` | yes |
 | 6 | `just org-list`, `just verify api` | yes |
 | 7 | `just proc apply`, `just models` | yes |
-| 8 | `just org-key rotate`, `just org-key revoke`, backup | as needed |
+| 8 | `just org-key rotate`, `just org-key revoke`, [backups](/onprem/administer/backups/) | as needed |
 
 ## 1. Generate the API's own secrets
 
@@ -107,4 +107,4 @@ The settings that are yours to choose, applied with `just up processors` or `jus
 
 `just org-key rotate UUID` issues a new key; the old one stops within a minute. `just org-key revoke UUID` removes the key, so the organization or member can no longer call the API.
 
-Back up `AUTH_LOCAL_KEY` with the database. A database restored without it cannot open any organization's key, and every key then has to be rotated.
+Turn on [Postgres backups](/onprem/administer/backups/), and keep `AUTH_LOCAL_KEY` with them. A database restored without it cannot open any organization's key, and every key then has to be rotated.

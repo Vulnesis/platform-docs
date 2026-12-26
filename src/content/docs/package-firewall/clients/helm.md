@@ -46,6 +46,8 @@ If you use Helm, run `vulnesis package-firewall helm` again to refresh the repos
 > [!CAREFUL] Other repositories are removed and macOS uses another path
 > The written file holds only the `vulnetix` repository; your earlier repositories are in the backup. Helm on macOS reads `~/Library/Preferences/helm/repositories.yaml`, so the CLI's file is not seen there. Use the manual command below on macOS.
 
+If you set Helm up with an earlier CLI version, run the setup again. It replaces the entry.
+
 ## Manual equivalent
 
 ```bash

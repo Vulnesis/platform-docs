@@ -5,7 +5,7 @@ description: "Every onprem-k3s setting a site can change, with its NixOS option,
 order: 2
 sources: ["onprem-k3s/nix/modules/default.nix", "onprem-k3s/config/example.env", "onprem-k3s/hosts/example.nix", "onprem-k3s/nix/modules/wireguard.nix"]
 checked: ["onprem-k3s@5077a5a"]
-updated: "25 Dec 2026"
+updated: "26 Dec 2026"
 ---
 A site customises the reference deployment through one file: `hosts/<name>.nix` on NixOS, or `config/<name>.env` on other Linux. This page lists the settings a site changes. [Install step 2](/onprem/install/2-customise/) says which to set first.
 
@@ -26,6 +26,8 @@ Apply a change with `just nixos-switch` on NixOS, or `just up` on other Linux. O
 | Read replica on the same host | off | `PG_INSTANCES` set to 2 or more | set to 1 |
 | More API replicas | 1 | `onprem.api.replicas` / `API_REPLICAS` | set to 1 |
 | [AI](/onprem/components/ai/) | off | set an endpoint under `onprem.processors.ai` | empty the endpoint |
+| [Postgres backups](/onprem/administer/backups/) | off | `onprem.backup.enable = true` / `BACKUP_ENABLE=true`, with a destination | set to false |
+| [Backup mirror](/onprem/administer/backup-mirror/) | off | `onprem.backup.mirror.enable = true` / `BACKUP_MIRROR_ENABLE=true` | set to false, unless the store is on the host |
 | [Notifications](/onprem/components/notifications/) | off | `onprem.notify.enable = true` / `NOTIFY_ENABLE=true` | set to false |
 | A single processor | scheduled | | add its name to `onprem.processors.disabled` / `PROCESSORS_DISABLED` |
 | All processors | scheduled | | `onprem.stack.processors = false` |
@@ -73,11 +75,22 @@ On NixOS these go inside `onprem.extraConfig`; on other Linux they are variables
 | `PG_INSTANCES` | 1 | database instances; 2 or more adds replicas behind the read-only name |
 | `PG_STORAGE` | `1500Gi` | the volume's size label; the database can grow to fill the data disk |
 | `PG_STORAGE_CLASS` | `local-path` | the storage class of the database volumes; it applies to volumes created after a change, so a running database stays where it is |
+| `PG_MAX_CONNECTIONS` | 200 | Postgres's connection limit, 3 of them kept for superusers. See [Connections](/onprem/components/postgresql/#connections) |
 | `PG_SHARED_BUFFERS` | `4GB` | Postgres shared memory |
 | `PG_EFFECTIVE_CACHE_SIZE` | `12GB` | the planner's estimate of cache available |
 | `PG_MEMORY_REQUEST`, `PG_MEMORY_LIMIT` | `6Gi`, `10Gi` | the database pod's memory |
 
 See [PostgreSQL](/onprem/components/postgresql/) and [Hardware](/onprem/get-started/hardware/#how-the-memory-divides).
+
+## Backups
+
+`onprem.backup.*` on NixOS, `BACKUP_*` variables on other Linux. Off by default.
+
+| Settings | Page |
+|---|---|
+| store, schedule, retention, upload limit, server name | [Back up and restore Postgres](/onprem/administer/backups/#settings) |
+| `mirror.*` | [Local store with an off-site mirror](/onprem/administer/backup-mirror/#settings) |
+| `alert.*` | [Backup checks](/onprem/administer/backup-checks/#settings) |
 
 ## Object store
 

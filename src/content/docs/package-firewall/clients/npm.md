@@ -63,6 +63,8 @@ The Requests page lists each blocked version with its rule. npm reads the filter
 
 ## Notes
 
+- Bun: use 1.4.4 or later.
+- Yarn 2 and later: use npm, pnpm or Yarn Classic with the firewall for now.
 - Scoped packages use the default registry. A `@scope:registry=` line in any `.npmrc` sends that scope elsewhere and around the firewall.
 - npm fetches tarballs from the registry origin without the `/npm` path. The firewall routes those root `.tgz` requests to the npm handler, so they are checked the same way.
 - A lockfile that pins a blocked version fails at the tarball fetch with the block status. Update the lockfile to an allowed version.

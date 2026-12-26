@@ -4,7 +4,7 @@ description: "Deploy with your own fork of onprem-k3s, which you must customise,
 order: 3
 sources: ["onprem-k3s/README.md", "onprem-k3s/docs/operator-manual.md", "onprem-k3s/config/example.env", "onprem-k3s/scripts/processors"]
 checked: ["onprem-k3s@a194b46"]
-updated: "25 Dec 2026"
+updated: "26 Dec 2026"
 ---
 ## Path 1: fork onprem-k3s
 
@@ -19,7 +19,7 @@ The [install guide](/onprem/install/overview/) takes this path from an empty mac
 ### What you add yourself
 
 - **Per-task resources.** CronJobs take CPU and memory from `processors.json` as published. To give a task more memory, change the fork's processor rendering (`scripts/processors`) and keep that change when you merge upstream releases. Schedules need no fork change: set `PROCESSORS_SCHEDULES`.
-- **Backups.** No database or object store backup is configured. Add one before you rely on the data; see [Stability and production readiness](/onprem/install/readiness/).
+- **Backups.** [Postgres backups](/onprem/administer/backups/) are built in and off by default; turn them on before you rely on the data. The object store is not backed up; see [Stability and production readiness](/onprem/install/readiness/).
 - **More than one host.** The reference is single-node.
 
 Once the stack is up, [Administrator tools](/onprem/administer/administrator-tools/) lists the commands for secrets, organizations, keys, processors and AI models in order.

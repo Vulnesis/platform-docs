@@ -10,6 +10,21 @@ updated: "26 Dec 2026"
 
 Changes to the Vulnesis service that can change your results.
 
+## 26 Dec 2026: CLI v0.9.0
+
+[CLI v0.9.0](/cli/get-started/install/) includes v0.8.0. It ships malscan engine v0.11.1, which can change the malware verdict in both directions.
+
+- A Rust `build.rs` that writes a cargo config is still evidence. One that only reads or prints the path no longer is a finding, and other uses, or a config in the build's own folders, are a trigger (`CARGO-CONFIG-USE`).
+- A `build.rs` that only invokes a shell (`P-CARGO-BUILD-SHELL`) is context, not evidence.
+- npm install hooks have new [behavioural triggers](/malware/reference/detectors/#behavioural-detectors), for example for a hook that installs another package for the whole machine.
+- The exceptions for a local address and for a vendor's own install script now read every address on the line.
+- The indicator scan reads addresses in more forms, such as `https:\/\/` in JSON and `/dev/tcp/`, and reads fewer code names as hosts.
+- [`vulnesis-sensor`](/virtual-patching/sensor/feeds/) no longer treats the whole of a shared host as bad because a URL indicator is on it.
+
+What you may notice: `malscan` or `--block-malware` may fail a build that passed, or pass one that failed. New triggers show a package as SUSPICIOUS and do not fail a build on their own. The sensor no longer matches some hosts that it matched before.
+
+What to do: update to v0.9.0 and run your pipelines. Check each new malware finding.
+
 ## 26 Dec 2026: CLI v0.7.0
 
 [CLI v0.7.0](/cli/get-started/install/) changes which builds fail, mainly through malware ignore rules, cooldown and version lag.
