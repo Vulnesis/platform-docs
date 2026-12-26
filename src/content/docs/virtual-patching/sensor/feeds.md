@@ -5,7 +5,7 @@ order: 6
 nav: Rule feeds
 sources: [vdb-site/docs/sensor-feeds-api.md, vdb-site/api/internal/handler/sensor_feed_catalog.go, vdb-site/api/internal/handler/sensor_feeds.go, vdb-site/api/internal/handler/sensor_feed_fetch.go, cli/internal/sensor/feed/indicators.go, cli/internal/sensor/engine/ioc.go, cli/deploy/sensor/README.md]
 checked: [cli@4c8c3b7, vdb-site@1a06d67]
-updated: 02 Nov 2026
+updated: "26 Dec 2026"
 ---
 
 A profile's `feeds` field is the list of feeds every sensor under it loads. You edit it with the feed picker in the profile editor on **Sensor Provisioning** (`/resolve/sensor-provisioning`). Creating or editing a profile, and adding or changing an org feed, needs an org owner or admin. Members can view both.
@@ -48,7 +48,7 @@ Only a signed Vulnesis rule feed that the sensor verifies can hold or block. Eve
 > [!WHY] Why the site serves indicator lists
 > The site fetches the upstream, so a provider key never reaches a device, an `http`-only upstream still works, and every format is parsed in one place. The sensor fetches only signed Vulnesis rule feeds and lists from the site.
 
-On the sensor, a list line is a kind and a value: `d` a domain, `i` an IPv4 or IPv6 address, `u` a URL, `h` a SHA-256. Domains and addresses are checked by the egress proxy (`--egress-listen`) and the DNS guard (`--dns-listen`); a domain also matches its subdomains at the DNS guard. A URL contributes its host as a domain. Hashes are checked against executables seen through Tetragon or `vulnesis-sensor run`. The sensor polls each list on the feed refresh, every 5 minutes, with the etag it holds, so an unchanged list costs a `304`. A list that fails to fetch keeps the last one the sensor had.
+On the sensor, a list line is a kind and a value: `d` a domain, `i` an IPv4 or IPv6 address, `u` a URL, `h` a SHA-256. Domains and addresses are checked by the egress proxy (`--egress-listen`) and the DNS guard (`--dns-listen`); a domain also matches its subdomains at the DNS guard. A URL contributes its host as a domain. From CLI v0.9.0, a URL on a host that many people share contributes none: Dropbox, Backblaze B2 download hosts, `ntfy.sh`, and the front-end addresses of GitHub and Vercel. Hashes are checked against executables seen through Tetragon or `vulnesis-sensor run`. The sensor polls each list on the feed refresh, every 5 minutes, with the etag it holds, so an unchanged list costs a `304`. A list that fails to fetch keeps the last one the sensor had.
 
 `catalog:` and `org:` feeds need a credential, so `--offline` skips them.
 
