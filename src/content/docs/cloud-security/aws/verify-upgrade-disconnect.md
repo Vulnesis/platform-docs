@@ -14,8 +14,8 @@ updated: 02 Nov 2026
 
 | Check id | Label | `fail` means |
 |---|---|---|
-| `assume-role` | Cross-account access | Vulnesis cannot assume `VulnetixSecurityAuditor` with your organisation id. The role was deleted, or its trust policy changed. |
-| `cloudtrail` | CloudTrail delivering | The trail `vulnetix-management-events` is not logging. |
+| `assume-role` | Cross-account access | Vulnesis cannot assume `VulnesisSecurityAuditor` with your organisation id. The role was deleted, or its trust policy changed. |
+| `cloudtrail` | CloudTrail delivering | The trail `vulnesis-management-events` is not logging. |
 | `log-objects` | Log data readable | A log object cannot be listed or read back. |
 | `event-queue` | Event stream wired | The EventBridge rule does not target the reporter queue. |
 | `security-hub` | Security Hub readable | `securityhub:GetFindings` was denied. |
@@ -26,7 +26,7 @@ updated: 02 Nov 2026
 
 ## Upgrade the probe
 
-The probe is a Lambda in your account. It never updates itself and Vulnesis does not replace it without asking. `GET /v1/integrations/aws/probe` reads the version from the staged bundle key (`vulnetix/probe/cloudscan-<version>-<digest>.zip`) on the pipeline stack and answers:
+The probe is a Lambda in your account. It never updates itself and Vulnesis does not replace it without asking. `GET /v1/integrations/aws/probe` reads the version from the staged bundle key (`vulnesis/probe/cloudscan-<version>-<digest>.zip`) on the pipeline stack and answers:
 
 | Field | Meaning |
 |---|---|

@@ -25,10 +25,10 @@ The drawer runs four phases in order and shows each CloudFormation resource as a
 
 | Phase | What happens | Runs as |
 |---|---|---|
-| `bootstrap` | Stack `vulnetix-security-bootstrap`: the CloudTrail bucket and the `VulnetixSecurityAuditor` role | Your permission set |
-| `probe` | The pinned probe release is downloaded, its checksum checked, and the zip copied into the new bucket | `VulnetixSecurityAuditor` |
-| `pipeline` | Stack `vulnetix-security-pipeline`: trail, EventBridge rule, queue, secret, execution role, probe function | `VulnetixSecurityAuditor` |
-| `securityhub` | Security Hub is enabled in the deploy region, with its default standards, if it is not already | `VulnetixSecurityAuditor` |
+| `bootstrap` | Stack `vulnesis-security-bootstrap`: the CloudTrail bucket and the `VulnesisSecurityAuditor` role | Your permission set |
+| `probe` | The pinned probe release is downloaded, its checksum checked, and the zip copied into the new bucket | `VulnesisSecurityAuditor` |
+| `pipeline` | Stack `vulnesis-security-pipeline`: trail, EventBridge rule, queue, secret, execution role, probe function | `VulnesisSecurityAuditor` |
+| `securityhub` | Security Hub is enabled in the deploy region, with its default standards, if it is not already | `VulnesisSecurityAuditor` |
 
 A deploy takes a few minutes. Closing the drawer does not stop a stack that CloudFormation is already building; reopening it picks up where it got to, because the state is read back from CloudFormation each time.
 
@@ -41,12 +41,12 @@ When the deploy completes, press **Verify**. Each check is `ok`, `warn` or `fail
 
 | Check | Passes when |
 |---|---|
-| Cross-account access | Vulnesis can assume `VulnetixSecurityAuditor` with your organisation id as the external id |
-| CloudTrail delivering | The `vulnetix-management-events` trail is logging |
+| Cross-account access | Vulnesis can assume `VulnesisSecurityAuditor` with an `sts.vulnes.is` token for your organisation id |
+| CloudTrail delivering | The `vulnesis-management-events` trail is logging |
 | Log data readable | A CloudTrail object can be listed and read back from the bucket |
 | Event stream wired | The EventBridge rule targets the reporter queue |
 | Security Hub readable | `securityhub:GetFindings` is not denied |
-| Probe function live | `vulnetix-security-reporter` is `Active` with its queue mapping enabled |
+| Probe function live | `vulnesis-security-reporter` is `Active` with its queue mapping enabled |
 | Probe has run | The function logged an `access ok` or `access degraded` summary in the last 24 hours. The newest one decides. |
 
 A `warn` on a new connection is normal. CloudTrail can take up to 15 minutes to write its first object, and the probe may not have run yet.

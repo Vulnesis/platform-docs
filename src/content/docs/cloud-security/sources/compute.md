@@ -40,7 +40,7 @@ A run is complete only when every region was read without a denial, an error or 
 
 ## Extension: images and Lambda code
 
-Source `compute-artifacts`, policy `vulnetix-reporter-artifacts`. It reads customer code, so it is its own consent. With it on, the probe function gets 1024 MB memory and 2048 MB ephemeral storage.
+Source `compute-artifacts`, policy `vulnesis-reporter-artifacts`. It reads customer code, so it is its own consent. With it on, the probe function gets 1024 MB memory and 2048 MB ephemeral storage.
 
 It reads inside:
 
@@ -62,7 +62,7 @@ A zstd-compressed layer is not read; the image is marked `artifact-partly-read` 
 
 ## Extension: network logs
 
-Source `network-logs`, policy `vulnetix-reporter-network-logs`. It matches the last 24 hours of your own network logs against malicious indicators from the VDB API (`GET /v2/iocs`, seen in the last 30 days, cached for an hour). Only matches are kept.
+Source `network-logs`, policy `vulnesis-reporter-network-logs`. It matches the last 24 hours of your own network logs against malicious indicators from the VDB API (`GET /v2/iocs`, seen in the last 30 days, cached for an hour). Only matches are kept.
 
 | Log | Matched | Finding |
 |---|---|---|
@@ -75,15 +75,15 @@ For continuous detection over every flow and query, rather than a daily match, s
 
 ## Extension: EKS workloads
 
-Source `eks-workloads`, policy `vulnetix-reporter-eks-workloads`. The probe lists each cluster's pods through the Kubernetes API and records each workload's images with their digests, so Container curation can show where an image runs. A pod owned by a ReplicaSet is reported as its Deployment; pods labelled `emr-containers.amazonaws.com/virtual-cluster-id` are reported as EMR on EKS jobs. Up to 5,000 pods are read per cluster.
+Source `eks-workloads`, policy `vulnesis-reporter-eks-workloads`. The probe lists each cluster's pods through the Kubernetes API and records each workload's images with their digests, so Container curation can show where an image runs. A pod owned by a ReplicaSet is reported as its Deployment; pods labelled `emr-containers.amazonaws.com/virtual-cluster-id` are reported as EMR on EKS jobs. Up to 5,000 pods are read per cluster.
 
 AWS permissions are not enough. Give the probe's role a read-only cluster role on each cluster with an EKS access entry:
 
 ```bash
 aws eks create-access-entry --cluster-name <cluster> \
-  --principal-arn arn:aws:iam::<your-account-id>:role/vulnetix-reporter-execution
+  --principal-arn arn:aws:iam::<your-account-id>:role/vulnesis-reporter-execution
 aws eks associate-access-policy --cluster-name <cluster> \
-  --principal-arn arn:aws:iam::<your-account-id>:role/vulnetix-reporter-execution \
+  --principal-arn arn:aws:iam::<your-account-id>:role/vulnesis-reporter-execution \
   --policy-arn arn:aws:eks::aws:cluster-access-policy/AmazonEKSViewPolicy \
   --access-scope type=cluster
 ```

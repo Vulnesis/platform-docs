@@ -3,63 +3,71 @@ title: Terraform modules
 nav: Modules
 description: The aws-onboarding and aws-siem-shipping Terraform modules, which connect an AWS account to Vulnesis and ship its logs to Guardian, with inputs and outputs.
 order: 4
-sources: ["terraform-vulnetix-aws-onboarding/README.md", "terraform-vulnetix-aws-onboarding/variables.tf", "terraform-vulnetix-aws-onboarding/outputs.tf", "terraform-vulnetix-aws-siem-shipping/README.md", "terraform-vulnetix-aws-siem-shipping/variables.tf", "terraform-vulnetix-aws-siem-shipping/outputs.tf"]
-checked: ["terraform-vulnetix-aws-onboarding@v1.0.1", "terraform-vulnetix-aws-siem-shipping@v1.0.0"]
-updated: 04 Nov 2026
+sources: ["terraform-vulnesis-aws-onboarding/README.md", "terraform-vulnesis-aws-onboarding/variables.tf", "terraform-vulnesis-aws-onboarding/outputs.tf", "terraform-vulnetix-aws-siem-shipping/README.md", "terraform-vulnetix-aws-siem-shipping/variables.tf", "terraform-vulnetix-aws-siem-shipping/outputs.tf"]
+checked: ["terraform-vulnesis-aws-onboarding@v2.0.0", "terraform-vulnetix-aws-siem-shipping@v1.0.0"]
+updated: 13 Dec 2026
 ---
 
-`aws-onboarding` v1.0.1 and `aws-siem-shipping` v1.0.0 are on the Terraform registry as [`Vulnesis/aws-onboarding/vulnetix`](https://registry.terraform.io/modules/Vulnetix/aws-onboarding/vulnetix/latest) and [`Vulnesis/aws-siem-shipping/vulnetix`](https://registry.terraform.io/modules/Vulnetix/aws-siem-shipping/vulnetix/latest). The OpenTofu registry does not list them yet, so with OpenTofu use the Git source in each section's comment.
+`aws-onboarding` v2.0.0 is not on a registry yet: use its Git source. `aws-siem-shipping` v1.0.0 is on the Terraform registry as [`Vulnesis/aws-siem-shipping/vulnetix`](https://registry.terraform.io/modules/Vulnetix/aws-siem-shipping/vulnetix/latest). The OpenTofu registry does not list it yet, so with OpenTofu use the Git source in its section's comment.
 
 > [!CAREFUL] Not yet exercised against a real AWS account
 > The Vulnesis build team has not exercised either module against a real AWS account beyond `terraform validate`, `tflint` and read-only plans. Plan in a non-production account first and read what it will create.
 
-These two modules are for AWS, and are separate from the [provider](/platform-iac/terraform/). They work with Terraform and OpenTofu 1.5 or later. The provider manages Vulnesis's own settings; the modules create the AWS resources that connect an account to Vulnetix. The Vulnesis side of both is the [`AwsConnection`](/platform-iac/kinds/aws-connection/), [`AwsAccount`](/platform-iac/kinds/aws-account/), [`CloudSensors`](/platform-iac/kinds/cloud-sensors/) and [`LogSource`](/platform-iac/kinds/log-source/) kinds.
+These two modules are for AWS, and are separate from the [provider](/platform-iac/terraform/). They work with Terraform and OpenTofu 1.5 or later. The provider manages Vulnesis's own settings; the modules create the AWS resources that connect an account to Vulnesis. The Vulnesis side of both is the [`AwsConnection`](/platform-iac/kinds/aws-connection/), [`AwsAccount`](/platform-iac/kinds/aws-account/), [`CloudSensors`](/platform-iac/kinds/cloud-sensors/) and [`LogSource`](/platform-iac/kinds/log-source/) kinds.
 
 ## aws-onboarding
 
-[`Vulnesis/terraform-vulnetix-aws-onboarding`](https://github.com/Vulnesis/terraform-vulnetix-aws-onboarding) connects an AWS account to Vulnetix. It deploys the same `vulnetix-security-bootstrap` CloudFormation stack the Resolve Platform deploys, which holds two things:
+[`Vulnesis/terraform-vulnesis-aws-onboarding`](https://github.com/Vulnesis/terraform-vulnesis-aws-onboarding) connects an AWS account to Vulnesis. It deploys the same `vulnesis-security-bootstrap` CloudFormation stack the Resolve Platform deploys. The stack holds three things:
 
-- `vulnetix-cloudtrail-<account id>`: the CloudTrail log bucket, private and encrypted, writable only by this account's Vulnesis trail.
-- `VulnetixSecurityAuditor`: the role Vulnesis assumes. It trusts only the Vulnesis AWS account, and only with your tenant uuid as the external ID.
+- `vulnesis-cloudtrail-<account id>`: the CloudTrail log bucket. It is private and encrypted, refuses plaintext access, and only this account's Vulnesis trail can write to it.
+- `VulnesisSecurityAuditor`: the role Vulnesis assumes.
+- The IAM OIDC provider for `https://sts.vulnes.is`, the issuer the role trusts.
 
-Vulnesis then uses the role to deploy the `vulnetix-security-pipeline` stack: the trail, the EventBridge rule, the queue and the Vulnesis probe. The role's policy is scoped to exactly those two stacks and the resources they declare.
+Vulnesis has no AWS account of its own. It reaches the role with `sts:AssumeRoleWithWebIdentity`, presenting a short-lived token from `https://sts.vulnes.is`. The role accepts a token only when its subject is your tenant uuid.
+
+Vulnesis then uses the role to deploy the `vulnesis-security-pipeline` stack: the trail, the EventBridge rule, the queue and the Vulnesis probe. The role's policy covers only those two stacks and the resources they declare.
 
 ```hcl
-module "vulnetix_onboarding" {
-  source  = "Vulnesis/aws-onboarding/vulnetix"
-  version = "1.0.1"
-  # OpenTofu, until its registry lists the module:
-  # source = "git::https://github.com/Vulnesis/terraform-vulnetix-aws-onboarding.git?ref=v1.0.1"
+module "vulnesis_onboarding" {
+  source = "git::https://github.com/Vulnesis/terraform-vulnesis-aws-onboarding.git?ref=v2.0.0"
 
   external_id = "<your Vulnesis tenant uuid>"
 }
 
 output "auditor_role_arn" {
-  value = module.vulnetix_onboarding.auditor_role_arn
+  value = module.vulnesis_onboarding.auditor_role_arn
 }
 ```
 
-Apply it with credentials that can create IAM roles, such as an IAM Identity Center administrator. Then give the account id and `auditor_role_arn` to the AWS integration in the Resolve Platform, which deploys the pipeline stack and verifies log delivery. One account has one bootstrap stack, named `vulnetix-security-bootstrap`. Deploy it in the region the trail should log from. The stack name is fixed, because the Resolve Platform and the role's policy both refer to it, so the module cannot create a second one in the same account and region. Pin `ref=v1.0.1` or later; do not use v1.0.0.
+v2.0.0 is not on a registry yet, so use the Git source. Once it is published, its address will be `Vulnesis/aws-onboarding/vulnesis`.
 
-**Adopting a stack the Resolve Platform already deployed.** If the Resolve Platform created `vulnetix-security-bootstrap`, import it instead of creating it, and use v1.0.1. v1.0.0 plans to replace an imported stack, which would delete the `VulnetixSecurityAuditor` role and the CloudTrail log bucket; v1.0.1 ignores the create-only `on_failure` argument that caused it, so an import adopts the stack in place. Import the stack by its name, `terraform import module.vulnetix_onboarding.aws_cloudformation_stack.bootstrap vulnetix-security-bootstrap`, and read the plan before you apply. The module's [README](https://github.com/Vulnesis/terraform-vulnetix-aws-onboarding/blob/v1.0.1/README.md) does not walk through an import yet, so treat that plan as the check.
+Apply it with credentials that can create IAM roles, such as an IAM Identity Center administrator. Then connect the account in the Resolve Platform's AWS integration. The Resolve Platform finds the stack by name, reads the role from its outputs, deploys the pipeline stack and verifies log delivery.
+
+One account has one bootstrap stack. Deploy it in the region the trail should log from. The stack name is fixed, because the Resolve Platform and the role's policy both refer to it. An account can hold only one IAM OIDC provider for `https://sts.vulnes.is`, so the stack fails if one already exists outside it.
+
+**Upgrading from 1.x.** v2.0.0 renames every resource from `vulnetix` to `vulnesis`, drops the `vulnetix_account_id` and `trust_mode` inputs, and trusts only the OIDC issuer. CloudFormation cannot rename a stack, so move an account in this order:
+
+1. Delete the `vulnetix-security-pipeline` stack.
+2. Empty the `vulnetix-cloudtrail-<account id>` bucket.
+3. Destroy the 1.x module.
+4. Apply v2.0.0 and reconnect the account.
 
 | Input | Default | Meaning |
 |---|---|---|
-| `external_id` (required) | none | Your Vulnesis tenant (organization) uuid. The role only trusts an assume that carries it as the external ID. |
-| `vulnetix_account_id` | `061882422009` | The AWS account the Vulnesis service assumes the role from. Change it only when Vulnesis support asks you to. |
+| `external_id` (required) | none | Your Vulnesis tenant (organization) uuid. The role accepts only an `sts.vulnes.is` token whose subject is this value. |
 | `tags` | `{}` | Tags for the stack. CloudFormation copies them onto every resource it creates. `ManagedBy = "terraform"` is always added. |
 | `timeout_minutes` | `30` | How long to wait for the stack to create, update or delete. |
 
 | Output | Meaning |
 |---|---|
-| `auditor_role_arn` | The `VulnetixSecurityAuditor` role. Give it to the Resolve Platform. |
+| `auditor_role_arn` | The `VulnesisSecurityAuditor` role. |
 | `log_bucket_name` | The bucket CloudTrail delivers into and the probe bundle is staged in. |
-| `external_id` | The external ID the role requires: your tenant uuid. |
+| `external_id` | The token subject the role requires: your tenant uuid. |
 | `stack_id` | The bootstrap stack's id. |
 
 It needs `hashicorp/aws` 5.0 or later. The template is a copy of the one the Resolve Platform deploys, so a stack made here and one made from the Resolve Platform are the same stack.
 
-**Removing it.** `terraform destroy` deletes the stack. Remove the pipeline stack first, from the Resolve Platform or with `aws cloudformation delete-stack --stack-name vulnetix-security-pipeline`, since it is deployed with the role this stack holds. CloudFormation cannot delete the log bucket while it holds objects; empty it first.
+**Removing it.** `terraform destroy` deletes the stack. Remove the pipeline stack first, because it is deployed with the role this stack holds. Remove it from the Resolve Platform or with `aws cloudformation delete-stack --stack-name vulnesis-security-pipeline`. CloudFormation cannot delete the log bucket while it holds objects, so empty it first.
 
 ## aws-siem-shipping
 

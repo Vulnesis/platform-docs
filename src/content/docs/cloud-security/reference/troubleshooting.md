@@ -18,14 +18,14 @@ The AWS and Wiz drawers show the API's error message as written. This page lists
 | `the code expired; start again` (HTTP `410`) | The device code was not approved in time | Start the sign-in again and approve the new code |
 | `aws sso session expired` (HTTP `401`, code `SESSION_EXPIRED`) | The access portal sign-in lapsed. This is the AWS session, not your Resolve Platform session. | Press **Re-authorize** in the drawer |
 | `NO_PERMISSION_SET` (HTTP `409`): `You have no permission set in this account, ...` | Your sign-in has no permission set in the chosen account, and the portal token alone cannot reach IAM | Get a permission set assigned, or use the [access key connector](/cloud-security/aws/connect-access-key/) |
-| `DEPLOY_ROLE_DENIED` (HTTP `403`): `None of your permission sets are allowed to create the role. ...` | No permission set can call `iam:CreateRole`, `iam:PutRolePolicy` and `iam:TagRole` for `VulnetixCloudscanDeploy`. The message ends with what AWS said. | Grant one set those actions, or create the role yourself. See [When no permission set can deploy](/cloud-security/aws/connect-identity-center/#when-no-permission-set-can-deploy). |
+| `DEPLOY_ROLE_DENIED` (HTTP `403`): `None of your permission sets are allowed to create the role. ...` | No permission set can call `iam:CreateRole`, `iam:PutRolePolicy` and `iam:TagRole` for `VulnesisCloudscanDeploy`. The message ends with what AWS said. | Grant one set those actions, or create the role yourself. See [When no permission set can deploy](/cloud-security/aws/connect-identity-center/#when-no-permission-set-can-deploy). |
 
 ## Deploying the stacks
 
 | Symptom or message | Cause | Fix |
 |---|---|---|
-| `a CloudTrail named vulnetix-management-events already exists in this account outside Vulnesis` | A trail with the fixed name exists and is not in the pipeline stack | Rename or remove that trail, then run the deploy again |
-| `the bucket vulnetix-cloudtrail-<account> already exists outside Vulnesis` | A bucket with the fixed name exists and is not in the bootstrap stack | Remove the bucket, then run the deploy again |
+| `a CloudTrail named vulnesis-management-events already exists in this account outside Vulnesis` | A trail with the fixed name exists and is not in the pipeline stack | Rename or remove that trail, then run the deploy again |
+| `the bucket vulnesis-cloudtrail-<account> already exists outside Vulnesis` | A bucket with the fixed name exists and is not in the bootstrap stack | Remove the bucket, then run the deploy again |
 | A step shows `failed` with a CloudFormation reason | CloudFormation rolled the stack back. A create that rolled back to `ROLLBACK_COMPLETE` cannot be updated. | Fix what the reason names (usually a missing permission on the deploying identity), then deploy again. Provisioning deletes a `ROLLBACK_COMPLETE` stack before it retries. |
 
 ## Verify and the probe
@@ -34,9 +34,9 @@ The AWS and Wiz drawers show the API's error message as written. This page lists
 
 | Symptom or message | Cause | Fix |
 |---|---|---|
-| CloudTrail delivering: `the trail exists but logging is stopped` | Someone stopped logging on `vulnetix-management-events` | Start logging on the trail again |
+| CloudTrail delivering: `the trail exists but logging is stopped` | Someone stopped logging on `vulnesis-management-events` | Start logging on the trail again |
 | Log data readable: `no log objects yet` (`warn`) | CloudTrail has not written its first object | Wait up to 15 minutes and verify again |
-| Probe has run: `... reported degraded access` (`warn`) | One of the probe's own checks failed. Its summary line in `/aws/lambda/vulnetix-security-reporter` is `access degraded` and lists which. | Read the log line. See [Log lines](/cloud-security/reference/probe-settings/#log-lines). |
+| Probe has run: `... reported degraded access` (`warn`) | One of the probe's own checks failed. Its summary line in `/aws/lambda/vulnesis-security-reporter` is `access degraded` and lists which. | Read the log line. See [Log lines](/cloud-security/reference/probe-settings/#log-lines). |
 
 ## Results look wrong
 
@@ -49,4 +49,4 @@ The AWS and Wiz drawers show the API's error message as written. This page lists
 
 ## Still stuck
 
-Collect the full **Verify** result, the provisioning step that failed with its message, the newest summary line from the `/aws/lambda/vulnetix-security-reporter` log group, the probe version from `GET /v1/integrations/aws/probe`, and the account id and region. The probe logs record each check by id, so the summary line usually names the failing call.
+Collect the full **Verify** result, the provisioning step that failed with its message, the newest summary line from the `/aws/lambda/vulnesis-security-reporter` log group, the probe version from `GET /v1/integrations/aws/probe`, and the account id and region. The probe logs record each check by id, so the summary line usually names the failing call.
