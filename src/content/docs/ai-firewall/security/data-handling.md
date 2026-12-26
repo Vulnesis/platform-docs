@@ -12,11 +12,12 @@ sources:
   - ai-firewall/internal/inventory/inventory.go
   - ai-firewall/internal/guardian/guardian.go
   - ai-firewall/internal/policy/engine.go
-  - ai-firewall/terraform/variables.tf
+  - vulnesis-ops/edge/services/ai-firewall/wrangler.jsonc
+  - vulnesis-ops/edge/service-front/src/worker.js
   - saas/prisma/models/ai-firewall.prisma
   - saas/prisma/migrations/20260713000004_ai_firewall_logs_no_content/migration.sql
 checked: [ai-firewall@339de55, saas@50cedf3]
-updated: 23 Dec 2026
+updated: 27 Dec 2026
 ---
 
 The gateway has to read a request to screen it. It does not store request or response content anywhere: not in its database, not in its logs, not in the SIEM copy. What it does write is metadata, listed below with the switch that controls each store.
@@ -60,7 +61,7 @@ A recorded violation is `policy_uuid`, `policy_name`, `rule_type`, `action` and 
 
 ## Where the gateway runs
 
-The hosted gateway runs on AWS ECS Fargate in `ap-southeast-2` (Sydney). Its DNS record is not proxied: TLS terminates at the AWS load balancer, so no CDN sees the traffic. Requests transit Sydney on the way to the provider. There is no regional choice; see [Jurisdictional control](/ai-firewall/security/jurisdictional-control/).
+The hosted gateway runs in Cloudflare Containers, placed in Oceania next to its database. Placement is a preference set at deploy time, not a guarantee. The DNS record is proxied: TLS terminates on Cloudflare's network, which carries the request to the container and on to the provider. There is no regional choice; see [Jurisdictional control](/ai-firewall/security/jurisdictional-control/).
 
 ## Checking it yourself
 

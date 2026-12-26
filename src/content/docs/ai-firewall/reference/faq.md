@@ -9,7 +9,7 @@ sources:
   - vdb-site/api/internal/handler/entitlements.go
   - vdb-api/internal/handler/ai_firewall_rules.go
 checked: [ai-firewall@339de55, vdb-site@1a06d67, vdb-api@4145f0a]
-updated: 22 Dec 2026
+updated: 27 Dec 2026
 ---
 
 ## What is free and what is paid?
@@ -36,7 +36,7 @@ The gateway decrypts it to send it to the provider, and no API returns it. A dat
 
 ## Does it add latency?
 
-The gateway reads the body, runs the rules (regex and glob matching) and makes one upstream call from AWS `ap-southeast-2`. Policy, provider and key lookups are cached. The network path through Sydney is usually the larger cost for clients and providers far from it.
+The gateway reads the body, runs the rules (regex and glob matching) and makes one upstream call. It is placed in Oceania. Policy, provider and key lookups are cached. The network path through Oceania is usually the larger cost for clients and providers far from it.
 
 ## What happens if the gateway is down?
 

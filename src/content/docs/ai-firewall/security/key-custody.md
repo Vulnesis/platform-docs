@@ -3,7 +3,8 @@ title: Key custody
 description: How provider keys are encrypted, which services can decrypt them, how long a decrypted key lives, and how to rotate or revoke provider and Vulnesis keys.
 order: 2
 sources:
-  - ai-firewall/terraform/kms.tf
+  - vulnesis-ops/edge/kms/src/kms.js
+  - vulnesis-ops/edge/services/ai-firewall/wrangler.jsonc
   - ai-firewall/internal/kmssecret/kmssecret.go
   - ai-firewall/internal/api/handlers.go
   - ai-firewall/internal/api/proxy.go
@@ -14,7 +15,7 @@ sources:
   - cli/cmd/ai_firewall.go
   - cli/pkg/aifirewall/config.go
 checked: [ai-firewall@339de55, vdb-api@4145f0a, cli@4c8c3b7]
-updated: 23 Dec 2026
+updated: 27 Dec 2026
 ---
 
 Two keys are involved. Your applications hold the **Vulnesis API key** and send it to the gateway. The **provider key** (your OpenAI or Anthropic key) is stored once per organisation and provider, is never returned by any API, and is only ever sent to that provider. How to store one is on [Provider keys](/ai-firewall/get-started/provider-keys/).
@@ -23,22 +24,22 @@ Two keys are involved. Your applications hold the **Vulnesis API key** and send 
 
 | Property | Value |
 |---|---|
-| Algorithm | AWS KMS symmetric key `alias/vulnetix/ai-firewall-byok`. Values up to 4096 bytes are one KMS `Encrypt` (prefix `kms:v1:`); larger values, such as a vault bundle holding a Kiro sign-in, use a KMS data key with AES-256-GCM (prefix `kms:v2:`). |
+| Algorithm | AES-256-GCM under the symmetric key `alias/vulnesis/byok` in the Vulnesis key service (`kms.vulnes.is`, which speaks the AWS KMS protocol). Values up to 4096 bytes are one `Encrypt` call (prefix `kms:v1:`); larger values, such as a vault bundle holding a Kiro sign-in, use a data key with AES-256-GCM (prefix `kms:v2:`). |
 | Encryption context | `secretKind=ai_provider_api_key`, `orgUuid=<tenant>`, `providerUuid=<provider>` |
-| Effect of the context | KMS refuses to decrypt a ciphertext under any other organisation or provider. A ciphertext copied to another row does not decrypt. |
+| Effect of the context | The key service refuses to decrypt a ciphertext under any other organisation or provider. A ciphertext copied to another row does not decrypt. |
 | Stored in | `OrgAiProvider.apiKeyCiphertext`. Only `hasKey` and `keyUpdatedAt` are ever returned. |
-| Key rotation | Off. The KMS key has a 30-day deletion window. |
+| Key material | Stored only wrapped under a master key, and never returned by the key service. |
+| Key rotation | Off. The key cannot be deleted through the key service. |
 
-## Who can use the KMS key
+## Which services use the key
 
-| Principal | KMS permissions | Why |
+| Service | Operations | Why |
 |---|---|---|
-| Gateway task role | `Decrypt` | Decrypts a key to send it upstream |
-| Vulnesis API task role | `Encrypt`, `Decrypt`, `DescribeKey` | Writes keys and vault entries; the vault verifies and rotates entries |
-| VDB API task role | `Decrypt`, `DescribeKey` | Verifies Vulnesis API keys, whose HMAC secrets are encrypted under the same key |
-| AWS account root | `kms:*` | Administration and break-glass |
+| Gateway | Decrypt | Decrypts a key to send it upstream |
+| Vulnesis API | Encrypt, decrypt | Writes keys and vault entries; the vault verifies and rotates entries |
+| VDB API | Decrypt | Verifies Vulnesis API keys, whose HMAC secrets are encrypted under the same key |
 
-The same KMS key also encrypts each organisation's HMAC secret (context `secretKind=authentik_hmac_secret`), from which Vulnesis API keys are derived.
+The same key also encrypts each organisation's HMAC secret (context `secretKind=authentik_hmac_secret`), from which Vulnesis API keys are derived.
 
 ## Using a key
 

@@ -12,7 +12,7 @@ sources:
   - ai-firewall/internal/config/config.go
   - website/src/components/ai-firewall/ConnectTab.vue
 checked: [cli@4c8c3b7, vdb-api@4145f0a, vdb-site@1a06d67, ai-firewall@339de55, website@ad775f3]
-updated: 23 Dec 2026
+updated: 27 Dec 2026
 ---
 
 Your applications send only the Vulnesis API key. The provider key, such as your OpenAI or Anthropic key, is stored once per organisation and provider, and the gateway adds it to the upstream request after the request clears policy. You keep your own account and billing with each provider; the gateway does not resell tokens.
@@ -65,7 +65,7 @@ The gateway reads the stored value on every request, so the next request through
 
 ## How a key is protected
 
-- **KMS envelope encryption.** The value is encrypted with AWS KMS under an encryption context naming the organisation and the provider. KMS enforces the context on decrypt, so a ciphertext copied into another organisation's row does not decrypt.
+- **KMS envelope encryption.** The value is encrypted by the Vulnesis key service under an encryption context naming the organisation and the provider. The key service enforces the context on decrypt, so a ciphertext copied into another organisation's row does not decrypt.
 - **Write-only.** No API returns a stored key. The CLI and the Resolve Platform can tell you only whether one is stored (`hasKey`) and when it was last changed (`keyUpdatedAt`).
 - **Decrypted just in time.** The gateway decrypts the key when a request needs it and keeps the plaintext in memory for up to 15 minutes (`BYOK_KEY_CACHE_TTL`). The cache is keyed by the ciphertext, so a replaced key is used on the next request.
 - **Never mixed with the caller's credential.** The caller's `Authorization` and `x-api-key` headers are removed before the request goes upstream.

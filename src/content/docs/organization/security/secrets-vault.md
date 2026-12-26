@@ -4,10 +4,10 @@ description: The organisation's encrypted store for AI provider keys, sandbox en
 order: 1
 sources: [vdb-site/docs/secrets-vault.md, vdb-site/api/internal/handler/vault_model.go, vdb-site/api/internal/handler/vault_handlers.go, vdb-site/api/internal/handler/vault_service.go, vdb-site/api/internal/handler/vault_connectors.go, vdb-site/api/internal/messaging/catalogue.go]
 checked: [vdb-site@1a06d67]
-updated: 02 Nov 2026
+updated: 27 Dec 2026
 ---
 
-The vault is one place for the secrets Vulnesis uses on your behalf. Every value is encrypted with AWS KMS before it is stored and is never shown again after you save it. Each entry says exactly where it may be used; Belai hosts, Keleustes Sandboxes and the AI Firewall read from it and keep no copy of their own.
+The vault is one place for the secrets Vulnesis uses on your behalf. Every value is encrypted by the Vulnesis key service before it is stored and is never shown again after you save it. Each entry says exactly where it may be used; Belai hosts, Keleustes Sandboxes and the AI Firewall read from it and keep no copy of their own.
 
 Open it at **Resolve settings › Secrets Vault** (`/resolve/vault`). Anyone in the organisation can read the list (names, last four characters, grants, status); only an owner can add, change, revoke, rotate or test.
 

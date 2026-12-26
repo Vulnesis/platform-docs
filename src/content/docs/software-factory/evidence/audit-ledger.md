@@ -5,7 +5,7 @@ description: The permanent, hash-chained record of what the factory, its workers
 order: 4
 sources: [vdb-site/docs/factory.md, belai/docs/audit.md, vdb-site/api/internal/handler/factory_audit.go, vdb-site/api/internal/handler/factory_audit_store.go, vdb-site/api/internal/handler/belai_audit.go]
 checked: [vdb-site@284f1d6, belai@35506b9, website@a31d470]
-updated: 28 Oct 2026
+updated: 27 Dec 2026
 ---
 
 The audit ledger is the permanent record. Every change in the factory writes an entry **in the same transaction as the change**, so the change and its record cannot disagree. Entries form a hash chain: each one carries the hash of the one before, so removing or editing an entry breaks the chain.
@@ -61,7 +61,7 @@ Each entry links to the events around it.
 
 ## Exporting
 
-**Export signed JSONL** downloads entries for a date range (up to 400 days), one per line in order, ending with a head line that carries the chain head's sequence and hash. The head line is meant to be signed with an AWS KMS key so anyone with the public key can check the export is complete and unchanged; until a key is wired in, its `signature` and `keyId` are null.
+**Export signed JSONL** downloads entries for a date range (up to 400 days), one per line in order, ending with a head line that carries the chain head's sequence and hash. The head line is meant to be signed with a KMS key so anyone with the public key can check the export is complete and unchanged; until a key is wired in, its `signature` and `keyId` are null.
 
 ## Settings
 

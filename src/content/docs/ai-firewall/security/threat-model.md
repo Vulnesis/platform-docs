@@ -9,9 +9,9 @@ sources:
   - ai-firewall/internal/config/config.go
   - ai-firewall/internal/client/client.go
   - ai-firewall/internal/policy/engine.go
-  - ai-firewall/terraform/kms.tf
+  - vulnesis-ops/edge/kms/src/kms.js
 checked: [ai-firewall@339de55]
-updated: 02 Nov 2026
+updated: 27 Dec 2026
 ---
 
 ## Guarantees

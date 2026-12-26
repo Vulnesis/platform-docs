@@ -1,17 +1,17 @@
 ---
 title: Commit signing
-description: How commits you make from factory pages are signed as you with a key held in AWS KMS, how agent commits are signed, the key lifecycle, and the signing settings.
+description: How commits you make from factory pages are signed as you, how agent commits are signed, the key lifecycle and the signing settings.
 order: 6
 sources: [vdb-site/docs/signing.md, website/.repo/commit-signing.md, website/.repo/pix-sandbox-git-signing.md, vdb-site/api/internal/handler/signing_handlers.go, vdb-site/api/internal/handler/factory_signing.go]
 checked: [vdb-site@72a0135, website@255a6c8]
-updated: 28 Oct 2026
+updated: 27 Dec 2026
 ---
 
 Three kinds of commit come out of the factory, and each is signed differently:
 
 | Who commits | Signed by | GitHub shows |
 |---|---|---|
-| You, from a factory page (the conflict editor, a resolution you commit by hand) | Your own key, held in AWS KMS | Verified, as you |
+| You, from a factory page (the conflict editor, a resolution you commit by hand) | Your own key, held in the Vulnesis key service | Verified, as you |
 | An agent in a Keleustes Sandbox | Strix's sandbox key, as `Vulnesis [bot]` | Verified, as `Vulnesis [bot]` |
 | The Vulnesis GitHub App on its own | GitHub, as the App | Verified, as the App |
 
@@ -22,7 +22,7 @@ Agents never use a person's key.
 
 ## Your signing key
 
-Each GitHub user in your organisation has at most one key. It is a Secrets Vault entry with no value: the private half is made inside AWS KMS (ECDSA P-256) and can never be exported. Only the person signed in as that GitHub user can create or use it. Admins can see its state and revoke it, but never create one or sign with it.
+Each GitHub user in your organisation has at most one key. It is a Secrets Vault entry with no value: the private half is made inside the Vulnesis key service (ECDSA P-256) and can never be exported. Only the person signed in as that GitHub user can create or use it. Admins can see its state and revoke it, but never create one or sign with it.
 
 | State | Meaning | You can |
 |---|---|---|

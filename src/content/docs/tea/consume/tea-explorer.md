@@ -4,7 +4,7 @@ description: Browse Vulnesis's TEA server and your suppliers' in the Resolve Pla
 order: 5
 sources: [vdb-site/api/internal/handler/tea_provider.go, vdb-site/api/internal/handler/tea_provider_probe.go, vdb-site/api/internal/handler/tea_remote.go, vdb-site/api/internal/handler/tea_insights.go, vdb-site/api/internal/handler/entitlements.go, vdb-site/api/main.go, tea-insights/cel.go, tea-insights/inventory.go, tea-insights/README.md, website/src/pages/resolve/tea.vue, website/src/shared/tea-hub.ts, website/src/components/tea/TeaCatalogueBench.vue, website/src/components/tea/TeaFirstPartyNotice.vue, website/src/components/tea/TeaProviderDialog.vue, website/src/components/tea/TeaQueryConsole.vue, website/src/components/tea/tea-cel.ts]
 checked: [vdb-site@85053ef, tea-insights@981e7a819, website@ed312622]
-updated: 23 Dec 2026
+updated: 27 Dec 2026
 ---
 
 The TEA Explorer is the Resolve Platform's client for the Transparency Exchange API, at [www.vulnes.is/resolve/tea](https://www.vulnes.is/resolve/tea). It browses Vulnesis's own TEA server and any third-party TEA server you register, so you can read a supplier's products, releases and artefacts next to your own. It also runs Insights queries: a CEL expression over a provider's inventory that answers with the components it selects.
@@ -67,7 +67,7 @@ The Vulnesis provider is always present and cannot be removed. Signed in, it use
 
 Nothing is saved until you have seen what was found. Discovery resolves the domain, reads its `/.well-known/tea` document, checks whether it wants a credential and whether yours works, chooses a TEA version you both speak, and then asks the provider for one item of each TEA operation to see what it implements. Every probe is a read. The dialog shows the result as a checklist (**What we found**), where each step is ok, a warning or a failure, and lists the capabilities. Only a failure stops you saving.
 
-When you save, discovery runs again with the same input, and only a pass is stored. The credential is encrypted with AWS KMS before it is stored, and is not shown again.
+When you save, discovery runs again with the same input, and only a pass is stored. The credential is encrypted by the Vulnesis key service before it is stored, and is not shown again.
 
 Rules:
 
