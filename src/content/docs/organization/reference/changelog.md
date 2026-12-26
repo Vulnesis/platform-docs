@@ -5,10 +5,66 @@ description: Changes to the Vulnesis service that can change your scan results, 
 order: 2
 sources: [vdb-api/internal/handler/cvss_pick.go, vdb-api/internal/handler/v2_cli_sca.go, vdb-api/internal/handler/v2_scan.go, vdb-api/internal/handler/v2_triage.go, vdb-api/internal/handler/v2_remediation_plan.go, cli/internal/vex/match.go, cli/cmd/vex.go]
 checked: [vdb-api@d8fe8f2, vdb-api@d848eed, vdb-api@0eee17f, cli@0a8bd159b, cli@db5640c7a]
-updated: 25 Dec 2026
+updated: "26 Dec 2026"
 ---
 
 Changes to the Vulnesis service that can change your results.
+
+## 26 Dec 2026: CLI v0.9.0
+
+[CLI v0.9.0](/cli/get-started/install/) includes v0.8.0. It ships malscan engine v0.11.1, which can change the malware verdict in both directions.
+
+- A Rust `build.rs` that writes a cargo config is still evidence. One that only reads or prints the path no longer is a finding, and other uses, or a config in the build's own folders, are a trigger (`CARGO-CONFIG-USE`).
+- A `build.rs` that only invokes a shell (`P-CARGO-BUILD-SHELL`) is context, not evidence.
+- npm install hooks have new [behavioural triggers](/malware/reference/detectors/#behavioural-detectors), for example for a hook that installs another package for the whole machine.
+- The exceptions for a local address and for a vendor's own install script now read every address on the line.
+- The indicator scan reads addresses in more forms, such as `https:\/\/` in JSON and `/dev/tcp/`, and reads fewer code names as hosts.
+- [`vulnesis-sensor`](/virtual-patching/sensor/feeds/) no longer treats the whole of a shared host as bad because a URL indicator is on it.
+
+What you may notice: `malscan` or `--block-malware` may fail a build that passed, or pass one that failed. New triggers show a package as SUSPICIOUS and do not fail a build on their own. The sensor no longer matches some hosts that it matched before.
+
+What to do: update to v0.9.0 and run your pipelines. Check each new malware finding.
+
+## 26 Dec 2026: CLI v0.7.0
+
+[CLI v0.7.0](/cli/get-started/install/) changes which builds fail, mainly through malware ignore rules, cooldown and version lag.
+
+- A malware ignore rule applies only when it has the category `malware` and names the finding. A rule for only a file, a line or a rule id no longer applies. See [Which rules clear the malware verdict](/malware/guides/suppression/#which-rules-clear-the-malware-verdict).
+- A rule from the scanned repository, one that a scan or an inline comment uploaded, or one from a `Suppression` document hides a malware finding but no longer clears `--block-malware`. An organisation rule does, also for the `malscan` exit code.
+- On `scan` and `sca`, only some VEX statements clear `--block-malware`. See [VEX and the malware gate](/vex/scans/vex-file/#vex-and-the-malware-gate).
+- `--cooldown` and `--version-lag` check every version in the dependency tree. Version lag counts the highest releases by version number.
+- Autofix never picks a version marked as malware, and calls a finding fixed only when the installed version was checked.
+- With a JSON output, autofix text goes to stderr. `--sca-autofix-manifest` with a file name that several files have stops with an error.
+- `tea share` and `tea release` accept `--visibility` only in lower case, and `tea list` JSON output is an array.
+- `malscan.sarif` has its own code scanning category.
+- Triage no longer accepts a risk by itself when no fix is known.
+- `VULNETIX_*` variables are still not read, and each one now gets a warning. An earlier `vulnetix.app` address is refused.
+
+What you may notice: malware findings that a rule used to hide show again, and `--block-malware` or `malscan` may fail. Organisation rules and indicators left out after review now change the `malscan` verdict and the malware pass of `scan`, so some builds pass that failed. A cooldown or version lag set on the command line or in your organisation's quality gate may fail a build that passed, and versions that cannot be judged are named. Code scanning closes the alerts that a clean malware scan left open. Findings that triage had accepted because no fix was known are open again. The message `N malware indicator(s) cleared by false-positive curation` now reads `N malware indicator(s) left out after review`; such an indicator is not proven harmless.
+
+What to do: update to v0.7.0 and run your pipelines. Check each malware finding that shows again, and if it is harmless add the rule again with `vulnesis ignore add --scope org`. Rename any `VULNETIX_*` variable, `VULNETIX_API_URL` first if you use your own server: without the new name, requests go to `https://api-vdb.vulnes.is`. Remove code scanning configurations of older malware categories in GitHub.
+
+## 25 Dec 2026: CLI v0.6.4
+
+[CLI v0.6.4](/cli/get-started/install/) reads the Rust dependency tree from `Cargo.lock` only.
+
+What you may notice: without a `Cargo.lock`, no tree is shown for a Rust crate.
+
+What to do: update to v0.6.4.
+
+## 25 Dec 2026: CLI v0.6.3
+
+[CLI v0.6.3](/cli/get-started/install/) compares the packages in a VEX statement and in a finding by type, namespace, name and version, and by the qualifiers and subpath of the statement's purl. Version ranges in a statement's version list are compared where the order of the versions is known. In doubt, a finding stays open.
+
+What you may notice: findings may show again or be hidden, so a build with `--fail-on`, `--severity` or `vex apply --fail-on-effective` may fail or pass. A statement whose purl has a qualifier or subpath, such as `?repository_url=` or `#cmd/app`, reaches only findings whose purl says the same. When a statement matches nothing, the scan output and `vex apply` say why.
+
+What to do: if you use VEX, update the CLI and scan again. See [How statements match findings](/vex/get-started/matching/#which-packages-a-statement-reaches). If you use Helm, run `vulnesis package-firewall helm` again to refresh the repository entry.
+
+## 25 Dec 2026: Threat actor route answers from the malware record
+
+`GET /v2/vuln/{identifier}/threat-actors` now answers `isMalicious: true` for every id that a source publishes as malware. Before, it did so only when Vulnesis also had an actor, an indicator or a claimed repository for it. About 264,000 malware ids that answered `false` now answer `true`. When the records cannot be read, the answer is `503`, not `false`. The answer is about the record, not about one version of a package; to ask about a version on a Pro plan, use the malware flag of [`GET /v2/packages/safety-matrix`](/vdb-api/reference/endpoints/#packages-and-products) with `version`.
+
+What to do: if you stored earlier answers of this route, read them again.
 
 ## 25 Dec 2026: VEX statements match the exact package
 

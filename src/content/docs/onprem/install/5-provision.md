@@ -5,7 +5,7 @@ description: "Build the host from the Nix flake, add the registry key, and watch
 order: 6
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/nix/modules/stack.nix"]
 checked: ["onprem-k3s@a194b46"]
-updated: "17 Dec 2026"
+updated: "26 Dec 2026"
 ---
 One command builds the host from the repository's Nix flake and your host file. The stack then starts by itself.
 
@@ -35,6 +35,8 @@ The stack starts in this order, and each part waits for the parts it needs:
 | 6 | api | cert-manager, the [VDB API](/onprem/components/vdb-api/) and its gateway |
 | 7 | processors | one CronJob per enabled [processor](/onprem/components/processors/); a task missing a required credential is suspended |
 
+Optional parts run only when turned on, among them [Postgres backups](/onprem/administer/backups/).
+
 The first start pulls every image.
 
 ## Check
@@ -57,4 +59,4 @@ Run `just test`, then `just host-install` and `just verify host`, then `just up`
 
 ## Next
 
-[6. Seed the data](/onprem/install/6-seed/), or skip to [7. Create your organization and keys](/onprem/install/7-organisation/).
+[7. Create your organization and keys](/onprem/install/7-organisation/). [Seeding](/onprem/install/6-seed/) isn't available yet.

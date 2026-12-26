@@ -5,7 +5,7 @@ description: Every VEX file the Vulnesis CLI writes under .vulnesis, the triage 
 order: 1
 sources: [cli/cmd/reconcile.go, cli/cmd/malscan.go, cli/cmd/cbom.go, cli/cmd/aibom.go, cli/cmd/fix_autofix.go, cli/cmd/jail_artifacts.go, cli/cmd/defend.go, cli/cmd/gh_dependabot.go, cli/internal/triage/vex.go]
 checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+updated: "26 Dec 2026"
 ---
 
 ## Files under `.vulnesis/`
@@ -16,7 +16,7 @@ updated: 23 Dec 2026
 | `vex-malscan.openvex.json` | `malscan`, reconciliation | Malware findings |
 | `vex-cbom.openvex.json` | `cbom`, reconciliation | Crypto assets no longer found |
 | `vex-aibom.openvex.json` | `aibom`, reconciliation | AI components no longer found |
-| `vex-risk-accepted.json` | `fix` autofix | Risks accepted during autofix |
+| `vex-risk-accepted.json` | `fix` autofix | Findings with no fix available, as `affected` |
 | `vex-compensating-controls.json` | `defend` | Compensating controls |
 | `jail.vex.json` | `jail` | The jail verdict |
 | `sbom.cdx.json` | `triage` (default `--vex-output`) | CycloneDX VEX analysis on the SBOM's vulnerabilities |

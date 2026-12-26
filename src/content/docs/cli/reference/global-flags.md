@@ -4,7 +4,7 @@ description: The flags every vulnesis command accepts, and the environment condi
 order: 1
 sources: [cli/cmd/root.go, cli/pkg/vdb/baseurl.go, cli/cmd/banner.go, cli/internal/analytics/ga4.go, cli/internal/display/context.go, cli/cmd/help.go]
 checked: [cli@c46c6c7a9]
-updated: 23 Dec 2026
+updated: "25 Dec 2026"
 ---
 
 Persistent flags, accepted by every command and subcommand. The FLAGS section of `vulnesis --help` lists `-v, --verbose`, `--silent`, `--no-banner` and `--no-progress`; `vulnesis help --all` lists them all.
@@ -35,8 +35,12 @@ The CLI sends anonymous usage events (the command name and path, the auth method
 |---|---|
 | `--no-analytics` | This run |
 | `VULNESIS_NO_ANALYTICS` set to any value | Every run |
+| `VULNETIX_NO_ANALYTICS` set to any value | Every run, from v0.6.3 |
+| `--dry-run` | This run, from v0.6.3. It also looks for no update. |
 | `DO_NOT_TRACK=1` | Every run |
 | `CI=true` and not GitHub Actions | Automatically. Under GitHub Actions they stay on unless turned off. |
+
+A dry run and `--list-default-rules` send nothing about the project. A fix plan (`vulnesis fix --dry-run`, or `vulnesis scan --sca-autofix --dry-run`) still sends the package list, the manifests and the repository context, which the server stores as a scan when you are signed in.
 
 ## Output streams
 

@@ -142,7 +142,7 @@ return {
       'One per tenant, so `metadata.name` is always `default`. Each `spec` field is optional: a field you leave out leaves the matching `vulnesis scan` flag in charge. A field you set overrides that flag for every authenticated scan in the organization. The engine merges: applying a document changes only the fields it sets.',
     fields: {
       'spec.versionLag':
-        'The schema description says "more than this many releases behind the newest". The CLI gate does the opposite: `vulnesis scan --version-lag N` fails a dependency whose installed version is one of the N most recently published versions. The CLI behaviour is what runs.',
+        'The schema description says "more than this many releases behind the newest". The CLI gate does the opposite: `vulnesis scan --version-lag N` fails a dependency whose installed version is one of the N highest released versions. The CLI behaviour is what runs.',
       'spec.eol.block':
         'The description is true of the CLI gate only: `vulnesis scan` reads the horizon severities only when the EOL gate is on. On the platform, once the organization has a quality gate record, uploaded scans get a synthetic `VULNETIX-EOL` finding at the horizon severity whatever `block` says.',
       'spec.scaAutofix.maxMajorBump':

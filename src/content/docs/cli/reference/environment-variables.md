@@ -4,7 +4,7 @@ description: Every environment variable the vulnesis binary reads for credential
 order: 2
 sources: [cli/pkg/auth/credentials.go, cli/cmd/root.go, cli/cmd/auth.go, cli/cmd/banner.go, cli/cmd/scan.go, cli/cmd/cli_sca.go, cli/cmd/sast_cache.go, cli/cmd/insights_graph.go, cli/cmd/malscan.go, cli/cmd/memory_limit.go, cli/cmd/profile.go, cli/internal/analytics/ga4.go, cli/internal/scanopts/deployment.go, cli/internal/scanopts/authorship.go, cli/internal/scanopts/surface.go, cli/internal/sast/engine.go, cli/internal/sast/eval_units.go, cli/internal/reachability/scanner.go, cli/internal/analyze/file_facts.go, cli/internal/analyze/forge/auth.go, cli/internal/config/config.go, cli/pkg/vdb/http_trace.go, cli/pkg/vdb/token_store.go, cli/internal/scan/binaries.go, cli/internal/license/persist.go, cli/install.sh]
 checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+updated: "26 Dec 2026"
 ---
 
 Flags win over environment variables wherever both exist. CLI v0.2.0 and later read only the names on this page. v0.1.0 and earlier read the same names starting `VULNETIX_`: see [Rename VULNETIX_* variables](/cli/reference/rename-variables/). Variables used only by one product's commands (the runtime sensor, the SIEM forwarder, the AI Firewall) are documented in that product's segment.
@@ -27,6 +27,7 @@ Read in this order; the first complete source wins. See [Credential precedence](
 |---|---|---|
 | `VULNESIS_API_URL` | `https://api-vdb.vulnes.is` | VDB API base for `scan` and the language server, for a mock or self-hosted API. `upload --base-url` sets it for that run. |
 | `VULNESIS_WEB_URL` | `https://www.vulnes.is` | Site base for the browser login's device endpoints |
+| `VULNESIS_NO_SETTINGS_WARNING` | unset | Turns off the daily warning about settings that still name an earlier address |
 | `GITHUB_API_URL` | `https://api.github.com` | GitHub API for `gha upload` and the `gha` posture commands (GitHub Enterprise Server) |
 
 ## GitHub
@@ -64,6 +65,7 @@ Fallbacks for the flags of the `scan` family, `cdx`, `aibom` and `cbom`. A flag 
 | `CI=true` | No banner; no analytics unless also under GitHub Actions; superseded-flag notes are not printed |
 | `DO_NOT_TRACK=1` | No banner, no analytics, no install-script ping |
 | `VULNESIS_NO_ANALYTICS` | Any value: no analytics. `1`: no install-script ping. |
+| `VULNETIX_NO_ANALYTICS` | From v0.6.3, the same as `VULNESIS_NO_ANALYTICS`. From v0.7.0 it also prints a warning to rename it. |
 | `VULNESIS_ARTIFACT_MANIFEST` | Path of the [artifact manifest](/cli/reference/artifact-manifest/), as `--artifact-manifest` |
 | `NO_COLOR` | No colour (as `--color never`) |
 | `COLUMNS` | Output width when not a terminal and `--width` is not set |
@@ -75,6 +77,7 @@ Fallbacks for the flags of the `scan` family, `cdx`, `aibom` and `cbom`. A flag 
 | `VULNESIS_SAST_CACHE_DIR` | `<user cache dir>/vulnetix/sast` | SAST rule-result cache; point a CI cache step here. `--no-cache` turns it off. |
 | `VULNESIS_GRAPH_CACHE_DIR` | `<user cache dir>/vulnetix/graph` | Per-file graph facts cache for `analyze` and scans |
 | `VULNESIS_MALSCAN_DEFS_DIR` | `<user cache dir>/vulnetix/malscan/definitions` | Malscan threat-intel definitions |
+| `VULNESIS_ALLOW_REPOSITORY_MALWARE_RULES` | unset | `true` lets an ignore rule from the scanned repository clear the [malware verdict](/malware/guides/suppression/#which-rules-clear-the-malware-verdict) |
 | `VULNESIS_NO_TOKEN_CACHE` | `~/.vulnesis/cache/tokens` | Any value: do not keep SigV4 tokens on disk |
 | `VULNESIS_NO_LICENSE_CACHE` | `~/.vulnesis/cache/licenses` | Any value: do not keep licence lookups |
 | `VULNESIS_NO_BINARY_CACHE` | `~/.vulnesis/cache/binaries` | Any value: do not keep binary version detections |

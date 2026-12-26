@@ -5,7 +5,7 @@ description: Create TEA products, releases, collections and artifacts with vulne
 order: 3
 sources: [cli/cmd/tea_publish.go, cli/cmd/tea_distribution.go, cli/pkg/tea/objects.go, vdb-site/api/internal/handler/tea_publisher_handlers.go]
 checked: [cli@4c8c3b71c, vdb-site@6deecb0]
-updated: 23 Dec 2026
+updated: "26 Dec 2026"
 ---
 
 Publishing needs your own credentials (`vulnesis auth login`, or `VULNESIS_ORG_ID` and `VULNESIS_API_KEY`), always writes to your own organisation, and always goes to `https://www.vulnes.is/tea/v1`. It needs the Pro plan or above; on a lower plan the server answers `403 FORBIDDEN`. `--catalogue public` is refused.
@@ -106,12 +106,14 @@ Taking digests from the checksums file means the checksum a consumer reads throu
 vulnesis tea share <uuid>                                   # report the policy in force
 vulnesis tea share <uuid> --visibility public               # anyone, unauthenticated
 vulnesis tea share <uuid> --visibility shared --org <uuid>  # named organisations
-vulnesis tea share <uuid> --visibility private              # stored as internal: your organisation only
+vulnesis tea share <uuid> --visibility internal             # your organisation only
+vulnesis tea share <uuid> --visibility private --confirm-authenticated  # any signed-in user
 ```
 
 | Flag | Description |
 |---|---|
-| `--visibility` | `private`, `shared` or `public`. Omit to read the current policy. The CLI cannot set `private` yet: it does not send `?confirm=authenticated`, so `private` is stored as `internal`. |
+| `--visibility` | `internal`, `shared`, `private` or `public`, in lower case. Omit to read the current policy. |
+| `--confirm-authenticated` | With `--visibility private`, open it to any signed-in user. Without it the server stores `internal`. |
 | `--org` | Organisation UUID to share with. Repeatable. |
 
 With no flags it reports what the object declares, what is effectively enforced, and where an inherited policy came from. An object may only narrow what it inherits; widening it is refused with `409 ACCESS_WIDENS_PARENT`. See [Access policies](/tea/publisher/access-policies/).

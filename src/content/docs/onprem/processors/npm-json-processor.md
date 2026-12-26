@@ -6,7 +6,7 @@ order: 405
 group: "Package registries"
 sources: ["processors.json@7c297161", "https://replicate.npmjs.com/_changes"]
 checked: ["vdb-manager@0186262c", "vdb-api@eb3f16f"]
-updated: "24 Dec 2026"
+updated: "25 Dec 2026"
 recommendedSchedule: "0/30 * * * *"
 rawEndpoint: "none"
 ---
@@ -55,7 +55,7 @@ Registry metadata is published under npm's terms of use; package contents are li
 ## Processing conditions and source shortcomings
 
 - Deleted rows and repeats within a run are skipped; only the latest version is scanned.
-- The tarball is downloaded only for packages that declare lifecycle install hooks: the hook files first, then other sources up to 512 KB.
+- The tarball is downloaded only for packages that declare lifecycle install hooks: the hook files first, then other sources within a size limit.
 - An advisory needs one piece of factual evidence (decoded payload passed to `eval`, `child_process` running decoded commands, environment sent to the network), a known-bad owner, or two weaker signals together, such as a high-entropy payload plus an ownership change. Reputation alone never publishes.
 - Dual-use code execution without evidence becomes a vulnerability advisory (`GCVE-110-VULN-NPM-`), never malware.
 - Versions your reviewers cleared as false positives are never flagged again.

@@ -5,7 +5,7 @@ description: What the CLI's SARIF files carry for GitHub code scanning, the cate
 order: 5
 sources: [cli/internal/sast/github.go, cli/internal/sast/linehash.go, cli/internal/github/codescanning.go, cli/docs/github-publishing.md]
 checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+updated: "26 Dec 2026"
 ---
 
 Every SARIF 2.1.0 file the CLI writes carries what GitHub code scanning reads beyond the schema. Added in CLI v3.160.0. The file is the same whether you upload it with `github/codeql-action/upload-sarif` or with [`vulnesis gha publish code-scanning`](/cli/commands/gha-publish/#code-scanning).
@@ -29,6 +29,9 @@ The line hash is a port of `hash()` in github/codeql-action `src/fingerprints.ts
 | `vulnetix/containers/` | `containers` |
 | `vulnetix/sca/` | `sca` and `scan` |
 | `vulnetix/license/` | `license` |
+| `vulnetix/malware/` | `malscan`, and the malscan pass of `scan` and `sca`, also when it found nothing |
+
+GitHub does not read SARIF `suppressions`. Ignored malware findings are kept in `malscan.sarif` as suppressed results, so `gha publish code-scanning` leaves them out, and `--sarif-omit-ignored` leaves them out of the file.
 
 `scan` writes every rule kind into one `.vulnesis/sast.sarif`; the file is split into one log per kind before it is published. Container rules are internally kind `oci`; their category is `containers`.
 

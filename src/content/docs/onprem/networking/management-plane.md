@@ -5,7 +5,7 @@ description: "How administrators reach a self-hosted install outside runtime tra
 order: 6
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/nix/modules/host.nix", "onprem-k3s/nix/modules/observability.nix"]
 checked: ["onprem-k3s@a194b46"]
-updated: "17 Dec 2026"
+updated: "25 Dec 2026"
 ---
 The management plane is how you operate the host. It is separate from the traffic the install serves, and it does not depend on DNS or on the API being up.
 
@@ -34,7 +34,7 @@ Port 6443 is not open to the network. Use `just k` followed by kubectl arguments
 | Netdata | the host: CPU, memory, disks, network, containers | `just netdata`, then `http://localhost:19999` |
 | Headlamp | the cluster: workloads, jobs, logs, events | `just headlamp`, then `http://localhost:8080` with the token it prints |
 
-Both listen only inside the host and are carried to your workstation by an SSH tunnel. Close the tunnel with Ctrl-C. [Netdata access](/onprem/observability/netdata-access/) covers every way to reach Netdata, including Netdata Cloud for viewing from anywhere, and [Observability](/onprem/observability/overview/) describes what to watch in each.
+Both are carried to your workstation by an SSH tunnel. Close the tunnel with Ctrl-C. With WireGuard on, its peers can also open Netdata directly at the host's tunnel address, port 19999. [Netdata access](/onprem/observability/netdata-access/) covers every way to reach Netdata, including Netdata Cloud for viewing from anywhere, and [Observability](/onprem/observability/overview/) describes what to watch in each.
 
 With `onprem.observability.tailscale.enable`, the host joins your own tailnet and publishes both dashboards there over HTTPS, so no tunnel is needed. Tailscale is off unless you enable it. When it is on, the host trusts the tailnet interface, so every port on the host is reachable from your tailnet: limit access with your tailnet's access rules.
 

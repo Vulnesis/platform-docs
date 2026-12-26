@@ -4,7 +4,7 @@ description: Start a Guardian pack, ship AWS logs with the CloudFormation stack,
 order: 2
 sources: [siem/worker/src/api/sources.ts, siem/aws/vulnetix-siem.yaml, siem/worker/src/dsl/help.ts, siem/worker/src/api/rules.ts]
 checked: [siem@e0f71fa]
-updated: 02 Nov 2026
+updated: 25 Dec 2026
 ---
 
 This takes about 15 minutes. You need an owner or admin role in a Vulnesis organisation on the Business or Enterprise plan, and permission to create IAM roles, Firehose streams and flow logs in an AWS account.
@@ -21,7 +21,7 @@ A token is tied to one kind (`aws`, `cloudflare` or `events`). An AWS token sent
 
 ## 3. Deploy the delivery stack
 
-Use **Launch in AWS** on the Sources page and paste the token into the `IngestToken` field, or deploy from a shell:
+Deploy from a shell, passing the token as `IngestToken`:
 
 ```sh
 curl -fsSLo vulnetix-siem.yaml https://guardian.vulnes.is/v1/templates/vulnetix-siem.yaml

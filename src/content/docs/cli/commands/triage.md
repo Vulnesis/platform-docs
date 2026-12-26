@@ -3,9 +3,9 @@ title: "vulnesis triage"
 nav: triage
 description: Triage GitHub security alerts or your own scan findings against the VDB, record a decision for each, and write the decisions as VEX.
 order: 13
-sources: [cli/cmd/gh_dependabot.go, cli/internal/triage/vex.go]
+sources: [cli/cmd/gh_dependabot.go, cli/internal/triage/vex.go, cli/internal/triage/vulnetix.go]
 checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+updated: "26 Dec 2026"
 ---
 
 `vulnesis triage` takes a list of vulnerabilities, adds what the VDB knows about each, and records a decision. It has two sources, chosen with `--provider`:
@@ -45,6 +45,10 @@ vulnesis triage status [flags]
 ## The VEX it writes
 
 With `--vex-format cdx`, the decisions are written as CycloneDX VEX at spec version 1.5. The document names `Vulnesis` in `metadata.authors` and claims the `operations` lifecycle phase. With `openvex` it writes OpenVEX 0.2.0. See [Files the VEX commands write](/vex/reference/files-written/) for both shapes, and [CycloneDX authoring](/sbom/author/overview/) to set the authorship of an SBOM instead.
+
+## Decisions that are kept
+
+When no fixed version is known, triage says `no fix known`, records no decision and leaves the finding open. A decision a person made is kept on later runs. A finding marked as fixed is open again when its installed version is affected.
 
 ## triage status
 

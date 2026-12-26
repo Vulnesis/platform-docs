@@ -5,7 +5,7 @@ description: The machine packages.vulnes.is netrc entry that the Package Firewal
 order: 5
 sources: [cli/pkg/auth/netrc.go, cli/pkg/auth/credentials.go, cli/cmd/package_firewall.go]
 checked: [cli@24498404a]
-updated: 02 Nov 2026
+updated: "26 Dec 2026"
 ---
 
 The Package Firewall authenticates package managers with HTTP Basic auth from netrc. The CLI reads the same entry as its sixth credential source, so a machine set up for the firewall is also signed in for every other command.
@@ -34,7 +34,9 @@ vulnesis package-firewall npm --dry-run   # show the changes
 vulnesis package-firewall npm
 ```
 
-The entry is written from the credential in use, which must be an ApiKey, or a SigV4 secret (the command fetches the derived ApiKey and writes that). A bearer token fails with `unsupported authentication method: token`. The commands, and what each writes for its package manager, are on [Package Firewall](/package-firewall/). By hand:
+The entry is written from the credential in use, which must be an ApiKey, or a SigV4 secret (the command fetches the derived ApiKey and writes that). A bearer token fails with `unsupported authentication method: token`. The commands, and what each writes for its package manager, are on [Package Firewall](/package-firewall/). Since CLI v0.7.0, the setup also removes an entry that an earlier setup wrote for an earlier `vulnetix.com` address, and keeps a backup of the file.
+
+By hand:
 
 ```sh
 umask 077

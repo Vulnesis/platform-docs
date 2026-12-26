@@ -5,7 +5,7 @@ description: "Run the Vulnesis vulnerability database on your own Kubernetes: Po
 order: 1
 sources: ["onprem-k3s/README.md", "onprem-k3s/docs/operator-manual.md", "processors.json@7c297161"]
 checked: ["onprem-k3s@a194b46", "vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+updated: "25 Dec 2026"
 ---
 The self-hosted data platform is the Vulnesis Vulnerability Database running in your own infrastructure. Processors fetch public vulnerability, exploit, package and threat data from its publishers and write it to Postgres and an S3 object store. The VDB API serves that data on a domain you choose, to API keys you issue. Vulnesis supplies container images and a list of processors; you run them, schedule them and own the data. Nothing at runtime calls a Vulnesis service.
 
@@ -49,7 +49,7 @@ The [VDB API endpoint reference](/vdb-api/reference/endpoints/) lists every rout
 3. [Get registry access](/onprem/install/3-registry/) from a Vulnesis admin.
 4. [Prepare the hardware and a NixOS host](/onprem/install/4-host/).
 5. [Provision the cluster](/onprem/install/5-provision/) from the Nix flake.
-6. [Seed the data](/onprem/install/6-seed/) with a Vulnesis admin (optional, and only at this stage), or [backfill with the processors](/onprem/install/backfill/).
+6. [Backfill with the processors](/onprem/install/backfill/). [Seeding](/onprem/install/6-seed/) isn't available yet: contact us before you plan an installation that needs existing data.
 7. [Create your organization and keys](/onprem/install/7-organisation/).
 8. [Set up DNS, add source credentials and run the checks](/onprem/install/8-dns-and-checks/). A [Terraform sample](/onprem/networking/dns-terraform/) creates the records on Cloudflare.
 

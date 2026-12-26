@@ -5,7 +5,7 @@ description: "How to see what a self-hosted install is doing: Netdata for the ho
 order: 1
 sources: ["onprem-k3s/nix/modules/observability.nix", "onprem-k3s/docs/operator-manual.md", "onprem-k3s/scripts/verify"]
 checked: ["onprem-k3s@b211ccd"]
-updated: "17 Dec 2026"
+updated: "25 Dec 2026"
 ---
 A self-hosted install reports on itself in three ways. None of them sends anything to Vulnesis.
 
@@ -15,7 +15,7 @@ A self-hosted install reports on itself in three ways. None of them sends anythi
 | [Headlamp and the commands](/onprem/observability/cluster/) | what the cluster is running: processors, jobs, pods, logs | a browser over an SSH tunnel, or `just` recipes | none; you look |
 | The [notification service](/onprem/components/notifications/) | which processor run failed, overran or was interrupted, and which host alert was raised | messages to the chat channels, webhooks and devices you name | yes; this is its purpose |
 
-Netdata and Headlamp are on by default on a NixOS host and listen only inside the host. The notification service is optional and off by default; [Set up notifications](/onprem/administer/notifications/) turns it on.
+Netdata and Headlamp are on by default on a NixOS host. Headlamp listens only inside the host, and so does Netdata until WireGuard is on, when it also serves the listed peers. The notification service is optional and off by default; [Set up notifications](/onprem/administer/notifications/) turns it on.
 
 ## Which one to use
 
@@ -39,7 +39,7 @@ Neither dashboard has a public address. Reach them through the [management plane
 | From | Netdata | Headlamp |
 |---|---|---|
 | Your LAN or management network | `just netdata` | `just headlamp` |
-| Off-site, over [WireGuard](/onprem/networking/break-glass/) | `just netdata`, through the tunnel | `just headlamp`, through the tunnel |
+| Off-site, over [WireGuard](/onprem/networking/break-glass/) | `http://10.77.0.1:19999`, the host's tunnel address | `just headlamp`, through the tunnel |
 | Your tailnet, with Tailscale enabled | HTTPS on the host's tailnet name, port 19999 | HTTPS on the host's tailnet name, port 8443, with the login token |
 | Anywhere, with no inbound port | Netdata Cloud | not available |
 

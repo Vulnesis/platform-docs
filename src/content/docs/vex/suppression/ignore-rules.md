@@ -2,9 +2,9 @@
 title: Ignore rules
 description: Record a triage decision as an anchored, typed, expiring ignore rule with vulnesis ignore, stored in .vulnesis/memory.yaml and shared with your organisation.
 order: 1
-sources: [cli/cmd/suppress.go, cli/cmd/suppress_filter.go, cli/internal/suppress/suppress.go, cli/internal/memory/memory.go]
+sources: [cli/cmd/suppress.go, cli/cmd/suppress_filter.go, cli/internal/suppress/suppress.go, cli/internal/memory/memory.go, cli/cmd/malscan_repo_rules.go]
 checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+updated: "26 Dec 2026"
 ---
 
 `vulnesis ignore` (alias `suppress`) records a decision not to act on a finding: a false positive, an accepted risk, a vulnerability mitigated another way. A rule is anchored to what it covers, typed by why it exists, carries a reason, and can expire.
@@ -16,7 +16,7 @@ vulnesis ignore remove [flags]    # deactivate a rule
 vulnesis ignore sync [flags]      # pull the organisation's rules into .vulnesis/memory.yaml
 ```
 
-Credentials are optional. Without them, rules live in `.vulnesis/memory.yaml` and work offline. When you are authenticated, `add` also saves the rule to Vulnesis, and every scan reads the organisation's active rules for the repository and branch alongside the local ones.
+Credentials are optional. Without them, rules live in `.vulnesis/memory.yaml` and work offline. With `--scope org` and a sign-in, `add` also saves the rule to Vulnesis, and every scan reads the organisation's active rules for the repository and branch alongside the local ones.
 
 ## ignore add
 
@@ -27,7 +27,8 @@ At least one anchor is required: `--rule`, `--finding`, `--value` or `--file`.
 | `--rule` | string | Rego rule id (the rego file id), e.g. `vnx-sec-001` |
 | `--finding` | string | Finding id: a CVE or other vulnerability id |
 | `--value` | string | Inventory component value: an algorithm SPDX id, certificate subject, model id or purl. For `--category crypto` and `ai`. |
-| `--file` | string | File path. Matching is suffix-tolerant. |
+| `--file` | string | File path. Matching is suffix-tolerant, except for `malware`. |
+| `--scope` | string | `local` (default) or `org`. `org` also saves the rule to your organisation and needs a sign-in. |
 | `--line` | int | One line within `--file`. Needs `--file`. |
 | `--line-range` | string | Line range within the file, e.g. `10-14` |
 | `--category` | string | `sast`, `secrets`, `iac`, `container`, `sca`, `license`, `malware`, `crypto`, `ai` |
@@ -68,6 +69,12 @@ A rule hides a finding only when every anchor it sets matches, and it is active 
 
 A rule with no anchor matches nothing, so "ignore everything" cannot be written. Matching applies in every pipeline: SAST, secrets, IaC and container (by rule id), SCA (by vulnerability id and manifest file), licence, malware, and the CBOM and AIBOM inventories (by value).
 
+## Malware rules
+
+A rule for a malware finding needs `--category malware` and has to name the finding: `--rule` with `--value` (the matched indicator), or the finding's fingerprint. With `--scope org`, `--value` is required. `--file` is the whole path below the scan root, not a suffix.
+
+A rule from the repository hides a malware finding but does not clear `malscan`'s exit code or `--block-malware`; an organisation rule does. See [Which rules clear the malware verdict](/malware/guides/suppression/#which-rules-clear-the-malware-verdict).
+
 ## ignore list
 
 Prints local rules from `.vulnesis/memory.yaml` and, when authenticated, the organisation's rules for this repository.
@@ -100,7 +107,7 @@ A rule a `VexSource` owns cannot be removed here, since the source's next refres
 
 ## ignore sync
 
-Pulls every rule the organisation holds for this repository into `.vulnesis/memory.yaml`, except the rules a `VexSource` owns: those stay where they are, a scan reads them from Vulnesis, and the command prints how many it left. It needs credentials and does not push local rules: a rule reaches Vulnesis when `ignore add` runs authenticated.
+Pulls every rule the organisation holds for this repository into `.vulnesis/memory.yaml`, except the rules a `VexSource` owns: those stay where they are, a scan reads them from Vulnesis, and the command prints how many it left. It needs credentials and does not push local rules: a rule you write reaches Vulnesis when `ignore add` runs with `--scope org`.
 
 ## .vulnesis/memory.yaml
 

@@ -3,9 +3,9 @@ title: VEX in a scan
 nav: --vex and --vex-file
 description: Apply third-party VEX to a scan with --vex-file, --vex, VexSource documents and Resolve Platform statements so quality gates honour them, and read the summary.
 order: 1
-sources: [cli/cmd/scan.go, cli/cmd/vex.go, cli/cmd/vex_sources.go, cli/cmd/suppress.go, cli/internal/vex/console.go, cli/internal/vex/match.go, cli/internal/vex/apply.go, cli/internal/scanopts/fromcobra.go, cli/internal/vex/read.go, cli/docs/vex-sources.md]
+sources: [cli/cmd/scan.go, cli/cmd/vex.go, cli/cmd/vex_sources.go, cli/cmd/suppress.go, cli/internal/vex/console.go, cli/internal/vex/match.go, cli/internal/vex/apply.go, cli/internal/scanopts/fromcobra.go, cli/internal/vex/read.go, cli/docs/vex-sources.md, cli/cmd/malscan_repo_rules.go]
 checked: [cli@db5640c7a]
-updated: 25 Dec 2026
+updated: "26 Dec 2026"
 ---
 
 `--vex-file`, `--vex` and `--no-vex` are registered on every scan command: `scan`, `sca`, `sast`, `secrets`, `containers` and `iac`. `--vex` and the VexSource documents are in CLI v4.2.0 and later; `--vex-file` and `--no-vex` are older.
@@ -68,7 +68,7 @@ A `VexSource` of type `tea`, `s3` or `git` is fetched by the Resolve Platform on
 |---|---|
 | What is applied | Every active rule that came from a VEX statement, for the scanned repository and branch or for none. That is the statements of every `VexSource` type, `path` and `urls` included, and the VEX documents ingested from earlier scans and uploads. A rule scoped to another repository or branch is not applied, and a scan that does not know its repository applies only unscoped rules. |
 | Statuses | `not_affected` closes a finding. A decision not to fix (a won't fix) is `affected`: the finding is annotated and stays open, as for a `--vex` document. A fixed statement is triage evidence on the Resolve Platform, not a rule, so a scan does not receive it. |
-| Product | The narrowest the Resolve Platform recorded: the purl with its version when the statement had one, so a statement about one version does not reach another. A statement recorded with no product speaks about the vulnerability id for every package in the scan, which is coarse. |
+| Product | The narrowest the Resolve Platform recorded: the purl with its version when the statement had one, so a statement about one version does not reach another, also when the statement listed more versions. Re-create it without a version to cover all. A statement recorded with no product speaks about the vulnerability id for every package in the scan, which is coarse. |
 | When it applies | The scan is authenticated, VEX is on (no `--no-vex`) and an SCA pass runs. It rides on the request the scan already makes for ignore rules, so it adds none. |
 | Community mode | Applies none from the Resolve Platform. The shared community credential has no organization to hold rules, and the scan asks for nothing. |
 | Unmatched | Not counted in the "matched no finding" note: most of an organization's statements are about other products. |
@@ -92,9 +92,21 @@ Reading VEX from documents needs no Vulnesis credentials and no VDB request. A f
 
 ## Where it is applied
 
-The statements are matched against the package vulnerabilities in the scan's SBOM, once, immediately before the quality gates. Every gate therefore honours VEX. A statement closes the finding of each package it names, by ecosystem, whole name and version, and the same vulnerability in any other package stays open (CLI v0.6.2). See [Which packages a statement reaches](/vex/get-started/matching/#which-packages-a-statement-reaches). Only `not_affected` and `fixed` statements hide a finding; `affected` and `under_investigation` never do (see the [status mapping](/vex/#status-mapping)). A finding closed by a `not_affected` or `fixed` statement is removed from the gate input but stays in the SBOM with its `analysis` block, and the SBOM file is rewritten with the annotations.
+The statements are matched against the package vulnerabilities in the scan's SBOM, once, immediately before the quality gates. Every gate therefore honours VEX. A statement closes the finding of each package it names, by ecosystem, whole name and version, and the same vulnerability in any other package stays open (CLI v0.6.2). From v0.6.3 the qualifiers and subpath of the statement's purl count too, and a range in its version list is compared where the CLI knows the order of the ecosystem's versions. See [Which packages a statement reaches](/vex/get-started/matching/#which-packages-a-statement-reaches). Only `not_affected` and `fixed` statements hide a finding; `affected` and `under_investigation` never do (see the [status mapping](/vex/#status-mapping)). A finding closed by a `not_affected` or `fixed` statement is removed from the gate input but stays in the SBOM with its `analysis` block, and the SBOM file is rewritten with the annotations.
 
 A document that cannot be read or parsed fails the scan, rather than silently letting the gate run with fewer statements than you asked for.
+
+### VEX and the malware gate
+
+A VEX statement hides a finding on a package that an advisory flags as malicious, but `--block-malware` on `scan` and `sca` stops counting it only for:
+
+- a document given with `--vex` or `--vex-file` on the command line, which the gate takes as reviewed, inside the scanned repository or not;
+- a rule of a `VexSource` set up in the web app, of type `git`, `urls`, `tea` or `s3`;
+- an [organisation ignore rule](/vex/suppression/ignore-rules/#malware-rules).
+
+Each VEX clearance is printed with the document or source. Protect the file, or the file and ref a source reads, from pull requests, or keep it outside the checkout: whoever can edit it can clear the gate.
+
+A `VexSource` in the tree, a `path` source, rules made from ingested documents and your organisation's VEX statements do not clear it, unless the scan runs with `--allow-repository-malware-rules` or `VULNESIS_ALLOW_REPOSITORY_MALWARE_RULES=true`. When a repository ignore rule also hides the finding, a VEX document or a `VexSource` does not clear it. A package that the server's package verdict flags fails the gate whatever a statement says.
 
 ## What the output says
 
@@ -107,7 +119,7 @@ VEX: 12 statement(s) from 1 document(s), 12 hidden as VEX not affected, 0 effect
   1 packages | 0 vulnerabilities | 12 hidden as VEX not affected
 ```
 
-When statements matched no finding, a `note:` line counts them, and another counts those that name only a container image: such a statement must name the package as a subcomponent of the image.
+When statements matched no finding, a `note:` line counts them, and one more line for each reason says how many and how to write them: those that name only a container image must name the package as a subcomponent of the image. From v0.6.3 there are more reasons, such as a qualifier or subpath that the finding's purl does not have.
 
 The label is "VEX not affected" or "VEX fixed", never "suppressed by rule". A VEX statement is its author's assertion, not an ignore rule your team wrote, and these findings are not reported to Vulnesis as rule applications.
 

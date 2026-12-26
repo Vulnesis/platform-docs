@@ -5,7 +5,7 @@ description: "Get fork rights to the private onprem-k3s repository, fork it, ins
 order: 2
 sources: ["onprem-k3s/README.md", "onprem-k3s/docs/operator-manual.md"]
 checked: ["onprem-k3s@5077a5a"]
-updated: "17 Dec 2026"
+updated: "26 Dec 2026"
 ---
 onprem-k3s is the reference deployment. It holds the host configuration, the deployment recipes and the schema migrations. Your host's settings live in your own fork of it.
 
@@ -30,7 +30,7 @@ onprem-k3s is the reference deployment. It holds the host configuration, the dep
 | `hosts/example.nix` | every value a NixOS host needs |
 | `config/example.env` | the same values for other Linux hosts, with defaults |
 | `secrets.tsv` | every credential the stack can use and which component receives it |
-| `versions.env` | the pinned versions of k3s, CloudNativePG, Postgres, cert-manager and Garage |
+| `versions.env` | the pinned versions of the platform components, including the backup plugin, the mirror image and age |
 
 5. Run `just test`. It runs the repository's offline checks on your workstation.
 

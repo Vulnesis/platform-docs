@@ -3,8 +3,8 @@ title: GitHub Actions
 description: The Vulnesis GitHub Actions, the root action's inputs, outputs, credentials and permissions, and complete workflows for scanning, gating and publishing.
 order: 2
 sources: [cli/action.yml, cli/action-lib/run.sh, cli/action-lib/install.sh, cli/action-lib/finish.sh, cli/action-lib/config.sh, cli/action-lib/publish.sh, cli/tools/actiongen/spec.go, cli/docs/github-actions.md, cli/cmd/gha.go, cli/cmd/upload.go, cli/cmd/gha_submit.go, cli/install.sh]
-checked: [cli@c77a7656d]
-updated: 25 Dec 2026
+checked: [cli@v0.7.0]
+updated: "26 Dec 2026"
 ---
 
 There are three ways to run the CLI in a workflow:
@@ -414,7 +414,8 @@ The action installs the CLI with the install script (checking its checksum and, 
 | `tea-version` | No | the tag, on a tag run | Release version |
 | `tea-date` | No | | Release date (RFC 3339). Set it for a version that is not a git tag, so a re-run republishes the same release. |
 | `tea-pre-release` | No | `false` | Mark as a pre-release |
-| `tea-visibility` | No | none | `private`, `shared` or `public`. Public cannot be undone. `private` is stored as `internal`: the CLI cannot set `private` yet. |
+| `tea-visibility` | No | none | `internal`, `shared`, `private` or `public`. `private` means any signed-in user and needs `tea-confirm-authenticated`. Public cannot be undone. |
+| `tea-confirm-authenticated` | No | `false` | With `tea-visibility: private`, open the release to any signed-in user; without it the server stores `internal` |
 | `tea-dry-run` | No | `false` | Print what would be published, publish nothing |
 | `config-path` | No | `.vulnesis/config` | Documents, one file or directory per line |
 | `config-manager` | No | `gitops:<owner/repo>` | Manager the documents are declared by |
@@ -432,7 +433,7 @@ The default `version` is empty, so `Vulnesis/cli@v0.6.2` installs the v0.6.2 bin
 | `sbom` | `vulnesis cdx --path <path>` |
 | `upload` | `vulnesis upload --json --file <upload-file> [--format <upload-format>]` |
 | `gha` (or `gha-upload`) | `vulnesis gha upload --json`. Needs `actions: read`. |
-| `tea-release` | `vulnesis tea release <tea-files> [--product] [--purl] [--version] [--date] [--visibility] [--pre-release] [--dry-run]`. Needs a Pro plan. |
+| `tea-release` | `vulnesis tea release <tea-files> [--product] [--purl] [--version] [--date] [--visibility] [--confirm-authenticated] [--pre-release] [--dry-run]`. Needs a Pro plan. |
 | `config-plan` | `vulnesis config plan -o json [-f <config-path>]... [--manager] [--prune]`, then the plan to the job summary and, on `pull_request`, to a PR comment. With `validate-only`, `vulnesis config validate`. |
 | `config-apply` | `vulnesis config apply --auto-approve [-f <config-path>]... [--manager] [--prune]`, with its output in the job summary |
 | `attest`, `vex` | `vulnesis attest verify` and `vulnesis vex`. The root action has no `subject` or `vex-command` input: put the artefact or the subcommand and file in `args`. |

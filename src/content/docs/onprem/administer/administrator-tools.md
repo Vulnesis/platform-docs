@@ -4,8 +4,8 @@ nav: "Administrator tools"
 description: "The onprem-k3s commands to run after the stack is up, in order: secrets, seeding and scrubbing, organizations, keys, processors and AI models."
 order: 1
 sources: ["onprem-k3s/docs/administrator-tools.md", "onprem-k3s/docs/operator-manual.md", "onprem-k3s/README.md"]
-checked: ["onprem-k3s@c4e614f"]
-updated: "22 Dec 2026"
+checked: ["onprem-k3s@ecf41d1"]
+updated: "26 Dec 2026"
 ---
 These are the onprem-k3s commands an administrator runs once the stack is up, in the order to run them. [Install](/onprem/install/overview/) puts them in the full path from an empty machine: seeding is [step 6](/onprem/install/6-seed/), organizations and keys are [step 7](/onprem/install/7-organisation/), and credentials, processors and checks are [step 8](/onprem/install/8-dns-and-checks/). Each is a `just` recipe run from your workstation against the host. None of them calls a Vulnesis service.
 
@@ -20,7 +20,7 @@ The path assumes every organization is on the `enterprise` plan, that keys are g
 | 5 | `just org-key create` | yes |
 | 6 | `just org-list`, `just verify api` | yes |
 | 7 | `just proc apply`, `just models` | yes |
-| 8 | `just org-key rotate`, `just org-key revoke`, backup | as needed |
+| 8 | `just org-key rotate`, `just org-key revoke`, [backups](/onprem/administer/backups/) | as needed |
 
 ## 1. Generate the API's own secrets
 
@@ -30,7 +30,7 @@ Run `just auth-keys` when you want them generated with OpenSSL on your own machi
 
 ## 2. Seed the database and remove the source's customer data
 
-Skip this step for an empty database that the processors fill themselves.
+**Seeding isn't available yet.** Contact us before you plan an installation that needs existing data. Skip this step for an empty database that [the processors fill](/onprem/install/backfill/) themselves.
 
 To start from a copy of an existing vdb database, store its connection string as `DB_INGEST_SOURCE_URL` with `just secret-add`, then run `just db-ingest start` and follow it with `just db-ingest status` until it reports complete. The processors stay suspended while it runs. The ingest's last step runs the scrub by itself, so a finished ingest never leaves another company's organizations, members, findings or uploads on your host. `just db-scrub dry-run` afterwards shows every customer data set at zero rows. Run on its own, `just db-scrub` first pauses the processors: it stops their timer, suspends the scheduled tasks and waits for running ones to end, at most 180 minutes (`SCRUB_WAIT_MINUTES`). When it exits it resumes them. It refuses at once a database that holds organizations or keys issued on your host.
 
@@ -39,21 +39,23 @@ What the scrub does:
 | Class | Data | What happens |
 |---|---|---|
 | Customer | organizations, members, subscriptions, findings, triage, suppressions, scans, SBOM and SARIF uploads, containers, cloud resources, insights, firewall settings, access logs | emptied |
-| Mixed | source repositories and their GitHub data, dependencies, stored files and links, AI call logs, malware indicators, the AI catalogue, triage policies, licences | only customer rows and fields are removed, by the rules below |
-| Kept | advisories, affected products, metrics, exploits, KEV, EPSS, malware intelligence, registries, EOL, rules, feed ledgers | never written |
+| Mixed | source repositories and their GitHub data, dependencies, stored files and links, AI call logs, advisory records, reviews and approvals by Vulnesis staff, malware indicators and reports, threat actors and their keys, package maintainers, the AI catalogue, triage policies, licences | only the rows and fields the rules below name are removed |
+| Kept | advisory texts, affected products, metrics, exploits, KEV, EPSS, malware hosts and attributions, registries, EOL, rules, feed ledgers | never written |
 
 The rules for mixed data:
 
 - **Repositories.** Public repositories stay. Private, internal and unknown-visibility repositories go, with their branches, runs, issues, pull requests, releases and dependencies. On the public ones, the record of which customer connected or scanned them is cleared.
-- **Dependencies.** Every record stays. Links to a customer SBOM and customer review notes are cleared.
+- **Dependencies.** Published packages stay. Packages known only from a customer's scan or upload go. Links to a customer SBOM and review notes are cleared.
 - **Stored files and links.** Customer uploads go. The processors' own advisory, exploit and rule files stay.
 - **AI call logs.** Calls made for advisory enrichment stay. Chat, calls made for an organization, and unknown activities go.
+- **Advisories and reviews.** Every advisory stays. Vulnesis staff notes and names are removed; the decisions stay. Held or disputed malware reviews go.
 - **Malware indicators.** Indicators from a customer's scan, or managed by a customer, go. Feed indicators stay.
+- **E-mail addresses.** Fields made for e-mail addresses are emptied. Addresses inside texts, raw records and public keys stay, so treat the copy as holding personal data.
 - **AI catalogue, triage policies, licences.** Entries a customer defined go. The built-in ones stay.
 
-The scrub is one transaction that proves its own result before it commits: every customer data set is empty, no kept record still points at a removed one, and no mixed rule still matches. A failed check rolls everything back, and the ingest stops with the processors still suspended.
+The scrub empties part of the addresses first, in batches that are each committed. A stopped run continues where it left off, with `just db-ingest finish` or `just db-scrub apply`. The rest is one transaction that proves its own result before it commits: every customer data set is empty, no kept record still points at a removed one, and no mixed rule still matches. A failed check rolls that transaction back, and the ingest stops with the processors still suspended.
 
-The scrub refuses to run on a database that already holds organizations issued on this host, which is why it comes before step 3. `just db-ingest start` refuses for the same reason unless you set `FORCE=1`, which replaces them.
+The scrub refuses to run on a database that already holds organizations issued on this host, which is why it comes before step 3. `just db-ingest start` refuses to begin a new copy while an organization with an issued key exists, unless you set `FORCE=1`, which replaces it.
 
 An ingest does not copy files from the source's object storage. Kept records that name a file, such as an exploit's archive, keep the name without the file. After the scrub, the AI model settings are reset to the form described in [Bring your own AI](/onprem/components/ai/).
 
@@ -105,4 +107,4 @@ The settings that are yours to choose, applied with `just up processors` or `jus
 
 `just org-key rotate UUID` issues a new key; the old one stops within a minute. `just org-key revoke UUID` removes the key, so the organization or member can no longer call the API.
 
-Back up `AUTH_LOCAL_KEY` with the database. A database restored without it cannot open any organization's key, and every key then has to be rotated.
+Turn on [Postgres backups](/onprem/administer/backups/), and keep `AUTH_LOCAL_KEY` with them. A database restored without it cannot open any organization's key, and every key then has to be rotated.

@@ -4,8 +4,8 @@ nav: "tea-release"
 description: "The Vulnesis/cli/tea-release GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 1
 sources: [cli/tea-release/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/tea-release.md]
-checked: [cli@c77a7656d]
-updated: 25 Dec 2026
+checked: [cli@v0.7.0]
+updated: "26 Dec 2026"
 ---
 
 Installs the CLI and runs [`vulnesis tea release`](/tea/cli/release/), which publishes a product release and its files to the Transparency Exchange API. It needs a Pro plan.
@@ -24,9 +24,9 @@ Runs `vulnesis tea release <tea-files> [--product] [--purl] [--version] [--date]
 
 | Input | Description | Default |
 |---|---|---|
-| `version` | Release of the Vulnesis CLI to install. Empty installs the release this action ref was cut from, which is what a lock file or a SHA pin expects. An exact tag (v4.0.0), a major channel (v4) or latest float instead | - |
+| `version` | Release of the Vulnesis CLI to install. Empty installs the release this action ref was cut from, which is what a lock file or a SHA pin expects. An exact tag (v0.0.1), a major channel (v0) or latest float instead | - |
 | `binary-path` | Path to an already-built vulnesis binary to use instead of downloading a release | - |
-| `verify-provenance` | Verify the downloaded CLI against the signed SLSA provenance of its release with cosign, which this action installs: true or false. Every v4 release is signed; set false to install a v3 release that has no provenance.sigstore.json. The SHA-256 checksum is checked either way | `true` |
+| `verify-provenance` | Verify the downloaded CLI against the signed SLSA provenance of its release with cosign, which this action installs: true or false. Every release is signed; set false to skip the provenance check. The SHA-256 checksum is checked either way | `true` |
 | `org-id` | Vulnesis organization ID (UUID), used with api-key. Optional: without credentials the CLI runs in community mode | - |
 | `api-key` | Vulnesis API key. Passed to the CLI as VULNESIS_API_KEY, never on the command line | - |
 | `api-token` | Vulnesis API token; the server resolves the organization. Passed as VULNESIS_API_TOKEN | - |
@@ -43,7 +43,8 @@ Runs `vulnesis tea release <tea-files> [--product] [--purl] [--version] [--date]
 | `tea-version` | TEA release version; defaults to the tag on a tag run | - |
 | `tea-date` | TEA release date (RFC3339) | - |
 | `tea-pre-release` | Mark the release as a pre-release: true or false | `false` |
-| `tea-visibility` | Visibility once published: private, shared or public. Public cannot be undone | - |
+| `tea-visibility` | Visibility once published: internal, shared, private or public. Private means any signed-in user and needs tea-confirm-authenticated. Public cannot be undone | - |
+| `tea-confirm-authenticated` | With tea-visibility private, open the release to any signed-in user; without it private is stored as internal: true or false | `false` |
 | `tea-dry-run` | Print what would be published and exit: true or false | `false` |
 | `tea-channels` | Install channels with no single file to fetch, as name=...,url=...,purl=..., one per line (passed as --channel) | - |
 | `tea-auto-version` | Outside a tag run, derive the version from git describe: true or false | `false` |
@@ -107,7 +108,7 @@ jobs:
 - `tea-files` is one path or glob per line, and each becomes a positional argument.
 - `tea-product` defaults to the repository. `tea-purl` defaults to `pkg:github/<tea-product>`. `tea-version` defaults to the tag on a tag run.
 - Set `tea-date` for a version that is not a git tag, so a re-run republishes the same release instead of creating another.
-- Without `tea-visibility` a new release is `internal`. `tea-visibility: private` is stored as `internal`: the CLI cannot set `private` yet.
+- Without `tea-visibility` a new release is `internal`. `tea-visibility: private` opens the release to any signed-in user only with `tea-confirm-authenticated: true`; without it it is stored as `internal`.
 - `tea-visibility: public` cannot be undone. Use `tea-dry-run: true` first.
 - Artifact upload, attestation and release assets act on files the command wrote. `tea release` publishes files you name, so attest those files in an earlier step.
 

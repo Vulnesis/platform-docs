@@ -38,6 +38,8 @@ set -eu
 VERSION=v0.6.2
 INTEGRATION=<integration-uuid>
 KID=<kid>
+# Optional: the sensor release. Without it, the newest sensor is installed.
+export VULNESIS_SENSOR_VERSION="$VERSION"
 MDM_KEY="${MDM_KEY:-<private-key-base64>}"
 
 [ -s /etc/vulnesis-sensor/credential ] && exit 0
@@ -50,6 +52,8 @@ curl -fsSL "https://raw.githubusercontent.com/Vulnesis/cli/$VERSION/deploy/senso
   | sh -s -- --enroll --mdm-key /etc/vulnesis-sensor/mdm.key \
       --integration "$INTEGRATION" --kid "$KID"
 ```
+
+`VULNESIS_SENSOR_VERSION` sets the sensor release that `install.sh --enroll` installs. Without it, the newest sensor is installed.
 
 Needs `curl`, outbound HTTPS to `raw.githubusercontent.com`, `github.com` and `www.vulnes.is`, systemd, and a correct clock (the 5 minute window). Most managed Linux devices sync time over NTP already.
 

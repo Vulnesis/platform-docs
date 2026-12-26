@@ -2,9 +2,9 @@
 title: vulnesis fix
 description: Plan, apply and confirm dependency fixes with your own package manager, from the command line or inside a scan.
 order: 1
-sources: [cli/cmd/fix.go, cli/cmd/fix_autofix.go, cli/cmd/fix_prompt.go, cli/cmd/scan.go, cli/internal/fix/plan.go]
+sources: [cli/cmd/fix.go, cli/cmd/fix_autofix.go, cli/cmd/fix_prompt.go, cli/cmd/scan.go, cli/internal/fix/plan.go, cli/internal/fix/run.go]
 checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+updated: "26 Dec 2026"
 ---
 
 `vulnesis fix` runs the SCA pipeline with remediation on. It finds the same vulnerabilities `vulnesis sca` finds, chooses a Safe Harbour target for each vulnerable package, edits the manifests, runs your package manager, and scans again to confirm. `vulnetix autofix` is an alias.
@@ -26,10 +26,10 @@ vulnesis scan --sca-autofix --yes
 |---|---|---|---|
 | `[path]` or `--path` | `--path` | `.` | Directory to fix. The positional argument wins. |
 | `--strategy` | `--sca-autofix-strategy` | `stable` | `safest`, `stable`, `latest` or `rolling`. See [Strategies](/sca/autofix/strategies/). |
-| `--manifest` | `--sca-autofix-manifest` | none | Edit only this manifest |
+| `--manifest` | `--sca-autofix-manifest` | none | Edit only this manifest: its path below the scanned folder, or its name when only one file has it |
 | `--max-major-bump` | `--sca-autofix-max-major-bump` | `0` | Refuse targets crossing more than N major versions. `0` stays on the current major; a negative value removes the cap. |
 | `--yes` | `--yes` | `false` | Never prompt; fix every manifest |
-| `--dry-run` | `--dry-run` | `false` | Print the plan and stop. It still queries the VDB. |
+| `--dry-run` | `--dry-run` | `false` | Print the plan as text, also with a JSON `-o`, and stop. It still queries the VDB. |
 | (always on) | `--sca-autofix` | `false` on `sca` and `scan` | Turns remediation on |
 
 `fix` accepts every other `sca` flag: `--depth`, `--exclude`, `--output`, `--fail-on` and the display flags. The scan-family spellings work on `fix` too, but are hidden from its help. An org [quality gate](/sca/gates/org-quality-gate/) that sets `scaAutofixStrategy` or `scaAutofixMaxMajorBump` replaces `--strategy` and `--max-major-bump`.
@@ -37,11 +37,11 @@ vulnesis scan --sca-autofix --yes
 ## What a run does
 
 1. **Scan.** Manifests are parsed and `/v2/cli.sca` returns findings and, for each package, the Safe Harbour picks.
-2. **Plan.** Each vulnerable package gets a target and a method: `direct-bump`, `parent-update`, `parent-upgrade` or `override`. A package with no acceptable target is kept as manual, with the reason. See [How fixes are applied](/sca/autofix/how-fixes-apply/).
+2. **Plan.** Each vulnerable package gets a target and a method: `direct-bump`, `parent-update`, `parent-upgrade` or `override`. A version marked as malware is never chosen. A package with no acceptable target, or whose manifest edit cannot be made, is kept as manual with the reason, and the other fixes go on. See [How fixes are applied](/sca/autofix/how-fixes-apply/).
 3. **Choose manifests.** With more than one manifest to fix and neither `--manifest` nor `--yes`, `fix` asks which one (`0` for all). Without a terminal it stops with `multiple manifests have autofix candidates; pass --sca-autofix-manifest or --yes in non-interactive mode`.
-4. **Apply.** Manifests are edited, then the package manager runs once per manifest directory.
-5. **Confirm.** An SCA-only rescan runs. Findings the rescan no longer reports are marked resolved.
-6. **Record.** Resolved findings are written as OpenVEX to `.vulnesis/vex-autofix.json`. Packages with no safe version are written as risk-accepted to `.vulnesis/vex-risk-accepted.json`. Both are posted to the scan snapshot when you are signed in.
+4. **Apply.** Manifests are edited, then the package manager runs once per manifest directory, without a terminal, so log in to private registries first. When a step fails or is interrupted, the manifests and lock files are put back and a copy of what was replaced is kept at the printed place. Installed packages may stay changed.
+5. **Confirm.** An SCA-only rescan runs. A finding is confirmed as fixed only when the installed version is checked: where a lock file stands, only the versions in it count, and a package known only from an SBOM is never called fixed.
+6. **Record.** Confirmed fixes are written as OpenVEX to `.vulnesis/vex-autofix.json`: `fixed` for the new version, `affected` for the one it replaced. When every version checked of a package has vulnerabilities, it is reported; when nothing can be fixed, or an install fails, such packages are written to `.vulnesis/vex-risk-accepted.json` as `affected` with no fix available. Both are posted to the scan snapshot when you are signed in.
 
 `--dry-run` stops after step 3, prints the plan and the commands, and exits `0`. No gate is evaluated.
 
@@ -57,7 +57,9 @@ The gates run on the confirmation scan, so `vulnesis fix --fail-on high` fails o
 
 ## Report
 
-The run prints proof-of-work counts:
+Each fix is listed as `Fixed` (the installed version was checked), `Applied, not confirmed`, `Command ran, not confirmed` (no manifest was changed) or `Not finished`. With a JSON `-o`, this text goes to stderr.
+
+The run also prints proof-of-work counts:
 
 | Count | Meaning |
 |---|---|
@@ -67,7 +69,7 @@ The run prints proof-of-work counts:
 | transitive via override | The child pinned through the package manager's override mechanism |
 | unresolved deep chains | Transitive chains it could not fix |
 
-Every finding, including skipped and manual ones, gets a command you can copy and run, in the project's own package manager (`bun add cookie`, not `npm install cookie`).
+Commands are written in the project's own package manager (`bun add cookie`, not `npm install cookie`). A skipped package gets no command when the command could install a version marked as malware, or when `fix` cannot edit its file.
 
 ## Examples
 

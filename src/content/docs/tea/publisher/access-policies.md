@@ -4,7 +4,7 @@ description: The four TEA access levels, how they are declared, inherited, narro
 order: 2
 sources: [saas/prisma/models/tea-publisher.prisma, vdb-site/api/internal/handler/tea_publisher_access.go, vdb-site/api/internal/handler/tea_publisher_handlers.go, vdb-site/api/internal/handler/tea_repo_visibility.go, vdb-site/api/internal/handler/tea_exchange.go, vdb-site/api/internal/handler/tea_published_sarif.go, vdb-site/docs/tea/repo-visibility.md, cli/pkg/tea/objects.go]
 checked: [saas@50cedf37, vdb-site@257b562, cli@4c8c3b71c]
-updated: 23 Dec 2026
+updated: "26 Dec 2026"
 ---
 
 TEA says how transparency data is fetched, not who may fetch it. The Vulnesis publisher adds an access policy to every object it stores.
@@ -65,7 +65,7 @@ These are the `sharedWith` grants of a `shared` record. A page from a private re
 
 `PUT /accessPolicy/{uuid}` with `visibility: public` requires `?confirm=public`. Without it the server answers `400 INVALID_REQUEST`: whatever is fetched while an object is public stays fetched. `vulnesis tea share --visibility public` and `tea release --visibility public` add the parameter for you.
 
-`visibility: private` requires `?confirm=authenticated`. Without it the policy is stored as `internal`; see [HTTP API](/tea/publisher/http-api/#private-records). The CLI cannot set `private` yet; see [Publishing with the CLI](/tea/cli/publishing/#tea-share).
+`visibility: private` requires `?confirm=authenticated`. Without it the policy is stored as `internal`; see [HTTP API](/tea/publisher/http-api/#private-records). From the CLI, add `--confirm-authenticated` to `tea share` or `tea release`; see [Publishing with the CLI](/tea/cli/publishing/#tea-share).
 
 ## Reading a policy
 

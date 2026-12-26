@@ -4,7 +4,7 @@ description: "Host, disk and memory requirements for the self-hosted data platfo
 order: 4
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/config/example.env", "onprem-k3s/deploy/vdb-api/vdb-api.yaml", "processors.json@7c297161"]
 checked: ["onprem-k3s@5077a5a", "vdb-manager@7c297161"]
-updated: "22 Dec 2026"
+updated: "25 Dec 2026"
 ---
 ## Requirements
 
@@ -60,7 +60,7 @@ Most load comes from a small number of tasks: the hourly and half-hourly package
 
 ## Seeding time by disk type
 
-[Seeding](/onprem/install/6-seed/) copies a full database and rebuilds its indexes. Write IOPS on the data disk is the limit, because of the data layout and the indexing.
+[Seeding](/onprem/install/6-seed/) isn't available yet. It copies a full database and rebuilds its indexes. Write IOPS on the data disk is the limit, because of the data layout and the indexing.
 
 | Data disk | Up to |
 |---|---|
@@ -72,4 +72,4 @@ The same disk decides how the large daily runs perform afterwards. Size the mach
 
 ## First load
 
-Processors that import a whole source (a git repository or a full catalogue) read all of it on their first run, which takes far longer than later runs; a large first run can hit its deadline and take several runs to catch up. Others read only a recent window on every run, so their history comes from seeding, not from the first runs (see [Processors](/onprem/components/processors/#history-on-a-new-install)). To start faster, seed the database from an existing copy (the operator manual's "Seeding the database from an existing one"), then let the processors keep it current.
+Processors that import a whole source (a git repository or a full catalogue) read all of it on their first run, which takes far longer than later runs; a large first run can hit its deadline and take several runs to catch up. Others read only a recent window on every run, so their first runs bring no history (see [Processors](/onprem/components/processors/#history-on-a-new-install)). [Seeding](/onprem/install/6-seed/) isn't available yet.

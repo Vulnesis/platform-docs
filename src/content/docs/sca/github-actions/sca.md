@@ -4,7 +4,7 @@ nav: "sca"
 description: "The Vulnesis/cli/sca GitHub Action: inputs, outputs, permissions and a complete workflow with artifact upload and attestation."
 order: 1
 sources: [cli/sca/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/sca.md]
-checked: [cli@c77a7656d]
+checked: [cli@v0.7.0]
 updated: 25 Dec 2026
 ---
 
@@ -25,9 +25,9 @@ Runs `vulnesis sca --path <path>`. Credentials are optional: without `org-id` an
 
 | Input | Description | Default |
 |---|---|---|
-| `version` | Release of the Vulnesis CLI to install. Empty installs the release this action ref was cut from, which is what a lock file or a SHA pin expects. An exact tag (v4.0.0), a major channel (v4) or latest float instead | - |
+| `version` | Release of the Vulnesis CLI to install. Empty installs the release this action ref was cut from, which is what a lock file or a SHA pin expects. An exact tag (v0.0.1), a major channel (v0) or latest float instead | - |
 | `binary-path` | Path to an already-built vulnesis binary to use instead of downloading a release | - |
-| `verify-provenance` | Verify the downloaded CLI against the signed SLSA provenance of its release with cosign, which this action installs: true or false. Every v4 release is signed; set false to install a v3 release that has no provenance.sigstore.json. The SHA-256 checksum is checked either way | `true` |
+| `verify-provenance` | Verify the downloaded CLI against the signed SLSA provenance of its release with cosign, which this action installs: true or false. Every release is signed; set false to skip the provenance check. The SHA-256 checksum is checked either way | `true` |
 | `org-id` | Vulnesis organization ID (UUID), used with api-key. Optional: without credentials the CLI runs in community mode | - |
 | `api-key` | Vulnesis API key. Passed to the CLI as VULNESIS_API_KEY, never on the command line | - |
 | `api-token` | Vulnesis API token; the server resolves the organization. Passed as VULNESIS_API_TOKEN | - |
@@ -113,7 +113,7 @@ jobs:
 - `github-code-scanning: true` adds `--github-publish code-scanning` and `dependency-graph: true` adds `--github-publish dependency-graph`, so the scan would publish at its end. Until `vulnesis sca` accepts that flag, publish in a second step as the example does. See [scan: --github-publish](/cli/commands/gha-publish/#publishing-from-a-scan).
 - `sca.sarif` is written even when the scan is clean, so a code scanning upload closes alerts that are fixed. Its category is `vulnetix/sca/`. See [SARIF reference](/cli/reference/sarif/).
 - A gate is a CLI flag: `args: --fail-on high`. The action fails after publishing, uploading and attesting. See [Gates and exit codes](/sca/gates/fail-on/).
-- Without `org-id` and a credential the scan runs in community mode and nothing is stored in Vulnetix. Publishing to GitHub does not depend on Vulnesis credentials.
+- Without `org-id` and a credential the scan runs in community mode and nothing is stored in Vulnesis. Publishing to GitHub does not depend on Vulnesis credentials.
 - `files` lists the paths of everything the command wrote, one per line. `sarif` and `sbom` narrow that to the SARIF files and the CycloneDX SBOM.
 
 > [!CAREFUL] github-code-scanning and dependency-graph fail on this action in v3.165.0 and earlier

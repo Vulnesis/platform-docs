@@ -5,7 +5,7 @@ description: Everything the CLI reads from and writes to a project's .vulnesis/ 
 order: 4
 sources: [cli/cmd/scan.go, cli/cmd/malscan.go, cli/cmd/cbom.go, cli/cmd/aibom.go, cli/cmd/analyze.go, cli/cmd/defend.go, cli/cmd/fix_autofix.go, cli/cmd/jail_artifacts.go, cli/cmd/license_policy.go, cli/cmd/config_documents.go, cli/cmd/config_ai_firewall.go, cli/internal/agent/policy.go, cli/internal/agent/capabilities.go, cli/internal/attest/roots.go, cli/pkg/auth/credentials.go, cli/internal/update/state.go, cli/pkg/cache/cache.go, cli/pkg/vdb/token_store.go]
 checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+updated: "26 Dec 2026"
 ---
 
 ## Project: `.vulnesis/`
@@ -28,8 +28,8 @@ Created in the scanned directory (`--path`, or the current directory). Results a
 | `analyze.report.json` | `analyze` | The analysis report |
 | `memory.yaml` | `scan` and the scanners, `ignore` | Scan state, history and local suppression rules. Skipped with `--disable-memory`. |
 | `detection-rules.rules` | `scan` | IDS rules returned for findings with no fix |
-| `vex-autofix.json` | `fix`, `scan --fix` | VEX for findings an applied fix resolved |
-| `vex-risk-accepted.json` | `fix` | VEX for findings accepted as risk |
+| `vex-autofix.json` | `fix`, `scan --fix` | VEX for confirmed fixes |
+| `vex-risk-accepted.json` | `fix`, `scan --fix` | VEX for findings with no fix available, as `affected` |
 | `vex-compensating-controls.json`, `controls.json` | `defend` | Recorded controls and their VEX |
 | `jail.sarif`, `jail.vex.json` | `jail` | The jail verdict as SARIF and VEX |
 | `vex.openvex.json` | `scan` and the scanners | OpenVEX for findings the scan resolved. See [Files the VEX commands write](/vex/reference/files-written/). |

@@ -63,6 +63,8 @@ write_files:
       REGION=<region>
       INTEGRATION=<integration-uuid>
       KID=<kid>
+      # Optional: the sensor release. Without it, the newest sensor is installed.
+      export VULNESIS_SENSOR_VERSION="$VERSION"
       install -d -m 0700 /etc/vulnesis-sensor
       umask 077
       aws secretsmanager get-secret-value --region "$REGION" \
@@ -75,6 +77,8 @@ write_files:
 runcmd:
   - [/usr/local/sbin/vulnesis-sensor-enroll]
 ```
+
+`VULNESIS_SENSOR_VERSION` sets the sensor release that `install.sh --enroll` installs. The EMR action runs this script; for the SSM and Ansible commands, set it in their environment. Without it, the newest sensor is installed.
 
 Signed enrollment has a 5 minute clock window, so the instance clock must be right. On EC2 it is synced by the Amazon Time Sync Service from boot. The cloud-init output, including any enroll error, is in `/var/log/cloud-init-output.log`.
 

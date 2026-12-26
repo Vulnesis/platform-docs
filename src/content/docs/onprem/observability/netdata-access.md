@@ -1,24 +1,24 @@
 ---
 title: "Reach Netdata"
 nav: "Netdata access"
-description: "Four ways to open the Netdata dashboard without exposing it: an SSH tunnel, the tunnel through WireGuard, your tailnet, or Netdata Cloud."
+description: "Four ways to open the Netdata dashboard without exposing it: an SSH tunnel, directly over WireGuard, your tailnet, or Netdata Cloud."
 order: 3
 sources: ["onprem-k3s/nix/modules/observability.nix", "onprem-k3s/nix/modules/wireguard.nix", "onprem-k3s/justfile"]
-checked: ["onprem-k3s@bc4bfc3"]
-updated: "17 Dec 2026"
+checked: ["onprem-k3s@82d1aaa"]
+updated: "25 Dec 2026"
 ---
-Netdata listens on the host's loopback address, port 19999, and has no login of its own. It is never published on a LAN or public address. You reach it through a path that already authenticates you.
+Netdata listens on port 19999 of the host's loopback address, and with WireGuard on also of the host's tunnel address. It has no login of its own and is never published on a LAN or public address. You reach it through a path that already authenticates you.
 
 ## Choose a mode
 
 | Mode | Use it from | What is exposed | Who is authenticated by |
 |---|---|---|---|
 | [SSH tunnel](#ssh-tunnel) | your LAN or management network | nothing new; SSH on port 22 | your SSH key |
-| [SSH tunnel through WireGuard](#ssh-tunnel-through-wireguard) | off-site | one UDP port for WireGuard | your WireGuard key, then your SSH key |
+| [WireGuard](#wireguard) | off-site | one UDP port for WireGuard; the dashboard to your peers | your WireGuard key |
 | [Tailscale](#tailscale) | any device on your tailnet | nothing on the LAN or internet | your tailnet's sign-in and access rules |
 | [Netdata Cloud](#netdata-cloud) | anywhere, in a browser | no inbound port; the host connects outbound | your Netdata Cloud sign-in |
 
-Start with the SSH tunnel. Add WireGuard when administrators work off-site. Use Tailscale or Netdata Cloud when several people need the dashboard without SSH access to the host.
+Start with the SSH tunnel. Add WireGuard when administrators work off-site. Use WireGuard, Tailscale or Netdata Cloud when several people need the dashboard without SSH access to the host.
 
 ## SSH tunnel
 
@@ -37,26 +37,27 @@ Start with the SSH tunnel. Add WireGuard when administrators work off-site. Use 
 - The dashboard loads and its charts update each second.
 - From another machine on the LAN, a request to port 19999 on the host's address gets no answer.
 
-## SSH tunnel through WireGuard
+## WireGuard
 
-A WireGuard peer reaches the host's SSH port, not the dashboard port, so the dashboard still travels inside SSH.
+Dashboard access over the tunnel is on by default when WireGuard is on. Every listed peer can open the dashboard at the host's tunnel address, without an SSH session. The host firewall opens port 19999 on `wg0` only, and Netdata answers only the host itself and the listed peers. The dashboard has no sign-in, so a peer you added only for SSH can open it too and read the host's metrics.
 
 ### Before you start
 
 - WireGuard is enabled on the host and your peer connects ([Break-glass access](/onprem/networking/break-glass/)).
-- Your SSH alias's `HostName` is the host's tunnel address.
+- Each peer's `allowedIPs` entry is `/32` or `/128` (a single address), or an IPv4 `/24`. Netdata allows no other prefix through.
 
 ### Steps
 
 1. Bring the WireGuard tunnel up on your workstation.
-2. Run `just netdata`.
-3. Open `http://localhost:19999`.
+2. Open `http://10.77.0.1:19999`, using your `onprem.wireguard.address` if you changed it.
 
 ### Check
 
 - `sudo wg show wg0` on the host shows a recent handshake for your peer.
 - The dashboard loads.
-- A request to port 19999 on the host's tunnel address gets no answer.
+- From another machine on the LAN, a request to port 19999 on the host's address gets no answer.
+
+To keep the dashboard off the tunnel, set `onprem.observability.netdata.wireguard` to false and run `just nixos-switch`. Peers then open it with `just netdata`, with the SSH alias's `HostName` set to the host's tunnel address.
 
 ## Tailscale
 
