@@ -1,40 +1,39 @@
 ---
-title: SBOM Monitoring
-description: The Resolve Platform page that lists your uploaded CycloneDX SBOMs and monitored scans, their components and vulnerabilities, and the alerts set on them.
+title: Uploaded SBOMs
+description: The Resolve Platform page that lists your uploaded CycloneDX SBOMs, their components and vulnerabilities, and the alerts set on them.
 order: 1
 sources: [website/src/pages/resolve/uploads.vue, website/src/components/scanner-results/workbench/ScanHeader.vue, website/src/composables/useScannerResults.ts, website/src/shared/plan-features.ts, website/src/shared/console-nav.ts, vdb-site/api/main.go, vdb-site/api/internal/handler/uploads.go, cli/cmd/upload.go, cli/cmd/upload_publish.go]
 checked: [website@7f3b734cd, vdb-site@d2ea72f23, cli@v4.17.1]
 updated: 05 Nov 2026
 ---
 
-**Resolve › Inventory › SBOM Monitoring** (`/resolve/uploads`) lists the SBOMs your organisation keeps under watch, grouped by repository, with the components and vulnerability advisories each one carries. Use it to see which delivered or third-party bill of materials is affected by a vulnerability, and to set an alert on it.
+**Resolve > Inventory > Uploaded SBOMs** (`/resolve/uploads`) lists the SBOMs your organisation has uploaded, grouped by repository, with the components and vulnerability advisories each one carries. An upload is checked when you upload it and is not checked again later. To have a repository scanned again on a schedule, add it to the [Repository Monitor](/sbom/console/repository-monitor/).
 
 ## How documents arrive
 
 | Way in | What appears |
 |---|---|
 | Upload in the Resolve Platform | Drag a CycloneDX BOM anywhere on the page. CycloneDX 1.2 to 1.7 is supported. The file is validated against the CycloneDX schema first, and a file that fails is not uploaded: the page lists up to ten failures with the path and message of each. |
-| **Monitor SBOM** on a scan | On a supply-chain scan in **Scanner Results**, **Monitor SBOM** adds that scan here as a **Monitored** row. It references the original scan and is not processed again, so its counts match the scan report. The scan page then links **View in SBOM monitoring**. |
 
-Reports from other tools are published with [vulnetix upload](/cli/commands/upload/), which records them as scans in Scanner Results. Monitor one from there to bring it onto this page.
+Reports from other tools are published with [vulnetix upload](/cli/commands/upload/), which records them as scans in Scanner Results.
 
 An upload is processed in stages, shown as a progress bar on its row: downloading, parsing, indexing components, matching vulnerabilities, finalising and notifying.
 
 ## The list
 
-Rows are grouped by repository. Each group shows how many uploads and monitored scans it holds, and collapses.
+Rows are grouped by repository. Each group shows how many uploads it holds, and collapses.
 
 | Column | Shows |
 |---|---|
-| **Name** | The filename, or for a monitored row the app, repository or tool name and version |
-| **Type** | For an upload, the CycloneDX spec version and file size. For a monitored row, the tool and scan category. |
+| **Name** | The filename |
+| **Type** | The CycloneDX spec version and file size |
 | **Components** | Direct and transitive components, with how many are production scope and how many are direct |
 | **Vulns** | Distinct vulnerability advisories |
-| **When** | When it was uploaded or monitored |
+| **When** | When it was uploaded |
 | **Status** | `PENDING`, `PROCESSING` with the current stage, `SUCCESS` or `FAILED` |
-| **Actions** | Download, monitor, delete, or stop monitoring |
+| **Actions** | Download, monitor, delete |
 
-Filter with the **Uploads** and **Monitored** chips, or **Filter by repo, app or filename**. Select rows to **Delete selected**. Deleting an upload removes the file. **Stop monitoring** on a monitored row removes it from this page and leaves the original scan in place.
+Use **Filter by repo, app or filename**. Select rows to **Delete selected**. Deleting an upload removes the file.
 
 ### Monitor an upload
 
