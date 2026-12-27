@@ -4,10 +4,10 @@ nav: "Netdata"
 description: "What Netdata collects on a self-hosted host, the charts and alerts to watch for Postgres and the processors, how long history is kept, and its settings."
 order: 2
 sources: ["onprem-k3s/nix/modules/observability.nix", "onprem-k3s/nix/modules/maintenance.nix", "onprem-k3s/nix/modules/wireguard.nix"]
-checked: ["onprem-k3s@82d1aaa"]
-updated: "25 Dec 2026"
+checked: ["onprem-k3s@36ec4cc"]
+updated: "27 Dec 2026"
 ---
-Netdata runs on every NixOS host. It collects per-second metrics for the host and each container, keeps their history on the host, and raises alerts from built-in rules. [Netdata access](/onprem/observability/netdata-access/) shows how to open it.
+Netdata runs on every NixOS host. It collects per-second metrics for the host and each container, keeps their history on the host, and raises alerts from built-in rules. Its web dashboard has a [separate licence](/onprem/observability/netdata-access/#the-dashboards-licence) and is off until you accept it: run [`just netdata-dashboard`](/onprem/observability/netdata-access/#quick-start). [Netdata access](/onprem/observability/netdata-access/) shows how to open it.
 
 ## What it collects
 
@@ -75,6 +75,7 @@ A level stops at its size cap before its time limit on a host with many metrics.
 | Setting | Default | Meaning |
 |---|---|---|
 | `onprem.observability.netdata.enable` | true | run Netdata |
+| `onprem.observability.netdata.dashboard` | false | add the web dashboard. Setting it accepts [its licence](/onprem/observability/netdata-access/#the-dashboards-licence) |
 | `onprem.observability.netdata.wireguard` | follows `onprem.wireguard.enable` | with WireGuard on, serve the dashboard to its peers on the tunnel address, port 19999 |
 | `onprem.observability.netdata.claimTokenFile` | unset | a file holding a Netdata Cloud claim token |
 | `onprem.observability.netdata.notify` | false | send alerts through the notification service |
@@ -84,6 +85,6 @@ Netdata listens on the host's loopback address. With [WireGuard](/onprem/observa
 
 ## Related
 
-- [Netdata access](/onprem/observability/netdata-access/): the four ways to open it.
+- [Netdata access](/onprem/observability/netdata-access/): turning the dashboard on, its licence, and the four ways to open it.
 - [Checks](/onprem/observability/checks/): where Netdata fits in the routine.
 - [Hardware](/onprem/get-started/hardware/): sizing the disk these charts describe.

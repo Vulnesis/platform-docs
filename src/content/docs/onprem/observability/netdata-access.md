@@ -1,12 +1,88 @@
 ---
 title: "Reach Netdata"
 nav: "Netdata access"
-description: "Four ways to open the Netdata dashboard without exposing it: an SSH tunnel, directly over WireGuard, your tailnet, or Netdata Cloud."
+description: "Turn on the Netdata dashboard, what its licence allows, and four ways to open it: an SSH tunnel, WireGuard, your tailnet, or Netdata Cloud."
 order: 3
-sources: ["onprem-k3s/nix/modules/observability.nix", "onprem-k3s/nix/modules/wireguard.nix", "onprem-k3s/justfile"]
-checked: ["onprem-k3s@82d1aaa"]
-updated: "25 Dec 2026"
+sources: ["onprem-k3s/nix/modules/observability.nix", "onprem-k3s/nix/modules/wireguard.nix", "onprem-k3s/scripts/netdata-dashboard", "onprem-k3s/justfile"]
+checked: ["onprem-k3s@36ec4cc"]
+updated: "27 Dec 2026"
 ---
+Netdata collects metrics and raises alerts from the first install. Its web dashboard is off until you accept its licence, which is separate from Netdata's own and is not open source.
+
+## Quick start
+
+On your workstation, in your onprem-k3s checkout, with `HOST` set to the host's SSH alias:
+
+1. Run `just netdata-dashboard`. It shows the licence terms and asks whether your organization accepts them.
+2. Type `yes`. The recipe turns the dashboard on in your host file, applies it to the host and checks that the dashboard answers.
+3. Run `just netdata`, then open `http://localhost:19999`.
+
+The host compiles Netdata in step 2, so allow for a wait. It took 17 minutes on a laptop with 8 build threads; a smaller or busy host takes longer. Netdata restarts at the end. The rest of the stack is applied again, as with any `just nixos-switch`.
+
+Commit your host file afterwards if you keep it in version control. To go off-site or give several people access, [choose a mode](#choose-a-mode).
+
+## The dashboard's licence
+
+| Part | Licence | On your host |
+|---|---|---|
+| Netdata agent: collection, history, alerts, API | GPL-3.0 or later, open source | on by default |
+| Netdata dashboard: the web pages | [Netdata Cloud UI License v1.0](https://app.netdata.cloud/LICENSE.txt) (NCUL1), not open source | off until you accept it |
+
+Both are Netdata Inc.'s work. Vulnesis does not include the dashboard in onprem-k3s or in its images: your host downloads it when it builds. The licence is between your organization and Netdata Inc.
+
+In short, the dashboard's licence:
+
+- costs nothing, and covers use inside a company
+- allows use only with Netdata's own components, such as the agent on this host or Netdata Cloud
+- does not allow modifying, separating or reverse engineering it
+- requires you to pass on the terms with any copy you give to someone else
+- comes with no warranty
+
+This is a summary, not legal advice. Read the [full terms](https://app.netdata.cloud/LICENSE.txt) before you accept them.
+
+### Your options
+
+| You want | Do this |
+|---|---|
+| The dashboard on the host | [Quick start](#quick-start), or [set it by hand](#set-it-by-hand) |
+| Metrics in a browser without the dashboard on the host | [Netdata Cloud](#netdata-cloud), under Netdata's own terms for that service |
+| Alerts only | leave the dashboard off, and send [host alerts](/onprem/observability/alerts/) to your channels |
+| Metrics in your own tools | leave the dashboard off, and read Netdata's API, such as `/api/v1/allmetrics?format=prometheus`, on the host or through `just netdata` |
+| No Netdata | [turn it off](#turn-netdata-off) |
+
+### Set it by hand
+
+1. Read the [terms](https://app.netdata.cloud/LICENSE.txt). The setting records that you accept them.
+2. In the host file, set `onprem.observability.netdata.dashboard` to true.
+3. Run `just nixos-switch`.
+
+From a script, `just netdata-dashboard --accept-licence` does the same without asking. Use it only once someone who can accept the terms for your organization has done so.
+
+### Check, or turn it off
+
+| Command | Result |
+|---|---|
+| `just netdata-dashboard status` | says whether the setting is on and whether the host serves the dashboard. Changes nothing |
+| `just netdata-dashboard off` | removes the dashboard. Collection, history and alerts continue |
+
+### What the build needs
+
+- Outbound HTTPS to `web.archive.org`, where the dashboard release is pinned, as well as the usual `cache.nixos.org` and `github.com`.
+- A few gigabytes free on the system disk for build tools.
+
+The host compiles Netdata because the public NixOS cache holds no builds of packages that are not open source. It compiles again when you merge an onprem-k3s release that moves to newer system packages.
+
+### If it does not work
+
+| You see | Meaning | Do this |
+|---|---|---|
+| "File does not exist, or is not accessible" at port 19999 | Netdata runs without the dashboard | [Quick start](#quick-start) |
+| The recipe says the switch did not finish | the build failed, or took over an hour | `just nixos-status` shows the log. Run the recipe again once it is fixed |
+| The build cannot download from `web.archive.org` | your egress rules block it | allow the host, then run the recipe again |
+| The recipe says the host file already sets a dashboard option | the setting is written inside a block | change it there, then run `just nixos-switch` |
+
+## Where Netdata listens
+
 Netdata listens on port 19999 of the host's loopback address, and with WireGuard on also of the host's tunnel address. It has no login of its own and is never published on a LAN or public address. You reach it through a path that already authenticates you.
 
 ## Choose a mode
@@ -18,12 +94,13 @@ Netdata listens on port 19999 of the host's loopback address, and with WireGuard
 | [Tailscale](#tailscale) | any device on your tailnet | nothing on the LAN or internet | your tailnet's sign-in and access rules |
 | [Netdata Cloud](#netdata-cloud) | anywhere, in a browser | no inbound port; the host connects outbound | your Netdata Cloud sign-in |
 
-Start with the SSH tunnel. Add WireGuard when administrators work off-site. Use WireGuard, Tailscale or Netdata Cloud when several people need the dashboard without SSH access to the host.
+The first three need the [dashboard on](#quick-start). Netdata Cloud does not. Start with the SSH tunnel. Add WireGuard when administrators work off-site. Use WireGuard, Tailscale or Netdata Cloud when several people need the dashboard without SSH access to the host.
 
 ## SSH tunnel
 
 ### Before you start
 
+- The [dashboard is on](#quick-start).
 - Your SSH alias for the host works ([install step 4](/onprem/install/4-host/)).
 
 ### Steps
@@ -39,7 +116,7 @@ Start with the SSH tunnel. Add WireGuard when administrators work off-site. Use 
 
 ## WireGuard
 
-Dashboard access over the tunnel is on by default when WireGuard is on. Every listed peer can open the dashboard at the host's tunnel address, without an SSH session. The host firewall opens port 19999 on `wg0` only, and Netdata answers only the host itself and the listed peers. The dashboard has no sign-in, so a peer you added only for SSH can open it too and read the host's metrics.
+With the [dashboard on](#quick-start), access over the tunnel is on by default when WireGuard is on. Every listed peer can open the dashboard at the host's tunnel address, without an SSH session. The host firewall opens port 19999 on `wg0` only, and Netdata answers only the host itself and the listed peers. The dashboard has no sign-in, so a peer you added only for SSH can open it too and read the host's metrics.
 
 ### Before you start
 
@@ -61,7 +138,7 @@ To keep the dashboard off the tunnel, set `onprem.observability.netdata.wireguar
 
 ## Tailscale
 
-With Tailscale enabled, the host joins your own tailnet and publishes Netdata there over HTTPS. No SSH tunnel is needed, and anyone your tailnet's access rules admit can open it.
+With Tailscale enabled, the host joins your own tailnet and publishes Netdata there over HTTPS. The [dashboard must be on](#quick-start). No SSH tunnel is needed, and anyone your tailnet's access rules admit can open it.
 
 ### Before you start
 
@@ -84,7 +161,7 @@ The host trusts the tailnet interface, so every port on the host is reachable fr
 
 ## Netdata Cloud
 
-Netdata Cloud is Netdata's hosted service. A claimed host connects outbound to it, and you view the dashboard and receive alerts there. No inbound port is opened, which makes it the way to see the host from anywhere.
+Netdata Cloud is Netdata's hosted service. A claimed host connects outbound to it, and you view the dashboard and receive alerts there. The dashboard comes from Netdata Cloud, so the host does not need its own. No inbound port is opened, which makes it the way to see the host from anywhere.
 
 ### Before you start
 

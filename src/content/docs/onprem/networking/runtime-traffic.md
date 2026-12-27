@@ -5,7 +5,7 @@ description: "What reaches the install and what it reaches while it runs: API an
 order: 4
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/nix/modules/host.nix", "onprem-k3s/versions.env"]
 checked: ["onprem-k3s@a194b46"]
-updated: "26 Dec 2026"
+updated: "27 Dec 2026"
 ---
 At runtime, clients connect inbound to the API and optionally to Postgres, and the host connects outbound to fetch images and data.
 
@@ -33,6 +33,7 @@ The host and its pods connect outbound over HTTPS, and use your network's DNS an
 | The manifest URL (`vulnes.is` by default) | install, upgrade, and every 6 hours on NixOS | `processors.json` |
 | `docker.io`, `ghcr.io`, `github.com`, `k3s.io` and the other public sources of the platform components | install, upgrade and `just verify` | k3s, CloudNativePG and Postgres, Garage, cert-manager, the backup plugin and mirror image, Headlamp, and the small images the checks run |
 | `cache.nixos.org` and `github.com` | each build of a NixOS host | system packages |
+| `web.archive.org` | a build that compiles Netdata, with [its dashboard](/onprem/observability/netdata-access/#what-the-build-needs) on | the pinned dashboard release |
 | `acme-v02.api.letsencrypt.org` | certificate issue and renewal, with `acme` | certificates |
 | `checkip.amazonaws.com` | `just dns`, when `onprem.publicIPv4` is unset | detecting your public address |
 | Each enabled processor's source hosts | on each processor's schedule | the data |
