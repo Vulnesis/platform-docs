@@ -15,7 +15,7 @@ sources:
   - ai-firewall/internal/api/handlers.go
   - cli/pkg/aifirewall/provider.go
 checked: [saas@50cedf3, vdb-site@1a06d67, ai-firewall@339de55, cli@4c8c3b7]
-updated: 23 Dec 2026
+updated: 27 Dec 2026
 ---
 
 The provider is the first path segment of the base URL: `https://guardrails.vulnes.is/{slug}/{org}/v1`. The catalog is a database table; the live list for your organisation, with your policy and key state, is printed by `vulnesis ai-firewall get`.
@@ -33,10 +33,12 @@ The provider is the first path segment of the base URL: `https://guardrails.vuln
 | `xai` | xAI | `https://api.x.ai` | `chat` | `Authorization: Bearer {key}` |
 | `together` | Together AI | `https://api.together.xyz` | `chat` | `Authorization: Bearer {key}` |
 | `fireworks` | Fireworks AI | `https://api.fireworks.ai/inference` | `chat` | `Authorization: Bearer {key}` |
-| `alibaba` | Alibaba Cloud | `https://llm-h3tttdfc5ndvt4v4.ap-southeast-1.maas.aliyuncs.com/compatible-mode` | `chat` | `Authorization: Bearer {key}` |
+| `alibaba` | Alibaba Cloud | `https://{workspace}.{region}.maas.aliyuncs.com/compatible-mode` | `chat` | `Authorization: Bearer {key}` |
 | `moonshot` | Moonshot AI | `https://api.moonshot.ai` | `chat` | `Authorization: Bearer {key}` |
 | `minimax` | MiniMax | `https://api.minimax.io` | `chat` | `Authorization: Bearer {key}` |
 | `kiro` | Kiro | `https://q.us-east-1.amazonaws.com` | `kiro` | A Bearer access token minted per request from a stored AWS sign-in |
+
+Alibaba Cloud gives each workspace its own address, so `{workspace}` and `{region}` are those of the workspace the gateway is set up with.
 
 The upstream path is the base plus `/v1/chat/completions`, `/v1/responses`, `/v1/messages`, `/v1/messages/count_tokens` or, for Kiro, `/generateAssistantResponse`.
 
