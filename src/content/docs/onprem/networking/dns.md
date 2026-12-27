@@ -4,8 +4,8 @@ nav: "DNS"
 description: "DNS for a self-hosted install: the records to create, what resolves at runtime, and why management access does not depend on it."
 order: 2
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/scripts/dns"]
-checked: ["onprem-k3s@a194b46"]
-updated: "17 Dec 2026"
+checked: ["onprem-k3s@38b046f"]
+updated: "27 Dec 2026"
 ---
 The install answers only to names under your own domain. This page covers DNS at setup, at runtime, and for management.
 
@@ -18,6 +18,7 @@ The install answers only to names under your own domain. This page covers DNS at
 | API | `api.<domain>` | `onprem.api.hostname` / `API_HOSTNAME` | the VDB API over HTTPS |
 | Database | `db.<domain>` | `onprem.db.hostname` / `DB_HOSTNAME` | the Postgres primary, TLS on 5432 |
 | Read-only database | `db-ro.<domain>` | `onprem.db.readHostname` / `DB_RO_HOSTNAME` | the read-only pool, TLS on 5432 |
+| Status page (optional) | none | `onprem.status.hostname` / `STATUS_HOSTNAME` | the [public status page](/onprem/observability/status-access/#public-name) over HTTPS |
 
 `<domain>` is `onprem.domain` / `DOMAIN`. A request for any other name gets a 404 over HTTP and is refused by Postgres.
 
@@ -29,8 +30,8 @@ The install answers only to names under your own domain. This page covers DNS at
 
 | Record | Names | Value |
 |---|---|---|
-| A | all three | `onprem.publicIPv4` / `PUBLIC_IPV4`; when unset, `just dns` detects your public address |
-| AAAA | all three, with IPv6 on | the host's stable IPv6 address |
+| A | every name above that you use | `onprem.publicIPv4` / `PUBLIC_IPV4`; when unset, `just dns` detects your public address |
+| AAAA | the same names, with IPv6 on | the host's stable IPv6 address |
 | CAA (optional) | the domain | `0 issue "letsencrypt.org"`. Keep it if your zone already has CAA records |
 
 Create them as **DNS-only** records. A proxy or CDN in front breaks both Postgres and certificate validation, which must reach the host itself. On Cloudflare, the [sample Terraform configuration](/onprem/networking/dns-terraform/) creates them.
@@ -45,7 +46,7 @@ Behind NAT, the A records carry your router's public address, and the router for
 | `selfsigned` | internal names only | issued on the host; clients must trust it |
 | `none` | internal names only | none; put your own TLS proxy in front |
 
-With `acme`, one certificate covers the API name and one covers both database names. [DNS records with Terraform](/onprem/networking/dns-terraform/#lets-encrypt-validation) lists what validation needs. Postgres clients connect with full verification against the system trust store.
+With `acme`, one certificate covers the API name, one covers both database names, and a public status page has its own. [DNS records with Terraform](/onprem/networking/dns-terraform/#lets-encrypt-validation) lists what validation needs. Postgres clients connect with full verification against the system trust store.
 
 ### Internal-only installs
 

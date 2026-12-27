@@ -7,7 +7,7 @@ sources: ["onprem-k3s/nix/modules/wireguard.nix", "onprem-k3s/docs/operator-manu
 checked: ["onprem-k3s@5077a5a"]
 updated: "25 Dec 2026"
 ---
-WireGuard gives an administrator a private path to the host's SSH and Netdata dashboard from anywhere. It is the break-glass route when you are off-site or the usual management network is unavailable, and the recommended route across a WAN. One UDP port is exposed; SSH is not.
+WireGuard gives an administrator a private path to the host's SSH, status page and Netdata dashboard from anywhere. It is the break-glass route when you are off-site or the usual management network is unavailable, and the recommended route across a WAN. One UDP port is exposed; SSH is not.
 
 The host listens. Each administrator's workstation is a peer that dials in. A peer can change networks and the tunnel follows it.
 
@@ -49,7 +49,7 @@ Choose a tunnel subnet that does not overlap your LAN, the peers' networks, or t
 
 Read the host's public key with `sudo wg show wg0 public-key` on the host. Peers need it.
 
-A peer reaches SSH on port 22, the API ports when `onprem.api.httpAllow` admits it, and the [Netdata dashboard](/onprem/observability/netdata-access/#wireguard) on port 19999. The Kubernetes API and Headlamp stay behind SSH.
+A peer reaches SSH on port 22, the API ports when `onprem.api.httpAllow` admits it, the [status page](/onprem/observability/status-access/#wireguard) on port 8090, and the [Netdata dashboard](/onprem/observability/netdata-access/#wireguard) on port 19999. The Kubernetes API and Headlamp stay behind SSH.
 
 To turn WireGuard off, set `onprem.wireguard.enable` to false and run `just nixos-switch`. To revoke one administrator, remove their peer entry and switch.
 
@@ -130,6 +130,7 @@ Test the local console path before you rely on the install, and keep its credent
 ## Related
 
 - [Management plane](/onprem/networking/management-plane/): SSH and the dashboards the tunnel carries.
+- [Status page access](/onprem/observability/status-access/#wireguard): opening the status page over the tunnel.
 - [Netdata access](/onprem/observability/netdata-access/#wireguard): opening the dashboard over the tunnel.
 - [DNS](/onprem/networking/dns/#management): naming the endpoint.
 - [DNS records with Terraform](/onprem/networking/dns-terraform/): managing a zone's records from your workstation.

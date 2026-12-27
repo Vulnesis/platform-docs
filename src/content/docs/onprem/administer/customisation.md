@@ -3,7 +3,7 @@ title: "Customisation reference"
 nav: "Customisation"
 description: "Every onprem-k3s setting a site can change, with its NixOS option, config variable and default, and how to switch each optional feature on or off."
 order: 2
-sources: ["onprem-k3s/nix/modules/default.nix", "onprem-k3s/config/example.env", "onprem-k3s/hosts/example.nix", "onprem-k3s/nix/modules/wireguard.nix"]
+sources: ["onprem-k3s/nix/modules/default.nix", "onprem-k3s/config/example.env", "onprem-k3s/hosts/example.nix", "onprem-k3s/nix/modules/wireguard.nix", "onprem-k3s/nix/modules/status.nix"]
 checked: ["onprem-k3s@5077a5a"]
 updated: "27 Dec 2026"
 ---
@@ -18,6 +18,7 @@ Apply a change with `just nixos-switch` on NixOS, or `just up` on other Linux. O
 | SSH | on | always on | not possible; restrict it at your perimeter |
 | [WireGuard](/onprem/networking/break-glass/) | off | `onprem.wireguard.enable = true`, with at least one peer | set to false |
 | [Tailscale](/onprem/observability/netdata-access/#tailscale) | off | `onprem.observability.tailscale.enable = true` | set to false |
+| [Status page](/onprem/observability/status-page/) | on, from the host only | give it a [public name](/onprem/observability/status-access/#public-name) with `onprem.status.hostname` / `STATUS_HOSTNAME` | `onprem.status.enable = false` / `STATUS_ENABLE=false` |
 | [Netdata](/onprem/observability/netdata/) | on | | `onprem.observability.netdata.enable = false` |
 | [Headlamp](/onprem/observability/cluster/) | on | | `onprem.observability.headlamp.enable = false` |
 | Let's Encrypt certificates | on | `onprem.api.tls = "acme"` / `TLS=acme` | `selfsigned` or `none` |
@@ -168,7 +169,7 @@ See [Break-glass access](/onprem/networking/break-glass/).
 | NixOS option | Variable | Default | Meaning |
 |---|---|---|---|
 | `onprem.tunnel.enable` | `TUNNEL_ENABLE` | false | the Cloudflare Tunnel connector |
-| `onprem.tunnel.ingress` | `TUNNEL_INGRESS` | none | the tunnel's routes, `hostname` to `db`, `db-ro`, `api` or a `cloudflared` service, in order |
+| `onprem.tunnel.ingress` | `TUNNEL_INGRESS` | none | the tunnel's routes, `hostname` to `db`, `db-ro`, `api`, `status` or a `cloudflared` service, in order |
 | `onprem.tunnel.replicas` | `TUNNEL_REPLICAS` | 2 | connector pods, 1 to 4 |
 
 The tunnel's run token is the credential `CLOUDFLARE_TUNNEL_TOKEN`. See [Cloudflare Tunnel](/onprem/networking/cloudflare-tunnel/).
@@ -185,11 +186,22 @@ The tunnel's run token is the credential `CLOUDFLARE_TUNNEL_TOKEN`. See [Cloudfl
 | `onprem.observability.netdata.tailnetPort` | 19999 | Netdata's port on your tailnet |
 | `onprem.observability.headlamp.enable` | true | the cluster dashboard |
 | `onprem.observability.headlamp.tailnetPort` | 8443 | Headlamp's port on your tailnet |
-| `onprem.observability.tailscale.enable` | false | join your tailnet and publish both dashboards on it |
+| `onprem.observability.tailscale.enable` | false | join your tailnet and publish the dashboards on it |
 | `onprem.observability.tailscale.authKeyFile` | unset | a tailnet auth key file |
 | `onprem.observability.tailscale.tags` | none | tags the host advertises |
 
 See [Observability](/onprem/observability/overview/) and [Netdata access](/onprem/observability/netdata-access/).
+
+| NixOS option | Variable | Default | Meaning |
+|---|---|---|---|
+| `onprem.status.enable` | `STATUS_ENABLE` | true | the status page |
+| `onprem.status.hostname` | `STATUS_HOSTNAME` | empty | a public name for it; empty keeps it private |
+| `onprem.status.configDir` | `STATUS_CONFIG_DIR` | `/etc/onprem-k3s/status` | your own checks and branding |
+| `onprem.status.wireguard` | none | follows `onprem.wireguard.enable` | serve it to WireGuard peers |
+| `onprem.status.wireguardPort` | none | 8090 | its port on the tunnel address |
+| `onprem.status.tailnetPort` | none | 8090 | its port on your tailnet |
+
+See [Status page](/onprem/observability/status-page/) and [Status page access](/onprem/observability/status-access/).
 
 ## Stack and k3s
 

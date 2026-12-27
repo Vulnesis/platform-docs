@@ -4,8 +4,8 @@ nav: "Cloudflare Tunnel"
 description: "Reach Postgres or the VDB API through an outbound-only Cloudflare Tunnel: no inbound port, and it works behind carrier-grade NAT."
 order: 5
 sources: ["onprem-k3s/scripts/tunnel", "onprem-k3s/nix/modules/tunnel.nix", "onprem-k3s/config/example.env", "onprem-k3s/docs/operator-manual.md", "onprem-k3s/versions.env"]
-checked: ["onprem-k3s@811eb63"]
-updated: "22 Dec 2026"
+checked: ["onprem-k3s@38b046f"]
+updated: "27 Dec 2026"
 ---
 The tunnel connector, `cloudflared`, runs in the cluster in the namespace `tunnel` and connects out to Cloudflare. Cloudflare then sends requests for the hostnames you list to services in the cluster. Nothing listens on the host and the router needs no port forward, so the tunnel also works when the host has no public address: behind carrier-grade NAT, or behind a firewall you do not control.
 
@@ -17,6 +17,7 @@ The tunnel is in your own Cloudflare account. The host only runs its connector. 
 |---|---|
 | Clients reach the VDB API, and the host has a public address you can forward or allow | [Runtime traffic](/onprem/networking/runtime-traffic/) and [DNS](/onprem/networking/dns/), not the tunnel |
 | Clients reach the VDB API, and the host has no public IPv4 address and no reachable IPv6 address | the tunnel, route `api` |
+| Your users see the [status page](/onprem/observability/status-access/#cloudflare-tunnel) without an inbound port | the tunnel, route `status` |
 | Cloudflare Hyperdrive, Workers or Containers query this host's database | the tunnel, route `db` or `db-ro`, behind Cloudflare Access |
 | Administrators reach the host from off-site | [Break-glass access](/onprem/networking/break-glass/) |
 
@@ -35,6 +36,7 @@ The tunnel's run token is a credential, not a setting: `CLOUDFLARE_TUNNEL_TOKEN`
 | `db` | the Postgres primary, TCP |
 | `db-ro` | the read-only pool: the replicas when `onprem.db.instances` / `PG_INSTANCES` is 2 or more, otherwise any instance |
 | `api` | the VDB API, HTTP |
+| `status` | the [status page](/onprem/observability/status-access/#cloudflare-tunnel), HTTP; accepted once the page has a public name |
 | `http://`, `https://`, `tcp://`, `ssh://`, `rdp://`, `unix://` addresses, `http_status:NNN`, `hello_world` | as `cloudflared` defines them |
 
 Routes match in order, and a request for any other hostname gets 404. A hostname may appear once.
@@ -66,6 +68,7 @@ Routes match in order, and a request for any other hostname gets 404. A hostname
 | Symptom | Likely cause |
 |---|---|
 | `just up tunnel` or the switch stops with `CLOUDFLARE_TUNNEL_TOKEN is missing` | the token is not in the secrets file |
+| Stops with `the status page is private` | set `onprem.status.hostname` / `STATUS_HOSTNAME` first |
 | Stops with `not hostname=service` or `unknown service` | a malformed route in `TUNNEL_INGRESS` |
 | `tunnel: not ready` | a wrong token, or outbound port 7844 to Cloudflare is blocked |
 | Healthy, but a hostname answers 404 | the hostname is not in the route list, or the tunnel is dashboard-managed and the route is not set there |
