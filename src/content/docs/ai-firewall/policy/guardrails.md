@@ -15,10 +15,10 @@ sources:
   - vdb-site/api/internal/handler/ai_firewall_guardrails.go
   - website/src/components/ai-firewall/guardrails-model.ts
 checked: [ai-firewall@339de55, vdb-api@4145f0a, vdb-site@1a06d67, cli@4c8c3b7, website@ad775f3]
-updated: 22 Dec 2026
+updated: 28 Dec 2026
 ---
 
-A content guardrail is a rule matched against the text of every request the gateway proxies, on every surface (Chat Completions, Responses, Messages, Kiro) and from every client. Guardrails need the Business plan. Capability rules, which govern tools, MCP servers, skills and clients, live in the same table and are covered from [Tools](/ai-firewall/policy/tools/) onwards.
+A content guardrail is a rule matched against the text of every request the gateway proxies, on every surface (Chat Completions, Responses, Messages, Kiro) and from every client. A `blocked_pattern` or `pii_redact` rule can also read the model's answer; see [Check the model's answers](/ai-firewall/policy/check-answers/). Guardrails need the Business plan. Capability rules, which govern tools, MCP servers, skills and clients, live in the same table and are covered from [Tools](/ai-firewall/policy/tools/) onwards.
 
 ## Rule types
 
@@ -57,8 +57,8 @@ The gateway splits the request into text units: the Anthropic top-level system p
 
 | Inspected | Not inspected |
 |---|---|
-| System prompts and developer messages | The model's response, streamed or not |
-| User and assistant message text | Arguments the model generates for a tool call |
+| System prompts and developer messages | The model's response, unless the rule [reads answers](/ai-firewall/policy/check-answers/) |
+| User and assistant message text | Arguments the model generates for a tool call, unless the rule reads answers |
 | Multi-part text content | Images, documents and other non-text parts |
 | Tool results: file contents, command output and fetched pages an agent sends back | Request headers |
 | `POST /v1/messages/count_tokens` bodies, screened like an inference | |

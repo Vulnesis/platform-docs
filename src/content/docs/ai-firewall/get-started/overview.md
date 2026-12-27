@@ -11,7 +11,7 @@ sources:
   - vdb-api/internal/handler/ai_firewall_rules.go
   - website/src/pages/resolve/ai-firewall-tabs.ts
 checked: [ai-firewall@339de55, vdb-api@4145f0a, website@ad775f3]
-updated: 23 Dec 2026
+updated: 28 Dec 2026
 ---
 
 The AI Firewall is for organisations whose developers and pipelines send prompts to LLM providers through coding agents, SDKs and CI jobs. It puts one policy in front of that traffic: which providers and models may be used, which tools, MCP servers and skills an agent may carry, and which content, such as secrets, must never leave. Use it to control what goes to a model. Use the [MCP server](/mcp-server/) for the opposite direction: it is a tool your agent calls to look up vulnerability data, and it applies no policy to your traffic.
@@ -40,14 +40,13 @@ Each step can end the request with its own status and `code`. All codes are on [
 9. **Guardrails.** Capability rules, then content rules in priority order. A `block` match is `403 request_blocked`; `redact` rewrites the request; `strip` removes a tool or MCP server; `flag` records and allows. A rule can also hold the request for review.
 10. **Upstream.** The provider key is decrypted, your Vulnesis credential is removed, and the request is forwarded. Every response carries `X-Vulnetix-Firewall-*` headers saying what the firewall did.
 
-> [!CAREFUL] Guardrails read the request, not the response
-> Rules run on what the client sends: prompts, tool results and tool declarations. The model's reply is relayed without inspection. See [Limitations](/ai-firewall/policy/limitations/).
+> [!CAREFUL] Guardrails read the request unless you say otherwise
+> Rules run on what the client sends: prompts, tool results and tool declarations. The model's reply is relayed without inspection unless a rule [reads answers](/ai-firewall/policy/check-answers/). See [Limitations](/ai-firewall/policy/limitations/).
 
 ## What it does not do
 
 - No rate limits, spend caps or budgets.
 - No markup and no resale: requests go out on your own provider key, and your billing relationship with each provider is unchanged.
-- No response inspection: only requests are screened.
 - It cannot undo a tool call that already ran on a developer's machine; a tool rule removes or refuses the tool on later requests.
 - It governs only traffic sent to it. A developer who unsets the base URL variable talks to the provider directly again, which is what `vulnesis ai-firewall status` reports as `bypasses_firewall` ([Status and checks](/ai-firewall/cli/status-and-checks/)).
 

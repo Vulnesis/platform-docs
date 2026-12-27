@@ -12,7 +12,7 @@ sources:
   - vdb-api/internal/handler/v2_cli_ai_firewall_baseline.go
   - vdb-api/internal/handler/ai_firewall_rules.go
 checked: [cli@c77a7656d, vdb-api@4145f0a]
-updated: 23 Dec 2026
+updated: 28 Dec 2026
 ---
 
 `.vulnesis/ai-firewall.yaml` is the declarative form of one organisation's AI Firewall policy: provider and model allow/deny entries, guardrails, the recommended baseline, and the inference logging switch. `vulnesis ai-firewall export` writes it from the live policy and `vulnesis ai-firewall apply` makes the live policy match it. The workflow is on [Policy as code with apply and export](/ai-firewall/cli/policy-file-workflow/); this page is the field reference.
@@ -181,6 +181,7 @@ Guardrails are reconciled **by name**. The server keys them by UUID, so `apply` 
 | `pattern` | string | depends | `""` | A regex, an integer, a glob or empty, depending on `ruleType`. Quote it in YAML. |
 | `priority` | int | no | `0` | Evaluation order, lowest first. Must be 0 or more. |
 | `enabled` | bool | no | `true` | `false` keeps the rule on the server without enforcing it. |
+| `direction` | enum | no | `request` | What the rule reads: `request`, `answer` or `both`. `blocked_pattern` and `pii_redact` only. Needs CLI v0.13.0 or later. See [Check the model's answers](/ai-firewall/policy/check-answers/). |
 | `baselineId` | string | no | | Accepted and ignored. It is never sent to the server and `export` never writes it. |
 
 > [!CAREFUL] An omitted priority is 0 in a file, 100 elsewhere
@@ -240,6 +241,8 @@ The CLI compiles every pattern before it contacts the server. A rule whose patte
 | `guardrails[X]: pattern does not compile: ...` | Regex RE2 cannot compile |
 | `guardrails[X]: delimiter_integrity takes no pattern` | Pattern on `delimiter_integrity` |
 | `guardrails[X]: a capability rule needs a pattern` | Empty glob |
+| `guardrails[X]: direction must be request, answer, or both` | Unknown direction |
+| `guardrails[X]: max_messages judges requests only: direction answer is for blocked_pattern and pii_redact` | `answer` or `both` on another rule type |
 | `guardrails[X]: capability patterns are globs, not regexes` | Glob starts with `^` or ends with `$` |
 
 ## How apply reconciles
@@ -253,7 +256,7 @@ The CLI compiles every pattern before it contacts the server. A rule whose patte
 | Key | provider `slug` | update (always) | untouched |
 | `logsEnabled` | | update when it differs | untouched |
 
-A guardrail is updated when any of `ruleType`, `action`, `pattern`, `priority` or `enabled` differs. Renaming a guardrail in the file is a create plus, with `prune`, a delete.
+A guardrail is updated when any of `ruleType`, `action`, `pattern`, `priority`, `enabled` or `direction` differs. Renaming a guardrail in the file is a create plus, with `prune`, a delete.
 
 Changes run in this order: guardrails, models, providers, keys, settings. Tightening a policy therefore never passes through a state where a provider is open and the guardrails constraining it are not yet in place. The first failing change stops the run with `applied N of M change(s), then failed: ...`.
 

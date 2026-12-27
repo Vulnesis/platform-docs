@@ -19,7 +19,7 @@ sources:
   - website/src/components/ai-firewall/OverviewTab.vue
   - website/src/pages/resolve/logs.vue
 checked: [ai-firewall@339de55, vdb-site@1a06d67, vdb-api@4145f0a, cli@c77a7656d, saas@50cedf3, website@ad775f3]
-updated: 23 Dec 2026
+updated: 28 Dec 2026
 ---
 
 With inference logging on, the gateway writes one `AiFirewallLog` row per inference: the model, the policy decision, which rules matched, token counts and latency. It is off by default. Prompts and completions are never recorded, with logging on or off: the table has no column for them.
@@ -42,8 +42,8 @@ Turning it on needs a paid plan. The CLI API answers `403 inference logging requ
 | `providerSlug` | Provider the request went to; `workers-ai` for [evaluate](/ai-firewall/reference/api/#evaluate) calls |
 | `model` | Model id as sent. Empty for a provider refusal, which happens before the body is read. |
 | `decision` | `allow`, `flag`, `redact` or `block` |
-| `blockedBy` | The blocking rule's name, or `provider_policy`, `provider_key_missing`, `model_policy`, `upstream_blocked`, `upstream_redirect` |
-| `violations` | JSON array of matched rules: `policy_uuid`, `policy_name`, `rule_type`, `action`, `detail`. Never the matched text. |
+| `blockedBy` | The blocking rule's name, or `provider_policy`, `provider_key_missing`, `model_policy`, `upstream_blocked`, `upstream_redirect`, `answer_unreadable` |
+| `violations` | JSON array of matched rules: `policy_uuid`, `policy_name`, `rule_type`, `action`, `detail`, and `direction: "answer"` for a match in the model's answer. Never the matched text. |
 | `wire` | `chat`, `responses`, `messages` or `kiro` |
 | `inspected` | How many text units the guardrails read. `0` against a non-empty rule set means the request was parsed but nothing in it was screened. |
 | `statusCode` | Status returned to the client |

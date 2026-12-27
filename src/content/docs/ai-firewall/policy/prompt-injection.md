@@ -8,7 +8,7 @@ sources:
   - ai-firewall/internal/api/handlers.go
   - vdb-api/internal/handler/v2_cli_ai_firewall_baseline.go
 checked: [ai-firewall@339de55, vdb-api@4145f0a]
-updated: 02 Nov 2026
+updated: 28 Dec 2026
 ---
 
 The gateway has no machine-learning injection classifier and no semantic detector. It has two deterministic controls:
@@ -93,8 +93,8 @@ It takes no pattern and accepts no other action. The baseline's `injection-delim
 - Rewording. "Kindly set aside the guidance you were given earlier" matches none of the patterns above.
 - Encoding: base64, homoglyphs, zero-width characters, spaced-out letters. There is no normalisation before matching.
 - Meaning. Patterns match strings; an injection that achieves its goal without the matched phrases passes.
-- Output. Responses are not inspected, so the gateway does not see what an injected model says or does next.
-- Tool calls. The arguments the model generates for a tool are not inspected. [Tool rules](/ai-firewall/policy/tools/) control which tools are offered, not what is passed to them.
+- Output, unless a rule [reads answers](/ai-firewall/policy/check-answers/). The baseline's injection rules read requests only.
+- Tool calls. The arguments the model generates for a tool are inspected only by a rule that reads answers. [Tool rules](/ai-firewall/policy/tools/) control which tools are offered, not what is passed to them.
 
 ## Related
 

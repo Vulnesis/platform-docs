@@ -11,7 +11,7 @@ sources:
   - ai-firewall/internal/policy/engine.go
   - vulnesis-ops/edge/kms/src/kms.js
 checked: [ai-firewall@339de55]
-updated: 27 Dec 2026
+updated: 28 Dec 2026
 ---
 
 ## Guarantees
@@ -34,7 +34,7 @@ updated: 27 Dec 2026
 | The gateway sees plaintext in memory | It has to, to screen it. You trust the operator to run the published code. |
 | The gateway can decrypt provider keys | It has to, to use them. The Resolve Platform API can also decrypt, for vault verification. |
 | The provider | Retention, training and region are set by your provider contract |
-| Responses are not inspected | Guardrails read the request only. What the model sends back is relayed unscreened. |
+| Responses are not inspected by default | Guardrails read the request. What the model sends back is relayed unscreened unless a rule [reads answers](/ai-firewall/policy/check-answers/). |
 | Tool calls already run | A coding agent runs a tool on the developer's machine before its result reaches the gateway. A tool rule can remove the tool from the next request or refuse it; it cannot undo a run. |
 | Guardrails are patterns | RE2 regex and name globs, not semantic analysis. An attacker who knows the rules can phrase around them. |
 | Client identity is self-reported | `client_allow` and `client_deny` read request headers that any caller can set. Treat them as inventory and hygiene, not a security boundary. |

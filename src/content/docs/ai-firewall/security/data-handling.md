@@ -17,7 +17,7 @@ sources:
   - saas/prisma/models/ai-firewall.prisma
   - saas/prisma/migrations/20260713000004_ai_firewall_logs_no_content/migration.sql
 checked: [ai-firewall@339de55, saas@50cedf3]
-updated: 27 Dec 2026
+updated: 28 Dec 2026
 ---
 
 The gateway has to read a request to screen it. It does not store request or response content anywhere: not in its database, not in its logs, not in the SIEM copy. What it does write is metadata, listed below with the switch that controls each store.
@@ -27,7 +27,7 @@ The gateway has to read a request to screen it. It does not store request or res
 | Item | How long |
 |---|---|
 | The request body (up to 8 MiB) | One request: parsed, evaluated, rewritten if a redact, strip or sealed-block rule changed it, forwarded |
-| The response | Relayed as it arrives. When logging is on it passes a scanner that keeps only the token counts. Streams are relayed frame by frame and never reassembled. |
+| The response | Relayed as it arrives. When logging is on it passes a scanner that keeps only the token counts. Streams are relayed frame by frame and never reassembled. With a rule that [reads answers](/ai-firewall/policy/check-answers/), a whole answer is held in memory until it is checked, and a stream is held back by a short window of text. |
 | Your decrypted provider key | Cached in process memory for up to 15 minutes (`BYOK_KEY_CACHE_TTL`), keyed by its ciphertext |
 | Your organisation's HMAC secret | Cached for up to 60 seconds (`ORG_SECRET_CACHE_TTL`) |
 | Your guardrails | Cached for up to 30 seconds (`POLICY_CACHE_TTL`) |

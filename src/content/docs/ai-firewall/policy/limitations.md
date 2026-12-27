@@ -11,15 +11,17 @@ sources:
   - ai-firewall/internal/api/handlers.go
   - cli/pkg/aifirewall/checks.go
 checked: [ai-firewall@339de55, cli@4c8c3b7]
-updated: 22 Dec 2026
+updated: 28 Dec 2026
 ---
 
 ## What is not inspected
 
 | Not inspected | Consequence |
 |---|---|
-| Responses | An injected model's output, PII the model produces, and exfiltration through output all pass. There is no output filtering. |
-| Tool call arguments the model generates | A content rule cannot see what the model passes to a tool. Tool results coming back are inspected. |
+| Responses, by default | An injected model's output, PII the model produces, and exfiltration through output all pass unless a rule reads answers. See [Check the model's answers](/ai-firewall/policy/check-answers/). |
+| Tool call arguments the model generates, by default | Only a rule that reads answers sees what the model passes to a tool. Tool results coming back are inspected as part of the next request. |
+| The model's reasoning | No rule reads it, whatever its direction. |
+| Long matches in a streamed answer | A match longer than 256 characters can be missed. |
 | Images, documents and other non-text parts | Text inside an image is not read. |
 | Traffic that does not go through the gateway | A client pointed at the provider directly is outside policy. `vulnesis ai-firewall status` reports such clients as `bypasses_firewall`. |
 

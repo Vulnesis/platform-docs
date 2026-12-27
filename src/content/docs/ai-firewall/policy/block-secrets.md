@@ -7,7 +7,7 @@ sources:
   - vdb-api/internal/handler/v2_cli_ai_firewall_baseline.go
   - cli/cmd/config_ai_firewall.go
 checked: [ai-firewall@339de55, vdb-api@4145f0a, cli@4c8c3b7]
-updated: 22 Dec 2026
+updated: 28 Dec 2026
 ---
 
 A secret in a prompt is a `blocked_pattern` rule with action `block`. The request is refused with `403 request_blocked`, the error names the rule, and nothing reaches the provider.
@@ -45,6 +45,10 @@ The [recommended baseline](/ai-firewall/policy/recommended-baseline/) ships elev
 | `secret-dsn-with-password` | `postgres`, `postgresql`, `mysql`, `mongodb`, `mongodb+srv`, `redis`, `amqp` URLs with `user:password@` |
 
 Add your own rules for anything the baseline does not cover. Give them priorities below 50 so they run before the baseline's PII redaction rules.
+
+## Secrets in the answer
+
+A rule with `--direction answer` or `both` reads what the model sends back, including the arguments of its tool calls. A model can only repeat a secret it was given or has learnt, so block it in the request first. See [Check the model's answers](/ai-firewall/policy/check-answers/).
 
 ## More patterns
 

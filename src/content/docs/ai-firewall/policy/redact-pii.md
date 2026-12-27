@@ -7,7 +7,7 @@ sources:
   - ai-firewall/internal/api/headers.go
   - vdb-api/internal/handler/v2_cli_ai_firewall_baseline.go
 checked: [ai-firewall@339de55, vdb-api@4145f0a]
-updated: 02 Nov 2026
+updated: 28 Dec 2026
 ---
 
 Redaction is for data the model does not need to do the job. A `pii_redact` rule with action `redact` replaces each match with the literal `[REDACTED]` and forwards the request.
@@ -60,6 +60,10 @@ There is one placeholder, `[REDACTED]`, for every detector and custom pattern. T
 ## The client sees a normal answer
 
 A redacted request is forwarded and the client gets the provider's ordinary `200`. The gateway adds `X-Vulnetix-Firewall-Decision: redact`, `X-Vulnetix-Firewall-Redactions: <count>` and `X-Vulnetix-Firewall-Rules: <names>` to the response, but most chat and agent clients never show headers. Tell developers which rules redact, or they will read the result as the model being unhelpful.
+
+## Personal data in the answer
+
+To rewrite personal data the model sends back, set `--direction answer`, or `both` for the prompt and the answer. See [Check the model's answers](/ai-firewall/policy/check-answers/).
 
 ## Ordering with block rules
 

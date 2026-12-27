@@ -17,7 +17,7 @@ sources:
   - ai-firewall/internal/anthropic/types.go
   - ai-firewall/internal/openai/types.go
 checked: [ai-firewall@339de55]
-updated: 23 Dec 2026
+updated: 28 Dec 2026
 ---
 
 Every refusal the gateway writes carries a machine-readable `code`. Branch on the code, not the message: messages are for people and change. Errors from the provider itself (a `429` against your account, a `400` for a bad parameter) are relayed unchanged with the provider's own body.
@@ -69,6 +69,7 @@ A violation names the rule, its type, its action and a generic detail. It never 
 | `code` | Raised by | Fix |
 |---|---|---|
 | `request_blocked` | A content guardrail (`blocked_pattern`, `pii_redact` or `max_messages`) with action `block` | Change the request, or the rule. See [Guardrails](/ai-firewall/policy/guardrails/). |
+| `answer_blocked` | A rule that [reads answers](/ai-firewall/policy/check-answers/), with action `block`. The message starts with `answer blocked by AI firewall policy`. A stream that has started keeps its `200` and ends with an error event. | The request was accepted; the answer matched the rule. Ask for something else, or change the rule. |
 | `tool_denied` | A `tool_deny` match, or a tool outside a `tool_allow` list, with action `block` (or a `strip` that had to escalate because the tool was already used in the conversation) | [Tool rules](/ai-firewall/policy/tools/) |
 | `mcp_denied` | An MCP server denied, or outside the MCP allowlist | [MCP servers](/ai-firewall/policy/mcp-servers/) |
 | `skill_denied` | A skill denied, or outside the skill allowlist | [Skills](/ai-firewall/policy/skills/) |
@@ -131,6 +132,7 @@ All four use `type: "invalid_request_error"` and code `invalid_api_key`.
 | 502 | none | `could not sign in to Kiro with the login in the secrets vault` | Kiro token mint failed |
 | 502 | `upstream_blocked` | `provider endpoint not permitted` | A custom provider's URL is not `https`, or resolves to a loopback, private or other non-public address |
 | 502 | `upstream_redirect` | `provider endpoint redirected; redirects are not followed` | A custom provider answered 301, 302, 303, 307 or 308 |
+| 502 | `answer_unreadable` | `the provider's answer could not be checked against your organisation's rules` | A rule reads answers and this one could not be read, so it was not passed on |
 | 503 | none | `authentication backend unavailable` | The org secret could not be resolved. Authentication never fails open. |
 | 503 | none | `policy backend unavailable` | Policy could not be loaded and `FAIL_OPEN` is off (the default) |
 | 503 | none | `provider backend unavailable` | The provider catalog could not be loaded |

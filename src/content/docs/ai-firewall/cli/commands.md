@@ -18,7 +18,7 @@ sources:
   - cli/pkg/auth/credentials.go
   - vdb-api/internal/handler/v2_cli_ai_firewall.go
 checked: [cli@c77a7656d, vdb-api@4145f0a]
-updated: 23 Dec 2026
+updated: 28 Dec 2026
 ---
 
 `vulnesis ai-firewall` wires the AI clients on a machine to the gateway at `https://guardrails.vulnes.is`, checks that they are wired, and edits the policy the gateway enforces for your organisation. It is separate from `vulnesis package-firewall`, which proxies package registries.
@@ -154,6 +154,7 @@ vulnesis ai-firewall policy guardrail <name> --rule-type <type> --action <action
 | `--pattern` | none | RE2 regex for `blocked_pattern` and `pii_redact`, an integer for `max_messages`, a glob for capability rules, empty for `delimiter_integrity` |
 | `--priority` | `100` on create | Evaluation order, lowest first |
 | `--enable`, `--disable` | enabled on create | Mutually exclusive |
+| `--direction` | `request` | What the rule reads: `request`, `answer` or `both`. `blocked_pattern` and `pii_redact` only. See [Check the model's answers](/ai-firewall/policy/check-answers/). |
 | `--uuid` | none | Update the guardrail with this UUID instead of creating one. Only changed flags are sent. |
 | `--delete` | `false` | Delete the guardrail. Requires `--uuid`. |
 
