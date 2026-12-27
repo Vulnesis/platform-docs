@@ -5,7 +5,7 @@ order: 3
 sources:
   - ai-firewall/internal/api/handlers.go
   - ai-firewall/internal/plan/plan.go
-  - vulnesis-ops/edge/services/ai-firewall/wrangler.jsonc
+  - vulnesis-ops/onprem/xeon/prod/services.json
   - cli/pkg/aifirewall/policy.go
   - saas/prisma/migrations/20260713000001_ai_firewall/migration.sql
   - saas/prisma/migrations/20260713000002_ai_firewall_more_providers/migration.sql
@@ -20,7 +20,7 @@ The gateway has no region setting. It cannot make inference happen inside a juri
 | Limit | Detail |
 |---|---|
 | No region pinning | No per-request region, no EU-only endpoint, no residency flag |
-| The gateway's own location | Cloudflare, placed in Oceania where capacity allows. Every request passes through Cloudflare's network and the gateway. |
+| The gateway's own location | Australia, on infrastructure Vulnesis operates. Every request passes through Cloudflare's network and the gateway. |
 | Default allow | A provider with no policy entry is allowed. There is no switch that denies every provider not listed. |
 | Organisation-wide only | One policy per organisation. There is no per-team or per-project policy; use separate organisations. |
 | Plan | Provider and model policy are enforced only on Pro and above. On Community the entries are stored and not applied. |

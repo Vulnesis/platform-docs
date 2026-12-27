@@ -12,8 +12,8 @@ sources:
   - ai-firewall/internal/inventory/inventory.go
   - ai-firewall/internal/guardian/guardian.go
   - ai-firewall/internal/policy/engine.go
-  - vulnesis-ops/edge/services/ai-firewall/wrangler.jsonc
-  - vulnesis-ops/edge/service-front/src/worker.js
+  - vulnesis-ops/onprem/xeon/prod/services.json
+  - vulnesis-ops/edge/cf2/terraform/xeon-prod.tf
   - saas/prisma/models/ai-firewall.prisma
   - saas/prisma/migrations/20260713000004_ai_firewall_logs_no_content/migration.sql
 checked: [ai-firewall@339de55, saas@50cedf3]
@@ -61,7 +61,7 @@ A recorded violation is `policy_uuid`, `policy_name`, `rule_type`, `action` and 
 
 ## Where the gateway runs
 
-The hosted gateway runs in Cloudflare Containers, placed in Oceania next to its database. Placement is a preference set at deploy time, not a guarantee. The DNS record is proxied: TLS terminates on Cloudflare's network, which carries the request to the container and on to the provider. There is no regional choice; see [Jurisdictional control](/ai-firewall/security/jurisdictional-control/).
+The hosted gateway runs on infrastructure Vulnesis operates in Australia, beside its database. The DNS record is proxied: TLS terminates on Cloudflare's network, which carries the request through a Cloudflare Tunnel to the gateway. The gateway then calls the provider. There is no regional choice; see [Jurisdictional control](/ai-firewall/security/jurisdictional-control/).
 
 ## Checking it yourself
 
