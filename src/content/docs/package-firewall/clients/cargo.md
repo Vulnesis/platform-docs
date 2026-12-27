@@ -4,7 +4,7 @@ description: Replace crates.io with the Package Firewall's sparse registry and g
 order: 5
 sources: [cli/pkg/packagefirewall/config.go, package-firewall/internal/ecosystem/cargo/cargo.go, package-firewall/internal/ecosystem/ecosystem.go]
 checked: [cli@4c8c3b7, package-firewall@333285f]
-updated: 03 Nov 2026
+updated: 28 Dec 2026
 ---
 
 | | |
@@ -26,12 +26,12 @@ vulnesis package-firewall cargo
 
 ```toml
 [source.crates-io]
-replace-with = "vulnetix"
+replace-with = "vulnesis"
 
-[source.vulnetix]
+[source.vulnesis]
 registry = "sparse+https://packages.vulnes.is/cargo/"
 
-[registries.vulnetix]
+[registries.vulnesis]
 index = "sparse+https://packages.vulnes.is/cargo/"
 credential-provider = ["cargo:token"]
 ```
@@ -39,7 +39,7 @@ credential-provider = ["cargo:token"]
 `~/.cargo/credentials.toml` gets the token Cargo sends verbatim as the `Authorization` header (Cargo does not read netrc):
 
 ```toml
-[registries.vulnetix]
+[registries.vulnesis]
 token = "Basic BASE64_OF_ORGUUID_COLON_APIKEY"
 ```
 
@@ -57,4 +57,5 @@ cargo add serde
 
 - Sparse registries with token auth need Cargo 1.74 or later.
 - A `Cargo.lock` pinned to a blocked version fails at download. Run `cargo update -p <crate>`.
-- In CI, `CARGO_REGISTRIES_VULNETIX_TOKEN` can carry the token instead of `credentials.toml`.
+- In CI, `CARGO_REGISTRIES_VULNESIS_TOKEN` can carry the token instead of `credentials.toml`.
+- Before CLI v0.2.0 the registry was called `vulnetix`, and the variable `CARGO_REGISTRIES_VULNETIX_TOKEN`. Run `vulnesis package-firewall cargo` again to replace the old sections, then rename the variable.

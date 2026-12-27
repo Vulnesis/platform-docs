@@ -5,7 +5,7 @@ description: Point dart pub and flutter pub at the Package Firewall with PUB_HOS
 order: 15
 sources: [cli/pkg/packagefirewall/config.go, package-firewall/internal/auth/basic.go, package-firewall/internal/ecosystem/pub/pub.go, package-firewall/internal/ecosystem/ecosystem.go]
 checked: [cli@4c8c3b7, package-firewall@333285f]
-updated: 03 Nov 2026
+updated: 28 Dec 2026
 ---
 
 | | |
@@ -51,12 +51,12 @@ export PUB_HOSTED_URL="https://packages.vulnes.is/pub"
 
 ## Manual equivalent
 
-`--env-var` stores the variable name, not the token, so `PUB_VULNETIX_TOKEN` must be set wherever `dart pub` runs.
+`--env-var` stores the variable name, not the token, so `PUB_VULNESIS_TOKEN` must be set wherever `dart pub` runs.
 
 ```bash
 export PUB_HOSTED_URL="https://packages.vulnes.is/pub"
-export PUB_VULNETIX_TOKEN=$(printf '%s:%s' "$VULNESIS_ORG_ID" "$VULNESIS_API_KEY" | base64 | tr -d '\n')
-dart pub token add https://packages.vulnes.is/pub --env-var PUB_VULNETIX_TOKEN
+export PUB_VULNESIS_TOKEN=$(printf '%s:%s' "$VULNESIS_ORG_ID" "$VULNESIS_API_KEY" | base64 | tr -d '\n')
+dart pub token add https://packages.vulnes.is/pub --env-var PUB_VULNESIS_TOKEN
 ```
 
 ## Use and verify
