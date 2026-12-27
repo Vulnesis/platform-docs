@@ -155,6 +155,28 @@ See [Processors](/onprem/components/processors/). The egress proxy of a source i
 
 All are empty by default, which leaves that AI use off. See [AI](/onprem/components/ai/).
 
+## AI Firewall
+
+| NixOS option | Variable | Default | Meaning |
+|---|---|---|---|
+| `onprem.aiFirewall.hostname` | `AI_FIREWALL_HOSTNAME` | empty (not installed) | the gateway's own name, such as `ai.example.com` |
+| `onprem.images.aiFirewallTag` | `AI_FIREWALL_TAG` | `main` | the gateway version: `main`, or a commit |
+| `onprem.aiFirewall.replicas` | `AI_FIREWALL_REPLICAS` | 1 | gateway instances; each uses up to 8 Postgres connections and 512 MiB |
+| `onprem.aiFirewall.logDays` | `AI_FIREWALL_LOG_DAYS` | 90 | days the request log is kept; 0 keeps it |
+| `onprem.aiFirewall.policyFile` | `AI_FIREWALL_POLICY_FILE` | `/etc/onprem-k3s/ai-firewall-policy.yaml` | the policy file on the host, applied when it exists |
+| `onprem.aiFirewall.policyOrg` | `AI_FIREWALL_POLICY_ORG` | empty (the only one with an API key) | the organization the policy file and `just ai-firewall` manage |
+| `onprem.aiFirewall.alibabaUrl` | `AI_ALIBABA_URL` | empty (provider off) | your Alibaba Cloud workspace's address |
+
+### Alibaba Cloud
+
+Alibaba Cloud Model Studio gives each workspace an address of its own, so none is built in. Until you set yours, the provider `alibaba` answers `403 provider_disabled`.
+
+1. Copy the OpenAI-compatible address from the Model Studio console of your workspace. It has the form `https://{workspace}.{region}.maas.aliyuncs.com/compatible-mode`. A `/v1` at the end is taken off.
+2. Set it in your host file, then apply it with `just nixos-switch`, or `just up db` on other Linux.
+3. Store the workspace's API key with `just ai-firewall-key alibaba`.
+
+One address serves every organization on the host, and a running gateway uses a new one within 5 minutes. Taking the setting out leaves the last address in place; `just ai-firewall provider deny alibaba` stops its use.
+
 ## Notifications
 
 | NixOS option | Variable | Default | Meaning |
