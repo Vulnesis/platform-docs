@@ -7,7 +7,7 @@ DNS and Pages configuration for docs.vulnes.is.
 
 Retired docs hostnames (software-factory.vulnes.is and the old per-product docs sites) are proxied placeholder records plus 301 rules in `vdb-site/terraform/dns.tf`, the only owner of the zone's redirect ruleset. Do not add redirects here.
 
-State is in R2, `vulnesis-terraform-state/platform-docs-site/terraform.tfstate` (moved from `software-factory-site/` on 2026-11-01, and from AWS S3 to R2 on 2026-11-25). `vx-tf` (Vulnesis/ops `tools/`, put on PATH by `just install` there) brings the state keys and runs the init.
+State is in Postgres on xeon, schema `platform_docs_site` (moved from R2 on 2026-12-27). `vx-tf` (Vulnesis/ops `tools/`, put on PATH by `just install` there) connects, locks and runs the init.
 
 ```sh
 # A token with DNS edit on the vulnes.is zone. The CLOUDFLARE_API_KEY in a
