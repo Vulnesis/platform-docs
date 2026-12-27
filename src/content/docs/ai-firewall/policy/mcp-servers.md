@@ -60,7 +60,7 @@ Govern a local server with a tool rule on the client's naming convention:
 | Client | Tool naming |
 |---|---|
 | Claude Code | `mcp__<server>__<tool>` |
-| Codex CLI | `<server>__<tool>` |
+| Codex CLI | `mcp__<server>__<tool>` |
 | Cursor | `mcp_<server>_<tool>` |
 
 ```bash

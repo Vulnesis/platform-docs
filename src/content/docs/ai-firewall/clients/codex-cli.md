@@ -60,15 +60,19 @@ vulnesis ai-firewall status
 
 ## What Codex declares
 
+Current versions of Codex send no top-level `tools[]`. They list their tools in an `additional_tools` item inside `input[]`. The gateway reads both places, and `strip` removes a tool from either.
+
 | In the request | What it is |
 |---|---|
-| `tools[]` with `"type": "function"` | Codex's own tools, such as `apply_patch` |
-| `tools[]` with `"type": "local_shell"`, `"web_search"` | Provider built-ins. The type is the name a rule matches. |
-| `tools[]` with `"type": "mcp"`, `server_label`, `server_url` | A remote MCP server, named and with its URL |
-| `function_call`, `mcp_call` items in `input[]` | Tools called on earlier turns |
+| `additional_tools` item in `input[]` | All tools of current versions, some of them grouped in a `namespace` |
+| `tool_search_output` item in `input[]` | Tools Codex found with its tool search |
+| A tool with `"type": "function"` or `"custom"` | Codex's own tools, such as `apply_patch` or `exec` |
+| A tool with `"type": "local_shell"`, `"web_search"` | Provider built-ins. The type is the name a rule matches. |
+| A tool with `"type": "mcp"`, `server_label`, `server_url` | A remote MCP server, named and with its URL |
+| `function_call`, `custom_tool_call`, `mcp_call` items in `input[]` | Tools called on earlier turns |
 | `originator`, `User-Agent` | `codex_cli_rs` and `codex_cli_rs/<version>`; the gateway names the client `codex-cli` |
 
-A local MCP server from `config.toml` arrives flattened into `tools[]` as `<server>__<tool>`, so it needs a [tool rule](/ai-firewall/policy/tools/). A remote one can be matched by an [MCP rule](/ai-firewall/policy/mcp-servers/).
+A local MCP server from `config.toml` arrives as a namespace of tools. The gateway names each one `mcp__<server>__<tool>`, as Claude Code does, so one [tool rule](/ai-firewall/policy/tools/) such as `mcp__jira__*` covers both clients. A remote one can be matched by an [MCP rule](/ai-firewall/policy/mcp-servers/).
 
 ## Errors
 
@@ -83,4 +87,5 @@ A local MCP server from `config.toml` arrives flattened into `tools[]` as `<serv
 
 - Codex has no second credential or background model, so every request uses the provider you selected.
 - `model_provider` is one line in a file the developer owns. `status` finds a machine where it was changed back.
-- Tool-call arguments (shell commands, patches) are not scanned. Tool results are.
+- Codex can offer a single `exec` tool that runs JavaScript, and call its other tools from that script. The gateway sees `exec` and not the tools the script calls, so a rule on one of those names does not match. To stop them, write the rule for `exec`.
+- Tool-call arguments (shell commands, patches) are scanned only by a rule that [checks answers](/ai-firewall/policy/check-answers/). Tool results are always scanned.

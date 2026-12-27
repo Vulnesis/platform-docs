@@ -35,7 +35,7 @@ Patterns are globs: `*` matches any run of characters and everything else is lit
 |---|---|---|
 | Anthropic Messages | `tools[].name` (or `type` for a built-in without a name) | `tool_use` blocks in `messages` |
 | OpenAI Chat Completions | `tools[].function.name` | `tool_calls` in assistant messages |
-| OpenAI Responses | `tools[]` entries; for a `type: mcp` entry, its `allowed_tools` | `function_call`, `mcp_call` and `mcp_list_tools` items |
+| OpenAI Responses | `tools[]` entries, and the tools in `additional_tools` and `tool_search_output` items; for a `type: mcp` entry, its `allowed_tools` | `function_call`, `custom_tool_call`, `mcp_call` and `mcp_list_tools` items |
 | Kiro | the tool specifications in the request | tool uses in history |
 
 Names are the client's to choose and change between releases. Read your inventory rather than relying on a list. As a guide:
@@ -43,7 +43,7 @@ Names are the client's to choose and change between releases. Read your inventor
 | Client | Typical tool names |
 |---|---|
 | Claude Code | `Bash`, `Read`, `Write`, `Edit`, `Glob`, `Grep`, `Task`, `WebFetch`, `WebSearch`, `Skill`; local MCP as `mcp__<server>__<tool>` |
-| Codex CLI | `apply_patch`, `local_shell`, `web_search`; remote MCP as a `type: mcp` tool |
+| Codex CLI | `exec`, `apply_patch`, `local_shell`, `web_search`; local MCP as `mcp__<server>__<tool>`; remote MCP as a `type: mcp` tool |
 | Cursor | local MCP as `mcp_<server>_<tool>` |
 
 ## Deny rules
