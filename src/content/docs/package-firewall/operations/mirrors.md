@@ -5,7 +5,7 @@ description: How the Package Firewall chooses an upstream mirror, the defaults p
 order: 1
 sources: [package-firewall/internal/upstream/mirror.go, package-firewall/internal/handler/deps.go, package-firewall/internal/ecosystem/ecosystem.go, vdb-site/api/internal/handler/package_firewall_mirrors.go, vdb-site/api/internal/handler/package_firewall_probe.go, cli/cmd/config.go]
 checked: [package-firewall@333285f, vdb-site@1a06d67, cli@4c8c3b7]
-updated: 23 Dec 2026
+updated: 28 Dec 2026
 ---
 
 Each ecosystem has an ordered list of upstream mirrors per organization. The firewall fetches from them in ascending `priority` and serves the first `2xx`.
@@ -75,6 +75,8 @@ vulnesis config get package-firewall
 ```
 
 Deleting a mirror is done on the [Registries](https://package-firewall.vulnes.is/registries) page of the Package Firewall app.
+
+Whatever added the mirror, the firewall does not fetch from a link-local or cloud metadata address, and keeps a mirror's login out of error messages.
 
 ## Checks when you add a mirror on the Registries page
 

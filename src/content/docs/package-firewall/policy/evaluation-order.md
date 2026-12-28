@@ -3,8 +3,8 @@ title: Evaluation order
 description: The order the Package Firewall checks a package version, what each step returns, and which steps an allow entry waives.
 order: 2
 sources: [package-firewall/internal/policy/checker.go, package-firewall/internal/handler/other_names.go, package-firewall/internal/handler/curation_gate.go, package-firewall/internal/handler/ecosystem_handler.go, package-firewall/internal/fw/fw.go]
-checked: [package-firewall@d92b256]
-updated: 25 Dec 2026
+checked: [vdb-firewall@a3f9bc6]
+updated: 28 Dec 2026
 ---
 
 The first matching step decides. Each blocked step returns the status for its reason; see [Block responses](/package-firewall/reference/responses/).
@@ -32,14 +32,26 @@ With `allowlist_only`, when a Helm chart file name can stand for several charts,
 
 Then the mode applies: in `warn`, any block from steps 3 to 14 is served as an advisory and logged `WARN`.
 
+## Which advisories count
+
+Steps 6 to 11 read the advisories that match the package:
+
+- **Language registries.** Advisories from Linux and other operating system distributions are not counted, except for Conan. Malware records always are.
+- **WordPress.** WordPress plugin and theme advisories count for WordPress packages only.
+- **Helm.** A chart's version is not the application's version, so advisories do not filter a Helm `index.yaml`. Your deny list and cooldown still do.
+- **PyPI, Composer and Cargo lists.** A version inside an advisory's affected range is filtered, not only one the advisory names.
+
 ## Malware details
 
 - **Wildcard records.** A malware record that covers every version (`*`) is prone to false positives on current, legitimate releases. It never blocks: the request is served with `X-Vulnetix-Firewall: advisory` and an `X-Vulnetix-Firewall-Advisory` header, and logged `WARN`. Later steps still apply.
 - **Fail closed.** If the split between exact and wildcard records cannot be computed, the version is blocked as malware.
 - **Block malware off.** With `blockMalware = false`, the known-bad digest gate on metadata and the inline scan record a `WARN` with `(not blocked: org policy blockMalware=false)` instead of blocking. The digest gate on artifact paths (OCI blobs, Homebrew bottles) blocks regardless.
-- **Cleared versions.** When Vulnesis staff have cleared a package version, the malware gates pass it for every organization. A false positive that your organization marked works for your organization only.
+- **Cleared versions.** When Vulnesis staff have cleared a package version (only a staff decision counts for everyone), the malware gates pass it for every organization. A false positive that your organization marked works for your organization only.
 - **Whole-catalogue documents.** A malware hit inside a repository-wide index (Homebrew `formula.json`, Helm `index.yaml`, Conda repodata, `APKINDEX`, CRAN `PACKAGES`) is recorded as `WARN` and filtered per entry, so one bad entry does not refuse the whole index.
-- **Attributed digests.** When a known-bad digest appears in one package's metadata and the adapter can say which releases carry it, only those releases are blocked.
+- **Attributed digests.** When a known-bad digest appears in one package's metadata and the adapter can say which releases carry it, only those releases are blocked: they are taken out of the package list, including crate, gem and pub lists, and logged.
+- **Your own hashes.** A file hash your organization added or found applies to your organization only.
+- **READMEs.** A known-bad address that stands only in a README does not block.
+- **AUR.** AUR lists leave out versions that a malware record names.
 
 ## Bad actors
 
