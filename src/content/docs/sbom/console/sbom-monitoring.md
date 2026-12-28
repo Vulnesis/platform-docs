@@ -7,7 +7,7 @@ checked: [website@7f3b734cd, vdb-site@d2ea72f23, cli@v4.17.1]
 updated: 05 Nov 2026
 ---
 
-**Resolve > Inventory > Uploaded SBOMs** (`/resolve/uploads`) lists the SBOMs your organisation has uploaded, grouped by repository, with the components and vulnerability advisories each one carries. An upload is checked when you upload it and is not checked again later. To have a repository scanned again on a schedule, add it to the [Repository Monitor](/sbom/console/repository-monitor/).
+**Resolve > Inventory > Uploaded SBOMs** (`/resolve/uploads`) lists the SBOMs your organisation has uploaded, grouped by repository, with the components and vulnerability advisories each one carries. An upload is checked when you upload it and is not checked again later. To have a repository scanned again on a schedule, add it under [Monitoring](/sbom/console/repository-monitor/).
 
 ## How documents arrive
 
