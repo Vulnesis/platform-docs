@@ -69,7 +69,7 @@ A package that was compared with no advisory is counted and named with the reaso
 
 The JSON report lists them in `meta.notCompared` (`purl`, `reason`), and the GitHub step summary counts them. Gates and exit codes do not change for them.
 
-One lookup compares at most 2,000 advisories of a package, newest first. For a package with more, the older ones are not compared and its earlier findings stay open. The VDB API names such a package in `uncheckedAdvisories`; the CLI report does not list it.
+One lookup compares at most 2,000 advisories of a package, newest first. For a package with more, the older ones are not compared and its earlier findings stay open. Every report view and the SARIF output say how many were left out, for example `5 advisories of 1 package not compared (it has more than one lookup takes)` (CLI v0.14.0). The JSON report lists the packages in `meta.uncheckedAdvisories`, and the SBOM in the property `vulnetix:sca/unchecked-advisories`. The scan still counts as complete.
 
 With no findings, the first word of the `plain` view says how much was compared:
 
