@@ -4,10 +4,10 @@ nav: "Notifications"
 description: "Turn on the notify service in onprem-k3s: add recipient credentials, enable rule files, apply them and send a test event."
 order: 4
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/scripts/notify", "onprem-k3s/config/example.env", "notify/README.md"]
-checked: ["notify@e0d8865", "onprem-k3s@bc4bfc3"]
-updated: "17 Dec 2026"
+checked: ["notify@e0d8865", "onprem-k3s@5edb2a6"]
+updated: "28 Dec 2026"
 ---
-These steps turn on [notifications](/onprem/components/notifications/) and send processor failures to a channel you choose. Each `just` recipe runs from your workstation against the host.
+These steps send [notifications](/onprem/components/notifications/) to a channel you choose: processor failures, and cluster trouble. Each `just` recipe runs from your workstation against the host.
 
 ## Before you start
 
@@ -18,14 +18,7 @@ These steps turn on [notifications](/onprem/components/notifications/) and send 
 
 ## Steps
 
-1. Turn the service on and apply it.
-
-   | Host | Setting | Apply |
-   |---|---|---|
-   | NixOS | `onprem.notify.enable = true;` in `hosts/<name>.nix` | `just nixos-switch` |
-   | Other Linux | `NOTIFY_ENABLE=true` in `config/<name>.env` | `just up notify processors` |
-
-   The service now runs with no rules. It accepts events and drops them.
+1. The service already runs, so there is nothing to turn on. An install on another Linux whose `config/<name>.env` says `NOTIFY_ENABLE=false` sets it to `true` and runs `just up notify processors`.
 
 2. Copy the example rule files out of the image:
 
@@ -46,8 +39,10 @@ These steps turn on [notifications](/onprem/components/notifications/) and send 
 
    ```yaml
    recipients:
-     ops-slack: {type: slack, token_env: NOTIFY_SLACK_TOKEN, channel_env: NOTIFY_SLACK_CHANNEL}
+     ops: {type: slack, token_env: NOTIFY_SLACK_TOKEN, channel_env: NOTIFY_SLACK_CHANNEL}
    ```
+
+Naming a recipient `ops` also turns on the shipped [cluster alerts](/onprem/observability/cluster/#events-as-notifications) at the next apply.
 
 5. Copy the rule templates you want beside it, for example `templates.example/templates/vdb-manager/task.errored.yaml`. In each copy set `enabled: true` and replace the placeholder recipient:
 
@@ -55,7 +50,7 @@ These steps turn on [notifications](/onprem/components/notifications/) and send 
    id: vdb-manager.task.errored
    enabled: true
    match: {event: "vdb-manager.task.errored"}
-   recipients: [ops-slack]
+   recipients: [ops]
    ```
 
    Keep the template's `render` block or remove it. One rule with `event: "vdb-manager.task.*"` and `min_severity: warning` covers failed, overtime and interrupted runs together.

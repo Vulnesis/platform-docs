@@ -1,13 +1,13 @@
 ---
 title: "Notifications"
 nav: "Notifications"
-description: "The optional notify service: the events processors send, the event contract, rule files, wildcard matching, recipient types and what leaves your network."
+description: "The notify service: the events processors send, the event contract, rule files, wildcard matching, recipient types and what leaves your network."
 order: 6
 sources: ["notify/README.md", "notify/rules/templates", "notify/rules/recipients.example.yaml", "onprem-k3s/deploy/notify/notify.yaml", "onprem-k3s/scripts/notify"]
-checked: ["notify@6b90bb3", "onprem-k3s@bc4bfc3"]
-updated: "26 Dec 2026"
+checked: ["notify@6b90bb3", "onprem-k3s@5edb2a6"]
+updated: "28 Dec 2026"
 ---
-Notifications are optional and off by default. When you turn them on, a small service named `notify` runs beside the VDB API. The processors post events to it, it matches each event against rule files you write, and it delivers the matches to the recipients those rules name. [Set up notifications](/onprem/administer/notifications/) has the steps.
+A small service named `notify` runs beside the VDB API, on by default. It calls nobody until you name a recipient. The processors post events to it, it matches each event against rule files you write, and it delivers the matches to the recipients those rules name. [Set up notifications](/onprem/administer/notifications/) has the steps.
 
 | Property | Value |
 |---|---|
@@ -23,7 +23,7 @@ With no enabled rule, the service accepts every event and drops it.
 
 ## Events
 
-On a self-hosted install the processors emit the events below. [Host alerts](/onprem/observability/alerts/) and [backup checks](/onprem/administer/backup-checks/#get-notified) send their own. The VDB API sends no events.
+On a self-hosted install the processors emit the events below. [Cluster events](/onprem/observability/cluster/#events-as-notifications), [host alerts](/onprem/observability/alerts/) and [backup checks](/onprem/administer/backup-checks/#get-notified) send their own. The VDB API sends no events.
 
 | Event | Sent when | Severity |
 |---|---|---|

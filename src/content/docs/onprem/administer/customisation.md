@@ -4,7 +4,7 @@ nav: "Customisation"
 description: "Every onprem-k3s setting a site can change, with its NixOS option, config variable and default, and how to switch each optional feature on or off."
 order: 2
 sources: ["onprem-k3s/nix/modules/default.nix", "onprem-k3s/config/example.env", "onprem-k3s/hosts/example.nix", "onprem-k3s/nix/modules/wireguard.nix", "onprem-k3s/nix/modules/status.nix", "onprem-k3s/nix/modules/pgfast.nix"]
-checked: ["onprem-k3s@d1c0cf9"]
+checked: ["onprem-k3s@5edb2a6"]
 updated: "28 Dec 2026"
 ---
 A site customises the reference deployment through one file: `hosts/<name>.nix` on NixOS, or `config/<name>.env` on other Linux. This page lists the settings a site changes. [Install step 2](/onprem/install/2-customise/) says which to set first.
@@ -30,7 +30,7 @@ Apply a change with `just nixos-switch` on NixOS, or `just up` on other Linux. O
 | [AI](/onprem/components/ai/) | off | set an endpoint under `onprem.processors.ai` | empty the endpoint |
 | [Postgres backups](/onprem/administer/backups/) | off | `onprem.backup.enable = true` / `BACKUP_ENABLE=true`, with a destination | set to false |
 | [Backup mirror](/onprem/administer/backup-mirror/) | off | `onprem.backup.mirror.enable = true` / `BACKUP_MIRROR_ENABLE=true` | set to false, unless the store is on the host and `localOnly` is off |
-| [Notifications](/onprem/components/notifications/) | off | `onprem.notify.enable = true` / `NOTIFY_ENABLE=true` | set to false |
+| [Notifications](/onprem/components/notifications/) | on; calls nobody until you name a recipient | name a recipient `ops` for the [cluster alerts](/onprem/observability/cluster/#events-as-notifications) | `onprem.notify.enable = false` / `NOTIFY_ENABLE=false` |
 | [Sandbox](/onprem/components/sandbox/) | off | `onprem.sandbox.enable = true` / `SANDBOX_ENABLE=true` | set to false |
 | A single processor | scheduled | | add its name to `onprem.processors.disabled` / `PROCESSORS_DISABLED` |
 | All processors | scheduled | | `onprem.stack.processors = false` |
@@ -202,11 +202,11 @@ One address serves every organization on the host, and a running gateway uses a 
 
 | NixOS option | Variable | Default | Meaning |
 |---|---|---|---|
-| `onprem.notify.enable` | `NOTIFY_ENABLE` | false | run the notify service and point the processors at it |
+| `onprem.notify.enable` | `NOTIFY_ENABLE` | true | run the notify service and point the processors at it |
 | `onprem.notify.rulesDir` | `NOTIFY_RULES_DIR` | `/etc/onprem-k3s/notify` | the directory of rule files on the host |
 | `onprem.notify.hostEnvFile` | `NOTIFY_HOST_ENV` | `/etc/onprem-k3s/notify-host.env` | where the service's address and token are written for senders on the host, such as Netdata |
 | `onprem.observability.netdata.notify` | none | false | send Netdata's host alerts through the notify service; needs `onprem.notify.enable`. See [Host alerts](/onprem/observability/alerts/) |
-| `onprem.observability.events.notify` | none | false | send the cluster's events to the notify service. See [Events as notifications](/onprem/observability/cluster/#events-as-notifications) |
+| `onprem.observability.events.notify` | none | as `onprem.notify.enable` | send the cluster's events to the notify service. See [Events as notifications](/onprem/observability/cluster/#events-as-notifications) |
 | `onprem.observability.events.envFile` | none | `onprem.notify.hostEnvFile` | the address and token of a notify service that runs elsewhere |
 
 Recipient credentials are the `NOTIFY_*` lines of the secrets file. See [Set up notifications](/onprem/administer/notifications/).
@@ -244,7 +244,7 @@ The tunnel's run token is the credential `CLOUDFLARE_TUNNEL_TOKEN`. See [Cloudfl
 | `onprem.observability.netdata.wireguard` | follows `onprem.wireguard.enable` | serve Netdata to [WireGuard peers](/onprem/observability/netdata-access/#wireguard) |
 | `onprem.observability.netdata.claimTokenFile` | unset | a Netdata Cloud claim token file |
 | `onprem.observability.netdata.notify` | false | send host alerts through the notification service |
-| `onprem.observability.events.notify` | false | send cluster events through the notification service |
+| `onprem.observability.events.notify` | as `onprem.notify.enable` | send cluster events through the notification service |
 | `onprem.observability.netdata.tailnetPort` | 19999 | Netdata's port on your tailnet |
 | `onprem.observability.headlamp.enable` | true | the cluster dashboard |
 | `onprem.observability.headlamp.tailnetPort` | 8443 | Headlamp's port on your tailnet |

@@ -4,7 +4,7 @@ nav: "Cluster and commands"
 description: "See what the cluster is running with Headlamp and the just recipes: processors, jobs, pods, logs, and the state of each stack part."
 order: 4
 sources: ["onprem-k3s/nix/modules/observability.nix", "onprem-k3s/justfile", "onprem-k3s/docs/operator-manual.md", "onprem-k3s/scripts/k8s-events"]
-checked: ["onprem-k3s@18f2d31"]
+checked: ["onprem-k3s@5edb2a6"]
 updated: "28 Dec 2026"
 ---
 The cluster's state is visible two ways: Headlamp in a browser, and `just` recipes on the command line. Both go through SSH, and Headlamp also answers [WireGuard](/onprem/networking/break-glass/) peers. The Kubernetes API is not open to the network.
@@ -37,29 +37,35 @@ What to look at:
 
 ## Events as notifications
 
-The events Headlamp shows can be sent to the [notification service](/onprem/components/notifications/), so a failure reaches you without anyone looking. It runs on the host, whether or not Headlamp is open or enabled.
+The events Headlamp shows are sent to the [notification service](/onprem/components/notifications/), so a failure reaches you without anyone looking. This is on by default, and runs whether or not Headlamp is open. Nothing leaves your network until you name a recipient.
 
-1. Set `onprem.observability.events.notify = true;` in the host file, with `onprem.notify.enable` on ([Set up notifications](/onprem/administer/notifications/)).
-2. Run `just nixos-switch`.
-3. Run `just notify templates`, copy the files you want from `templates/kubernetes` into your rules directory, set `enabled: true`, name your recipients and run `just up notify`.
+1. Add the recipient's credential to the secrets file, and name the recipient `ops` ([Set up notifications](/onprem/administer/notifications/)). On NixOS you can declare it in the host file:
 
-Once a minute, every event, Normal and Warning, is posted as `kubernetes.<kind>.<reason>.raised`. A `BackOff` on a Pod is `kubernetes.pod.back_off.raised`. An event that no rule matches is dropped.
+   ```nix
+   environment.etc."onprem-k3s/notify/recipients.yaml".text = ''
+     recipients:
+       ops: {type: slack, token_env: NOTIFY_SLACK_TOKEN, channel_env: NOTIFY_SLACK_CHANNEL}
+   '';
+   ```
 
-| Template | Tells you about |
+2. Run `just nixos-switch`. `just notify rules` then counts the six shipped rules.
+
+| Shipped rule | Tells you about |
 |---|---|
-| `pod.back_off.raised` | crash loops and failing image pulls |
-| `job.backoff_limit_exceeded.raised` | a job that failed for good, including one that ran out of memory |
-| `pod.failed_scheduling.raised`, `pod.evicted.raised` | a pod with nowhere to run, or put off the node |
-| `node.system_oom.raised`, `node.node_not_ready.raised` | the host out of memory, or not ready |
+| `pod.back_off` | crash loops and failing image pulls |
+| `job.backoff_limit_exceeded` | a job that failed for good, including one that ran out of memory |
+| `pod.failed_scheduling`, `pod.evicted` | a pod with nowhere to run, or put off the node |
+| `node.system_oom`, `node.node_not_ready` | the host out of memory, or not ready |
 
-Expect noise from some other events: `pod.unhealthy` and `pod.failed_mount` also fire while the host is switching, and `job.failed_create` whenever the processor budget holds a job back.
+Once a minute, every event, Normal and Warning, is posted as `kubernetes.<kind>.<reason>.raised`: a `BackOff` on a Pod is `kubernetes.pod.back_off.raised`. An event that no rule matches is dropped. To change a shipped rule, write your own with the same `id`; with `enabled: false` it is silenced. `pod.unhealthy` and `pod.failed_mount` also fire while the host is switching, and `job.failed_create` whenever the processor budget holds a job back, so they are not shipped.
 
 | | |
 |---|---|
 | Repeats | an event is posted once, and again when it has recurred, at most hourly |
 | Outage | what the service does not accept is tried again while the cluster still holds the event, about an hour |
 | First run | records what is already there and sends nothing |
-| A service elsewhere | `onprem.observability.events.envFile`, a file with `NOTIFY_URL=` and `NOTIFY_TOKEN=` lines; `onprem.notify.enable` is then not needed |
+| Turn off | `onprem.observability.events.notify = false` |
+| A service elsewhere | `onprem.observability.events.envFile`, a file with `NOTIFY_URL=` and `NOTIFY_TOKEN=` lines |
 | Check | `sudo journalctl -u onprem-k8s-events` on the host shows how many were sent |
 | Other Linux | run `scripts/k8s-events` with `bash` from root's cron each minute |
 
