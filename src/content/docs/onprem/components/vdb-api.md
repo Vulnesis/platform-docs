@@ -32,7 +32,7 @@ It runs as uid 65532 with a read-only root filesystem and needs a writable `/tmp
 | `JWT_SECRET` | 32 random bytes, hex. Signs the 15-minute session tokens from `/v2/auth/token` |
 | `SNAPSHOT_BASE_URL`, `PUBLIC_BASE_URL` | `https://<your API hostname>`, so links the API writes point at your install |
 | `ORIGIN_PROXY` | `stored-first`: public records come from your bucket, and from their publisher only when none is stored (see [Object store](/onprem/components/object-store/#raw-routes)) |
-| `AI_FIREWALL_BASE_URL` | set and empty: no hosted AI Firewall gateway is advertised |
+| `AI_FIREWALL_BASE_URL` | the address of your own [AI Firewall](/onprem/components/ai-firewall/); empty while that is off, so no gateway is advertised |
 | `SSL_CERT_FILE` | `/etc/ssl/certs/ca-certificates.crt`, the system bundle, for outbound TLS |
 | `PORT`, `LOG_LEVEL` | `3000`, `info` |
 

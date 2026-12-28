@@ -19,7 +19,9 @@ The processors expect an OpenAI-compatible gateway, such as agentgateway, LiteLL
 
 Set the ones you want; leave the rest empty. Every URL must be HTTPS, except that plain HTTP is accepted for a host that cannot be public: loopback, a private or link-local address, a single-label name, or a name ending in `.svc`, `.cluster.local`, `.internal` or `.local`. URLs with embedded credentials are refused.
 
-Every setting is listed in [Customisation](/onprem/administer/customisation/#ai). In onprem-k3s set them in the config (or as `onprem.processors.ai.*` on NixOS): `AI_GATEWAY_URL` and `AI_GATEWAY_AUTH_HEADER`, `EMBED_URL` and `EMBED_MODEL`, `SYSTEMONE_URL` and `SYSTEMONE_MODEL`, `TYPESAFE_URL` and `JEV_TYPESAFE_MODEL`. The keys go in the secrets file. A task receives only the settings `processors.json` lists for it, so a registry processor that only asks the decision model never sees `EMBED_URL`. onprem-k3s does not install a gateway.
+Every setting is listed in [Customisation](/onprem/administer/customisation/#ai). In onprem-k3s set them in the config (or as `onprem.processors.ai.*` on NixOS): `AI_GATEWAY_URL` and `AI_GATEWAY_AUTH_HEADER`, `EMBED_URL` and `EMBED_MODEL`, `SYSTEMONE_URL` and `SYSTEMONE_MODEL`, `TYPESAFE_URL` and `JEV_TYPESAFE_MODEL`. The keys go in the secrets file. A task receives only the settings `processors.json` lists for it, so a registry processor that only asks the decision model never sees `EMBED_URL`.
+
+onprem-k3s installs one gateway, the optional [AI Firewall](/onprem/components/ai-firewall/). It can serve `AI_GATEWAY_URL` for one provider whose key you stored, with an address such as `https://ai.example.com/openrouter/ORG_UUID/v1` and an API key of that organization as `AI_GATEWAY_TOKEN`. It has no embeddings or SystemOne endpoint, so those settings need another server.
 
 ## LLM gateway
 

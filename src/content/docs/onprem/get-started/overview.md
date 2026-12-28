@@ -20,11 +20,12 @@ The images are served from `packages.vulnes.is/vulnesis` to organizations that h
 | Included | Not included |
 |---|---|
 | Postgres (CloudNativePG in the reference deployment), with the schema as versioned migrations | The Resolve Platform web app and its own API |
-| An S3 object store (Garage in the reference deployment) for archived upstream files, exploits and detection content | Package Firewall, AI Firewall gateway, Software Factory, Guardian SIEM |
+| An S3 object store (Garage in the reference deployment) for archived upstream files, exploits and detection content | Package Firewall, Software Factory, Guardian SIEM |
 | The VDB API image, with local organization API keys | An identity provider: keys are issued and checked by the VDB API itself |
 | One image per processor, and `processors.json`, the published list of tasks, schedules and resources | Vulnesis-hosted AI: AI features use [your own endpoints](/onprem/components/ai/), or stay off |
 | The onprem-k3s reference deployment, which you fork and customise | Tasks marked `enabled: false` in the published manifest |
 | Optional bring-your-own AI for enrichment and decision models | Analytics, telemetry and any call home |
+| Optional [AI Firewall](/onprem/components/ai-firewall/): the gateway, managed by command or policy file | The AI Firewall web console |
 
 ## What the data is for
 

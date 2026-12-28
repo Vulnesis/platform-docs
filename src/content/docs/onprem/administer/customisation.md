@@ -157,6 +157,8 @@ All are empty by default, which leaves that AI use off. See [AI](/onprem/compone
 
 ## AI Firewall
 
+[AI Firewall](/onprem/components/ai-firewall/) has the steps to turn it on and use it.
+
 | NixOS option | Variable | Default | Meaning |
 |---|---|---|---|
 | `onprem.aiFirewall.hostname` | `AI_FIREWALL_HOSTNAME` | empty (not installed) | the gateway's own name, such as `ai.example.com` |
