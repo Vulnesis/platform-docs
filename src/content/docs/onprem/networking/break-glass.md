@@ -4,8 +4,8 @@ nav: "Break-glass access"
 description: "Reach the host from off-site over WireGuard: host and peer settings, IPv4 port forwarding and IPv6 firewall rules on your router, checks and recovery."
 order: 7
 sources: ["onprem-k3s/nix/modules/wireguard.nix", "onprem-k3s/docs/operator-manual.md"]
-checked: ["onprem-k3s@5077a5a"]
-updated: "25 Dec 2026"
+checked: ["onprem-k3s@d1c0cf9"]
+updated: "28 Dec 2026"
 ---
 WireGuard gives an administrator a private path to the host's SSH, status page and Netdata dashboard from anywhere. It is the break-glass route when you are off-site or the usual management network is unavailable, and the recommended route across a WAN. One UDP port is exposed; SSH is not.
 
@@ -64,7 +64,7 @@ To turn WireGuard off, set `onprem.wireguard.enable` to false and run `just nixo
 | Peer | `AllowedIPs` | `HOST_TUNNEL_IP/32` |
 | Peer | `PersistentKeepalive` | `25` |
 
-- `AllowedIPs` set to the host's tunnel address sends only traffic for the host through the tunnel. The rest of the workstation's traffic is unaffected.
+- `AllowedIPs` set to the host's tunnel address sends only traffic for the host through the tunnel. The rest of the workstation's traffic is unaffected. To use a service the host keeps on its [own network only](/onprem/networking/dns/#internal-only-installs), add the host's LAN address too, such as `192.168.1.10/32`.
 - `PersistentKeepalive` keeps the path open when the peer is behind NAT.
 - An IPv6 endpoint is written in square brackets.
 

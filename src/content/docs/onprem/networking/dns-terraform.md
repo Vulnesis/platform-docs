@@ -4,8 +4,8 @@ nav: "DNS with Terraform"
 description: "A sample Terraform configuration that creates an install's DNS records on Cloudflare, including what Let's Encrypt validates through."
 order: 3
 sources: ["onprem-k3s/examples/dns-cloudflare/README.md", "onprem-k3s/examples/dns-cloudflare/main.tf", "onprem-k3s/examples/dns-cloudflare/variables.tf", "onprem-k3s/scripts/dns"]
-checked: ["onprem-k3s@a11704a"]
-updated: "22 Dec 2026"
+checked: ["onprem-k3s@d1c0cf9"]
+updated: "28 Dec 2026"
 ---
 The repository carries a sample Terraform configuration, `examples/dns-cloudflare`, that creates the records from [DNS](/onprem/networking/dns/#the-records) in a Cloudflare zone you own. It runs on your workstation with Terraform 1.6 or later, or OpenTofu. Creating the same records by hand gives the same result, and nothing else in the install uses Terraform or Cloudflare.
 
@@ -22,7 +22,7 @@ Every record is DNS-only with a TTL of 300, the values `just dns` prints.
 
 ## Let's Encrypt validation
 
-With `onprem.api.tls = "acme"` / `TLS=acme`, cert-manager answers HTTP-01 on port 80 of each name. The A and AAAA records are what Let's Encrypt validates through.
+With `onprem.api.tls = "acme"` / `TLS=acme`, cert-manager answers HTTP-01 on port 80 of each name. The A and AAAA records are what Let's Encrypt validates through. For a host the internet cannot reach, use [validation by DNS](#validation-by-dns).
 
 | Needed | Where |
 |---|---|
@@ -31,6 +31,21 @@ With `onprem.api.tls = "acme"` / `TLS=acme`, cert-manager answers HTTP-01 on por
 | Port 80 open to the internet | `onprem.api.httpAllow` / `HTTP_ALLOW` set to `any`, and a router forward behind NAT |
 | `_acme-challenge` TXT records | not used |
 | A DNS credential on the host | not used |
+
+### Validation by DNS
+
+With `onprem.api.acmeDns = "cloudflare"` / `ACME_DNS=cloudflare`, cert-manager proves each name under your domain with a short-lived `_acme-challenge` TXT record. No port need be open to the internet. The domain's zone must be on Cloudflare.
+
+1. Create a Cloudflare API token with one permission, **Zone / DNS / Edit**, for that zone only.
+2. Add it to the host's secrets file as `ACME_DNS_CLOUDFLARE_TOKEN`:
+
+```bash
+printf 'ACME_DNS_CLOUDFLARE_TOKEN=%s\n' "$TOKEN" | just secret-add
+```
+
+3. Set the option, then apply it with `just nixos-switch`, or `just up api` on other Linux.
+
+Whoever holds the token can change every record of the zone, so make one for this host alone. cert-manager creates and removes the TXT records itself; leave them out of Terraform. A name outside your domain is still validated over port 80.
 
 ## Variables
 

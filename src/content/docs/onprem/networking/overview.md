@@ -4,8 +4,8 @@ nav: "Overview"
 description: "The three network planes of a self-hosted install: runtime, management and break glass, with every port, direction and default state."
 order: 1
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/nix/modules/host.nix", "onprem-k3s/nix/modules/wireguard.nix"]
-checked: ["onprem-k3s@5077a5a"]
-updated: "25 Dec 2026"
+checked: ["onprem-k3s@d1c0cf9"]
+updated: "28 Dec 2026"
 ---
 Traffic to and from the host falls into three planes. Keeping them separate means an outage in one does not lock you out of the others.
 
@@ -25,7 +25,7 @@ Traffic to and from the host falls into three planes. Keeping them separate mean
 |---|---|---|---|---|
 | 22 TCP | in | management | SSH | open; key only, operator user only |
 | 80 TCP | in | runtime | certificate validation, redirect to HTTPS | open to `onprem.api.httpAllow` / `HTTP_ALLOW` |
-| 443 TCP | in | runtime | the VDB API | open to the same ranges |
+| 443 TCP | in | runtime | the VDB API, and the AI Firewall when it is on | open to the same ranges |
 | 5432 TCP | in | runtime | Postgres over TLS | closed unless `onprem.db.allow` / `DB_ALLOW` lists ranges |
 | 51820 UDP | in | break glass | WireGuard | closed unless `onprem.wireguard.enable` is set |
 | 7844 TCP and UDP | out | runtime | [Cloudflare Tunnel](/onprem/networking/cloudflare-tunnel/) connector | only with `onprem.tunnel.enable` |

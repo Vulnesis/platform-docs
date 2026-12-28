@@ -4,8 +4,8 @@ nav: "Customisation"
 description: "Every onprem-k3s setting a site can change, with its NixOS option, config variable and default, and how to switch each optional feature on or off."
 order: 2
 sources: ["onprem-k3s/nix/modules/default.nix", "onprem-k3s/config/example.env", "onprem-k3s/hosts/example.nix", "onprem-k3s/nix/modules/wireguard.nix", "onprem-k3s/nix/modules/status.nix", "onprem-k3s/nix/modules/pgfast.nix"]
-checked: ["onprem-k3s@5077a5a"]
-updated: "27 Dec 2026"
+checked: ["onprem-k3s@d1c0cf9"]
+updated: "28 Dec 2026"
 ---
 A site customises the reference deployment through one file: `hosts/<name>.nix` on NixOS, or `config/<name>.env` on other Linux. This page lists the settings a site changes. [Install step 2](/onprem/install/2-customise/) says which to set first.
 
@@ -55,11 +55,13 @@ WireGuard, Tailscale, Netdata, Headlamp and the `onprem.stack` options exist on 
 |---|---|---|---|
 | `onprem.domain` | `DOMAIN` | required | your DNS domain. Vulnesis's own zones are refused |
 | `onprem.publicIPv4` | `PUBLIC_IPV4` | detected | the address the A records carry |
+| `onprem.lanIPv4` | `LAN_IPV4` | detected | the address the A records carry when `httpAllow` lists private ranges only |
 | `onprem.ipv6` | `IPV6` | false on NixOS; `auto` on other Linux | dual stack; fixed when the cluster is created. `auto` turns it on when the host has a global IPv6 address |
 | `onprem.api.hostname` | `API_HOSTNAME` | `api.<domain>` | the API's name |
 | `onprem.api.tls` | `TLS` | `acme` | `acme`, `selfsigned` or `none` |
 | `onprem.api.acmeEmail` | `ACME_EMAIL` | empty | the certificate account's contact, required with `acme` |
 | `onprem.api.acmeServer` | `ACME_SERVER` | Let's Encrypt | another ACME directory, such as your own certificate authority |
+| `onprem.api.acmeDns` | `ACME_DNS` | empty (validation over port 80) | `cloudflare` validates names under your domain by a DNS record, so no port need be open to the internet; see [Validation by DNS](/onprem/networking/dns-terraform/#validation-by-dns) |
 | `onprem.api.httpAllow` | `HTTP_ALLOW` | `any` | who may reach ports 80 and 443 |
 | `onprem.api.replicas` | `API_REPLICAS` | 1 | API instances |
 | `onprem.db.hostname` | `DB_HOSTNAME` | `db.<domain>` | the Postgres primary's name |
@@ -174,7 +176,9 @@ All are empty by default, which leaves that AI use off. See [AI](/onprem/compone
 
 | NixOS option | Variable | Default | Meaning |
 |---|---|---|---|
-| `onprem.aiFirewall.hostname` | `AI_FIREWALL_HOSTNAME` | empty (not installed) | the gateway's own name, such as `ai.example.com` |
+| `onprem.aiFirewall.enable` | `AI_FIREWALL_ENABLE` | false | installs the gateway |
+| `onprem.aiFirewall.subdomain` | `AI_FIREWALL_SUBDOMAIN` | `guardrails` | its name under your domain: `guardrails.<domain>` |
+| `onprem.aiFirewall.auth` | `AI_FIREWALL_AUTH` | `local` | who checks the API keys: `local` (this host) or `authentik`; see [Sign-in](/onprem/components/ai-firewall/#sign-in) |
 | `onprem.images.aiFirewallTag` | `AI_FIREWALL_TAG` | `main` | the gateway version: `main`, or a commit |
 | `onprem.aiFirewall.replicas` | `AI_FIREWALL_REPLICAS` | 1 | gateway instances; each uses up to 8 Postgres connections and 512 MiB |
 | `onprem.aiFirewall.logDays` | `AI_FIREWALL_LOG_DAYS` | 90 | days the request log is kept; 0 keeps it |

@@ -4,7 +4,7 @@ nav: "Runtime traffic"
 description: "What reaches the install and what it reaches while it runs: API and Postgres access ranges, TLS, and the outbound hosts for an egress allow-list."
 order: 4
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/nix/modules/host.nix", "onprem-k3s/versions.env"]
-checked: ["onprem-k3s@a194b46"]
+checked: ["onprem-k3s@d1c0cf9"]
 updated: "28 Dec 2026"
 ---
 At runtime, clients connect inbound to the API and optionally to Postgres, and the host connects outbound to fetch images and data.
@@ -14,10 +14,11 @@ At runtime, clients connect inbound to the API and optionally to Postgres, and t
 | Service | Port | Who may connect | Setting |
 |---|---|---|---|
 | VDB API | 443, and 80 for validation and redirect | `any`, or the ranges you list | `onprem.api.httpAllow` / `HTTP_ALLOW` |
+| AI Firewall, when on | 443, and 80 for validation and redirect | the same ranges as the API | `onprem.api.httpAllow` / `HTTP_ALLOW` |
 | Postgres primary and read-only pool | 5432 | nobody, until you list ranges | `onprem.db.allow` / `DB_ALLOW` |
 
 - Ranges are CIDRs of either address family. With IPv6 on, include an IPv6 range unless the value is `any`.
-- `acme` certificates need `httpAllow` set to `any`, because the certificate authority validates over port 80 from the internet. [Let's Encrypt validation](/onprem/networking/dns-terraform/#lets-encrypt-validation) lists the DNS records it validates through.
+- `acme` certificates need `httpAllow` set to `any`, because the certificate authority validates over port 80 from the internet, unless you use [validation by DNS](/onprem/networking/dns-terraform/#validation-by-dns). [Let's Encrypt validation](/onprem/networking/dns-terraform/#lets-encrypt-validation) lists the DNS records it validates through.
 - TLS ends at the gateway on the host, which routes by the name the client asks for. Postgres clients need a client library that sends the server name, which PostgreSQL 14 and later do.
 - The ranges are enforced at the gateway's load balancer.
 
@@ -35,6 +36,7 @@ The host and its pods connect outbound over HTTPS, and use your network's DNS an
 | `cache.nixos.org` and `github.com` | each build of a NixOS host | system packages |
 | `web.archive.org` | a build that compiles Netdata, with [its dashboard](/onprem/observability/netdata-access/#what-the-build-needs) on | the pinned dashboard release |
 | `acme-v02.api.letsencrypt.org` | certificate issue and renewal, with `acme` | certificates |
+| `api.cloudflare.com` | certificate issue and renewal, with validation by DNS | the validation records |
 | `checkip.amazonaws.com` | `just dns`, when `onprem.publicIPv4` is unset | detecting your public address |
 | Each enabled processor's source hosts | on each processor's schedule | the data |
 | `raw.githubusercontent.com`, `api.osv.dev`, `euvdservices.enisa.europa.eu`, `security.access.redhat.com`, `msrc.microsoft.com` | when a client asks the VDB API for a public record your bucket does not hold; never with `ORIGIN_PROXY: stored-only` | [raw records](/onprem/components/object-store/#raw-routes) from their publisher |

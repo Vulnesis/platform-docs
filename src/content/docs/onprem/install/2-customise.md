@@ -25,7 +25,7 @@ Everything specific to your site goes in one host file. The shared files stay as
 | Domain | `onprem.domain` | your own. The API and database names default to `api.`, `db.` and `db-ro.` under it |
 | Operator login | `onprem.operator.user`, `onprem.operator.keys` | the SSH public keys are the only way in: password and root logins are off |
 | Certificate | `onprem.api.tls`, `onprem.api.acmeEmail` | `acme` (Let's Encrypt, which validates through your [DNS records](/onprem/networking/dns-terraform/#lets-encrypt-validation)), `selfsigned` or `none` |
-| Who reaches the API | `onprem.api.httpAllow` | `any`, or address ranges. `acme` needs `any` |
+| Who reaches the API | `onprem.api.httpAllow` | `any`, or address ranges. `acme` needs `any`, unless it [validates by DNS](/onprem/networking/dns-terraform/#validation-by-dns) |
 | Data disk | `fileSystems."/srv/onprem"`, `onprem.dataDir` | the device path is filled in at [step 4](/onprem/install/4-host/), once the host exists |
 
 3. Leave `onprem.images.registryUsername` for [step 3](/onprem/install/3-registry/), which supplies the organization UUID.
@@ -39,6 +39,7 @@ Everything specific to your site goes in one host file. The shared files stay as
 | Postgres reachable from outside | `onprem.db.allow` | [Runtime traffic](/onprem/networking/runtime-traffic/) |
 | Read replica, Postgres memory, volume sizes | `onprem.extraConfig` | [Customisation](/onprem/administer/customisation/#database) |
 | Which processors run, and when | `onprem.processors.disabled`, `onprem.processors.schedules` | [Processors](/onprem/components/processors/) |
+| A gateway for AI clients | `onprem.aiFirewall.enable` | [AI Firewall](/onprem/components/ai-firewall/) |
 | Your own AI endpoints | `onprem.processors.ai.*` | [AI](/onprem/components/ai/) |
 
 5. Commit the host file to your fork. Host files are git-ignored, so add it with `git add -f hosts/vdb1.nix`. Credentials never go in this file; they go in the host's secrets file at [step 5](/onprem/install/5-provision/).

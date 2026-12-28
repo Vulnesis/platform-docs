@@ -12,7 +12,7 @@ This step makes the install reachable by name, gives the processors their source
 ## Before you start
 
 - Control of the DNS zone for `onprem.domain`.
-- With `acme`: ports 80 and 443 reachable from the internet, forwarded to the host if it is behind NAT.
+- With `acme`: ports 80 and 443 reachable from the internet, forwarded to the host if it is behind NAT. With [validation by DNS](/onprem/networking/dns-terraform/#validation-by-dns), no port need be.
 - The keys for the third-party sources you subscribe to.
 
 ## DNS

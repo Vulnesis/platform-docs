@@ -4,7 +4,7 @@ nav: "AI Firewall"
 description: "Run the AI Firewall gateway on your own host: turn it on, connect clients, store provider keys, and manage rules by command or policy file."
 order: 7
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/scripts/ai-firewall", "onprem-k3s/deploy/vdb-ai-firewall"]
-checked: ["onprem-k3s@a2473e2", "vdb-ai-firewall@be488c9"]
+checked: ["onprem-k3s@d1c0cf9", "vdb-ai-firewall@c305c83"]
 updated: "28 Dec 2026"
 ---
 The AI Firewall is optional and off by default. It is a gateway between your AI clients and the language model providers. It checks prompts, tools, MCP servers, skills and clients against your rules, then sends the request on with a provider key you stored, so people never hold that key. The rules are the same as in the hosted product: see [Policy](/ai-firewall/policy/overview/).
@@ -13,15 +13,15 @@ The AI Firewall is optional and off by default. It is a gateway between your AI 
 |---|---|
 | Image | `vdb-ai-firewall:<tag>` from your registry |
 | Namespace | `vdb-app` |
-| Address | `https://<AI_FIREWALL_HOSTNAME>`, with its own certificate and the same TLS mode and allowed networks as the API |
-| Sign-in | the organization ID and API key the VDB API uses |
+| Address | `https://guardrails.<domain>`, with its own certificate and the same TLS mode and allowed networks as the API |
+| Sign-in | the organization ID and API key the VDB API uses, checked on this host; [an Authentik server](#sign-in) is the other choice |
 | State | rules, sealed provider keys and the log, in your Postgres |
 | Size | up to 512 MiB and 8 Postgres connections for each replica |
 | Outbound | only the providers and model servers you use; no Vulnesis service |
 
 ## Turn it on
 
-1. Choose a name of its own, such as `ai.example.com`. Set it as `onprem.aiFirewall.hostname` on NixOS, or `AI_FIREWALL_HOSTNAME` on other Linux. [Customisation](/onprem/administer/customisation/#ai-firewall) lists every setting.
+1. Set `onprem.aiFirewall.enable = true` on NixOS, or `AI_FIREWALL_ENABLE=true` on other Linux. The gateway answers at `guardrails.<domain>`. For another name under your domain, set `onprem.aiFirewall.subdomain` or `AI_FIREWALL_SUBDOMAIN`. [Customisation](/onprem/administer/customisation/#ai-firewall) lists every setting.
 2. Create the DNS record that `just dns` prints for it.
 3. Bring it up and check it:
 
@@ -30,7 +30,7 @@ just up db api ai-firewall      # NixOS: just nixos-switch
 just verify ai-firewall
 ```
 
-To remove it, empty the name and apply again. Rules, provider keys and the log stay in the database.
+To remove it, set it to `false` and apply again. Rules, provider keys and the log stay in the database.
 
 ## Connect a client
 
@@ -43,10 +43,37 @@ just ai-firewall-key openai
 Clients use this base URL, with the organization's API key in place of the provider's:
 
 ```text
-https://ai.example.com/openai/ORG_UUID/v1
+https://guardrails.example.com/openai/ORG_UUID/v1
 ```
 
 The [client pages](/ai-firewall/clients/overview/) show where each tool keeps these two values. Use your own name wherever they say `guardrails.vulnes.is`.
+
+## Keep it on your own network
+
+The gateway is open to the same address ranges as the API. To serve only your own network, list your private ranges in `onprem.api.httpAllow` or `HTTP_ALLOW`. [Internal-only installs](/onprem/networking/dns/#internal-only-installs) covers the DNS records and the certificate.
+
+With sign-in on this host and a model server on your network, requests need no internet connection.
+
+## Sign-in
+
+`onprem.aiFirewall.auth` or `AI_FIREWALL_AUTH` says who checks the organization's API key.
+
+| Value | Who checks the key | Provider keys | Managed by |
+|---|---|---|---|
+| `local` (default) | this host, with the keys from `just org-key create` | sealed on this host | the commands and policy file on this page |
+| `authentik` | an Authentik server of yours that holds the organizations and their keys | sealed by AWS KMS | the system that holds those keys; the commands and policy file on this page refuse to run |
+
+`authentik` reads its settings from the host's secrets file:
+
+| Line | Value |
+|---|---|
+| `AI_FIREWALL_AUTHENTIK_API_URL` | required: the server's address without a path, such as `https://id.example.com` |
+| `AI_FIREWALL_AUTHENTIK_API_TOKEN` | required: a token that may read the users |
+| `AI_FIREWALL_BYOK_KMS_KEY_ARN` | required: the KMS key that sealed the provider keys |
+| `AI_FIREWALL_AWS_REGION`, `AI_FIREWALL_AWS_ACCESS_KEY_ID`, `AI_FIREWALL_AWS_SECRET_ACCESS_KEY` | the AWS login that may decrypt with that key |
+| `AI_FIREWALL_AWS_ENDPOINT_URL_KMS` | optional: another address for KMS |
+
+If a required line is missing, `just up ai-firewall` stops and names it, and the running gateway stays as it was. The two choices keep their provider keys apart: a key stored for one is never read or replaced by the other.
 
 ## Manage it by command
 
