@@ -4,7 +4,7 @@ description: What the Integrations page connects, how a GitHub App installation 
 order: 1
 sources: [vdb-site/api/internal/handler/integrations.go, vdb-site/api/internal/handler/integrations_slack.go, vdb-site/api/internal/handler/ask_chat_slack.go, vdb-site/api/internal/handler/integrations_github.go, vdb-site/api/internal/handler/github_installations.go, vdb-site/api/internal/handler/integrations_rules.go, vdb-site/api/internal/handler/entitlements.go, vdb-site/docs/github-app-installations.md, vdb-site/docs/github-capabilities.md, vdb-site/api/main.go]
 checked: [vdb-site@1a06d67]
-updated: 23 Dec 2026
+updated: 28 Dec 2026
 ---
 
 **Resolve settings › Integrations** (`/resolve/integrations`) connects Vulnesis to your source forges, chat and ticket tools, cloud accounts and registries. Credentials you give it are stored in the [secrets vault](/organization/security/secrets-vault/) as connector entries.
@@ -29,18 +29,19 @@ A [board](/software-factory/workforce/board/) project can link to a repository t
 
 ### Installing
 
-1. **Integrations › GitHub › Install** (`GET /v1/integrations/github/install/start` returns the URL). The install carries a signed state, so the installation is bound to your organisation when GitHub sends you back.
-2. On GitHub, choose the account and **All repositories** or **Only select repositories**.
+1. **Integrations › GitHub › Install** (`GET /v1/integrations/github/install/start` returns the URL). Owners and admins only.
+2. On GitHub, choose the account and **All repositories** or **Only select repositories**, and authorise when asked. Vulnesis checks that you own the account: your own, or an organisation you are an owner of.
+3. GitHub sends you back to `/resolve/integrations`, which names the account. An owner or admin chooses **Connect** within **10 minutes** (`POST /v1/integrations/github/claim`).
 
-If someone installs the App from GitHub directly, there is no signed state. GitHub then asks them to authorise; Vulnesis checks that they can see the installation and sends them to `/resolve/integrations?github_claim=<token>`. A signed-in owner confirms it within **10 minutes** (`POST /v1/integrations/github/claim`). If that fails, the page shows `github=claim_failed`; install again from Integrations.
+You can also start the install on GitHub; it ends on the same confirmation. An install started from Integrations can only be connected to the organisation that started it. If the check fails, the page shows `github=claim_failed`; install again from Integrations.
 
-An installation is never bound by matching an account name, and a webhook never creates one.
+A GitHub account is connected to one Vulnesis organisation at a time. Connecting it here ends the other organisation's connection, along with its board mirroring and factory settings for that account. An installation is never bound by matching an account name, and a webhook never creates one.
 
 ### Keeping it current
 
 - GitHub's `installation` webhooks (`created`, `unsuspend`, `new_permissions_accepted`, `suspend`, `deleted`) update its status and permissions; `installation_repositories` adds and removes repositories.
 - Every six hours Vulnesis re-reads each installation and its repositories. **Refresh** (`POST /v1/integrations/github/{id}/refresh`) does it now.
-- Removing it in Vulnesis (`DELETE /v1/integrations/github/{id}`, owner only) stops Vulnesis using it. The App stays installed on GitHub until you uninstall it there.
+- Removing it in Vulnesis (`DELETE /v1/integrations/github/{id}`, owner only) stops Vulnesis using it, including board mirroring and the factory. The App stays installed on GitHub until you uninstall it there.
 
 `GET /v1/integrations` lists `githubInstallations`, each `{id, installationId, accountLogin, accountType, status, repositorySelection, repoCount, canWriteIssues, source, reposSyncedAt, createdAt, updatePermissionsUrl}`. `status` is `activated`, `suspended` or `not_installed`; `source` is `install_flow`, `claim` or `backfill`. When the App asks for new permissions, an owner of the GitHub account accepts them through `updatePermissionsUrl`.
 
