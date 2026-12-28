@@ -5,7 +5,7 @@ description: The terminal views, the --output targets for CycloneDX and the JSON
 order: 3
 sources: [cli/cmd/scan.go, cli/internal/scanopts/surface.go, cli/internal/report/options.go, cli/internal/report/model.go, cli/internal/report/build.go, cli/internal/report/json.go, cli/internal/report/views.go, cli/internal/report/not_compared.go]
 checked: [cli@c77a7656d]
-updated: "26 Dec 2026"
+updated: "29 Dec 2026"
 ---
 
 ## `--output`
@@ -68,6 +68,8 @@ A package that was compared with no advisory is counted and named with the reaso
 | `old_server` | with a distribution that this server is too old to compare |
 
 The JSON report lists them in `meta.notCompared` (`purl`, `reason`), and the GitHub step summary counts them. Gates and exit codes do not change for them.
+
+One lookup compares at most 2,000 advisories of a package, newest first. For a package with more, the older ones are not compared and its earlier findings stay open. The VDB API names such a package in `uncheckedAdvisories`; the CLI report does not list it.
 
 With no findings, the first word of the `plain` view says how much was compared:
 

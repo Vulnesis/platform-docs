@@ -4,7 +4,7 @@ description: Every table Guardian stores, its columns and types, which sources w
 order: 3
 sources: [siem/worker/src/pipeline.ts, siem/worker/src/normalise/finish.ts, siem/docs/datasets.md]
 checked: [siem@e0f71fa]
-updated: 02 Nov 2026
+updated: "29 Dec 2026"
 ---
 
 Guardian stores seven tables. A search starts with a table name; a Sigma rule's `logsource` picks one (see [Sigma](/siem/detection/sigma/#logsources)). The search page's help panel (`GET /v1/guardian/help`) lists the same columns.
@@ -112,7 +112,7 @@ WAF events. One row per WAF match: Cloudflare firewall events; AWS WAF logs when
 
 ## `http_events`
 
-HTTP requests. One row per request: Cloudflare HTTP requests (sampled when the tenant asks) and Vulnesis API access logs.
+HTTP requests. One row per request: Cloudflare HTTP requests (sampled when the tenant asks) and Vulnesis API access logs: each authenticated VDB API request made with your organisation's credentials, with the credential type and principal in `raw`. Public routes and refused requests are not included.
 
 | Column | Type | Meaning |
 |---|---|---|

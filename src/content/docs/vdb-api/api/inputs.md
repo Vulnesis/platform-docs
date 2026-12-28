@@ -4,7 +4,7 @@ description: The advisory id formats the VDB API accepts, and the package, purl,
 order: 3
 sources: [vdb-api/internal/handler/inputs_routes.go, vdb-api/internal/handler/inputs_resolve.go, vdb-api/internal/inputs/inputs.go, vdb-api/internal/handler/openapi-v2.json, cli/cmd/vdb_zz_inputs.go]
 checked: [vdb-api@4145f0a, cli@4c8c3b71c]
-updated: 02 Nov 2026
+updated: "29 Dec 2026"
 ---
 
 ## Advisory ids
@@ -41,7 +41,7 @@ Most v2 vulnerability routes and collection searches also take the software itse
 | `version` | Version of the package, product, CPE or SWID tag | Without one, every advisory for the software counts and `resolved.versionless` is `true` |
 | `vendor`, `product` | Software as CVE records and CPEs name it | Vendor spellings are matched (`apache`, `The Apache Software Foundation`) |
 | `cpe` | CPE 2.3 string or CPE 2.2 URI | Vendor and product must be concrete; `*` or `-` version means every version |
-| `purl` | Package URL | Its type is its ecosystem |
+| `purl` | Package URL | Its type is its ecosystem. A `deb`, `rpm` or `apk` package keeps its distribution, from the namespace or `distro` qualifier, and is compared as in a scan; what cannot be compared is named in `notMatched` |
 | `swid` | ISO/IEC 19770-2 SoftwareIdentity tag | XML or base64 of it, 64 KiB at most. A tag id alone is `422` |
 | `tei` | Transparency Exchange Identifier | purl TEIs from any domain. uuid TEIs resolve against your organisation's transparency log. `swid`, `hash`, `eanupc`, `gtin`, `asin` and `udi` TEIs are `422` |
 | `cel` | TEA Insights CEL predicate | Evaluated over your organisation's transparency log (the TEA Explorer dialect). 4 KiB at most |

@@ -5,7 +5,7 @@ description: vulnesis gha workflows, actions, settings, org and audit check GitH
 order: 5
 sources: [cli/cmd/gha_analysis.go, cli/cmd/gha.go, cli/internal/ghtasks/docs.go, cli/internal/analyze/forge/auth.go, vdb-sca-match/ghaudit/rule.go]
 checked: [cli@24498404a, vdb-sca-match@v0.8.14]
-updated: 02 Nov 2026
+updated: "29 Dec 2026"
 ---
 
 ```sh
@@ -56,6 +56,8 @@ All five commands take the same flags.
 | `--upload` | off | Publish the SARIF to Vulnesis as a snapshot. Needs Vulnesis credentials. |
 
 `--fail-on` ends with `Error: found <n> finding(s) at or above <severity>` and exit `1`. A bad `--format`, `--min-severity` or `--fail-on` value also exits `1`.
+
+`VNX-GH-105` looks up refs that name a release tag, such as `v4` or `v1.2.3`. A major tag moves, so it is compared as the newest release of its line, and an advisory that names the tag itself is found too. A branch or a commit SHA is not looked up.
 
 ## Examples
 

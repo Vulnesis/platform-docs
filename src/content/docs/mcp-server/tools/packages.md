@@ -12,8 +12,9 @@ sources:
   - vdb-api/internal/handler/malware_registry.go
   - vdb-api/internal/handler/pick_scan_state.go
   - vdb-api/internal/handler/package_versions.go
-checked: [mcp-server@0609914, vdb-api@d4be416]
-updated: 24 Dec 2026
+  - vdb-api/internal/handler/safe_harbour.go
+checked: [mcp-server@0609914, vdb-api@d4be416, vdb-api@3256d1a, vdb-api@3cd6440, vdb-api@74c39d4, vdb-sca-match@d95367b, vdb-sca-match@88914fb]
+updated: "29 Dec 2026"
 ---
 
 Ecosystem values for every package tool: `npm`, `pypi`, `go`, `cargo`, `rubygems`, `maven`, `packagist`, `nuget`. The ecosystem is a resolution hint sent as a query parameter. Full parameters: [Tool reference](/mcp-server/reference/tools/).
@@ -70,6 +71,8 @@ Resolves one purl, such as `pkg:npm/lodash@4.17.21` or `pkg:maven/org.apache.log
 | `no-version-in-purl` | The purl has no version, so the answer is package-level |
 
 `risk` carries `vulnerabilityCount`, `safeHarbourScore`, `maxSeverity`, `maxCvssScore`, `maxThreatExposure`, `exploitCount`, `inKev` and `isMalware`. Also returned: `hasMalware`, `scorecard`, `eol`, `advisories` and the package-level `safeHarbour`.
+
+`safeHarbour.recommendation` is the version to move to. It is a normal release before a pre-release, unless there is no clean normal release or the purl's version is a pre-release; see [Endpoints](/vdb-api/reference/endpoints/). When it is an npm, PyPI or crates.io release not yet scanned for malware, `malwareScan: "not-recorded"` and the `reason` say so.
 
 Malware answers are per registry: `risk.isMalware` and `hasMalware` read the versions of the purl's registry, so malware in a package of the same name in another registry does not set them.
 
