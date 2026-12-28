@@ -31,6 +31,7 @@ Traffic to and from the host falls into three planes. Keeping them separate mean
 | 7844 TCP and UDP | out | runtime | [Cloudflare Tunnel](/onprem/networking/cloudflare-tunnel/) connector | only with `onprem.tunnel.enable` |
 | 6443 TCP | none | management | the Kubernetes API | closed to the network; reached through SSH |
 | 19999 TCP | in, on `wg0` only | management | Netdata | reached by SSH tunnel; open to WireGuard peers when `onprem.wireguard.enable` is set |
+| 8080 TCP | in, on `wg0` only | management | Headlamp | reached by SSH tunnel; open to WireGuard peers when `onprem.wireguard.enable` is set |
 | 443 TCP | out | runtime | registry, manifest, certificate authority, data sources, your AI endpoints | must be allowed |
 | 8099 TCP | host to workstation | management | the first-boot SSH key page | only during [install step 4](/onprem/install/4-host/) |
 

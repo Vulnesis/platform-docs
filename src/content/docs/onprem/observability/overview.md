@@ -16,7 +16,7 @@ A self-hosted install reports on itself in four ways. None of them sends anythin
 | [Headlamp and the commands](/onprem/observability/cluster/) | what the cluster is running: processors, jobs, pods, logs | a browser over an SSH tunnel, or `just` recipes | none; you look |
 | The [notification service](/onprem/components/notifications/) | which processor run failed, overran or was interrupted, and which host alert was raised | messages to the chat channels, webhooks and devices you name | yes; this is its purpose |
 
-The status page is on by default on every host, and Netdata and Headlamp on a NixOS host. Netdata's web dashboard is not open source, so it is off until you accept its licence with [`just netdata-dashboard`](/onprem/observability/netdata-access/#quick-start). Headlamp listens only inside the host, and so do Netdata and the status page until WireGuard is on, when they also serve the listed peers. The notification service is optional and off by default; [Set up notifications](/onprem/administer/notifications/) turns it on.
+The status page is on by default on every host, and Netdata and Headlamp on a NixOS host. Netdata's web dashboard is not open source, so it is off until you accept its licence with [`just netdata-dashboard`](/onprem/observability/netdata-access/#quick-start). Headlamp, Netdata and the status page listen only inside the host until WireGuard is on, when they also serve the listed peers. The notification service is optional and off by default; [Set up notifications](/onprem/administer/notifications/) turns it on.
 
 ## Which one to use
 
@@ -41,7 +41,7 @@ No dashboard has a public address, unless you give the status page [a public nam
 | From | Status page | Netdata | Headlamp |
 |---|---|---|---|
 | Your LAN or management network | `just status-page` | `just netdata` | `just headlamp` |
-| Off-site, over [WireGuard](/onprem/networking/break-glass/) | `http://10.77.0.1:8090` | `http://10.77.0.1:19999`, the host's tunnel address | `just headlamp`, through the tunnel |
+| Off-site, over [WireGuard](/onprem/networking/break-glass/) | `http://10.77.0.1:8090` | `http://10.77.0.1:19999`, the host's tunnel address | `http://10.77.0.1:8080`, with the login token |
 | Your tailnet, with Tailscale enabled | HTTPS on the host's tailnet name, port 8090 | HTTPS on the host's tailnet name, port 19999 | HTTPS on the host's tailnet name, port 8443, with the login token |
 | Anywhere, with no inbound port | a [Cloudflare Tunnel](/onprem/observability/status-access/#cloudflare-tunnel) | Netdata Cloud | not available |
 

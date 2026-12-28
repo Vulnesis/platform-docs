@@ -4,10 +4,10 @@ nav: "Cluster and commands"
 description: "See what the cluster is running with Headlamp and the just recipes: processors, jobs, pods, logs, and the state of each stack part."
 order: 4
 sources: ["onprem-k3s/nix/modules/observability.nix", "onprem-k3s/justfile", "onprem-k3s/docs/operator-manual.md"]
-checked: ["onprem-k3s@bc4bfc3"]
-updated: "17 Dec 2026"
+checked: ["onprem-k3s@cb1da13"]
+updated: "28 Dec 2026"
 ---
-The cluster's state is visible two ways: Headlamp in a browser, and `just` recipes on the command line. Both go through SSH. The Kubernetes API is not open to the network.
+The cluster's state is visible two ways: Headlamp in a browser, and `just` recipes on the command line. Both go through SSH, and Headlamp also answers [WireGuard](/onprem/networking/break-glass/) peers. The Kubernetes API is not open to the network.
 
 ## Headlamp
 
@@ -17,7 +17,8 @@ Headlamp is a web view of Kubernetes: workloads, jobs, logs and events.
 |---|---|
 | Open | `just headlamp`, then `http://localhost:8080`. The recipe prints a login token, then holds an SSH tunnel open; Ctrl-C closes it |
 | Another local port | `just headlamp PORT` |
-| Listens on | inside the cluster only |
+| Listens on | inside the cluster; with WireGuard on, also the host's tunnel address |
+| Over WireGuard | `http://10.77.0.1:8080` (the host's `onprem.wireguard.address`), for listed peers only, with no SSH session. It asks for the login token, which `just headlamp` prints. On with `onprem.wireguard.enable`; `onprem.observability.headlamp.wireguard = false` turns it off |
 | On your tailnet | with Tailscale enabled: HTTPS on the host's tailnet name, port 8443 (`onprem.observability.headlamp.tailnetPort`). It still asks for the login token |
 | Setting | `onprem.observability.headlamp.enable`, on unless set to false |
 | Hosts | NixOS only |

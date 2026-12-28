@@ -240,6 +240,8 @@ The tunnel's run token is the credential `CLOUDFLARE_TUNNEL_TOKEN`. See [Cloudfl
 | `onprem.observability.netdata.tailnetPort` | 19999 | Netdata's port on your tailnet |
 | `onprem.observability.headlamp.enable` | true | the cluster dashboard |
 | `onprem.observability.headlamp.tailnetPort` | 8443 | Headlamp's port on your tailnet |
+| `onprem.observability.headlamp.wireguard` | follows `onprem.wireguard.enable` | serve Headlamp to [WireGuard peers](/onprem/observability/cluster/#headlamp) |
+| `onprem.observability.headlamp.wireguardPort` | 8080 | Headlamp's port on the tunnel address |
 | `onprem.observability.tailscale.enable` | false | join your tailnet and publish the dashboards on it |
 | `onprem.observability.tailscale.authKeyFile` | unset | a tailnet auth key file |
 | `onprem.observability.tailscale.tags` | none | tags the host advertises |
