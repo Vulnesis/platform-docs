@@ -116,6 +116,7 @@ Also inside `onprem.extraConfig` on NixOS.
 | `GARAGE_DIR` | under the data directory | where Garage keeps its data; another disk leaves the data disk to Postgres |
 | `GARAGE_DATA_SIZE` | `200Gi` | the volume's size |
 | `GARAGE_CAPACITY` | `200G` | the capacity Garage plans for |
+| `GARAGE_SNAPSHOT_INTERVAL` | `6h` | how often Garage copies its metadata database beside it, for a restore after a crash; `off` for none. Leave room for three times `meta/db.lmdb` |
 
 See [Object store](/onprem/components/object-store/).
 
