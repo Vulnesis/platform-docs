@@ -205,6 +205,8 @@ One address serves every organization on the host, and a running gateway uses a 
 | `onprem.notify.rulesDir` | `NOTIFY_RULES_DIR` | `/etc/onprem-k3s/notify` | the directory of rule files on the host |
 | `onprem.notify.hostEnvFile` | `NOTIFY_HOST_ENV` | `/etc/onprem-k3s/notify-host.env` | where the service's address and token are written for senders on the host, such as Netdata |
 | `onprem.observability.netdata.notify` | none | false | send Netdata's host alerts through the notify service; needs `onprem.notify.enable`. See [Host alerts](/onprem/observability/alerts/) |
+| `onprem.observability.events.notify` | none | false | send the cluster's events to the notify service. See [Events as notifications](/onprem/observability/cluster/#events-as-notifications) |
+| `onprem.observability.events.envFile` | none | `onprem.notify.hostEnvFile` | the address and token of a notify service that runs elsewhere |
 
 Recipient credentials are the `NOTIFY_*` lines of the secrets file. See [Set up notifications](/onprem/administer/notifications/).
 
@@ -237,6 +239,7 @@ The tunnel's run token is the credential `CLOUDFLARE_TUNNEL_TOKEN`. See [Cloudfl
 | `onprem.observability.netdata.wireguard` | follows `onprem.wireguard.enable` | serve Netdata to [WireGuard peers](/onprem/observability/netdata-access/#wireguard) |
 | `onprem.observability.netdata.claimTokenFile` | unset | a Netdata Cloud claim token file |
 | `onprem.observability.netdata.notify` | false | send host alerts through the notification service |
+| `onprem.observability.events.notify` | false | send cluster events through the notification service |
 | `onprem.observability.netdata.tailnetPort` | 19999 | Netdata's port on your tailnet |
 | `onprem.observability.headlamp.enable` | true | the cluster dashboard |
 | `onprem.observability.headlamp.tailnetPort` | 8443 | Headlamp's port on your tailnet |
