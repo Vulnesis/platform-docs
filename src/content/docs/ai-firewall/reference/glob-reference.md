@@ -3,10 +3,10 @@ title: Glob reference
 description: The pattern syntax of tool, MCP, skill and client rules, where only * is special, matching is anchored and case-sensitive, and how each API validates a pattern.
 order: 20
 sources:
-  - ai-firewall/internal/policy/glob.go
+  - vdb-ai-firewall/internal/policy/glob.go
   - cli/pkg/aifirewall/policy.go
   - vdb-api/internal/handler/ai_firewall_rules.go
-checked: [ai-firewall@339de55, cli@4c8c3b7, vdb-api@4145f0a]
+checked: [vdb-ai-firewall@339de55, cli@4c8c3b7, vdb-api@4145f0a]
 updated: 02 Nov 2026
 ---
 

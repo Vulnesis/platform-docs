@@ -3,10 +3,10 @@ title: Client identity
 description: How the gateway names the calling client from request headers, the canonical names client_allow and client_deny match, and why identity is not authentication.
 order: 16
 sources:
-  - ai-firewall/internal/client/client.go
-  - ai-firewall/internal/policy/capability.go
+  - vdb-ai-firewall/internal/client/client.go
+  - vdb-ai-firewall/internal/policy/capability.go
   - vdb-api/internal/handler/v2_cli_ai_firewall_baseline.go
-checked: [ai-firewall@339de55, vdb-api@4145f0a]
+checked: [vdb-ai-firewall@339de55, vdb-api@4145f0a]
 updated: 02 Nov 2026
 ---
 

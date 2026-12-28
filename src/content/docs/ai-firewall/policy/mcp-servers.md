@@ -3,12 +3,12 @@ title: MCP servers
 description: Remote MCP servers are governed with mcp_allow and mcp_deny; local MCP servers are flattened into tools and governed with tool rules on their name prefix.
 order: 14
 sources:
-  - ai-firewall/internal/anthropic/capabilities.go
-  - ai-firewall/internal/openai/capabilities.go
-  - ai-firewall/internal/kiro/capabilities.go
-  - ai-firewall/internal/wire/capability.go
-  - ai-firewall/internal/policy/capability.go
-checked: [ai-firewall@339de55]
+  - vdb-ai-firewall/internal/anthropic/capabilities.go
+  - vdb-ai-firewall/internal/openai/capabilities.go
+  - vdb-ai-firewall/internal/kiro/capabilities.go
+  - vdb-ai-firewall/internal/wire/capability.go
+  - vdb-ai-firewall/internal/policy/capability.go
+checked: [vdb-ai-firewall@339de55]
 updated: 23 Dec 2026
 ---
 

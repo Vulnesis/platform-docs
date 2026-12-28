@@ -3,11 +3,11 @@ title: Skills
 description: How the gateway reads skill names from a dispatching Skill tool, what skill_allow and skill_deny can and cannot do, and governing the Skill tool itself.
 order: 15
 sources:
-  - ai-firewall/internal/anthropic/capabilities.go
-  - ai-firewall/internal/kiro/capabilities.go
-  - ai-firewall/internal/policy/capability.go
+  - vdb-ai-firewall/internal/anthropic/capabilities.go
+  - vdb-ai-firewall/internal/kiro/capabilities.go
+  - vdb-ai-firewall/internal/policy/capability.go
   - vdb-api/internal/handler/ai_firewall_rules.go
-checked: [ai-firewall@339de55, vdb-api@4145f0a]
+checked: [vdb-ai-firewall@339de55, vdb-api@4145f0a]
 updated: 02 Nov 2026
 ---
 

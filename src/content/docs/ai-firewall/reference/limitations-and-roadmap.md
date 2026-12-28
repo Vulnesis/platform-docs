@@ -4,15 +4,15 @@ nav: Limitations
 description: What the AI Firewall does not do today, the known gaps in coverage and tooling, clients it cannot front, and the work that is planned but not built.
 order: 9
 sources:
-  - ai-firewall/internal/api/handlers.go
-  - ai-firewall/internal/api/proxy.go
-  - ai-firewall/internal/openai/usage.go
-  - ai-firewall/internal/kiroauth/refresh.go
-  - ai-firewall/internal/client/client.go
+  - vdb-ai-firewall/internal/api/handlers.go
+  - vdb-ai-firewall/internal/api/proxy.go
+  - vdb-ai-firewall/internal/openai/usage.go
+  - vdb-ai-firewall/internal/kiroauth/refresh.go
+  - vdb-ai-firewall/internal/client/client.go
   - cli/pkg/aifirewall/provider.go
   - cli/cmd/package_firewall.go
   - vdb-site/api/internal/handler/ai_firewall_logs.go
-checked: [ai-firewall@7958921, cli@4c8c3b7, vdb-site@1a06d67]
+checked: [vdb-ai-firewall@7958921, cli@4c8c3b7, vdb-site@1a06d67]
 updated: 22 Dec 2026
 ---
 

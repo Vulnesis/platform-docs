@@ -4,7 +4,7 @@ nav: curl
 description: "The gateway's wire format with no SDK in the way: one request per surface, streaming, the response headers, and handling a refusal in a shell script."
 order: 12
 sources: [ai-firewall/internal/api/server.go, ai-firewall/internal/api/handlers.go, ai-firewall/internal/api/codec.go, ai-firewall/internal/api/headers.go, ai-firewall/internal/policy/engine.go, cli/pkg/aifirewall/templates/sh-curl.tmpl, ai-firewall/website/content/docs/sdks/curl-http.md]
-checked: [ai-firewall@7958921, cli@4c8c3b7]
+checked: [vdb-ai-firewall@7958921, cli@4c8c3b7]
 updated: 22 Dec 2026
 ---
 

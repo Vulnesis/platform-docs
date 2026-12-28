@@ -4,13 +4,13 @@ nav: Limitations
 description: What content guardrails and capability rules do not inspect, cannot prevent, or report imperfectly, so nobody relies on a control for something it does not do.
 order: 18
 sources:
-  - ai-firewall/internal/policy/engine.go
-  - ai-firewall/internal/policy/capability.go
-  - ai-firewall/internal/client/client.go
-  - ai-firewall/internal/wire/wire.go
-  - ai-firewall/internal/api/handlers.go
+  - vdb-ai-firewall/internal/policy/engine.go
+  - vdb-ai-firewall/internal/policy/capability.go
+  - vdb-ai-firewall/internal/client/client.go
+  - vdb-ai-firewall/internal/wire/wire.go
+  - vdb-ai-firewall/internal/api/handlers.go
   - cli/pkg/aifirewall/checks.go
-checked: [ai-firewall@339de55, cli@4c8c3b7]
+checked: [vdb-ai-firewall@339de55, cli@4c8c3b7]
 updated: 28 Dec 2026
 ---
 

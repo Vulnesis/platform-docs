@@ -4,19 +4,19 @@ nav: Errors
 description: Every HTTP status, error type and code the gateway returns, the envelope each request surface gets, and what to change for each one.
 order: 3
 sources:
-  - ai-firewall/internal/api/handlers.go
-  - ai-firewall/internal/api/codec.go
-  - ai-firewall/internal/api/proxy.go
-  - ai-firewall/internal/api/nonces.go
-  - ai-firewall/internal/api/kiro.go
-  - ai-firewall/internal/api/vaultbundle.go
-  - ai-firewall/internal/api/evaluate.go
-  - ai-firewall/internal/policy/engine.go
-  - ai-firewall/internal/policy/capability.go
-  - ai-firewall/internal/policy/hold.go
-  - ai-firewall/internal/anthropic/types.go
-  - ai-firewall/internal/openai/types.go
-checked: [ai-firewall@339de55]
+  - vdb-ai-firewall/internal/api/handlers.go
+  - vdb-ai-firewall/internal/api/codec.go
+  - vdb-ai-firewall/internal/api/proxy.go
+  - vdb-ai-firewall/internal/api/nonces.go
+  - vdb-ai-firewall/internal/api/kiro.go
+  - vdb-ai-firewall/internal/api/vaultbundle.go
+  - vdb-ai-firewall/internal/api/evaluate.go
+  - vdb-ai-firewall/internal/policy/engine.go
+  - vdb-ai-firewall/internal/policy/capability.go
+  - vdb-ai-firewall/internal/policy/hold.go
+  - vdb-ai-firewall/internal/anthropic/types.go
+  - vdb-ai-firewall/internal/openai/types.go
+checked: [vdb-ai-firewall@339de55]
 updated: 28 Dec 2026
 ---
 

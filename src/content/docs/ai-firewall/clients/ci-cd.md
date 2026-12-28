@@ -4,7 +4,7 @@ nav: CI/CD
 description: Run Claude Code, aider or SDK code on a CI runner through the gateway with one secret, and gate the job on `vulnesis ai-firewall status --strict`.
 order: 11
 sources: [cli/cmd/ai_firewall.go, cli/pkg/aifirewall/checks.go, cli/pkg/auth/credentials.go, cli/cmd/package_firewall.go, ai-firewall/internal/api/handlers.go, ai-firewall/website/content/docs/coding-agents/ci-cd.md]
-checked: [ai-firewall@339de55, cli@4c8c3b7]
+checked: [vdb-ai-firewall@339de55, cli@4c8c3b7]
 updated: 02 Nov 2026
 ---
 

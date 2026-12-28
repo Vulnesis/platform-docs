@@ -3,12 +3,12 @@ title: FAQ
 description: Short answers on plans, content handling, keys, latency, outages, bypass, rate limits and multi-team policy, each linked to the page with the detail.
 order: 8
 sources:
-  - ai-firewall/internal/plan/plan.go
-  - ai-firewall/internal/api/handlers.go
-  - ai-firewall/internal/config/config.go
+  - vdb-ai-firewall/internal/plan/plan.go
+  - vdb-ai-firewall/internal/api/handlers.go
+  - vdb-ai-firewall/internal/config/config.go
   - vdb-site/api/internal/handler/entitlements.go
   - vdb-api/internal/handler/ai_firewall_rules.go
-checked: [ai-firewall@339de55, vdb-site@1a06d67, vdb-api@4145f0a]
+checked: [vdb-ai-firewall@339de55, vdb-site@1a06d67, vdb-api@4145f0a]
 updated: 27 Dec 2026
 ---
 

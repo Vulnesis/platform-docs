@@ -3,10 +3,10 @@ title: The models endpoint
 description: GET /v1/models returns the catalogue models your organisation's policy permits, in OpenAI or Anthropic shape, without calling the provider or a stored key.
 order: 4
 sources:
-  - ai-firewall/internal/api/handlers.go
-  - ai-firewall/internal/api/server.go
-  - ai-firewall/internal/db/policy.go
-checked: [ai-firewall@339de55]
+  - vdb-ai-firewall/internal/api/handlers.go
+  - vdb-ai-firewall/internal/api/server.go
+  - vdb-ai-firewall/internal/db/policy.go
+checked: [vdb-ai-firewall@339de55]
 updated: 02 Nov 2026
 ---
 

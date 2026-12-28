@@ -4,16 +4,16 @@ nav: Overview
 description: The order in which the gateway checks a request against provider, model, capability and content policy, which plan enables each check, and where to set it.
 order: 1
 sources:
-  - ai-firewall/internal/api/handlers.go
-  - ai-firewall/internal/api/entitlements.go
-  - ai-firewall/internal/plan/plan.go
-  - ai-firewall/internal/policy/engine.go
-  - ai-firewall/internal/policy/capability.go
-  - ai-firewall/internal/policy/hold.go
-  - ai-firewall/internal/config/config.go
+  - vdb-ai-firewall/internal/api/handlers.go
+  - vdb-ai-firewall/internal/api/entitlements.go
+  - vdb-ai-firewall/internal/plan/plan.go
+  - vdb-ai-firewall/internal/policy/engine.go
+  - vdb-ai-firewall/internal/policy/capability.go
+  - vdb-ai-firewall/internal/policy/hold.go
+  - vdb-ai-firewall/internal/config/config.go
   - vdb-api/internal/handler/ai_firewall_rules.go
   - website/src/pages/resolve/ai-firewall-tabs.ts
-checked: [ai-firewall@7958921, vdb-api@4145f0a, website@ad775f3]
+checked: [vdb-ai-firewall@7958921, vdb-api@4145f0a, website@ad775f3]
 updated: 23 Dec 2026
 ---
 

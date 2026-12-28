@@ -3,13 +3,13 @@ title: Jurisdictional control
 description: "Hold a vendor or data-residency boundary with provider and model policy, record it in the policy file, and the limits of no region pinning and no default-deny."
 order: 3
 sources:
-  - ai-firewall/internal/api/handlers.go
-  - ai-firewall/internal/plan/plan.go
+  - vdb-ai-firewall/internal/api/handlers.go
+  - vdb-ai-firewall/internal/plan/plan.go
   - vulnesis-ops/onprem/xeon/prod/services.json
   - cli/pkg/aifirewall/policy.go
   - saas/prisma/migrations/20260713000001_ai_firewall/migration.sql
   - saas/prisma/migrations/20260713000002_ai_firewall_more_providers/migration.sql
-checked: [ai-firewall@339de55, cli@c77a7656d, saas@50cedf3]
+checked: [vdb-ai-firewall@339de55, cli@c77a7656d, saas@50cedf3]
 updated: 27 Dec 2026
 ---
 

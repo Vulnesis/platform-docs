@@ -3,11 +3,11 @@ title: Prompt injection
 description: The gateway's two injection controls, regex rules over request text including tool results and delimiter_integrity over sealed harness blocks, and their limits.
 order: 9
 sources:
-  - ai-firewall/internal/policy/engine.go
-  - ai-firewall/internal/delimiters/delimiters.go
-  - ai-firewall/internal/api/handlers.go
+  - vdb-ai-firewall/internal/policy/engine.go
+  - vdb-ai-firewall/internal/delimiters/delimiters.go
+  - vdb-ai-firewall/internal/api/handlers.go
   - vdb-api/internal/handler/v2_cli_ai_firewall_baseline.go
-checked: [ai-firewall@339de55, vdb-api@4145f0a]
+checked: [vdb-ai-firewall@339de55, vdb-api@4145f0a]
 updated: 28 Dec 2026
 ---
 

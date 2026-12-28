@@ -3,13 +3,13 @@ title: Regex reference
 description: The Go RE2 syntax used by blocked_pattern and pii_redact rules, what it does not support, the errors you will see, and how each surface validates a pattern.
 order: 21
 sources:
-  - ai-firewall/internal/policy/engine.go
+  - vdb-ai-firewall/internal/policy/engine.go
   - cli/pkg/aifirewall/policy.go
   - cli/pkg/aifirewall/checks.go
   - vdb-api/internal/handler/v2_cli_ai_firewall.go
   - vdb-site/api/internal/handler/ai_firewall_guardrails.go
   - website/src/components/ai-firewall/guardrails-model.ts
-checked: [ai-firewall@339de55, cli@4c8c3b7, vdb-api@4145f0a, vdb-site@1a06d67, website@ad775f3]
+checked: [vdb-ai-firewall@339de55, cli@4c8c3b7, vdb-api@4145f0a, vdb-site@1a06d67, website@ad775f3]
 updated: 22 Dec 2026
 ---
 

@@ -3,7 +3,7 @@ title: Belai and Kiro
 description: Route Belai's model traffic through the gateway, and provision the Kiro sign-in the gateway uses in place of an API key with `vulnesis ai-firewall kiro login`.
 order: 9
 sources: [cli/cmd/ai_firewall_kiro.go, cli/pkg/aifirewall/provider.go, ai-firewall/internal/api/kiro.go, ai-firewall/internal/api/codec.go, ai-firewall/internal/api/handlers.go, ai-firewall/internal/api/server.go, ai-firewall/README.md, belai/internal/firewall/vulnetix.go, belai/internal/config/firewall.go]
-checked: [ai-firewall@339de55, cli@4c8c3b7, belai@2b15d69]
+checked: [vdb-ai-firewall@339de55, cli@4c8c3b7, belai@2b15d69]
 updated: 22 Dec 2026
 ---
 

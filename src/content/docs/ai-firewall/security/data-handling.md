@@ -4,20 +4,20 @@ nav: Data handling
 description: What the gateway holds in memory, what it writes and where, what it never stores, and which retention promises belong to your provider instead.
 order: 1
 sources:
-  - ai-firewall/internal/inference/inference.go
-  - ai-firewall/internal/db/inference_log.go
-  - ai-firewall/internal/api/middleware.go
-  - ai-firewall/internal/api/handlers.go
-  - ai-firewall/internal/api/proxy.go
-  - ai-firewall/internal/inventory/inventory.go
-  - ai-firewall/internal/guardian/guardian.go
-  - ai-firewall/internal/policy/engine.go
-  - ai-firewall-edge/src/gateway.ts
-  - ai-firewall-edge/deploy/workers.mjs
+  - vdb-ai-firewall/internal/inference/inference.go
+  - vdb-ai-firewall/internal/db/inference_log.go
+  - vdb-ai-firewall/internal/api/middleware.go
+  - vdb-ai-firewall/internal/api/handlers.go
+  - vdb-ai-firewall/internal/api/proxy.go
+  - vdb-ai-firewall/internal/inventory/inventory.go
+  - vdb-ai-firewall/internal/guardian/guardian.go
+  - vdb-ai-firewall/internal/policy/engine.go
+  - ai-firewall/src/gateway.ts
+  - ai-firewall/deploy/workers.mjs
   - vulnesis-ops/edge/cf2/terraform/ai-edge.tf
   - saas/prisma/models/ai-firewall.prisma
   - saas/prisma/migrations/20260713000004_ai_firewall_logs_no_content/migration.sql
-checked: [ai-firewall@339de55, saas@50cedf3]
+checked: [vdb-ai-firewall@339de55, saas@50cedf3]
 updated: 28 Dec 2026
 ---
 

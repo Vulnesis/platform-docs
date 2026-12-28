@@ -5,11 +5,11 @@ description: Prove that a client's traffic goes through the gateway and that you
 order: 5
 sources:
   - cli/pkg/aifirewall/checks.go
-  - ai-firewall/internal/api/headers.go
-  - ai-firewall/internal/api/evaluate.go
-  - ai-firewall/internal/api/server.go
-  - ai-firewall/internal/api/handlers.go
-checked: [cli@4c8c3b7, ai-firewall@7958921]
+  - vdb-ai-firewall/internal/api/headers.go
+  - vdb-ai-firewall/internal/api/evaluate.go
+  - vdb-ai-firewall/internal/api/server.go
+  - vdb-ai-firewall/internal/api/handlers.go
+checked: [cli@4c8c3b7, vdb-ai-firewall@7958921]
 updated: 22 Dec 2026
 ---
 

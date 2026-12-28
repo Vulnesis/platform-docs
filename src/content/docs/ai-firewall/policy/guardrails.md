@@ -4,17 +4,17 @@ nav: Guardrails
 description: The four content rule types, the actions each accepts, what text the gateway inspects, how rules are ordered, and what a blocked request returns.
 order: 5
 sources:
-  - ai-firewall/internal/policy/engine.go
-  - ai-firewall/internal/wire/wire.go
-  - ai-firewall/internal/api/codec.go
-  - ai-firewall/internal/api/headers.go
-  - ai-firewall/internal/db/policy.go
+  - vdb-ai-firewall/internal/policy/engine.go
+  - vdb-ai-firewall/internal/wire/wire.go
+  - vdb-ai-firewall/internal/api/codec.go
+  - vdb-ai-firewall/internal/api/headers.go
+  - vdb-ai-firewall/internal/db/policy.go
   - cli/cmd/config_ai_firewall.go
   - vdb-api/internal/handler/ai_firewall_rules.go
   - vdb-api/internal/handler/v2_cli_ai_firewall.go
   - vdb-site/api/internal/handler/ai_firewall_guardrails.go
   - website/src/components/ai-firewall/guardrails-model.ts
-checked: [ai-firewall@339de55, vdb-api@4145f0a, vdb-site@1a06d67, cli@4c8c3b7, website@ad775f3]
+checked: [vdb-ai-firewall@339de55, vdb-api@4145f0a, vdb-site@1a06d67, cli@4c8c3b7, website@ad775f3]
 updated: 28 Dec 2026
 ---
 

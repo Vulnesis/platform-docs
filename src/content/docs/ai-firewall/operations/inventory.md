@@ -4,16 +4,16 @@ nav: Inventory
 description: The tools, MCP servers and skills the gateway has seen your organisation's agents carry, how each row is learnt, and how to read and clear it.
 order: 1
 sources:
-  - ai-firewall/internal/inventory/inventory.go
-  - ai-firewall/internal/db/inventory.go
-  - ai-firewall/internal/api/handlers.go
-  - ai-firewall/internal/config/config.go
+  - vdb-ai-firewall/internal/inventory/inventory.go
+  - vdb-ai-firewall/internal/db/inventory.go
+  - vdb-ai-firewall/internal/api/handlers.go
+  - vdb-ai-firewall/internal/config/config.go
   - vdb-site/api/internal/handler/ai_firewall_inventory.go
   - vdb-site/api/internal/handler/ai_firewall_inventory_clients.go
   - vdb-api/internal/handler/v2_cli_ai_firewall_inventory.go
   - cli/cmd/ai_firewall_inventory.go
   - website/src/pages/resolve/ai-firewall-tabs.ts
-checked: [ai-firewall@339de55, vdb-site@1a06d67, vdb-api@4145f0a, cli@4c8c3b7, website@ad775f3]
+checked: [vdb-ai-firewall@339de55, vdb-site@1a06d67, vdb-api@4145f0a, cli@4c8c3b7, website@ad775f3]
 updated: 23 Dec 2026
 ---
 

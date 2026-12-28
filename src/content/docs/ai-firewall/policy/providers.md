@@ -4,14 +4,14 @@ nav: Providers
 description: Allow, deny or clear an upstream provider for the organisation, what each state does at request time, and how to add an organisation-owned compatible provider.
 order: 2
 sources:
-  - ai-firewall/internal/api/handlers.go
-  - ai-firewall/internal/db/policy.go
+  - vdb-ai-firewall/internal/api/handlers.go
+  - vdb-ai-firewall/internal/db/policy.go
   - cli/cmd/config_ai_firewall.go
   - vdb-api/internal/handler/v2_cli_ai_firewall.go
   - vdb-site/api/internal/handler/ai_firewall.go
   - vdb-site/api/internal/handler/ai_firewall_providers.go
   - vdb-site/api/internal/handler/ai_firewall_provider_validate.go
-checked: [ai-firewall@339de55, vdb-api@4145f0a, vdb-site@1a06d67, cli@4c8c3b7]
+checked: [vdb-ai-firewall@339de55, vdb-api@4145f0a, vdb-site@1a06d67, cli@4c8c3b7]
 updated: 23 Dec 2026
 ---
 

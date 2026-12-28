@@ -5,16 +5,16 @@ order: 2
 sources:
   - vulnesis-ops/edge/kms/src/kms.js
   - vulnesis-ops/edge/services/ai-firewall/wrangler.jsonc
-  - ai-firewall/internal/kmssecret/kmssecret.go
-  - ai-firewall/internal/api/handlers.go
-  - ai-firewall/internal/api/proxy.go
-  - ai-firewall/internal/api/vaultbundle.go
-  - ai-firewall/internal/config/config.go
+  - vdb-ai-firewall/internal/kmssecret/kmssecret.go
+  - vdb-ai-firewall/internal/api/handlers.go
+  - vdb-ai-firewall/internal/api/proxy.go
+  - vdb-ai-firewall/internal/api/vaultbundle.go
+  - vdb-ai-firewall/internal/config/config.go
   - vdb-api/internal/handler/v2_cli_ai_firewall_key.go
   - cli/cmd/ai_firewall_policy.go
   - cli/cmd/ai_firewall.go
   - cli/pkg/aifirewall/config.go
-checked: [ai-firewall@339de55, vdb-api@4145f0a, cli@4c8c3b7]
+checked: [vdb-ai-firewall@339de55, vdb-api@4145f0a, cli@4c8c3b7]
 updated: 27 Dec 2026
 ---
 

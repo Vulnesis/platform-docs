@@ -4,16 +4,16 @@ nav: API
 description: The gateway's routes, authentication, request limits, streaming, the models, count_tokens and evaluate endpoints, and the APIs that manage policy.
 order: 2
 sources:
-  - ai-firewall/internal/api/server.go
-  - ai-firewall/internal/api/handlers.go
-  - ai-firewall/internal/api/evaluate.go
-  - ai-firewall/internal/api/proxy.go
-  - ai-firewall/internal/api/codec.go
-  - ai-firewall/internal/config/config.go
-  - ai-firewall/internal/plan/plan.go
+  - vdb-ai-firewall/internal/api/server.go
+  - vdb-ai-firewall/internal/api/handlers.go
+  - vdb-ai-firewall/internal/api/evaluate.go
+  - vdb-ai-firewall/internal/api/proxy.go
+  - vdb-ai-firewall/internal/api/codec.go
+  - vdb-ai-firewall/internal/config/config.go
+  - vdb-ai-firewall/internal/plan/plan.go
   - vdb-site/api/main.go
   - vdb-api/main.go
-checked: [ai-firewall@339de55, vdb-site@1a06d67, vdb-api@4145f0a]
+checked: [vdb-ai-firewall@339de55, vdb-site@1a06d67, vdb-api@4145f0a]
 updated: 22 Dec 2026
 ---
 

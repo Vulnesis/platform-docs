@@ -3,12 +3,12 @@ title: Keys and base URLs
 description: Which credential goes where, the two base URL shapes the OpenAI and Anthropic SDKs need, and the request surfaces each provider serves.
 order: 3
 sources:
-  - ai-firewall/README.md
-  - ai-firewall/internal/api/server.go
-  - ai-firewall/internal/api/handlers.go
-  - ai-firewall/internal/api/codec.go
+  - vdb-ai-firewall/README.md
+  - vdb-ai-firewall/internal/api/server.go
+  - vdb-ai-firewall/internal/api/handlers.go
+  - vdb-ai-firewall/internal/api/codec.go
   - cli/pkg/aifirewall/provider.go
-checked: [ai-firewall@339de55, cli@4c8c3b7]
+checked: [vdb-ai-firewall@339de55, cli@4c8c3b7]
 updated: 22 Dec 2026
 ---
 

@@ -4,11 +4,11 @@ nav: Nonces
 description: How a client seals harness blocks with gateway-issued nonces, how the gateway classifies them, and what observe, enforce and canonical mode do to the request.
 order: 5
 sources:
-  - ai-firewall/internal/api/nonces.go
-  - ai-firewall/internal/delimiters/delimiters.go
-  - ai-firewall/internal/api/headers.go
-  - ai-firewall/internal/policy/engine.go
-checked: [ai-firewall@339de55]
+  - vdb-ai-firewall/internal/api/nonces.go
+  - vdb-ai-firewall/internal/delimiters/delimiters.go
+  - vdb-ai-firewall/internal/api/headers.go
+  - vdb-ai-firewall/internal/policy/engine.go
+checked: [vdb-ai-firewall@339de55]
 updated: 02 Nov 2026
 ---
 

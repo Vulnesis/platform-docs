@@ -3,10 +3,10 @@ title: Redact PII
 description: Rewrite personal data out of a prompt with a pii_redact rule, what the four built-in detectors match, and how redaction interacts with other rules and caching.
 order: 7
 sources:
-  - ai-firewall/internal/policy/engine.go
-  - ai-firewall/internal/api/headers.go
+  - vdb-ai-firewall/internal/policy/engine.go
+  - vdb-ai-firewall/internal/api/headers.go
   - vdb-api/internal/handler/v2_cli_ai_firewall_baseline.go
-checked: [ai-firewall@339de55, vdb-api@4145f0a]
+checked: [vdb-ai-firewall@339de55, vdb-api@4145f0a]
 updated: 28 Dec 2026
 ---
 

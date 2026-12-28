@@ -3,7 +3,7 @@ title: Claude Code
 description: Point Claude Code at the gateway's Anthropic Messages surface with `install claude-code` or two environment variables, and confirm it with `/status`.
 order: 2
 sources: [cli/pkg/aifirewall/config.go, cli/pkg/aifirewall/clients.go, cli/pkg/aifirewall/provider.go, cli/cmd/ai_firewall.go, ai-firewall/internal/api/handlers.go, ai-firewall/internal/api/codec.go, ai-firewall/internal/client/client.go, ai-firewall/website/content/docs/coding-agents/claude-code.md]
-checked: [ai-firewall@339de55, cli@4c8c3b7]
+checked: [vdb-ai-firewall@339de55, cli@4c8c3b7]
 updated: 02 Nov 2026
 ---
 

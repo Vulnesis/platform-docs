@@ -3,7 +3,7 @@ title: Python
 description: The OpenAI and Anthropic Python SDKs, LangChain, LlamaIndex and Pydantic AI pointed at the gateway, with streaming and refusal handling.
 order: 13
 sources: [cli/pkg/aifirewall/templates/python-openai.tmpl, cli/pkg/aifirewall/templates/python-anthropic.tmpl, cli/pkg/aifirewall/templates/python-langchain.tmpl, cli/pkg/aifirewall/templates/python-llamaindex.tmpl, cli/pkg/aifirewall/snippet.go, cli/pkg/aifirewall/provider.go, ai-firewall/internal/api/codec.go, ai-firewall/website/content/docs/sdks/python.md, ai-firewall/website/content/docs/sdks/anthropic-python.md, ai-firewall/website/content/docs/sdks/langchain.md, ai-firewall/website/content/docs/sdks/llamaindex.md, ai-firewall/website/content/docs/sdks/pydantic-ai.md]
-checked: [ai-firewall@339de55, cli@4c8c3b7]
+checked: [vdb-ai-firewall@339de55, cli@4c8c3b7]
 updated: 02 Nov 2026
 ---
 

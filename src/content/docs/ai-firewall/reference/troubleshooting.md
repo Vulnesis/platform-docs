@@ -10,9 +10,9 @@ sources:
   - cli/pkg/aifirewall/checks.go
   - cli/pkg/aifirewall/provider.go
   - cli/pkg/aifirewall/detect.go
-  - ai-firewall/internal/api/handlers.go
-  - ai-firewall/internal/openai/usage.go
-checked: [cli@4c8c3b7, ai-firewall@339de55]
+  - vdb-ai-firewall/internal/api/handlers.go
+  - vdb-ai-firewall/internal/openai/usage.go
+checked: [cli@4c8c3b7, vdb-ai-firewall@339de55]
 updated: 22 Dec 2026
 ---
 

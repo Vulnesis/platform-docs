@@ -4,7 +4,7 @@ nav: Java and Kotlin
 description: "`openai-java` from Java and Kotlin, the community `openai-kotlin` client, and Spring AI pointed at the gateway, with the base-URL quirk of each."
 order: 15
 sources: [ai-firewall/internal/api/server.go, ai-firewall/internal/api/codec.go, ai-firewall/website/content/docs/sdks/java.md, ai-firewall/website/content/docs/sdks/kotlin.md, ai-firewall/website/content/docs/sdks/spring-ai.md]
-checked: [ai-firewall@339de55]
+checked: [vdb-ai-firewall@339de55]
 updated: 02 Nov 2026
 ---
 

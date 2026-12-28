@@ -4,7 +4,7 @@ nav: JavaScript
 description: The OpenAI and Anthropic Node SDKs, LangChain.js and the Vercel AI SDK pointed at the gateway, with streaming and refusal handling.
 order: 14
 sources: [cli/pkg/aifirewall/templates/ts-openai.tmpl, cli/pkg/aifirewall/templates/ts-anthropic.tmpl, cli/pkg/aifirewall/templates/ts-vercel-ai.tmpl, cli/pkg/aifirewall/snippet.go, ai-firewall/internal/api/codec.go, ai-firewall/internal/policy/engine.go, ai-firewall/website/content/docs/sdks/nodejs-typescript.md, ai-firewall/website/content/docs/sdks/anthropic-typescript.md, ai-firewall/website/content/docs/sdks/vercel-ai-sdk.md, ai-firewall/website/content/docs/sdks/langchain.md]
-checked: [ai-firewall@339de55, cli@4c8c3b7]
+checked: [vdb-ai-firewall@339de55, cli@4c8c3b7]
 updated: 02 Nov 2026
 ---
 

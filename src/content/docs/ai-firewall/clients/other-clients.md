@@ -3,7 +3,7 @@ title: Other clients
 description: The two values any OpenAI-compatible client needs, which clients are known to work, which are unverified, and which cannot be routed.
 order: 10
 sources: [ai-firewall/internal/api/server.go, ai-firewall/internal/api/handlers.go, cli/pkg/aifirewall/clients.go, ai-firewall/website/content/docs/coding-agents/other-clients.md]
-checked: [ai-firewall@339de55, cli@4c8c3b7]
+checked: [vdb-ai-firewall@339de55, cli@4c8c3b7]
 updated: 02 Nov 2026
 ---
 

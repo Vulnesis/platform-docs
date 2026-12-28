@@ -3,7 +3,7 @@ title: Windsurf
 description: Windsurf's custom OpenAI-compatible provider can point at the gateway. Its built-in models do not use it.
 order: 8
 sources: [cli/cmd/ai_firewall.go, cli/pkg/aifirewall/clients.go, cli/pkg/aifirewall/detect.go, ai-firewall/website/content/docs/coding-agents/windsurf.md]
-checked: [ai-firewall@339de55, cli@4c8c3b7]
+checked: [vdb-ai-firewall@339de55, cli@4c8c3b7]
 updated: 02 Nov 2026
 ---
 

@@ -4,14 +4,14 @@ nav: Held requests
 description: How the hold for review treats a request, where held tools, MCP servers, skills and clients are listed, how approvals and denials are recorded, and timeouts.
 order: 3
 sources:
-  - ai-firewall/internal/policy/hold.go
-  - ai-firewall/internal/db/hold.go
-  - ai-firewall/internal/db/policy.go
-  - ai-firewall/cmd/ai-firewall/main.go
+  - vdb-ai-firewall/internal/policy/hold.go
+  - vdb-ai-firewall/internal/db/hold.go
+  - vdb-ai-firewall/internal/db/policy.go
+  - vdb-ai-firewall/cmd/ai-firewall/main.go
   - vdb-site/api/internal/handler/ai_firewall_hold.go
   - website/src/components/ai-firewall/AiHoldSettings.vue
   - website/src/pages/resolve/ai-firewall.vue
-checked: [ai-firewall@339de55, vdb-site@1a06d67, website@ad775f3]
+checked: [vdb-ai-firewall@339de55, vdb-site@1a06d67, website@ad775f3]
 updated: 23 Dec 2026
 ---
 

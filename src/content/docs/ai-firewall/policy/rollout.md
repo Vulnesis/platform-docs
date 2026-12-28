@@ -3,13 +3,13 @@ title: Rollout and tuning
 description: Move content and capability rules from flag to redact, strip or block without breaking developers, and narrow a rule that fires on legitimate work.
 order: 17
 sources:
-  - ai-firewall/internal/policy/engine.go
-  - ai-firewall/internal/policy/capability.go
-  - ai-firewall/internal/api/headers.go
-  - ai-firewall/internal/api/evaluate.go
+  - vdb-ai-firewall/internal/policy/engine.go
+  - vdb-ai-firewall/internal/policy/capability.go
+  - vdb-ai-firewall/internal/api/headers.go
+  - vdb-ai-firewall/internal/api/evaluate.go
   - cli/cmd/config_ai_firewall.go
   - cli/pkg/aifirewall/checks.go
-checked: [ai-firewall@339de55, cli@4c8c3b7]
+checked: [vdb-ai-firewall@339de55, cli@4c8c3b7]
 updated: 22 Dec 2026
 ---
 

@@ -3,12 +3,12 @@ title: Alternatives
 description: How the AI Firewall compares with LiteLLM, Portkey, OpenRouter and Cloudflare AI Gateway, when one of them fits better, and how to run them together.
 order: 10
 sources:
-  - ai-firewall/internal/api/proxy.go
-  - ai-firewall/internal/policy/engine.go
-  - ai-firewall/internal/client/client.go
-  - ai-firewall/internal/inventory/inventory.go
-  - ai-firewall/website/content/docs/reference/alternatives.md
-checked: [ai-firewall@e5b028f]
+  - vdb-ai-firewall/internal/api/proxy.go
+  - vdb-ai-firewall/internal/policy/engine.go
+  - vdb-ai-firewall/internal/client/client.go
+  - vdb-ai-firewall/internal/inventory/inventory.go
+  - vdb-ai-firewall/website/content/docs/reference/alternatives.md
+checked: [vdb-ai-firewall@e5b028f]
 updated: 02 Nov 2026
 ---
 

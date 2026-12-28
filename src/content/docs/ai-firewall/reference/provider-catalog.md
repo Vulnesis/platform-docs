@@ -11,10 +11,10 @@ sources:
   - saas/prisma/migrations/20261031000001_ai_firewall_custom_providers/migration.sql
   - vdb-site/api/internal/handler/ai_firewall_provider_validate.go
   - vdb-site/api/internal/handler/entitlements.go
-  - ai-firewall/internal/api/proxy.go
-  - ai-firewall/internal/api/handlers.go
+  - vdb-ai-firewall/internal/api/proxy.go
+  - vdb-ai-firewall/internal/api/handlers.go
   - cli/pkg/aifirewall/provider.go
-checked: [saas@50cedf3, vdb-site@1a06d67, ai-firewall@339de55, cli@4c8c3b7]
+checked: [saas@50cedf3, vdb-site@1a06d67, vdb-ai-firewall@339de55, cli@4c8c3b7]
 updated: 27 Dec 2026
 ---
 

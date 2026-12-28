@@ -4,15 +4,15 @@ nav: Tools
 description: Flag, strip or block the tools an agent offers the model with tool_allow and tool_deny, how allowlist mode works, and when a strip becomes a block.
 order: 13
 sources:
-  - ai-firewall/internal/policy/capability.go
-  - ai-firewall/internal/policy/glob.go
-  - ai-firewall/internal/anthropic/capabilities.go
-  - ai-firewall/internal/openai/capabilities.go
-  - ai-firewall/internal/kiro/capabilities.go
+  - vdb-ai-firewall/internal/policy/capability.go
+  - vdb-ai-firewall/internal/policy/glob.go
+  - vdb-ai-firewall/internal/anthropic/capabilities.go
+  - vdb-ai-firewall/internal/openai/capabilities.go
+  - vdb-ai-firewall/internal/kiro/capabilities.go
   - vdb-api/internal/handler/ai_firewall_rules.go
   - website/src/components/ai-firewall/capability-view.ts
   - website/src/components/ai-firewall/capability-model.ts
-checked: [ai-firewall@339de55, vdb-api@4145f0a, website@ad775f3]
+checked: [vdb-ai-firewall@339de55, vdb-api@4145f0a, website@ad775f3]
 updated: 23 Dec 2026
 ---
 

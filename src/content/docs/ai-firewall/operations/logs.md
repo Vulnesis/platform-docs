@@ -4,12 +4,12 @@ nav: Logs
 description: "The opt-in, metadata-only inference log, how to turn it on, the fields each row holds, what is never recorded, and how to read it."
 order: 2
 sources:
-  - ai-firewall/internal/inference/inference.go
-  - ai-firewall/internal/db/inference_log.go
-  - ai-firewall/internal/api/handlers.go
-  - ai-firewall/internal/api/evaluate.go
-  - ai-firewall/internal/guardian/guardian.go
-  - ai-firewall/internal/openai/usage.go
+  - vdb-ai-firewall/internal/inference/inference.go
+  - vdb-ai-firewall/internal/db/inference_log.go
+  - vdb-ai-firewall/internal/api/handlers.go
+  - vdb-ai-firewall/internal/api/evaluate.go
+  - vdb-ai-firewall/internal/guardian/guardian.go
+  - vdb-ai-firewall/internal/openai/usage.go
   - vdb-site/api/internal/handler/ai_firewall_logs.go
   - vdb-site/api/internal/handler/ai_firewall_log_stats.go
   - vdb-site/api/internal/handler/logs_range.go
@@ -18,7 +18,7 @@ sources:
   - saas/prisma/models/ai-firewall.prisma
   - website/src/components/ai-firewall/OverviewTab.vue
   - website/src/pages/resolve/logs.vue
-checked: [ai-firewall@339de55, vdb-site@1a06d67, vdb-api@4145f0a, cli@c77a7656d, saas@50cedf3, website@ad775f3]
+checked: [vdb-ai-firewall@339de55, vdb-site@1a06d67, vdb-api@4145f0a, cli@c77a7656d, saas@50cedf3, website@ad775f3]
 updated: 28 Dec 2026
 ---
 

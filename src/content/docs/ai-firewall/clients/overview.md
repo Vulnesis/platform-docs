@@ -4,7 +4,7 @@ nav: Overview
 description: Which request surface each AI client speaks, whether `vulnesis ai-firewall install` can wire it, and which of its traffic never reaches the gateway.
 order: 1
 sources: [cli/pkg/aifirewall/clients.go, cli/pkg/aifirewall/provider.go, cli/pkg/aifirewall/config.go, cli/pkg/aifirewall/detect.go, cli/cmd/ai_firewall.go, ai-firewall/internal/api/server.go, ai-firewall/internal/api/handlers.go, ai-firewall/internal/client/client.go, ai-firewall/internal/wire/wire.go, website/src/components/ai-firewall/setup-guide-content.ts]
-checked: [ai-firewall@339de55, cli@4c8c3b7, website@ad775f3]
+checked: [vdb-ai-firewall@339de55, cli@4c8c3b7, website@ad775f3]
 updated: 02 Nov 2026
 ---
 

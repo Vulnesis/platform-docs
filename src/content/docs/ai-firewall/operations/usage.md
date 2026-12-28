@@ -10,8 +10,8 @@ sources:
   - website/src/components/ai-firewall/OverviewTab.vue
   - website/src/components/ai-firewall/GuardrailsTab.vue
   - website/src/components/ai-firewall/GovernTab.vue
-  - ai-firewall/internal/api/handlers.go
-checked: [vdb-site@1a06d67, website@ad775f3, ai-firewall@339de55]
+  - vdb-ai-firewall/internal/api/handlers.go
+checked: [vdb-site@1a06d67, website@ad775f3, vdb-ai-firewall@339de55]
 updated: 22 Dec 2026
 ---
 

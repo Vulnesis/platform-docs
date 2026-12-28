@@ -4,14 +4,14 @@ nav: Models
 description: Allow or deny models per provider or across every provider, how the first allow entry switches a provider into allowlist mode, and how model names match.
 order: 3
 sources:
-  - ai-firewall/internal/api/handlers.go
-  - ai-firewall/internal/db/policy.go
+  - vdb-ai-firewall/internal/api/handlers.go
+  - vdb-ai-firewall/internal/db/policy.go
   - cli/cmd/config_ai_firewall.go
   - cli/pkg/aifirewall/checks.go
   - vdb-api/internal/handler/v2_cli_ai_firewall.go
   - vdb-site/api/internal/handler/ai_firewall_models.go
   - website/src/components/ai-firewall/govern-model.ts
-checked: [ai-firewall@339de55, vdb-api@4145f0a, vdb-site@1a06d67, cli@4c8c3b7, website@ad775f3]
+checked: [vdb-ai-firewall@339de55, vdb-api@4145f0a, vdb-site@1a06d67, cli@4c8c3b7, website@ad775f3]
 updated: 23 Dec 2026
 ---
 

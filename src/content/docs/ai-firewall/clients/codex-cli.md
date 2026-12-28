@@ -3,7 +3,7 @@ title: Codex CLI
 description: Codex speaks only the OpenAI Responses API, which the gateway serves for the `openai` provider. `install codex` adds a model provider to `~/.codex/config.toml`.
 order: 4
 sources: [cli/pkg/aifirewall/config.go, cli/pkg/aifirewall/clients.go, cli/pkg/aifirewall/detect.go, cli/cmd/ai_firewall.go, ai-firewall/internal/api/server.go, ai-firewall/internal/api/codec.go, ai-firewall/internal/client/client.go, saas/prisma/migrations/20260715000002_ai_firewall_wire_apis_enable/migration.sql, ai-firewall/website/content/docs/coding-agents/codex-cli.md]
-checked: [ai-firewall@339de55, cli@4c8c3b7]
+checked: [vdb-ai-firewall@339de55, cli@4c8c3b7]
 updated: 02 Nov 2026
 ---
 

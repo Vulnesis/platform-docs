@@ -7,8 +7,8 @@ sources:
   - cli/cmd/config_ai_firewall.go
   - cli/pkg/aifirewall/templates/sh-curl.tmpl
   - cli/pkg/auth/credentials.go
-  - ai-firewall/internal/api/handlers.go
-checked: [cli@4c8c3b7, ai-firewall@339de55]
+  - vdb-ai-firewall/internal/api/handlers.go
+checked: [cli@4c8c3b7, vdb-ai-firewall@339de55]
 updated: 22 Dec 2026
 ---
 

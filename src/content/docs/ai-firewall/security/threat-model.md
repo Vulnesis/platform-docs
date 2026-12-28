@@ -3,14 +3,14 @@ title: Threat model
 description: What the AI Firewall guarantees, what it does not, and which compromise exposes what, for security review and audit.
 order: 4
 sources:
-  - ai-firewall/internal/api/handlers.go
-  - ai-firewall/internal/api/proxy.go
-  - ai-firewall/internal/netguard/netguard.go
-  - ai-firewall/internal/config/config.go
-  - ai-firewall/internal/client/client.go
-  - ai-firewall/internal/policy/engine.go
+  - vdb-ai-firewall/internal/api/handlers.go
+  - vdb-ai-firewall/internal/api/proxy.go
+  - vdb-ai-firewall/internal/netguard/netguard.go
+  - vdb-ai-firewall/internal/config/config.go
+  - vdb-ai-firewall/internal/client/client.go
+  - vdb-ai-firewall/internal/policy/engine.go
   - vulnesis-ops/edge/kms/src/kms.js
-checked: [ai-firewall@339de55]
+checked: [vdb-ai-firewall@339de55]
 updated: 28 Dec 2026
 ---
 

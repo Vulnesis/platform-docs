@@ -4,7 +4,7 @@ nav: More languages
 description: The base-URL and key settings for the common OpenAI clients in Rust, C#, Ruby, PHP, Elixir, Swift and Dart, with the quirk of each.
 order: 17
 sources: [ai-firewall/internal/api/server.go, ai-firewall/internal/api/handlers.go, ai-firewall/internal/api/codec.go, ai-firewall/website/content/docs/sdks/rust.md, ai-firewall/website/content/docs/sdks/dotnet-csharp.md, ai-firewall/website/content/docs/sdks/ruby.md, ai-firewall/website/content/docs/sdks/php.md, ai-firewall/website/content/docs/sdks/elixir.md, ai-firewall/website/content/docs/sdks/swift.md, ai-firewall/website/content/docs/sdks/dart-flutter.md]
-checked: [ai-firewall@339de55]
+checked: [vdb-ai-firewall@339de55]
 updated: 02 Nov 2026
 ---
 

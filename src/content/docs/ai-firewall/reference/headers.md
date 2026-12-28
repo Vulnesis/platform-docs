@@ -4,13 +4,13 @@ nav: Headers
 description: The X-Vulnetix-Firewall-* headers the gateway sets on responses, the headers it reads from clients, and which headers are never forwarded to the provider.
 order: 4
 sources:
-  - ai-firewall/internal/api/headers.go
-  - ai-firewall/internal/api/handlers.go
-  - ai-firewall/internal/api/proxy.go
-  - ai-firewall/internal/api/nonces.go
-  - ai-firewall/internal/delimiters/delimiters.go
-  - ai-firewall/internal/client/client.go
-checked: [ai-firewall@7958921]
+  - vdb-ai-firewall/internal/api/headers.go
+  - vdb-ai-firewall/internal/api/handlers.go
+  - vdb-ai-firewall/internal/api/proxy.go
+  - vdb-ai-firewall/internal/api/nonces.go
+  - vdb-ai-firewall/internal/delimiters/delimiters.go
+  - vdb-ai-firewall/internal/client/client.go
+checked: [vdb-ai-firewall@7958921]
 updated: 28 Dec 2026
 ---
 

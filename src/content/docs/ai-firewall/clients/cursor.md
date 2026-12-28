@@ -3,7 +3,7 @@ title: Cursor
 description: Cursor's OpenAI base-URL override routes its chat traffic through the gateway. Tab completions and Auto mode do not use it.
 order: 7
 sources: [cli/cmd/ai_firewall.go, cli/pkg/aifirewall/clients.go, cli/pkg/aifirewall/detect.go, ai-firewall/internal/client/client.go, ai-firewall/website/content/docs/coding-agents/cursor.md]
-checked: [ai-firewall@339de55, cli@4c8c3b7]
+checked: [vdb-ai-firewall@339de55, cli@4c8c3b7]
 updated: 02 Nov 2026
 ---
 

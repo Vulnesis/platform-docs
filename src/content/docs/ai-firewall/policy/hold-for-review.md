@@ -3,14 +3,14 @@ title: Hold for review
 description: Hold any tool, MCP server, skill or client that no rule names and nobody has reviewed, until a person approves or denies it or the timeout you set decides.
 order: 11
 sources:
-  - ai-firewall/internal/policy/hold.go
-  - ai-firewall/internal/db/policy.go
-  - ai-firewall/internal/db/hold.go
-  - ai-firewall/internal/api/handlers.go
-  - ai-firewall/cmd/ai-firewall/main.go
+  - vdb-ai-firewall/internal/policy/hold.go
+  - vdb-ai-firewall/internal/db/policy.go
+  - vdb-ai-firewall/internal/db/hold.go
+  - vdb-ai-firewall/internal/api/handlers.go
+  - vdb-ai-firewall/cmd/ai-firewall/main.go
   - vdb-site/api/internal/handler/ai_firewall_hold.go
   - website/src/components/ai-firewall/AiHoldSettings.vue
-checked: [ai-firewall@339de55, vdb-site@1a06d67, website@ad775f3]
+checked: [vdb-ai-firewall@339de55, vdb-site@1a06d67, website@ad775f3]
 updated: 23 Dec 2026
 ---
 

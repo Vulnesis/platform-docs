@@ -4,13 +4,13 @@ nav: Overview
 description: The AI Firewall is a multi-provider LLM gateway that applies your organisation's provider, model, guardrail and agent-capability policy to every request.
 order: 1
 sources:
-  - ai-firewall/README.md
-  - ai-firewall/internal/api/server.go
-  - ai-firewall/internal/api/handlers.go
-  - ai-firewall/internal/plan/plan.go
+  - vdb-ai-firewall/README.md
+  - vdb-ai-firewall/internal/api/server.go
+  - vdb-ai-firewall/internal/api/handlers.go
+  - vdb-ai-firewall/internal/plan/plan.go
   - vdb-api/internal/handler/ai_firewall_rules.go
   - website/src/pages/resolve/ai-firewall-tabs.ts
-checked: [ai-firewall@339de55, vdb-api@4145f0a, website@ad775f3]
+checked: [vdb-ai-firewall@339de55, vdb-api@4145f0a, website@ad775f3]
 updated: 28 Dec 2026
 ---
 

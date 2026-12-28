@@ -3,10 +3,10 @@ title: Block secrets
 description: Refuse requests that carry credentials, keys or connection strings with blocked_pattern rules, starting from the baseline's secret patterns.
 order: 6
 sources:
-  - ai-firewall/internal/policy/engine.go
+  - vdb-ai-firewall/internal/policy/engine.go
   - vdb-api/internal/handler/v2_cli_ai_firewall_baseline.go
   - cli/cmd/config_ai_firewall.go
-checked: [ai-firewall@339de55, vdb-api@4145f0a, cli@4c8c3b7]
+checked: [vdb-ai-firewall@339de55, vdb-api@4145f0a, cli@4c8c3b7]
 updated: 28 Dec 2026
 ---
 

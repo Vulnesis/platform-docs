@@ -3,10 +3,10 @@ title: Custom filters
 description: Match your own identifiers (employee ids, account numbers, ticket references, national ids) with a pii_redact or blocked_pattern rule and your own RE2 pattern.
 order: 8
 sources:
-  - ai-firewall/internal/policy/engine.go
+  - vdb-ai-firewall/internal/policy/engine.go
   - cli/pkg/aifirewall/policy.go
   - vdb-api/internal/handler/v2_cli_ai_firewall.go
-checked: [ai-firewall@339de55, cli@4c8c3b7, vdb-api@4145f0a]
+checked: [vdb-ai-firewall@339de55, cli@4c8c3b7, vdb-api@4145f0a]
 updated: 02 Nov 2026
 ---
 

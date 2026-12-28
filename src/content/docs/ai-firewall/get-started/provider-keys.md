@@ -7,11 +7,11 @@ sources:
   - cli/cmd/ai_firewall_policy.go
   - vdb-api/internal/handler/v2_cli_ai_firewall_key.go
   - vdb-site/api/internal/handler/ai_firewall_byok.go
-  - ai-firewall/internal/api/handlers.go
-  - ai-firewall/internal/api/vaultbundle.go
-  - ai-firewall/internal/config/config.go
+  - vdb-ai-firewall/internal/api/handlers.go
+  - vdb-ai-firewall/internal/api/vaultbundle.go
+  - vdb-ai-firewall/internal/config/config.go
   - website/src/components/ai-firewall/ConnectTab.vue
-checked: [cli@4c8c3b7, vdb-api@4145f0a, vdb-site@1a06d67, ai-firewall@339de55, website@ad775f3]
+checked: [cli@4c8c3b7, vdb-api@4145f0a, vdb-site@1a06d67, vdb-ai-firewall@339de55, website@ad775f3]
 updated: 27 Dec 2026
 ---
 

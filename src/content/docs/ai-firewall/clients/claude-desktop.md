@@ -3,7 +3,7 @@ title: Claude Desktop
 description: Route Claude Desktop through the gateway with its third-party inference setting, which lives in the app and is not written or checked by the CLI.
 order: 3
 sources: [ai-firewall/internal/api/handlers.go, ai-firewall/internal/api/codec.go, ai-firewall/internal/client/client.go, cli/pkg/aifirewall/clients.go, ai-firewall/website/content/docs/coding-agents/claude-desktop.md]
-checked: [ai-firewall@339de55, cli@4c8c3b7]
+checked: [vdb-ai-firewall@339de55, cli@4c8c3b7]
 updated: 02 Nov 2026
 ---
 

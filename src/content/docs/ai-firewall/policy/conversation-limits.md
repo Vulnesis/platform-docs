@@ -3,11 +3,11 @@ title: Conversation limits
 description: Cap the number of messages a request may carry with a max_messages rule, to stop a runaway agent loop, and what is and is not counted.
 order: 10
 sources:
-  - ai-firewall/internal/policy/engine.go
-  - ai-firewall/internal/wire/wire.go
-  - ai-firewall/internal/api/handlers.go
+  - vdb-ai-firewall/internal/policy/engine.go
+  - vdb-ai-firewall/internal/wire/wire.go
+  - vdb-ai-firewall/internal/api/handlers.go
   - vdb-api/internal/handler/v2_cli_ai_firewall_baseline.go
-checked: [ai-firewall@339de55, vdb-api@4145f0a]
+checked: [vdb-ai-firewall@339de55, vdb-api@4145f0a]
 updated: 02 Nov 2026
 ---
 
