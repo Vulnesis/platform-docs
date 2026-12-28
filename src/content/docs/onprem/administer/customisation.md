@@ -29,7 +29,7 @@ Apply a change with `just nixos-switch` on NixOS, or `just up` on other Linux. O
 | More API replicas | 1 | `onprem.api.replicas` / `API_REPLICAS` | set to 1 |
 | [AI](/onprem/components/ai/) | off | set an endpoint under `onprem.processors.ai` | empty the endpoint |
 | [Postgres backups](/onprem/administer/backups/) | off | `onprem.backup.enable = true` / `BACKUP_ENABLE=true`, with a destination | set to false |
-| [Backup mirror](/onprem/administer/backup-mirror/) | off | `onprem.backup.mirror.enable = true` / `BACKUP_MIRROR_ENABLE=true` | set to false, unless the store is on the host |
+| [Backup mirror](/onprem/administer/backup-mirror/) | off | `onprem.backup.mirror.enable = true` / `BACKUP_MIRROR_ENABLE=true` | set to false, unless the store is on the host and `localOnly` is off |
 | [Notifications](/onprem/components/notifications/) | off | `onprem.notify.enable = true` / `NOTIFY_ENABLE=true` | set to false |
 | [Sandbox](/onprem/components/sandbox/) | off | `onprem.sandbox.enable = true` / `SANDBOX_ENABLE=true` | set to false |
 | A single processor | scheduled | | add its name to `onprem.processors.disabled` / `PROCESSORS_DISABLED` |

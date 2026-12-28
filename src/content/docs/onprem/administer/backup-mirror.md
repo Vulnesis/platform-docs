@@ -4,10 +4,10 @@ nav: "Off-site mirror"
 description: "Keep Postgres backups in the stack's own Garage and copy them, encrypted with age public keys, to a second S3-compatible store off the host."
 order: 3.1
 sources: ["onprem-k3s/scripts/backup", "onprem-k3s/scripts/backup-mirror.sh", "onprem-k3s/nix/modules/backup.nix", "onprem-k3s/versions.env", "onprem-k3s/config/example.env", "onprem-k3s/docs/operator-manual.md"]
-checked: ["onprem-k3s@3596b89"]
-updated: "26 Dec 2026"
+checked: ["onprem-k3s@c4666c2"]
+updated: "28 Dec 2026"
 ---
-A store on the host is quick to write to and to restore from, but it goes with the host. With `endpoint` set to `garage`, [backups](/onprem/administer/backups/) go into the stack's own [Garage](/onprem/components/object-store/), and a mirror off the host is required. The mirror also works with a store that is already off the host, as a second encrypted copy.
+A store on the host is quick to write to and to restore from, but it goes with the host. With `endpoint` set to `garage`, [backups](/onprem/administer/backups/) go into the stack's own [Garage](/onprem/components/object-store/), and a mirror off the host is required unless you [keep the store without one](#without-a-mirror). The mirror also works with a store that is already off the host, as a second encrypted copy.
 
 ## How the mirror works
 
@@ -20,6 +20,16 @@ A store on the host is quick to write to and to restore from, but it goes with t
 | Names | object names stay readable; they carry WAL positions and backup times |
 
 The jobs fetch the pinned age release (`AGE_VERSION` in `versions.env`) and check its SHA-256 before anything is sent.
+
+## Without a mirror
+
+Set `onprem.backup.localOnly` to true (`BACKUP_LOCAL_ONLY=true`; false by default) to use `endpoint` `garage` with no mirror. Use it only when another job copies the database off the host, such as a nightly base backup sent elsewhere.
+
+| Event | The local store on its own |
+|---|---|
+| A bad migration or deleted rows | [restore](/onprem/administer/restore/) to any moment inside `BACKUP_RETENTION` |
+| The host is lost | no help; restore from the copy your other job made |
+| The disk that holds both Postgres and Garage fails | no help; restore from that copy |
 
 ## Settings
 
@@ -59,7 +69,7 @@ The jobs fetch the pinned age release (`AGE_VERSION` in `versions.env`) and chec
 3. `just backup check` passes.
 4. [Restore from the mirror](/onprem/administer/restore/#from-the-mirror) once, before you need it.
 
-The deploy refuses a store on this host without a mirror, a mirror on this host, a mirror that is the store itself, and a missing public key.
+The deploy refuses a store on this host that has no mirror and no `localOnly`, a mirror on this host, a mirror that is the store itself, and a missing public key.
 
 ## Related
 
