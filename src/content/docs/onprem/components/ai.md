@@ -5,7 +5,7 @@ description: "Connect your own LLM gateway, SystemOne decision models and embedd
 order: 5
 sources: ["processors.json@7c297161", "onprem-k3s/docs/ai-gateway.md", "onprem-k3s/secrets.tsv", "onprem-k3s/config/example.env"]
 checked: ["vdb-manager@7c297161", "onprem-k3s@a194b46"]
-updated: "16 Dec 2026"
+updated: "27 Dec 2026"
 ---
 AI is optional and off by default. Without it, every processor still imports its source; AI adds inferred fields on top (weaknesses, ATT&CK techniques, affected versions, detection content, cloud resource mappings) and guards one heuristic. Vulnesis-hosted AI is never used on a self-hosted install: you point the processors at a gateway you run. The VDB API makes no AI calls.
 
@@ -59,6 +59,10 @@ SystemOne is a protocol for models that score yes/no statements and never genera
 `EMBED_URL` takes the OpenAI embeddings format: `model` and an `input` array in, `data[].embedding` out. Give the base URL (`/embeddings` is appended) or the full `/embeddings` URL, so it can equal `AI_GATEWAY_URL`. `EMBED_API_KEY` is its own credential, sent as Bearer; on the gateway's host with no key set, the gateway token is used. `EMBED_MODEL` defaults to `baai/bge-large-en-v1.5`. The vectors must have **1024 dimensions**: any other width stops the run with a permanent error.
 
 Only enrich-exploit-embed uses embeddings. It stores the vectors in your database and the API does not serve them. Leave `EMBED_URL` empty unless you use the vectors yourself.
+
+## Proof-of-concept sessions
+
+With the [sandbox](/onprem/components/sandbox/) on, aipoc-session-processor also sends the session model the finding, source files of the public repository and command output. It uses `AIPOC_MODEL` from `AIPOC_BASE_URL` or your LLM gateway.
 
 ## Credentials
 

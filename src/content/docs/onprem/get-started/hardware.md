@@ -4,7 +4,7 @@ description: "Host, disk and memory requirements for the self-hosted data platfo
 order: 4
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/config/example.env", "onprem-k3s/deploy/vdb-api/vdb-api.yaml", "processors.json@7c297161"]
 checked: ["onprem-k3s@5077a5a", "vdb-manager@7c297161"]
-updated: "25 Dec 2026"
+updated: "27 Dec 2026"
 ---
 ## Requirements
 
@@ -29,8 +29,9 @@ The images are x86_64 (linux/amd64).
 | VDB API | 0.5 CPU, 1 GiB per replica | 3 GiB per replica |
 | All processors together | `PROCESSORS_CPU` (default 4) and `PROCESSORS_MEMORY` (default 12 GiB) | the same, as a quota |
 | Object store, k3s, Traefik, cert-manager | about 1 to 2 GiB | |
+| [Sandbox](/onprem/components/sandbox/#sizing), when on | `SANDBOX_CPU` (2) and `SANDBOX_MEMORY` (4 GiB) for each running session | the same, plus 256 MiB for its proxy |
 
-The defaults add up to about 24 GiB of requests and 30 GiB of limits, so they fit a 32 GB host. The k3s reservations (`onprem.k3s.systemReserved` and `kubeReserved`, 3 GiB together) are part of that sum. A 24 GB host meets the requests, which is the minimum. Below the full budget, a task that needs more than the memory left never starts, and the largest task needs 7 GiB. With more than 32 GB, raise Postgres to about 8 GB shared buffers and 20 GB effective cache, and the processor budget to 8 CPU and 16 GiB; the load figures below explain why.
+The defaults, without the sandbox, add up to about 24 GiB of requests and 30 GiB of limits, so they fit a 32 GB host. A sandbox session needs 4 GiB more: on a 32 GB host it waits for processor runs to free that memory, or lower `PROCESSORS_MEMORY` or `SANDBOX_MEMORY`. The k3s reservations (`onprem.k3s.systemReserved` and `kubeReserved`, 3 GiB together) are part of that sum. A 24 GB host meets the requests, which is the minimum. Below the full budget, a task that needs more than the memory left never starts, and the largest task needs 7 GiB. With more than 32 GB, raise Postgres to about 8 GB shared buffers and 20 GB effective cache, and the processor budget to 8 CPU and 16 GiB; the load figures below explain why.
 
 ## Processor load
 

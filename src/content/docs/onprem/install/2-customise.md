@@ -5,7 +5,7 @@ description: "Create your host file, set the required values, choose the optiona
 order: 3
 sources: ["onprem-k3s/hosts/example.nix", "onprem-k3s/docs/operator-manual.md", "onprem-k3s/nix/modules/default.nix"]
 checked: ["onprem-k3s@a194b46"]
-updated: "17 Dec 2026"
+updated: "27 Dec 2026"
 ---
 Everything specific to your site goes in one host file. The shared files stay as upstream wrote them.
 
@@ -41,6 +41,7 @@ Everything specific to your site goes in one host file. The shared files stay as
 | Which processors run, and when | `onprem.processors.disabled`, `onprem.processors.schedules` | [Processors](/onprem/components/processors/) |
 | A gateway for AI clients | `onprem.aiFirewall.enable` | [AI Firewall](/onprem/components/ai-firewall/) |
 | Your own AI endpoints | `onprem.processors.ai.*` | [AI](/onprem/components/ai/) |
+| Sandbox for AI proof-of-concept sessions | `onprem.sandbox.enable` | [Sandbox](/onprem/components/sandbox/) |
 
 5. Commit the host file to your fork. Host files are git-ignored, so add it with `git add -f hosts/vdb1.nix`. Credentials never go in this file; they go in the host's secrets file at [step 5](/onprem/install/5-provision/).
 6. Keep a short record in your fork of each customisation and why you made it.

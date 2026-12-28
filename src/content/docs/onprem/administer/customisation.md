@@ -31,6 +31,7 @@ Apply a change with `just nixos-switch` on NixOS, or `just up` on other Linux. O
 | [Postgres backups](/onprem/administer/backups/) | off | `onprem.backup.enable = true` / `BACKUP_ENABLE=true`, with a destination | set to false |
 | [Backup mirror](/onprem/administer/backup-mirror/) | off | `onprem.backup.mirror.enable = true` / `BACKUP_MIRROR_ENABLE=true` | set to false, unless the store is on the host |
 | [Notifications](/onprem/components/notifications/) | off | `onprem.notify.enable = true` / `NOTIFY_ENABLE=true` | set to false |
+| [Sandbox](/onprem/components/sandbox/) | off | `onprem.sandbox.enable = true` / `SANDBOX_ENABLE=true` | set to false |
 | A single processor | scheduled | | add its name to `onprem.processors.disabled` / `PROCESSORS_DISABLED` |
 | All processors | scheduled | | `onprem.stack.processors = false` |
 | Processor manifest refresh | every 6 hours | `onprem.stack.processorsInterval` | pin `processorsTag` to a commit |
@@ -209,6 +210,10 @@ One address serves every organization on the host, and a running gateway uses a 
 | `onprem.observability.events.envFile` | none | `onprem.notify.hostEnvFile` | the address and token of a notify service that runs elsewhere |
 
 Recipient credentials are the `NOTIFY_*` lines of the secrets file. See [Set up notifications](/onprem/administer/notifications/).
+
+## Sandbox
+
+The `onprem.sandbox.*` options and their `SANDBOX_*` variables are listed in [Sandbox for untrusted code](/onprem/components/sandbox/#settings).
 
 ## Remote access
 

@@ -47,6 +47,7 @@ The host and its pods connect outbound over HTTPS, and use your network's DNS an
 | Package registries, or your mirrors of them | when a client installs through the [Package Firewall](/onprem/components/package-firewall/) | package lists and files |
 | The model providers you use, such as `api.openai.com`, or your own model servers | when a client sends a request through the [AI Firewall](/onprem/components/ai-firewall/) | prompts and answers |
 | Your AI endpoints | when configured | [AI](/onprem/components/ai/) |
+| GitHub and the package registries, and your mirrors | while a [sandbox](/onprem/components/sandbox/#egress-proxy) session runs | cloning the project and installing its dependencies |
 | Your notification recipients | when [notifications](/onprem/components/notifications/) are on and a rule matches | delivering the message |
 
 With IPv6 on, processors connect to a source over IPv6 first and try IPv4 only when that fails, for web requests, the object store, git clones and the database.
