@@ -145,6 +145,8 @@ See [Install step 3](/onprem/install/3-registry/) and [Access](/onprem/get-start
 | `onprem.processors.writeStatementTimeout` | `PROCESSORS_WRITE_STATEMENT_TIMEOUT` | empty (180 seconds) | a longer limit for one write statement, such as `20min`, for Postgres on slow storage |
 | `onprem.processors.queryTimeoutScale` | `PROCESSORS_QUERY_TIMEOUT_SCALE` | empty (no change) | a number from 1 to 20 that multiplies the processors' read query limits, for Postgres on slow storage. Any other value stops the processors step |
 
+`just proc override` and [Headlamp](/onprem/observability/cluster/#processors) can turn a processor on or off, or give it another schedule, without a deployment. That wins over `disabled`, `resumed` and `schedules` until you clear it.
+
 See [Processors](/onprem/components/processors/). The egress proxy of a source is a pair of credentials, not a setting: see [Egress proxy for a source](/onprem/components/processors/#egress-proxy-for-a-source).
 
 ## AI
@@ -247,6 +249,7 @@ The tunnel's run token is the credential `CLOUDFLARE_TUNNEL_TOKEN`. See [Cloudfl
 | `onprem.observability.events.notify` | as `onprem.notify.enable` | send cluster events through the notification service |
 | `onprem.observability.netdata.tailnetPort` | 19999 | Netdata's port on your tailnet |
 | `onprem.observability.headlamp.enable` | true | the cluster dashboard |
+| `onprem.observability.headlamp.operations.enable` | true | [the Vulnesis pages](/onprem/observability/cluster/#processors) in Headlamp |
 | `onprem.observability.headlamp.tailnetPort` | 8443 | Headlamp's port on your tailnet |
 | `onprem.observability.headlamp.wireguard` | follows `onprem.wireguard.enable` | serve Headlamp to [WireGuard peers](/onprem/observability/cluster/#headlamp) |
 | `onprem.observability.headlamp.wireguardPort` | 8080 | Headlamp's port on the tunnel address |

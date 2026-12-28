@@ -11,11 +11,11 @@ The cluster's state is visible two ways: Headlamp in a browser, and `just` recip
 
 ## Headlamp
 
-Headlamp is a web view of Kubernetes: workloads, jobs, logs and events.
+Headlamp is a web view of Kubernetes: workloads, jobs, logs and events. Its Vulnesis section adds pages for the processors and what they recorded.
 
 | | |
 |---|---|
-| Open | `just headlamp`, then `http://localhost:8080`. The recipe prints a login token, then holds an SSH tunnel open; Ctrl-C closes it |
+| Open | `just headlamp`, then `http://headlamp.localhost:8080`. The recipe prints a login token, then holds an SSH tunnel open; Ctrl-C closes it |
 | Another local port | `just headlamp PORT` |
 | Listens on | inside the cluster; with WireGuard on, also the host's tunnel address |
 | Over WireGuard | `http://10.77.0.1:8080` (the host's `onprem.wireguard.address`), for listed peers only, with no SSH session. It asks for the login token, which `just headlamp` prints. On with `onprem.wireguard.enable`; `onprem.observability.headlamp.wireguard = false` turns it off |
@@ -25,7 +25,39 @@ Headlamp is a web view of Kubernetes: workloads, jobs, logs and events.
 
 The login token grants full control of the cluster. Treat it as a credential: do not paste it into chat or tickets.
 
-What to look at:
+Use `headlamp.localhost`, not `localhost`. To a browser every port of one host name is the same site, so with `localhost` a page on another local port could use your Headlamp session.
+
+### Processors
+
+Every processor of the release, with its state, what it is waiting for, its schedule, last success and recent runs.
+
+| Action | Effect |
+|---|---|
+| Run now | starts one run at once; the schedule stays as it is |
+| Turn off, Turn on | stops the schedule or resumes it. A run in progress goes on to its end |
+| Schedule | sets your own five-field cron, in UTC |
+| Clear override | goes back to your settings |
+
+A change is an override. It wins over [your processor settings](/onprem/administer/customisation/#processors), takes effect at once, and stays through every apply and switch until you clear it. `just proc override` lists, sets and clears them on the command line.
+
+An override never starts a processor that lacks a credential, or one that needs the sandbox or a key service. During a database ingest it is saved and takes effect afterwards.
+
+### Feeds and checkpoints
+
+What the processors recorded in the database: the checkpoint of each source, archives and the files in them that failed, logged requests, and AI enrichment outcomes. It only reads. `just feeds` prints the same.
+
+It needs a VDB API release with the `admin` command. With an older one the page says so; update `onprem.images.vdbApiTag`.
+
+### Access and audit
+
+There is one login token, and everyone who holds it is a full administrator. When someone who knows it leaves, run `just headlamp-token-reset`: the old token stops working at once. Deleting only its Secret does not help, because Kubernetes makes the same token again.
+
+The host records every change, and every command run in a pod, made with that token or with `kubectl` on the host. The log is `/var/lib/rancher/k3s/server/logs/audit.log`, readable by root only, kept for 30 days and 500 MB at most. It holds who, when and what, with the arguments of a command, and never the content of an object. Everyone who uses the shared token appears under one name.
+
+### Views
+
+
+The rest of Headlamp shows the cluster itself. What to look at:
 
 | View | Namespace | Why |
 |---|---|---|
@@ -77,6 +109,7 @@ Each runs from your workstation with `HOST` set.
 |---|---|
 | `just nixos-status` | the state of each stack part and the end of the deploy log |
 | `just logs` | the live logs of the stack parts and k3s |
+| `just feeds` | what the processors recorded: checkpoints, archives, enrichment outcomes |
 | `just proc status` | every processor: schedule, state, last success, and any missing credential |
 | `just verify` | a pass or fail for each layer: host, database, object store, API, processors |
 | `just verify-from-here` | whether ports 80 and 443 answer from outside the host |

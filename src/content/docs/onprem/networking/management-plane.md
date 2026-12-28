@@ -33,7 +33,7 @@ Port 6443 is not open to the network. Use `just k` followed by kubectl arguments
 |---|---|---|
 | Status page | each service: up or down, history, response time | `just status-page`, then `http://localhost:8090` |
 | Netdata | the host: CPU, memory, disks, network, containers | `just netdata`, then `http://localhost:19999` |
-| Headlamp | the cluster: workloads, jobs, logs, events | `just headlamp`, then `http://localhost:8080` with the token it prints |
+| Headlamp | the cluster: workloads, jobs, logs, events | `just headlamp`, then `http://headlamp.localhost:8080` with the token it prints |
 
 Netdata's dashboard is off until you turn it on with [`just netdata-dashboard`](/onprem/observability/netdata-access/#quick-start). All three are carried to your workstation by an SSH tunnel. Close the tunnel with Ctrl-C. With WireGuard on, its peers can also open the status page, Netdata and Headlamp directly at the host's tunnel address, ports 8090, 19999 and 8080. [Status page access](/onprem/observability/status-access/) covers every way to reach the status page, a public name included. [Netdata access](/onprem/observability/netdata-access/) covers every way to reach Netdata, including Netdata Cloud for viewing from anywhere, and [Observability](/onprem/observability/overview/) describes what to watch in each.
 
