@@ -1,13 +1,13 @@
 ---
 title: Plans and add-ons
-description: The Resolve Platform plans, the Package Firewall and Guardian Intel+ add-ons, how a locked feature answers, the Billing page, and invoice recipients.
+description: The Resolve Platform plans and add-ons, how a locked feature answers, the Billing page, and invoice recipients.
 order: 1
 sources: [vdb-site/docs/addons.md, vdb-site/api/internal/handler/addons.go, vdb-site/api/internal/handler/addons_checkout.go, vdb-site/api/internal/handler/billing.go, vdb-site/api/internal/handler/entitlements.go, vdb-site/api/main.go, website/src/pages/resolve/billing.vue, website/src/shared/addons.ts, website/src/shared/plan-feature-addons.json, website/src/shared/plan-feature-tiers.json, website/src/components/account-logs/billing-model.ts, cli/AGENTS.md]
 checked: [vdb-site@d2ea72f23, website@7f3b734cd, cli@v4.17.1]
-updated: 25 Nov 2026
+updated: "29 Dec 2026"
 ---
 
-An organisation is on one Resolve Platform plan, and can add the Package Firewall and Guardian Intel+ add-ons on top. This page covers what each one unlocks, how a locked feature answers, and where to manage billing. Everything here is on **Billing** in the Resolve Platform ([www.vulnes.is/resolve/billing](https://www.vulnes.is/resolve/billing)).
+An organisation is on one Resolve Platform plan, and can add the Package Firewall, Guardian Intel+ and deeper malware analysis add-ons on top. This page covers what each one unlocks, how a locked feature answers, and where to manage billing. Everything here is on **Billing** in the Resolve Platform ([www.vulnes.is/resolve/billing](https://www.vulnes.is/resolve/billing)).
 
 ## Plans
 
@@ -26,12 +26,13 @@ Which features need which plan is listed with each feature. For the organisation
 
 ## Add-ons
 
-An add-on is its own Stripe subscription, bought on top of the plan. Enterprise includes every add-on with no purchase.
+An add-on is its own Stripe subscription, bought on top of the plan. Enterprise includes these add-ons with no purchase; deeper malware analysis stays off there until an owner or admin [turns it on](/malware/guides/submit-a-file/#turn-it-on).
 
 | Add-on | `kind` | Price | Unlocks |
 |---|---|---|---|
 | Package Firewall | `package_firewall` | $125 / month | Every Package Firewall registry except the pkg.go.dev API (`go-dev`) and the AUR (`aur`), which are free on every plan |
 | Guardian Intel+ | `soc_intelligence` | $399 / month | Attack surface, detection rule feeds and sensor provisioning |
+| Deeper malware analysis | `malscan_detonation` | $65 / month | Up to 500 [submitted files](/malware/guides/submit-a-file/) a month are run to see what they do. Any plan |
 
 Guardian Intel+ was called SOC Intelligence; the `kind` is unchanged. It opens its features on any plan, Community included, and a plan above the floor still needs it. Enterprise includes it. Below the floor you get the floor's caps (one feed per format, as on Pro).
 
@@ -107,6 +108,7 @@ The CLI never decides entitlement itself. On a `402` or a `planLocked` answer, t
 |---|---|
 | `enforced` | Whether add-on rules are applied to your requests. The Resolve Platform locks a page only when `enforced` is true and `entitled` is false. |
 | `pending` | A checkout started in the last ten minutes has not produced a subscription yet |
+| `malscanDetonation` | Deeper malware analysis, in the same shape |
 | `entitled` | You hold the add-on |
 | `source` | `stripe` (bought), `grant` (granted by Vulnesis) or `enterprise` (included in the plan). Empty when not entitled. |
 | `status` | The subscription status. Enterprise reports `active`. |
@@ -129,7 +131,7 @@ Base URL `https://www.vulnes.is/api/site/v1/`. Except for `GET /v1/billing/addon
 
 `POST /v1/billing/portal` takes `{"flow", "subscriptionId", "returnUrl"}`. `flow` is `payment_method_update`, `subscription_update`, `subscription_cancel`, or empty for the portal's home page. The two subscription flows need `subscriptionId`. When Stripe refuses a flow, the portal opens at its home page and `fallback` is true.
 
-`POST /v1/billing/addons/checkout` takes `{"kind": "package_firewall" | "soc_intelligence", "returnUrl"}`. Stripe returns you to `returnUrl` with `?addon=<kind>&checkout=success` or `cancel`.
+`POST /v1/billing/addons/checkout` takes `{"kind": "package_firewall" | "soc_intelligence" | "malscan_detonation", "returnUrl"}`. Stripe returns you to `returnUrl` with `?addon=<kind>&checkout=success` or `cancel`.
 
 | Status | Meaning |
 |---|---|
