@@ -5,7 +5,7 @@ description: Plan config documents, confirm and apply exactly that plan in one t
 order: 3
 sources: [cli/cmd/config_engine.go, cli/cmd/config_engine_client.go, cli/cmd/config_engine_test.go, vdb-site/api/internal/handler/config_engine.go, vdb-site/api/internal/config/engine.go]
 checked: [cli@c77a7656d, vdb-site@b424ae4]
-updated: 28 Dec 2026
+updated: "29 Dec 2026"
 ---
 
 `vulnesis config apply` makes a plan as [`vulnesis config plan`](/platform-iac/cli/plan/) does, prints it, asks for confirmation, and then applies exactly that plan. Added in CLI v3.155.0. From CLI v4.0.0, with no `-f`, it also reads the well-known files; see [Migrating from v3 to v4](/cli/get-started/migrating-to-v4/).
@@ -73,6 +73,10 @@ vulnesis config apply -f service-accounts.yaml --credentials-file ./credentials.
 ```
 
 If a key was not captured, rotate it in the Resolve Platform for a new one.
+
+The file is JSON, readable by you only (mode `0600`), with one entry per account: `kind`, `name`, `principal`, `principalUuid`, `apiKey` and `secret`. `apiKey` is written `<uuid>:<key>`. The [AI Firewall](/ai-firewall/clients/overview/) takes only the part after the colon as the key, and the account's `principalUuid`, not the organisation's, in its address.
+
+At the hosted AI Firewall a new key works right after apply. After the account is deleted, its key stops within about a minute.
 
 ## When the state moved (409)
 

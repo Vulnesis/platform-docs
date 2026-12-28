@@ -12,7 +12,7 @@ sources:
   - vdb-site/api/internal/handler/ai_firewall_providers.go
   - vdb-site/api/internal/handler/ai_firewall_provider_validate.go
 checked: [vdb-ai-firewall@339de55, vdb-api@4145f0a, vdb-site@1a06d67, cli@4c8c3b7]
-updated: 23 Dec 2026
+updated: "29 Dec 2026"
 ---
 
 Provider policy decides which upstream vendors the organisation may reach through the gateway. It is checked before the request body is read, so a denied provider never sees the request and costs nothing to enforce.
@@ -113,7 +113,7 @@ vulnesis ai-firewall get
 vulnesis ai-firewall status
 ```
 
-`get` lists every provider with its org policy (`default (allow)`, `allow` or `deny`) and model count. `status` adds whether a key is stored and which environment variables wire it locally.
+`get` lists every provider with its org policy (`default (allow)`, `allow` or `deny`) and model count. Models that only return decisions and cannot chat are left out of the count and of the allow and deny entries. `status` adds whether a key is stored and which environment variables wire it locally.
 
 ## Related
 
