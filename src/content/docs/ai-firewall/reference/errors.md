@@ -134,7 +134,7 @@ All four use `type: "invalid_request_error"` and code `invalid_api_key`.
 | 502 | `upstream_redirect` | `provider endpoint redirected; redirects are not followed` | A custom provider answered 301, 302, 303, 307 or 308 |
 | 502 | `answer_unreadable` | `the provider's answer could not be checked against your organisation's rules` | A rule reads answers and this one could not be read, so it was not passed on |
 | 503 | none | `authentication backend unavailable` | The org secret could not be resolved. Authentication never fails open. |
-| 503 | none | `policy backend unavailable` | Policy could not be loaded and `FAIL_OPEN` is off (the default) |
+| 503 | none | `policy backend unavailable` | Policy could not be loaded |
 | 503 | none | `provider backend unavailable` | The provider catalog could not be loaded |
 | 503 | none | `model catalog unavailable` | `GET /v1/models` could not read the catalog |
 

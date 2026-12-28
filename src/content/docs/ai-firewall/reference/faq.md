@@ -36,7 +36,7 @@ The gateway decrypts it to send it to the provider, and no API returns it. A dat
 
 ## Does it add latency?
 
-The gateway reads the body, runs the rules (regex and glob matching) and makes one upstream call from Australia. Policy, provider and key lookups are cached. The network path through Australia is usually the larger cost for clients and providers far from it.
+The gateway reads the body, runs the rules (regex and glob matching) and makes one upstream call, usually from the Cloudflare location nearest to the client. Policy, provider and key lookups are already there. The first call of a key after a day without use takes longer, a second or more, because the key is checked first.
 
 ## What happens if the gateway is down?
 

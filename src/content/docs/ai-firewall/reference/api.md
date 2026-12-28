@@ -61,7 +61,7 @@ x-api-key: <vulnesis api key>
 
 `Authorization` is used when it starts with `Bearer `; otherwise `x-api-key` is read. The key is `hex(HMAC-SHA256(key = principal's secret, message = principal UUID))`, compared case-insensitively. It is verified against the UUID in the URL, so the URL must carry the UUID the key was derived from: for a Business member or service account that is its own principal UUID, not the team's. The policy that applies is the tenant's (the organisation the principal belongs to).
 
-Authentication never fails open. A transient failure to resolve the secret is `503 authentication backend unavailable`, whatever `FAIL_OPEN` says. Resolved secrets are cached for `ORG_SECRET_CACHE_TTL` (60 s), which is how long a regenerated key can take to stop working.
+Authentication never fails open. A key the gateway has not seen in the last 24 hours is checked with the sign-in service before the request goes on; if that service cannot be reached, the answer is `503 authentication backend unavailable`. A key it has seen is checked again in the background, so an outage of the sign-in service does not stop clients that work today. A regenerated or revoked key stops working within about 1.5 minutes, or up to 24 hours while our own systems are down.
 
 Your provider's own key never appears in a request. It is stored once per organisation and provider; see [Provider keys](/ai-firewall/get-started/provider-keys/).
 
@@ -70,17 +70,17 @@ Your provider's own key never appears in a request. It is stored once per organi
 For an inference request, in order:
 
 1. Request id assigned.
-2. Provider resolved from the slug (`404 unknown_provider`, `403 provider_disabled`); surface checked (`404 unsupported_api`).
+2. Provider resolved from the slug (`403 provider_disabled`; an unknown slug is `404 unknown_provider` after step 3, because it can be a custom provider, and `401` without a valid key); surface checked (`404 unsupported_api`).
 3. Caller authenticated (`401`, `503`).
 4. Provider policy: `deny` (Pro and above) is `403 provider_denied`; no stored key is `403 provider_key_missing`.
 5. Body read (8 MiB limit) and parsed; `model` required.
 6. Model policy (Pro and above): `403 model_denied` or `model_not_allowed`.
-7. Guardrails and capability rules loaded (Business and above), cached per tenant for `POLICY_CACHE_TTL` (30 s). A load failure is `503` unless `FAIL_OPEN=true`.
+7. Guardrails and capability rules applied (Business and above). If they cannot be loaded, the answer is `503`.
 8. Capabilities recorded in the [inventory](/ai-firewall/operations/inventory/), before the decision, so blocked requests are recorded too.
 9. Sealed blocks checked; the engine evaluates; holds recorded.
 10. Block: `403` with the rule's code. Otherwise the decision headers are set and the possibly rewritten body is forwarded with the decrypted provider key.
 
-A policy change can therefore take up to 30 seconds to reach every request.
+A policy change takes about 1.5 minutes to reach every request. See [When a policy change takes effect](/ai-firewall/policy/overview/#when-a-policy-change-takes-effect).
 
 ## Streaming
 
@@ -129,15 +129,14 @@ The status is `200` whatever the decision.
 | Limit | Value |
 |---|---|
 | Request body | 8 MiB, else `413 request_too_large` |
-| Upstream timeout, non-streaming | `REQUEST_TIMEOUT`, 120 s |
+| Upstream timeout, non-streaming | 120 s |
 | Rate limits, quotas, spend caps | None. A `429` comes from the provider. |
-| Policy cache | `POLICY_CACHE_TTL`, 30 s |
-| Provider catalog cache | `PROVIDER_CACHE_TTL`, 5 min |
-| Decrypted provider key cache | `BYOK_KEY_CACHE_TTL`, 15 min, keyed by ciphertext |
-| Org secret cache | `ORG_SECRET_CACHE_TTL`, 60 s |
-| Inventory write window | `INVENTORY_CACHE_TTL`, 1 h, up to `INVENTORY_CACHE_MAX` 50,000 configurations |
-| Capabilities recorded per observation | `INVENTORY_MAX_CAPS`, 512 |
-| Fail open on policy load error | `FAIL_OPEN`, `false` |
+| Policy or provider change, until it applies everywhere | about 1.5 minutes |
+| Decrypted provider key kept in memory | 15 min, keyed by ciphertext |
+| Verified sign-in kept | 24 h, confirmed again in the background after 15 min |
+| Inventory write window | 1 h for each configuration |
+| Capabilities recorded per observation | 512 |
+| Policy cannot be loaded | `503` |
 
 These are the hosted gateway's settings, listed so their effect is predictable. They are not configurable per organisation.
 

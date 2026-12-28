@@ -76,7 +76,7 @@ Prove the path end to end with a canary rule: [Verify](/ai-firewall/get-started/
 - **The pattern does not compile.** The gateway skips it while it shows as enabled. `status` warns with `guardrail_pattern_invalid`; `apply` refuses the file. RE2 has no lookahead or lookbehind: `orgUuid=\S+` blocks the same requests as `(?<=orgUuid=)\S+`.
 - **The rule is disabled**, or several baseline rules ship disabled.
 - **The plan.** Guardrails need Business, provider and model policy need Pro. Below them the rules are stored and not applied.
-- **The cache.** A new or changed rule reaches the gateway within 30 seconds.
+- **It is too soon.** A new or changed rule reaches every gateway location within about 1.5 minutes.
 - **The client was never wired.** See above.
 
 ## A rule fires too often

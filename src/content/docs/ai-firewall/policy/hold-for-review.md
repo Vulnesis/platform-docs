@@ -87,7 +87,7 @@ Each settlement publishes `capability.hold_expired` to the Software Factory, so 
 
 ## Cost on the request path
 
-The hold setting and approvals are loaded in the same query as the guardrails and share their 30-second cache. Holds are recorded after the decision, off the request path. Approvals and settings changes therefore take up to 30 seconds to reach the gateway.
+The hold setting and approvals are part of the same policy copy as the guardrails. Holds are recorded after the decision, off the request path. Approvals and settings changes take about 1.5 minutes to reach every gateway location.
 
 ## Related
 

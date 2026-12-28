@@ -21,11 +21,11 @@ updated: 28 Dec 2026
 | Prompts and completions are not stored | No content column in the log table; responses are relayed, not buffered. See [Data handling](/ai-firewall/security/data-handling/). |
 | A database dump does not yield provider keys | Keys are KMS ciphertext bound to organisation and provider by encryption context. See [Key custody](/ai-firewall/security/key-custody/). |
 | Your Vulnesis key never reaches the provider | `Authorization` and `x-api-key` are stripped before the provider's own credential headers are added |
-| Authentication fails closed | A failure to resolve the secret is `503`, whatever `FAIL_OPEN` says |
-| Policy fails closed | A failure to load guardrails is `503` while `FAIL_OPEN` is `false`, the hosted default |
+| Authentication fails closed | A key that cannot be checked is `503`. A key confirmed in the last 24 hours keeps working while the sign-in service is unreachable. |
+| Policy fails closed | A failure to load the policy is `503` |
 | No bypass for a valid key | Every inference route runs the same pipeline, including `count_tokens`. There is no exemption list or bypass header. |
 | Guardrail matches never record content | A violation holds rule name, type, action and a generic detail |
-| Custom provider endpoints cannot reach internal networks | `https` only; the resolved address is checked on every connection; redirects are not followed |
+| Custom provider endpoints cannot reach internal networks | `https` only; IP addresses and Vulnesis's own hosts are refused; requests go out over the public internet only, from Workers with no route to a private network; redirects are not followed |
 
 ## Not guaranteed
 
@@ -52,7 +52,7 @@ updated: 28 Dec 2026
 | The provider | Whatever it retains | Its own copy | n/a |
 | The gateway operator | In flight | Decryptable | Writable |
 
-A leaked Vulnesis key is revoked by regenerating the secret; the gateway stops accepting it within 60 seconds. One revocation cuts off every client using it.
+A leaked Vulnesis key is revoked by regenerating the secret; the gateway stops accepting it within about 1.5 minutes, or up to 24 hours while our own systems are down. One revocation cuts off every client using it.
 
 ## Related
 

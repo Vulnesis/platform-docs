@@ -43,8 +43,8 @@ The same key also encrypts each organisation's HMAC secret (context `secretKind=
 
 ## Using a key
 
-1. Each request reads the organisation's ciphertext fresh from the database.
-2. The decrypted value is cached in the gateway's memory for up to 15 minutes, keyed by the ciphertext. A replaced key has a new ciphertext, so it is used on the next request.
+1. The gateway works from a copy of the organisation's policy, which holds the ciphertext. A changed key reaches every location within about 1.5 minutes.
+2. The decrypted value is cached in the gateway's memory for up to 15 minutes, keyed by the ciphertext. A replaced key has a new ciphertext, so its old value is not reused.
 3. If the value is a vault bundle, the gateway picks the key granted to the principal whose Vulnesis key made the call and checks its expiry on every request (`403 vault_no_grant`, `403 vault_key_expired`).
 4. The key is rendered into the provider's credential headers (`Authorization: Bearer`, or `x-api-key` for Anthropic). The caller's `Authorization` and `x-api-key` headers are removed first, so the Vulnesis key never reaches the provider.
 
@@ -65,9 +65,9 @@ The provider key is not written to a log, a trace or an error message. A decrypt
 
 | Action | Command | Takes effect |
 |---|---|---|
-| Rotate a provider key | `vulnesis ai-firewall key set openai --from-env NEW_OPENAI_KEY` | Next request |
-| Revoke a provider key | `vulnesis ai-firewall key remove openai` | Next request: `403 provider_key_missing` |
-| Revoke a Vulnesis API key | Regenerate the secret on the [Account page](https://www.vulnes.is/resolve/account) | Up to 60 seconds, the gateway's secret cache |
+| Rotate a provider key | `vulnesis ai-firewall key set openai --from-env NEW_OPENAI_KEY` | Within about 1.5 minutes. Keep the old key valid at the provider until then. |
+| Revoke a provider key | `vulnesis ai-firewall key remove openai` | Within about 1.5 minutes: `403 provider_key_missing` |
+| Revoke a Vulnesis API key | Regenerate the secret on the [Account page](https://www.vulnes.is/resolve/account) | Within about 1.5 minutes; up to 24 hours while our own systems are down |
 
 `key set` reads the key from `--from-env <VAR>`, `--stdin` or `--key <value>`. `--key` warns, because the key lands in shell history and the process list.
 

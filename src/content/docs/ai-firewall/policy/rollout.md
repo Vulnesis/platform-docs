@@ -60,7 +60,7 @@ curl -s "https://guardrails.vulnes.is/guardrails/$VULNESIS_ORG_ID/v1/evaluate" \
   -d '{"model":"test","messages":[{"role":"user","content":"why does postgres://svc:hunter2@db.internal:5432/prod time out?"}]}'
 ```
 
-The answer is always `200`, with `decision`, `violations` and, unless blocked, the rewritten `body`. Allow 30 seconds after a rule change before testing, for the gateway's policy cache.
+The answer is always `200`, with `decision`, `violations` and, unless blocked, the rewritten `body`. Allow about 1.5 minutes after a rule change before testing.
 
 ## Rung 2 and 3: promote
 

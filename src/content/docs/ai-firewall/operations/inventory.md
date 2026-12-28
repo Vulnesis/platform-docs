@@ -40,7 +40,7 @@ A row is keyed by organisation, kind, identity and client: the same MCP server r
 
 ## How it is written
 
-The gateway hashes each request's capability set together with the client and remembers the hashes it has already written. An unchanged configuration is written once per `INVENTORY_CACHE_TTL` (1 hour), so `lastSeenAt` can lag by up to an hour. At most 512 capabilities are recorded per observation. Capabilities are recorded before the policy decision, so a blocked request still appears, and first sightings are published to Software Factory as source events.
+The gateway hashes each request's capability set together with the client and remembers the hashes it has already written. An unchanged configuration is written once per hour, so `lastSeenAt` can lag by up to an hour. At most 512 capabilities are recorded per observation. Capabilities are recorded before the policy decision, so a blocked request still appears, and first sightings are published to Software Factory as source events.
 
 ## AI Firewall app
 

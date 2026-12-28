@@ -20,7 +20,7 @@ The gateway has no region setting. It cannot make inference happen inside a juri
 | Limit | Detail |
 |---|---|
 | No region pinning | No per-request region, no EU-only endpoint, no residency flag |
-| The gateway's own location | Australia, on infrastructure Vulnesis operates. Every request passes through Cloudflare's network and the gateway. |
+| The gateway's own location | Cloudflare's network, usually the location nearest to the client; for Fireworks, near its US region. You cannot choose or pin it. The log and policy database is in Australia and holds no prompt or answer. |
 | Default allow | A provider with no policy entry is allowed. There is no switch that denies every provider not listed. |
 | Organisation-wide only | One policy per organisation. There is no per-team or per-project policy; use separate organisations. |
 | Plan | Provider and model policy are enforced only on Pro and above. On Community the entries are stored and not applied. |

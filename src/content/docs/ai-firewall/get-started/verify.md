@@ -59,7 +59,7 @@ vulnesis ai-firewall policy guardrail canary \
 
 The client should show a `403` with `code: request_blocked` and `blocked_by: canary`. Errors come back in the client's own dialect, so Claude Code prints the message instead of a bare status. A normal answer means that client is not going through the gateway; go back to `status` and look at its base URL.
 
-Guardrail changes reach the gateway within 30 seconds, the policy cache lifetime. Remove the canary afterwards with `vulnesis ai-firewall policy guardrail canary --uuid <uuid> --delete`, taking the UUID from `vulnesis ai-firewall get -o json`.
+Guardrail changes reach every gateway location within about 1.5 minutes. Remove the canary afterwards with `vulnesis ai-firewall policy guardrail canary --uuid <uuid> --delete`, taking the UUID from `vulnesis ai-firewall get -o json`.
 
 ## 4. Test rules without calling a provider
 

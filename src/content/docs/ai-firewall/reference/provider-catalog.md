@@ -94,7 +94,7 @@ An organisation on Pro or above can register its own endpoint on the [Connect](h
 | Behaviour | Detail |
 |---|---|
 | Visibility | Only the owning organisation. Another organisation using the slug gets `404 unknown_provider`, the same answer as a slug that does not exist. |
-| Address check | Repeated on every connection, on the address the name resolves to then, so DNS rebinding cannot reach a private, loopback, link-local, CGNAT or metadata address. A refused connection is `502 upstream_blocked`. |
+| Address check | IP addresses and the hosts of Vulnesis itself are refused when the provider is saved and on every request. Requests go out over the public internet only, from Workers with no route to a private network. |
 | Redirects | Never followed and never relayed: `502 upstream_redirect` |
 | Deleting | Not plan-gated. The provider's vault keys are revoked first; if that fails nothing is deleted (`502`). |
 

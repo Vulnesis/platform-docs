@@ -34,7 +34,7 @@ Each step either passes the request on or answers it. Status codes and `code` va
 
 | Step | Check | Refusal |
 |---|---|---|
-| 1 | The provider slug in the path resolves for this organisation | `404 unknown_provider` |
+| 1 | The provider slug in the path resolves for this organisation. Custom providers are looked up after step 4, so without a valid key an unknown slug is `401`. | `404 unknown_provider` |
 | 2 | The provider is enabled in the catalog | `403 provider_disabled` |
 | 3 | The provider serves the surface the route speaks (chat, responses, messages, kiro) | `404 unsupported_api` |
 | 4 | The Vulnesis API key is valid for the org UUID in the path | `401 invalid_api_key`, or `503` when the auth backend is unreachable |
@@ -81,7 +81,7 @@ An organisation that downgrades keeps its rules. The gateway stops applying them
 
 ## When a policy change takes effect
 
-Guardrails, capability rules, hold settings and review approvals are cached per tenant for 30 seconds (`POLICY_CACHE_TTL`). Provider and model policy are read on every request. Allow up to 30 seconds after saving a guardrail before you test it.
+The gateway runs in many locations, and each works from a copy of your organisation's policy: guardrails, capability rules, hold settings, approvals, provider and model policy, and the encrypted provider keys. A saved change reaches every location within about 1.5 minutes. If the gateway misses the notice of a change, its check of every organisation once a minute picks it up, and the change takes up to about 2.5 minutes. Wait that long before you test a rule.
 
 ## Failure behaviour
 
@@ -89,7 +89,7 @@ Guardrails, capability rules, hold settings and review approvals are cached per 
 |---|---|
 | Authentication | `503`. Never fails open. |
 | Provider or model policy lookup | `503`. Never fails open. |
-| Guardrail load | `503 policy backend unavailable`. The hosted gateway runs with `FAIL_OPEN=false`; with `FAIL_OPEN=true` the request would proceed with no guardrails. |
+| Guardrail load | `503 policy backend unavailable`. The request is never forwarded without its rules. |
 
 ## Where to configure each layer
 

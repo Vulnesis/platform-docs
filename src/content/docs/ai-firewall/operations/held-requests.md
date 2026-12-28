@@ -48,13 +48,13 @@ An owner or admin approves or denies. Other members get `403 only an owner or ad
 | Approve | The hold row becomes `allowed` | The capability passes from then on. No `*_allow` rule is written, so approving one MCP server does not put the MCP family into allowlist mode. |
 | Deny | The hold row becomes `denied`, and a guardrail named `Denied on review: <identity>` is created: rule type `tool_deny`, `mcp_deny`, `skill_deny` or `client_deny`, action `block`, pattern the identity, priority 100 | Requests carrying it are refused with `tool_denied`, `mcp_denied`, `skill_denied` or `client_denied` |
 
-The decision applies to the capability for every client, not only the one it was first seen from. It also closes the capability's Software Factory sighting and review card. The gateway's policy cache is 30 seconds, so a decision can take that long to take effect.
+The decision applies to the capability for every client, not only the one it was first seen from. It also closes the capability's Software Factory sighting and review card. A decision takes effect everywhere within about 1.5 minutes.
 
 To undo a denial, delete the `Denied on review: …` rule on the [Rules › All agent rules](https://ai-firewall.vulnes.is/agent-rules) page, or with `vulnesis ai-firewall policy guardrail "<name>" --uuid <uuid> --delete`.
 
 ## The timeout
 
-The hold policy sets `holdTimeoutMinutes` (0 to 10080, that is up to 7 days; 0 means no timeout) and `holdTimeoutAction`. Once a minute each gateway instance settles holds past their expiry, up to 200 at a time:
+The hold policy sets `holdTimeoutMinutes` (0 to 10080, that is up to 7 days; 0 means no timeout) and `holdTimeoutAction`. Once a minute the gateway settles holds past their expiry, up to 200 at a time:
 
 | `holdTimeoutAction` | Hold becomes | Also |
 |---|---|---|

@@ -67,7 +67,7 @@ The gateway reads the stored value on every request, so the next request through
 
 - **KMS envelope encryption.** The value is encrypted by the Vulnesis key service under an encryption context naming the organisation and the provider. The key service enforces the context on decrypt, so a ciphertext copied into another organisation's row does not decrypt.
 - **Write-only.** No API returns a stored key. The CLI and the Resolve Platform can tell you only whether one is stored (`hasKey`) and when it was last changed (`keyUpdatedAt`).
-- **Decrypted just in time.** The gateway decrypts the key when a request needs it and keeps the plaintext in memory for up to 15 minutes (`BYOK_KEY_CACHE_TTL`). The cache is keyed by the ciphertext, so a replaced key is used on the next request.
+- **Decrypted just in time.** The gateway decrypts the key when a request needs it and keeps the plaintext in memory for up to 15 minutes. A replaced key is used everywhere within about 1.5 minutes.
 - **Never mixed with the caller's credential.** The caller's `Authorization` and `x-api-key` headers are removed before the request goes upstream.
 
 More on the threat model is in [Key custody](/ai-firewall/security/key-custody/).
