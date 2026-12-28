@@ -41,7 +41,7 @@ The CLI's own routes (`/v2/cli.*`) and `POST /v2/cloud.inventory` are described 
 | Method | Path | Parameters | Returns |
 |---|---|---|---|
 | GET | `/info/{identifier}` | | CVE metadata and which sources hold it |
-| GET | `/vuln/{identifier}` | | The record in CVE JSON 5 format, per source: the CVE owner's record (cve.org) first, then NVD, GitHub, OSV, then the other sources by name. **inputs** |
+| GET | `/vuln/{identifier}` | | The record in CVE JSON 5 format, per source: the CVE owner's record (cve.org) first, then NVD, GitHub, OSV, then the other sources by name. A record its source rejected or withdrawn carries `cveMetadata.dateRejected` (UTC), when the source gives the date. **inputs** |
 | GET | `/search/vulns` | `q`*, `limit=10` ≤50, `offset=0` ≤1000, `lang=en` | Search by id, alias, title or description |
 | GET | `/identifiers` | `prefix`*, `limit=100` ≤500, `offset` | Vulnerability ids starting with a prefix |
 | GET | `/identifiers/{year}/{month}` | `limit=100` ≤500, `offset` | Vulnerability ids published in a month |
