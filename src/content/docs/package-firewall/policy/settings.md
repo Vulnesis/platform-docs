@@ -4,10 +4,10 @@ description: Every Package Firewall policy setting, its CLI flag, API field and 
 order: 1
 sources: [saas/prisma/models/package-firewall.prisma, cli/cmd/config.go, vdb-site/api/internal/handler/package_firewall.go, vdb-site/api/internal/handler/package_firewall_lists.go, package-firewall/internal/types/types.go, package-firewall/internal/policy/checker.go, package-firewall/internal/handler/ecosystem_handler.go, package-firewall/internal/handler/proxy.go, package-firewall/internal/ecosystem/ecosystem.go]
 checked: [package-firewall@77cd1a5, cli@4c8c3b7, vdb-site@1a06d67, saas@50cedf37]
-updated: 24 Dec 2026
+updated: 28 Dec 2026
 ---
 
-One policy per organization applies to every ecosystem your organization can use (the free ones and, with the Package Firewall add-on, the rest). Set it on the pages under Rules in the Package Firewall app ([Mode](https://package-firewall.vulnes.is/rules), [Threat signals](https://package-firewall.vulnes.is/rules/signals), [Score thresholds](https://package-firewall.vulnes.is/rules/thresholds) and [Release timing](https://package-firewall.vulnes.is/rules/timing)), or with `vulnesis config set package-firewall`. The proxy picks up a change within 60 seconds.
+One policy per organization applies to every ecosystem your organization can use (the free ones and, with the Package Firewall add-on, the rest). Set it on the pages under Rules in the Package Firewall app ([Mode](https://package-firewall.vulnes.is/rules), [Threat signals](https://package-firewall.vulnes.is/rules/signals), [Score thresholds](https://package-firewall.vulnes.is/rules/thresholds) and [Release timing](https://package-firewall.vulnes.is/rules/timing)), or with [`vulnesis package-firewall policy set`](/package-firewall/reference/commands/#vulnesis-package-firewall-policy) or `vulnesis config set package-firewall`. The proxy picks up a change within 60 seconds.
 
 ![The Score thresholds page with CVSS, EPSS and CESS thresholds, where 0 turns a rule off, and what each blocked in the last 30 days](/img/package-firewall-thresholds-spot-v3-dark.webp)
 
@@ -27,9 +27,9 @@ One policy per organization applies to every ecosystem your organization can use
 | Block EOL | `--block-eol` | `blockEol` | bool | `false` | the version is end of life |
 | Cooldown (days) | `--cooldown-days` | `cooldownDays` | int `>= 0` | `0` (off) | the version was published fewer than N days ago |
 | Version lag | `--version-lag` | `versionLag` | int `>= 0` | `0` (off) | the version is more than N releases behind the newest |
-| Enforcement mode | Resolve Platform only | `enforcementMode` | `enforce`, `warn`, `allowlist_only` | `enforce` | see below |
-| Re-review a decision after | Resolve Platform only | `staleDecisionDays` | int | `90` | the Resolve Platform flags an allow or deny entry for review |
-| Flag an entry unused after | Resolve Platform only | `staleUsageDays` | int | `90` | the Resolve Platform flags an entry with no matching traffic |
+| Enforcement mode | `policy set mode=` | `enforcementMode` | `enforce`, `warn`, `allowlist_only` | `enforce` | see below |
+| Re-review a decision after | `policy set review.staleDecisionDays=` | `staleDecisionDays` | int | `90` | the Resolve Platform flags an allow or deny entry for review |
+| Flag an entry unused after | `policy set review.staleUsageDays=` | `staleUsageDays` | int | `90` | the Resolve Platform flags an entry with no matching traffic |
 
 The order these are checked in, and what an allow entry waives, is on [Evaluation order](/package-firewall/policy/evaluation-order/). The two review settings are read by the Resolve Platform only; see [Review and audit](/package-firewall/curation/review/).
 
@@ -47,7 +47,12 @@ The order these are checked in, and what an allow entry waives, is on [Evaluatio
 
 ### Per-ecosystem mode
 
-An ecosystem can override the org mode, for example `npm` in `allowlist_only` while `go` stays in `warn`. Set it on the [Rules › Mode](https://package-firewall.vulnes.is/rules) page. The Package Firewall app calls `PUT package-firewall/ecosystem-policy` on the Vulnesis API with `{"ecosystem": "npm", "enforcementMode": "allowlist_only"}`; `"enforcementMode": null` clears the override and the ecosystem inherits the org mode.
+An ecosystem can override the org mode, for example `npm` in `allowlist_only` while `go` stays in `warn`. Set it on the [Rules › Mode](https://package-firewall.vulnes.is/rules) page. The Package Firewall app calls `PUT package-firewall/ecosystem-policy` on the Vulnesis API with `{"ecosystem": "npm", "enforcementMode": "allowlist_only"}`; `"enforcementMode": null` clears the override and the ecosystem inherits the org mode. From the CLI:
+
+```bash
+vulnesis package-firewall policy set ecosystems.npm=allowlist_only
+vulnesis package-firewall policy set ecosystems.npm=inherit
+```
 
 ## Cooldown
 

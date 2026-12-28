@@ -49,7 +49,7 @@ Don't add a public registry as a fallback: a blocked package would then be fetch
 
 ## Manage it by command
 
-`just firewall help` lists every command.
+`just firewall help` lists every command. From another machine, use [`vulnesis package-firewall policy`](/package-firewall/reference/commands/#vulnesis-package-firewall-policy) with `--api-url` set to your VDB API.
 
 ```bash
 just firewall show

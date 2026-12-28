@@ -77,7 +77,7 @@ If a required line is missing, `just up ai-firewall` stops and names it, and the
 
 ## Manage it by command
 
-`just ai-firewall help` lists every command.
+`just ai-firewall help` lists every command. From another machine, use [`vulnesis ai-firewall policy`](/ai-firewall/cli/commands/#policy-on-a-self-hosted-gateway) against your VDB API.
 
 ```bash
 just ai-firewall set logsEnabled=true

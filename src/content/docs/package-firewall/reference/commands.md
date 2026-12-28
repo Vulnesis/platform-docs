@@ -1,10 +1,10 @@
 ---
 title: CLI commands
-description: Flags, behaviour and exit codes for vulnesis package-firewall and vulnesis config set and get package-firewall.
+description: Flags, behaviour and exit codes for vulnesis package-firewall, its policy commands and vulnesis config set and get package-firewall.
 order: 3
-sources: [cli/cmd/package_firewall.go, cli/pkg/packagefirewall/ecosystem.go, cli/cmd/config.go, cli/cmd/exit_codes.go]
+sources: [cli/cmd/package_firewall.go, vdb-api/internal/handler/v2_cli_package_firewall_policy.go, cli/pkg/packagefirewall/ecosystem.go, cli/cmd/config.go, cli/cmd/exit_codes.go]
 checked: [cli@4c8c3b7]
-updated: 22 Dec 2026
+updated: 28 Dec 2026
 ---
 
 ## vulnesis package-firewall
@@ -64,6 +64,55 @@ Reverses the setup. Needs no authentication.
 
 Exactly one of positional ecosystems, `--all` or `--except` is required. Details on [Uninstall](/package-firewall/reference/uninstall/).
 
+## vulnesis package-firewall policy
+
+Reads and changes the whole policy of your organisation: settings, mirrors, the allow and deny lists, and the decision log. It works with the hosted firewall and with [one you host](/onprem/components/package-firewall/). Needs CLI v0.12.0 or later.
+
+```text
+vulnesis package-firewall policy show
+vulnesis package-firewall policy set NAME=VALUE...
+vulnesis package-firewall policy mirror add|remove <ecosystem> <url>
+vulnesis package-firewall policy list [allow|deny]
+vulnesis package-firewall policy allow|deny <package>
+vulnesis package-firewall policy remove allow|deny <package>
+vulnesis package-firewall policy logs
+vulnesis package-firewall policy stats
+```
+
+```bash
+# Report without blocking, but only for npm
+vulnesis package-firewall policy set ecosystems.npm=warn
+
+# Block a compromised release, with the reason for reviewers
+vulnesis package-firewall policy deny pkg:npm/event-stream@3.3.6 --reason "compromised release"
+
+# What was blocked in the last day
+vulnesis package-firewall policy logs --action block --since 24h
+```
+
+A package is a purl (`pkg:npm/lodash@4.17.21`) or `ecosystem/name[@version]` (`helm/argo-cd`). Without a version the entry covers every version. An allow entry waives the policy, never known malware, and a deny entry always wins.
+
+`set` saves all the names given, or none:
+
+| Name | Value |
+|---|---|
+| `mode` | `enforce`, `warn`, `allowlist_only` |
+| `thresholds.cvss`, `thresholds.epss`, `thresholds.cess` | A score; `0` turns the rule off |
+| `block.malware`, `block.eol`, `block.kev`, `block.weaponized`, `block.active`, `block.poc`, `block.badActors` | `true`, `false` |
+| `cooldownDays`, `versionLag` | Integer; `0` turns the rule off |
+| `review.staleDecisionDays`, `review.staleUsageDays` | Days |
+| `ecosystems.<ecosystem>` | A mode for one ecosystem; `inherit` removes it |
+
+| Command | Flags |
+|---|---|
+| `allow`, `deny` | `--reason`, `--when` (a CEL condition, such as `'ageDays < 30'`); `allow` also takes `--scope full` (the default) or `bad_actor` |
+| `remove` | `--reason` |
+| `list` | `--ecosystem`, `--package`, `--limit` (default 100, up to 500), `--offset` |
+| `logs` | `--action block\|warn\|pass\|error`, `--ecosystem`, `--package`, `--since`, `--limit` |
+| `stats` | `--since` (default `7d`) |
+
+Every command takes `--base-url` and `-o json`. Changes for an ecosystem outside the free ones need the Package Firewall add-on; reads and removals do not. A setting declared in a [policy file](/platform-iac/kinds/package-firewall-policy/) on a self-hosted install is changed in the file.
+
 ## vulnesis config set package-firewall
 
 ```text
@@ -97,7 +146,7 @@ With `<ecosystem> <url>` it adds or updates a [mirror](/package-firewall/operati
 | `--priority N` | Order within the ecosystem, lower first. Omitted: `max(priority)+1`. |
 | `--enable`, `--disable` | Set `isActive` on the mirror matched by ecosystem and URL. |
 
-The enforcement mode, per-ecosystem modes, review settings and curation lists are set only in the [Package Firewall app](https://package-firewall.vulnes.is/).
+This command does not set the enforcement mode, per-ecosystem modes, review settings or the allow and deny lists. Use [`package-firewall policy`](#vulnesis-package-firewall-policy) or the [Package Firewall app](https://package-firewall.vulnes.is/).
 
 ## vulnesis config get package-firewall
 

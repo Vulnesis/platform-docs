@@ -154,6 +154,7 @@ vulnesis ai-firewall policy guardrail <name> --rule-type <type> --action <action
 | `--pattern` | none | RE2 regex for `blocked_pattern` and `pii_redact`, an integer for `max_messages`, a glob for capability rules, empty for `delimiter_integrity` |
 | `--priority` | `100` on create | Evaluation order, lowest first |
 | `--enable`, `--disable` | enabled on create | Mutually exclusive |
+| `--when` | none | Self-hosted gateway: a CEL condition over the request, on any rule, such as `"model == 'gpt-4o'"`. The rule type `expression` has only the condition. |
 | `--direction` | `request` | What the rule reads: `request`, `answer` or `both`. `blocked_pattern` and `pii_redact` only. See [Check the model's answers](/ai-firewall/policy/check-answers/). |
 | `--uuid` | none | Update the guardrail with this UUID instead of creating one. Only changed flags are sent. |
 | `--delete` | `false` | Delete the guardrail. Requires `--uuid`. |
@@ -164,6 +165,33 @@ Guardrails need the Business plan; deleting one does not. Which actions each rul
 vulnesis ai-firewall policy guardrail "Block AWS keys" \
   --rule-type blocked_pattern --action block \
   --pattern '\b(?:AKIA|ASIA)[A-Z0-9]{16}\b' --priority 10
+```
+
+### policy on a self-hosted gateway
+
+For a [gateway you host](/onprem/components/ai-firewall/), with its `local` sign-in, these read and change the policy the Resolve Platform would manage. The hosted service answers `403` to them. Point the CLI at your own VDB API with `--api-url` or `VULNESIS_API_URL`. Needs CLI v0.13.0 or later.
+
+| Command | Does | Flags |
+|---|---|---|
+| `policy show` | The whole policy, and what a policy file sets | |
+| `policy set NAME=VALUE...` | `logsEnabled`, `holdUnknown`, `holdTimeoutMinutes` (`0` is never), `holdTimeoutAction` (`wait`, `deny`, `allow`) | |
+| `policy custom-provider add <name> <url>` | Add or change a model server of your own. The address is scheme, host and port only; `http` is for private addresses. Store its key with `ai-firewall key set <name>`. Needs the organisation's own API key, not a member's. | `--model` (repeatable), `--kind openai-compatible\|ollama\|llama-server`, `--protocol openai-chat\|openai-responses\|anthropic-messages`, `--auth bearer\|x-api-key\|cf-aig`, `--title` |
+| `policy custom-provider remove <name>` | Remove it, with its key and models | |
+| `policy holds` | What was held for review | `--state held\|allowed\|denied\|expired`, `--limit` |
+| `policy review allow\|deny <kind> <name>` | Decide about a `tool`, `mcp_server`, `skill` or `client`, for every client. A denial adds a blocking rule. | |
+| `policy logs` | Requests, metadata only, written while `logsEnabled` is on | `--decision`, `--provider`, `--model`, `--since`, `--limit` |
+| `policy stats` | Request counts | `--since` (default `7d`) |
+
+```bash
+export VULNESIS_API_URL=https://api.example.com
+
+# Refuse anything nobody has reviewed, and decide after an hour
+vulnesis ai-firewall policy set holdUnknown=true holdTimeoutMinutes=60 holdTimeoutAction=deny
+vulnesis ai-firewall policy holds --state held
+vulnesis ai-firewall policy review allow mcp_server github
+
+# Route to a model server on your network
+vulnesis ai-firewall policy custom-provider add vllm http://vllm.internal:8000 --model llama-3.3-70b
 ```
 
 ## key
