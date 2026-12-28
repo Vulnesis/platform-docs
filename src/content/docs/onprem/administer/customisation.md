@@ -155,6 +155,19 @@ See [Processors](/onprem/components/processors/). The egress proxy of a source i
 
 All are empty by default, which leaves that AI use off. See [AI](/onprem/components/ai/).
 
+## Package Firewall
+
+[Package Firewall](/onprem/components/package-firewall/) has the steps to turn it on and use it.
+
+| NixOS option | Variable | Default | Meaning |
+|---|---|---|---|
+| `onprem.packageFirewall.hostname` | `FIREWALL_HOSTNAME` | empty (not installed) | the firewall's own name, such as `packages.example.com` |
+| `onprem.images.firewallTag` | `FIREWALL_TAG` | `main` | the firewall version: `main`, or a commit |
+| `onprem.packageFirewall.replicas` | `FIREWALL_REPLICAS` | 1 | firewall instances; each uses up to 10 Postgres connections and 640 MiB |
+| `onprem.packageFirewall.logDays` | `FIREWALL_LOG_DAYS` | 90 | days the decision log is kept; 0 keeps it |
+| `onprem.packageFirewall.policyFile` | `FIREWALL_POLICY_FILE` | `/etc/onprem-k3s/firewall-policy.yaml` | the policy file on the host, applied when it exists |
+| `onprem.packageFirewall.policyOrg` | `FIREWALL_POLICY_ORG` | empty (the only one with an API key) | the organization the policy file and `just firewall` manage |
+
 ## AI Firewall
 
 [AI Firewall](/onprem/components/ai-firewall/) has the steps to turn it on and use it.

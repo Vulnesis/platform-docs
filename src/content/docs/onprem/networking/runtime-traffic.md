@@ -5,7 +5,7 @@ description: "What reaches the install and what it reaches while it runs: API an
 order: 4
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/nix/modules/host.nix", "onprem-k3s/versions.env"]
 checked: ["onprem-k3s@a194b46"]
-updated: "27 Dec 2026"
+updated: "28 Dec 2026"
 ---
 At runtime, clients connect inbound to the API and optionally to Postgres, and the host connects outbound to fetch images and data.
 
@@ -42,6 +42,7 @@ The host and its pods connect outbound over HTTPS, and use your network's DNS an
 | Your backup store, and the [mirror](/onprem/administer/backup-mirror/) store | while [backups](/onprem/administer/backups/) are on | WAL and base backups |
 | `github.com`, or your `BACKUP_MIRROR_AGE_URL` | when a mirror job has no checked copy of age | the age release |
 | Your egress relay | when a task has its proxy settings, on that task's schedule | fetching a source through [another network](/onprem/components/processors/#egress-proxy-for-a-source) |
+| Package registries, or your mirrors of them | when a client installs through the [Package Firewall](/onprem/components/package-firewall/) | package lists and files |
 | Your AI endpoints | when configured | [AI](/onprem/components/ai/) |
 | Your notification recipients | when [notifications](/onprem/components/notifications/) are on and a rule matches | delivering the message |
 
