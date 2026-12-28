@@ -5,7 +5,7 @@ description: "The Vulnesis/cli/config-apply GitHub Action: inputs, outputs, perm
 order: 2
 sources: [cli/config-apply/action.yml, cli/tools/actiongen/spec.go, cli/action-lib/run.sh, cli/action-lib/finish.sh, cli/docs/github-actions/config-apply.md]
 checked: [cli@v0.7.0]
-updated: 25 Dec 2026
+updated: 28 Dec 2026
 ---
 
 Installs the CLI and applies [Platform IaC](/platform-iac/) documents through the config engine with `--auto-approve`, writing the output to the job summary.
@@ -20,6 +20,8 @@ steps:
 ```
 
 Runs `vulnesis config apply --auto-approve [-f <config-path>]... [--manager] [--prune]`. The credential is the ApiKey of a `developer` or `owner` service account (`org-id` and `api-key`), or an Authentik access token in `api-token`. They reach the CLI only as environment variables. See [Credentials](/cli/ci-cd/github-actions/#credentials).
+
+A new `ServiceAccount`'s key is not shown in a workflow log. Create service accounts with [`config apply`](/platform-iac/cli/apply/#new-service-account-credentials) from your own terminal.
 
 ## Inputs
 

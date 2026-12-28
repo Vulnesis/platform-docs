@@ -5,13 +5,13 @@ description: Plan config documents, confirm and apply exactly that plan in one t
 order: 3
 sources: [cli/cmd/config_engine.go, cli/cmd/config_engine_client.go, cli/cmd/config_engine_test.go, vdb-site/api/internal/handler/config_engine.go, vdb-site/api/internal/config/engine.go]
 checked: [cli@c77a7656d, vdb-site@b424ae4]
-updated: 23 Dec 2026
+updated: 28 Dec 2026
 ---
 
 `vulnesis config apply` makes a plan as [`vulnesis config plan`](/platform-iac/cli/plan/) does, prints it, asks for confirmation, and then applies exactly that plan. Added in CLI v3.155.0. From CLI v4.0.0, with no `-f`, it also reads the well-known files; see [Migrating from v3 to v4](/cli/get-started/migrating-to-v4/).
 
 ```sh
-vulnesis config apply [-f <file|dir|->]... [--manager <manager>] [--prune] [--auto-approve] [--plan-hash <hash>]
+vulnesis config apply [-f <file|dir|->]... [--manager <manager>] [--prune] [--auto-approve] [--plan-hash <hash>] [--credentials-file <path>]
 ```
 
 | Flag | Type | Default | Meaning |
@@ -21,6 +21,7 @@ vulnesis config apply [-f <file|dir|->]... [--manager <manager>] [--prune] [--au
 | `--prune` | bool | `false` | Also delete objects this manager owns that the documents no longer declare. |
 | `--auto-approve` | bool | `false` | Apply without asking. |
 | `--plan-hash` | string | | Apply only if the fresh plan has this `planHash`. Counts as approval. |
+| `--credentials-file` | string | | Write the API keys and secrets of new service accounts to this new file, as JSON with mode `0600`. |
 
 Reading, validation, `valueFrom` secrets and the `metadata.org` check are the same as for `plan`. There is no `-o`: the output is always text.
 
@@ -55,6 +56,23 @@ hash=$(vulnesis config plan -o json | jq -r .planHash)
 # review
 vulnesis config apply --plan-hash "$hash"
 ```
+
+## New service account credentials
+
+The server gives the API key and secret of a new [`ServiceAccount`](/platform-iac/kinds/service-account/) once, in the answer to the apply. Needs CLI v0.13.2 or later; earlier releases did not show them.
+
+| Where apply runs | What happens |
+|---|---|
+| With `--credentials-file` | Written to the file. An existing file stops the apply before anything is written. |
+| On a terminal | Printed after the results. |
+| Elsewhere, such as a CI log | A warning only: the key is not shown. |
+
+```sh
+# Create a CI account and keep its key in a file, then move it to your secret store
+vulnesis config apply -f service-accounts.yaml --credentials-file ./credentials.json
+```
+
+If a key was not captured, rotate it in the Resolve Platform for a new one.
 
 ## When the state moved (409)
 
