@@ -5,7 +5,7 @@ description: The vulnesis binary runs every Vulnesis scanner, signs in to your o
 order: 1
 sources: [cli/cmd/root.go, cli/cmd/exit_codes.go, cli/pkg/auth/credentials.go, cli/cmd/config_documents.go, cli/cmd/help.go]
 checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+updated: "29 Dec 2026"
 ---
 
 The Vulnesis CLI is for developers and CI pipelines that need to scan code, dependencies and infrastructure where the code lives, and gate a build on the result. It is the way in to most Vulnesis products: the scanners, SBOMs, VEX, signing and the firewalls all start from a `vulnesis` command. Read this segment for what every command shares, and the product's own segment for one scanner's behaviour.
@@ -52,7 +52,7 @@ Every top-level command in `vulnesis help --all`, and the docs segment that owns
 | `jail` | Gates the pipeline on the organisation's jail policy | [Quality gates](/quality-gates/) |
 | `license` | Checks package licences for conflicts and policy | [SCA](/sca/) |
 | `lsp` | Runs the Vulnesis language server over stdio | [VS Code](/vscode/) |
-| `malscan` | Scans installed dependency directories for malware | [Malware](/malware/) |
+| `malscan` | Scans installed dependency directories for malware; `malscan submit` [sends one file](/malware/guides/submit-a-file/#from-the-command-line) to be checked | [Malware](/malware/) |
 | `package-firewall` | Configures package managers to use the Vulnesis Package Firewall | [Package Firewall](/package-firewall/) |
 | `pix` | Installs the Strix plugin's skills (`vulnesis pix install`, with `--agent` and `--skill`) | [Strix](/strix/) |
 | `report` | Renders the stored results of the last scan without rescanning | [CLI: report](/cli/commands/replay/) |
