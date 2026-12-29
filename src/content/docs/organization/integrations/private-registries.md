@@ -5,7 +5,7 @@ description: Connect a private npm registry, PyPI index, Maven repository or OCI
 order: 5
 sources: [vdb-site/docs/manifest-curator.md, vdb-lock-runner/README.md, cli/cmd/image_registry.go, cli/internal/imagesrc/tenantauth.go, vdb-site/api/internal/scanregistry/scanregistry.go, vdb-site/api/internal/handler/scan_registries.go, vdb-site/api/internal/handler/config_scanregistry_store.go, vdb-site/api/internal/config/registryconnection.go, vdb-site/docs/scan-registries.md, saas/prisma/models/scan-registry.prisma, saas/prisma/migrations/20261228020000_scan_registry_connection/migration.sql, website/src/pages/resolve/registries.vue]
 checked: [vdb-site@9cf42d7, vdb-lock-runner@3a1e09e, saas@29dc0ead, config-schemas@213af1c, cli@v4.6.0]
-updated: 03 Nov 2026
+updated: "29 Dec 2026"
 ---
 
 A scan can only match what it can read. When your dependencies come from a private npm registry, PyPI index, Maven repository or container registry, a **registry connection** tells Vulnesis where that registry is, which packages it serves, and what credential to use.
@@ -57,14 +57,12 @@ Download as code on the page produces this document for a connection, with a pla
 
 ## How a scan uses a connection
 
-## How a scan uses a connection
-
 Two consumers read a connection today, and they get the credential in different shapes, because they can do different things with it.
 
 | Consumer | Ecosystems | What it gets | Status |
 |---|---|---|---|
 | The manifest curator's lockfile resolver, through `vdb-lock-runner` | `npm`, `pypi`, `maven` | The stored login, for one job | In place; the runner side is an operator opt-in |
-| `vulnesis image` | `oci` | A short-lived pull token for one repository | In the CLI release after v4.5.0 (see below) |
+| `vulnesis image` | `oci` | A short-lived pull token for one repository | In place (see below) |
 | Dependency fetches by the SCA processors | any | Would ask for the login by package name | Not connected |
 
 Either way, a credential reaches a process for one request, for the organisation that owns it and for the registry host it was stored for. It is not written to a plan, a job row, a log, an error or a result. Every read of the vault entry is recorded in the vault activity log, and the organisation is limited to 600 such reads an hour.
@@ -106,7 +104,7 @@ What the runner does with a login:
 
 ### Container images with the CLI
 
-`vulnesis image` reads a private image with your own connection when you are signed in. This is in the CLI release after v4.5.0; v4.5.0 and earlier read a registry with your own Docker credentials only. The CLI asks Vulnesis, with `POST /v1/scan-registries/oci-token`, for a pull token for the one repository it is about to read. Vulnesis does the registry's own token exchange and returns that token, which the registry expires within minutes and which reads only that repository. The stored login never reaches the machine.
+`vulnesis image` reads a private image with your own connection when you are signed in. The CLI asks Vulnesis, with `POST /v1/scan-registries/oci-token`, for a pull token for the one repository it is about to read. Vulnesis does the registry's own token exchange and returns that token, which the registry expires within minutes and which reads only that repository. The stored login never reaches the machine.
 
 - The caller must be an owner, admin or member of the organisation, on a plan with registry credentials. The connection must be an enabled `oci` connection on exactly that host whose scope serves the repository. Anything else, including a host you have not connected and another organisation's host, answers `403 no_connection` without opening the vault.
 - A registry that has no token service (it asks for basic authentication, as a bare `registry:2` with an htpasswd file does) and a connection that stores a bearer token cannot issue a short-lived token. They answer `409 no_ephemeral_credential`, and the CLI uses your own `docker login`. The long-lived login is not handed out to make that work.

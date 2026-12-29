@@ -4,7 +4,7 @@ description: Inventory a container image layer by layer from a registry, local e
 order: 2
 sources: [cli/cmd/image.go, cli/cmd/image_registry.go, cli/internal/imagesrc/tenantauth.go, vdb-site/docs/scan-registries.md, cli/internal/imagesrc/imagesrc.go, cli/internal/imagesrc/flatten.go]
 checked: [cli@v4.6.0, vdb-site@9cf42d7, website@ad775f3]
-updated: 23 Dec 2026
+updated: "29 Dec 2026"
 ---
 
 ```bash
@@ -43,7 +43,7 @@ Your Docker credentials stay on your machine. Only the inventory is sent.
 
 ## Private registries
 
-When you are signed in, `vulnesis image` first tries the organization's own [registry connection](/organization/integrations/private-registries/) for the registry and repository it is about to read. This is in the CLI release after v4.5.0: v4.5.0 and earlier use your Docker credentials only.
+When you are signed in, `vulnesis image` first tries the organization's own [registry connection](/organization/integrations/private-registries/) for the registry and repository it is about to read.
 
 It asks Vulnesis for a pull token with `POST /v1/scan-registries/oci-token`, naming the registry and the repository. Vulnesis answers with the registry's own short-lived token for that one repository, which the registry expires within minutes and the CLI refreshes during a long pull. The stored login never reaches your machine.
 
