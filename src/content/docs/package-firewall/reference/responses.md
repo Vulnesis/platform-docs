@@ -5,7 +5,7 @@ description: Every HTTP status the Package Firewall returns, the reason codes an
 order: 1
 sources: [package-firewall/internal/fw/fw.go, package-firewall/internal/handler/ecosystem_handler.go, package-firewall/internal/handler/proxy.go, package-firewall/internal/handler/index_share.go, package-firewall/internal/policy/checker.go, package-firewall/.repo/maintenance_mode.md]
 checked: [package-firewall@901bcfb]
-updated: 24 Dec 2026
+updated: "29 Dec 2026"
 ---
 
 A block returns the same status, body and headers for every ecosystem. Most package managers show only the status code; the headers carry the reason.
@@ -97,6 +97,7 @@ A wildcard malware advisory carries `malware_wildcard`. A `version_lag` decision
 | `401 Unauthorized` | No `Authorization` header, an unparseable one, or wrong or inactive credentials. Carries `WWW-Authenticate: Basic realm="Vulnesis Package Firewall"`. |
 | `404 Not Found` | The adapter does not recognise the path, or the upstream said `404`. |
 | `410 Gone` | Passed through from upstream. |
+| `413 Content Too Large`, `429 Too Many Requests` | On the [hosted sources on Cloudflare](/package-firewall/get-started/how-it-works/#hosted-sources-on-cloudflare): a `POST` body over 1 MB, or more than 20 wrong logins a minute from one address. A version list over 48 MB answers `502`. |
 | `500 Internal Server Error` | The organization config could not be loaded, or an upstream body could not be read. |
 | <span id="upstream_error"></span>`502 Bad Gateway` | No active mirror answered: body `{"error": "upstream fetch failed", "reason": "..."}`. Or a Helm index cannot be checked: body `{"error": "the list cannot be checked", "reason": "...", "details": {"host": "...", "bytes": ...}}`, see [Helm](/package-firewall/clients/helm/#index-filtering). Logged `ERROR` with code `upstream_error`. |
 | `503 Service Unavailable` | `Authentication backend unavailable`, or `the list cannot be checked` with `Retry-After: 10` when many large Helm indexes are being checked at once. Retry. |

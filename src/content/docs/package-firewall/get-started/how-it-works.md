@@ -5,10 +5,32 @@ description: The order of checks the Package Firewall runs on every request, wha
 order: 2
 sources: [package-firewall/internal/handler/ecosystem_handler.go, package-firewall/internal/handler/curation_gate.go, package-firewall/internal/handler/deps.go, package-firewall/internal/handler/proxy.go, package-firewall/internal/handler/root_dispatch.go, package-firewall/internal/upstream/mirror.go, package-firewall/.repo/maintenance_mode.md]
 checked: [package-firewall@333285f]
-updated: 22 Dec 2026
+updated: "29 Dec 2026"
 ---
 
 Every ecosystem except Go goes through the same handler. Go uses its own module-proxy handler with the same checks in the same order.
+
+## Hosted sources on Cloudflare
+
+At `packages.vulnes.is`, these sources run on Cloudflare Workers, one for each, so a fault or a flood at one does not reach the others: Go, pkg.go.dev, npm, Maven, Composer, RubyGems, Cargo, NuGet, pub, Hex, CRAN, Julia, Conan, Conda, Chef, Terraform, AUR and Docker / OCI. Addresses, credentials and policy are the same as for the other sources. A [self-hosted](/onprem/components/package-firewall/) firewall, and the hosted PyPI, Homebrew, Debian, Alpine, Arch, RPM and Helm sources, behave as the rest of this page describes.
+
+| What differs | On these sources |
+|---|---|
+| New malware data, and a mark by Vulnesis staff | usually within 20 minutes. It can take longer while files are being rebuilt |
+| New releases | seen at once: they come from the registry's own answer |
+| Your policy, allow and deny lists, and false-positive marks | about 20 seconds after a save in the app, at most about 75 seconds |
+| Version lists | leave out every version that the download would refuse, however long the list. A malware warning in a list names its record |
+| More than 20 wrong logins a minute from one address | `429` |
+| A version list over 48 MB | `502` |
+| A `POST` body over 1 MB | `413` |
+
+When something is unavailable:
+
+| Unavailable | What happens |
+|---|---|
+| The Vulnesis sign-in service | a login checked in the last 24 hours keeps working; others get `503`. A refused login stays refused |
+| The malware and vulnerability data of a source | your allow and deny lists still apply, everything else is allowed, and the failed check is logged |
+| The store of policies | the last copy of your policy is used for up to 24 hours, then `503` |
 
 ## Order of checks
 
@@ -41,7 +63,7 @@ Policy, mirrors, curation lists, the plan and the add-on belong to the organizat
 | Organization config when the deny list is not empty | 15 seconds |
 | Credential validation | cached per org and key |
 
-A policy change in the Package Firewall app or CLI takes effect within a minute, or within 15 seconds once you curate a deny list.
+A policy change in the Package Firewall app or CLI takes effect within a minute, or within 15 seconds once you curate a deny list. The [sources on Cloudflare](#hosted-sources-on-cloudflare) have their own timings.
 
 > [!WHY] Why a deny list shortens the cache
 > Adding a deny entry during an incident is the one change where a stale cache lets a bad package through. Orgs that curate a deny list get the tighter bound; everyone else avoids the extra config reads.
