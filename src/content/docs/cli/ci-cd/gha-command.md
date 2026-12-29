@@ -5,7 +5,7 @@ description: Publish every scanner report a GitHub Actions run produced, check w
 order: 4
 sources: [cli/cmd/gha.go, cli/cmd/gha_submit.go, cli/cmd/gha_setup.go, cli/internal/ghasetup/render.go, cli/internal/github]
 checked: [cli@c77a7656d]
-updated: "26 Dec 2026"
+updated: "29 Dec 2026"
 ---
 
 The posture subcommands (`gha workflows`, `actions`, `settings`, `org`, `audit`) are on [GitHub posture commands](/cli/commands/gha/).
@@ -90,7 +90,7 @@ vulnesis gha setup gosec trivy-fs checkov
 vulnesis gha setup --all --dry-run
 ```
 
-Writes or updates `.github/workflows/vulnetix-scanners.yml`: one job per scanner that uploads its report as an artifact, and the publish job above. Running it again for another tool adds that tool and keeps the others. The CLI is installed unpinned in the generated workflow; the scanners are pinned.
+Writes or updates `.github/workflows/vulnesis-scanners.yml`: one job per scanner that uploads its report as an artifact, and the publish job above. Running it again for another tool adds that tool and keeps the others, and a `vulnetix-scanners.yml` from before the rename is replaced. The CLI is installed unpinned in the generated workflow; the scanners are pinned.
 
 | Flag | Default | Effect |
 |---|---|---|
@@ -112,7 +112,9 @@ Every scanner, and the exact job it adds, is on [Third-party scanners](/cli/ci-c
 vulnesis gha init [path] [--check] [--dry-run] [--force] [--ref <ref>] [--triggers pr|push|belai] [--runner <label>]
 ```
 
-Writes a repository's managed `.github/workflows/vulnetix.yml` from what it contains and `.vulnesis/workflow.yaml`, using the [granular actions](/cli/ci-cd/granular-actions/). `--check` writes nothing and exits 1 when the workflow has drifted from the policy. `--triggers` and `--runner` apply when there is no policy file yet.
+Writes a repository's managed `.github/workflows/vulnesis.yml` from what it contains and `.vulnesis/workflow.yaml`, using the [granular actions](/cli/ci-cd/granular-actions/). `--check` writes nothing and exits 1 when the workflow has drifted from the policy. `--triggers` and `--runner` apply when there is no policy file yet. A `vulnetix.yml` from before the rename is removed, and `--check` reports it.
+
+The written workflow runs one scan of a branch at a time (CLI v0.16.1): a newer commit ends the scan of a pull request that is still running; on a branch, the running scan finishes and only the newest commit waits behind it. Run `gha init` again to add this to a workflow written by an earlier release.
 
 ## Troubleshooting
 

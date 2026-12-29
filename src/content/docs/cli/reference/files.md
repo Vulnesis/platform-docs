@@ -5,7 +5,7 @@ description: Everything the CLI reads from and writes to a project's .vulnesis/ 
 order: 4
 sources: [cli/cmd/scan.go, cli/cmd/malscan.go, cli/cmd/cbom.go, cli/cmd/aibom.go, cli/cmd/analyze.go, cli/cmd/defend.go, cli/cmd/fix_autofix.go, cli/cmd/jail_artifacts.go, cli/cmd/license_policy.go, cli/cmd/config_documents.go, cli/cmd/config_ai_firewall.go, cli/internal/agent/policy.go, cli/internal/agent/capabilities.go, cli/internal/attest/roots.go, cli/pkg/auth/credentials.go, cli/internal/update/state.go, cli/pkg/cache/cache.go, cli/pkg/vdb/token_store.go]
 checked: [cli@c77a7656d]
-updated: "26 Dec 2026"
+updated: "29 Dec 2026"
 ---
 
 ## Project: `.vulnesis/`
@@ -79,4 +79,4 @@ Under the OS user cache directory (`~/.cache` on Linux, `~/Library/Caches` on ma
 | Path | Written by |
 |---|---|
 | `~/.netrc` (`%USERPROFILE%\_netrc`) | `package-firewall <ecosystem>`: the `machine packages.vulnes.is` entry. See [netrc](/cli/authentication/netrc/). |
-| `.github/workflows/vulnetix-scanners.yml` | `gha setup` |
+| `.github/workflows/vulnesis-scanners.yml` | `gha setup` |

@@ -4,7 +4,7 @@ description: The Vulnesis GitHub Actions, the root action's inputs, outputs, cre
 order: 2
 sources: [cli/action.yml, cli/action-lib/run.sh, cli/action-lib/install.sh, cli/action-lib/finish.sh, cli/action-lib/config.sh, cli/action-lib/publish.sh, cli/tools/actiongen/spec.go, cli/docs/github-actions.md, cli/cmd/gha.go, cli/cmd/upload.go, cli/cmd/gha_submit.go, cli/install.sh]
 checked: [cli@v0.7.0]
-updated: "26 Dec 2026"
+updated: "29 Dec 2026"
 ---
 
 There are three ways to run the CLI in a workflow:
@@ -320,7 +320,7 @@ jobs:
         run: |
           curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-      - run: mkdir -p dist && vulnetix ${{ matrix.run }}
+      - run: mkdir -p dist && vulnesis ${{ matrix.run }}
 ```
 
 `malscan` reads installed dependencies, so run it after your install step (`npm ci`, `pip install`, ...). Each scanner's flags are in its segment: [SCA](/sca/), [SAST](/sast/), [Secrets](/secrets/), [IaC scanning](/iac-scanning/), [Malware](/malware/), [SBOM](/sbom/).

@@ -5,7 +5,7 @@ description: Run Vulnesis in Azure Pipelines with secrets from a variable group 
 order: 7
 sources: [cli/internal/config/config.go, cli/install.sh, cli/cmd/scan.go]
 checked: [cli@24498404a]
-updated: 02 Nov 2026
+updated: "29 Dec 2026"
 ---
 
 ## Secrets
@@ -31,7 +31,7 @@ pool:
   vmImage: ubuntu-latest
 
 variables:
-  - group: vulnetix
+  - group: vulnesis
 
 steps:
   - checkout: self
@@ -79,7 +79,7 @@ The CLI detects Azure Pipelines from `TF_BUILD=True`, `AZURE_HTTP_USER_AGENT` or
 
 ## A reusable template
 
-`templates/vulnetix.yml`:
+`templates/vulnesis.yml`:
 
 ```yaml
 parameters:
@@ -92,8 +92,8 @@ steps:
       curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
       echo "##vso[task.prependpath]$HOME/.local/bin"
     displayName: Install Vulnesis CLI
-  - bash: vulnetix ${{ parameters.command }}
-    displayName: vulnetix ${{ parameters.command }}
+  - bash: vulnesis ${{ parameters.command }}
+    displayName: vulnesis ${{ parameters.command }}
     env:
       VULNESIS_ORG_ID: $(VULNESIS_ORG_ID)
       VULNESIS_API_KEY: $(VULNESIS_API_KEY)
@@ -101,9 +101,9 @@ steps:
 
 ```yaml
 variables:
-  - group: vulnetix
+  - group: vulnesis
 steps:
-  - template: templates/vulnetix.yml
+  - template: templates/vulnesis.yml
     parameters:
       command: sca --fail-on high,kev
 ```

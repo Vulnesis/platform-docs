@@ -115,7 +115,3 @@ What the runner does with a login:
 ### What has not been verified
 
 The behaviour above is tested with fake registries and the real package managers, not with a real third-party registry. The runner's tests run npm, pnpm, Yarn Berry, Bun, pip, uv and Maven against a fake private registry that requires the login for everything, confirm the operator's registry is never sent it, and confirm a wrong login fails and that the tool's output holds no login. Not run: Yarn 1, a Maven default registry (a mirror, which would also have to serve the plugin), a registry with a TLS certificate the tools had to trust, and any hosted registry such as Artifactory, Nexus, GitHub Packages or a cloud registry. Treat the first connection to each as something to try on a disposable job.
-
-## Before the database migration
-
-Connections need the database migration `20261228020000_scan_registry_connection`. Until it is applied the page says so, and saving a connection or applying a document is refused with the migration's name.

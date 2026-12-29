@@ -4,7 +4,7 @@ description: Run one job per language or package manager with sast/<language> an
 order: 3
 sources: [cli/tools/actiongen/catalog.go, cli/internal/sast/language_scope.go, cli/internal/scan/package_manager.go, cli/cmd/scan_scope.go]
 checked: [cli@c77a7656d]
-updated: 25 Dec 2026
+updated: "29 Dec 2026"
 ---
 
 `Vulnesis/cli/sast` and `Vulnesis/cli/sca` scan a whole repository in one job. The granular actions scan part of one, so a repository can run languages in parallel and gate each on its own terms.
@@ -89,7 +89,7 @@ Never run a public repository's pull request jobs on a self-hosted runner.
 vulnesis gha init --triggers pr --runner ''
 ```
 
-Writes `.github/workflows/vulnetix.yml` from what the repository contains and `.vulnesis/workflow.yaml`, and a Dependabot configuration when there is none. It refuses to replace a `vulnetix.yml` it did not write unless you pass `--force`. Re-run it after you change the policy.
+Writes `.github/workflows/vulnesis.yml` from what the repository contains and `.vulnesis/workflow.yaml`, and a Dependabot configuration when there is none. It refuses to replace a `vulnesis.yml` it did not write unless you pass `--force`. Re-run it after you change the policy.
 
 ```yaml
 # .vulnesis/workflow.yaml
