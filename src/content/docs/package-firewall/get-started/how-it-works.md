@@ -5,14 +5,14 @@ description: The order of checks the Package Firewall runs on every request, wha
 order: 2
 sources: [package-firewall/internal/handler/ecosystem_handler.go, package-firewall/internal/handler/curation_gate.go, package-firewall/internal/handler/deps.go, package-firewall/internal/handler/proxy.go, package-firewall/internal/handler/root_dispatch.go, package-firewall/internal/upstream/mirror.go, package-firewall/.repo/maintenance_mode.md]
 checked: [package-firewall@333285f]
-updated: "29 Dec 2026"
+updated: "30 Dec 2026"
 ---
 
 Every ecosystem except Go goes through the same handler. Go uses its own module-proxy handler with the same checks in the same order.
 
 ## Hosted sources on Cloudflare
 
-At `packages.vulnes.is`, these sources run on Cloudflare Workers, one for each, so a fault or a flood at one does not reach the others: Go, pkg.go.dev, npm, Maven, Composer, RubyGems, Cargo, NuGet, pub, Hex, CRAN, Julia, Conan, Conda, Alpine, Terraform, AUR and Docker / OCI. Addresses, credentials and policy are the same as for the other sources. A [self-hosted](/onprem/components/package-firewall/) firewall, and the hosted Chef, PyPI, Homebrew, Debian, Arch, RPM and Helm sources, behave as the rest of this page describes.
+At `packages.vulnes.is`, these sources run on Cloudflare Workers, one for each, so a fault or a flood at one does not reach the others: Go, pkg.go.dev, npm, Maven, Composer, RubyGems, Cargo, NuGet, pub, Hex, CRAN, Julia, Conan, Conda, Alpine, Terraform, AUR, Helm and Docker / OCI. Addresses, credentials and policy are the same as for the other sources. A [self-hosted](/onprem/components/package-firewall/) firewall, and the hosted Chef, PyPI, Homebrew, Debian, Arch and RPM sources, behave as the rest of this page describes.
 
 | What differs | On these sources |
 |---|---|
