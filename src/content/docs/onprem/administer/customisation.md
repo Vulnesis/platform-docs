@@ -5,7 +5,7 @@ description: "Every onprem-k3s setting a site can change, with its NixOS option,
 order: 2
 sources: ["onprem-k3s/nix/modules/default.nix", "onprem-k3s/config/example.env", "onprem-k3s/hosts/example.nix", "onprem-k3s/nix/modules/wireguard.nix", "onprem-k3s/nix/modules/status.nix", "onprem-k3s/nix/modules/pgfast.nix"]
 checked: ["onprem-k3s@5edb2a6"]
-updated: "28 Dec 2026"
+updated: "29 Dec 2026"
 ---
 A site customises the reference deployment through one file: `hosts/<name>.nix` on NixOS, or `config/<name>.env` on other Linux. This page lists the settings a site changes. [Install step 2](/onprem/install/2-customise/) says which to set first.
 
@@ -250,6 +250,7 @@ The tunnel's run token is the credential `CLOUDFLARE_TUNNEL_TOKEN`. See [Cloudfl
 | `onprem.observability.netdata.tailnetPort` | 19999 | Netdata's port on your tailnet |
 | `onprem.observability.headlamp.enable` | true | the cluster dashboard |
 | `onprem.observability.headlamp.operations.enable` | true | [the Vulnesis pages](/onprem/observability/cluster/#processors) in Headlamp |
+| `onprem.observability.headlamp.extraPlugins` | none | [Headlamp plugins of your own](/onprem/observability/cluster/#your-own-pages) |
 | `onprem.observability.headlamp.tailnetPort` | 8443 | Headlamp's port on your tailnet |
 | `onprem.observability.headlamp.wireguard` | follows `onprem.wireguard.enable` | serve Headlamp to [WireGuard peers](/onprem/observability/cluster/#headlamp) |
 | `onprem.observability.headlamp.wireguardPort` | 8080 | Headlamp's port on the tunnel address |

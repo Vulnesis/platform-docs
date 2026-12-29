@@ -86,6 +86,18 @@ There is one login token, and everyone who holds it is a full administrator. Whe
 
 The host records every change, and every command run in a pod, made with that token or with `kubectl` on the host. The log is `/var/lib/rancher/k3s/server/logs/audit.log`, readable by root only, kept for 30 days and 500 MB at most. It holds who, when and what, with the arguments of a command, and never the content of an object. Everyone who uses the shared token appears under one name.
 
+### Your own pages
+
+To add a Headlamp plugin of your own, name a directory that holds its built `main.js` and `package.json` in the host file, then run `just nixos-switch`:
+
+```nix
+onprem.observability.headlamp.extraPlugins.our-pages = ./our-pages/dist;
+```
+
+The plugin goes in the ConfigMap `headlamp/headlamp-plugin-our-pages`, and Headlamp restarts when `main.js` has changed. The name takes up to 42 lower-case letters, digits and dashes, and the files must fit in a ConfigMap (under 1 MiB).
+
+A plugin acts with the login token you give Headlamp, so add only code you trust.
+
 ### Views
 
 
