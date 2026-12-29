@@ -4,8 +4,8 @@ nav: "Cluster and commands"
 description: "See what the cluster is running with Headlamp and the just recipes: processors, jobs, pods, logs, and the state of each stack part."
 order: 4
 sources: ["onprem-k3s/nix/modules/observability.nix", "onprem-k3s/justfile", "onprem-k3s/docs/operator-manual.md", "onprem-k3s/scripts/k8s-events"]
-checked: ["onprem-k3s@2b6d063"]
-updated: "29 Dec 2026"
+checked: ["onprem-k3s@90bddd3"]
+updated: "30 Dec 2026"
 ---
 The cluster's state is visible two ways: Headlamp in a browser, and `just` recipes on the command line. Both go through SSH, and Headlamp also answers [WireGuard](/onprem/networking/break-glass/) peers. The Kubernetes API is not open to the network.
 
@@ -18,7 +18,7 @@ Headlamp is a web view of Kubernetes: workloads, jobs, logs and events. Its Vuln
 | Open | `just headlamp`, then `http://headlamp.localhost:8080`. The recipe prints a login token, then holds an SSH tunnel open; Ctrl-C closes it |
 | Another local port | `just headlamp PORT` |
 | Listens on | inside the cluster; with WireGuard on, also the host's tunnel address |
-| Over WireGuard | `http://10.77.0.1:8080` (the host's `onprem.wireguard.address`), for listed peers only, with no SSH session. It asks for the login token, which `just headlamp` prints. On with `onprem.wireguard.enable`; `onprem.observability.headlamp.wireguard = false` turns it off |
+| Over WireGuard | `http://10.77.0.1:8080` (the host's `onprem.wireguard.address`), for listed peers only, with no SSH session. It asks for the login token, which `just headlamp` prints. On with `onprem.wireguard.enable`; `onprem.observability.headlamp.wireguard = false` turns it off. To open it [without the token](#without-the-token-over-wireguard), set `wireguardAutoLogin` |
 | On your tailnet | with Tailscale enabled: HTTPS on the host's tailnet name, port 8443 (`onprem.observability.headlamp.tailnetPort`). It still asks for the login token |
 | Setting | `onprem.observability.headlamp.enable`, on unless set to false |
 | Hosts | NixOS only |
@@ -26,6 +26,16 @@ Headlamp is a web view of Kubernetes: workloads, jobs, logs and events. Its Vuln
 The login token grants full control of the cluster. Treat it as a credential: do not paste it into chat or tickets.
 
 Use `headlamp.localhost`, not `localhost`. To a browser every port of one host name is the same site, so with `localhost` a page on another local port could use your Headlamp session.
+
+### Without the token, over WireGuard
+
+```nix
+onprem.observability.headlamp.wireguardAutoLogin = true;
+```
+
+After `just nixos-switch`, `http://10.77.0.1:8080` opens signed in for every listed WireGuard peer. A proxy on the host adds the token, so the browser never holds it and there is nothing to paste again. While Headlamp restarts, the proxy holds requests for up to 90 seconds.
+
+It is off by default, because the WireGuard key becomes the login: every program on a peer's machine is then a full administrator of the cluster. List only machines for which that is right, and remove a peer that should lose access. The proxy refuses requests that another website sends through the browser, and it answers only at the tunnel address, not at a DNS name for it. `just headlamp` and your tailnet still ask for the token.
 
 ### Health
 
@@ -167,7 +177,7 @@ Feeds and checkpoints, Organizations, AI enrichment and Corrections work through
 
 ### Access and audit
 
-There is one login token, and everyone who holds it is a full administrator. When someone who knows it leaves, run `just headlamp-token-reset`: the old token stops working at once. Deleting only its Secret does not help, because Kubernetes makes the same token again.
+There is one login token. Everyone who holds it, and every WireGuard peer when `wireguardAutoLogin` is on, is a full administrator. When someone who knows it leaves, run `just headlamp-token-reset`: the old token stops working at once. Deleting only its Secret does not help, because Kubernetes makes the same token again.
 
 The host records every change, and every command run in a pod, made with that token or with `kubectl` on the host. The log is `/var/lib/rancher/k3s/server/logs/audit.log`, readable by root only, kept for 30 days and 500 MB at most. It holds who, when and what, with the arguments of a command, and never the content of an object. Everyone who uses the shared token appears under one name.
 

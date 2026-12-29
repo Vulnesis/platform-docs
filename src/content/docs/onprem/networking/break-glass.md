@@ -49,7 +49,7 @@ Choose a tunnel subnet that does not overlap your LAN, the peers' networks, or t
 
 Read the host's public key with `sudo wg show wg0 public-key` on the host. Peers need it.
 
-A peer reaches SSH on port 22, the API ports when `onprem.api.httpAllow` admits it, the [status page](/onprem/observability/status-access/#wireguard) on port 8090, the [Netdata dashboard](/onprem/observability/netdata-access/#wireguard) on port 19999, [Headlamp](/onprem/observability/cluster/#headlamp) on port 8080, which asks for its login token, and, when you [turn it on](/onprem/components/notifications/#send-from-a-wireguard-peer), the notification service on port 8091, which asks for its token. The Kubernetes API stays behind SSH.
+A peer reaches SSH on port 22, the API ports when `onprem.api.httpAllow` admits it, the [status page](/onprem/observability/status-access/#wireguard) on port 8090, the [Netdata dashboard](/onprem/observability/netdata-access/#wireguard) on port 19999, [Headlamp](/onprem/observability/cluster/#headlamp) on port 8080, which asks for its login token unless you turn that off, and, when you [turn it on](/onprem/components/notifications/#send-from-a-wireguard-peer), the notification service on port 8091, which asks for its token. The Kubernetes API stays behind SSH.
 
 To turn WireGuard off, set `onprem.wireguard.enable` to false and run `just nixos-switch`. To revoke one administrator, remove their peer entry and switch.
 
