@@ -11,7 +11,7 @@ The cluster's state is visible two ways: Headlamp in a browser, and `just` recip
 
 ## Headlamp
 
-Headlamp is a web view of Kubernetes: workloads, jobs, logs and events. Its Vulnesis section adds pages for the health of the stack, the processors and what they recorded, both firewalls and the host's settings.
+Headlamp is a web view of Kubernetes: workloads, jobs, logs and events. Its Vulnesis section adds pages for the health of the stack, the processors and what they recorded, both firewalls, the ways into the host and its settings.
 
 | | |
 |---|---|
@@ -33,9 +33,20 @@ Use `headlamp.localhost`, not `localhost`. To a browser every port of one host n
 |---|---|---|
 | Parts | the database, API, object store and each optional part: running, stopped, not ready and why, and [where each one answers](#where-each-part-answers) | |
 | Checks | the last result of each check of the [status page](/onprem/observability/status-access/) | |
+| Host | its WAN IPv4 and IPv6 addresses, WireGuard, Tailscale and SSH | |
 | Database backups | the last base backup, how far back you can restore, the latest runs and their errors, the mirror | start a base backup, as `just backup now` does |
 | Certificates | names, expiry, renewal, and why one is not issued | |
 | Notifications | the rules that loaded and those that were refused | see which rules an event matches, or send a test |
+
+#### What the host reports
+
+The cluster cannot see the host's addresses, SSH keys or WireGuard peers. On NixOS, the unit `onprem-host-report` writes them every minute to the ConfigMap `headlamp/vulnesis-host`, with SSH key fingerprints and the names of the credentials that are set, never a value.
+
+Behind NAT the host cannot know the address the internet sees, so once an hour it asks `https://one.one.one.one/cdn-cgi/trace`. To send nothing out for this:
+
+```nix
+onprem.observability.headlamp.operations.publicAddressLookup = false;
+```
 
 #### Where each part answers
 
@@ -55,6 +66,17 @@ onprem.observability.headlamp.operations.addresses.api = [
 ```
 
 The parts are `database`, `api`, `object-store`, `package-firewall`, `ai-firewall`, `notifications` and `status`. `public` is true unless you set it to false. Everyone who can sign in to Headlamp sees these entries, so put no secret in them.
+
+### The Access page
+
+Access lists every way in and every credential the install uses, in one place. It shows no value and changes nothing itself: for each item it gives the line for the host file or the command to run, and opens the page that manages a key.
+
+| Part | Shows |
+|---|---|
+| Ways in | SSH keys and sessions, WireGuard peers, Tailscale |
+| Credentials | each one set, not set, or in the cluster only, and where it comes from |
+
+Use it to check who can log in after an administrator leaves, to find which optional credential is missing before you turn a part on, or to see which WireGuard peers the host has.
 
 ### Processors
 

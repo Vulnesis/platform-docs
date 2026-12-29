@@ -5,7 +5,7 @@ description: "What reaches the install and what it reaches while it runs: API an
 order: 4
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/nix/modules/host.nix", "onprem-k3s/versions.env"]
 checked: ["onprem-k3s@d1c0cf9"]
-updated: "28 Dec 2026"
+updated: "29 Dec 2026"
 ---
 At runtime, clients connect inbound to the API and optionally to Postgres, and the host connects outbound to fetch images and data.
 
@@ -38,6 +38,7 @@ The host and its pods connect outbound over HTTPS, and use your network's DNS an
 | `acme-v02.api.letsencrypt.org` | certificate issue and renewal, with `acme` | certificates |
 | `api.cloudflare.com` | certificate issue and renewal, with validation by DNS | the validation records |
 | `checkip.amazonaws.com` | `just dns`, when `onprem.publicIPv4` is unset | detecting your public address |
+| `one.one.one.one` | hourly on a NixOS host behind NAT, with the Headlamp pages on; never with `publicAddressLookup = false` | the public address shown on [Health](/onprem/observability/cluster/#what-the-host-reports) |
 | Each enabled processor's source hosts | on each processor's schedule | the data |
 | `raw.githubusercontent.com`, `api.osv.dev`, `euvdservices.enisa.europa.eu`, `security.access.redhat.com`, `msrc.microsoft.com` | when a client asks the VDB API for a public record your bucket does not hold; never with `ORIGIN_PROXY: stored-only` | [raw records](/onprem/components/object-store/#raw-routes) from their publisher |
 | Cloudflare's tunnel network, port 7844 TCP and UDP | while the [Cloudflare Tunnel](/onprem/networking/cloudflare-tunnel/) is on | the tunnel connector |
