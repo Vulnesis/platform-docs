@@ -5,7 +5,7 @@ description: "Publish the DNS records, get the certificates issued, add source c
 order: 10
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/scripts/dns", "onprem-k3s/secrets.tsv", "onprem-k3s/schema/migrations", "vdb-api/internal/handler/v2_packages_org.go"]
 checked: ["onprem-k3s@a194b46", "onprem-k3s@d5e5d0f", "vdb-api@dca17ef"]
-updated: "25 Dec 2026"
+updated: "29 Dec 2026"
 ---
 This step makes the install reachable by name, gives the processors their source credentials, and proves each layer works.
 
@@ -93,6 +93,8 @@ Run each check. All must pass.
 | [A scan is saved](#check-that-a-scan-is-saved): `GET /v2/packages/org?q=PACKAGE` after `vulnesis scan` | the package is listed |
 
 `just verify` with no argument runs the five layer checks together. They run on the host; `just verify-from-here` is the only one that tests the path from outside.
+
+While running imports use the whole processor quota, `just verify s3` has no room for its test pod and prints `SKIP`. The object store has not been checked: run it again later.
 
 [Observability](/onprem/observability/overview/) shows how to watch the host and the cluster while the checks and the first processor runs go on.
 
