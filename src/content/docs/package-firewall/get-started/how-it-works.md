@@ -12,7 +12,7 @@ Every ecosystem except Go goes through the same handler. Go uses its own module-
 
 ## Hosted sources on Cloudflare
 
-At `packages.vulnes.is`, these sources run on Cloudflare Workers, one for each, so a fault or a flood at one does not reach the others: Go, pkg.go.dev, npm, Maven, Composer, RubyGems, Cargo, NuGet, pub, Hex, CRAN, Julia, Conan, Conda, Alpine, Terraform, AUR, Helm and Docker / OCI. Addresses, credentials and policy are the same as for the other sources. A [self-hosted](/onprem/components/package-firewall/) firewall, and the hosted Chef, PyPI, Homebrew, Debian, Arch and RPM sources, behave as the rest of this page describes.
+At `packages.vulnes.is`, these sources run on Cloudflare Workers, one for each, so a fault or a flood at one does not reach the others: Go, pkg.go.dev, npm, Maven, Composer, RubyGems, Cargo, NuGet, pub, Hex, CRAN, Julia, Conan, Conda, Alpine, Terraform, AUR, Arch, Debian, Chef, Helm and Docker / OCI. Addresses, credentials and policy are the same as for the other sources. A [self-hosted](/onprem/components/package-firewall/) firewall, and the hosted PyPI, Homebrew and RPM sources, behave as the rest of this page describes.
 
 | What differs | On these sources |
 |---|---|
