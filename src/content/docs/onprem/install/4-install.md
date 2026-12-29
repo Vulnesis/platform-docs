@@ -19,7 +19,7 @@ just nixos-install root@HOST_ADDRESS
 
 ```bash
 printf 'REGISTRY_PASSWORD=%s\n' "$(cat registry.token)" | just secret-add
-just secrets-sync && just up api processors
+just secrets-sync && just up api organizations processors
 ```
 
 3. Watch it start. The first start pulls every image.

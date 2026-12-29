@@ -5,7 +5,7 @@ description: "The onprem-k3s commands to run after the stack is up, in order: se
 order: 1
 sources: ["onprem-k3s/docs/administrator-tools.md", "onprem-k3s/docs/operator-manual.md", "onprem-k3s/README.md"]
 checked: ["onprem-k3s@ecf41d1"]
-updated: "29 Dec 2026"
+updated: "30 Dec 2026"
 ---
 These are the onprem-k3s commands an administrator runs once the stack is up, in the order to run them. [Install](/onprem/install/overview/) puts them in the full path from an empty machine: seeding is [seeding](/onprem/install/seed/), organizations and keys are [step 6](/onprem/install/6-organisation/), and credentials, processors and checks are [step 7](/onprem/install/7-go-live/). Each is a `just` recipe run from your workstation against the host. None of them calls a Vulnesis service.
 
@@ -62,6 +62,8 @@ An ingest does not copy files from the source's object storage. Kept records tha
 ## 3. Create the organization
 
 `just org-add "Example Corp"` prints the organization's UUID. The plan is `enterprise` unless you name another as a second argument.
+
+Or declare organizations in the host file: a switch makes each missing one with an API key, and `just org-secret NAME` prints it. See [Get your API key](/onprem/install/6-organisation/).
 
 ## 4. Add members
 

@@ -35,4 +35,6 @@ just org-key create ORG_UUID
 
 5. [Go live](/onprem/install/7-go-live/), leaving out the Headlamp actions.
 
+Organizations can also be declared as JSON in `ORGANIZATIONS_FILE`, then applied with `just up organizations`.
+
 After a config change, run `just up` again.

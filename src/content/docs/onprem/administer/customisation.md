@@ -136,6 +136,12 @@ See [Object store](/onprem/components/object-store/).
 
 See [Images and releases](/onprem/install/images/) and [Access](/onprem/get-started/access/).
 
+## Organizations
+
+| Setting | Config key | Default | What it does |
+|---|---|---|---|
+| `onprem.organizations` | `ORGANIZATIONS_FILE` (JSON) | none | organizations made with an API key at a switch: see [Get your API key](/onprem/install/6-organisation/) |
+
 ## Processors
 
 | NixOS option | Variable | Default | Meaning |

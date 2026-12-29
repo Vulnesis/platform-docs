@@ -1,7 +1,7 @@
 ---
 title: "3. Write the host file"
 nav: "3. Host file"
-description: "One Nix file holds your site's settings: name, operator key, domain, certificate, registry login, WireGuard and data disk."
+description: "One Nix file holds your site's settings: name, operator key, domain, certificate, registry login, organization, WireGuard and data disk."
 order: 4
 sources: ["onprem-k3s/hosts/example.nix", "onprem-k3s/nix/modules/default.nix", "onprem-k3s/nix/modules/wireguard.nix"]
 checked: ["onprem-k3s@3934434"]
@@ -26,6 +26,7 @@ updated: "30 Dec 2026"
     domain = "example.com";                      # gives api., db. and db-ro.
     api.acmeEmail = "ops@example.com";           # Let's Encrypt
     images.registryUsername = "YOUR_ORG_UUID";
+    organizations."Example Corp" = { };          # made with an API key
 
     wireguard = {
       enable = true;

@@ -47,4 +47,4 @@ More: [WireGuard](/onprem/networking/break-glass/), [Headlamp](/onprem/observabi
 
 ## Next
 
-[6. Create your organization](/onprem/install/6-organisation/)
+[6. Get your API key](/onprem/install/6-organisation/)

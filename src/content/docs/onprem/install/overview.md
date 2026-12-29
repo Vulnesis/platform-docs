@@ -18,7 +18,7 @@ You describe the host in one Nix file, install it with one command, and manage i
 | [3. Write the host file](/onprem/install/3-configure/) | `hosts/vdb1.nix` |
 | [4. Install the stack](/onprem/install/4-install/) | the database, object store, API and processors are running |
 | [5. Connect with WireGuard](/onprem/install/5-connect/) | Headlamp opens in your browser |
-| [6. Create your organization](/onprem/install/6-organisation/) | an API key |
+| [6. Get your API key](/onprem/install/6-organisation/) | the key your clients send |
 | [7. Go live](/onprem/install/7-go-live/) | DNS, certificates, source keys and checks |
 
 ## Before you start
