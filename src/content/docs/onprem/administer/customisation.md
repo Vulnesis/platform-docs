@@ -250,6 +250,8 @@ The tunnel's run token is the credential `CLOUDFLARE_TUNNEL_TOKEN`. See [Cloudfl
 | `onprem.observability.netdata.tailnetPort` | 19999 | Netdata's port on your tailnet |
 | `onprem.observability.headlamp.enable` | true | the cluster dashboard |
 | `onprem.observability.headlamp.operations.enable` | true | [the Vulnesis pages](/onprem/observability/cluster/#processors) in Headlamp |
+| `onprem.observability.headlamp.operations.addresses` | none | [names the cluster cannot know](/onprem/observability/cluster/#where-each-part-answers), shown on Health |
+| `onprem.observability.headlamp.operations.services` | the stack's own, in `vdb-app` | [where a service you deploy yourself runs](/onprem/observability/cluster/#package-firewall-and-ai-firewall) |
 | `onprem.observability.headlamp.extraPlugins` | none | [Headlamp plugins of your own](/onprem/observability/cluster/#your-own-pages) |
 | `onprem.observability.headlamp.tailnetPort` | 8443 | Headlamp's port on your tailnet |
 | `onprem.observability.headlamp.wireguard` | follows `onprem.wireguard.enable` | serve Headlamp to [WireGuard peers](/onprem/observability/cluster/#headlamp) |

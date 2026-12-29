@@ -31,11 +31,30 @@ Use `headlamp.localhost`, not `localhost`. To a browser every port of one host n
 
 | Part of the page | Shows | You can |
 |---|---|---|
-| Parts | the database, API, object store and each optional part: running, stopped, not ready and why | |
+| Parts | the database, API, object store and each optional part: running, stopped, not ready and why, and [where each one answers](#where-each-part-answers) | |
 | Checks | the last result of each check of the [status page](/onprem/observability/status-access/) | |
 | Database backups | the last base backup, how far back you can restore, the latest runs and their errors, the mirror | start a base backup, as `just backup now` does |
 | Certificates | names, expiry, renewal, and why one is not issued | |
 | Notifications | the rules that loaded and those that were refused | see which rules an event matches, or send a test |
+
+#### Where each part answers
+
+For a running part, the column Detail lists:
+
+- its public and private names, the addresses of the host that serve them and who may connect (`api.httpAllow`, `db.allow`);
+- the Cloudflare Tunnel routes to it, and for the status page the ways over WireGuard, your tailnet and SSH;
+- its Service inside the cluster: name, port and address.
+
+The cluster cannot know a name that something outside it serves, such as a load balancer, a proxy or a tunnel whose routes are set in the Cloudflare dashboard. Declare those in the host file:
+
+```nix
+onprem.observability.headlamp.operations.addresses.api = [
+  { at = "https://api.example.com"; via = "through our load balancer"; }
+  { at = "api.internal.example.com:8443"; public = false; via = "office network"; }
+];
+```
+
+The parts are `database`, `api`, `object-store`, `package-firewall`, `ai-firewall`, `notifications` and `status`. `public` is true unless you set it to false. Everyone who can sign in to Headlamp sees these entries, so put no secret in them.
 
 ### Processors
 
@@ -71,6 +90,17 @@ One page for each firewall you have installed. They do what [`just firewall`](/o
 - With more than one organization, the page asks which one's policy you want.
 - A provider's key is sealed in your database, and no page, command or log shows it again.
 - A mirror address with a login in it goes in the policy file. The arguments of a command are in the audit log.
+
+The pages look for both firewalls in the namespace `vdb-app`, where the stack installs them. If you deploy one yourself in the same cluster, name its place:
+
+```nix
+onprem.observability.headlamp.operations.services."vdb-firewall" = {
+  namespace = "platform";
+  app = "package-firewall";   # its Deployment, container and the pods' "app" label
+};
+```
+
+Use `"vdb-ai-firewall"` for the AI Firewall. The page then manages that deployment, and shows no `just` command beside an action.
 
 ### Settings
 
