@@ -12,7 +12,7 @@ sources:
   - vdb-site/api/internal/handler/ai_firewall_models.go
   - website/src/components/ai-firewall/govern-model.ts
 checked: [vdb-ai-firewall@339de55, vdb-api@4145f0a, vdb-site@1a06d67, cli@4c8c3b7, website@ad775f3]
-updated: 23 Dec 2026
+updated: 30 Dec 2026
 ---
 
 Model policy is a list of `allow` and `deny` entries, each tied to one model at one provider. It runs after [provider policy](/ai-firewall/policy/providers/) and before any guardrail, and it needs the Pro plan.
@@ -84,6 +84,8 @@ The gateway compares the `model` string from the request with the catalog slug e
 | `anthropic` | `claude-sonnet-4-5` |
 
 An entry for `gpt-4o-mini` at `openrouter` matches nothing, because OpenRouter calls it `openai/gpt-4o-mini`.
+
+[Decision models](/ai-firewall/reference/provider-catalog/#decision-models) follow the same rules, so in allowlist mode each one you use needs its own allow entry. Set a rule for a single decision model on the Models page: the CLI does not accept one yet, and answers `404 no matching model in the catalog`.
 
 ## Entries need a catalog row
 
