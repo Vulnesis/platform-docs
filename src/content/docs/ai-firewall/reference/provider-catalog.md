@@ -15,7 +15,7 @@ sources:
   - vdb-ai-firewall/internal/api/handlers.go
   - cli/pkg/aifirewall/provider.go
 checked: [saas@50cedf3, vdb-site@1a06d67, vdb-ai-firewall@339de55, cli@4c8c3b7]
-updated: 27 Dec 2026
+updated: 30 Dec 2026
 ---
 
 The provider is the first path segment of the base URL: `https://guardrails.vulnes.is/{slug}/{org}/v1`. The catalog is a database table; the live list for your organisation, with your policy and key state, is printed by `vulnesis ai-firewall get`.
@@ -26,7 +26,7 @@ The provider is the first path segment of the base URL: `https://guardrails.vuln
 |---|---|---|---|---|
 | `openai` | OpenAI | `https://api.openai.com` | `chat`, `responses` | `Authorization: Bearer {key}` |
 | `anthropic` | Anthropic | `https://api.anthropic.com` | `messages` | `x-api-key: {key}`, `anthropic-version: 2023-06-01` |
-| `openrouter` | OpenRouter | `https://openrouter.ai/api` | `chat` | `Authorization: Bearer {key}` |
+| `openrouter` | OpenRouter | `https://openrouter.ai/api` | `chat`, `decisions` | `Authorization: Bearer {key}` |
 | `groq` | Groq | `https://api.groq.com/openai` | `chat` | `Authorization: Bearer {key}` |
 | `mistral` | Mistral | `https://api.mistral.ai` | `chat` | `Authorization: Bearer {key}` |
 | `deepseek` | DeepSeek | `https://api.deepseek.com` | `chat` | `Authorization: Bearer {key}` |
@@ -36,6 +36,7 @@ The provider is the first path segment of the base URL: `https://guardrails.vuln
 | `alibaba` | Alibaba Cloud | `https://{workspace}.{region}.maas.aliyuncs.com/compatible-mode` | `chat` | `Authorization: Bearer {key}` |
 | `moonshot` | Moonshot AI | `https://api.moonshot.ai` | `chat` | `Authorization: Bearer {key}` |
 | `minimax` | MiniMax | `https://api.minimax.io` | `chat` | `Authorization: Bearer {key}` |
+| `typesafe` | TypeSafe | `https://api.typesafe.ai` | `systemone` | `Authorization: Bearer {key}` |
 | `kiro` | Kiro | `https://q.us-east-1.amazonaws.com` | `kiro` | A Bearer access token minted per request from a stored AWS sign-in |
 
 Alibaba Cloud gives each workspace its own address, so `{workspace}` and `{region}` are those of the workspace the gateway is set up with.
@@ -49,7 +50,7 @@ Every provider needs a stored key before it proxies anything (`403 provider_key_
 
 ## What the CLI knows about each provider
 
-`vulnesis ai-firewall install` and `key set` use a list built into the CLI, which records the environment variables SDKs really read. It covers nine of the thirteen built-ins.
+`vulnesis ai-firewall install` and `key set` use a list built into the CLI, which records the environment variables SDKs really read. It covers nine of the fourteen built-ins.
 
 | Slug | `install` sets | Reached by environment variable |
 |---|---|---|
@@ -57,11 +58,40 @@ Every provider needs a stored key before it proxies anything (`403 provider_key_
 | `anthropic` | `ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN` | yes |
 | `groq` | `GROQ_BASE_URL`, `GROQ_API_KEY` | yes (not verified against SDK source) |
 | `mistral`, `deepseek`, `xai`, `openrouter`, `together`, `fireworks` | an informational `VULNESIS_AIFW_<SLUG>_BASE_URL` | no: set `base_url` in code, see [Snippets](/ai-firewall/cli/snippets/) |
-| `alibaba`, `moonshot`, `minimax`, `kiro`, custom providers | nothing | no |
+| `alibaba`, `moonshot`, `minimax`, `typesafe`, `kiro`, custom providers | nothing | no |
 
 `ANTHROPIC_AUTH_TOKEN` is used rather than `ANTHROPIC_API_KEY` because it makes the SDK send `Authorization: Bearer`. Both header forms are accepted by the gateway.
 
-`vulnesis ai-firewall key set <slug>` refuses a slug outside the nine with `unknown provider`, and refuses `kiro` with a pointer to `kiro login`. Store keys for `alibaba`, `moonshot`, `minimax` and custom providers on the Connect page of the AI Firewall app, or with `providers[].key` in a [policy file](/ai-firewall/reference/policy-file/), which goes straight to the API. `policy provider <slug>` and `policy model` accept any slug.
+`vulnesis ai-firewall key set <slug>` refuses a slug outside the nine with `unknown provider`, and refuses `kiro` with a pointer to `kiro login`. Store keys for `alibaba`, `moonshot`, `minimax`, `typesafe` and custom providers on the Connect page of the AI Firewall app, or with `providers[].key` in a [policy file](/ai-firewall/reference/policy-file/), which goes straight to the API. `policy provider <slug>` and `policy model` accept any slug.
+
+## Decision models
+
+A decision model takes a state and typed questions about it, and answers with probabilities instead of text. Use one to triage a support message, to score a finding, or to gate a step of an agent. Store your TypeSafe or OpenRouter key, then call either route:
+
+| Route | Models |
+|---|---|
+| `POST /typesafe/{org}/v1/systemone` | `jev-latest`, `jev-preview`, `jev-1.13.0` |
+| `POST /openrouter/{org}/v1/decisions` | OpenRouter's decision models |
+
+```bash
+curl -s https://guardrails.vulnes.is/typesafe/YOUR_ORG_UUID/v1/systemone \
+  -H "Authorization: Bearer $VULNESIS_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "jev-latest",
+    "state": "The checkout page has returned errors since 09:00.",
+    "questions": {
+      "urgent": {"type": "noul", "instructions": "Does this need a reply today?"},
+      "team": {"type": "choice", "instructions": "Who should take it?", "criteria": {"payments": "billing or checkout", "other": null}}
+    }
+  }'
+```
+
+The body takes `model` (required), `state` (any JSON) and `questions`. Other fields, such as OpenRouter's `provider.zdr`, are passed on. The answer is one JSON body, never a stream.
+
+Your provider, model and content rules apply as they do to chat. Content rules read the whole of `state` and `questions`, and answer rules read the text under `answers`. A rule that blocks answers `403` with `X-Vulnetix-Firewall-Decision: block` and `error.type` `policy_violation`; a refusal of the provider, model or key is a `403` without that header.
+
+A custom provider cannot use these routes. Self-hosted gateways get decision models with the next on-prem release.
 
 ## Kiro
 

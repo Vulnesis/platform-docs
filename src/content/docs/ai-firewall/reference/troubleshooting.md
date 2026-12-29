@@ -13,7 +13,7 @@ sources:
   - vdb-ai-firewall/internal/api/handlers.go
   - vdb-ai-firewall/internal/openai/usage.go
 checked: [cli@4c8c3b7, vdb-ai-firewall@339de55]
-updated: 22 Dec 2026
+updated: 30 Dec 2026
 ---
 
 Start with:
@@ -93,7 +93,7 @@ Switch it to `flag`, turn on [inference logging](/ai-firewall/operations/logs/) 
 | Plan-locked error on the first guardrail | The baseline is composed in by default and guardrails need Business. On Pro, set `spec.baseline.enabled: false`. |
 | `apply` deleted nothing | Unmentioned guardrails and models are drift until you pass `--prune` |
 | `--prune` left a provider | Providers are never pruned. Write `action: default`, or run `policy provider <slug> --clear`. |
-| `unknown provider` from `key set` | The CLI's provider list has nine slugs. For `alibaba`, `moonshot`, `minimax` and custom providers use the Connect page of the AI Firewall app or `providers[].key` in the file. |
+| `unknown provider` from `key set` | The CLI's provider list has nine slugs. For `alibaba`, `moonshot`, `minimax`, `typesafe` and custom providers use the Connect page of the AI Firewall app or `providers[].key` in the file. |
 
 Every field and message is on the [policy file reference](/ai-firewall/reference/policy-file/).
 

@@ -12,7 +12,7 @@ sources:
   - vdb-api/internal/handler/v2_cli_ai_firewall_baseline.go
   - vdb-api/internal/handler/ai_firewall_rules.go
 checked: [cli@c77a7656d, vdb-api@4145f0a]
-updated: 28 Dec 2026
+updated: 30 Dec 2026
 ---
 
 `.vulnesis/ai-firewall.yaml` is the declarative form of one organisation's AI Firewall policy: provider and model allow/deny entries, guardrails, the recommended baseline, and the inference logging switch. `vulnesis ai-firewall export` writes it from the live policy and `vulnesis ai-firewall apply` makes the live policy match it. The workflow is on [Policy as code with apply and export](/ai-firewall/cli/policy-file-workflow/); this page is the field reference.
@@ -144,7 +144,7 @@ One entry per provider slug. A provider the file does not mention keeps its curr
 
 | Field | Type | Required | Value |
 |---|---|---|---|
-| `slug` | string | yes | Provider slug as it appears in the gateway URL: `openai`, `anthropic`, `groq`, `mistral`, `deepseek`, `xai`, `openrouter`, `together`, `fireworks`, or the slug of a custom provider added in the AI Firewall app. The full list is on [Provider catalog](/ai-firewall/reference/provider-catalog/). |
+| `slug` | string | yes | Provider slug as it appears in the gateway URL: `openai`, `anthropic`, `groq`, `mistral`, `deepseek`, `xai`, `openrouter`, `together`, `fireworks`, `typesafe`, or the slug of a custom provider added in the AI Firewall app. The full list is on [Provider catalog](/ai-firewall/reference/provider-catalog/). |
 | `action` | enum | yes | `allow`, `deny` or `default`. `default` removes the org's association, which means allowed. Anything else fails with `action must be allow, deny, or default`. |
 | `key` | object | no | Where `apply` reads the provider's API key from. The key itself is never in the file. |
 | `key.fromEnv` | string | one of the two | Name of an environment variable holding the key. `apply` fails with `$NAME is not set` if it is empty. |
