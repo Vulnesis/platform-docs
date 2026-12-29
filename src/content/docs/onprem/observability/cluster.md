@@ -91,7 +91,7 @@ One page for each firewall you have installed. They do what [`just firewall`](/o
 - A provider's key is sealed in your database, and no page, command or log shows it again.
 - A mirror address with a login in it goes in the policy file. The arguments of a command are in the audit log.
 
-The pages look for both firewalls in the namespace `vdb-app`, where the stack installs them. If you deploy one yourself in the same cluster, name its place:
+The pages look for the API and both firewalls in the namespace `vdb-app`, where the stack installs them. If you deploy one of them yourself in the same cluster, name its place:
 
 ```nix
 onprem.observability.headlamp.operations.services."vdb-firewall" = {
@@ -100,7 +100,7 @@ onprem.observability.headlamp.operations.services."vdb-firewall" = {
 };
 ```
 
-Use `"vdb-ai-firewall"` for the AI Firewall. The page then manages that deployment, and shows no `just` command beside an action.
+Use `"vdb-ai-firewall"` for the AI Firewall, or `"vdb-api"` for the API. With [`onprem.api.enable = false`](/onprem/administer/customisation/#domain-tls-and-access), the pages that read through the API need `"vdb-api"` set this way. The page then manages that deployment, and shows no `just` command beside an action.
 
 ### Settings
 
