@@ -4,14 +4,14 @@ nav: "Cluster and commands"
 description: "See what the cluster is running with Headlamp and the just recipes: processors, jobs, pods, logs, and the state of each stack part."
 order: 4
 sources: ["onprem-k3s/nix/modules/observability.nix", "onprem-k3s/justfile", "onprem-k3s/docs/operator-manual.md", "onprem-k3s/scripts/k8s-events"]
-checked: ["onprem-k3s@3e4791d"]
+checked: ["onprem-k3s@2b6d063"]
 updated: "29 Dec 2026"
 ---
 The cluster's state is visible two ways: Headlamp in a browser, and `just` recipes on the command line. Both go through SSH, and Headlamp also answers [WireGuard](/onprem/networking/break-glass/) peers. The Kubernetes API is not open to the network.
 
 ## Headlamp
 
-Headlamp is a web view of Kubernetes: workloads, jobs, logs and events. Its Vulnesis section adds pages for the health of the stack, the processors and what they recorded, both firewalls, the ways into the host and its settings.
+Headlamp is a web view of Kubernetes: workloads, jobs, logs and events. Its Vulnesis section adds pages for the health of the stack, the processors and what they recorded, your organizations and their keys, both firewalls, the AI models, what waits for your decision, the ways into the host and its settings.
 
 | | |
 |---|---|
@@ -99,6 +99,17 @@ An override never starts a processor that lacks a credential, or one that needs 
 
 What the processors recorded in the database: the checkpoint of each source, archives and the files in them that failed, logged requests, and AI enrichment outcomes. It only reads. `just feeds` prints the same. Some processors mark each package, file or record they have handled: more than 50 such marks are one line, such as `dep_visited:*`, with their number.
 
+### Organizations
+
+Your organizations, the people, teams and pipelines in them, their plan, and since when each has an API key.
+
+| Action | The same command |
+|---|---|
+| Add organization, Add member | `just org-add`, `just member-add` |
+| Create, rotate or revoke a key | `just org-key` |
+
+A new key is shown once and is in no log. A rotated or revoked key stops working within a minute.
+
 ### Package Firewall and AI Firewall
 
 One page for each firewall you have installed. They do what [`just firewall`](/onprem/components/package-firewall/) and [`just ai-firewall`](/onprem/components/ai-firewall/) do.
@@ -124,13 +135,33 @@ onprem.observability.headlamp.operations.services."vdb-firewall" = {
 
 Use `"vdb-ai-firewall"` for the AI Firewall, or `"vdb-api"` for the API. With [`onprem.api.enable = false`](/onprem/administer/customisation/#domain-tls-and-access), the pages that read through the API need `"vdb-api"` set this way. The page then manages that deployment, and shows no `just` command beside an action.
 
+### AI enrichment
+
+The model that each enrichment activity calls on your AI gateway, whether it is on, and its calls and tokens of the last day. You can set the model and turn an activity on or off, as `just models` does. The processors read it at every run, so a change needs no restart.
+
+### Corrections
+
+What your processors leave for a person to decide. `just corrections` does the same.
+
+| List | What it holds | What you can do |
+|---|---|---|
+| Held malware scans | package versions in which your scanners found something, but not enough to report them as malware | read what the scan found, then mark it as harmless: the same files are not reported later |
+| Exploits without an advisory | exploits that name no vulnerability your database holds, so no finding shows them | link one to its advisories, or take it off the list |
+| Decided here | what was decided on this page or with `just corrections` | undo it |
+
+A held package is not blocked. To block it, deny it in the [Package Firewall](/onprem/components/package-firewall/). Marking a scan as harmless does not clear the package either: what other sources report about it still counts.
+
+An exploit can be linked only to an advisory that is in your database. If its source changes an exploit you took off the list, it comes back.
+
+Weaknesses, CVSS scores and affected products cannot be corrected here, because the next import writes them again.
+
 ### Settings
 
 The `onprem.*` options the host runs with, each as a line for `hosts/NAME.nix`, and whether it comes from your host file or is the default. Nothing can be changed here: edit the host file and run `just nixos-switch`. No secret is listed, and an address with a login in it is left out.
 
 ### Which release the pages need
 
-Feeds and checkpoints works through the VDB API's pod, so the API must be running. With a release that is too old for a page, the page says so; update `onprem.images.vdbApiTag`.
+Feeds and checkpoints, Organizations, AI enrichment and Corrections work through the VDB API's pod, so the API must be running. With a release that is too old for a page, the page says so; update `onprem.images.vdbApiTag`.
 
 ### Access and audit
 
