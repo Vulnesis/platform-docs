@@ -85,7 +85,11 @@ The gateway compares the `model` string from the request with the catalog slug e
 
 An entry for `gpt-4o-mini` at `openrouter` matches nothing, because OpenRouter calls it `openai/gpt-4o-mini`.
 
-[Decision models](/ai-firewall/reference/provider-catalog/#decision-models) follow the same rules, so in allowlist mode each one you use needs its own allow entry. Set a rule for a single decision model on the Models page: the CLI does not accept one yet, and answers `404 no matching model in the catalog`.
+[Decision models](/ai-firewall/reference/provider-catalog/#decision-models) follow the same rules, so in allowlist mode each one you use needs its own allow entry. Set a rule for a single decision model on the Models page or with the CLI:
+
+```bash
+vulnesis ai-firewall policy model jev-preview --deny --provider typesafe
+```
 
 ## Entries need a catalog row
 
