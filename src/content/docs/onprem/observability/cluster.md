@@ -31,9 +31,9 @@ Use `headlamp.localhost`, not `localhost`. To a browser every port of one host n
 
 | Part of the page | Shows | You can |
 |---|---|---|
+| Host | its WAN IPv4 and IPv6 addresses, WireGuard, Tailscale and SSH | |
 | Parts | the database, API, object store and each optional part: running, stopped, not ready and why, and [where each one answers](#where-each-part-answers) | |
 | Checks | the last result of each check of the [status page](/onprem/observability/status-access/) | |
-| Host | its WAN IPv4 and IPv6 addresses, WireGuard, Tailscale and SSH | |
 | Database backups | the last base backup, how far back you can restore, the latest runs and their errors, the mirror | start a base backup, as `just backup now` does |
 | Certificates | names, expiry, renewal, and why one is not issued | |
 | Notifications | the rules that loaded and those that were refused | see which rules an event matches, or send a test |
