@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "channels": {
+    "1.0": "1.0.0",
+    "latest": "1.0.0"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-29",
+      "vdbApi": {
+        "commit": "65540aae285b53c633f3b534c3f434a2da3e5041",
+        "digest": "sha256:9772642397e40e5baf12d4b81277d43ce98434bd0df9ee5056b9903127343427"
+      },
+      "notify": {
+        "commit": "de53699d65008880e1f297d12974d538cdb6c7ee",
+        "digest": "sha256:33fa8a8647f296114fa8d825a94178964736ae9260c1e7ad0d8503d830475af9"
+      },
+      "vdbFirewall": {
+        "commit": "7f24d25d44f0de7aa44ecbddb247e7db1896d5f5",
+        "digest": "sha256:7f1439f855666e2fe7c5207dc87a60e1836bd6a06df077b19cd31536b06836e2"
+      },
+      "vdbAiFirewall": {
+        "commit": "dcc8f19233c9626aea4d2129c258266a54c17606",
+        "digest": "sha256:7203f46352ffe30fe43a480a550462f3426aebc55387879259ef59922b4b0838"
+      },
+      "processors": {
+        "commit": "c6395d1f6f8d1827b58b55605ee6f1ebd10511f5",
+        "sha256": "e45577c3d552b803622818606f2a85597612cf2cecc425670056c807859e0676",
+        "images": 164
+      },
+      "onpremK3sCommit": "a0c8a19d6ca477a8460da3491bc35ff66e4d4273"
+    }
+  ]
+}
