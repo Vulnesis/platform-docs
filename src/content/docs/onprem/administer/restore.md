@@ -5,13 +5,13 @@ description: "Restore Postgres into a new cluster from the backup store or the e
 order: 3.3
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/scripts/backup", "onprem-k3s/scripts/mirror-restore", "onprem-k3s/nix/modules/backup.nix"]
 checked: ["onprem-k3s@3596b89"]
-updated: "26 Dec 2026"
+updated: "29 Dec 2026"
 ---
 A restore builds a new cluster from the [backup store](/onprem/administer/backups/). It never overwrites the running one, and you apply it by hand. Practise it once, before you need it.
 
 ## Record a restore point
 
-Before an upgrade or a large change, run `just backup 'point NAME'`, with a name of letters, digits, `-` or `_`. It records a named moment and closes the WAL segment, so the point reaches the store within seconds. Restoring to it needs a base backup that finished before the point.
+Before an upgrade or a large change, run `just backup 'point NAME'`, with a name of letters, digits, `-` or `_`. It records a named moment and closes the WAL segment, so the point reaches the store within seconds. Restoring to it needs a base backup that finished before the point, and that backup's ID.
 
 ## From the store
 
@@ -26,7 +26,18 @@ Steps:
    - one instance, the `PG_IMAGE` from `versions.env`, and storage of class `local-path` with the size `PG_STORAGE`;
    - a recovery bootstrap whose source is an external cluster;
    - that external cluster using the plugin `barman-cloud.cloudnative-pg.io` with `barmanObjectName` set to `vdb-backup` and `serverName` set to the name the backups were written under, `vdb` unless you changed it.
-2. Choose the moment. Set a recovery target time, or a target name for a restore point. Leave both out for the latest data.
+2. Choose the moment. Leave the recovery target out for the latest data. For a time, set `targetTime`, and CloudNativePG picks the base backup. For a restore point, set `targetName` and `backupID`, the newest base backup that finished before the point:
+
+   ```yaml
+   recoveryTarget: { targetName: "NAME", backupID: "20260131T030000" }
+   ```
+
+   Without `backupID` the cluster is refused (`BackupID is missing`). The ID is the name of the backup's folder in the store (`SERVER/base/ID/`). While the old cluster still answers, list the IDs and when each finished:
+
+   ```bash
+   sudo k3s kubectl -n vdb-data get backup.postgresql.cnpg.io \
+     -o custom-columns='ID:.status.backupId,FINISHED:.status.stoppedAt,PHASE:.status.phase'
+   ```
 3. With the fast tablespace in use, declare the tablespace `fast` in the manifest too, with a storage class that has room.
 4. Apply the manifest on the host with `sudo k3s kubectl apply`.
 5. Check the restored data.

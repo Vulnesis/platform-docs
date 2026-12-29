@@ -58,6 +58,7 @@ WireGuard, Tailscale, Netdata, Headlamp and the `onprem.stack` options exist on 
 | `onprem.publicIPv4` | `PUBLIC_IPV4` | detected | the address the A records carry |
 | `onprem.lanIPv4` | `LAN_IPV4` | detected | the address the A records carry when `httpAllow` lists private ranges only |
 | `onprem.ipv6` | `IPV6` | false on NixOS; `auto` on other Linux | dual stack; fixed when the cluster is created. `auto` turns it on when the host has a global IPv6 address |
+| `onprem.api.enable` | `API_ENABLE` | true | false for a host whose VDB API is deployed by something else. The next switch, or `just api`, removes the API's Deployment, Service and routes; the database, Gateway, certificates and firewalls stay. The status page checks the API, so set `onprem.status.enable = false` too. `just org-key` needs the API |
 | `onprem.api.hostname` | `API_HOSTNAME` | `api.<domain>` | the API's name |
 | `onprem.api.tls` | `TLS` | `acme` | `acme`, `selfsigned` or `none` |
 | `onprem.api.acmeEmail` | `ACME_EMAIL` | empty | the certificate account's contact, required with `acme` |
