@@ -5,7 +5,7 @@ description: "Every onprem-k3s setting a site can change, with its NixOS option,
 order: 2
 sources: ["onprem-k3s/nix/modules/default.nix", "onprem-k3s/config/example.env", "onprem-k3s/hosts/example.nix", "onprem-k3s/nix/modules/wireguard.nix", "onprem-k3s/nix/modules/status.nix", "onprem-k3s/nix/modules/pgfast.nix"]
 checked: ["onprem-k3s@5edb2a6"]
-updated: "29 Dec 2026"
+updated: "30 Dec 2026"
 ---
 A site customises the reference deployment through one file: `hosts/<name>.nix` on NixOS, or `config/<name>.env` on other Linux. This page lists the settings a site changes. [Install step 2](/onprem/install/2-customise/) says which to set first.
 
@@ -79,6 +79,7 @@ On NixOS these go inside `onprem.extraConfig`; on other Linux they are variables
 | Key | Default | Meaning |
 |---|---|---|
 | `PG_INSTANCES` | 1 | database instances; 2 or more adds replicas behind the read-only name |
+| `PG_MAX_SLOT_WAL_KEEP_SIZE` | `-1` (no limit) | the most WAL a replication slot may hold back, such as `50GB`. With a limit, a stalled reader loses its slot instead of filling the Postgres volume, and a replica that falls further behind must be copied again. No restart |
 | `PG_STORAGE` | `1500Gi` | the volume's size label; the database can grow to fill the data disk |
 | `PG_STORAGE_CLASS` | `local-path` | the storage class of the database volumes; it applies to volumes created after a change, so a running database stays where it is. See [Move the database to another disk](/onprem/components/postgresql/#move-the-database-to-another-disk) |
 | `PG_MAX_CONNECTIONS` | 200 | Postgres's connection limit, 3 of them kept for superusers. See [Connections](/onprem/components/postgresql/#connections) |
