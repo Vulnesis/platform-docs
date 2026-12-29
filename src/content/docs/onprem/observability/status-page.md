@@ -29,6 +29,8 @@ On your workstation, with `HOST` set to the host's SSH alias, run `just status-p
 | Object store | Garage answers | minute |
 | Notifications | the notification service answers. Shown when [notifications](/onprem/components/notifications/) are on | minute |
 
+With [`onprem.api.enable = false`](/onprem/administer/customisation/#domain-tls-and-access), the four API checks are left out. They are in `api.yaml`; a `checks.yaml` of your own replaces them too, so do not name them again in another file, as the page does not start with two checks of one name.
+
 The checks run inside the cluster, so they report on the services themselves. For the path from outside, use `just verify-from-here`. For processors use `just proc status`, for backups `just backup status`, and for disks [Netdata](/onprem/observability/netdata/).
 
 ## Commands
@@ -50,6 +52,7 @@ The checks run inside the cluster, so they report on the services themselves. Fo
 | `onprem.status.configDir` | `STATUS_CONFIG_DIR` | `/etc/onprem-k3s/status` | the directory of your own files on the host |
 | `onprem.status.wireguard` | none | follows `onprem.wireguard.enable` | serve the page to WireGuard peers |
 | `onprem.status.wireguardPort` | none | 8090 | its port on the tunnel address |
+| `onprem.status.subdomain` | none | empty | a [private name](/onprem/observability/status-access/#private-name) on the tunnel address |
 | `onprem.status.tailnetPort` | none | 8090 | its HTTPS port on your tailnet |
 
 ## Add your own checks

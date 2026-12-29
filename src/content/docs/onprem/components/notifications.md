@@ -5,14 +5,14 @@ description: "The notify service: the events processors send, the event contract
 order: 6
 sources: ["notify/README.md", "notify/rules/templates", "notify/rules/recipients.example.yaml", "onprem-k3s/deploy/notify/notify.yaml", "onprem-k3s/scripts/notify"]
 checked: ["notify@6b90bb3", "onprem-k3s@5edb2a6"]
-updated: "28 Dec 2026"
+updated: "29 Dec 2026"
 ---
 A small service named `notify` runs beside the VDB API, on by default. It calls nobody until you name a recipient. The processors post events to it, it matches each event against rule files you write, and it delivers the matches to the recipients those rules name. [Set up notifications](/onprem/administer/notifications/) has the steps.
 
 | Property | Value |
 |---|---|
 | Image | `notify:<tag>` from your registry |
-| Namespace and address | `vdb-app`, `http://notify.vdb-app.svc.cluster.local:8080`; not exposed outside the cluster |
+| Namespace and address | `vdb-app`, `http://notify.vdb-app.svc.cluster.local:8080`; outside the cluster only for [WireGuard peers](#send-from-a-wireguard-peer), when you turn that on |
 | State | none; rules and credentials are read at start |
 | Runs as | uid 65532, read-only root filesystem, no capabilities |
 | Rules | YAML files in `NOTIFY_RULES_DIR` on the host, mounted read-only |
@@ -168,6 +168,24 @@ Anything on your cluster can send an event: `POST /v1/events` with `Authorizatio
 | `title`, `text`, `fields`, `sections`, `links`, `context` | ready-made content |
 
 The answer is `202` with the rules and recipients that matched. `?dry_run=1` routes without sending. The token is generated on the host and held in the `notify` Secret in `vdb-app`.
+
+## Send from a WireGuard peer
+
+To send events from a machine outside the cluster, serve the service on the host's tunnel address. It is off by default, and needs [WireGuard](/onprem/networking/break-glass/) on a NixOS host:
+
+```nix
+onprem.notify = { wireguard = true; subdomain = "notify"; wireguardPort = 8091; };
+```
+
+Run `just nixos-switch`. With a `subdomain`, create the record that `just dns` prints; without one, use the tunnel address, such as `http://10.77.0.1:8091`. Only listed peers reach it, and every event still needs the token. There is no web page.
+
+```bash
+curl -X POST http://notify.example.com:8091/v1/events \
+  -H "Authorization: Bearer $NOTIFY_TOKEN" \
+  -d '{"service":"ci","event":"ci.build.failed","severity":"warning","title":"Nightly build failed"}'
+```
+
+The same suits a CI runner, a backup script on another server or your monitoring, each with a rule that matches its event name.
 
 ## Related
 

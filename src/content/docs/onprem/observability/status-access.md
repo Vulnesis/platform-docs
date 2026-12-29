@@ -5,7 +5,7 @@ description: "Five ways to open the status page: an SSH tunnel, WireGuard, your 
 order: 8
 sources: ["onprem-k3s/nix/modules/status.nix", "onprem-k3s/nix/modules/observability.nix", "onprem-k3s/deploy/status-gateway", "onprem-k3s/scripts/status", "onprem-k3s/scripts/tunnel", "onprem-k3s/justfile"]
 checked: ["onprem-k3s@38b046f"]
-updated: "27 Dec 2026"
+updated: "29 Dec 2026"
 ---
 The [status page](/onprem/observability/status-page/) starts out reachable from the host only. Each mode below opens it to a wider group. The page has no login in any mode: whoever can reach it can read it, so choose the mode by who should.
 
@@ -60,6 +60,16 @@ On another Linux with a WireGuard network of its own, point the SSH alias at the
 
 - The page loads over the tunnel.
 - With the tunnel down, port 8090 on the host's LAN address does not answer. The page accepts only traffic that arrives through WireGuard.
+
+### Private name
+
+Give the page a name and a port of its own, so that it does not collide with something you already run:
+
+```nix
+onprem.status = { subdomain = "status"; wireguardPort = 8090; };
+```
+
+Run `just nixos-switch`, then create the record that `just dns` prints. `status.<domain>` points at the host's tunnel address, so only listed peers reach the page, at `http://status.example.com:8090`. It is not `onprem.status.hostname`, which is the [public name](#public-name). Two services cannot share a name or a tunnel port.
 
 To keep WireGuard and leave the page out of it, set `onprem.status.wireguard` to false and run `just nixos-switch`.
 

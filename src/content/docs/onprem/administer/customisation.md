@@ -58,7 +58,7 @@ WireGuard, Tailscale, Netdata, Headlamp and the `onprem.stack` options exist on 
 | `onprem.publicIPv4` | `PUBLIC_IPV4` | detected | the address the A records carry |
 | `onprem.lanIPv4` | `LAN_IPV4` | detected | the address the A records carry when `httpAllow` lists private ranges only |
 | `onprem.ipv6` | `IPV6` | false on NixOS; `auto` on other Linux | dual stack; fixed when the cluster is created. `auto` turns it on when the host has a global IPv6 address |
-| `onprem.api.enable` | `API_ENABLE` | true | false for a host whose VDB API is deployed by something else. The next switch, or `just api`, removes the API's Deployment, Service and routes; the database, Gateway, certificates and firewalls stay. The status page checks the API, so set `onprem.status.enable = false` too. `just org-key` needs the API |
+| `onprem.api.enable` | `API_ENABLE` | true | false for a host whose VDB API is deployed by something else. The next switch, or `just api`, removes the API's Deployment, Service and routes; the database, Gateway, certificates and firewalls stay. The status page leaves its API checks out. `just org-key` needs the API |
 | `onprem.api.hostname` | `API_HOSTNAME` | `api.<domain>` | the API's name |
 | `onprem.api.tls` | `TLS` | `acme` | `acme`, `selfsigned` or `none` |
 | `onprem.api.acmeEmail` | `ACME_EMAIL` | empty | the certificate account's contact, required with `acme` |
@@ -211,6 +211,9 @@ One address serves every organization on the host, and a running gateway uses a 
 | `onprem.observability.netdata.notify` | none | false | send Netdata's host alerts through the notify service; needs `onprem.notify.enable`. See [Host alerts](/onprem/observability/alerts/) |
 | `onprem.observability.events.notify` | none | as `onprem.notify.enable` | send the cluster's events to the notify service. See [Events as notifications](/onprem/observability/cluster/#events-as-notifications) |
 | `onprem.observability.events.envFile` | none | `onprem.notify.hostEnvFile` | the address and token of a notify service that runs elsewhere |
+| `onprem.notify.wireguard` | none | false | [serve the service to WireGuard peers](/onprem/components/notifications/#send-from-a-wireguard-peer) |
+| `onprem.notify.wireguardPort` | none | 8091 | its port on the tunnel address |
+| `onprem.notify.subdomain` | none | empty | a name for it under your domain, on the tunnel address |
 
 Recipient credentials are the `NOTIFY_*` lines of the secrets file. See [Set up notifications](/onprem/administer/notifications/).
 
@@ -270,6 +273,7 @@ See [Observability](/onprem/observability/overview/) and [Netdata access](/onpre
 | `onprem.status.configDir` | `STATUS_CONFIG_DIR` | `/etc/onprem-k3s/status` | your own checks and branding |
 | `onprem.status.wireguard` | none | follows `onprem.wireguard.enable` | serve it to WireGuard peers |
 | `onprem.status.wireguardPort` | none | 8090 | its port on the tunnel address |
+| `onprem.status.subdomain` | none | empty | a [private name](/onprem/observability/status-access/#private-name) for it on the tunnel address |
 | `onprem.status.tailnetPort` | none | 8090 | its port on your tailnet |
 
 See [Status page](/onprem/observability/status-page/) and [Status page access](/onprem/observability/status-access/).
