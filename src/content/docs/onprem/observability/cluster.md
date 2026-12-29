@@ -18,7 +18,7 @@ Headlamp is a web view of Kubernetes: workloads, jobs, logs and events. Its Vuln
 | Open | `just headlamp`, then `http://headlamp.localhost:8080`. The recipe prints a login token, then holds an SSH tunnel open; Ctrl-C closes it |
 | Another local port | `just headlamp PORT` |
 | Listens on | inside the cluster; with WireGuard on, also the host's tunnel address |
-| Over WireGuard | `http://10.77.0.1:8080` (the host's `onprem.wireguard.address`), for listed peers only, with no SSH session. It asks for the login token, which `just headlamp` prints. On with `onprem.wireguard.enable`; `onprem.observability.headlamp.wireguard = false` turns it off. To open it [without the token](#without-the-token-over-wireguard), set `wireguardAutoLogin` |
+| Over WireGuard | `http://10.77.0.1:8080` (the host's `onprem.wireguard.address`), for listed peers only, with no SSH session. It opens [without the token](#without-the-token-over-wireguard). On with `onprem.wireguard.enable`; `onprem.observability.headlamp.wireguard = false` turns it off |
 | On your tailnet | with Tailscale enabled: HTTPS on the host's tailnet name, port 8443 (`onprem.observability.headlamp.tailnetPort`). It still asks for the login token |
 | Setting | `onprem.observability.headlamp.enable`, on unless set to false |
 | Hosts | NixOS only |
@@ -30,12 +30,12 @@ Use `headlamp.localhost`, not `localhost`. To a browser every port of one host n
 ### Without the token, over WireGuard
 
 ```nix
-onprem.observability.headlamp.wireguardAutoLogin = true;
+onprem.observability.headlamp.wireguardAutoLogin = false;   # ask for the token
 ```
 
-After `just nixos-switch`, `http://10.77.0.1:8080` opens signed in for every listed WireGuard peer. A proxy on the host adds the token, so the browser never holds it and there is nothing to paste again. While Headlamp restarts, the proxy holds requests for up to 90 seconds.
+By default, `http://10.77.0.1:8080` opens signed in for every listed WireGuard peer. A proxy on the host adds the token, so the browser never holds it and there is nothing to paste again. While Headlamp restarts, the proxy holds requests for up to 90 seconds.
 
-It is off by default, because the WireGuard key becomes the login: every program on a peer's machine is then a full administrator of the cluster. List only machines for which that is right, and remove a peer that should lose access. The proxy refuses requests that another website sends through the browser, and it answers only at the tunnel address, not at a DNS name for it. `just headlamp` and your tailnet still ask for the token.
+The WireGuard key is the login: every program on a peer's machine is then a full administrator of the cluster. List only machines for which that is right, and remove a peer that should lose access. The proxy refuses requests that another website sends through the browser, and it answers only at the tunnel address, not at a DNS name for it. `just headlamp` and your tailnet still ask for the token. The line above makes WireGuard peers give it too.
 
 ### Health
 
@@ -177,7 +177,7 @@ Feeds and checkpoints, Organizations, AI enrichment and Corrections work through
 
 ### Access and audit
 
-There is one login token. Everyone who holds it, and every WireGuard peer when `wireguardAutoLogin` is on, is a full administrator. When someone who knows it leaves, run `just headlamp-token-reset`: the old token stops working at once. Deleting only its Secret does not help, because Kubernetes makes the same token again.
+There is one login token. Everyone who holds it, and every WireGuard peer unless `wireguardAutoLogin` is false, is a full administrator. When someone who knows it leaves, run `just headlamp-token-reset`: the old token stops working at once. Deleting only its Secret does not help, because Kubernetes makes the same token again.
 
 The host records every change, and every command run in a pod, made with that token or with `kubectl` on the host. The log is `/var/lib/rancher/k3s/server/logs/audit.log`, readable by root only, kept for 30 days and 500 MB at most. It holds who, when and what, with the arguments of a command, and never the content of an object. Everyone who uses the shared token appears under one name.
 
@@ -257,7 +257,7 @@ Each runs from your workstation with `HOST` set.
 | `just disks` | disks, mounts and free space |
 | `just notify status` | the [notification service](/onprem/administer/notifications/) and its loaded rules, when it is enabled |
 
-`just verify` takes one layer as an argument: `host`, `db`, `s3`, `api` or `proc`. [Install step 8](/onprem/install/8-dns-and-checks/#check) says what each layer proves.
+`just verify` takes one layer as an argument: `host`, `db`, `s3`, `api` or `proc`. [Install step 7](/onprem/install/7-go-live/#check) says what each layer proves.
 
 ## Reading a failed processor run
 
@@ -266,7 +266,7 @@ Each runs from your workstation with `HOST` set.
 3. The task's [processor page](/onprem/reference/processor-catalogue/) lists its source, its credentials and the conditions under which a run ends early.
 4. `just proc run TASK` starts it again now.
 
-A task shown as `suspended: needs KEY` is waiting for a credential: see [install step 8](/onprem/install/8-dns-and-checks/#third-party-credentials).
+A task shown as `suspended: needs KEY` is waiting for a credential: see [install step 7](/onprem/install/7-go-live/#third-party-credentials).
 
 ## Related
 

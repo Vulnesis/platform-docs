@@ -7,7 +7,7 @@ sources: ["onprem-k3s/nix/modules/default.nix", "onprem-k3s/config/example.env",
 checked: ["onprem-k3s@5edb2a6"]
 updated: "30 Dec 2026"
 ---
-A site customises the reference deployment through one file: `hosts/<name>.nix` on NixOS, or `config/<name>.env` on other Linux. This page lists the settings a site changes. [Install step 2](/onprem/install/2-customise/) says which to set first.
+A site customises the reference deployment through one file: `hosts/<name>.nix` on NixOS, or `config/<name>.env` on other Linux. This page lists the settings a site changes. [Install step 3](/onprem/install/3-configure/) says which to set first.
 
 Apply a change with `just nixos-switch` on NixOS, or `just up` on other Linux. On other Linux, run `just host-install` first after changing the access ranges or IPv6. Credentials are not settings: they go in the host's secrets file with `just secret-add`.
 
@@ -129,12 +129,12 @@ See [Object store](/onprem/components/object-store/).
 |---|---|---|---|
 | `onprem.images.registry` | `REGISTRY` | `packages.vulnes.is/vulnesis` | where images are pulled from; your mirror, if you keep one |
 | `onprem.images.registryUsername` | `REGISTRY_USERNAME` | empty | your Vulnesis organization UUID. The key is `REGISTRY_PASSWORD` in the secrets file |
-| `onprem.images.vdbApiTag` | `VDB_API_TAG` | `main` | the API version: `main`, a [release](/onprem/install/3-registry/#releases) or a commit |
+| `onprem.images.vdbApiTag` | `VDB_API_TAG` | `main` | the API version: `main`, a [release](/onprem/install/images/#releases) or a commit |
 | `onprem.images.processorsTag` | `PROCESSORS_TAG` | `main` | the processors version: `main`, a release or a commit |
 | `onprem.images.notifyTag` | `NOTIFY_TAG` | `main` | the notify version, used when notifications are on: `main`, a release or a commit |
 | `onprem.images.processorsManifestUrl` | `PROCESSORS_MANIFEST_URL` | the Vulnesis download address | where `processors.json` is read from |
 
-See [Install step 3](/onprem/install/3-registry/) and [Access](/onprem/get-started/access/).
+See [Images and releases](/onprem/install/images/) and [Access](/onprem/get-started/access/).
 
 ## Processors
 
@@ -262,7 +262,7 @@ The tunnel's run token is the credential `CLOUDFLARE_TUNNEL_TOKEN`. See [Cloudfl
 | `onprem.observability.headlamp.tailnetPort` | 8443 | Headlamp's port on your tailnet |
 | `onprem.observability.headlamp.wireguard` | follows `onprem.wireguard.enable` | serve Headlamp to [WireGuard peers](/onprem/observability/cluster/#headlamp) |
 | `onprem.observability.headlamp.wireguardPort` | 8080 | Headlamp's port on the tunnel address |
-| `onprem.observability.headlamp.wireguardAutoLogin` | false | open Headlamp [without its token](/onprem/observability/cluster/#without-the-token-over-wireguard) for every WireGuard peer |
+| `onprem.observability.headlamp.wireguardAutoLogin` | true | open Headlamp [without its token](/onprem/observability/cluster/#without-the-token-over-wireguard) for every WireGuard peer; false asks for the token |
 | `onprem.observability.tailscale.enable` | false | join your tailnet and publish the dashboards on it |
 | `onprem.observability.tailscale.authKeyFile` | unset | a tailnet auth key file |
 | `onprem.observability.tailscale.tags` | none | tags the host advertises |
@@ -294,4 +294,4 @@ See [Status page](/onprem/observability/status-page/) and [Status page access](/
 
 ## Record what you change
 
-Keep site values in your host file and commit it to your own fork. A change to a shared file that would help every install belongs upstream as a pull request to `Vulnesis/onprem-k3s`. See [install step 2](/onprem/install/2-customise/#keep-site-changes-separate).
+Keep site values in your host file and commit it to your own fork. A change to a shared file that would help every install belongs upstream as a pull request to `Vulnesis/onprem-k3s`. See [install step 3](/onprem/install/3-configure/#keep-site-changes-separate).

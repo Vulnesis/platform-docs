@@ -46,14 +46,14 @@ The [VDB API endpoint reference](/vdb-api/reference/endpoints/) lists every rout
 
 ## How to install
 
-1. [Clone and review the repository](/onprem/install/1-repository/), after sending Vulnesis your GitHub handles to receive fork rights.
-2. [Customise it for your site](/onprem/install/2-customise/) in your own fork.
-3. [Get registry access](/onprem/install/3-registry/) from a Vulnesis admin.
-4. [Prepare the hardware and a NixOS host](/onprem/install/4-host/).
-5. [Provision the cluster](/onprem/install/5-provision/) from the Nix flake.
-6. [Backfill with the processors](/onprem/install/backfill/). [Seeding](/onprem/install/6-seed/) isn't available yet: contact us before you plan an installation that needs existing data.
-7. [Create your organization and keys](/onprem/install/7-organisation/).
-8. [Set up DNS, add source credentials and run the checks](/onprem/install/8-dns-and-checks/). A [Terraform sample](/onprem/networking/dns-terraform/) creates the records on Cloudflare.
+1. [Clone and review the repository](/onprem/install/1-prepare/), after sending Vulnesis your GitHub handles to receive fork rights.
+2. [Customise it for your site](/onprem/install/3-configure/) in your own fork.
+3. [Get registry access](/onprem/install/images/) from a Vulnesis admin.
+4. [Prepare the hardware and a NixOS host](/onprem/install/2-host/).
+5. [Provision the cluster](/onprem/install/4-install/) from the Nix flake.
+6. [Backfill with the processors](/onprem/install/backfill/). [Seeding](/onprem/install/seed/) isn't available yet: contact us before you plan an installation that needs existing data.
+7. [Create your organization and keys](/onprem/install/6-organisation/).
+8. [Set up DNS, add source credentials and run the checks](/onprem/install/7-go-live/). A [Terraform sample](/onprem/networking/dns-terraform/) creates the records on Cloudflare.
 
 The [install overview](/onprem/install/overview/) shows who does each step and what it depends on. [Networking](/onprem/networking/overview/) covers ports, DNS and remote administration, and [Observability](/onprem/observability/overview/) covers monitoring.
 

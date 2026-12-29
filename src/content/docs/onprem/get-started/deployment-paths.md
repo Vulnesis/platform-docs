@@ -4,7 +4,7 @@ description: "Deploy with your own fork of onprem-k3s, which you must customise,
 order: 3
 sources: ["onprem-k3s/README.md", "onprem-k3s/docs/operator-manual.md", "onprem-k3s/config/example.env", "onprem-k3s/scripts/processors"]
 checked: ["onprem-k3s@a194b46"]
-updated: "26 Dec 2026"
+updated: "30 Dec 2026"
 ---
 ## Path 1: fork onprem-k3s
 
@@ -12,9 +12,9 @@ onprem-k3s is the reference deployment: one host running k3s, CloudNativePG, Gar
 
 ### What every fork must change
 
-Your host name, operator keys, domain, certificate mode, access ranges, data disk, registry credential and processor selection. [Install step 2](/onprem/install/2-customise/) lists the required values, and [Customisation](/onprem/administer/customisation/) lists every setting with its default and how to switch each optional feature.
+Your host name, operator keys, domain, certificate mode, access ranges, data disk, registry credential and processor selection. [Install step 3](/onprem/install/3-configure/) lists the required values, and [Customisation](/onprem/administer/customisation/) lists every setting with its default and how to switch each optional feature.
 
-The [install guide](/onprem/install/overview/) takes this path from an empty machine to a checked install in eight steps.
+The [install guide](/onprem/install/overview/) takes this path from an empty machine to a checked install in seven steps.
 
 ### What you add yourself
 

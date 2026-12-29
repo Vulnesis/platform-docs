@@ -61,7 +61,7 @@ Most load comes from a small number of tasks: the hourly and half-hourly package
 
 ## Seeding time by disk type
 
-[Seeding](/onprem/install/6-seed/) isn't available yet. It copies a full database and rebuilds its indexes. Write IOPS on the data disk is the limit, because of the data layout and the indexing.
+[Seeding](/onprem/install/seed/) isn't available yet. It copies a full database and rebuilds its indexes. Write IOPS on the data disk is the limit, because of the data layout and the indexing.
 
 | Data disk | Up to |
 |---|---|
@@ -69,8 +69,8 @@ Most load comes from a small number of tasks: the hourly and half-hourly package
 | SSD | 35 hours |
 | Spinning disks | 80 hours |
 
-The same disk decides how the large daily runs perform afterwards. Size the machine before [install step 4](/onprem/install/4-host/).
+The same disk decides how the large daily runs perform afterwards. Size the machine before [install step 2](/onprem/install/2-host/).
 
 ## First load
 
-Processors that import a whole source (a git repository or a full catalogue) read all of it on their first run, which takes far longer than later runs; a large first run can hit its deadline and take several runs to catch up. Others read only a recent window on every run, so their first runs bring no history (see [Processors](/onprem/components/processors/#history-on-a-new-install)). [Seeding](/onprem/install/6-seed/) isn't available yet.
+Processors that import a whole source (a git repository or a full catalogue) read all of it on their first run, which takes far longer than later runs; a large first run can hit its deadline and take several runs to catch up. Others read only a recent window on every run, so their first runs bring no history (see [Processors](/onprem/components/processors/#history-on-a-new-install)). [Seeding](/onprem/install/seed/) isn't available yet.

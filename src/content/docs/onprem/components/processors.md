@@ -8,7 +8,7 @@ updated: "26 Dec 2026"
 ---
 A processor is a short-lived job that fetches one source, maps it into the database and exits. Each has its own image and runs on a schedule. They are independent: run all of them, or only those your use needs.
 
-Scheduled in [install step 5](/onprem/install/5-provision/), with credentials and status in [step 8](/onprem/install/8-dns-and-checks/); first loads are in [Backfill](/onprem/install/backfill/). Settings: [Customisation](/onprem/administer/customisation/#processors). Outbound hosts: [Runtime traffic](/onprem/networking/runtime-traffic/#outbound).
+Scheduled in [install step 4](/onprem/install/4-install/), with credentials and status in [step 7](/onprem/install/7-go-live/); first loads are in [Backfill](/onprem/install/backfill/). Settings: [Customisation](/onprem/administer/customisation/#processors). Outbound hosts: [Runtime traffic](/onprem/networking/runtime-traffic/#outbound).
 
 ## processors.json
 
@@ -112,7 +112,7 @@ Check: the run's log has a line at the start naming the source and `egress`, wit
 
 ## History on a new install
 
-Many processors read only a recent window of their source on scheduled runs (the last day, week or month, or a rolling feed) and some take their history only from a backfill mode that `processors.json` does not run. A new install therefore fills forward from the day it starts, not backwards. Each processor page says how far back it reaches. For full history, run the backfill your fork needs by overriding that task's arguments for one run. [Seeding](/onprem/install/6-seed/) isn't available yet.
+Many processors read only a recent window of their source on scheduled runs (the last day, week or month, or a rolling feed) and some take their history only from a backfill mode that `processors.json` does not run. A new install therefore fills forward from the day it starts, not backwards. Each processor page says how far back it reaches. For full history, run the backfill your fork needs by overriding that task's arguments for one run. [Seeding](/onprem/install/seed/) isn't available yet.
 
 ## Choosing a subset
 

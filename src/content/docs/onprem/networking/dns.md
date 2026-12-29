@@ -91,5 +91,5 @@ Keep the dynamic-DNS name for the WireGuard endpoint in a different zone, or wit
 ## Related
 
 - [DNS records with Terraform](/onprem/networking/dns-terraform/): a sample configuration that creates the records on Cloudflare.
-- [Install step 8](/onprem/install/8-dns-and-checks/): DNS in the install order.
+- [Install step 7](/onprem/install/7-go-live/): DNS in the install order.
 - [Runtime traffic](/onprem/networking/runtime-traffic/): who may connect once the names resolve.

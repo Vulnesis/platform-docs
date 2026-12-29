@@ -8,7 +8,7 @@ updated: "26 Dec 2026"
 ---
 The object store keeps what does not belong in Postgres: the upstream files the processors fetched, exploit and proof-of-concept files, and what the CLI uploads with scans. Any S3-compatible store works. The reference deployment runs Garage on one node.
 
-Set up in [install step 5](/onprem/install/5-provision/). Settings: [Customisation](/onprem/administer/customisation/#object-store).
+Set up in [install step 4](/onprem/install/4-install/). Settings: [Customisation](/onprem/administer/customisation/#object-store).
 
 ## Contract
 

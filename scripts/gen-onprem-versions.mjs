@@ -97,7 +97,7 @@ export function page(list) {
     '| `onprem.images.processorsTag` | `PROCESSORS_TAG` |',
     '| `onprem.images.notifyTag` | `NOTIFY_TAG` |',
     '',
-    'Settings: [Customisation](/onprem/administer/customisation/#images-and-registry). Credentials: [Install step 3](/onprem/install/3-registry/).',
+    'Settings: [Customisation](/onprem/administer/customisation/#images-and-registry). Credentials: [Images and releases](/onprem/install/images/).',
     '',
     '## What a version number means',
     '',

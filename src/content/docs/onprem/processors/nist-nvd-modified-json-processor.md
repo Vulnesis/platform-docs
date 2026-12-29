@@ -82,7 +82,7 @@ The published resources fit for normal windows; a seven-day catch-up window can 
 
 ## Depends on and feeds
 
-Updates the same `nist-nvd` records as [NVD recent](/onprem/processors/nist-nvd-recent-json-processor/), and creates any it has not seen. Neither loads NVD history, and [seeding](/onprem/install/6-seed/) isn't available yet: contact us if you need it. [NVD deep dive](/onprem/processors/nvd-deepdive-processor/) measures these records.
+Updates the same `nist-nvd` records as [NVD recent](/onprem/processors/nist-nvd-recent-json-processor/), and creates any it has not seen. Neither loads NVD history, and [seeding](/onprem/install/seed/) isn't available yet: contact us if you need it. [NVD deep dive](/onprem/processors/nvd-deepdive-processor/) measures these records.
 
 ## Use cases
 

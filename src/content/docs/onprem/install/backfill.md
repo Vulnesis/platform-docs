@@ -1,18 +1,18 @@
 ---
 title: "Backfill with the processors"
-nav: "Alternative to 6: backfill"
+nav: "Backfill"
 description: "Load history without seeding: which processors fetch a full source on their first run, the order to run them, and the arguments that reach further back."
-order: 8
+order: 12
 sources: ["processors.json@7c297161", "onprem-k3s/scripts/processors"]
 checked: ["onprem-k3s@a194b46", "vdb-manager@7c297161"]
 updated: "17 Dec 2026"
 ---
-Without [seeding](/onprem/install/6-seed/), the database starts empty and the processors fill it. Some load their whole source on the first run. Others start from a recent window and move forward.
+Without [seeding](/onprem/install/seed/), the database starts empty and the processors fill it. Some load their whole source on the first run. Others start from a recent window and move forward.
 
 ## Before you start
 
-- [Step 5](/onprem/install/5-provision/) is done.
-- The credentials for the sources you want are in the secrets file, added as [step 8](/onprem/install/8-dns-and-checks/#third-party-credentials) describes.
+- [Step 4](/onprem/install/4-install/) is done.
+- The credentials for the sources you want are in the secrets file, added as [step 7](/onprem/install/7-go-live/#third-party-credentials) describes.
 
 ## What a first run loads
 
@@ -73,9 +73,9 @@ On the registry processors, `--force` restarts from the backfill window and igno
 ## Check
 
 - `just proc status` shows a last success for each task you ran.
-- After steps 7 and 8, a request for an older record, such as `/v2/vuln/CVE-2021-44228/affected`, returns data.
+- After steps 6 and 7, a request for an older record, such as `/v2/vuln/CVE-2021-44228/affected`, returns data.
 - The trend routes answer once summary-processor has succeeded.
 
 ## Next
 
-[7. Create your organization and keys](/onprem/install/7-organisation/)
+[6. Create your organization](/onprem/install/6-organisation/)

@@ -98,5 +98,5 @@ The configuration reads the token from that variable only and ignores `CLOUDFLAR
 ## Related
 
 - [DNS](/onprem/networking/dns/): the names, the records and what resolves at runtime.
-- [Install step 8](/onprem/install/8-dns-and-checks/): DNS and certificates in the install order.
+- [Install step 7](/onprem/install/7-go-live/): DNS and certificates in the install order.
 - [Runtime traffic](/onprem/networking/runtime-traffic/): opening port 80 for validation.

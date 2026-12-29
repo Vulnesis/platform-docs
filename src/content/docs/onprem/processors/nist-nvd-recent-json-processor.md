@@ -84,7 +84,7 @@ The published resources fit; the window is a few thousand records at most and is
 
 ## Depends on and feeds
 
-Runs independently. It shares the `nist-nvd` records with [NVD modified](/onprem/processors/nist-nvd-modified-json-processor/), which keeps them current after publication. Older NVD records are not loaded by either processor. [Seeding](/onprem/install/6-seed/) isn't available yet. [NVD deep dive](/onprem/processors/nvd-deepdive-processor/) measures these records.
+Runs independently. It shares the `nist-nvd` records with [NVD modified](/onprem/processors/nist-nvd-modified-json-processor/), which keeps them current after publication. Older NVD records are not loaded by either processor. [Seeding](/onprem/install/seed/) isn't available yet. [NVD deep dive](/onprem/processors/nvd-deepdive-processor/) measures these records.
 
 ## Use cases
 

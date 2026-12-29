@@ -1,8 +1,8 @@
 ---
-title: "6. Seed the data (optional)"
-nav: "6. Seed the data"
+title: "Seed the data (optional)"
+nav: "Seeding"
 description: "Not available yet. How a seed copies an existing database before your first organization, how long it takes by disk type, and what the scrub removes."
-order: 7
+order: 11
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/docs/administrator-tools.md"]
 checked: ["onprem-k3s@ecf41d1"]
 updated: "26 Dec 2026"
@@ -40,7 +40,7 @@ Write IOPS on the data disk is the limit. The data layout and the index rebuild 
 
 ## Before you start
 
-- [Step 5](/onprem/install/5-provision/) is done and `just db status` shows the database healthy.
+- [Step 4](/onprem/install/4-install/) is done and `just db status` shows the database healthy.
 - No organization has been created.
 
 ## Steps
@@ -52,7 +52,7 @@ Write IOPS on the data disk is the limit. The data layout and the index rebuild 
 5. Run `just db-scrub dry-run` to review what the customer-data removal did. It changes nothing: it counts the addresses that an apply still empties in batches without emptying them. Only `just db-scrub apply`, which `just db-ingest finish` runs, empties them, and it does not finish while any remain.
 6. Remove the `DB_INGEST_SOURCE_URL` line from the host's secrets file.
 
-The processors stay suspended until you run `just proc apply` at [step 8](/onprem/install/8-dns-and-checks/).
+The processors stay suspended until you run `just proc apply` at [step 7](/onprem/install/7-go-live/).
 
 [Administrator tools](/onprem/administer/administrator-tools/#2-seed-the-database-and-remove-the-sources-customer-data) lists exactly what the removal empties and what it keeps.
 
@@ -70,4 +70,4 @@ Skip seeding and let the processors load the data: [Backfill with the processors
 
 ## Next
 
-[7. Create your organization and keys](/onprem/install/7-organisation/)
+[6. Create your organization](/onprem/install/6-organisation/)

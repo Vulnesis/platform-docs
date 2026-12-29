@@ -41,7 +41,7 @@ With `onprem.observability.tailscale.enable`, the host joins your own tailnet an
 
 ## First boot
 
-A new NixOS host has SSH off. `just nixos-ssh-page HOST_ADDRESS` serves your public key from the workstation on port 8099 for the one command you run on the host's console. After the install, that temporary root access is removed. See [install step 4](/onprem/install/4-host/).
+A new NixOS host has SSH off. `just nixos-ssh-page HOST_ADDRESS` serves your public key from the workstation on port 8099 for the one command you run on the host's console. After the install, that temporary root access is removed. See [install step 2](/onprem/install/2-host/).
 
 ## Recommendations
 

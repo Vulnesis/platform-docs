@@ -8,7 +8,7 @@ updated: "24 Dec 2026"
 ---
 The VDB API serves the database over HTTPS with the same routes, parameters and plan gates as the hosted API at `api-vdb.vulnes.is`. The [endpoint reference](/vdb-api/reference/endpoints/) applies to your install; your own `GET /v2/spec` is the authoritative list for the version you run.
 
-Set up in [install step 5](/onprem/install/5-provision/), with keys from [step 7](/onprem/install/7-organisation/) and names from [step 8](/onprem/install/8-dns-and-checks/). Settings: [Customisation](/onprem/administer/customisation/#domain-tls-and-access). Network: [Runtime traffic](/onprem/networking/runtime-traffic/).
+Set up in [install step 4](/onprem/install/4-install/), with keys from [step 6](/onprem/install/6-organisation/) and names from [step 7](/onprem/install/7-go-live/). Settings: [Customisation](/onprem/administer/customisation/#domain-tls-and-access). Network: [Runtime traffic](/onprem/networking/runtime-traffic/).
 
 ## Image
 
@@ -89,7 +89,7 @@ Each complete list is also saved to the object store and loaded when the API sta
 
 ## Point the CLI at your install
 
-Depends on: an organization and its API key from [install step 7](/onprem/install/7-organisation/), and the API name resolving ([step 8](/onprem/install/8-dns-and-checks/)).
+Depends on: an organization and its API key from [install step 6](/onprem/install/6-organisation/), and the API name resolving ([step 7](/onprem/install/7-go-live/)).
 
 Set three environment variables where the CLI runs:
 
@@ -101,4 +101,4 @@ Set three environment variables where the CLI runs:
 
 `vulnesis scan`, the SCA enrichment, quality gates and every `vulnesis vdb` command then use your install, and each scan is saved to the organization in your install's own database ([PostgreSQL](/onprem/components/postgresql/)). Alternatively, `vulnesis auth login --api-url https://api.example.com --org-id ORG_UUID --api-key API_KEY` stores the key and saves the address for later commands.
 
-Check: `vulnesis auth status` shows the environment as the credential source and your API address, and [a scan is saved](/onprem/install/8-dns-and-checks/#check-that-a-scan-is-saved).
+Check: `vulnesis auth status` shows the environment as the credential source and your API address, and [a scan is saved](/onprem/install/7-go-live/#check-that-a-scan-is-saved).

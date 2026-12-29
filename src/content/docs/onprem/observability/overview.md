@@ -53,7 +53,7 @@ Netdata, Headlamp and the Tailscale option are set up on NixOS hosts only. On an
 
 ## Related
 
-- [Install step 8](/onprem/install/8-dns-and-checks/): the checks that end the install.
+- [Install step 7](/onprem/install/7-go-live/): the checks that end the install.
 - [Stability and production readiness](/onprem/install/readiness/): what healthy looks like over several days.
 - [Set up notifications](/onprem/administer/notifications/) and the [notifications reference](/onprem/components/notifications/): events, rules and recipients.
 - [Customisation](/onprem/administer/customisation/#observability): every observability setting.

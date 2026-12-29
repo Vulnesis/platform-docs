@@ -7,7 +7,7 @@ sources: ["onprem-k3s/docs/administrator-tools.md", "onprem-k3s/docs/operator-ma
 checked: ["onprem-k3s@ecf41d1"]
 updated: "29 Dec 2026"
 ---
-These are the onprem-k3s commands an administrator runs once the stack is up, in the order to run them. [Install](/onprem/install/overview/) puts them in the full path from an empty machine: seeding is [step 6](/onprem/install/6-seed/), organizations and keys are [step 7](/onprem/install/7-organisation/), and credentials, processors and checks are [step 8](/onprem/install/8-dns-and-checks/). Each is a `just` recipe run from your workstation against the host. None of them calls a Vulnesis service.
+These are the onprem-k3s commands an administrator runs once the stack is up, in the order to run them. [Install](/onprem/install/overview/) puts them in the full path from an empty machine: seeding is [seeding](/onprem/install/seed/), organizations and keys are [step 6](/onprem/install/6-organisation/), and credentials, processors and checks are [step 7](/onprem/install/7-go-live/). Each is a `just` recipe run from your workstation against the host. None of them calls a Vulnesis service.
 
 The path assumes every organization is on the `enterprise` plan, that keys are generated on the command line or by the host, and that secrets live in Kubernetes Secrets and in Postgres on the host. There is no external secret manager or identity provider. On a NixOS host, organizations, keys, processors and AI models can also be managed [in Headlamp](/onprem/observability/cluster/#organizations). If you run the images in your own platform with your own secret store, you do not need these recipes; you provision the same secrets and records your own way.
 

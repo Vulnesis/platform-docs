@@ -101,7 +101,7 @@ The first three need the [dashboard on](#quick-start). Netdata Cloud does not. S
 ### Before you start
 
 - The [dashboard is on](#quick-start).
-- Your SSH alias for the host works ([install step 4](/onprem/install/4-host/)).
+- Your SSH alias for the host works ([install step 2](/onprem/install/2-host/)).
 
 ### Steps
 

@@ -33,7 +33,7 @@ Traffic to and from the host falls into three planes. Keeping them separate mean
 | 19999 TCP | in, on `wg0` only | management | Netdata | reached by SSH tunnel; open to WireGuard peers when `onprem.wireguard.enable` is set |
 | 8080 TCP | in, on `wg0` only | management | Headlamp | reached by SSH tunnel; open to WireGuard peers when `onprem.wireguard.enable` is set |
 | 443 TCP | out | runtime | registry, manifest, certificate authority, data sources, your AI endpoints | must be allowed |
-| 8099 TCP | host to workstation | management | the first-boot SSH key page | only during [install step 4](/onprem/install/4-host/) |
+| 8099 TCP | host to workstation | management | the first-boot SSH key page | only during [install step 2](/onprem/install/2-host/) |
 
 Behind NAT, forward 80 and 443 to the host for the API, and 51820 UDP for WireGuard. Forward 5432 only if you open Postgres to outside networks. Behind carrier-grade NAT no IPv4 forward works: allow the ports to the host's IPv6 address, or serve the API and Postgres through a [Cloudflare Tunnel](/onprem/networking/cloudflare-tunnel/), which needs no inbound port.
 
@@ -54,5 +54,5 @@ A NixOS host is IPv4-only unless `onprem.ipv6` is true. On other Linux, `IPV6` i
 
 ## Related
 
-- [Install step 8](/onprem/install/8-dns-and-checks/): the checks that prove each plane.
+- [Install step 7](/onprem/install/7-go-live/): the checks that prove each plane.
 - [Customisation](/onprem/administer/customisation/#domain-tls-and-access): every network setting.

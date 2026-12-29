@@ -45,6 +45,15 @@ export default defineConfig({
     '/platform-iac/planned/terraform': '/platform-iac/terraform/',
     '/platform-iac/planned/vex-sources': '/platform-iac/guides/vex-sources/',
     '/vex/suppression/vex-sources-planned': '/platform-iac/guides/vex-sources/',
+    // The on-prem setup was rewritten into seven short steps.
+    '/onprem/install/1-repository': '/onprem/install/1-prepare/',
+    '/onprem/install/2-customise': '/onprem/install/3-configure/',
+    '/onprem/install/3-registry': '/onprem/install/images/',
+    '/onprem/install/4-host': '/onprem/install/2-host/',
+    '/onprem/install/5-provision': '/onprem/install/4-install/',
+    '/onprem/install/6-seed': '/onprem/install/seed/',
+    '/onprem/install/7-organisation': '/onprem/install/6-organisation/',
+    '/onprem/install/8-dns-and-checks': '/onprem/install/7-go-live/',
     // On-prem observability became its own section.
     '/onprem/administer/observability': '/onprem/observability/overview/',
     // The prefix export is not in the published processor schedule.

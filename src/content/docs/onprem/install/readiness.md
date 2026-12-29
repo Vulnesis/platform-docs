@@ -2,12 +2,12 @@
 title: "Stability and production readiness"
 nav: "After install: readiness"
 description: "When the data is ready, what to watch during a soak period, and what to add before production: backups, a second cluster, a read replica, more object storage."
-order: 11
+order: 13
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/config/example.env"]
 checked: ["onprem-k3s@5077a5a"]
 updated: "26 Dec 2026"
 ---
-The install is complete when [step 8](/onprem/install/8-dns-and-checks/) passes. It is ready for production once the data is in, it has run steadily, and it can be restored.
+The install is complete when [step 7](/onprem/install/7-go-live/) passes. It is ready for production once the data is in, it has run steadily, and it can be restored.
 
 ## When the data is sufficiently seeded
 

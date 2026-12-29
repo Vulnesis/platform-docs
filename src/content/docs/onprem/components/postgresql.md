@@ -8,7 +8,7 @@ updated: "26 Dec 2026"
 ---
 Postgres holds everything the API serves: vulnerability records from every source, package versions, scores, exploits and detection content, lifecycle data, and your organizations and their keys. The processors write it; the VDB API reads it and writes only organization data and scan results.
 
-Set up in [install step 5](/onprem/install/5-provision/). Settings: [Customisation](/onprem/administer/customisation/#database). Access from outside: [Runtime traffic](/onprem/networking/runtime-traffic/).
+Set up in [install step 4](/onprem/install/4-install/). Settings: [Customisation](/onprem/administer/customisation/#database). Access from outside: [Runtime traffic](/onprem/networking/runtime-traffic/).
 
 ## Contract
 
@@ -43,7 +43,7 @@ The default settings are warned about and apply. With them, 201 connections are 
 
 ## Migrations
 
-Upgrades bring schema changes as new files in `schema/migrations`. `just up db` applies every file not yet applied, in order (on NixOS, `just nixos-switch` runs the same step), and records each one with its checksum. A file that changed after it was applied stops the run. `just db status` lists what is applied. See [Provision](/onprem/install/5-provision/#later-changes) and [Deployment paths](/onprem/get-started/deployment-paths/).
+Upgrades bring schema changes as new files in `schema/migrations`. `just up db` applies every file not yet applied, in order (on NixOS, `just nixos-switch` runs the same step), and records each one with its checksum. A file that changed after it was applied stops the run. `just db status` lists what is applied. See [Provision](/onprem/install/4-install/#later-changes) and [Deployment paths](/onprem/get-started/deployment-paths/).
 
 Migrations `0007` to `0010` make slow operations fast and change no data:
 
@@ -56,7 +56,7 @@ Migrations `0007` to `0010` make slow operations fast and change no data:
 
 0007 to 0009 build indexes while the database keeps serving. If a build is interrupted, the next run stops and names the index to drop with `just db psql` before migrating again. 0010 stops without changing anything if its function was edited by hand in the database.
 
-Migrations `0011` to `0013` change no existing data. `0011` replaces an index used to read findings that are not open, and builds it while the database keeps serving. `0012` and `0013` add storage for what a licence scan read and for cloud sweeps still being stored, which [the seed scrub](/onprem/install/6-seed/) empties as customer data. Those two stop after five seconds if they must wait for a lock: run `just up db` again.
+Migrations `0011` to `0013` change no existing data. `0011` replaces an index used to read findings that are not open, and builds it while the database keeps serving. `0012` and `0013` add storage for what a licence scan read and for cloud sweeps still being stored, which [the seed scrub](/onprem/install/seed/) empties as customer data. Those two stop after five seconds if they must wait for a lock: run `just up db` again.
 
 ## Tuning
 
