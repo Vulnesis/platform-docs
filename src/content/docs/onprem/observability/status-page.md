@@ -5,11 +5,13 @@ description: "A page that shows whether each service of a self-hosted install is
 order: 7
 sources: ["onprem-k3s/scripts/status", "onprem-k3s/deploy/status", "onprem-k3s/nix/modules/status.nix", "onprem-k3s/docs/operator-manual.md"]
 checked: ["onprem-k3s@38b046f"]
-updated: "27 Dec 2026"
+updated: "29 Dec 2026"
 ---
 The status page answers one question at a glance: is each service up? It shows every check's state, recent history and response time, with failing checks first. It is on by default on every host and is reached from the host only, until you [open it to others](/onprem/observability/status-access/).
 
 The page is [Gatus](https://github.com/TwiN/gatus), which is open source under Apache-2.0. It runs in your cluster, and the page loads nothing from another host.
+
+![A status page with custom checks and branding: each service with its state, response time and recent history](/img/onprem-status-page-dark.webp)
 
 ## Open it
 

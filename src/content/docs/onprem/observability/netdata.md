@@ -5,9 +5,11 @@ description: "What Netdata collects on a self-hosted host, the charts and alerts
 order: 2
 sources: ["onprem-k3s/nix/modules/observability.nix", "onprem-k3s/nix/modules/maintenance.nix", "onprem-k3s/nix/modules/wireguard.nix"]
 checked: ["onprem-k3s@36ec4cc"]
-updated: "27 Dec 2026"
+updated: "29 Dec 2026"
 ---
 Netdata runs on every NixOS host. It collects per-second metrics for the host and each container, keeps their history on the host, and raises alerts from built-in rules. Its web dashboard has a [separate licence](/onprem/observability/netdata-access/#the-dashboards-licence) and is off until you accept it: run [`just netdata-dashboard`](/onprem/observability/netdata-access/#quick-start). [Netdata access](/onprem/observability/netdata-access/) shows how to open it.
+
+![A custom dashboard in Netdata Cloud on the free Community plan: disk reads and writes, CPU, memory, network and each block device of one host](/img/onprem-netdata-dashboard-dark.webp)
 
 ## What it collects
 

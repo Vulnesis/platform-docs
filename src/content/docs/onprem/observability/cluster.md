@@ -5,7 +5,7 @@ description: "See what the cluster is running with Headlamp and the just recipes
 order: 4
 sources: ["onprem-k3s/nix/modules/observability.nix", "onprem-k3s/justfile", "onprem-k3s/docs/operator-manual.md", "onprem-k3s/scripts/k8s-events"]
 checked: ["onprem-k3s@5edb2a6"]
-updated: "28 Dec 2026"
+updated: "29 Dec 2026"
 ---
 The cluster's state is visible two ways: Headlamp in a browser, and `just` recipes on the command line. Both go through SSH, and Headlamp also answers [WireGuard](/onprem/networking/break-glass/) peers. The Kubernetes API is not open to the network.
 
@@ -30,6 +30,8 @@ Use `headlamp.localhost`, not `localhost`. To a browser every port of one host n
 ### Processors
 
 Every processor of the release, with its state, what it is waiting for, its schedule, last success and recent runs.
+
+![The Processors page of the Vulnesis section in Headlamp: counts of processors on, running and failed, then each one with its state, schedule, last success and actions](/img/onprem-headlamp-processors-dark.webp)
 
 | Action | Effect |
 |---|---|
