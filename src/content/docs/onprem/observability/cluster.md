@@ -56,6 +56,8 @@ For a running part, the column Detail lists:
 - the Cloudflare Tunnel routes to it, and for the status page the ways over WireGuard, your tailnet and SSH;
 - its Service inside the cluster: name, port and address.
 
+An entrance open to everyone is marked Private when the host has only private addresses: the internet reaches it only if a router forwards to it.
+
 The cluster cannot know a name that something outside it serves, such as a load balancer, a proxy or a tunnel whose routes are set in the Cloudflare dashboard. Declare those in the host file:
 
 ```nix
