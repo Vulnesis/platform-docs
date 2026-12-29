@@ -5,7 +5,7 @@ description: "Run the AI Firewall gateway on your own host: turn it on, connect 
 order: 7
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/scripts/ai-firewall", "onprem-k3s/deploy/vdb-ai-firewall"]
 checked: ["onprem-k3s@d1c0cf9", "vdb-ai-firewall@c305c83"]
-updated: "28 Dec 2026"
+updated: "29 Dec 2026"
 ---
 The AI Firewall is optional and off by default. It is a gateway between your AI clients and the language model providers. It checks prompts, tools, MCP servers, skills and clients against your rules, then sends the request on with a provider key you stored, so people never hold that key. The rules are the same as in the hosted product: see [Policy](/ai-firewall/policy/overview/).
 
@@ -77,7 +77,7 @@ If a required line is missing, `just up ai-firewall` stops and names it, and the
 
 ## Manage it by command
 
-`just ai-firewall help` lists every command. From another machine, use [`vulnesis ai-firewall policy`](/ai-firewall/cli/commands/#policy-on-a-self-hosted-gateway) against your VDB API.
+`just ai-firewall help` lists every command. On a NixOS host, [Headlamp](/onprem/observability/cluster/#package-firewall-and-ai-firewall) has a page that does the same. From another machine, use [`vulnesis ai-firewall policy`](/ai-firewall/cli/commands/#policy-on-a-self-hosted-gateway) against your VDB API.
 
 ```bash
 just ai-firewall set logsEnabled=true

@@ -4,14 +4,14 @@ nav: "Cluster and commands"
 description: "See what the cluster is running with Headlamp and the just recipes: processors, jobs, pods, logs, and the state of each stack part."
 order: 4
 sources: ["onprem-k3s/nix/modules/observability.nix", "onprem-k3s/justfile", "onprem-k3s/docs/operator-manual.md", "onprem-k3s/scripts/k8s-events"]
-checked: ["onprem-k3s@5edb2a6"]
+checked: ["onprem-k3s@3e4791d"]
 updated: "29 Dec 2026"
 ---
 The cluster's state is visible two ways: Headlamp in a browser, and `just` recipes on the command line. Both go through SSH, and Headlamp also answers [WireGuard](/onprem/networking/break-glass/) peers. The Kubernetes API is not open to the network.
 
 ## Headlamp
 
-Headlamp is a web view of Kubernetes: workloads, jobs, logs and events. Its Vulnesis section adds pages for the processors and what they recorded.
+Headlamp is a web view of Kubernetes: workloads, jobs, logs and events. Its Vulnesis section adds pages for the health of the stack, the processors and what they recorded, both firewalls and the host's settings.
 
 | | |
 |---|---|
@@ -26,6 +26,16 @@ Headlamp is a web view of Kubernetes: workloads, jobs, logs and events. Its Vuln
 The login token grants full control of the cluster. Treat it as a credential: do not paste it into chat or tickets.
 
 Use `headlamp.localhost`, not `localhost`. To a browser every port of one host name is the same site, so with `localhost` a page on another local port could use your Headlamp session.
+
+### Health
+
+| Part of the page | Shows | You can |
+|---|---|---|
+| Parts | the database, API, object store and each optional part: running, stopped, not ready and why | |
+| Checks | the last result of each check of the [status page](/onprem/observability/status-access/) | |
+| Database backups | the last base backup, how far back you can restore, the latest runs and their errors, the mirror | start a base backup, as `just backup now` does |
+| Certificates | names, expiry, renewal, and why one is not issued | |
+| Notifications | the rules that loaded and those that were refused | see which rules an event matches, or send a test |
 
 ### Processors
 
@@ -46,9 +56,29 @@ An override never starts a processor that lacks a credential, or one that needs 
 
 ### Feeds and checkpoints
 
-What the processors recorded in the database: the checkpoint of each source, archives and the files in them that failed, logged requests, and AI enrichment outcomes. It only reads. `just feeds` prints the same.
+What the processors recorded in the database: the checkpoint of each source, archives and the files in them that failed, logged requests, and AI enrichment outcomes. It only reads. `just feeds` prints the same. Some processors mark each package, file or record they have handled: more than 50 such marks are one line, such as `dep_visited:*`, with their number.
 
-It needs a VDB API release with the `admin` command. With an older one the page says so; update `onprem.images.vdbApiTag`.
+### Package Firewall and AI Firewall
+
+One page for each firewall you have installed. They do what [`just firewall`](/onprem/components/package-firewall/) and [`just ai-firewall`](/onprem/components/ai-firewall/) do.
+
+| Page | Shows and changes | Also shows |
+|---|---|---|
+| Package Firewall | policy, mirrors, allow and deny lists | seven days of numbers, the latest decisions |
+| AI Firewall | policy, providers and their keys, models, rules, what waits for review | seven days of numbers, the latest requests |
+
+- What the policy file sets has no button. Change it in the file.
+- With more than one organization, the page asks which one's policy you want.
+- A provider's key is sealed in your database, and no page, command or log shows it again.
+- A mirror address with a login in it goes in the policy file. The arguments of a command are in the audit log.
+
+### Settings
+
+The `onprem.*` options the host runs with, each as a line for `hosts/NAME.nix`, and whether it comes from your host file or is the default. Nothing can be changed here: edit the host file and run `just nixos-switch`. No secret is listed, and an address with a login in it is left out.
+
+### Which release the pages need
+
+Feeds and checkpoints works through the VDB API's pod, so the API must be running. With a release that is too old for a page, the page says so; update `onprem.images.vdbApiTag`.
 
 ### Access and audit
 

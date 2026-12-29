@@ -5,7 +5,7 @@ description: "Run the Package Firewall on your own host: turn it on, point packa
 order: 8
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/scripts/firewall", "onprem-k3s/deploy/vdb-firewall"]
 checked: ["onprem-k3s@a2473e2", "vdb-firewall@cfa30a2"]
-updated: "28 Dec 2026"
+updated: "29 Dec 2026"
 ---
 The Package Firewall is optional and off by default. It is a proxy between your package managers and the public registries. It blocks malware, known-exploited versions and whatever else your policy names, using the advisories in your own database. The rules are the same as in the hosted product: see [Policy settings](/package-firewall/policy/settings/).
 
@@ -49,7 +49,7 @@ Don't add a public registry as a fallback: a blocked package would then be fetch
 
 ## Manage it by command
 
-`just firewall help` lists every command. From another machine, use [`vulnesis package-firewall policy`](/package-firewall/reference/commands/#vulnesis-package-firewall-policy) with `--api-url` set to your VDB API.
+`just firewall help` lists every command. On a NixOS host, [Headlamp](/onprem/observability/cluster/#package-firewall-and-ai-firewall) has a page that does the same. From another machine, use [`vulnesis package-firewall policy`](/package-firewall/reference/commands/#vulnesis-package-firewall-policy) with `--api-url` set to your VDB API.
 
 ```bash
 just firewall show
