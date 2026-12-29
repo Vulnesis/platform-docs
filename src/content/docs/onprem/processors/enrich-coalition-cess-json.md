@@ -6,7 +6,7 @@ order: 903
 group: "Scoring, lifecycle and enrichment"
 sources: ["processors.json@7c297161", "https://ess.coalitioninc.com/"]
 checked: ["vdb-manager@0186262c", "vdb-api@eb3f16f"]
-updated: "24 Dec 2026"
+updated: "29 Dec 2026"
 recommendedSchedule: "*/30 * * * *"
 rawEndpoint: "none"
 ---
@@ -55,6 +55,7 @@ Coalition publishes ESS free to view; it does not state an open data licence. Ch
 
 ## Processing conditions and source shortcomings
 
+- On a new install the first runs can fail a few times on malformed CVE ids. Each is dropped after three attempts, and nothing needs doing.
 - Only `CVE-` ids are queued. CVEs that failed or were interrupted go first, up to three attempts and at most a fifth of each batch; then never-processed CVEs, newest id first; once all have been seen, the least recently processed are refreshed.
 - A CVE that Coalition answers with 404 or 403 is skipped and not retried until its turn in the refresh cycle. A network error counts as a failure and is retried on a later run; after the third attempt it waits for its turn in the refresh cycle.
 - CVSS is stored only when Coalition gives a vector string; a version other than 3.0, 3.1 or 4.x is filed as 3.1.

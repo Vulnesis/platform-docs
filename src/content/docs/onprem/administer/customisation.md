@@ -128,9 +128,9 @@ See [Object store](/onprem/components/object-store/).
 |---|---|---|---|
 | `onprem.images.registry` | `REGISTRY` | `packages.vulnes.is/vulnesis` | where images are pulled from; your mirror, if you keep one |
 | `onprem.images.registryUsername` | `REGISTRY_USERNAME` | empty | your Vulnesis organization UUID. The key is `REGISTRY_PASSWORD` in the secrets file |
-| `onprem.images.vdbApiTag` | `VDB_API_TAG` | `main` | the API version: `main`, or a commit |
-| `onprem.images.processorsTag` | `PROCESSORS_TAG` | `main` | the processors release: `main`, or a commit |
-| `onprem.images.notifyTag` | `NOTIFY_TAG` | `main` | the notify version, used when notifications are on: `main`, or a commit |
+| `onprem.images.vdbApiTag` | `VDB_API_TAG` | `main` | the API version: `main`, a [release](/onprem/install/3-registry/#releases) or a commit |
+| `onprem.images.processorsTag` | `PROCESSORS_TAG` | `main` | the processors version: `main`, a release or a commit |
+| `onprem.images.notifyTag` | `NOTIFY_TAG` | `main` | the notify version, used when notifications are on: `main`, a release or a commit |
 | `onprem.images.processorsManifestUrl` | `PROCESSORS_MANIFEST_URL` | the Vulnesis download address | where `processors.json` is read from |
 
 See [Install step 3](/onprem/install/3-registry/) and [Access](/onprem/get-started/access/).
@@ -169,7 +169,7 @@ All are empty by default, which leaves that AI use off. See [AI](/onprem/compone
 | NixOS option | Variable | Default | Meaning |
 |---|---|---|---|
 | `onprem.packageFirewall.hostname` | `FIREWALL_HOSTNAME` | empty (not installed) | the firewall's own name, such as `packages.example.com` |
-| `onprem.images.firewallTag` | `FIREWALL_TAG` | `main` | the firewall version: `main`, or a commit |
+| `onprem.images.firewallTag` | `FIREWALL_TAG` | `main` | the firewall version: `main`, a release or a commit |
 | `onprem.packageFirewall.replicas` | `FIREWALL_REPLICAS` | 1 | firewall instances; each uses up to 10 Postgres connections and 640 MiB |
 | `onprem.packageFirewall.logDays` | `FIREWALL_LOG_DAYS` | 90 | days the decision log is kept; 0 keeps it |
 | `onprem.packageFirewall.policyFile` | `FIREWALL_POLICY_FILE` | `/etc/onprem-k3s/firewall-policy.yaml` | the policy file on the host, applied when it exists |
@@ -184,7 +184,7 @@ All are empty by default, which leaves that AI use off. See [AI](/onprem/compone
 | `onprem.aiFirewall.enable` | `AI_FIREWALL_ENABLE` | false | installs the gateway |
 | `onprem.aiFirewall.subdomain` | `AI_FIREWALL_SUBDOMAIN` | `guardrails` | its name under your domain: `guardrails.<domain>` |
 | `onprem.aiFirewall.auth` | `AI_FIREWALL_AUTH` | `local` | who checks the API keys: `local` (this host) or `authentik`; see [Sign-in](/onprem/components/ai-firewall/#sign-in) |
-| `onprem.images.aiFirewallTag` | `AI_FIREWALL_TAG` | `main` | the gateway version: `main`, or a commit |
+| `onprem.images.aiFirewallTag` | `AI_FIREWALL_TAG` | `main` | the gateway version: `main`, a release or a commit |
 | `onprem.aiFirewall.replicas` | `AI_FIREWALL_REPLICAS` | 1 | gateway instances; each uses up to 8 Postgres connections and 512 MiB |
 | `onprem.aiFirewall.logDays` | `AI_FIREWALL_LOG_DAYS` | 90 | days the request log is kept; 0 keeps it |
 | `onprem.aiFirewall.policyFile` | `AI_FIREWALL_POLICY_FILE` | `/etc/onprem-k3s/ai-firewall-policy.yaml` | the policy file on the host, applied when it exists |

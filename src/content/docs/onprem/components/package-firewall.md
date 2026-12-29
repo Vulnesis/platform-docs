@@ -59,7 +59,7 @@ just firewall allow helm/argo-cd -reason "reviewed"
 just firewall logs -action block -since 24h
 ```
 
-A running firewall follows a change within 15 seconds. [Allow and deny lists](/package-firewall/curation/lists/) explains how entries match.
+A running firewall follows the first deny rule, or a changed setting, within a minute. An organization that already has a deny list gets changes within 15 seconds. [Allow and deny lists](/package-firewall/curation/lists/) explains how entries match.
 
 ## Keep the policy in a file
 
