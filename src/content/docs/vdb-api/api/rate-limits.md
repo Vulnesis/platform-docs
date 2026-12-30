@@ -76,7 +76,7 @@ The hosted API keeps answers about public vulnerability and package data: vulner
 |---|---|
 | Fresh | 5 minutes |
 | After that | the kept answer is served while one new read replaces it, for up to 1 hour |
-| Kept | complete `200` answers up to 2 MiB, separately for each organization and plan |
+| Kept | complete `200` answers, separately for each organization and plan. An answer over 32 MiB, or over 2 MiB compressed, is served but not kept |
 | Read the data now | send `Cache-Control: no-cache`, or run the CLI with `--refresh-cache`. Conditional and `Range` requests are never answered from the cache |
 
 A new release can take that long to appear, also after your own scan first saw the package. A cached answer counts against your quota like any other.
