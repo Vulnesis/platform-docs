@@ -248,6 +248,16 @@ See [Break-glass access](/onprem/networking/break-glass/).
 
 The tunnel's run token is the credential `CLOUDFLARE_TUNNEL_TOKEN`. See [Cloudflare Tunnel](/onprem/networking/cloudflare-tunnel/).
 
+## Access Broker
+
+| NixOS option | Default | Meaning |
+|---|---|---|
+| `onprem.accessBroker.enable` | false | [rules and a log in front of apps](/onprem/networking/access-broker/) |
+| `onprem.accessBroker.{headlamp,status,traefik,netdata}.{enable,port}` | follow each page | which pages it serves, and on which tunnel port |
+| `onprem.accessBroker.ports`, `documents` | none | your own apps, sign-in methods, people and rules |
+| `onprem.accessBroker.origin` | the first tunnel port | the broker's own address, for identity provider sign-ins |
+| `onprem.accessBroker.replicas` | 1 | each uses up to 8 Postgres connections and 512 MiB |
+
 ## Observability
 
 | NixOS option | Default | Meaning |

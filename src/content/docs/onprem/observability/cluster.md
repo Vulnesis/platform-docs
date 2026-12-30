@@ -23,6 +23,8 @@ Headlamp is a web view of Kubernetes: workloads, jobs, logs and events. Its Vuln
 | Setting | `onprem.observability.headlamp.enable`, on unless set to false |
 | Hosts | NixOS only |
 
+With the [Access Broker](/onprem/networking/access-broker/) on, it serves Headlamp to WireGuard peers, with rules and a log.
+
 The login token grants full control of the cluster. Treat it as a credential: do not paste it into chat or tickets.
 
 Use `headlamp.localhost`, not `localhost`. To a browser every port of one host name is the same site, so with `localhost` a page on another local port could use your Headlamp session.
