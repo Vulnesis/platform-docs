@@ -3,9 +3,9 @@ title: Endpoint reference
 nav: Endpoints
 description: Every public v2 route of the VDB API, by resource, with its parameters, defaults, caps and plan gates. Paths are relative to https://api-vdb.vulnes.is/v2.
 order: 1
-sources: [vdb-api/main.go, vdb-api/internal/handler/openapi-v2.json, vdb-api/internal/handler/malware_registry.go, vdb-api/internal/handler/package_versions.go, vdb-api/internal/handler/safe_harbour.go, vdb-api/internal/handler/pick_scan_state.go, vdb-sca-match/version/hold.go, vdb-sca-match/version/commit.go, vdb-sca-match/version/scheme.go, vdb-api/internal/handler/v2_packages.go, vdb-api/internal/handler/v2_packages_org.go, vdb-api/internal/handler/affected_scope.go, vdb-api/internal/handler/npm_alias.go, vdb-api/internal/handler/npm_scope.go, vdb-api/internal/handler/openapi-cli.json, vdb-api/internal/middleware/oasvalidate.go]
-checked: [vdb-api@d4be416, vdb-api@3256d1a, vdb-api@f258baa, vdb-api@3cd6440, vdb-api@74c39d4, vdb-sca-match@d95367b, vdb-sca-match@88914fb, vdb-sca-match@af12b1e]
-updated: "29 Dec 2026"
+sources: [vdb-api/main.go, vdb-api/internal/handler/openapi-v2.json, vdb-api/internal/handler/malware_registry.go, vdb-api/internal/handler/package_versions.go, vdb-api/internal/handler/safe_harbour.go, vdb-api/internal/handler/pick_scan_state.go, vdb-sca-match/version/hold.go, vdb-sca-match/version/commit.go, vdb-sca-match/version/scheme.go, vdb-api/internal/handler/v2_packages.go, vdb-api/internal/handler/v2_packages_org.go, vdb-api/internal/handler/affected_scope.go, vdb-api/internal/handler/npm_alias.go, vdb-api/internal/handler/npm_scope.go, vdb-api/internal/handler/openapi-cli.json, vdb-api/internal/middleware/oasvalidate.go, vdb-api/internal/shared/public_exploit.go, vdb-api/internal/handler/v2_kev.go]
+checked: [vdb-api@d4be416, vdb-api@3256d1a, vdb-api@f258baa, vdb-api@3cd6440, vdb-api@74c39d4, vdb-sca-match@d95367b, vdb-sca-match@88914fb, vdb-sca-match@af12b1e, vdb-api@8d9110e, vdb-api@757612c]
+updated: "31 Dec 2026"
 ---
 
 Paths are relative to `https://api-vdb.vulnes.is/v2`. This table follows the OpenAPI document, `GET /v2/spec` (an interactive reference is at [`/v2/spec/ui`](https://api-vdb.vulnes.is/v2/spec/ui)), and lists all 139 of its operations. Every route needs a [credential](/vdb-api/api/authentication/) unless marked **open**. `{identifier}` takes any [advisory id](/vdb-api/api/inputs/#advisory-ids); routes marked **inputs** also take a URL-encoded purl, CPE, TEI or SWID tag in that slot. "Input parameters" means the shared [input kinds](/vdb-api/api/inputs/#input-kinds) (`vulnId`, `package`, `ecosystem`, `version`, `vendor`, `product`, `cpe`, `purl`, `swid`, `tei`, `cel`) in the query, or in the JSON body on a `POST`.
@@ -70,7 +70,7 @@ The CLI's own routes (`/v2/cli.*`) and `POST /v2/cloud.inventory` are described 
 | Method | Path | Parameters | Returns |
 |---|---|---|---|
 | GET | `/exploits` | `q`, `ecosystem`, `source` (`exploitdb`, `metasploit`, `nuclei`, `nmap-nse`, `vulncheck-xdb`, `crowdsec`, `github`, `poc`), `severity` (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`, `NONE`), `inKev` (`true`, `false`, `1`, `0`), `minEpss` 0 to 1, `sort=recent` (`recent`, `epss`, `severity`, `maturity`), `limit=100` ≤100, `offset` | Search vulnerabilities that have exploits. Pro fields |
-| GET | `/exploits/{identifier}` | `includeContent=false` (`include_content` deprecated), `limit=100` ≤1000, `offset` | Exploits and sightings for one vulnerability. Pro fields |
+| GET | `/exploits/{identifier}` | `includeContent=false` (`include_content` deprecated), `limit=100` ≤1000, `offset` | Exploits and sightings for one vulnerability. [`publicExploit`](#public-exploit-code) is on every plan. Pro fields |
 | GET | `/vuln/{identifier}/exploits` | | Archived exploit files for a vulnerability. **inputs**, Pro fields |
 | GET | `/exploits/{exploitUuid}/archive` | | The archived exploit file. **Pro** |
 | GET | `/exploits/{exploitUuid}/archive/meta` | | The archive's metadata, before you download it. **Pro** |
@@ -82,13 +82,59 @@ The CLI's own routes (`/v2/cli.*`) and `POST /v2/cloud.inventory` are described 
 | GET | `/triage` | `minEpss` 0 to 1, `minEpssPercentile` 0 to 100, `minCess` 0 to 10, `minCvss` 0 to 10, `severity` (`critical`, `high`, `medium`, `low`), `inKev` (`true`, `false`, `1`, `0`), `kevSource` (`CISA`, `vulnetix`, `enisa`, `vulncheck`; repeatable), `cwe`, `vendor`, `product`, `since`, `windowDays` 1 to 30, `sort=cvss` (`epss`, `cess`, `cvss`, `published`, `kev-due`), `limit=100` ≤200, `offset` | Score-driven triage feed |
 | GET | `/exploit-trends` | | Global exploit-intelligence trends |
 
+### Public exploit code
+
+`GET /exploits/{identifier}` answers `publicExploit` on every plan, so you know whether exploit code is public, and where, without the Pro records. `$AUTH` is the header from the [quickstart](/vdb-api/get-started/quickstart/):
+
+```sh
+curl -s -H "$AUTH" \
+  https://api-vdb.vulnes.is/v2/exploits/CVE-2021-44228 | jq .publicExploit
+```
+
+```json
+{
+  "available": true,
+  "catalogues": ["Exploit-DB", "Nuclei", "Packet Storm", "0day.today"],
+  "onGitHub": true,
+  "firstPublished": "2021-11-12"
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `available` | A catalogue holds an entry, or a GitHub repository is named after the CVE |
+| `catalogues` | `Exploit-DB`, `Metasploit`, `Nuclei`, `Nmap`, `Packet Storm`, `0day.today`, `Vulnerability Lab`. A missing name means we have no link, not that the catalogue has no entry |
+| `onGitHub` | A repository has the CVE number in its name |
+| `firstPublished` | Date of the oldest dated catalogue entry, or `null` |
+
+Use it to raise the priority of a finding that anyone can attack with published code, or to filter a list of CVE ids in a pipeline with a Community key.
+
 ## Known exploited vulnerabilities
 
 | Method | Path | Parameters | Returns |
 |---|---|---|---|
 | GET | `/kev` | `cveId`, `source` (`CISA`, `vulnetix`, `enisa`, `vulncheck`), `since`, `until`, `dueBefore`, `dueAfter`, `vendor`, `product`, `sort=added` (`added`, `due`, `cve`), `limit=100` ≤200, `offset`, input parameters | The KEV catalogue across all four sources |
 | GET | `/vulnetix-kev` | `format=json` (`json`, `csv`), `reason` (`crowdsec_sighting`, `misp_sighting`, `shadowserver_sighting`, `shadowserver_surge`, `multi_source_sighting`, `snort_rule`, `nuclei_template`, `metasploit_module`, `nse_script`, `yara_rule`, `exploitdb_verified`, `known_ransomware`, `vendor_exploited`, `zero_day_itw`, `reported_itw`, `demonstrated_exploit`, `critical_cvss`), `mode=any` (`any`, `all`), `includeReferences` (`1`; `include-references` deprecated), `include` (`cisa`, `enisa`), `include-cisa` (`1`), `include-enisa` (`1`), `limit=1000` ≤5000, `offset` | The Vulnetix-derived KEV catalogue, optionally with the CISA and ENISA catalogues appended |
-| GET | `/vuln/{identifier}/kev` | | KEV status and required action for one vulnerability. **inputs**, Pro fields |
+| GET | `/vuln/{identifier}/kev` | | KEV status and required action for one vulnerability, with [what an entry rests on](#what-a-kev-entry-rests-on). **inputs**, Pro fields |
+
+### What a KEV entry rests on
+
+Each item of `entries` from `GET /vuln/{identifier}/kev` carries `evidence`, so you can treat a confirmed exploitation differently from a public exploit that nobody has been seen to use:
+
+| `evidence` | The entry of the Vulnesis list rests on |
+|---|---|
+| `confirmed` | A named party says it is exploited |
+| `several_networks` | Two or more sensor networks saw attempts |
+| `one_network` | One sensor network saw attempts |
+| `exploit_only` | A public exploit. No attempt was seen |
+
+It is `null` on entries of other catalogues, such as CISA's. To list the ones to act on first:
+
+```sh
+curl -s -H "$AUTH" \
+  https://api-vdb.vulnes.is/v2/vuln/CVE-2021-44228/kev |
+  jq '.entries[] | select(.source == "CISA" or .evidence == "confirmed")'
+```
 
 ## Detection rules and defences
 

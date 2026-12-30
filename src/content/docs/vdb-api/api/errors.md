@@ -5,7 +5,7 @@ description: The VDB API's error bodies and HTTP status codes, which to retry, a
 order: 5
 sources: [vdb-api/internal/handler/product.go, vdb-api/internal/handler/vuln.go, vdb-api/internal/handler/openapi-v2.json, vdb-api/internal/middleware/oasvalidate.go, vdb-api/internal/middleware/auth.go, vdb-api/internal/middleware/ratelimit.go, vdb-api/internal/middleware/subscription.go, vdb-api/internal/handler/deps.go, vdb-api/internal/middleware/maintenance.go, vdb-api/internal/middleware/clientabort.go, vdb-api/internal/middleware/profilter.go, vdb-api/internal/handler/entitlements.go, vdb-api/internal/handler/catchall.go, vdb-api/internal/inputs/inputs.go, cli/pkg/vdb/client.go]
 checked: [vdb-api@df992c8, vdb-api@27d1ccf, vdb-api@d4be416, cli@4c8c3b71c]
-updated: "29 Dec 2026"
+updated: "31 Dec 2026"
 ---
 
 ## Error bodies
@@ -101,7 +101,7 @@ The VDB API does not answer `402` or `403` for a feature above your plan. It ans
 }
 ```
 
-That is what a Community key gets from `GET /v2/exploits/{identifier}`: the counts and summary, with the exploit records themselves nulled. `full-enrichment` is the feature name for any rule that does not name its own.
+That is what a Community key gets from `GET /v2/exploits/{identifier}`: the counts, the summary and [`publicExploit`](/vdb-api/reference/endpoints/#public-exploit-code), with the exploit records themselves nulled. `full-enrichment` is the feature name for any rule that does not name its own.
 
 `_pro_data` lists only the paths that need Pro; `_entitlements.gated` lists every gated feature, including those that need Business or Enterprise. Both are absent when nothing was withheld.
 
