@@ -143,6 +143,34 @@ The Resolve Platform behaves as follows, and has not been exercised against the 
 - **SIEM pages.** The Resolve Platform map includes the Guardian pages (saved searches, detection rules, alert triggers, scheduled reports, log sources), but the server does not guard those kinds, so a lock there is only the Resolve Platform's.
 - **A failed read means nothing is managed.** If the Resolve Platform cannot read `GET /v1/config/drift-protection`, every indicator stays unlit and no page is locked, rather than showing a lock the server would not enforce. The state is read once per session, and again after a switch change or a refused write.
 
+## The Platform drift page
+
+Resolve, Software Factory, Guardian, Package Firewall, AI Firewall and Malscan each have a **Platform drift** page. It compares the settings of that product you manage as code with what is live now. The overview of each product says the same in one line, such as `In sync with your code` or `3 settings differ from your code`, and links to the page.
+
+The page only reads. It works with Drift protection on or off.
+
+| State | Meaning |
+|---|---|
+| In sync | The live setting is what your code last applied. |
+| Changed | The live setting is something else. |
+| Not in code | No code declares it, and your code manages other objects of its kind. |
+| Removed | Your code applied it and it no longer exists. |
+
+A kind that no code manages is not on the page.
+
+**Report** lists each object with who manages it and when it was last applied. Open a changed object to see each field as your code set it and as it is live. Secret values are never shown: when only a secret differs, the page says so. An object last applied before the server kept the applied values shows that it changed and not which fields, until the next apply.
+
+**Snippets** gives the text for each object that differs, as Terraform, YAML or a CLI script. There are two ways to end a difference:
+
+| To | Terraform | YAML and GitOps |
+|---|---|---|
+| Keep what is live | Replace the arguments of the resource with the snippet, then run `terraform plan`. It should show no change. For an object not in code, the snippet has an `import` block that takes over the existing object. | Replace the document with the snippet and commit it. For an object not in code, add the document. |
+| Go back to your code | Run `terraform apply`. | Run your pipeline or [`vulnesis config apply`](/platform-iac/cli/apply/) again. |
+
+For a removed object, delete it from your code to keep it removed, or apply again to make it again.
+
+Every member sees the counts. An owner, admin or `developer` also sees the objects and the snippets. The same report is at [`GET /v1/config/drift`](/platform-iac/reference/config-api/).
+
 ## What it does not cover
 
 Drift protection stops the Resolve Platform and the legacy APIs from changing a managed kind. It is not an access control, and it has these edges:
