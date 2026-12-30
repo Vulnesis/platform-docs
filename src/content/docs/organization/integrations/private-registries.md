@@ -5,7 +5,7 @@ description: Connect a private npm registry, PyPI index, Maven repository or OCI
 order: 5
 sources: [vdb-site/docs/manifest-curator.md, vdb-lock-runner/README.md, cli/cmd/image_registry.go, cli/internal/imagesrc/tenantauth.go, vdb-site/api/internal/scanregistry/scanregistry.go, vdb-site/api/internal/handler/scan_registries.go, vdb-site/api/internal/handler/config_scanregistry_store.go, vdb-site/api/internal/config/registryconnection.go, vdb-site/docs/scan-registries.md, saas/prisma/models/scan-registry.prisma, saas/prisma/migrations/20261228020000_scan_registry_connection/migration.sql, website/src/pages/resolve/registries.vue]
 checked: [vdb-site@9cf42d7, vdb-lock-runner@3a1e09e, saas@29dc0ead, config-schemas@213af1c, cli@v4.6.0]
-updated: "29 Dec 2026"
+updated: "30 Dec 2026"
 ---
 
 A scan can only match what it can read. When your dependencies come from a private npm registry, PyPI index, Maven repository or container registry, a **registry connection** tells Vulnesis where that registry is, which packages it serves, and what credential to use.
@@ -53,7 +53,7 @@ spec:
   secret: { env: VULNESIS_ARTIFACTORY_PASSWORD }
 ```
 
-Download as code on the page produces this document for a connection, with a placeholder variable for the secret. Leave `secret` out of a later apply and the stored credential is kept.
+Applying a document that names a secret needs CLI v0.16.3 or later. Download as code on the page produces this document for a connection, with a placeholder variable for the secret. Leave `secret` out of a later apply and the stored credential is kept.
 
 ## How a scan uses a connection
 

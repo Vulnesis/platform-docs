@@ -5,7 +5,7 @@ description: Show what applying config documents would change, per object, witho
 order: 2
 sources: [cli/cmd/config_engine.go, cli/cmd/config_engine_client.go, cli/cmd/config_engine_test.go, cli/cmd/exit_codes.go, vdb-site/api/internal/handler/config_engine.go, vdb-site/api/internal/config/engine.go]
 checked: [cli@c77a7656d, vdb-site@b424ae4]
-updated: 23 Dec 2026
+updated: "30 Dec 2026"
 ---
 
 `vulnesis config plan` sends your documents to the config engine and prints what applying them would do. Nothing is changed. Added in CLI v3.155.0. From CLI v4.0.0, with no `-f`, it also reads the well-known files; see [Migrating from v3 to v4](/cli/get-started/migrating-to-v4/).
@@ -66,6 +66,12 @@ A field may hold `valueFrom` instead of a value:
 ```yaml
 token:
   valueFrom: { env: SLACK_BOT_TOKEN }   # or: { file: ~/.secrets/slack }
+```
+
+A field a kind declares secret, such as `spec.secret` of a [RegistryConnection](/platform-iac/kinds/registry-connection/), also takes the reference by itself, without `valueFrom` (CLI v0.16.3 or later):
+
+```yaml
+secret: { env: REGISTRY_TOKEN }
 ```
 
 The CLI replaces it with the value before sending. The value is never printed: any occurrence of a resolved value (4 characters or longer) in the plan is shown as `(secret)`, and the engine itself redacts the fields its kinds declare secret.
