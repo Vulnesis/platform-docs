@@ -5,7 +5,7 @@ description: The order of checks the Package Firewall runs on every request, wha
 order: 2
 sources: [package-firewall/internal/handler/ecosystem_handler.go, package-firewall/internal/handler/curation_gate.go, package-firewall/internal/handler/deps.go, package-firewall/internal/handler/proxy.go, package-firewall/internal/handler/root_dispatch.go, package-firewall/internal/upstream/mirror.go, package-firewall/.repo/maintenance_mode.md]
 checked: [package-firewall@333285f]
-updated: "30 Dec 2026"
+updated: "31 Dec 2026"
 ---
 
 Every ecosystem except Go goes through the same handler. Go uses its own module-proxy handler with the same checks in the same order.
@@ -16,7 +16,7 @@ At `packages.vulnes.is`, every public source runs on Cloudflare Workers, one for
 
 | What differs | At `packages.vulnes.is` |
 |---|---|
-| New malware data, and a mark by Vulnesis staff | can take several hours |
+| New malware data, and a mark by Vulnesis staff | usually minutes on npm, PyPI, Go, Maven, Cargo, NuGet, RubyGems and most other sources. Several hours on Debian, RPM, Alpine, Arch, Chef, Helm and Homebrew |
 | New releases | seen at once: they come from the registry's own answer |
 | Your policy, allow and deny lists, and false-positive marks | about 20 seconds after a save in the app, at most about 75 seconds |
 | Version lists | leave out every version that the download would refuse, however long the list. A malware warning in a list names its record |
