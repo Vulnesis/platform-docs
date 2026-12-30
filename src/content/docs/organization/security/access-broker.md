@@ -2,9 +2,9 @@
 title: Access Broker
 description: Put your internal apps and APIs behind one address that checks every request, attaches the secret from your vault and records each decision.
 order: 3
-sources: [vdb-site/docs/access-broker.md, vdb-site/api/internal/handler/access_api.go, vdb-site/api/internal/handler/access_requests.go, smart-access-broker/docs/hosted.md, smart-access-broker/docs/threat-model.md, config-schemas/schemas/AccessApp.schema.json, config-schemas/schemas/AccessRule.schema.json]
-checked: [vdb-site@09439db, smart-access-broker@a13f660, config-schemas@79b39cf]
-updated: 30 Dec 2026
+sources: [vdb-site/docs/access-broker.md, vdb-site/api/internal/handler/access_api.go, vdb-site/api/internal/handler/access_requests.go, smart-access-broker/docs/hosted.md, smart-access-broker/docs/threat-model.md, config-schemas/schemas/AccessApp.schema.json, config-schemas/schemas/AccessRule.schema.json, config-schemas/schemas/AccessAuthMethod.schema.json, config-schemas/schemas/AccessIdentity.schema.json]
+checked: [vdb-site@4e58c19, smart-access-broker@3e8f11b, config-schemas@b624cf8]
+updated: 31 Dec 2026
 ---
 
 Access Broker stands in front of an app or API. It proves who is calling, checks each request against your authorisations, adds the secret the app needs, and writes down what it decided. Clients change only the host name they call. Nothing is installed on them, and they never hold the app's secret.
@@ -17,10 +17,74 @@ Open it at **Access Broker** in the product switcher ([access-broker.vulnes.is](
 
 ## Set it up
 
-1. **Sign-in method.** Add one of type `vulnesis` so that members use their Vulnesis account, or connect your own OpenID Connect provider.
-2. **App.** Give the address where the app runs and the sign-in methods it accepts. The hosted broker does not call private addresses, so the app must be reachable from the internet.
+1. **Sign-in method.** Add one of type `vulnesis` so that members use their Vulnesis account, or connect your own identity provider. [All types](#sign-in-methods) are below.
+2. **App.** Choose it from the [templates](#add-an-app), or give the address where your own app runs and the sign-in methods it accepts. The hosted broker does not call private addresses, so the app must be reachable from the internet.
 3. **Authorisation.** Nobody can open an app until an authorisation allows it. A matching deny always wins over an allow. Start with the least access that works.
 4. **Provider**, only when the app needs a secret. It names an entry of the [Secrets vault](/organization/security/secrets-vault/), and says how to attach it: as basic or bearer authorization, a header, a query field or a cookie. The entry must also be granted to the app.
+
+## Add an app
+
+**Apps**, then **Add an app**, lists templates for 54 services that organisations use, some worldwide and some in one country. A template knows where the service's API is and how it takes its key. You give the key, say who may use it and choose how much they may do. The key goes into the Secrets vault. If you choose that a client keeps its old key, that key then only says who the client is, and the broker swaps it for the new one.
+
+For anything else, choose **your own app** and give its address. You can give it a picture: a PNG, JPEG or WebP file of up to 1 MB.
+
+## Sign-in methods
+
+An app accepts one or more of these. Except for a Vulnesis account, a sign-in works only after you link it to a member or service account under **Identities**.
+
+| Type | A person in a browser | A program, on each request | What you link |
+|---|---|---|---|
+| Vulnesis account | Signs in as on any Vulnesis page | | Nothing: each member is linked |
+| OpenID Connect | Signs in at your provider | Bearer token from the provider | Issuer and `sub` |
+| SAML | Signs in at your provider | | Entity id and NameID |
+| Tailscale, through `tsidp` | Signs in through the tailnet | Bearer token from `tsidp` | Issuer and `sub` |
+| SSH key | Signs a line of text with `ssh-keygen` and pastes the result | A signature over the request | The line of the `.pub` file |
+| Bluesky | Signs in at Bluesky, or at another AT Protocol server you name | | The account's DID, not its handle |
+| Nostr key | Signs with a browser extension (NIP-07) | A NIP-98 event | The `npub` |
+| DID | Pastes a token signed with the DID's key | A signed token | The `did:key`, `did:web` or `did:plc` |
+| SQRL | Scans or opens a code with a SQRL client | | The identity key |
+| Source network | | The caller's address | Nothing: the network is one caller |
+| Key in a header, signed request (HMAC) | | The key or signature | The name in the method |
+| No sign-in | Not asked | Not asked | Nothing: only authorisations for anonymous callers apply |
+
+When a person signs in with an SSH, Nostr or SQRL key, or a Bluesky account or DID, that nobody is linked to, the page shows the value to link. They can send it to you.
+
+### SAML
+
+Give your provider these two addresses:
+
+| Setting at the provider | Value |
+|---|---|
+| Entity id, or audience | `https://access.vulnes.is/.access/saml` |
+| Reply address, or ACS | `https://access.vulnes.is/.access/callback` |
+
+The provider must sign the assertion with SHA-256 or better, and must not encrypt it. Start at the app: a sign-in that begins at the provider is refused. The NameID must stay the same for a person, so a transient one is refused; you can name an attribute to use instead.
+
+### Sign a request with an SSH key
+
+Send three headers:
+
+| Header | Value |
+|---|---|
+| `X-Access-Time` | Now, in seconds since 1970. It counts for 5 minutes |
+| `X-Access-Nonce` | 16 to 128 letters, digits, `-` or `_`, never used before |
+| `Authorization` | `SSH `, then the signature without its BEGIN and END lines, on one line |
+
+The signature is over six lines with no newline after the last: the method, the host, the path with its query, the time, the nonce, and the SHA-256 of the body in hex. For a GET request:
+
+```sh
+host=wiki-acme.vulnesis.com; path=/pages/1
+time=$(date +%s); nonce=$(openssl rand -hex 16)
+body=$(printf '' | sha256sum | cut -d' ' -f1)
+signature=$(printf 'GET\n%s\n%s\n%s\n%s\n%s' "$host" "$path" "$time" "$nonce" "$body" \
+  | ssh-keygen -Y sign -n access@vulnes.is -f ~/.ssh/id_ed25519 | grep -v -- ----- | tr -d '\n')
+curl "https://$host$path" -H "X-Access-Time: $time" -H "X-Access-Nonce: $nonce" -H "Authorization: SSH $signature"
+```
+
+### Sign a request with a DID or Nostr key
+
+- **DID:** `Authorization: DID `, then a JWT with your DID as `iss`, the app's address such as `https://wiki-acme.vulnesis.com` as `aud`, an `exp` at most 5 minutes away, and a `jti` of 16 characters or more. The key must be one that the DID document lists for authentication. Each token works once.
+- **Nostr:** `Authorization: Nostr `, then the event of kind 27235 in base64, as NIP-98 describes. With a body, the `payload` tag is required. Each event counts for 1 minute and works once.
 
 ## What each page is for
 
