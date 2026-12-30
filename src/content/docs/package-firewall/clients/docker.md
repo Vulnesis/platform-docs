@@ -72,7 +72,7 @@ On [Private Registries](/organization/integrations/private-registries/) (`/resol
 | Red Hat | `registry.redhat.io` |
 | Wiz | `registry.os.wiz.io` |
 
-Or keep it as code:
+Or keep it as code (CLI v0.16.3 or later):
 
 ```yaml
 apiVersion: vulnetix.com/v1
