@@ -5,9 +5,12 @@ description: "Put rules and a log in front of Headlamp, the status page, Traefik
 order: 8
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/nix/modules/access-broker.nix", "onprem-k3s/scripts/access-broker"]
 checked: ["onprem-k3s@23d443b"]
-updated: "30 Dec 2026"
+updated: "31 Dec 2026"
 ---
 The Access Broker stands in front of apps. For every request it finds out who asks, checks your rules, attaches the app's own secret and logs the decision. The browser never holds the secret, and the app needs no change. It is off by default.
+
+> [!NOTE] Not in release 1.0.0
+> The broker's image comes with the next [on-prem release](/onprem/install/images/#releases).
 
 ## Turn it on
 
