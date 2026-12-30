@@ -5,7 +5,7 @@ description: The VDB API and vulnesis vdb errors you are most likely to see, wha
 order: 50
 sources: [vdb-api/internal/middleware/auth.go, vdb-api/internal/middleware/ratelimit.go, vdb-api/internal/middleware/subscription.go, vdb-api/main.go, vdb-api/internal/handler/v2_cli_handlers.go, cli/pkg/vdb/client.go, cli/pkg/vdb/api_v2.go, cli/cmd/vdb.go, cli/cmd/vdb_v2.go, cli/cmd/vdb_zz_inputs.go]
 checked: [vdb-api@c81369489, vdb-api@d4be416, cli@v4.17.1]
-updated: 24 Dec 2026
+updated: 30 Dec 2026
 ---
 
 The API answers errors as JSON with an `error` field. The CLI prints them as `Error: API error (<status>): <error>` on stderr and exits `1`; the full list of statuses is on [Errors and plan-gated answers](/vdb-api/api/errors/).
@@ -35,7 +35,7 @@ The API answers errors as JSON with an `error` field. The CLI prints them as `Er
 |---|---|---|
 | `⚠ Vulnerability "<id>" was not found in the database.` | The API answered `404` for that id | Check the spelling against [Identifiers and inputs](/vdb-api/api/inputs/#advisory-ids). URL-encode ids with `:` or `/` in curl paths |
 | Fields are `null` and the answer has `_pro_data` or `_entitlements`, or the body is `{"planLocked": true, ...}` | Those fields, or the whole route, need a higher plan. It is a `200`, not an error | Read `_entitlements.gated` for the plan each one needs. See [Plan-gated answers](/vdb-api/api/errors/#plan-gated-answers) |
-| An answer is stale | The CLI's disk cache answered | `--refresh-cache` for one call, or `vulnesis vdb cache clear`. See [Local cache](/vdb-api/cli/flags-and-output/#local-cache) |
+| An answer is stale | The CLI's disk cache answered, or the API's [server cache](/vdb-api/api/rate-limits/#server-cache) | `--refresh-cache` for one call asks both for new data; `vulnesis vdb cache clear` empties the disk cache. See [Local cache](/vdb-api/cli/flags-and-output/#local-cache) |
 | `vdb exploits poc` or `vdb exploits download` fails with `API error (404): {"error":"Package not found", ...}` | The CLI asks for a route the API does not serve | Use the `/archive` route with curl. See [vulnetix vdb commands](/vdb-api/cli/commands/) |
 | `vdb triage` always prints an empty feed | The triage endpoint the CLI calls first returns no items yet | Query `GET /v2/triage` directly |
 | Reachability reports nothing | The v2 reachability route is not served, and the CLI reads the not-found as "no queries" | Pass `--reachability off` to skip the call |

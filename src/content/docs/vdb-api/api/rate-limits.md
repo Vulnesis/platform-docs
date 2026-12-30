@@ -4,7 +4,7 @@ description: How the VDB API counts requests against a daily quota per API key, 
 order: 2
 sources: [vdb-api/internal/middleware/ratelimit.go, vdb-api/internal/handler/deps.go, vdb-api/internal/handler/appconfig.go, vdb-site/api/internal/handler/tierconfig.go, cli/pkg/vdb/client.go, cli/cmd/vdb.go]
 checked: [vdb-api@df992c8, vdb-site@1a06d67, cli@4c8c3b71c]
-updated: 05 Nov 2026
+updated: 30 Dec 2026
 ---
 
 The VDB API limits how many requests each API key makes in a day. There is no per-second or per-minute limit.
@@ -67,6 +67,19 @@ HTTP/2 429
 ```
 
 When `X-Softlimits: true` is present, requests over the limit are counted but still answered.
+
+## Server cache
+
+The hosted API keeps answers about public vulnerability and package data: vulnerability, exploit, advisory archive, end-of-life, package and product `GET` routes. VEX, triage, the safety matrix and organization views are not kept.
+
+| | |
+|---|---|
+| Fresh | 5 minutes |
+| After that | the kept answer is served while one new read replaces it, for up to 1 hour |
+| Kept | complete `200` answers up to 2 MiB, separately for each organization and plan |
+| Read the data now | send `Cache-Control: no-cache`, or run the CLI with `--refresh-cache`. Conditional and `Range` requests are never answered from the cache |
+
+A new release can take that long to appear, also after your own scan first saw the package. A cached answer counts against your quota like any other.
 
 ## The CLI and the quota
 
