@@ -12,9 +12,9 @@ Every ecosystem except Go goes through the same handler. Go uses its own module-
 
 ## Hosted sources on Cloudflare
 
-At `packages.vulnes.is`, these sources run on Cloudflare Workers, one for each, so a fault or a flood at one does not reach the others: Go, pkg.go.dev, npm, Maven, Composer, RubyGems, Cargo, NuGet, pub, Hex, CRAN, Julia, Conan, Conda, Alpine, Terraform, AUR, Arch, Debian, Chef, Helm, RPM, PyPI and Docker / OCI. Addresses, credentials and policy are the same as for the other sources. A [self-hosted](/onprem/components/package-firewall/) firewall, and the hosted Homebrew sources, behave as the rest of this page describes.
+At `packages.vulnes.is`, every public source runs on Cloudflare Workers, one for each, so a fault or a flood at one does not reach the others. A [self-hosted](/onprem/components/package-firewall/) firewall behaves as the rest of this page describes.
 
-| What differs | On these sources |
+| What differs | At `packages.vulnes.is` |
 |---|---|
 | New malware data, and a mark by Vulnesis staff | usually within 20 minutes. It can take longer while files are being rebuilt |
 | New releases | seen at once: they come from the registry's own answer |
