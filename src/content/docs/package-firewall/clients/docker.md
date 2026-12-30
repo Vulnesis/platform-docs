@@ -87,8 +87,10 @@ spec:
 ```
 
 ```bash
-CGR_TOKEN=... vulnesis config apply -f chainguard.yaml
+CGR_TOKEN=... vulnesis config apply -f chainguard.yaml --manager console
 ```
+
+`--manager console` leaves the connection editable on the page. In a GitHub repository, leave it out to make the repository its [manager](/platform-iac/cli/plan/#the-manager).
 
 ### 3. Pull by the firewall host
 
