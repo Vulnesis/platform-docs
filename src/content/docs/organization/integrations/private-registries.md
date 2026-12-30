@@ -57,12 +57,13 @@ Applying a document that names a secret needs CLI v0.16.3 or later. Download as 
 
 ## How a scan uses a connection
 
-Two consumers read a connection today, and they get the credential in different shapes, because they can do different things with it.
+Three consumers read a connection today, and they get the credential in different shapes, because they can do different things with it.
 
 | Consumer | Ecosystems | What it gets | Status |
 |---|---|---|---|
 | The manifest curator's lockfile resolver, through `vdb-lock-runner` | `npm`, `pypi`, `maven` | The stored login, for one job | In place; the runner side is an operator opt-in |
 | `vulnesis image` | `oci` | A short-lived pull token for one repository | In place (see below) |
+| The [Package Firewall](/package-firewall/clients/docker/#private-and-rate-limited-registries) | `oci` | A short-lived pull token for one repository | In place |
 | Dependency fetches by the SCA processors | any | Would ask for the login by package name | Not connected |
 
 Either way, a credential reaches a process for one request, for the organisation that owns it and for the registry host it was stored for. It is not written to a plan, a job row, a log, an error or a result. Every read of the vault entry is recorded in the vault activity log, and the organisation is limited to 600 such reads an hour.
