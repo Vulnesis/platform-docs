@@ -16,7 +16,7 @@ At `packages.vulnes.is`, every public source runs on Cloudflare Workers, one for
 
 | What differs | At `packages.vulnes.is` |
 |---|---|
-| New malware data, and a mark by Vulnesis staff | usually within 20 minutes. It can take longer while files are being rebuilt |
+| New malware data, and a mark by Vulnesis staff | can take several hours |
 | New releases | seen at once: they come from the registry's own answer |
 | Your policy, allow and deny lists, and false-positive marks | about 20 seconds after a save in the app, at most about 75 seconds |
 | Version lists | leave out every version that the download would refuse, however long the list. A malware warning in a list names its record |
