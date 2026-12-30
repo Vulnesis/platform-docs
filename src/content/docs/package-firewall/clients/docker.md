@@ -110,4 +110,4 @@ Your registry login stays with Vulnesis: machines and CI jobs that pull hold onl
 | `502` with `all mirrors failed` and `401` | The image is private and no login served it: there is no enabled `oci` connection for that host, its scope leaves the repository out, or the registry refuses the login |
 | An image from the wrong registry | An earlier mirror has a repository of the same name |
 
-Public images pull without a stored login.
+Public images pull without a stored login. Docker and Podman show only the status, so read the reason in the [decision log](/package-firewall/operations/decision-log/).
