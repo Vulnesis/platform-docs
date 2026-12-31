@@ -96,6 +96,13 @@ Packages that could not be compared with any advisory are [counted with the reas
 
 For a finding with no fix, `scan` looks up the block rules and detections built for it, in one request with a 20-second limit, and prints `block` and `detect` lines and a `vulnesis defend <id>` command. `--hide defences` skips the lookup. See [Virtual patching](/virtual-patching/).
 
+Two results mean that something was not checked (CLI 0.19.0 or later). A script that matches `CLEAN` has to allow for both:
+
+| The scan says | When | Exit code |
+|---|---|---|
+| `NOT CHECKED` | No package has a resolved version: generate a lock file or [pin exact versions](/sca/scanning/resolution/#without-a-lock-file) | `0` |
+| `INCOMPLETE` | Rules could not be loaded or did not compile. The other results are still written, and `--github-publish` publishes nothing for the rules that did not run, so open code scanning alerts stay open | `1` |
+
 ## What to show
 
 These change only the output, never the exit code.

@@ -5,7 +5,7 @@ description: How vulnesis sca turns declared ranges into exact versions, the bui
 order: 2
 sources: [cli/internal/scan/gate.go, cli/internal/scan/npm_installed.go, cli/internal/scan/npm_workspace.go, cli/internal/scan/pip_installed.go, cli/cmd/scan.go]
 checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+updated: 31 Dec 2026
 ---
 
 A vulnerability lookup needs an exact version. `^4.17.0` is not one. The scan gets exact versions, in order of preference, from a lockfile, from a manifest that already pins every package, or from the packages installed on disk.
@@ -21,16 +21,33 @@ The rule applies to npm `package.json` and to Python `requirements.txt`, `requir
 | npm: the manifest belongs to a workspace whose root lock is inside `--path` | The root lock is scanned. The member adds nothing of its own, so no package is listed twice. |
 | npm: the workspace root's lock is outside `--path` | The manifest is skipped. The note says to scan the workspace root with `--path <root>`. |
 | No lock, packages installed | Versions are read from `node_modules/` or from the project virtualenv's `site-packages`. Installed packages that the manifest does not declare are added as transitive. |
-| No lock, nothing installed, or a declared package missing | The manifest is skipped from SCA with `Note: ... scanning continues; SCA skips this manifest`. The scan continues and the exit code is not changed. |
+| No lock, nothing installed, or a declared package missing | The dependencies are listed without a lookup, apart from exact pins, with `Note: ... scanning continues`. See [Without a lock file](#without-a-lock-file). |
 
 Sibling lock names: `package-lock.json`, `npm-shrinkwrap.json`, `yarn.lock`, `pnpm-lock.yaml`, `bun.lock` for npm; `uv.lock`, `poetry.lock`, `Pipfile.lock`, `pylock.toml` for Python.
-
-> [!CAREFUL] A skipped manifest is not a clean manifest
-> A manifest dropped by this rule contributes no packages, so it cannot fail a gate. The SAST rules VNX-NODE-001, VNX-PHP-001 and VNX-RUBY-001 report a missing lockfile as a finding when SAST runs (`vulnesis scan`). In CI, commit the lockfile or install dependencies before `vulnesis sca`.
 
 For Python without a project virtualenv, the global and user `site-packages` are used only to check that the declared packages are installed. They are never added to the SBOM as project dependencies.
 
 A pip requirements file detected only by its content and made of bare package names is used only if its names match installed packages. Otherwise it is ignored without a note.
+
+## Without a lock file
+
+A manifest with no lock file and nothing installed, such as `package.json`, `pyproject.toml`, `requirements.in`, `composer.json`, `mix.exs` or `Package.swift`, keeps every direct dependency in the results:
+
+| Declared | Example | Result |
+|---|---|---|
+| One exact version, three parts or more (in Cargo only with `=`) | `"lodash": "4.17.20"` | Checked for vulnerabilities, so it can breach a gate |
+| A range | `"express": "^4.18.0"` | Listed without a version and not checked. The SBOM holds the range as the property `vulnetix:version-range` |
+
+When none of the packages has a version, the scan says so and exits `0`:
+
+```text
+NOT CHECKED  none of 5 packages has a resolved version; generate a lock file or pin exact versions
+```
+
+> [!CAREFUL] Not checked is not clean
+> A range is never matched against an advisory. In CI, commit the lock file or install dependencies before `vulnesis sca`, or fail on ranges with `--fail-on unpinned`. The SAST rules VNX-NODE-001, VNX-PHP-001 and VNX-RUBY-001 also report a missing lock file when SAST runs (`vulnesis scan`).
+
+This needs CLI 0.19.0 or later. Earlier versions dropped these manifests and could report `CLEAN`.
 
 ## JavaScript workspaces
 

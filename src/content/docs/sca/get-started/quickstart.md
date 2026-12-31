@@ -5,7 +5,7 @@ description: Run a first dependency scan, gate a CI build on it, and apply fixes
 order: 2
 sources: [cli/cmd/specialized_scans.go, cli/cmd/scan.go, cli/internal/scanopts/surface.go, cli/internal/scanopts/failon.go, cli/cmd/fix.go]
 checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+updated: 31 Dec 2026
 ---
 
 Install the CLI first: see [Install](/cli/get-started/install/).
@@ -23,7 +23,7 @@ The scan walks three directory levels below `--path` (default `.`). Raise it for
 vulnesis sca --path . --depth 6
 ```
 
-Commit a lockfile, or install dependencies first, for every manifest that declares ranges. A `package.json` or `requirements.txt` with neither a lock nor installed packages is skipped with a note. See [Lockfiles and resolution](/sca/scanning/resolution/).
+Commit a lockfile, or install dependencies first, for every manifest that declares ranges. With neither, only exact pins are checked and the other dependencies are listed as [not checked](/sca/scanning/resolution/#without-a-lock-file). See [Lockfiles and resolution](/sca/scanning/resolution/).
 
 ## 2. Read the results
 
