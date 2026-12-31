@@ -90,7 +90,8 @@ curl "https://$host$path" -H "X-Access-Time: $time" -H "X-Access-Nonce: $nonce" 
 
 | Page | What it holds |
 |---|---|
-| Overview | The apps you can open. For those who manage it, also the next setup step and what waits for an answer |
+| Get started, later Overview | The setup steps that are left. When all are done, the page is called Overview and shows what waits for an answer |
+| My apps | A tile for each app you can open, and the apps you may ask for |
 | Requests | Members who were refused and ask for access |
 | Identities | Who used the broker and when, and the keys and accounts linked to a member or service account |
 | Authorisations | Who may do what, in which app, from where |
@@ -98,9 +99,49 @@ curl "https://$host$path" -H "X-Access-Time: $time" -H "X-Access-Nonce: $nonce" 
 | Logs | Each decision, with the authorisation and the checks behind it |
 | Providers | How the broker tells services apart, and the secret for each |
 | Sign-in methods | How callers prove who they are |
-| Lists | Addresses, networks and domain names to refuse, to allow, or for authorisations to name |
+| Deny lists | Addresses, networks and domain names to refuse |
+| Allow lists | The only addresses and networks that may sign in |
 | Platform IaC | Download your settings as Terraform, YAML or CLI commands, upload a file after a preview, and read the schemas |
 | Platform drift | Settings managed as code that differ from the code |
+| Settings | How the broker works for your organisation |
+
+## See it work with Connection check
+
+Every organisation has one app from the start: **Connection check**. Open it from **My apps**. It runs each check that your own apps get, and shows what each one found: the lists, the sign-in, the authorisation and the log record. It sends nothing on, and changes nothing. You can hide its tile in your browser, and an owner can choose in Settings who sees it.
+
+## Lists
+
+A caller on a deny list is refused before the sign-in. Once an allow list is on, only callers on at least one allow list can sign in, and they still need an authorisation.
+
+| List | Use | At the start |
+|---|---|---|
+| Vulnesis bad addresses, malware domains, malware sites | Deny | On |
+| Tor exit nodes | Deny | On |
+| VPN services, hosting networks, CINS Army, blocklist.de, FireHOL level 3 | Deny | Off |
+| GitHub Actions, GitHub webhooks | Allow | Off |
+| The addresses your team works from | Allow | Off |
+
+- We look for a new copy of each list every hour. When a source fails, the last good copy stays in use.
+- An off list shows how many of your requests it would have refused in the last seven days, so you can see the effect before you turn it on.
+- An allow list compares addresses only, never names, because anybody can claim to come from a site.
+- If an allow list would shut you out, because your own address is on none of them, you are asked first.
+- Add your own list by hand or from a [feed](/platform-iac/kinds/access-list/), for every app or for the apps you name.
+
+To find out why somebody is refused, enter their address in **Check an address or domain** on either page.
+
+## Settings
+
+An owner changes these; everybody can read them.
+
+| Part | What you can change |
+|---|---|
+| Addresses | Your name in every app address. A change moves all addresses at once |
+| Signing in | How long a sign-in lasts (8 hours at the start), and **Sign everybody out** |
+| Asking for access | Whether people may ask, who may answer, and whether an owner may give access for a time |
+| Refusal page | The name and the help text that a refused person sees |
+| My apps | Who sees Connection check, and whether people see the apps they can ask for |
+| What apps are told | Whether an app gets the person's name and email, groups and role, in a signed header |
+| Alerts | When to tell you about requests, repeated refusals and an app that stops answering |
 
 ## Manage it as code
 
