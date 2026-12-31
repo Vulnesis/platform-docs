@@ -3,8 +3,8 @@ title: Members and roles
 description: How people join an organisation, the owner, developer and member roles, access requests, what an owner can do to a member's account, and the Members API.
 order: 1
 sources: [vdb-site/api/internal/handler/org_roles.go, vdb-site/api/internal/handler/members.go, vdb-site/api/internal/handler/org_members_admin.go, vdb-site/api/internal/handler/provision.go, vdb-site/.repo/org-provisioning.md, website/.repo/org-members-and-roles.md, vdb-site/api/main.go]
-checked: [vdb-site@1a06d67, website@ad775f3]
-updated: 02 Nov 2026
+checked: [vdb-site@042ba9da, website@ad775f3]
+updated: 01 Jan 2027
 ---
 
 People sign in to Vulnesis through its identity provider (Authentik). Each person is a **principal** in exactly one organisation, with a role there. Manage them on **Account menu › Members** (`/resolve/members`).
@@ -26,8 +26,9 @@ Your organisation is decided by the address you first signed up with:
 | `owner` | Everything below, plus invite, approve, change roles, remove members, manage service accounts and API keys, write the vault, messaging and GitHub App settings. Only an owner can make another owner. |
 | `developer` | Everything a `member` can, plus plan, apply and export [Platform IaC](/platform-iac/) for every kind, with `vulnesis auth login` or the Resolve Platform. As code it manages people and service accounts up to `developer`, never granting `owner` or changing an owner. On this page it cannot invite, approve, change roles or remove people, create service accounts, switch Drift protection, or manage billing or the vault. Only an owner can grant it, to a person or to a [service account](/organization/people/service-accounts-and-api-keys/). |
 | `member` | Use the Resolve Platform and the API. Read the vault, messaging and members lists. Triage, suppress and edit prioritisation and campaigns (see the warning on [Vulnerability management](/vulnerability-management/)). |
-| `admin` | Retired. An organisation created before the retirement may still have admins; they keep owner-like management rights but can only hand out `member`, until an owner changes their role. Nobody can be given `admin`. |
+| `admin` | Retired. An organisation created before the retirement may still have admins; they keep owner-like management rights over everyone except owners, and can only hand out `member`, until an owner changes their role. Nobody can be given `admin`. |
 
+- Only an owner can change or remove an owner: their role, password, MFA devices or API key, on the Members page, over the API or as code.
 - An organisation always keeps an owner. The last owner cannot step down: `409 you are the only owner; promote someone else before stepping down`.
 - You cannot remove yourself: `400`.
 - An owner or admin can switch [Drift protection](/platform-iac/guides/drift-protection/), the setting that makes the Resolve Platform read only for settings managed as code. A member sees its state but cannot change it.
@@ -79,7 +80,7 @@ Every route on this page takes the Resolve Platform session only: the `vdb_token
 | Status | Error |
 |---|---|
 | 400 | `the admin role cannot be assigned; use owner, developer or member`, `unknown role; use owner, developer or member`, `please enter a valid email address`, `you cannot remove yourself` |
-| 403 | `only owners and admins can invite` (and `... change roles`, `... remove members`, `... approve access`), `only an owner can grant the owner role` (or the `developer` role), `you cannot assign roles` |
+| 403 | `only owners and admins can invite` (and `... change roles`, `... remove members`, `... approve access`), `only an owner can grant the owner role` (or the `developer` role), `this is an owner; only an owner can change or remove an owner`, `you cannot assign roles` |
 | 409 | `you are the only owner; promote someone else before stepping down` |
 | 502 | the identity provider could not be reached |
 
