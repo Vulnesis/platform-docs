@@ -6,7 +6,7 @@ order: 312
 group: "Linux distributions"
 sources: ["processors.json@7c297161", "https://security.access.redhat.com/data/csaf/v2/"]
 checked: ["vdb-manager@0186262c", "vdb-api@eb3f16f"]
-updated: "24 Dec 2026"
+updated: "31 Dec 2026"
 recommendedSchedule: "30 13 * * *"
 rawEndpoint: "none"
 ---
@@ -21,14 +21,14 @@ rawEndpoint: "none"
 | Image | `go-processors:redhat-csaf-processor-<commit>` from your registry |
 | Acquisition | csaf |
 | Published schedule | `30 13 * * *` UTC, daily at 13:30 |
-| CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
+| CPU and memory | 0.25 vCPU, 1 GiB (request and limit) |
 | Run time | about 240 min expected; stopped after 960 min |
 | Required credentials | none |
 | Optional credentials | none |
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `a3f3be674ada`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `6ca6c55edd09`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -81,6 +81,8 @@ Red Hat publishes its security data, including CSAF and VEX, under Creative Comm
 ## Scheduling
 
 Daily at `30 13 * * *` UTC matches Red Hat's working-day cadence; the published schedule is right. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run stops taking documents at its soft deadline and reports how many are left in each tree; a run with nothing due ends early, so extra runs cost little.
+
+`--queue-mb` (default 64) bounds the fetched documents that wait to be stored; see [Memory](/onprem/components/processors/#memory).
 
 ## Hardware
 

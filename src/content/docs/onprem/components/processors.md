@@ -3,8 +3,8 @@ title: "Processors"
 description: "How processor images run: processors.json, the runtime contract, credentials, egress proxies, deadlines, choosing a subset and its dependencies."
 order: 4
 sources: ["processors.json@d3bd31aa", "onprem-k3s/scripts/processors", "onprem-k3s/deploy/processors/common.yaml", "onprem-k3s/secrets.tsv", "vdb-manager/scripts/processors-manifest/exclude.tsv"]
-checked: ["onprem-k3s@f379ed3", "vdb-manager@d3bd31aa"]
-updated: "26 Dec 2026"
+checked: ["onprem-k3s@f379ed3", "vdb-manager@6ca6c55e"]
+updated: "31 Dec 2026"
 ---
 A processor is a short-lived job that fetches one source, maps it into the database and exits. Each has its own image and runs on a schedule. They are independent: run all of them, or only those your use needs.
 
@@ -51,6 +51,24 @@ It is published only once every image it names can be pulled. It is the authorit
 | TLS trust | the images carry the public CA bundle |
 
 In onprem-k3s, `just proc apply` renders one CronJob per enabled task with exactly this contract (`concurrencyPolicy: Forbid`, no retries, deadline as above), `just proc status` shows every task's schedule, state and last success, and `just proc run TASK` starts one now. `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS) replaces the published schedule for the tasks you name, written `TASK=CRON` in five-field UTC cron and separated by semicolons; `just proc status` then shows your schedule beside the published one. An invalid cron stops the apply.
+
+## Memory
+
+> [!NOTE] Not in release 1.0.0
+> These need the `main` processor images, or the next on-prem release.
+
+Use a run's own figures to size a task or to find out why it was stopped:
+
+- Each run ends with a `memory used` log line: `peakRSSMiB`, `containerPeakMiB` and `memoryLimitMiB`. The container figure includes file cache and `/tmp`, so it can be well above the process's own.
+- A run whose live heap comes near its limit writes a heap profile first, to `diagnostics/<task>/` in the object store, and logs `heap profile kept`. Open it with `go tool pprof`.
+- A feed, document or API answer that is read whole is limited to 256 MiB. A larger one is an error, never cut short.
+
+The CSAF processors hold fetched documents in a queue until they are stored. `--queue-mb` sets its size; a document larger than the queue goes alone. A smaller queue lowers peak memory and can slow the run. Add the flag to the command in your own scheduler.
+
+| Processor | `--queue-mb` default |
+|---|---|
+| `suse-csaf-processor` | 96 |
+| `redhat-csaf-processor`, `msrc-csaf-processor`, `certbund-csaf-processor`, `siemens-csaf-processor`, `abb-csaf-processor`, `ox-csaf-processor`, `certfr-json-processor` | 64 |
 
 ## Credentials and suspension
 

@@ -6,7 +6,7 @@ order: 315
 group: "Linux distributions"
 sources: ["processors.json@7c297161", "https://ftp.suse.com/pub/projects/security/csaf/"]
 checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+updated: "31 Dec 2026"
 recommendedSchedule: "30 */6 * * *"
 rawEndpoint: "none"
 ---
@@ -21,14 +21,14 @@ rawEndpoint: "none"
 | Image | `go-processors:suse-csaf-processor-<commit>` from your registry |
 | Acquisition | csaf |
 | Published schedule | `30 3 * * *` UTC, daily at 03:30 |
-| CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
-| Run time | about 60 min expected; stopped after 240 min |
+| CPU and memory | 0.25 vCPU, 1 GiB (request and limit) |
+| Run time | about 240 min expected; stopped after 960 min |
 | Required credentials | none |
 | Optional credentials | none |
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `a3f3be674ada`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `6ca6c55edd09`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -77,6 +77,8 @@ SUSE marks its CSAF documents TLP:WHITE with a SUSE copyright notice and publish
 ## Scheduling
 
 Every six hours, `30 */6 * * *` UTC, is recommended. A run stops starting fetches shortly before its expected duration and covers a few thousand advisories, so the first load takes many runs. The published daily schedule is enough once the backlog is cleared. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. With nothing changed upstream a run exits after reading the index.
+
+`--queue-mb` (default 96) bounds the fetched documents that wait to be stored; see [Memory](/onprem/components/processors/#memory).
 
 ## Hardware
 

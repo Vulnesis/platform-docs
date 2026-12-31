@@ -36,18 +36,18 @@ The defaults, without the sandbox, add up to about 24 GiB of requests and 30 GiB
 ## Processor load
 
 <!-- processors-json:generated -->
-All 159 enabled processors on their published schedules. These are upper bounds: they assume every run takes its full expected time, while most runs finish early because their source has not changed.
+All 166 enabled processors on their published schedules. These are upper bounds: they assume every run takes its full expected time, while most runs finish early because their source has not changed.
 
 | Measure | Value |
 |---|---|
-| Runs per day | 1192 |
-| CPU time per day, at most | 210.8 vCPU-hours (8.8 vCPU on average) |
-| Peak concurrent CPU requests | 15.3 vCPU (Sunday 06:23 UTC) |
-| CPU requests at the 95th percentile minute | 11.8 vCPU |
-| Peak concurrent memory requests | 32.5 GiB |
+| Runs per day | 1416 |
+| CPU time per day, at most | 259.1 vCPU-hours (10.8 vCPU on average) |
+| Peak concurrent CPU requests | 18.5 vCPU (Friday 06:23 UTC) |
+| CPU requests at the 95th percentile minute | 14.3 vCPU |
+| Peak concurrent memory requests | 40 GiB |
 | Largest single task | 1 vCPU, 7 GiB |
 
-Current at vdb-manager `a3f3be674ada`; the live values are in [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json). A processor budget below the peak is safe: runs that do not fit wait for capacity, as long as the budget is at least the largest single task.
+Current at vdb-manager `6ca6c55edd09`; the live values are in [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json). A processor budget below the peak is safe: runs that do not fit wait for capacity, as long as the budget is at least the largest single task.
 <!-- /processors-json:generated -->
 
 Each processor runs with its CPU and memory as both request and limit, so the quota (`PROCESSORS_CPU`, `PROCESSORS_MEMORY` in onprem-k3s, or your own scheduler's limits) decides how many run at once. Runs that would exceed it wait until capacity frees, up to each run's deadline. The quota must be at least the largest single task, or that task never starts.

@@ -3,11 +3,11 @@ title: "Processor catalogue"
 nav: "Catalogue"
 description: "Every processor in processors.json, with its published and recommended schedule, CPU, memory, credentials and raw API endpoint."
 order: 1
-sources: ["processors.json@a3f3be67"]
-checked: ["vdb-manager@a3f3be67"]
+sources: ["processors.json@6ca6c55e"]
+checked: ["vdb-manager@6ca6c55e"]
 generated: true
 ---
-This catalogue lists the 159 enabled processors in vdb-manager's processors.json at `a3f3be674ada`. Schedules are cron in UTC. Recommended schedules come from each processor's page, where the reasoning is given. The live list, with current images, schedules and resources, is [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json); a pinned deployment reads `https://vulnes.is/marketing/downloads/onprem-k3s/processors/<vdb-manager commit>.json`.
+This catalogue lists the 166 enabled processors in vdb-manager's processors.json at `6ca6c55edd09`. Schedules are cron in UTC. Recommended schedules come from each processor's page, where the reasoning is given. The live list, with current images, schedules and resources, is [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json); a pinned deployment reads `https://vulnes.is/marketing/downloads/onprem-k3s/processors/<vdb-manager commit>.json`.
 
 Credentials are those a task cannot run without; a task missing one is applied suspended. Optional credentials and AI settings are on each page. A raw endpoint is the route that returns a source record as fetched; see [object store](/onprem/components/object-store/#raw-routes).
 
@@ -46,7 +46,7 @@ Credentials are those a task cannot run without; a task missing one is applied s
 | [OCaml security advisories (OSEC)](/onprem/processors/ocaml-git-processor/)<br>`ocaml-git-processor` | `0 3 * * MON` | `0 3 * * MON` | 0.25 vCPU, 512 MiB | 45 | none | none |
 | [Drupal security advisories](/onprem/processors/drupal-git-processor/)<br>`drupal-git-processor` | `0 4 * * TUE` | `0 4 * * *` | 0.25 vCPU, 512 MiB | 45 | none | none |
 | [Bitnami vulnerability database](/onprem/processors/bitnami-git-processor/)<br>`bitnami-git-processor` | `30 5 * * *` | `30 5 * * *` | 0.25 vCPU, 512 MiB | 45 | none | none |
-| [Docker Hardened Images advisories](/onprem/processors/docker-git-processor/)<br>`docker-git-processor` | `0 5 * * *` | `0 5 * * *` | 0.25 vCPU, 512 MiB | 30 | none | none |
+| [Docker Hardened Images advisories](/onprem/processors/docker-git-processor/)<br>`docker-git-processor` | `0 5 * * *` | `0 5 * * *` | 0.25 vCPU, 1 GiB | 30 | none | none |
 | [CleanStart security advisories](/onprem/processors/cleanstart-git-processor/)<br>`cleanstart-git-processor` | `0 3 * * WED` | `0 3 * * *` | 0.25 vCPU, 512 MiB | 45 | none | none |
 | [Julia General registry malware scan](/onprem/processors/julia-git-processor/)<br>`julia-git-processor` | `45 2 * * *` | `45 2 * * *` | 0.5 vCPU, 1 GiB | 60 | none | none |
 
@@ -65,10 +65,10 @@ Credentials are those a task cannot run without; a task missing one is applied s
 | [Wolfi security feed](/onprem/processors/wolfi-json-processor/)<br>`wolfi-json-processor` | `0 9 * * *` | `0 9 * * *` | 0.5 vCPU, 1 GiB | 60 | none | none |
 | [Gentoo Bugzilla security bugs](/onprem/processors/gentoo-rss-processor/)<br>`gentoo-rss-processor` | `0 7 * * SAT` | `15 */12 * * *` | 0.25 vCPU, 512 MiB | 30 | none | none |
 | [Mageia security advisories (MGASA)](/onprem/processors/mageia-json-processor/)<br>`mageia-json-processor` | `0 7 * * THU` | `0 */6 * * *` | 0.25 vCPU, 512 MiB | 60 | none | none |
-| [Red Hat CSAF advisories and VEX](/onprem/processors/redhat-csaf-processor/)<br>`redhat-csaf-processor` | `30 13 * * *` | `30 13 * * *` | 0.25 vCPU, 512 MiB | 240 | none | none |
+| [Red Hat CSAF advisories and VEX](/onprem/processors/redhat-csaf-processor/)<br>`redhat-csaf-processor` | `30 13 * * *` | `30 13 * * *` | 0.25 vCPU, 1 GiB | 240 | none | none |
 | [Red Hat Security Errata RSS feed](/onprem/processors/rhsa-rss-processor/)<br>`rhsa-rss-processor` | `0 */6 * * *` | `0 */6 * * *` | 0.25 vCPU, 512 MiB | 60 | none | none |
 | [Rocky Linux errata (Apollo)](/onprem/processors/rocky-linux-json-processor/)<br>`rocky-linux-json-processor` | `30 14 * * *` | `30 14 * * *` | 0.25 vCPU, 512 MiB | 240 | none | none |
-| [SUSE and openSUSE CSAF advisories](/onprem/processors/suse-csaf-processor/)<br>`suse-csaf-processor` | `30 3 * * *` | `30 */6 * * *` | 0.25 vCPU, 512 MiB | 60 | none | none |
+| [SUSE and openSUSE CSAF advisories](/onprem/processors/suse-csaf-processor/)<br>`suse-csaf-processor` | `30 3 * * *` | `30 */6 * * *` | 0.25 vCPU, 1 GiB | 240 | none | none |
 | [Linux distribution repository index](/onprem/processors/distro-repo-index-processor/)<br>`distro-repo-index-processor` | `23 */6 * * *` | `23 */6 * * *` | 1 vCPU, 2 GiB | 120 | none | none |
 
 ## Package registries
@@ -80,7 +80,7 @@ Credentials are those a task cannot run without; a task missing one is applied s
 | [Hex.pm registry (Elixir and Erlang)](/onprem/processors/hex-json-processor/)<br>`hex-json-processor` | `0 * * * *` | `0 * * * *` | 0.5 vCPU, 1 GiB | 25 | none | none |
 | [Maven Central registry (Java)](/onprem/processors/maven-json-processor/)<br>`maven-json-processor` | `25 * * * *` | `5,25,45 * * * *` | 0.5 vCPU, 1 GiB | 25 | none | none |
 | [npm registry malware scanner](/onprem/processors/npm-json-processor/)<br>`npm-json-processor` | `0/30 * * * *` | `0/30 * * * *` | 0.5 vCPU, 1 GiB | 25 | none | none |
-| [NuGet malware scanner](/onprem/processors/nuget-json-processor/)<br>`nuget-json-processor` | `35 * * * *` | `35 * * * *` | 0.5 vCPU, 1 GiB | 25 | none | none |
+| [NuGet malware scanner](/onprem/processors/nuget-json-processor/)<br>`nuget-json-processor` | `35 * * * *` | `35 * * * *` | 0.5 vCPU, 1 GiB | 55 | none | none |
 | [Packagist (Composer) malware scanner](/onprem/processors/packagist-json-processor/)<br>`packagist-json-processor` | `20 * * * *` | `20 * * * *` | 0.5 vCPU, 1 GiB | 25 | none | none |
 | [pub.dev (Dart and Flutter) malware scanner](/onprem/processors/pubdev-json-processor/)<br>`pubdev-json-processor` | `5 * * * *` | `5 * * * *` | 0.5 vCPU, 1 GiB | 25 | none | none |
 | [PyPI malware scanner](/onprem/processors/pypi-json-processor/)<br>`pypi-json-processor` | `0/30 * * * *` | `0/30 * * * *` | 0.5 vCPU, 1 GiB | 25 | none | none |
@@ -219,3 +219,15 @@ Credentials are those a task cannot run without; a task missing one is applied s
 | [Organisation findings dashboard statistics](/onprem/processors/org-stats-processor/)<br>`org-stats-processor` | `*/15 * * * *` | `*/15 * * * *` | 0.5 vCPU, 1 GiB | 40 | none | none |
 | [Organisation repository graph (analyze insights)](/onprem/processors/insights-org-graph-processor/)<br>`insights-org-graph-processor` | `0 * * * *` | `40 2 * * *` | 0.5 vCPU, 1 GiB | 20 | none | none |
 | [Finding enrichment queue (AI)](/onprem/processors/finding-enrich-queue-processor/)<br>`finding-enrich-queue-processor` | `15 */4 * * *` | `15 */4 * * *` | 0.25 vCPU, 512 MiB | 25 | none | `/v2/exploits/{exploitUuid}/archive` |
+
+## Not yet documented
+
+| Processor | Published | Recommended | CPU, memory | Minutes | Credentials | Raw endpoint |
+|---|---|---|---|---|---|---|
+| `aipoc-session-processor` | `0 * * * *` | as published | 0.25 vCPU, 512 MiB | 60 | none | none |
+| `cert-il-fetch-processor` | `10 6 * * *` | as published | 0.5 vCPU, 2 GiB | 30 | none | none |
+| `code-change-git-processor` | `5/15 * * * *` | as published | 1 vCPU, 2 GiB | 14 | none | none |
+| `msrc-csaf-processor-patch-tuesday` | `0 * * * TUE` | as published | 0.25 vCPU, 512 MiB | 90 | none | none |
+| `msrc-csaf-processor-patch-week` | `0 0/6 * * WED-SAT` | as published | 0.25 vCPU, 512 MiB | 90 | none | none |
+| `pwno-fetch-processor` | `45 5 * * *` | as published | 0.25 vCPU, 512 MiB | 10 | none | none |
+| `repo-head-json-processor` | `0/15 * * * *` | as published | 0.5 vCPU, 1 GiB | 14 | `GITHUB_APP_ID`, `APP_PRIVATE_KEY` | none |

@@ -6,7 +6,7 @@ order: 616
 group: "Government and CERT advisories"
 sources: ["processors.json@7c297161", "https://cert.ssi.gouv.fr/avis/json/"]
 checked: ["vdb-manager@0186262c", "vdb-api@eb3f16f"]
-updated: "24 Dec 2026"
+updated: "31 Dec 2026"
 recommendedSchedule: "0 1 * * *"
 rawEndpoint: "none"
 ---
@@ -28,7 +28,7 @@ rawEndpoint: "none"
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `a3f3be674ada`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `6ca6c55edd09`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -81,6 +81,8 @@ See the [endpoint reference](/vdb-api/reference/endpoints/).
 Recommended: `0 1 * * *` (daily). CERT-FR publishes avis on working days; daily is enough, and the published schedule is already right. Running more often costs the two index downloads and the advisories revised since the last read, at up to five requests a second.
 
 To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run that reaches its time budget stops fetching and reports `task.truncated` with the number left; the next run continues with them.
+
+`--queue-mb` (default 64) bounds the fetched documents that wait to be stored; see [Memory](/onprem/components/processors/#memory).
 
 ## Hardware
 

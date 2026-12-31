@@ -22,13 +22,13 @@ This processor follows the NuGet.org catalog, records the latest version of ever
 | Acquisition | json |
 | Published schedule | `35 * * * *` UTC, hourly at :35 |
 | CPU and memory | 0.5 vCPU, 1 GiB (request and limit) |
-| Run time | about 25 min expected; stopped after 100 min |
+| Run time | about 55 min expected; stopped after 220 min |
 | Required credentials | none |
 | Optional credentials | `GITHUB_APP_ACCOUNT`, `GITHUB_APP_ID`, `APP_PRIVATE_KEY` |
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `a3f3be674ada`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `6ca6c55edd09`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

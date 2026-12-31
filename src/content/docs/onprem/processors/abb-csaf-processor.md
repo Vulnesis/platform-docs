@@ -6,7 +6,7 @@ order: 501
 group: "Vendor security advisories"
 sources: ["processors.json@7c297161", "https://psirt.abb.com/csaf/abb-csaf-feed-tlp-white.json"]
 checked: ["vdb-manager@0186262c", "vdb-api@eb3f16f"]
-updated: "24 Dec 2026"
+updated: "31 Dec 2026"
 recommendedSchedule: "0 4 * * *"
 rawEndpoint: "none"
 ---
@@ -28,7 +28,7 @@ rawEndpoint: "none"
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `a3f3be674ada`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `6ca6c55edd09`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -78,6 +78,8 @@ ABB marks the feed TLP:WHITE (unrestricted disclosure). The Vulnesis licensing a
 Recommended: `0 4 * * *` (daily, 04:00 UTC). ABB publishes irregularly and a run with nothing due costs one HTTP request, so daily polling picks up new advisories within a day at almost no cost. The published schedule (weekly) is safe but can leave a new advisory unseen for up to a week.
 
 To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap: a run still going blocks the next one.
+
+`--queue-mb` (default 64) bounds the fetched documents that wait to be stored; see [Memory](/onprem/components/processors/#memory).
 
 ## Hardware
 

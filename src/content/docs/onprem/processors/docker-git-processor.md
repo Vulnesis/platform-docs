@@ -21,14 +21,14 @@ This processor imports the OSV advisories Docker publishes for the packages ship
 | Image | `go-processors:docker-git-processor-<commit>` from your registry |
 | Acquisition | git |
 | Published schedule | `0 5 * * *` UTC, daily at 05:00 |
-| CPU and memory | 0.25 vCPU, 512 MiB (request and limit) |
+| CPU and memory | 0.25 vCPU, 1 GiB (request and limit) |
 | Run time | about 30 min expected; stopped after 120 min |
 | Required credentials | none |
 | Optional credentials | none |
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `a3f3be674ada`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `6ca6c55edd09`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source

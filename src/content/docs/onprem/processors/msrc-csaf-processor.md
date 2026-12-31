@@ -6,7 +6,7 @@ order: 520
 group: "Vendor security advisories"
 sources: ["processors.json@7c297161", "https://msrc.microsoft.com/csaf/advisories/changes.csv"]
 checked: ["vdb-manager@0186262c", "vdb-api@eb3f16f"]
-updated: "24 Dec 2026"
+updated: "31 Dec 2026"
 recommendedSchedule: "30 19 * * *"
 rawEndpoint: "none"
 ---
@@ -28,7 +28,7 @@ Imports every Microsoft security advisory from MSRC's CSAF feed, including the K
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `a3f3be674ada`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `6ca6c55edd09`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -80,6 +80,8 @@ The documents are published by Microsoft under its website terms of use and carr
 ## Scheduling
 
 Recommended `30 19 * * *` (UTC): after the Patch Tuesday release, so a release lands the same day. The published 16:00 UTC run is before the release and picks it up a day late. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler and keep runs from overlapping. Each run downloads only the documents changed since their last read, so extra runs are cheap; a Tuesday evening run catches the release the same day.
+
+`--queue-mb` (default 64) bounds the fetched documents that wait to be stored; see [Memory](/onprem/components/processors/#memory).
 
 ## Hardware
 

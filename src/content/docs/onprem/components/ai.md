@@ -3,9 +3,9 @@ title: "Bring your own AI"
 nav: "AI"
 description: "Connect your own LLM gateway, SystemOne decision models and embeddings to the processors: protocols, keys, models, what each use adds and what leaves."
 order: 5
-sources: ["processors.json@7c297161", "onprem-k3s/docs/ai-gateway.md", "onprem-k3s/secrets.tsv", "onprem-k3s/config/example.env"]
-checked: ["vdb-manager@7c297161", "onprem-k3s@a194b46"]
-updated: "27 Dec 2026"
+sources: ["processors.json@7c297161", "onprem-k3s/docs/ai-gateway.md", "onprem-k3s/secrets.tsv", "onprem-k3s/config/example.env", "onprem-k3s/scripts/ai-routing", "vdb-api/internal/admincli/routing.go"]
+checked: ["vdb-manager@6ca6c55e", "onprem-k3s@ca99ae9"]
+updated: "31 Dec 2026"
 ---
 AI is optional and off by default. Without it, every processor still imports its source; AI adds inferred fields on top (weaknesses, ATT&CK techniques, affected versions, detection content, cloud resource mappings) and guards one heuristic. Vulnesis-hosted AI is never used on a self-hosted install: you point the processors at a gateway you run. The VDB API makes no AI calls.
 
@@ -21,7 +21,7 @@ Set the ones you want; leave the rest empty. Every URL must be HTTPS, except tha
 
 Every setting is listed in [Customisation](/onprem/administer/customisation/#ai). In onprem-k3s set them in the config (or as `onprem.processors.ai.*` on NixOS): `AI_GATEWAY_URL` and `AI_GATEWAY_AUTH_HEADER`, `EMBED_URL` and `EMBED_MODEL`, `SYSTEMONE_URL` and `SYSTEMONE_MODEL`, `TYPESAFE_URL` and `JEV_TYPESAFE_MODEL`. The keys go in the secrets file. A task receives only the settings `processors.json` lists for it, so a registry processor that only asks the decision model never sees `EMBED_URL`.
 
-onprem-k3s installs one gateway, the optional [AI Firewall](/onprem/components/ai-firewall/). It can serve `AI_GATEWAY_URL` for one provider whose key you stored, with an address such as `https://guardrails.example.com/openrouter/ORG_UUID/v1` and an API key of that organization as `AI_GATEWAY_TOKEN`. It has no embeddings or SystemOne endpoint, so those settings need another server.
+onprem-k3s installs one gateway, the optional [AI Firewall](/onprem/components/ai-firewall/). It can serve `AI_GATEWAY_URL` for one provider whose key you stored, with an address such as `https://guardrails.example.com/openrouter/ORG_UUID/v1` and an API key of that organization as `AI_GATEWAY_TOKEN`. It has no embeddings or SystemOne endpoint, so those settings need another server. With [model routing](#model-routing) it can be connected for you.
 
 ## LLM gateway
 
@@ -43,6 +43,37 @@ onprem-k3s installs one gateway, the optional [AI Firewall](/onprem/components/a
 
 - `AIENRICH_RATE_PER_MIN` paces requests and `AIENRICH_REASONING_EFFORT` limits reasoning tokens. A 429 is retried up to 8 times.
 - A Cloudflare AI Gateway URL (`gateway.ai.cloudflare.com`) is the one special case: the token goes in `cf-aig-authorization`, Workers AI ids keep a `workers-ai/` prefix, and `AI_MODELS_API_KEY_<PROVIDER>` is forwarded as the provider key.
+
+## Model routing
+
+> [!NOTE] Not in release 1.0.0
+> Routing needs the `main` images of the VDB API and the processors, or the next on-prem release.
+
+By default each activity asks the one model in the table above. A route is a list of models that an activity takes instead, so it can prefer a free model and fall back to a paid one, or send decisions to another provider than text. Declare routes in a JSON file, `AI_ROUTING_FILE` (`onprem.processors.ai.routing` on NixOS), then run `just up ai-routing processors`:
+
+```json
+{
+  "openrouter": {"enable": true},
+  "profiles": {
+    "text": {"kind": "text", "default": true, "entries": [{"provider": "openrouter", "modelId": "openrouter/free"}]},
+    "decisions": {"kind": "decision", "default": true, "entries": [{"provider": "typesafe", "modelId": "jev-1.13.0"}]}
+  },
+  "useCases": {"vulnetix.cwe": {"freeAllowed": true}}
+}
+```
+
+| Part | Effect |
+|---|---|
+| `profiles` | The routes. `kind` is `text` or `decision`; the one marked `default` serves every activity of its kind that names no route of its own |
+| `useCases` | Settings of one activity: `profile`, `enabled`, `freeAllowed`, `dailyCapMicroUsd`, `dailyCapRequests` |
+| `openrouter.enable` | No model on OpenRouter is asked until this is `true` |
+
+The file writes only what it names, and those settings are locked to it. What you remove keeps its value and can be changed again. `just ai-routing` lists activities and routes, `just ai-routing usage` their calls and cost, and `just ai-routing set ACTIVITY ROUTE` or `off ACTIVITY` changes one the file does not name.
+
+> [!WARNING] Daily spend caps
+> Most activities are capped at `10000` micro US dollars (1 US cent) a day. Raise `dailyCapMicroUsd`, or set it to `null`, before you route an activity to paid models. Under a money cap, a model with no known price is not asked.
+
+Routed calls go to `AI_GATEWAY_URL` when it is set, with `{provider}` in the address replaced by the model's provider, as in `https://gateway.example.com/{provider}/v1`. With the [AI Firewall](/onprem/components/ai-firewall/) on with local sign-in (`AI_FIREWALL_AUTH=local`), and no `AI_GATEWAY_URL` or `AI_GATEWAY_TOKEN` of your own, it becomes the gateway: put `AI_PROVIDER_KEY_OPENROUTER`, and `AI_PROVIDER_KEY_TYPESAFE` for TypeSafe models, in the secrets file. Every call is then in the firewall's log, under an organization named "AI processors" that has no content rules.
 
 ## SystemOne decision models
 

@@ -5,7 +5,7 @@ description: "Every onprem-k3s setting a site can change, with its NixOS option,
 order: 2
 sources: ["onprem-k3s/nix/modules/default.nix", "onprem-k3s/config/example.env", "onprem-k3s/hosts/example.nix", "onprem-k3s/nix/modules/wireguard.nix", "onprem-k3s/nix/modules/status.nix", "onprem-k3s/nix/modules/pgfast.nix"]
 checked: ["onprem-k3s@5edb2a6"]
-updated: "30 Dec 2026"
+updated: "31 Dec 2026"
 ---
 A site customises the reference deployment through one file: `hosts/<name>.nix` on NixOS, or `config/<name>.env` on other Linux. This page lists the settings a site changes. [Install step 3](/onprem/install/3-configure/) says which to set first.
 
@@ -161,6 +161,7 @@ See [Processors](/onprem/components/processors/). The egress proxy of a source i
 
 | NixOS option | Variable | Meaning |
 |---|---|---|
+| `onprem.processors.ai.routing` | `AI_ROUTING_FILE` | [model routes](/onprem/components/ai/#model-routing) per activity; none |
 | `onprem.processors.ai.gatewayUrl` | `AI_GATEWAY_URL` | your LLM gateway |
 | `onprem.processors.ai.authHeader` | `AI_GATEWAY_AUTH_HEADER` | the header the gateway token is sent in |
 | `onprem.processors.ai.embedUrl`, `embedModel` | `EMBED_URL`, `EMBED_MODEL` | your embeddings endpoint and model |

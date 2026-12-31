@@ -6,7 +6,7 @@ order: 614
 group: "Government and CERT advisories"
 sources: ["processors.json@7c297161", "https://wid.cert-bund.de/.well-known/csaf/white/index.txt"]
 checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "16 Dec 2026"
+updated: "31 Dec 2026"
 recommendedSchedule: "30 13 * * *"
 rawEndpoint: "none"
 ---
@@ -28,7 +28,7 @@ rawEndpoint: "none"
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `a3f3be674ada`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `6ca6c55edd09`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -80,6 +80,8 @@ See the [endpoint reference](/vdb-api/reference/endpoints/).
 Recommended: `30 13 * * *` (daily). BSI publishes several advisories a day, but they restate vendor advisories that other sources carry sooner, so daily is enough. The published schedule is already right. Running more often costs little when the index has not changed, but any change to the index means fetching every advisory again (at most five requests a second), which takes most of an hour.
 
 To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run that hits its time budget stops fetching and leaves the index unmarked, so the next run continues.
+
+`--queue-mb` (default 64) bounds the fetched documents that wait to be stored; see [Memory](/onprem/components/processors/#memory).
 
 ## Hardware
 

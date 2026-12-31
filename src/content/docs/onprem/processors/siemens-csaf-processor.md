@@ -6,7 +6,7 @@ order: 529
 group: "Vendor security advisories"
 sources: ["processors.json@7c297161", "https://cert-portal.siemens.com/productcert/csaf/ssa-feed-tlp-white.json"]
 checked: ["vdb-manager@0186262c", "vdb-api@eb3f16f"]
-updated: "24 Dec 2026"
+updated: "31 Dec 2026"
 recommendedSchedule: "0 3 * * *"
 rawEndpoint: "none"
 ---
@@ -28,7 +28,7 @@ rawEndpoint: "none"
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `a3f3be674ada`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `6ca6c55edd09`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -75,6 +75,8 @@ The [licensing appendix](/vdb-api/sources/licensing/) lists Siemens CSAF under r
 ## Scheduling
 
 Recommended: `0 3 * * *`. A run with nothing due costs one request, so daily runs are cheap and pick up Patch Day releases and revisions within a day; the weekly published schedule lags by up to six days. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler. Runs never overlap. A run that stops at its time budget is continued by the next one.
+
+`--queue-mb` (default 64) bounds the fetched documents that wait to be stored; see [Memory](/onprem/components/processors/#memory).
 
 ## Hardware
 
