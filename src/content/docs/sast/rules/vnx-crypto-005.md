@@ -4,8 +4,8 @@ nav: "VNX-CRYPTO-005"
 description: "Reports TLS clients told to accept any certificate or host name in Python (verify=False, CERT_NONE, unverified contexts), Node.js (rejectUnauthorized."
 order: 679
 sources: ["cli/internal/sast/rules/vnx-crypto-005.rego", "cli/internal/sast/docs/vnx-crypto-005.md"]
-checked: ["cli@c6ba46a"]
-updated: "07 Dec 2026"
+checked: ["cli@83faaa6"]
+updated: "31 Dec 2026"
 generated: true
 ---
 

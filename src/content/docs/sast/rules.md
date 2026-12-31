@@ -4,8 +4,8 @@ nav: "Rules index"
 description: "Every built-in Rego rule the Vulnesis CLI ships, filterable by language, severity, kind and CWE."
 order: 1
 sources: ["cli/internal/sast/rules/", "cli/internal/sast/language_filter.go", "cli/internal/sast/kinds.go"]
-checked: ["cli@c6ba46a"]
-updated: "07 Dec 2026"
+checked: ["cli@83faaa6"]
+updated: "31 Dec 2026"
 generated: true
 ---
 

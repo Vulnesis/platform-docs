@@ -4,8 +4,8 @@ nav: "VNX-KOTLIN-004"
 description: "Detects Kotlin plain TCP sockets (java.net.Socket, ServerSocket, NIO channels, SocketFactory.getDefault()."
 order: 788
 sources: ["cli/internal/sast/rules/vnx-kotlin-004.rego", "cli/internal/sast/docs/vnx-kotlin-004.md"]
-checked: ["cli@c6ba46a"]
-updated: "07 Dec 2026"
+checked: ["cli@83faaa6"]
+updated: "31 Dec 2026"
 generated: true
 ---
 

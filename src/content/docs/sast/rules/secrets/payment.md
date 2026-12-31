@@ -4,8 +4,8 @@ nav: "Payment Processors"
 description: "Stripe, PayPal, Square, Braintree, Adyen and other payment-platform credentials."
 order: 5
 sources: ["cli/internal/sast/secretsgen/catalog.json", "cli/internal/sast/secretsgen/main.go"]
-checked: ["cli@c6ba46a"]
-updated: "07 Dec 2026"
+checked: ["cli@83faaa6"]
+updated: "31 Dec 2026"
 generated: true
 ---
 

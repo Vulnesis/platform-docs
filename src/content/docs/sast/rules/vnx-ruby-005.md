@@ -4,8 +4,8 @@ nav: "VNX-RUBY-005"
 description: "Reports .html_safe, raw(), <%== %>, Haml != and Slim == applied to a model attribute, variable, method result or an interpolated string with a dynamic part."
 order: 881
 sources: ["cli/internal/sast/rules/vnx-ruby-005.rego", "cli/internal/sast/docs/vnx-ruby-005.md"]
-checked: ["cli@c6ba46a"]
-updated: "07 Dec 2026"
+checked: ["cli@83faaa6"]
+updated: "31 Dec 2026"
 generated: true
 ---
 

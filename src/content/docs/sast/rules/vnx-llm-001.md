@@ -4,8 +4,8 @@ nav: "VNX-LLM-001"
 description: "Reports user input read from an HTTP request, or a variable named as user input, spliced into the instruction text of an LLM prompt (f-string, template literal."
 order: 790
 sources: ["cli/internal/sast/rules/vnx-llm-001.rego", "cli/internal/sast/docs/vnx-llm-001.md"]
-checked: ["cli@c6ba46a"]
-updated: "07 Dec 2026"
+checked: ["cli@83faaa6"]
+updated: "31 Dec 2026"
 generated: true
 ---
 

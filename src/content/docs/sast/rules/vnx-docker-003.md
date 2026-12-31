@@ -4,8 +4,8 @@ nav: "VNX-DOCKER-003"
 description: "Reports credential-named Dockerfile ARG and ENV instructions."
 order: 697
 sources: ["cli/internal/sast/rules/vnx-docker-003.rego", "cli/internal/sast/docs/vnx-docker-003.md"]
-checked: ["cli@c6ba46a"]
-updated: "07 Dec 2026"
+checked: ["cli@83faaa6"]
+updated: "31 Dec 2026"
 generated: true
 ---
 

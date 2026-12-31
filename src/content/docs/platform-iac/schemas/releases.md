@@ -4,8 +4,8 @@ nav: Releases and URLs
 description: Where the config kind JSON Schemas are published, the pinned and latest URL forms, and what each release asset contains.
 order: 1
 sources: [config-schemas/README.md, config-schemas/.github/workflows/release.yml, config-schemas/cmd/schemacheck/main.go, config-schemas/schemas.go]
-checked: [config-schemas@v1.8.0, cli@c77a7656d]
-updated: 23 Dec 2026
+checked: [config-schemas@v1.24.0, cli@c77a7656d]
+updated: 31 Dec 2026
 ---
 
 The schemas live in the public repository [`Vulnesis/config-schemas`](https://github.com/Vulnesis/config-schemas). It holds one JSON Schema (draft 2020-12) per kind, the shared definitions in `common.schema.json`, and example documents. Each release publishes every schema as a GitHub Release asset, and the asset URL is the schema's `$id`.
@@ -25,6 +25,12 @@ The schemas live in the public repository [`Vulnesis/config-schemas`](https://gi
 | [`v1.6.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.6.0) | 56 | Adds the Software Factory, Belai library, Strix, TEA and campaign kinds: `FactorySettings`, `ScannerProfile`, `FactoryManagedOrg`, `RepositorySettings`, `FactoryWorkflow`, `FactoryTrigger`, `FactorySchedule`, `FactoryBudget`, `AgentProfile`, `Crew`, `LibraryItem`, `SandboxLaunchProfile`, `SandboxEgressPolicy`, `TeaProduct`, `TeaComponent`, `TeaCollection`, `TeaAccessPolicy`, `TeaPublicationTarget` and `Campaign`. |
 | [`v1.7.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.7.0) | 56 | `RepositorySettings` gains `labels`, `owner` and `criticality`, which are also variables of the CEL `finding` context. |
 | [`v1.8.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.8.0) | 57 | Adds `SsvcPolicy` and the `ssvc` package: the CISA SSVC decision and how a tenant configures it. |
+| [`v1.10.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.10.0) | 58 | Adds `RegistryConnection`. |
+| [`v1.11.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.11.0) | 59 | Adds `ComplianceTarget`. |
+| [`v1.21.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.21.0) | 60 | Adds `GuardianSubscription`. |
+| [`v1.23.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.23.0) | 66 | Adds the [Access Broker](/organization/security/access-broker/) kinds: `AccessApp`, `AccessProvider`, `AccessAuthMethod`, `AccessIdentity`, `AccessRule` and `AccessList`. |
+
+From `v1.9.0` on, the table lists only the releases that added a kind. The others changed fields of kinds that were there.
 
 The CLI embeds one release through the Go module `github.com/vulnetix/config-schemas`, and refuses a kind that a later release added. CLI v3.153.0 and later embed `v1.0.1` or newer; each kind's page says from which CLI release it is known, and `vulnesis config kinds` lists what yours knows. The [catalogue](/platform-iac/kinds/catalogue/) is generated from the newest release.
 

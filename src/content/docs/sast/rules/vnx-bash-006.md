@@ -4,8 +4,8 @@ nav: "VNX-BASH-006"
 description: "Reports an IFS change that escapes the code that needed it: a function that sets IFS without local IFS or a restore, a script-level IFS change never restored."
 order: 667
 sources: ["cli/internal/sast/rules/vnx-bash-006.rego", "cli/internal/sast/docs/vnx-bash-006.md"]
-checked: ["cli@c6ba46a"]
-updated: "07 Dec 2026"
+checked: ["cli@83faaa6"]
+updated: "31 Dec 2026"
 generated: true
 ---
 

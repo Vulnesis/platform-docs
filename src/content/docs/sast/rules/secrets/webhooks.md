@@ -4,8 +4,8 @@ nav: "Webhooks & Signed URLs"
 description: "Slack/Teams/Discord webhook URLs and signed URLs with embedded secrets."
 order: 13
 sources: ["cli/internal/sast/secretsgen/catalog.json", "cli/internal/sast/secretsgen/main.go"]
-checked: ["cli@c6ba46a"]
-updated: "07 Dec 2026"
+checked: ["cli@83faaa6"]
+updated: "31 Dec 2026"
 generated: true
 ---
 

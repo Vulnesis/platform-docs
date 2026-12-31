@@ -4,8 +4,8 @@ nav: "VNX-JWT-004"
 description: "A JWT is signed with, or a verifier accepts, the 'none' algorithm."
 order: 782
 sources: ["cli/internal/sast/rules/vnx-jwt-004.rego", "cli/internal/sast/docs/vnx-jwt-004.md"]
-checked: ["cli@c6ba46a"]
-updated: "07 Dec 2026"
+checked: ["cli@83faaa6"]
+updated: "31 Dec 2026"
 generated: true
 ---
 

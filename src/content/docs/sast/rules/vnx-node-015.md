@@ -4,8 +4,8 @@ nav: "VNX-NODE-015"
 description: "Reports a ws WebSocket server created without a verifyClient callback in a file that never checks the Origin header."
 order: 811
 sources: ["cli/internal/sast/rules/vnx-node-015.rego", "cli/internal/sast/docs/vnx-node-015.md"]
-checked: ["cli@c6ba46a"]
-updated: "07 Dec 2026"
+checked: ["cli@83faaa6"]
+updated: "31 Dec 2026"
 generated: true
 ---
 

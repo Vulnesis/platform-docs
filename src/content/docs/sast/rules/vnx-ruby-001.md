@@ -4,8 +4,8 @@ nav: "VNX-RUBY-001"
 description: "Reports an application Gemfile with no Gemfile.lock beside it (or a gems.rb with no gems.locked), so every bundle install resolves floating ranges afresh."
 order: 877
 sources: ["cli/internal/sast/rules/vnx-ruby-001.rego", "cli/internal/sast/docs/vnx-ruby-001.md"]
-checked: ["cli@c6ba46a"]
-updated: "07 Dec 2026"
+checked: ["cli@83faaa6"]
+updated: "31 Dec 2026"
 generated: true
 ---
 

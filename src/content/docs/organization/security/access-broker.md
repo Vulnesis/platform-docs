@@ -99,7 +99,12 @@ curl "https://$host$path" -H "X-Access-Time: $time" -H "X-Access-Nonce: $nonce" 
 | Providers | How the broker tells services apart, and the secret for each |
 | Sign-in methods | How callers prove who they are |
 | Lists | Addresses, networks and domain names to refuse, to allow, or for authorisations to name |
+| Platform IaC | Download your settings as Terraform, YAML or CLI commands, upload a file after a preview, and read the schemas |
 | Platform drift | Settings managed as code that differ from the code |
+
+## Manage it as code
+
+Six kinds hold every setting: [`AccessApp`](/platform-iac/kinds/access-app/), [`AccessProvider`](/platform-iac/kinds/access-provider/), [`AccessAuthMethod`](/platform-iac/kinds/access-auth-method/), [`AccessIdentity`](/platform-iac/kinds/access-identity/), [`AccessRule`](/platform-iac/kinds/access-rule/) and [`AccessList`](/platform-iac/kinds/access-list/). They need the [`vulnesis/resolve` provider](/platform-iac/terraform/) 0.2.0 or later, or the [CLI](/platform-iac/cli/apply/) 0.17.0 or later. To start from what you have, open **Platform IaC** in Access Broker and choose **Download**.
 
 ## Answer a request for access
 

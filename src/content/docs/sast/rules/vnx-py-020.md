@@ -4,8 +4,8 @@ nav: "VNX-PY-020"
 description: "Detect Python code that extracts a tar archive (TarFile.extractall()/extract()) with no filter= (or filter='fully_trusted')."
 order: 874
 sources: ["cli/internal/sast/rules/vnx-py-020.rego", "cli/internal/sast/docs/vnx-py-020.md"]
-checked: ["cli@c6ba46a"]
-updated: "07 Dec 2026"
+checked: ["cli@83faaa6"]
+updated: "31 Dec 2026"
 generated: true
 ---
 

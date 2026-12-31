@@ -4,8 +4,8 @@ nav: "VNX-PY-013"
 description: "Detect ML and data loaders that unpickle under the hood: joblib.load, pandas.read_pickle, numpy.load(allow_pickle=True)."
 order: 867
 sources: ["cli/internal/sast/rules/vnx-py-013.rego", "cli/internal/sast/docs/vnx-py-013.md"]
-checked: ["cli@c6ba46a"]
-updated: "07 Dec 2026"
+checked: ["cli@83faaa6"]
+updated: "31 Dec 2026"
 generated: true
 ---
 

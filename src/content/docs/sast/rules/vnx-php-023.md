@@ -4,8 +4,8 @@ nav: "VNX-PHP-023"
 description: "Detects anonymous or unauthenticated ldap_bind()/ldap_bind_ext() calls (no password, null DN."
 order: 851
 sources: ["cli/internal/sast/rules/vnx-php-023.rego", "cli/internal/sast/docs/vnx-php-023.md"]
-checked: ["cli@c6ba46a"]
-updated: "07 Dec 2026"
+checked: ["cli@83faaa6"]
+updated: "31 Dec 2026"
 generated: true
 ---
 

@@ -21,6 +21,7 @@ export const GROUPS = [
   ['Campaigns', 'Time-boxed remediation work across repositories.', ['Campaign']],
   ['Package firewall', 'What the package firewall lets through.', ['PackageFirewallPolicy', 'PackageList']],
   ['AI firewall', 'What the AI firewall lets models and agents do.', ['AiFirewallPolicy', 'AiProvider', 'AiGovernanceList']],
+  ['Access Broker', 'Who can open your apps and APIs through the [Access Broker](/organization/security/access-broker/).', ['AccessApp', 'AccessProvider', 'AccessAuthMethod', 'AccessIdentity', 'AccessRule', 'AccessList']],
   ['Malware', 'Indicators of compromise the organization manages.', ['MalwareIoc']],
   ['Factory', 'Software Factory settings, workflows, triggers, schedules and budgets.', ['FactorySettings', 'FactoryWorkflow', 'FactoryTrigger', 'FactorySchedule', 'FactoryBudget']],
   ['AI libraries', 'Belai agents, crews and library items.', ['AgentProfile', 'Crew', 'LibraryItem']],
@@ -108,6 +109,14 @@ export const CEL_WHERE = {
   PackageList: {
     where: 'by the package firewall proxy, for each requested version, in `evaluate()`',
     fail: 'The entry is skipped and the proxy logs it.',
+  },
+  AccessRule: {
+    where: 'by the Access Broker, for each request that the rest of the rule matches',
+    fail: '**Fails closed.** An allow rule that cannot be evaluated allows nothing, and a deny rule that cannot be evaluated refuses the request.',
+  },
+  AccessProvider: {
+    where: 'by the Access Broker, for each request, to tell which service it is for',
+    fail: '**Fails closed.** The sign does not match. When no provider matches, the broker refuses the request and sends no secret.',
   },
   AiFirewallPolicy: {
     where: 'by the AI firewall gateway, for each request',
@@ -289,6 +298,55 @@ The server does not store this kind. \`vulnesis license\` and \`vulnesis scan --
 - Entries are compared one by one, keyed by ecosystem, package name and version as the purl maps to them.
 - Every write appends a package firewall list audit row in the same transaction, with the same actions the Resolve Platform records (create, update, move, activate, delete). The actor is the applying principal and the manager.
 - Applied after the [\`PackageFirewallPolicy\`](/platform-iac/kinds/package-firewall-policy/).`,
+  },
+
+  AccessApp: {
+    sources: ['vdb-site/api/internal/config/access.go'],
+    after: `## How apply treats it
+
+- Needs the [Access Broker](/organization/security/access-broker/) for your organization. Without it, plan lists the document as skipped and nothing is written.
+- The sign-in methods and providers that it names must exist, or be in the same apply.
+- The broker uses a change within two minutes.`,
+  },
+
+  AccessProvider: {
+    sources: ['vdb-site/api/internal/config/access.go'],
+    after: `## How apply treats it
+
+- Needs the [Access Broker](/organization/security/access-broker/) for your organization. Without it, plan lists the document as skipped and nothing is written.
+- A secret is named by its [\`VaultEntry\`](/platform-iac/kinds/vault-entry/). The document never holds the value.`,
+  },
+
+  AccessAuthMethod: {
+    sources: ['vdb-site/api/internal/config/access.go'],
+    after: `## How apply treats it
+
+- Needs the [Access Broker](/organization/security/access-broker/) for your organization. Without it, plan lists the document as skipped and nothing is written.
+- A secret is named by its [\`VaultEntry\`](/platform-iac/kinds/vault-entry/). The document never holds the value.`,
+  },
+
+  AccessIdentity: {
+    sources: ['vdb-site/api/internal/config/access.go'],
+    after: `## How apply treats it
+
+- Needs the [Access Broker](/organization/security/access-broker/) for your organization. Without it, plan lists the document as skipped and nothing is written.`,
+  },
+
+  AccessRule: {
+    sources: ['vdb-site/api/internal/config/access.go'],
+    after: `## How apply treats it
+
+- Needs the [Access Broker](/organization/security/access-broker/) for your organization. Without it, plan lists the document as skipped and nothing is written.
+- In Access Broker these are the **Authorisations**.
+- A refusal wins over a permission, and a request that no rule allows is refused.`,
+  },
+
+  AccessList: {
+    sources: ['vdb-site/api/internal/config/access.go'],
+    after: `## How apply treats it
+
+- Needs the [Access Broker](/organization/security/access-broker/) for your organization. Without it, plan lists the document as skipped and nothing is written.
+- The broker uses a change within two minutes.`,
   },
 
   VexSource: {

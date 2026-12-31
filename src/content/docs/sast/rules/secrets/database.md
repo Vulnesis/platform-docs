@@ -4,8 +4,8 @@ nav: "Database Credentials"
 description: "PostgreSQL, MySQL, MongoDB, Redis and other connection strings with embedded credentials."
 order: 10
 sources: ["cli/internal/sast/secretsgen/catalog.json", "cli/internal/sast/secretsgen/main.go"]
-checked: ["cli@c6ba46a"]
-updated: "07 Dec 2026"
+checked: ["cli@83faaa6"]
+updated: "31 Dec 2026"
 generated: true
 ---
 

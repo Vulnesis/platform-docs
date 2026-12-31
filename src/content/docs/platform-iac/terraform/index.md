@@ -5,7 +5,7 @@ description: The vulnesis/resolve provider for Terraform and OpenTofu, covering 
 order: 1
 sources: ["terraform-provider-resolve/README.md", "terraform-provider-resolve/docs/index.md", "terraform-provider-resolve/examples/provider/provider.tf", "terraform-provider-resolve/templates/resources.md.tmpl", "terraform-provider-resolve/cmd/genresources/served.go", "vdb-site/api/internal/orgroles/orgroles.go"]
 checked: ["terraform-provider-resolve@v0.1.2", "vdb-site@fcbbdd3"]
-updated: 15 Dec 2026
+updated: 31 Dec 2026
 ---
 
 The `vulnesis/resolve` provider manages Vulnesis configuration as code. Each resource is one `vulnetix.com/v1` config document of one [kind](/platform-iac/kinds/catalogue/), applied through the same [server-side engine](/platform-iac/reference/engine/) as `vulnesis config apply` and the Resolve Platform's Download as code. Resources, their examples and their docs are generated from the kind schemas in [`config-schemas`](https://github.com/Vulnesis/config-schemas), so a resource has the fields its kind has.
@@ -14,7 +14,7 @@ It is one binary for Terraform and OpenTofu, 1.11 or later: secrets use write-on
 
 ## Install
 
-The provider is published on the [OpenTofu registry as `vulnesis/resolve`](https://search.opentofu.org/provider/vulnesis/resolve/latest). It is not on the Terraform registry yet; until it is, Terraform installs it from a local mirror (see [Terraform](#terraform) below). Its source is [`Vulnesis/terraform-provider-resolve`](https://github.com/Vulnesis/terraform-provider-resolve). Releases start at 0.0.1. The provider was `vulnetix/resolve` (1.x), which is retired (see [Upgrading from vulnetix/resolve](#upgrading-from-vulnetixresolve)). A configuration needs the source and a version constraint:
+The provider is published on the [OpenTofu registry as `vulnesis/resolve`](https://search.opentofu.org/provider/vulnesis/resolve/latest). It is not on the Terraform registry yet; until it is, Terraform installs it from the OpenTofu registry by its full address (see [Terraform](#terraform) below). Its source is [`Vulnesis/terraform-provider-resolve`](https://github.com/Vulnesis/terraform-provider-resolve). Releases start at 0.0.1. The provider was `vulnetix/resolve` (1.x), which is retired (see [Upgrading from vulnetix/resolve](#upgrading-from-vulnetixresolve)). A configuration needs the source and a version constraint:
 
 ```hcl
 terraform {
@@ -51,17 +51,20 @@ With OpenTofu, `source = "vulnesis/resolve"` resolves to `registry.opentofu.org/
 
 ### Terraform
 
-It is the same binary for both tools, but Terraform resolves `vulnesis/resolve` to `registry.terraform.io`, which does not list it yet, so `terraform init` fails with "provider not found". Until it does, put the release zip in Terraform's local plugin directory, which `terraform init` checks before the registry:
+It is the same binary for both tools, but Terraform looks for `vulnesis/resolve` on `registry.terraform.io`, which does not list it yet, so `terraform init` fails with "provider not found". Give the full address of the OpenTofu registry instead:
 
-```bash
-v=0.1.2; os_arch=linux_amd64   # darwin_arm64, windows_amd64, ...
-d="$HOME/.terraform.d/plugins/registry.terraform.io/vulnesis/resolve"
-mkdir -p "$d"
-curl -fsSLo "$d/terraform-provider-resolve_${v}_${os_arch}.zip" \
-  "https://github.com/Vulnesis/terraform-provider-resolve/releases/download/v${v}/terraform-provider-resolve_${v}_${os_arch}.zip"
+```hcl
+terraform {
+  required_providers {
+    vulnesis = {
+      source  = "registry.opentofu.org/vulnesis/resolve"
+      version = "~> 0.0"
+    }
+  }
+}
 ```
 
-A local mirror is not checked against the signature, so verify the zip first (see [Verifying a release](#verifying-a-release)). The lock file then records only that platform's hash. To lock others, download their zips into the same directory and run `terraform providers lock -fs-mirror="$HOME/.terraform.d/plugins" -platform=linux_amd64 -platform=darwin_arm64` with each platform your team uses. Once the Terraform registry lists the provider, delete the directory and run `terraform init -upgrade`; the configuration does not change.
+`terraform init` then downloads the provider and checks its signature. OpenTofu accepts the same address, so one configuration works in both.
 
 ### Upgrading from vulnetix/resolve
 
@@ -239,7 +242,7 @@ The provider is the same binary for both tools. Everything above applies to Open
 | Registry | Address | Status |
 |---|---|---|
 | OpenTofu registry | [`registry.opentofu.org/vulnesis/resolve`](https://search.opentofu.org/provider/vulnesis/resolve/latest) | Published. Every release is listed, signed with the release key. |
-| Terraform registry | `registry.terraform.io/vulnesis/resolve` | Not listed yet. Use a local mirror (see [Terraform](#terraform)). |
+| Terraform registry | `registry.terraform.io/vulnesis/resolve` | Not listed yet. Use the OpenTofu registry's address (see [Terraform](#terraform)). |
 
 The address is `vulnesis/resolve`: namespace `vulnesis`, type `resolve`. The local name is `vulnesis`, so the resources and data sources have the `vulnesis_` prefix. It was published as `vulnetix/resolve` (1.0.0 to 1.4.2) with `vulnetix_*` types; that address is retired and its releases are withdrawn. Both registries require the repository to be named `terraform-provider-{type}` and the release archives to be named `terraform-provider-{type}_{version}_{os}_{arch}.zip`, which is why the repository is `Vulnesis/terraform-provider-resolve`.
 

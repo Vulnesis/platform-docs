@@ -4,8 +4,8 @@ nav: "VNX-95"
 description: "HTTP request data becomes the source of a Jinja2, Mako, Django, EJS, Pug, Handlebars, Nunjucks, lodash, ERB, Erubi, Haml, Slim or Rails render inline."
 order: 110
 sources: ["cli/internal/sast/rules/vnx-95.rego", "cli/internal/sast/docs/vnx-95.md"]
-checked: ["cli@c6ba46a"]
-updated: "07 Dec 2026"
+checked: ["cli@83faaa6"]
+updated: "31 Dec 2026"
 generated: true
 ---
 

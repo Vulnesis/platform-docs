@@ -4,8 +4,8 @@ nav: "VNX-PHP-012"
 description: "Detects request input written into the response without HTML encoding."
 order: 840
 sources: ["cli/internal/sast/rules/vnx-php-012.rego", "cli/internal/sast/docs/vnx-php-012.md"]
-checked: ["cli@c6ba46a"]
-updated: "07 Dec 2026"
+checked: ["cli@83faaa6"]
+updated: "31 Dec 2026"
 generated: true
 ---
 

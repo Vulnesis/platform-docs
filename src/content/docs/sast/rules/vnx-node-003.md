@@ -4,8 +4,8 @@ nav: "VNX-NODE-003"
 description: "Reports child_process exec()/execSync() called with a command built by template-literal interpolation or concatenation."
 order: 799
 sources: ["cli/internal/sast/rules/vnx-node-003.rego", "cli/internal/sast/docs/vnx-node-003.md"]
-checked: ["cli@c6ba46a"]
-updated: "07 Dec 2026"
+checked: ["cli@83faaa6"]
+updated: "31 Dec 2026"
 generated: true
 ---
 

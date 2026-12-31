@@ -4,8 +4,8 @@ nav: "VNX-NODE-004"
 description: "Reports an Express app created with express() when nothing in the same npm package applies helmet(), lusca or explicit security headers."
 order: 800
 sources: ["cli/internal/sast/rules/vnx-node-004.rego", "cli/internal/sast/docs/vnx-node-004.md"]
-checked: ["cli@c6ba46a"]
-updated: "07 Dec 2026"
+checked: ["cli@83faaa6"]
+updated: "31 Dec 2026"
 generated: true
 ---
 

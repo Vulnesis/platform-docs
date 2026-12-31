@@ -4,8 +4,8 @@ nav: "VNX-PHP-006"
 description: "Detect unserialize() and maybe_unserialize() on a request value (superglobals, php://input, request accessors."
 order: 834
 sources: ["cli/internal/sast/rules/vnx-php-006.rego", "cli/internal/sast/docs/vnx-php-006.md"]
-checked: ["cli@c6ba46a"]
-updated: "07 Dec 2026"
+checked: ["cli@83faaa6"]
+updated: "31 Dec 2026"
 generated: true
 ---
 

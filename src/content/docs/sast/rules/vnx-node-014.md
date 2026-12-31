@@ -4,8 +4,8 @@ nav: "VNX-NODE-014"
 description: "Reports a MongoDB query filter (find, findOne, update*, delete*, count, aggregate...) taken from req.query/body or Koa ctx."
 order: 810
 sources: ["cli/internal/sast/rules/vnx-node-014.rego", "cli/internal/sast/docs/vnx-node-014.md"]
-checked: ["cli@c6ba46a"]
-updated: "07 Dec 2026"
+checked: ["cli@83faaa6"]
+updated: "31 Dec 2026"
 generated: true
 ---
 
