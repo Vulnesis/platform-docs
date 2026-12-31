@@ -1,16 +1,16 @@
 ---
-title: Waiting for you
-nav: Waiting for you
-description: The page you land on after signing in. Each role's three onboarding steps, how they are counted, and what the page shows once you are onboarded.
+title: Get started and Overview
+nav: Get started and Overview
+description: The landing page after sign-in, Get started while you set up, then Overview. Onboarding steps for each role and how they are counted.
 order: 1.6
-sources: [vdb-site/api/internal/onboarding/catalogue.go, vdb-site/api/internal/onboarding/ledger.go, vdb-site/api/internal/handler/onboarding.go, vdb-site/api/internal/handler/onboarding_signals.go, vdb-site/docs/onboarding-api.md, website/src/pages/resolve/home.vue, website/src/shared/onboarding.ts]
-checked: [vdb-site@afc01dc, website@c8b7d332]
-updated: 24 Nov 2026
+sources: [vdb-site/api/internal/onboarding/catalogue.go, vdb-site/api/internal/onboarding/ledger.go, vdb-site/api/internal/handler/onboarding.go, vdb-site/api/internal/handler/onboarding_signals.go, vdb-site/docs/onboarding-api.md, resolve-console/src/pages/resolve/home.vue, console-kit/src/shared/onboarding.ts, console-kit/src/composables/useHomeEntry.ts]
+checked: [vdb-site@0f27d544, resolve-console@72e7bae, console-kit@c02fd999]
+updated: 31 Dec 2026
 ---
 
-After you sign in, the Resolve Platform opens **Waiting for you** (`/resolve/home`). It replaces the Dashboard as the landing page, because the Dashboard reads every repository and scan before it can draw. The Dashboard is still under **Resolve › Reports › Dashboard**.
+After you sign in, the Resolve Platform opens `/resolve/home`. The page and its menu entry are called **Get started** while your organisation is setting up, with the progress beside the entry (for example `3 of 9`), and **Overview** once it is set up. It replaces the Dashboard as the landing page, because the Dashboard reads every repository and scan before it can draw. The Dashboard is still under **Resolve › Reports › Dashboard**.
 
-The page has two modes. While your organisation is setting up, it shows the onboarding steps for three roles. Once every role is done, it shows what needs a person and your top 10 risks.
+The page has two modes. **Get started** shows the onboarding steps for three roles. Once every role is done, **Overview** shows what needs a person and your top 10 risks.
 
 ## The three roles
 
@@ -52,7 +52,7 @@ The side panels summarise each role's onboarding, link to [Platform IaC](/platfo
 
 ## Software Factory and Guardian
 
-The Software Factory and Guardian have their own Waiting for you pages, opened from the product switcher at the top of the sidebar.
+The Software Factory and Guardian have their own Get started and Overview pages, opened from the product switcher at the top of the sidebar.
 
 | Product | Page | Setup steps | Once set up |
 |---|---|---|---|
