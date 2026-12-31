@@ -26,7 +26,7 @@ It is published only once every image it names can be pulled. It is the authorit
 | `image` | `go-processors:<task>-<commit>`, relative to your registry |
 | `schedule` | cron, UTC |
 | `command` | the container command; when it begins with a flag, it is arguments to the image's entrypoint |
-| `cpuMillis`, `memoryMiB` | CPU and memory to request and limit |
+| `cpuMillis`, `memoryMiB` | CPU and memory to request and limit; onprem-k3s can [request less](/onprem/get-started/hardware/#fit-more-runs-on-a-host) |
 | `expectedMinutes` | the run's own soft deadline |
 | `env` | fixed environment values |
 | `platformEnv` | settings your platform supplies: the [AI](/onprem/components/ai/) endpoints, empty for off |

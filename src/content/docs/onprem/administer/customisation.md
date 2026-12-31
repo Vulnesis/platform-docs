@@ -148,8 +148,9 @@ See [Images and releases](/onprem/install/images/) and [Access](/onprem/get-star
 |---|---|---|---|
 | `onprem.processors.disabled` | `PROCESSORS_DISABLED` | none | task names not to schedule |
 | `onprem.processors.schedules` | `PROCESSORS_SCHEDULES` | none | your own cron, five fields in UTC, for named tasks; written `TASK=CRON` separated by semicolons in the variable |
-| `onprem.processors.cpu` | `PROCESSORS_CPU` | 4 | CPU all processor runs together may use |
-| `onprem.processors.memory` | `PROCESSORS_MEMORY` | `12Gi` | memory all processor runs together may use; the largest task needs 7 GiB |
+| `onprem.processors.cpu` | `PROCESSORS_CPU` | 4 | CPU all processor runs together may reserve |
+| `onprem.processors.memory` | `PROCESSORS_MEMORY` | `12Gi` | memory all processor runs together may reserve; the largest task needs 7 GiB at the default percentage |
+| `onprem.processors.requestPercent` | `PROCESSORS_REQUEST_PERCENT` | 100 | how much of its limit each run reserves, 25 to 100. See [Fit more runs on a host](/onprem/get-started/hardware/#fit-more-runs-on-a-host) |
 | `onprem.processors.writeStatementTimeout` | `PROCESSORS_WRITE_STATEMENT_TIMEOUT` | empty (180 seconds) | a longer limit for one write statement, such as `20min`, for Postgres on slow storage |
 | `onprem.processors.queryTimeoutScale` | `PROCESSORS_QUERY_TIMEOUT_SCALE` | empty (no change) | a number from 1 to 20 that multiplies the processors' read query limits, for Postgres on slow storage. Any other value stops the processors step |
 

@@ -5,7 +5,7 @@ description: "The onprem-k3s commands to run after the stack is up, in order: se
 order: 1
 sources: ["onprem-k3s/docs/administrator-tools.md", "onprem-k3s/docs/operator-manual.md", "onprem-k3s/README.md"]
 checked: ["onprem-k3s@ecf41d1"]
-updated: "30 Dec 2026"
+updated: "31 Dec 2026"
 ---
 These are the onprem-k3s commands an administrator runs once the stack is up, in the order to run them. [Install](/onprem/install/overview/) puts them in the full path from an empty machine: seeding is [seeding](/onprem/install/seed/), organizations and keys are [step 6](/onprem/install/6-organisation/), and credentials, processors and checks are [step 7](/onprem/install/7-go-live/). Each is a `just` recipe run from your workstation against the host. None of them calls a Vulnesis service.
 
@@ -102,7 +102,7 @@ The settings that are yours to choose, applied with `just up processors` or `jus
 |---|---|---|
 | `PROCESSORS_DISABLED` | `onprem.processors.disabled` | task names not to schedule |
 | `PROCESSORS_SCHEDULES` | `onprem.processors.schedules` | your own five-field cron, in UTC, for named tasks, written `TASK=CRON` and separated by semicolons. An invalid cron stops the apply; an unknown task name only warns. |
-| `PROCESSORS_CPU`, `PROCESSORS_MEMORY` | `onprem.processors.cpu`, `onprem.processors.memory` | what all processor runs together may use: 4 CPU and 12 GiB by default; the largest task alone needs 7 GiB |
+| `PROCESSORS_CPU`, `PROCESSORS_MEMORY` | `onprem.processors.cpu`, `onprem.processors.memory` | what all processor runs together may reserve: 4 CPU and 12 GiB by default; the largest task alone needs 7 GiB |
 | `PROCESSORS_WRITE_STATEMENT_TIMEOUT` | `onprem.processors.writeStatementTimeout` | a longer limit for one processor write statement, such as `20min`, for Postgres on slow storage. Empty keeps 180 seconds |
 | `PROCESSORS_QUERY_TIMEOUT_SCALE` | `onprem.processors.queryTimeoutScale` | a number from 1 to 20 that multiplies the processors' read query limits, such as `4`, for Postgres on slow storage. Empty changes nothing |
 | `AI_GATEWAY_URL` and the other AI settings | `onprem.processors.ai.*` | your own AI gateway; see [Bring your own AI](/onprem/components/ai/) |
