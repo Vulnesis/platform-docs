@@ -4,7 +4,7 @@ nav: "VNX-PHP-005"
 description: "Detect file_get_contents(), fopen(), copy(), image readers, curl_init(), CURLOPT_URL, get_headers(), fsockopen(), wp_remote_get()."
 order: 833
 sources: ["cli/internal/sast/rules/vnx-php-005.rego", "cli/internal/sast/docs/vnx-php-005.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

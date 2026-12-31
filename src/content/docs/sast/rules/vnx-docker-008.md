@@ -4,7 +4,7 @@ nav: "VNX-DOCKER-008"
 description: "Reports apt-get/apt, apk, yum/dnf/microdnf and zypper install commands in a Dockerfile RUN step that leave at least one package without a pinned version."
 order: 702
 sources: ["cli/internal/sast/rules/vnx-docker-008.rego", "cli/internal/sast/docs/vnx-docker-008.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

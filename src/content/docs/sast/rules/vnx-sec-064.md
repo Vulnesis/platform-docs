@@ -4,7 +4,7 @@ nav: "VNX-SEC-064"
 description: "Reports a Redis connection URL (redis://, rediss://, including the empty-user redis://:password@host form) that embeds a literal password."
 order: 958
 sources: ["cli/internal/sast/rules/vnx-sec-064.rego", "cli/internal/sast/docs/vnx-sec-064.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

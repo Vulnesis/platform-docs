@@ -4,7 +4,7 @@ nav: "VNX-CRYPTO-003"
 description: "Reports block ciphers set up in ECB mode in Python, Node.js, Go, Java, Ruby and PHP."
 order: 677
 sources: ["cli/internal/sast/rules/vnx-crypto-003.rego", "cli/internal/sast/docs/vnx-crypto-003.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

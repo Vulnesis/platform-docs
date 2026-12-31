@@ -4,7 +4,7 @@ nav: "VNX-JWT-002"
 description: "A JWT is issued with no expiry: jwt.sign / new SignJWT (JS/TS), jwt.encode (Python), Jwts.builder() / JWT.create() (Java), jwt.NewWithClaims (Go)."
 order: 780
 sources: ["cli/internal/sast/rules/vnx-jwt-002.rego", "cli/internal/sast/docs/vnx-jwt-002.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

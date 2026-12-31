@@ -4,7 +4,7 @@ nav: "VNX-GO-007"
 description: "Reports a file read, listed or served (os.Open, os.ReadFile, os.ReadDir, ioutil.ReadFile, http.ServeFile."
 order: 709
 sources: ["cli/internal/sast/rules/vnx-go-007.rego", "cli/internal/sast/docs/vnx-go-007.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

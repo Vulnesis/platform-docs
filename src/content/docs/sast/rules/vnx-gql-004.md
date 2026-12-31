@@ -4,7 +4,7 @@ nav: "VNX-GQL-004"
 description: "Reports JavaScript/TypeScript GraphQL servers (Apollo Server, graphql-yoga, NestJS GraphQLModule, express-graphql."
 order: 747
 sources: ["cli/internal/sast/rules/vnx-gql-004.rego", "cli/internal/sast/docs/vnx-gql-004.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

@@ -4,7 +4,7 @@ nav: "VNX-SEC-073"
 description: "Reports an http(s), ws(s), ftp(s) or sftp URL that embeds a literal user:password pair, excluding interpolated and placeholder passwords."
 order: 967
 sources: ["cli/internal/sast/rules/vnx-sec-073.rego", "cli/internal/sast/docs/vnx-sec-073.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

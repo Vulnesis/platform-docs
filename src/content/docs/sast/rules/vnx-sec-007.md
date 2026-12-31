@@ -4,7 +4,7 @@ nav: "VNX-SEC-007"
 description: "Reports a hard-coded Slack token (xoxb-, xoxp-, xoxa-, xoxo-, xoxr-, xoxs- with a numeric id) or incoming-webhook/workflow URL in any file."
 order: 901
 sources: ["cli/internal/sast/rules/vnx-sec-007.rego", "cli/internal/sast/docs/vnx-sec-007.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

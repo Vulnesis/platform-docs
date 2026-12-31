@@ -4,7 +4,7 @@ nav: "VNX-ANDROID-002"
 description: "Detects a JavaScript-enabled Android WebView (Java/Kotlin) that loads a URL or HTML from an Intent, deep link, Fragment arguments."
 order: 656
 sources: ["cli/internal/sast/rules/vnx-android-002.rego", "cli/internal/sast/docs/vnx-android-002.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

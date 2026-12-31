@@ -4,7 +4,7 @@ nav: "VNX-C-003"
 description: "Reports C and C++ calls that hand a non-constant string to a shell (system, popen, _popen, _wsystem, p2open, std::system."
 order: 671
 sources: ["cli/internal/sast/rules/vnx-c-003.rego", "cli/internal/sast/docs/vnx-c-003.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

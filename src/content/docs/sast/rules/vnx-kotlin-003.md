@@ -4,7 +4,7 @@ nav: "VNX-KOTLIN-003"
 description: "Detects Kotlin session and credential cookies sent without HttpOnly (servlet, Spring ResponseCookie, Ktor, Javalin, http4k, Micronaut."
 order: 787
 sources: ["cli/internal/sast/rules/vnx-kotlin-003.rego", "cli/internal/sast/docs/vnx-kotlin-003.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

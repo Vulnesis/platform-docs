@@ -4,7 +4,7 @@ nav: "VNX-SEC-070"
 description: "Detects 1Password service account tokens (ops_eyJ...) and account Secret Keys (A3-XXXXXX-...) in any file."
 order: 964
 sources: ["cli/internal/sast/rules/vnx-sec-070.rego", "cli/internal/sast/docs/vnx-sec-070.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

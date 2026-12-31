@@ -4,7 +4,7 @@ nav: "VNX-SEC-015"
 description: "Detects JWTs issued unsigned or accepted as unsigned: the none algorithm among the allowed or signing algorithms, an alg none header."
 order: 909
 sources: ["cli/internal/sast/rules/vnx-sec-015.rego", "cli/internal/sast/docs/vnx-sec-015.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

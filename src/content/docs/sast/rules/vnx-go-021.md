@@ -4,7 +4,7 @@ nav: "VNX-GO-021"
 description: "Detects HTML written to an http.ResponseWriter (fmt.Fprintf/Fprint/Fprintln, io.WriteString, w.Write, gin c.Data."
 order: 723
 sources: ["cli/internal/sast/rules/vnx-go-021.rego", "cli/internal/sast/docs/vnx-go-021.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

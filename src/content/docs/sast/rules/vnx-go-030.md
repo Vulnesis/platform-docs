@@ -4,7 +4,7 @@ nav: "VNX-GO-030"
 description: "Detects a cookie sent to the browser without Secure: an http.Cookie, fiber.Cookie or gorilla sessions.Options literal with Secure absent or false."
 order: 732
 sources: ["cli/internal/sast/rules/vnx-go-030.rego", "cli/internal/sast/docs/vnx-go-030.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

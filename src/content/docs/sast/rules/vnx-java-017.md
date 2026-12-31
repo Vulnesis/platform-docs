@@ -4,7 +4,7 @@ nav: "VNX-JAVA-017"
 description: "Detects Java code that passes a request parameter, header, query string or path info (or a Spring @RequestParam, @PathVariable."
 order: 765
 sources: ["cli/internal/sast/rules/vnx-java-017.rego", "cli/internal/sast/docs/vnx-java-017.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

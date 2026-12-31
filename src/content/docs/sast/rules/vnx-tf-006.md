@@ -4,7 +4,7 @@ nav: "VNX-TF-006"
 description: "Detect EC2 instances and launch templates in Terraform that leave the token-less IMDSv1 enabled (http_tokens = \"optional\" in resources."
 order: 986
 sources: ["cli/internal/sast/rules/vnx-tf-006.rego", "cli/internal/sast/docs/vnx-tf-006.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

@@ -4,7 +4,7 @@ nav: "VNX-SEC-028"
 description: "Detect npm access tokens (npm_ followed by exactly 36 letters or digits) in any file."
 order: 922
 sources: ["cli/internal/sast/rules/vnx-sec-028.rego", "cli/internal/sast/docs/vnx-sec-028.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

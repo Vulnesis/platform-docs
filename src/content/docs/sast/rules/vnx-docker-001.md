@@ -4,7 +4,7 @@ nav: "VNX-DOCKER-001"
 description: "Reports a Dockerfile whose final stage runs as root: no USER in the stage that becomes the image (USER does not carry across FROM), or a last USER of root."
 order: 695
 sources: ["cli/internal/sast/rules/vnx-docker-001.rego", "cli/internal/sast/docs/vnx-docker-001.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

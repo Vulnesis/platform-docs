@@ -4,7 +4,7 @@ nav: "VNX-GQL-001"
 description: "Reports GraphQL servers that hard-code introspection, GraphiQL or Playground on (introspection: true, graphiql: true, playground: true in JavaScript/TypeScript."
 order: 744
 sources: ["cli/internal/sast/rules/vnx-gql-001.rego", "cli/internal/sast/docs/vnx-gql-001.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

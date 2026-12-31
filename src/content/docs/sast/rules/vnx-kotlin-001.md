@@ -4,7 +4,7 @@ nav: "VNX-KOTLIN-001"
 description: "Detects Kotlin Cipher.getInstance() calls that select ECB mode for any block cipher (AES, DES, DESede, Blowfish and others)."
 order: 785
 sources: ["cli/internal/sast/rules/vnx-kotlin-001.rego", "cli/internal/sast/docs/vnx-kotlin-001.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

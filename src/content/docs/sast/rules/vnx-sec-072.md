@@ -4,7 +4,7 @@ nav: "VNX-SEC-072"
 description: "Detects high-entropy literals (20+ characters, letters and digits) assigned to a name that ends in a credential word such as api_key, secret, token or password."
 order: 966
 sources: ["cli/internal/sast/rules/vnx-sec-072.rego", "cli/internal/sast/docs/vnx-sec-072.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

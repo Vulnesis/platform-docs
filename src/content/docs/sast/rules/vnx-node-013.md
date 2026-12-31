@@ -4,7 +4,7 @@ nav: "VNX-NODE-013"
 description: "Reports a shell command built from req.query/body/params/headers or Koa ctx and run through child_process exec/execSync (by module alias."
 order: 809
 sources: ["cli/internal/sast/rules/vnx-node-013.rego", "cli/internal/sast/docs/vnx-node-013.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

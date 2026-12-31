@@ -4,7 +4,7 @@ nav: "VNX-PY-008"
 description: "Detect the Werkzeug interactive debugger switched on in Flask code (app.run(debug=True), app.debug = True, config DEBUG = True, run_simple(use_debugger=True)."
 order: 862
 sources: ["cli/internal/sast/rules/vnx-py-008.rego", "cli/internal/sast/docs/vnx-py-008.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

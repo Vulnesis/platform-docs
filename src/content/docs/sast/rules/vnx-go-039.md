@@ -4,7 +4,7 @@ nav: "VNX-GO-039"
 description: "Detects Go HTTP login handlers (declared Login/SignIn/Authenticate handlers."
 order: 741
 sources: ["cli/internal/sast/rules/vnx-go-039.rego", "cli/internal/sast/docs/vnx-go-039.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

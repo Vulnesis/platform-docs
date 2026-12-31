@@ -4,7 +4,7 @@ nav: "VNX-NODE-023"
 description: "Reports js-yaml 3 load()/loadAll() of request data or an uploaded file without a safe schema, and load() with DEFAULT_FULL_SCHEMA. Not reported."
 order: 819
 sources: ["cli/internal/sast/rules/vnx-node-023.rego", "cli/internal/sast/docs/vnx-node-023.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

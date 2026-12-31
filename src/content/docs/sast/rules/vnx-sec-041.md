@@ -4,7 +4,7 @@ nav: "VNX-SEC-041"
 description: "Reports Atlassian Cloud API tokens (ATATT3 prefix, and legacy 24-character tokens assigned to Jira/Confluence/Atlassian token fields) written into files."
 order: 935
 sources: ["cli/internal/sast/rules/vnx-sec-041.rego", "cli/internal/sast/docs/vnx-sec-041.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

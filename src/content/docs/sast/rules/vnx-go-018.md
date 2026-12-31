@@ -4,7 +4,7 @@ nav: "VNX-GO-018"
 description: "Detects files created, written, renamed or linked (os.Create, os.WriteFile, os.OpenFile with a write flag, os.MkdirAll, os.Rename."
 order: 720
 sources: ["cli/internal/sast/rules/vnx-go-018.rego", "cli/internal/sast/docs/vnx-go-018.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

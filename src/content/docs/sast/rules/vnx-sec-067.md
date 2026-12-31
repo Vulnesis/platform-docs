@@ -4,7 +4,7 @@ nav: "VNX-SEC-067"
 description: "Detects curl invocations that pass a literal user:password (or an API key as the user) with -u/--user."
 order: 961
 sources: ["cli/internal/sast/rules/vnx-sec-067.rego", "cli/internal/sast/docs/vnx-sec-067.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

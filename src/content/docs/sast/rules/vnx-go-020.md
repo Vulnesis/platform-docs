@@ -4,7 +4,7 @@ nav: "VNX-GO-020"
 description: "Detects template.HTML, HTMLAttr, JS, CSS, URL and Srcset conversions applied to request data, markup built with Sprintf or concatenation, a function parameter."
 order: 722
 sources: ["cli/internal/sast/rules/vnx-go-020.rego", "cli/internal/sast/docs/vnx-go-020.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

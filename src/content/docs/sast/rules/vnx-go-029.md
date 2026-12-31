@@ -4,7 +4,7 @@ nav: "VNX-GO-029"
 description: "Detects a well-known weak or default password (admin, password, 123456, changeme, postgres...) written into Go source as a credential."
 order: 731
 sources: ["cli/internal/sast/rules/vnx-go-029.rego", "cli/internal/sast/docs/vnx-go-029.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

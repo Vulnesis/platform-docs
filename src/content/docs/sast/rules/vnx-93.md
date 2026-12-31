@@ -4,7 +4,7 @@ nav: "VNX-93"
 description: "HTTP request data placed into a CRLF-delimited mail header or protocol line (SMTP commands, raw headers, PHP mail() headers."
 order: 108
 sources: ["cli/internal/sast/rules/vnx-93.rego", "cli/internal/sast/docs/vnx-93.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

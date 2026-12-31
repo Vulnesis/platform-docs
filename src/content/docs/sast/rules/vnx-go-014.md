@@ -4,7 +4,7 @@ nav: "VNX-GO-014"
 description: "Detects sync.Mutex.Lock() or sync.RWMutex.RLock() calls that can leave the mutex held."
 order: 716
 sources: ["cli/internal/sast/rules/vnx-go-014.rego", "cli/internal/sast/docs/vnx-go-014.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

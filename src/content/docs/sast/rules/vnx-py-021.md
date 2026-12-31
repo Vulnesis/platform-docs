@@ -4,7 +4,7 @@ nav: "VNX-PY-021"
 description: "Detect Python code that selects or allows SSLv2, SSLv3, TLS 1.0 or TLS 1.1."
 order: 875
 sources: ["cli/internal/sast/rules/vnx-py-021.rego", "cli/internal/sast/docs/vnx-py-021.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

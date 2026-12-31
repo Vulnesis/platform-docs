@@ -4,7 +4,7 @@ nav: "VNX-GO-003"
 description: "Reports database/sql, sqlx, pgx and GORM query calls whose SQL is built with fmt.Sprintf."
 order: 705
 sources: ["cli/internal/sast/rules/vnx-go-003.rego", "cli/internal/sast/docs/vnx-go-003.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

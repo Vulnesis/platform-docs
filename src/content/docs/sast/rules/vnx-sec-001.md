@@ -4,7 +4,7 @@ nav: "VNX-SEC-001"
 description: "Reports a hard-coded AWS access key ID (AKIA, ASIA, ABIA, ACCA or A3T prefix plus 16 base32 characters), excluding AWS's documented EXAMPLE keys, placeholders."
 order: 895
 sources: ["cli/internal/sast/rules/vnx-sec-001.rego", "cli/internal/sast/docs/vnx-sec-001.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

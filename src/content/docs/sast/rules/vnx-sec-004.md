@@ -4,7 +4,7 @@ nav: "VNX-SEC-004"
 description: "Reports a hard-coded GitHub token (ghp_, gho_, ghu_, ghs_, ghr_, github_pat_) or GitLab access token (glpat-) in any file, excluding placeholders."
 order: 898
 sources: ["cli/internal/sast/rules/vnx-sec-004.rego", "cli/internal/sast/docs/vnx-sec-004.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

@@ -4,7 +4,7 @@ nav: "VNX-NODE-029"
 description: "Reports session and credential cookies set from Node.js without HttpOnly: res.cookie()/cookie.serialize() calls lacking httpOnly."
 order: 825
 sources: ["cli/internal/sast/rules/vnx-node-029.rego", "cli/internal/sast/docs/vnx-node-029.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

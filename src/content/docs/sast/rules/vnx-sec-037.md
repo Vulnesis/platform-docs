@@ -4,7 +4,7 @@ nav: "VNX-SEC-037"
 description: "Reports a HashiCorp Vault token: a standalone hvs. service token (24 or more base62 characters, so root and namespaced tokens are included)."
 order: 931
 sources: ["cli/internal/sast/rules/vnx-sec-037.rego", "cli/internal/sast/docs/vnx-sec-037.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

@@ -4,7 +4,7 @@ nav: "VNX-GO-019"
 description: "Detects pprof and expvar debug handlers served on a listener bound to every interface."
 order: 721
 sources: ["cli/internal/sast/rules/vnx-go-019.rego", "cli/internal/sast/docs/vnx-go-019.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

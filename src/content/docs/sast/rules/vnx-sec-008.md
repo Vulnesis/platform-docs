@@ -4,7 +4,7 @@ nav: "VNX-SEC-008"
 description: "Reports a database connection URL that embeds a literal password (PostgreSQL, MySQL, MongoDB, Redis, SQL Server, CockroachDB."
 order: 902
 sources: ["cli/internal/sast/rules/vnx-sec-008.rego", "cli/internal/sast/docs/vnx-sec-008.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

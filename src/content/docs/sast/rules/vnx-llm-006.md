@@ -4,7 +4,7 @@ nav: "VNX-LLM-006"
 description: "Reports LLM response text, read directly or through up to two assignments, executed as SQL or interpolated into a query at execute(), text(), raw()."
 order: 795
 sources: ["cli/internal/sast/rules/vnx-llm-006.rego", "cli/internal/sast/docs/vnx-llm-006.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

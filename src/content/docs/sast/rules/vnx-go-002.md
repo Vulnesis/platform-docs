@@ -4,7 +4,7 @@ nav: "VNX-GO-002"
 description: "Reports exec.Command/CommandContext running a shell with -c (or /C, -Command) and a script built with fmt.Sprintf or concatenation."
 order: 704
 sources: ["cli/internal/sast/rules/vnx-go-002.rego", "cli/internal/sast/docs/vnx-go-002.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

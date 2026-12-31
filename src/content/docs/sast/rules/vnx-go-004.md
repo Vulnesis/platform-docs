@@ -4,7 +4,7 @@ nav: "VNX-GO-004"
 description: "Reports InsecureSkipVerify set to the constant true in a tls.Config literal or assignment. A value from a variable, flag or environment."
 order: 706
 sources: ["cli/internal/sast/rules/vnx-go-004.rego", "cli/internal/sast/docs/vnx-go-004.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

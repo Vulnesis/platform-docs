@@ -4,7 +4,7 @@ nav: "VNX-LLM-002"
 description: "Reports LLM response text, read directly or through up to two assignments, passed to eval(), exec(), os.system(), subprocess."
 order: 791
 sources: ["cli/internal/sast/rules/vnx-llm-002.rego", "cli/internal/sast/docs/vnx-llm-002.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

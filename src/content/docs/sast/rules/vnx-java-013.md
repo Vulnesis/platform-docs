@@ -4,7 +4,7 @@ nav: "VNX-JAVA-013"
 description: "Reports XPath.evaluate/compile, dom4j selectNodes/selectSingleNode and Jaxen XPath constructors whose expression carries HTTP request data."
 order: 761
 sources: ["cli/internal/sast/rules/vnx-java-013.rego", "cli/internal/sast/docs/vnx-java-013.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

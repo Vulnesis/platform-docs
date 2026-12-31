@@ -4,7 +4,7 @@ nav: "VNX-LLM-005"
 description: "Reports LangChain code and shell execution capabilities given to an agent (PythonREPLTool, PythonAstREPLTool, ShellTool, BashProcess, create_python_agent."
 order: 794
 sources: ["cli/internal/sast/rules/vnx-llm-005.rego", "cli/internal/sast/docs/vnx-llm-005.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

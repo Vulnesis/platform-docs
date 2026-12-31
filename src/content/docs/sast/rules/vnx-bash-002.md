@@ -4,7 +4,7 @@ nav: "VNX-BASH-002"
 description: "Reports a shell script that runs code it has just downloaded with curl or wget without verifying it."
 order: 663
 sources: ["cli/internal/sast/rules/vnx-bash-002.rego", "cli/internal/sast/docs/vnx-bash-002.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

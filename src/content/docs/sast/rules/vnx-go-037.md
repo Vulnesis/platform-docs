@@ -4,7 +4,7 @@ nav: "VNX-GO-037"
 description: "Detects Go web applications that serve HTML pages, templates or static files while no production Go file sets browser security headers directly."
 order: 739
 sources: ["cli/internal/sast/rules/vnx-go-037.rego", "cli/internal/sast/docs/vnx-go-037.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

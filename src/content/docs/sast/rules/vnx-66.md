@@ -4,7 +4,7 @@ nav: "VNX-66"
 description: "An uploaded file is stored under the name the client sent, so a name such as CON, NUL, AUX."
 order: 104
 sources: ["cli/internal/sast/rules/vnx-66.rego", "cli/internal/sast/docs/vnx-66.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

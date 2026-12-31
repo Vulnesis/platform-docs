@@ -4,7 +4,7 @@ nav: "VNX-PHP-019"
 description: "Detects openssl_encrypt()/openssl_decrypt() with an AES/ARIA/Camellia CBC method (literal, variable."
 order: 847
 sources: ["cli/internal/sast/rules/vnx-php-019.rego", "cli/internal/sast/docs/vnx-php-019.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

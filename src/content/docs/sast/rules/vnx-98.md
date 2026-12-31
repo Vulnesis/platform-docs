@@ -4,7 +4,7 @@ nav: "VNX-98"
 description: "PHP include/require statements whose path carries request data (superglobals, php://input, filter_input, $request->input), inline or through a variable."
 order: 111
 sources: ["cli/internal/sast/rules/vnx-98.rego", "cli/internal/sast/docs/vnx-98.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

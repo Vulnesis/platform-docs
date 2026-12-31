@@ -4,7 +4,7 @@ nav: "VNX-C-005"
 description: "Reports a C or C++ allocation (malloc, realloc, calloc, aligned_alloc and common wrappers) whose size multiplies or adds a count parsed."
 order: 673
 sources: ["cli/internal/sast/rules/vnx-c-005.rego", "cli/internal/sast/docs/vnx-c-005.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

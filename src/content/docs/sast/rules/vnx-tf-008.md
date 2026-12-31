@@ -4,7 +4,7 @@ nav: "VNX-TF-008"
 description: "Detect literal AWS access key ids (AKIA/ASIA) and 40-character secret keys hardcoded in Terraform provider blocks, s3 backends, .tfvars files."
 order: 988
 sources: ["cli/internal/sast/rules/vnx-tf-008.rego", "cli/internal/sast/docs/vnx-tf-008.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

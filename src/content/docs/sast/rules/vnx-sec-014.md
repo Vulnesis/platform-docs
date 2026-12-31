@@ -4,7 +4,7 @@ nav: "VNX-SEC-014"
 description: "Detects a literal password assigned to a variable, field, key or keyword argument named password, passwd, passphrase, secret_key or *_pwd."
 order: 908
 sources: ["cli/internal/sast/rules/vnx-sec-014.rego", "cli/internal/sast/docs/vnx-sec-014.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

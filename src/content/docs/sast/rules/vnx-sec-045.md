@@ -4,7 +4,7 @@ nav: "VNX-SEC-045"
 description: "Reports Discord bot tokens whose first segment is the base64 of a numeric Discord snowflake id, written into files."
 order: 939
 sources: ["cli/internal/sast/rules/vnx-sec-045.rego", "cli/internal/sast/docs/vnx-sec-045.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

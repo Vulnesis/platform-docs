@@ -4,7 +4,7 @@ nav: "VNX-GO-032"
 description: "Detects JWT expiry that is never enforced in Go: claims validation turned off (WithoutClaimsValidation, SkipClaimsValidation, jwx WithValidate(false))."
 order: 734
 sources: ["cli/internal/sast/rules/vnx-go-032.rego", "cli/internal/sast/docs/vnx-go-032.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

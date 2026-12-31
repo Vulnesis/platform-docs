@@ -4,7 +4,7 @@ nav: "VNX-PY-011"
 description: "Detect SQL text built with an f-string, % formatting, .format() or + from a variable and passed to execute(), asyncpg fetch(), pandas read_sql()."
 order: 865
 sources: ["cli/internal/sast/rules/vnx-py-011.rego", "cli/internal/sast/docs/vnx-py-011.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

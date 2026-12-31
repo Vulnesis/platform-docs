@@ -4,7 +4,7 @@ nav: "VNX-TF-004"
 description: "Detect IAM policy statements in Terraform that allow every action (Action \"*\" in jsonencode, heredoc or one-line escaped JSON policies."
 order: 984
 sources: ["cli/internal/sast/rules/vnx-tf-004.rego", "cli/internal/sast/docs/vnx-tf-004.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

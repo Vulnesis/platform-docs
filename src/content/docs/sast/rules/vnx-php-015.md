@@ -4,7 +4,7 @@ nav: "VNX-PHP-015"
 description: "Detects uploads stored under a client-chosen name with no extension allowlist."
 order: 843
 sources: ["cli/internal/sast/rules/vnx-php-015.rego", "cli/internal/sast/docs/vnx-php-015.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

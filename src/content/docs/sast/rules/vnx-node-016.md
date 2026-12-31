@@ -4,7 +4,7 @@ nav: "VNX-NODE-016"
 description: "Reports new RegExp()/RegExp() or String.match/matchAll compiling a pattern taken from req.query/body/params/headers or Koa ctx."
 order: 812
 sources: ["cli/internal/sast/rules/vnx-node-016.rego", "cli/internal/sast/docs/vnx-node-016.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

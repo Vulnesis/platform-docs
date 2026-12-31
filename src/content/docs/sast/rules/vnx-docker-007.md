@@ -4,7 +4,7 @@ nav: "VNX-DOCKER-007"
 description: "Reports a Dockerfile whose final stage runs a service (EXPOSE or a server CMD/ENTRYPOINT, possibly inherited from an earlier stage) but declares no HEALTHCHECK."
 order: 701
 sources: ["cli/internal/sast/rules/vnx-docker-007.rego", "cli/internal/sast/docs/vnx-docker-007.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

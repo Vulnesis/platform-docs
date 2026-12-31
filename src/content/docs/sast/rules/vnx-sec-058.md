@@ -4,7 +4,7 @@ nav: "VNX-SEC-058"
 description: "Reports a hard-coded Notion integration token (ntn_ + 11 digits + 35 alphanumerics, or a legacy secret_ token in a file that names Notion)."
 order: 952
 sources: ["cli/internal/sast/rules/vnx-sec-058.rego", "cli/internal/sast/docs/vnx-sec-058.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

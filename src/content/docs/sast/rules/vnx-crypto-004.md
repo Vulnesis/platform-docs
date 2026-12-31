@@ -4,7 +4,7 @@ nav: "VNX-CRYPTO-004"
 description: "Reports construction of DES, Triple DES, RC4, RC2, Blowfish, CAST5 or IDEA ciphers in Python, Node.js, Go, Java, Ruby and PHP (PyCryptodome/cryptography."
 order: 678
 sources: ["cli/internal/sast/rules/vnx-crypto-004.rego", "cli/internal/sast/docs/vnx-crypto-004.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

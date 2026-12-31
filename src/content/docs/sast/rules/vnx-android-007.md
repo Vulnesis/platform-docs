@@ -4,7 +4,7 @@ nav: "VNX-ANDROID-007"
 description: "Detects Java and Kotlin Cipher.getInstance() calls that select AES in ECB mode."
 order: 661
 sources: ["cli/internal/sast/rules/vnx-android-007.rego", "cli/internal/sast/docs/vnx-android-007.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

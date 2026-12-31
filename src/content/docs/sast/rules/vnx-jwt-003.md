@@ -4,7 +4,7 @@ nav: "VNX-JWT-003"
 description: "A JWT signing or verification key is a string literal: passed straight to jwt.sign/verify, express-jwt, jwt.encode/decode, JWT.encode/decode, JWT::encode."
 order: 781
 sources: ["cli/internal/sast/rules/vnx-jwt-003.rego", "cli/internal/sast/docs/vnx-jwt-003.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

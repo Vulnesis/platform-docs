@@ -4,7 +4,7 @@ nav: "VNX-JAVA-023"
 description: "Detects Java upload handlers that write a MultipartFile, Servlet Part or commons FileItem to disk under the client-supplied filename with no extension."
 order: 771
 sources: ["cli/internal/sast/rules/vnx-java-023.rego", "cli/internal/sast/docs/vnx-java-023.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

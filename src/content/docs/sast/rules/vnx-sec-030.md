@@ -4,7 +4,7 @@ nav: "VNX-SEC-030"
 description: "Detect Google OAuth client secrets (GOCSPX- followed by 28 characters."
 order: 924
 sources: ["cli/internal/sast/rules/vnx-sec-030.rego", "cli/internal/sast/docs/vnx-sec-030.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

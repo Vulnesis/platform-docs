@@ -4,7 +4,7 @@ nav: "VNX-JAVA-005"
 description: "Reports unfiltered ObjectInputStream.readObject(), XMLDecoder, XStream.fromXML() without a type allowlist."
 order: 753
 sources: ["cli/internal/sast/rules/vnx-java-005.rego", "cli/internal/sast/docs/vnx-java-005.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

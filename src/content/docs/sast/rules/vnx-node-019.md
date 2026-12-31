@@ -4,7 +4,7 @@ nav: "VNX-NODE-019"
 description: "Reports a string literal used as the key of jwt.sign/verify, session/JWT middleware, cookieParser, Koa/cookie-session keys or createHmac."
 order: 815
 sources: ["cli/internal/sast/rules/vnx-node-019.rego", "cli/internal/sast/docs/vnx-node-019.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

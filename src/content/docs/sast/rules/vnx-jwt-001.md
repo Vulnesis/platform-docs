@@ -4,7 +4,7 @@ nav: "VNX-JWT-001"
 description: "A JWT is accepted without its signature being checked: verify_signature False or verify=False (Python)."
 order: 779
 sources: ["cli/internal/sast/rules/vnx-jwt-001.rego", "cli/internal/sast/docs/vnx-jwt-001.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

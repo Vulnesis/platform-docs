@@ -4,7 +4,7 @@ nav: "VNX-CS-009"
 description: "Reports C# code that creates or invokes MD5, SHA-1, DES, 3DES, RC2, RC4, MD4/MD2 or PBKDF1 through the .NET or BouncyCastle crypto APIs."
 order: 693
 sources: ["cli/internal/sast/rules/vnx-cs-009.rego", "cli/internal/sast/docs/vnx-cs-009.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

@@ -4,7 +4,7 @@ nav: "VNX-CS-005"
 description: "Detects ASP.NET MVC and ASP.NET Core MVC controller actions reachable by a cross-site form ([HttpPost], [AcceptVerbs(HttpVerbs.Post)]."
 order: 689
 sources: ["cli/internal/sast/rules/vnx-cs-005.rego", "cli/internal/sast/docs/vnx-cs-005.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

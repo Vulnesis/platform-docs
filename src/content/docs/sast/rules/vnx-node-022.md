@@ -4,7 +4,7 @@ nav: "VNX-NODE-022"
 description: "Reports shelljs exec() whose command carries an Express/Koa/Lambda request value, directly or through variables assigned from one. Not reported."
 order: 818
 sources: ["cli/internal/sast/rules/vnx-node-022.rego", "cli/internal/sast/docs/vnx-node-022.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

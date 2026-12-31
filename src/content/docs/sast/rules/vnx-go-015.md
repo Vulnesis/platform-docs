@@ -4,7 +4,7 @@ nav: "VNX-GO-015"
 description: "Detects a positive WaitGroup.Add() inside the go func literal it counts, where the parent's Wait() can run first and return early."
 order: 717
 sources: ["cli/internal/sast/rules/vnx-go-015.rego", "cli/internal/sast/docs/vnx-go-015.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

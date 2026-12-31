@@ -4,7 +4,7 @@ nav: "VNX-SWIFT-001"
 description: "Detects passwords, API keys, client secrets, tokens and private keys given as string literals in Swift declarations, assignments, argument labels."
 order: 975
 sources: ["cli/internal/sast/rules/vnx-swift-001.rego", "cli/internal/sast/docs/vnx-swift-001.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

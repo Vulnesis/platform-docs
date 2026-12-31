@@ -4,7 +4,7 @@ nav: "VNX-NODE-017"
 description: "Reports node-serialize unserialize() and serialize-to-js deserialize() called with a non-constant value."
 order: 813
 sources: ["cli/internal/sast/rules/vnx-node-017.rego", "cli/internal/sast/docs/vnx-node-017.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

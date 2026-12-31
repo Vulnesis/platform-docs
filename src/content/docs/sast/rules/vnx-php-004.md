@@ -4,7 +4,7 @@ nav: "VNX-PHP-004"
 description: "Detect header('Location: ...') and Refresh headers, wp_redirect() and PSR-7 withHeader('Location') whose destination is decided by a request value."
 order: 832
 sources: ["cli/internal/sast/rules/vnx-php-004.rego", "cli/internal/sast/docs/vnx-php-004.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

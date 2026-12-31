@@ -4,7 +4,7 @@ nav: "VNX-BASH-005"
 description: "Reports a literal credential in a shell script or .env file: an assignment or command-prefix assignment to a PASSWORD/SECRET/TOKEN/API_KEY-style name."
 order: 666
 sources: ["cli/internal/sast/rules/vnx-bash-005.rego", "cli/internal/sast/docs/vnx-bash-005.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

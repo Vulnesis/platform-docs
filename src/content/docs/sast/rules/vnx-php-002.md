@@ -4,7 +4,7 @@ nav: "VNX-PHP-002"
 description: "Detect a request value ($_GET, $_POST, $_COOKIE, php://input, Laravel request accessors) reaching exec(), system(), passthru(), shell_exec(), popen()."
 order: 830
 sources: ["cli/internal/sast/rules/vnx-php-002.rego", "cli/internal/sast/docs/vnx-php-002.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

@@ -4,7 +4,7 @@ nav: "VNX-C-002"
 description: "Reports C and C++ printf-family calls whose format argument is not a string literal."
 order: 670
 sources: ["cli/internal/sast/rules/vnx-c-002.rego", "cli/internal/sast/docs/vnx-c-002.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

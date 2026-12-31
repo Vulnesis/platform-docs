@@ -4,7 +4,7 @@ nav: "VNX-SEC-079"
 description: "Reports a whole GitHub fine-grained personal access token (github_pat_ with its 22 and 59 character parts) in any file, excluding placeholders."
 order: 973
 sources: ["cli/internal/sast/rules/vnx-sec-079.rego", "cli/internal/sast/docs/vnx-sec-079.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

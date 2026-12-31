@@ -4,7 +4,7 @@ nav: "VNX-GO-022"
 description: "Detects request data, the request body or a caller-supplied parameter passed as code to an embedded interpreter or expression engine (goja, otto, yaegi."
 order: 724
 sources: ["cli/internal/sast/rules/vnx-go-022.rego", "cli/internal/sast/docs/vnx-go-022.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

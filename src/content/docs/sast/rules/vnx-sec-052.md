@@ -4,7 +4,7 @@ nav: "VNX-SEC-052"
 description: "Reports a JFrog Artifactory API key (AKCp + 69 alphanumerics) or reference token (cmVmd + 59 alphanumerics) as a whole token in any file."
 order: 946
 sources: ["cli/internal/sast/rules/vnx-sec-052.rego", "cli/internal/sast/docs/vnx-sec-052.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

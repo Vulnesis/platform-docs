@@ -4,7 +4,7 @@ nav: "VNX-59"
 description: "A fixed file name in a shared temporary directory is written or chmod'ed without O_EXCL/O_NOFOLLOW."
 order: 103
 sources: ["cli/internal/sast/rules/vnx-59.rego", "cli/internal/sast/docs/vnx-59.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

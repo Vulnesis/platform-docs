@@ -4,7 +4,7 @@ nav: "VNX-PHP-022"
 description: "Detects Laravel/CodeIgniter redirect(), redirect()->to()/away(), Redirect::to()/away()."
 order: 850
 sources: ["cli/internal/sast/rules/vnx-php-022.rego", "cli/internal/sast/docs/vnx-php-022.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

@@ -4,7 +4,7 @@ nav: "VNX-SEC-025"
 description: "Detect Azure Storage account keys (88-character base64 values) hardcoded next to a storage-key name, an AccountKey= connection-string segment."
 order: 919
 sources: ["cli/internal/sast/rules/vnx-sec-025.rego", "cli/internal/sast/docs/vnx-sec-025.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

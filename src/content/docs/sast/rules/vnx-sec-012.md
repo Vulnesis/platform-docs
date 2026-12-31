@@ -4,7 +4,7 @@ nav: "VNX-SEC-012"
 description: "Detects a server that answers cross-origin requests from any website."
 order: 906
 sources: ["cli/internal/sast/rules/vnx-sec-012.rego", "cli/internal/sast/docs/vnx-sec-012.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

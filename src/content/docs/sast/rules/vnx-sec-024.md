@@ -4,7 +4,7 @@ nav: "VNX-SEC-024"
 description: "Detects JavaScript/TypeScript (including script in .vue, .svelte and .html files) that writes an access token, refresh token, ID token."
 order: 918
 sources: ["cli/internal/sast/rules/vnx-sec-024.rego", "cli/internal/sast/docs/vnx-sec-024.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

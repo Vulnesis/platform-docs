@@ -4,7 +4,7 @@ nav: "VNX-TF-002"
 description: "Detect AWS security group ingress in Terraform that admits any address (0.0.0.0/0 or ::/0) through inline ingress blocks (block or attribute form)."
 order: 982
 sources: ["cli/internal/sast/rules/vnx-tf-002.rego", "cli/internal/sast/docs/vnx-tf-002.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

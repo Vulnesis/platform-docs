@@ -4,7 +4,7 @@ nav: "VNX-NODE-024"
 description: "Reports window 'message' handlers (inline or a named function in the same file) that never read event.origin or event.source."
 order: 820
 sources: ["cli/internal/sast/rules/vnx-node-024.rego", "cli/internal/sast/docs/vnx-node-024.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

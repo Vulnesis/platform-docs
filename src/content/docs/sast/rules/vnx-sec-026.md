@@ -4,7 +4,7 @@ nav: "VNX-SEC-026"
 description: "Detect DigitalOcean personal access tokens (dop_v1_ followed by exactly 64 hex characters) hardcoded in any file, ignoring placeholders."
 order: 920
 sources: ["cli/internal/sast/rules/vnx-sec-026.rego", "cli/internal/sast/docs/vnx-sec-026.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

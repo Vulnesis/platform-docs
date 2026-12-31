@@ -4,7 +4,7 @@ nav: "VNX-CS-002"
 description: "Detects C# Process.Start, ProcessStartInfo FileName/Arguments and PowerShell AddScript calls that receive HTTP request data or action parameters."
 order: 686
 sources: ["cli/internal/sast/rules/vnx-cs-002.rego", "cli/internal/sast/docs/vnx-cs-002.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

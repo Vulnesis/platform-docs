@@ -4,7 +4,7 @@ nav: "VNX-PHP-001"
 description: "Detect an application's composer.json that requires Composer packages but has no composer.lock committed beside it, so every install re-resolves version ranges."
 order: 829
 sources: ["cli/internal/sast/rules/vnx-php-001.rego", "cli/internal/sast/docs/vnx-php-001.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

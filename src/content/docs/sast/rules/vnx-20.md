@@ -4,7 +4,7 @@ nav: "VNX-20"
 description: "Input validation is wired up but never decides anything: an unread Spring BindingResult, discarded Bean Validation violations."
 order: 101
 sources: ["cli/internal/sast/rules/vnx-20.rego", "cli/internal/sast/docs/vnx-20.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

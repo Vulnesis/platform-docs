@@ -4,7 +4,7 @@ nav: "VNX-NODE-025"
 description: "Reports express-session or cookie-session options that set secure: false or httpOnly: false."
 order: 821
 sources: ["cli/internal/sast/rules/vnx-node-025.rego", "cli/internal/sast/docs/vnx-node-025.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

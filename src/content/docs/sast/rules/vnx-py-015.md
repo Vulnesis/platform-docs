@@ -4,7 +4,7 @@ nav: "VNX-PY-015"
 description: "Detect request data (Flask, Django, DRF or a Flask/FastAPI route parameter) used as the pattern of re or regex compile, match, search, findall."
 order: 869
 sources: ["cli/internal/sast/rules/vnx-py-015.rego", "cli/internal/sast/docs/vnx-py-015.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

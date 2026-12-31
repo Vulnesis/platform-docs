@@ -4,7 +4,7 @@ nav: "VNX-JAVA-014"
 description: "Reports archive extraction code that builds an output path (new File, FileOutputStream, Paths.get, Path.resolve, Files.copy and similar) from a ZipEntry."
 order: 762
 sources: ["cli/internal/sast/rules/vnx-java-014.rego", "cli/internal/sast/docs/vnx-java-014.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

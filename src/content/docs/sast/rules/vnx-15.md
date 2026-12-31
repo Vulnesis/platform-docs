@@ -4,7 +4,7 @@ nav: "VNX-15"
 description: "A value read from an HTTP request is written into a process-wide setting."
 order: 100
 sources: ["cli/internal/sast/rules/vnx-15.rego", "cli/internal/sast/docs/vnx-15.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

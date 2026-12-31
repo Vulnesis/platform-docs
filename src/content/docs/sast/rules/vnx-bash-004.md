@@ -4,7 +4,7 @@ nav: "VNX-BASH-004"
 description: "Reports an unquoted expansion of a value the script's caller controls (a script-level positional parameter, or a variable assigned from one."
 order: 665
 sources: ["cli/internal/sast/rules/vnx-bash-004.rego", "cli/internal/sast/docs/vnx-bash-004.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

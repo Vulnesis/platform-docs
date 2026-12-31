@@ -4,7 +4,7 @@ nav: "VNX-GO-040"
 description: "Detects Go logging calls (log, slog, zap, logrus, zerolog, any logger) whose arguments carry a password, token, secret, API key, private key."
 order: 742
 sources: ["cli/internal/sast/rules/vnx-go-040.rego", "cli/internal/sast/docs/vnx-go-040.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

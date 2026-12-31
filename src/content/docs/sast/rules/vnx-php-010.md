@@ -4,7 +4,7 @@ nav: "VNX-PHP-010"
 description: "Detects loose comparisons (==, !=, <>) that decide an authentication or integrity check."
 order: 838
 sources: ["cli/internal/sast/rules/vnx-php-010.rego", "cli/internal/sast/docs/vnx-php-010.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

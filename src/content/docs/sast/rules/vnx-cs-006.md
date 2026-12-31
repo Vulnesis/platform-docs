@@ -4,7 +4,7 @@ nav: "VNX-CS-006"
 description: "Detects C# calls to System.Random (Next, NextInt64, NextDouble, NextBytes, GetItems) whose result becomes a password, token, key, salt, nonce, IV."
 order: 690
 sources: ["cli/internal/sast/rules/vnx-cs-006.rego", "cli/internal/sast/docs/vnx-cs-006.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

@@ -4,7 +4,7 @@ nav: "VNX-NODE-026"
 description: "Reports spawn(), spawnSync(), execFile(), execFileSync() and execa() calls that enable a shell (shell."
 order: 822
 sources: ["cli/internal/sast/rules/vnx-node-026.rego", "cli/internal/sast/docs/vnx-node-026.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

@@ -4,7 +4,7 @@ nav: "VNX-GO-031"
 description: "Detects JWT claims used without signature verification in Go."
 order: 733
 sources: ["cli/internal/sast/rules/vnx-go-031.rego", "cli/internal/sast/docs/vnx-go-031.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

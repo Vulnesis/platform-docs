@@ -4,7 +4,7 @@ nav: "VNX-JAVA-010"
 description: "Reports Spring Security configurations that switch CSRF protection off for browser-facing applications."
 order: 758
 sources: ["cli/internal/sast/rules/vnx-java-010.rego", "cli/internal/sast/docs/vnx-java-010.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

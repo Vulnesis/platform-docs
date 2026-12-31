@@ -4,7 +4,7 @@ nav: "VNX-JAVA-027"
 description: "Detects Spring Security configurations that disable all default security headers, X-Frame-Options, HSTS or X-Content-Type-Options, in the chained."
 order: 775
 sources: ["cli/internal/sast/rules/vnx-java-027.rego", "cli/internal/sast/docs/vnx-java-027.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

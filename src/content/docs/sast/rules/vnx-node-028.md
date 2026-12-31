@@ -4,7 +4,7 @@ nav: "VNX-NODE-028"
 description: "Reports the express() app or HTML-serving http.createServer handler of a Node.js project that sends HTML but sets no Content-Security-Policy anywhere (no…"
 order: 824
 sources: ["cli/internal/sast/rules/vnx-node-028.rego", "cli/internal/sast/docs/vnx-node-028.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

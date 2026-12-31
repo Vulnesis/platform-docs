@@ -4,7 +4,7 @@ nav: "VNX-GO-009"
 description: "Detect Go code that renders a text/template template into an HTTP response, or loads .html files with text/template."
 order: 711
 sources: ["cli/internal/sast/rules/vnx-go-009.rego", "cli/internal/sast/docs/vnx-go-009.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

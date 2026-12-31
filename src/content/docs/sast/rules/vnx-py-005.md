@@ -4,7 +4,7 @@ nav: "VNX-PY-005"
 description: "Detect values from Python's random module assigned to, passed as or returned from security-named values (passwords, tokens, nonces, salts, OTPs, session ids)."
 order: 859
 sources: ["cli/internal/sast/rules/vnx-py-005.rego", "cli/internal/sast/docs/vnx-py-005.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

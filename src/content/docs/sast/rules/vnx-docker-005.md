@@ -4,7 +4,7 @@ nav: "VNX-DOCKER-005"
 description: "Reports privileged containers: privileged: true on a Compose service or directly under a Kubernetes securityContext."
 order: 699
 sources: ["cli/internal/sast/rules/vnx-docker-005.rego", "cli/internal/sast/docs/vnx-docker-005.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

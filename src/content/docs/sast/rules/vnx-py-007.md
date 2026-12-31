@@ -4,7 +4,7 @@ nav: "VNX-PY-007"
 description: "Detect subprocess calls that run a non-constant command line through the shell (shell=True, getoutput, create_subprocess_shell, os.system, os.popen."
 order: 861
 sources: ["cli/internal/sast/rules/vnx-py-007.rego", "cli/internal/sast/docs/vnx-py-007.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

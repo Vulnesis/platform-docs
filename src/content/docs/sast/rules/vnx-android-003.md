@@ -4,7 +4,7 @@ nav: "VNX-ANDROID-003"
 description: "Detects an activity, activity-alias, service, receiver or provider in a production AndroidManifest.xml that is exported (android:exported=\"true\"."
 order: 657
 sources: ["cli/internal/sast/rules/vnx-android-003.rego", "cli/internal/sast/docs/vnx-android-003.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

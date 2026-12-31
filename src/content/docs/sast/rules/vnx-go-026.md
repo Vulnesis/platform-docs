@@ -4,7 +4,7 @@ nav: "VNX-GO-026"
 description: "Detects an uploaded multipart file saved to disk under the client's own file name (FileHeader.Filename) by a handler that never checks the file's extension."
 order: 728
 sources: ["cli/internal/sast/rules/vnx-go-026.rego", "cli/internal/sast/docs/vnx-go-026.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

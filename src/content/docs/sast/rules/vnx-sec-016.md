@@ -4,7 +4,7 @@ nav: "VNX-SEC-016"
 description: "Detects commands and tool settings that disable TLS certificate verification."
 order: 910
 sources: ["cli/internal/sast/rules/vnx-sec-016.rego", "cli/internal/sast/docs/vnx-sec-016.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

@@ -4,7 +4,7 @@ nav: "VNX-ANDROID-001"
 description: "Detects a production Android build made debuggable (android:debuggable=\"true\" in AndroidManifest.xml."
 order: 655
 sources: ["cli/internal/sast/rules/vnx-android-001.rego", "cli/internal/sast/docs/vnx-android-001.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

@@ -4,7 +4,7 @@ nav: "VNX-SEC-047"
 description: "Reports Shopify tokens (shpat_, shpca_, shppa_, shpss_ followed by exactly 32 hex characters) written into files."
 order: 941
 sources: ["cli/internal/sast/rules/vnx-sec-047.rego", "cli/internal/sast/docs/vnx-sec-047.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

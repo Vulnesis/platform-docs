@@ -4,7 +4,7 @@ nav: "VNX-PHP-013"
 description: "Detects XML parsing configured for entity expansion: simplexml_load_*(), new SimpleXMLElement()."
 order: 841
 sources: ["cli/internal/sast/rules/vnx-php-013.rego", "cli/internal/sast/docs/vnx-php-013.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

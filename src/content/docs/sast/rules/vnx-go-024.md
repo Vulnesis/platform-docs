@@ -4,7 +4,7 @@ nav: "VNX-GO-024"
 description: "Detects an HTTP request parameter reaching a command, SQL query text, file path, outbound request, redirect or raw response in the same function."
 order: 726
 sources: ["cli/internal/sast/rules/vnx-go-024.rego", "cli/internal/sast/docs/vnx-go-024.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

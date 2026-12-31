@@ -4,7 +4,7 @@ nav: "VNX-SEC-033"
 description: "Reports an AWS Bedrock long-term API key: the ABSK prefix followed by 109 to 269 base64 characters."
 order: 927
 sources: ["cli/internal/sast/rules/vnx-sec-033.rego", "cli/internal/sast/docs/vnx-sec-033.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

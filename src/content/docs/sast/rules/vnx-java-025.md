@@ -4,7 +4,7 @@ nav: "VNX-JAVA-025"
 description: "Detects passwords written into Java production source as string literals."
 order: 773
 sources: ["cli/internal/sast/rules/vnx-java-025.rego", "cli/internal/sast/docs/vnx-java-025.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

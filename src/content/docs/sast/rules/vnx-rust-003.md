@@ -4,7 +4,7 @@ nav: "VNX-RUST-003"
 description: "Reports unsafe blocks and expressions, unsafe fn declarations and unsafe impls that carry no safety justification (a // SAFETY."
 order: 889
 sources: ["cli/internal/sast/rules/vnx-rust-003.rego", "cli/internal/sast/docs/vnx-rust-003.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

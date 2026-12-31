@@ -4,7 +4,7 @@ nav: "VNX-JAVA-015"
 description: "Reports EntityManager and Hibernate Session createQuery/createNativeQuery calls whose JPQL, HQL or SQL text carries HTTP request data."
 order: 763
 sources: ["cli/internal/sast/rules/vnx-java-015.rego", "cli/internal/sast/docs/vnx-java-015.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

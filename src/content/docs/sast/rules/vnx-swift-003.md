@@ -4,7 +4,7 @@ nav: "VNX-SWIFT-003"
 description: "Detects a password, token, secret, API key, PIN or other credential written to UserDefaults/NSUserDefaults (set, setValue."
 order: 977
 sources: ["cli/internal/sast/rules/vnx-swift-003.rego", "cli/internal/sast/docs/vnx-swift-003.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

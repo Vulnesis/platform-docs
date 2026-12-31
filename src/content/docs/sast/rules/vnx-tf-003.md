@@ -4,7 +4,7 @@ nav: "VNX-TF-003"
 description: "Detect AWS database instances in Terraform (aws_db_instance, aws_rds_cluster_instance, aws_redshift_cluster, aws_redshiftserverless_workgroup."
 order: 983
 sources: ["cli/internal/sast/rules/vnx-tf-003.rego", "cli/internal/sast/docs/vnx-tf-003.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

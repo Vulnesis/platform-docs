@@ -4,7 +4,7 @@ nav: "VNX-ANDROID-006"
 description: "Detects a <string> resource in an Android res/values*/ file whose name marks it as a credential (api key, secret, token, password."
 order: 660
 sources: ["cli/internal/sast/rules/vnx-android-006.rego", "cli/internal/sast/docs/vnx-android-006.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

@@ -4,7 +4,7 @@ nav: "VNX-RUBY-010"
 description: "Reports Ruby code that sets or passes OpenSSL::SSL::VERIFY_NONE (or verify_mode = 0), disabling TLS certificate verification."
 order: 886
 sources: ["cli/internal/sast/rules/vnx-ruby-010.rego", "cli/internal/sast/docs/vnx-ruby-010.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

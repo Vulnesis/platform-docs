@@ -4,7 +4,7 @@ nav: "VNX-RUST-008"
 description: "Reports an axum or actix-web request value (Path/Query/Json/Form extractor, web::Path, match_info) that reaches .join, Path::new, File::open."
 order: 894
 sources: ["cli/internal/sast/rules/vnx-rust-008.rego", "cli/internal/sast/docs/vnx-rust-008.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

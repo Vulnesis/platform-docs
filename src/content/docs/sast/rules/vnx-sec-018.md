@@ -4,7 +4,7 @@ nav: "VNX-SEC-018"
 description: "Reports hardcoded Anthropic (sk-ant-), OpenAI project/service-account/admin (sk-proj-, sk-svcacct-."
 order: 912
 sources: ["cli/internal/sast/rules/vnx-sec-018.rego", "cli/internal/sast/docs/vnx-sec-018.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

@@ -4,7 +4,7 @@ nav: "VNX-NODE-031"
 description: "Reports console, logger (winston, pino, bunyan) and debug-package calls that pass a variable or property named as a password, secret, token, API key."
 order: 827
 sources: ["cli/internal/sast/rules/vnx-node-031.rego", "cli/internal/sast/docs/vnx-node-031.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

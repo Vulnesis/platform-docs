@@ -4,7 +4,7 @@ nav: "VNX-GQL-002"
 description: "Reports unbounded GraphQL operation batching switched on with a literal true."
 order: 745
 sources: ["cli/internal/sast/rules/vnx-gql-002.rego", "cli/internal/sast/docs/vnx-gql-002.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

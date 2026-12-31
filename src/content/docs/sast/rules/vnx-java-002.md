@@ -4,7 +4,7 @@ nav: "VNX-JAVA-002"
 description: "Reports Spring Boot configuration that exposes all or sensitive actuator endpoints over HTTP (include=*, env, heapdump, shutdown, jolokia...), enables shutdown."
 order: 750
 sources: ["cli/internal/sast/rules/vnx-java-002.rego", "cli/internal/sast/docs/vnx-java-002.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

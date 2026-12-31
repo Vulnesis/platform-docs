@@ -4,7 +4,7 @@ nav: "VNX-RUBY-008"
 description: "Reports Open3 pipeline, popen and capture calls in their single-string (shell) form when the command string interpolates, concatenates or formats request input."
 order: 884
 sources: ["cli/internal/sast/rules/vnx-ruby-008.rego", "cli/internal/sast/docs/vnx-ruby-008.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

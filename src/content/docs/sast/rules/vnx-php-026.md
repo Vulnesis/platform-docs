@@ -4,7 +4,7 @@ nav: "VNX-PHP-026"
 description: "Reports session writes whose key comes from the request: $_SESSION[$_GET[...]] =."
 order: 854
 sources: ["cli/internal/sast/rules/vnx-php-026.rego", "cli/internal/sast/docs/vnx-php-026.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

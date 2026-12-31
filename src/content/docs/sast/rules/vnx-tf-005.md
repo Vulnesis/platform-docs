@@ -4,7 +4,7 @@ nav: "VNX-TF-005"
 description: "Detect EBS volumes in Terraform created without encryption at rest."
 order: 985
 sources: ["cli/internal/sast/rules/vnx-tf-005.rego", "cli/internal/sast/docs/vnx-tf-005.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

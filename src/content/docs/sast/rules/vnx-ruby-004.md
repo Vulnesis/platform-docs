@@ -4,7 +4,7 @@ nav: "VNX-RUBY-004"
 description: "Reports ActiveRecord query methods (where, order, select, group, pluck, find_by_sql, execute, select_all, ...) given SQL that interpolates."
 order: 880
 sources: ["cli/internal/sast/rules/vnx-ruby-004.rego", "cli/internal/sast/docs/vnx-ruby-004.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

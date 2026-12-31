@@ -4,7 +4,7 @@ nav: "VNX-SEC-074"
 description: "Reports each credential entry with a literal value in the data: or stringData."
 order: 968
 sources: ["cli/internal/sast/rules/vnx-sec-074.rego", "cli/internal/sast/docs/vnx-sec-074.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

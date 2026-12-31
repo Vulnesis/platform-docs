@@ -4,7 +4,7 @@ nav: "VNX-RUST-002"
 description: "Reports .unwrap() or .expect() applied directly to parsing, deserialising or decoding a runtime value (str::parse, serde_json/toml from_str, String::from_utf8."
 order: 888
 sources: ["cli/internal/sast/rules/vnx-rust-002.rego", "cli/internal/sast/docs/vnx-rust-002.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

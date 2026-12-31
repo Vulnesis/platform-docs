@@ -4,7 +4,7 @@ nav: "VNX-SEC-017"
 description: "Reports redis://, amqp://, ftp://, telnet:// and ldap:// connection URLs that point at a remote host or carry a password."
 order: 911
 sources: ["cli/internal/sast/rules/vnx-sec-017.rego", "cli/internal/sast/docs/vnx-sec-017.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

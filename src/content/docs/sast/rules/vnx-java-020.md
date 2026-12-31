@@ -4,7 +4,7 @@ nav: "VNX-JAVA-020"
 description: "Detects fixed initialization vectors and GCM nonces in Java: IvParameterSpec and GCMParameterSpec built from a literal, a constant byte array or string."
 order: 768
 sources: ["cli/internal/sast/rules/vnx-java-020.rego", "cli/internal/sast/docs/vnx-java-020.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

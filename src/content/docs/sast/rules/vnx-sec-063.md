@@ -4,7 +4,7 @@ nav: "VNX-SEC-063"
 description: "Reports a MongoDB connection URL (mongodb://, mongodb+srv://) that embeds a literal password, but not interpolated or default passwords, localhost servers."
 order: 957
 sources: ["cli/internal/sast/rules/vnx-sec-063.rego", "cli/internal/sast/docs/vnx-sec-063.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

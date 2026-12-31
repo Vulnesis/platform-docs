@@ -4,7 +4,7 @@ nav: "VNX-JAVA-012"
 description: "Reports JNDI DirContext.search, Spring LdapTemplate search/find and LdapQueryBuilder filter."
 order: 760
 sources: ["cli/internal/sast/rules/vnx-java-012.rego", "cli/internal/sast/docs/vnx-java-012.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

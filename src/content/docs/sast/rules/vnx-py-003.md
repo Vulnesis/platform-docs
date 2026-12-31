@@ -4,7 +4,7 @@ nav: "VNX-PY-003"
 description: "Detect pickle-format deserialization (pickle, cPickle, _pickle, dill, cloudpickle load/loads/Unpickler, including aliases and imported names."
 order: 857
 sources: ["cli/internal/sast/rules/vnx-py-003.rego", "cli/internal/sast/docs/vnx-py-003.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

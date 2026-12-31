@@ -4,7 +4,7 @@ nav: "VNX-PY-010"
 description: "Detect TLS certificate verification turned off in requests or httpx."
 order: 864
 sources: ["cli/internal/sast/rules/vnx-py-010.rego", "cli/internal/sast/docs/vnx-py-010.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

@@ -4,7 +4,7 @@ nav: "VNX-76"
 description: "A dangerous multi-character sequence (an HTML tag other than script, vbscript:, &&, $(, a SQL or script keyword) is neutralised by deleting it once."
 order: 106
 sources: ["cli/internal/sast/rules/vnx-76.rego", "cli/internal/sast/docs/vnx-76.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

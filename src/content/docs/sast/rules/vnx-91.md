@@ -4,7 +4,7 @@ nav: "VNX-91"
 description: "An XML document is assembled as text with an HTTP request value spliced into a tag literal (concatenation, interpolation, format strings)."
 order: 107
 sources: ["cli/internal/sast/rules/vnx-91.rego", "cli/internal/sast/docs/vnx-91.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

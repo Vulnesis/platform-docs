@@ -4,7 +4,7 @@ nav: "VNX-RUST-007"
 description: "Reports +, -, * and << on an integer just parsed or decoded from runtime data (parse::<T>(), from_str_radix, from_be_bytes, read_u32)."
 order: 893
 sources: ["cli/internal/sast/rules/vnx-rust-007.rego", "cli/internal/sast/docs/vnx-rust-007.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

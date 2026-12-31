@@ -4,7 +4,7 @@ nav: "VNX-SEC-022"
 description: "Reports logging and print calls across 14 languages whose arguments carry a password, secret, API key."
 order: 916
 sources: ["cli/internal/sast/rules/vnx-sec-022.rego", "cli/internal/sast/docs/vnx-sec-022.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

@@ -4,7 +4,7 @@ nav: "VNX-SEC-023"
 description: "Reports attacker-controlled github.event data (PR title/body/head ref, issue and comment bodies, commit messages and authors."
 order: 917
 sources: ["cli/internal/sast/rules/vnx-sec-023.rego", "cli/internal/sast/docs/vnx-sec-023.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

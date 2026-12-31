@@ -4,7 +4,7 @@ nav: "VNX-SEC-080"
 description: "Reports a whole GitHub OAuth (gho_), App user-to-server (ghu_), installation (ghs_) or refresh (ghr_) token in any file."
 order: 974
 sources: ["cli/internal/sast/rules/vnx-sec-080.rego", "cli/internal/sast/docs/vnx-sec-080.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

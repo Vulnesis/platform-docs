@@ -4,7 +4,7 @@ nav: "VNX-CRYPTO-009"
 description: "Detects a value from rand(), random(), the drand48 family, std::rand() or a <random> engine such as std::mt19937 becoming a token, nonce, salt, IV, key."
 order: 683
 sources: ["cli/internal/sast/rules/vnx-crypto-009.rego", "cli/internal/sast/docs/vnx-crypto-009.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

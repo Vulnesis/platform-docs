@@ -4,7 +4,7 @@ nav: "VNX-PHP-007"
 description: "Detect request data imported as local variables: extract() of superglobals or request data, parse_str()/mb_parse_str() without a result array."
 order: 835
 sources: ["cli/internal/sast/rules/vnx-php-007.rego", "cli/internal/sast/docs/vnx-php-007.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

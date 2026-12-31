@@ -4,7 +4,7 @@ nav: "VNX-SEC-035"
 description: "Reports a DigitalOcean API token: a standalone dop_v1_ personal access token."
 order: 929
 sources: ["cli/internal/sast/rules/vnx-sec-035.rego", "cli/internal/sast/docs/vnx-sec-035.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

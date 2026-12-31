@@ -4,7 +4,7 @@ nav: "VNX-SEC-027"
 description: "Detect Hugging Face user access tokens (hf_ followed by 34 to 40 letters or digits) hardcoded in code, notebooks and config, ignoring placeholders."
 order: 921
 sources: ["cli/internal/sast/rules/vnx-sec-027.rego", "cli/internal/sast/docs/vnx-sec-027.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

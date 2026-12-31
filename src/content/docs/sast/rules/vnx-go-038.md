@@ -4,7 +4,7 @@ nav: "VNX-GO-038"
 description: "Detects Go handlers that bind a request body into a value and then save that same value whole (GORM Create/Save/Updates, Mongo InsertOne."
 order: 740
 sources: ["cli/internal/sast/rules/vnx-go-038.rego", "cli/internal/sast/docs/vnx-go-038.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

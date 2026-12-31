@@ -4,7 +4,7 @@ nav: "VNX-CRYPTO-010"
 description: "Detects a constant IV, nonce or salt (a string or byte literal, a literal byte array, or a zero-filled buffer) passed to a cipher."
 order: 684
 sources: ["cli/internal/sast/rules/vnx-crypto-010.rego", "cli/internal/sast/docs/vnx-crypto-010.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

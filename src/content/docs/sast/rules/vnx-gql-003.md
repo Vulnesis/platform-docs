@@ -4,7 +4,7 @@ nav: "VNX-GQL-003"
 description: "Reports GraphQL operation documents (JavaScript/TypeScript and Python) built by interpolating or concatenating request data."
 order: 746
 sources: ["cli/internal/sast/rules/vnx-gql-003.rego", "cli/internal/sast/docs/vnx-gql-003.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

@@ -4,7 +4,7 @@ nav: "VNX-SEC-046"
 description: "Reports Square access tokens (EAAA plus 56-64 characters, or legacy sq0atp- OAuth tokens) standing alone in files; EAAA inside base64 blobs is not reported."
 order: 940
 sources: ["cli/internal/sast/rules/vnx-sec-046.rego", "cli/internal/sast/docs/vnx-sec-046.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

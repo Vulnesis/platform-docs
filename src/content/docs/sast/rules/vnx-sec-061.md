@@ -4,7 +4,7 @@ nav: "VNX-SEC-061"
 description: "Reports a PostgreSQL connection URL (postgres://, postgresql+driver://, jdbc:postgresql) that embeds a literal password."
 order: 955
 sources: ["cli/internal/sast/rules/vnx-sec-061.rego", "cli/internal/sast/docs/vnx-sec-061.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

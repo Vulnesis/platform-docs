@@ -4,7 +4,7 @@ nav: "VNX-JAVA-004"
 description: "Reports Java XML parser factories (DOM, SAX, StAX, dom4j, JDOM."
 order: 752
 sources: ["cli/internal/sast/rules/vnx-java-004.rego", "cli/internal/sast/docs/vnx-java-004.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

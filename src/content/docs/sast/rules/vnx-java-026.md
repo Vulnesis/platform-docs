@@ -4,7 +4,7 @@ nav: "VNX-JAVA-026"
 description: "Detects Spring and servlet handlers that serve a file (FileSystemResource, UrlResource, PathResource, InputStreamResource, copyToByteArray."
 order: 774
 sources: ["cli/internal/sast/rules/vnx-java-026.rego", "cli/internal/sast/docs/vnx-java-026.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

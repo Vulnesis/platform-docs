@@ -4,7 +4,7 @@ nav: "VNX-ANDROID-004"
 description: "Detects a password, token, secret, API or private key, PIN or session id written with putString() to a plain (not Encrypted) SharedPreferences editor in Java."
 order: 658
 sources: ["cli/internal/sast/rules/vnx-android-004.rego", "cli/internal/sast/docs/vnx-android-004.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

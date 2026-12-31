@@ -4,7 +4,7 @@ nav: "VNX-PHP-017"
 description: "Detects ldap_search(), ldap_list() or ldap_read() receiving a request value (superglobal or Laravel/Symfony request accessor."
 order: 845
 sources: ["cli/internal/sast/rules/vnx-php-017.rego", "cli/internal/sast/docs/vnx-php-017.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

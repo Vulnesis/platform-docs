@@ -4,7 +4,7 @@ nav: "VNX-JAVA-001"
 description: "Reports Runtime.exec() commands and shell ProcessBuilder scripts built at run time from concatenation, String.format or request values."
 order: 749
 sources: ["cli/internal/sast/rules/vnx-java-001.rego", "cli/internal/sast/docs/vnx-java-001.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

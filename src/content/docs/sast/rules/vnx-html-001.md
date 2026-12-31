@@ -4,7 +4,7 @@ nav: "VNX-HTML-001"
 description: "Reports Jinja2, Django and Nunjucks templates that mark an output expression |safe or |safeseq, or switch autoescape off, unless the value is a literal."
 order: 748
 sources: ["cli/internal/sast/rules/vnx-html-001.rego", "cli/internal/sast/docs/vnx-html-001.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

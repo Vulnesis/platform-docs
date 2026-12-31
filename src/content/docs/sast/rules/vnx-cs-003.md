@@ -4,7 +4,7 @@ nav: "VNX-CS-003"
 description: "Detects C# XML parsers given an XmlUrlResolver, DTD processing enabled without XmlResolver = null on frameworks where the default resolver fetches entities."
 order: 687
 sources: ["cli/internal/sast/rules/vnx-cs-003.rego", "cli/internal/sast/docs/vnx-cs-003.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

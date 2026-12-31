@@ -4,7 +4,7 @@ nav: "VNX-SEC-040"
 description: "Reports a GitLab infrastructure token by its documented prefix and body shape."
 order: 934
 sources: ["cli/internal/sast/rules/vnx-sec-040.rego", "cli/internal/sast/docs/vnx-sec-040.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

@@ -4,7 +4,7 @@ nav: "VNX-KOTLIN-002"
 description: "Detects RSA, DSA and Diffie-Hellman key pairs and DSA/DH domain parameters generated with fewer than 2048 bits in Kotlin."
 order: 786
 sources: ["cli/internal/sast/rules/vnx-kotlin-002.rego", "cli/internal/sast/docs/vnx-kotlin-002.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

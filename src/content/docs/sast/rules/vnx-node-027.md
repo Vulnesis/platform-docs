@@ -4,7 +4,7 @@ nav: "VNX-NODE-027"
 description: "Reports innerHTML/outerHTML assignments (= or +=) in JavaScript."
 order: 823
 sources: ["cli/internal/sast/rules/vnx-node-027.rego", "cli/internal/sast/docs/vnx-node-027.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

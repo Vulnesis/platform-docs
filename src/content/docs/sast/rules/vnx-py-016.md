@@ -4,7 +4,7 @@ nav: "VNX-PY-016"
 description: "Detect Python web code that writes the whole request body to a model."
 order: 870
 sources: ["cli/internal/sast/rules/vnx-py-016.rego", "cli/internal/sast/docs/vnx-py-016.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

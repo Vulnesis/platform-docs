@@ -4,7 +4,7 @@ nav: "VNX-PHP-024"
 description: "Detects mb_ereg_replace()/mb_eregi_replace() whose options argument is a literal containing the 'e' (evaluate) modifier or comes from the request."
 order: 852
 sources: ["cli/internal/sast/rules/vnx-php-024.rego", "cli/internal/sast/docs/vnx-php-024.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

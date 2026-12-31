@@ -4,7 +4,7 @@ nav: "VNX-JWT-006"
 description: "Audience or issuer validation is switched off (verify_aud/verify_iss False in Python, ValidateAudience/ValidateIssuer = false in C#)."
 order: 784
 sources: ["cli/internal/sast/rules/vnx-jwt-006.rego", "cli/internal/sast/docs/vnx-jwt-006.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

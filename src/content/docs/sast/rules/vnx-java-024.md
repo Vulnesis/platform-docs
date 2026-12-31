@@ -4,7 +4,7 @@ nav: "VNX-JAVA-024"
 description: "Detects DocumentBuilderFactory, SAXParserFactory, dom4j SAXReader."
 order: 772
 sources: ["cli/internal/sast/rules/vnx-java-024.rego", "cli/internal/sast/docs/vnx-java-024.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

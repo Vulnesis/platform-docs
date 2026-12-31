@@ -4,7 +4,7 @@ nav: "VNX-PHP-011"
 description: "Detects request input concatenated or interpolated into SQL text passed to mysql(i)_query(), pg_query(), PDO/mysqli/SQLite3 query/exec/prepare."
 order: 839
 sources: ["cli/internal/sast/rules/vnx-php-011.rego", "cli/internal/sast/docs/vnx-php-011.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

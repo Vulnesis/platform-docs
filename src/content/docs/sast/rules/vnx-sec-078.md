@@ -4,7 +4,7 @@ nav: "VNX-SEC-078"
 description: "Reports a whole Doppler personal token (dp.pt. and 43 characters) in any file, excluding service, CLI and service-account tokens, placeholders."
 order: 972
 sources: ["cli/internal/sast/rules/vnx-sec-078.rego", "cli/internal/sast/docs/vnx-sec-078.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

@@ -4,7 +4,7 @@ nav: "VNX-GO-033"
 description: "Detects Go JWT verification (golang-jwt Parse/ParseWithClaims/NewParser, jwx Parse, go-jose ParseSigned) with no audience check in its arguments or its file."
 order: 735
 sources: ["cli/internal/sast/rules/vnx-go-033.rego", "cli/internal/sast/docs/vnx-go-033.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

@@ -4,7 +4,7 @@ nav: "VNX-SEC-057"
 description: "Reports a hard-coded Grafana service account token (glsa_), Grafana Cloud access policy token (glc_eyJ...) or legacy Grafana API key (eyJrIjoi...)."
 order: 951
 sources: ["cli/internal/sast/rules/vnx-sec-057.rego", "cli/internal/sast/docs/vnx-sec-057.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

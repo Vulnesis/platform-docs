@@ -4,7 +4,7 @@ nav: "VNX-GO-017"
 description: "Detects fmt.Sprintf SQL that puts a string verb where SQL expects a literal (quoted, or after a comparison) and is run by Exec/Query/QueryRow/Prepare."
 order: 719
 sources: ["cli/internal/sast/rules/vnx-go-017.rego", "cli/internal/sast/docs/vnx-go-017.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

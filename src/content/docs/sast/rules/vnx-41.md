@@ -4,7 +4,7 @@ nav: "VNX-41"
 description: "A directory-containment check (startsWith, startswith, is_relative_to, strings.HasPrefix) is made on a path that was never canonicalised."
 order: 102
 sources: ["cli/internal/sast/rules/vnx-41.rego", "cli/internal/sast/docs/vnx-41.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

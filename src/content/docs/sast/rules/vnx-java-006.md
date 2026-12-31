@@ -4,7 +4,7 @@ nav: "VNX-JAVA-006"
 description: "Reports Java code that disables TLS server authentication: empty checkServerTrusted(), always-true HostnameVerifier/TrustStrategy implementations and lambdas."
 order: 754
 sources: ["cli/internal/sast/rules/vnx-java-006.rego", "cli/internal/sast/docs/vnx-java-006.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

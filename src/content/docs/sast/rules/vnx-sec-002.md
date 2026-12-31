@@ -4,7 +4,7 @@ nav: "VNX-SEC-002"
 description: "Reports a committed PEM private key (RSA, EC, DSA, OpenSSH or PKCS#8) whose armour line is followed by real base64 key material."
 order: 896
 sources: ["cli/internal/sast/rules/vnx-sec-002.rego", "cli/internal/sast/docs/vnx-sec-002.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

@@ -4,7 +4,7 @@ nav: "VNX-PY-006"
 description: "Detect Django deployment settings modules that set DEBUG = True or default DEBUG to on when the environment variable is unset, exposing tracebacks."
 order: 860
 sources: ["cli/internal/sast/rules/vnx-py-006.rego", "cli/internal/sast/docs/vnx-py-006.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

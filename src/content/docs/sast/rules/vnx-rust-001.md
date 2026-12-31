@@ -4,7 +4,7 @@ nav: "VNX-RUST-001"
 description: "Reports a Cargo.toml that declares dependencies but has no Cargo.lock in its own or any ancestor directory."
 order: 887
 sources: ["cli/internal/sast/rules/vnx-rust-001.rego", "cli/internal/sast/docs/vnx-rust-001.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

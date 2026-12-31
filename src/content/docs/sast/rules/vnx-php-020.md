@@ -4,7 +4,7 @@ nav: "VNX-PHP-020"
 description: "Detects disabled TLS verification in PHP HTTP clients: CURLOPT_SSL_VERIFYPEER/VERIFYHOST set to false, 0 or ''."
 order: 848
 sources: ["cli/internal/sast/rules/vnx-php-020.rego", "cli/internal/sast/docs/vnx-php-020.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

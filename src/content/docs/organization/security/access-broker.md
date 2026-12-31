@@ -145,7 +145,7 @@ An owner changes these; everybody can read them.
 
 ## Manage it as code
 
-Six kinds hold every setting: [`AccessApp`](/platform-iac/kinds/access-app/), [`AccessProvider`](/platform-iac/kinds/access-provider/), [`AccessAuthMethod`](/platform-iac/kinds/access-auth-method/), [`AccessIdentity`](/platform-iac/kinds/access-identity/), [`AccessRule`](/platform-iac/kinds/access-rule/) and [`AccessList`](/platform-iac/kinds/access-list/). They need the [`vulnesis/resolve` provider](/platform-iac/terraform/) 0.2.0 or later, or the [CLI](/platform-iac/cli/apply/) 0.17.0 or later. To start from what you have, open **Platform IaC** in Access Broker and choose **Download**.
+Six kinds hold every setting: [`AccessApp`](/platform-iac/kinds/access-app/), [`AccessProvider`](/platform-iac/kinds/access-provider/), [`AccessAuthMethod`](/platform-iac/kinds/access-auth-method/), [`AccessIdentity`](/platform-iac/kinds/access-identity/), [`AccessRule`](/platform-iac/kinds/access-rule/) and [`AccessList`](/platform-iac/kinds/access-list/). They need the [`vulnesis/resolve` provider](/platform-iac/terraform/) 0.2.0 or later, or the [CLI](/platform-iac/cli/apply/) 0.17.0 or later. Binding a list to chosen apps (`apps` on `AccessList`) needs provider 0.3.0 or CLI 0.18.0. To start from what you have, open **Platform IaC** in Access Broker and choose **Download**.
 
 ## Answer a request for access
 

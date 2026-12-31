@@ -4,7 +4,7 @@ nav: "VNX-SEC-038"
 description: "Reports a Terraform Cloud / Terraform Enterprise API token: a standalone token of 14 letters and digits, .atlasv1."
 order: 932
 sources: ["cli/internal/sast/rules/vnx-sec-038.rego", "cli/internal/sast/docs/vnx-sec-038.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

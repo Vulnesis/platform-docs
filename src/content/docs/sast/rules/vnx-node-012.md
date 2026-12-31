@@ -4,7 +4,7 @@ nav: "VNX-NODE-012"
 description: "Reports raw HTML written into the DOM by jQuery .html(), Vue v-html and Svelte {@html}."
 order: 808
 sources: ["cli/internal/sast/rules/vnx-node-012.rego", "cli/internal/sast/docs/vnx-node-012.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

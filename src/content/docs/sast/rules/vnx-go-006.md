@@ -4,7 +4,7 @@ nav: "VNX-GO-006"
 description: "Reports outbound HTTP requests, reverse proxies, net/tls dials and websocket dials whose URL or address starts with a request value (query, form."
 order: 708
 sources: ["cli/internal/sast/rules/vnx-go-006.rego", "cli/internal/sast/docs/vnx-go-006.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

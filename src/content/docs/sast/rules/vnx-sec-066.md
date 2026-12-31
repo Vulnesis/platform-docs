@@ -4,7 +4,7 @@ nav: "VNX-SEC-066"
 description: "Detects literal HTTP Bearer tokens: a \"Bearer <token>\" value of 20+ high-entropy characters written into code, scripts or request files."
 order: 960
 sources: ["cli/internal/sast/rules/vnx-sec-066.rego", "cli/internal/sast/docs/vnx-sec-066.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

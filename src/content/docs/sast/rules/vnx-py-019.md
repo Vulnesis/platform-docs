@@ -4,7 +4,7 @@ nav: "VNX-PY-019"
 description: "Detect Python code that passes paramiko AutoAddPolicy or WarningPolicy to set_missing_host_key_policy() (directly or through a variable)."
 order: 873
 sources: ["cli/internal/sast/rules/vnx-py-019.rego", "cli/internal/sast/docs/vnx-py-019.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

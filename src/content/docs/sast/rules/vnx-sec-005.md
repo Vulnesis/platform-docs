@@ -4,7 +4,7 @@ nav: "VNX-SEC-005"
 description: "Reports a hard-coded Google Cloud, Maps or Firebase API key (AIza plus 35 URL-safe base64 characters) in any file, excluding placeholders, longer tokens."
 order: 899
 sources: ["cli/internal/sast/rules/vnx-sec-005.rego", "cli/internal/sast/docs/vnx-sec-005.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

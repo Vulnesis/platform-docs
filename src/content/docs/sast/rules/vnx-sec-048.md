@@ -4,7 +4,7 @@ nav: "VNX-SEC-048"
 description: "Reports OpenAI project, service-account and admin keys (sk-proj-, sk-svcacct-, sk-admin- with a body of 40+ characters) written into files."
 order: 942
 sources: ["cli/internal/sast/rules/vnx-sec-048.rego", "cli/internal/sast/docs/vnx-sec-048.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

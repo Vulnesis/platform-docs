@@ -4,7 +4,7 @@ nav: "VNX-PY-022"
 description: "Reports SQL assembled by joining a list of pieces, one of them built from a variable."
 order: 876
 sources: ["cli/internal/sast/rules/vnx-py-022.rego", "cli/internal/sast/docs/vnx-py-022.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

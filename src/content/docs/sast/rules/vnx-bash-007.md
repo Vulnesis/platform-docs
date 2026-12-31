@@ -4,7 +4,7 @@ nav: "VNX-BASH-007"
 description: "Reports an unquoted $(...) or backtick substitution used as a command argument, or a for loop over a file or text listing."
 order: 668
 sources: ["cli/internal/sast/rules/vnx-bash-007.rego", "cli/internal/sast/docs/vnx-bash-007.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

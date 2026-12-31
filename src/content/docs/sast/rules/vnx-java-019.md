@@ -4,7 +4,7 @@ nav: "VNX-JAVA-019"
 description: "Detects symmetric and signing keys written into Java source: SecretKeySpec, PBEKeySpec, JJWT signWith/setSigningKey."
 order: 767
 sources: ["cli/internal/sast/rules/vnx-java-019.rego", "cli/internal/sast/docs/vnx-java-019.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

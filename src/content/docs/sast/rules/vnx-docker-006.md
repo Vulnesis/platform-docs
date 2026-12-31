@@ -4,7 +4,7 @@ nav: "VNX-DOCKER-006"
 description: "Reports a Dockerfile ADD that copies local files or directories that are not archives, where COPY does the same without ADD's implicit tar extraction."
 order: 700
 sources: ["cli/internal/sast/rules/vnx-docker-006.rego", "cli/internal/sast/docs/vnx-docker-006.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

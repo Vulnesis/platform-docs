@@ -4,7 +4,7 @@ nav: "VNX-SEC-076"
 description: "Reports a whole Telegram Bot API token (bot id, a colon and a 35-character AA... secret) in any file, excluding placeholders, low-entropy bodies."
 order: 970
 sources: ["cli/internal/sast/rules/vnx-sec-076.rego", "cli/internal/sast/docs/vnx-sec-076.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

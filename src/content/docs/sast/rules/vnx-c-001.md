@@ -4,7 +4,7 @@ nav: "VNX-C-001"
 description: "Reports C and C++ copies of unknown length into a buffer without a size: gets() and _getws() always."
 order: 669
 sources: ["cli/internal/sast/rules/vnx-c-001.rego", "cli/internal/sast/docs/vnx-c-001.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

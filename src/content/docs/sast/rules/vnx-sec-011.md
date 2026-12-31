@@ -4,7 +4,7 @@ nav: "VNX-SEC-011"
 description: "Detects a signed JSON Web Token that decodes (JSON header and payload, alg other than none, not expired) in any file outside tests and prose."
 order: 905
 sources: ["cli/internal/sast/rules/vnx-sec-011.rego", "cli/internal/sast/docs/vnx-sec-011.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

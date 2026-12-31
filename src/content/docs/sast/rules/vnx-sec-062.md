@@ -4,7 +4,7 @@ nav: "VNX-SEC-062"
 description: "Reports a MySQL or MariaDB connection URL (mysql://, mariadb://, mysql+driver://, jdbc:mysql) that embeds a literal password."
 order: 956
 sources: ["cli/internal/sast/rules/vnx-sec-062.rego", "cli/internal/sast/docs/vnx-sec-062.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

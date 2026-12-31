@@ -4,7 +4,7 @@ nav: "VNX-SEC-069"
 description: "Detects age identities (AGE-SECRET-KEY-1 or the post-quantum AGE-SECRET-KEY-PQ-1, followed by 58 Bech32 characters) in any file."
 order: 963
 sources: ["cli/internal/sast/rules/vnx-sec-069.rego", "cli/internal/sast/docs/vnx-sec-069.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

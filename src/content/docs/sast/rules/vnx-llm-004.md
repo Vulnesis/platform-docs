@@ -4,7 +4,7 @@ nav: "VNX-LLM-004"
 description: "Reports user input read from an HTTP request, or a variable named as user data, interpolated into an LLM system prompt (system role, system= argument."
 order: 793
 sources: ["cli/internal/sast/rules/vnx-llm-004.rego", "cli/internal/sast/docs/vnx-llm-004.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

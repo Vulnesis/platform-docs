@@ -4,7 +4,7 @@ nav: "AI / LLM Providers"
 description: "OpenAI, Anthropic, Google Gemini, Hugging Face, Cohere, Mistral and other AI provider keys."
 order: 4
 sources: ["cli/internal/sast/secretsgen/catalog.json", "cli/internal/sast/secretsgen/main.go"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

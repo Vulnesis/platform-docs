@@ -4,7 +4,7 @@ nav: "VNX-SEC-039"
 description: "Reports a GitLab personal, project or group access token: a standalone glpat- token followed by 20 or more base64url characters (the legacy 20-character form."
 order: 933
 sources: ["cli/internal/sast/rules/vnx-sec-039.rego", "cli/internal/sast/docs/vnx-sec-039.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

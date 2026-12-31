@@ -4,7 +4,7 @@ nav: "VNX-JWT-005"
 description: "A password, password hash, secret, API key, SSN or card number is put into JWT claims."
 order: 783
 sources: ["cli/internal/sast/rules/vnx-jwt-005.rego", "cli/internal/sast/docs/vnx-jwt-005.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

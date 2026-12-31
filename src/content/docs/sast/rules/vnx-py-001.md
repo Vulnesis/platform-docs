@@ -4,7 +4,7 @@ nav: "VNX-PY-001"
 description: "Detect a Pipfile without Pipfile.lock, and a pyproject.toml managed by Poetry, PDM or uv that declares dependencies but has no lock file."
 order: 855
 sources: ["cli/internal/sast/rules/vnx-py-001.rego", "cli/internal/sast/docs/vnx-py-001.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

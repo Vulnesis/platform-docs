@@ -4,7 +4,7 @@ nav: "VNX-PY-018"
 description: "Detect Python code that generates a temporary file name without creating the file."
 order: 872
 sources: ["cli/internal/sast/rules/vnx-py-018.rego", "cli/internal/sast/docs/vnx-py-018.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

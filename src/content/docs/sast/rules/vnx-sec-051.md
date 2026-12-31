@@ -4,7 +4,7 @@ nav: "VNX-SEC-051"
 description: "Reports a RubyGems.org API key (rubygems_ + exactly 48 hex characters) in any file."
 order: 945
 sources: ["cli/internal/sast/rules/vnx-sec-051.rego", "cli/internal/sast/docs/vnx-sec-051.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

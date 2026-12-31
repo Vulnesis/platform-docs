@@ -4,7 +4,7 @@ nav: "VNX-CS-010"
 description: "Reports C# source that hardcodes the password of a database or cache connection."
 order: 694
 sources: ["cli/internal/sast/rules/vnx-cs-010.rego", "cli/internal/sast/docs/vnx-cs-010.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

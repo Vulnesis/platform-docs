@@ -4,7 +4,7 @@ nav: "VNX-CRYPTO-008"
 description: "Reports a MAC, signature, digest or secret token checked with ordinary equality (==, !=, ===, !==, Java equals/Arrays.equals, Go bytes.Equal) in Python."
 order: 682
 sources: ["cli/internal/sast/rules/vnx-crypto-008.rego", "cli/internal/sast/docs/vnx-crypto-008.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

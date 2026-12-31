@@ -4,7 +4,7 @@ nav: "VNX-SEC-049"
 description: "Reports a complete Anthropic Admin API key (sk-ant-admin01-, a 93-character body and the AA terminator) in any file."
 order: 943
 sources: ["cli/internal/sast/rules/vnx-sec-049.rego", "cli/internal/sast/docs/vnx-sec-049.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

@@ -4,7 +4,7 @@ nav: "VNX-GO-011"
 description: "Detect Go code that decodes gob data from an HTTP request body (net/http, gin, echo, fiber, fasthttp) or an accepted network connection."
 order: 713
 sources: ["cli/internal/sast/rules/vnx-go-011.rego", "cli/internal/sast/docs/vnx-go-011.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

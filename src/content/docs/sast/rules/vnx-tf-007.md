@@ -4,7 +4,7 @@ nav: "VNX-TF-007"
 description: "Detect EKS clusters in Terraform whose Kubernetes API endpoint is public to the whole internet."
 order: 987
 sources: ["cli/internal/sast/rules/vnx-tf-007.rego", "cli/internal/sast/docs/vnx-tf-007.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

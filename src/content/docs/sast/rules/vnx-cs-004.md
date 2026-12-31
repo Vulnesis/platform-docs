@@ -4,7 +4,7 @@ nav: "VNX-CS-004"
 description: "Detects C# deserialisation through BinaryFormatter, SoapFormatter, NetDataContractSerializer, LosFormatter and ObjectStateFormatter."
 order: 688
 sources: ["cli/internal/sast/rules/vnx-cs-004.rego", "cli/internal/sast/docs/vnx-cs-004.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---

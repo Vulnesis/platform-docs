@@ -4,7 +4,7 @@ nav: "VNX-JAVA-030"
 description: "Reports Java code that writes servlet request data into an HTML response without output encoding."
 order: 778
 sources: ["cli/internal/sast/rules/vnx-java-030.rego", "cli/internal/sast/docs/vnx-java-030.md"]
-checked: ["cli@83faaa6"]
+checked: ["cli@c01de54"]
 updated: "31 Dec 2026"
 generated: true
 ---
