@@ -19,10 +19,10 @@ It is equivalent to:
 vulnesis scan --enable-containers --no-licenses --no-sast --no-sca --no-secrets --no-iac
 ```
 
+followed by the binary and source passes. The rule pass alone decides the exit code; the other two report errors to stderr and never change it.
+
 > [!IMPORTANT] Needs CLI 0.18.1 or later
 > On 0.18.0, a container or IaC scan with SAST turned off (`--only containers`, `--only iac`, `--skip sast` or `--no-sast`) ran no container or IaC rules, found nothing and exited 0.
-
-followed by the binary and source passes. The rule pass alone decides the exit code; the other two report errors to stderr and never change it.
 
 ## Files read
 
