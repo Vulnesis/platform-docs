@@ -11,8 +11,8 @@ rawEndpoint: "none"
 ---
 `code-change-git-processor` fetches each queued commit range with git and asks your decision model whether it introduces exploitable code or fixes a security flaw, including a fix that nothing announces.
 
-> [!IMPORTANT] No work on a self-hosted database yet
-> The self-hosted schema does not have the code change tables, so a run ends at once with "the database has no code change tables yet". Disable it with `PROCESSORS_DISABLED` to save the runs.
+> [!NOTE] Not in release 1.0.0
+> The code change tables come with the next [on-prem release](/onprem/install/images/#releases). Without them a run ends at once with "the database has no code change tables yet": disable it with `PROCESSORS_DISABLED` to save the runs.
 
 ## At a glance
 

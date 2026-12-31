@@ -95,6 +95,7 @@ curl -s -H "$AUTH" \
 {
   "available": true,
   "catalogues": ["Exploit-DB", "Nuclei", "Packet Storm", "0day.today"],
+  "firstPublished": "2021-12-14",
   "onGitHub": true
 }
 ```
@@ -104,6 +105,7 @@ curl -s -H "$AUTH" \
 | `available` | A catalogue holds an entry, or a GitHub repository is named after the CVE |
 | `catalogues` | `Exploit-DB`, `Metasploit`, `Nuclei`, `Nmap`, `Packet Storm`, `0day.today`, `Vulnerability Lab`. A missing name means we have no link, not that the catalogue has no entry |
 | `onGitHub` | A repository has the CVE number in its name |
+| `firstPublished` | The oldest date (`YYYY-MM-DD`) among the catalogue entries for the CVE, not always Exploit-DB's. `null` when none is known |
 
 Use it to raise the priority of a finding that anyone can attack with published code, or to filter a list of CVE ids in a pipeline with a Community key.
 

@@ -11,8 +11,8 @@ rawEndpoint: "none"
 ---
 `repo-head-json-processor` watches the default branch of public GitHub repositories that the database knows, and queues each new commit range for [code-change-git-processor](/onprem/processors/code-change-git-processor/).
 
-> [!IMPORTANT] No work on a self-hosted database yet
-> The self-hosted schema does not have the code change tables, so a run ends at once with "the database has no code change tables yet". Disable it with `PROCESSORS_DISABLED` to save the runs.
+> [!NOTE] Not in release 1.0.0
+> The code change tables come with the next [on-prem release](/onprem/install/images/#releases). Without them a run ends at once with "the database has no code change tables yet": disable it with `PROCESSORS_DISABLED` to save the runs.
 
 ## At a glance
 
@@ -35,7 +35,7 @@ Current at vdb-manager `6ca6c55edd09`. The values change with each release: read
 
 ## Source
 
-GitHub's GraphQL API, with your GitHub App, and one hour of [GH Archive](https://www.gharchive.org/) per run as a hint of which repositories to check first.
+GitHub's GraphQL API, with your GitHub App or a token, and one hour of [GH Archive](https://www.gharchive.org/) per run as a hint of which repositories to check first.
 
 ## Processing conditions
 
