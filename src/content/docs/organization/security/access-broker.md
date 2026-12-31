@@ -9,8 +9,8 @@ updated: 31 Dec 2026
 
 Access Broker stands in front of an app or API. It proves who is calling, checks each request against your authorisations, adds the secret the app needs, and writes down what it decided. Clients change only the host name they call. Nothing is installed on them, and they never hold the app's secret.
 
-:::caution[Not available yet]
-Access Broker is being rolled out. Its pages open now, but you cannot set it up yet, and app addresses do not work yet. This note goes away when they do.
+:::note[Pro and Business]
+Access Broker is included in Enterprise. Pro and Business cannot add it in Billing yet. This note goes away when they can.
 :::
 
 Open it at **Access Broker** in the product switcher ([access-broker.vulnes.is](https://access-broker.vulnes.is)). It is included in Enterprise. An owner, admin or developer sets it up; other members see the apps they can open, their own requests and their own log.
