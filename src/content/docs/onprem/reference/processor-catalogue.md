@@ -31,6 +31,7 @@ Credentials are those a task cannot run without; a task missing one is applied s
 | [Wiz vulnerability database](/onprem/processors/wiz-json-processor/)<br>`wiz-json-processor` | `0 */6 * * *` | `0 */6 * * *` | 0.25 vCPU, 1 GiB | 60 | none | none |
 | [Open Cloud Vulnerability Database (Wiz open-cvdb)](/onprem/processors/wizsec-git-processor/)<br>`wizsec-git-processor` | `0 3 * * THU` | `0 3 * * THU` | 0.25 vCPU, 512 MiB | 45 | none | none |
 | [NVD deep dive (enrichment gap statistics)](/onprem/processors/nvd-deepdive-processor/)<br>`nvd-deepdive-processor` | `0 11 * * *` | `0 11 * * *` | 0.25 vCPU, 1 GiB | 45 | none | none |
+| [Pwno bug disclosures](/onprem/processors/pwno-fetch-processor/)<br>`pwno-fetch-processor` | `45 5 * * *` | as published | 0.25 vCPU, 512 MiB | 10 | none | none |
 
 ## Ecosystem advisory databases
 
@@ -115,6 +116,8 @@ Credentials are those a task cannot run without; a task missing one is applied s
 | [IBM security bulletins](/onprem/processors/ibm-security-bulletins-json-processor/)<br>`ibm-security-bulletins-json-processor` | `0 7 * * *` | `0 7 * * *` | 0.5 vCPU, 2 GiB | 60 | none | none |
 | [MongoDB security alerts](/onprem/processors/mongodb-rss-processor/)<br>`mongodb-rss-processor` | `0 6 * * 0` | `0 6 * * 0` | 0.25 vCPU, 512 MiB | 15 | none | none |
 | [Microsoft Security Response Center (MSRC) CSAF](/onprem/processors/msrc-csaf-processor/)<br>`msrc-csaf-processor` | `0 16 * * *` | `30 19 * * *` | 0.25 vCPU, 512 MiB | 90 | none | none |
+| [Microsoft Security Response Center (MSRC) CSAF](/onprem/processors/msrc-csaf-processor/)<br>`msrc-csaf-processor-patch-tuesday` | `0 * * * TUE` | as published | 0.25 vCPU, 512 MiB | 90 | none | none |
+| [Microsoft Security Response Center (MSRC) CSAF](/onprem/processors/msrc-csaf-processor/)<br>`msrc-csaf-processor-patch-week` | `0 0/6 * * WED-SAT` | as published | 0.25 vCPU, 512 MiB | 90 | none | none |
 | [Nozomi Networks PSIRT advisories](/onprem/processors/nozomi-rss-processor/)<br>`nozomi-rss-processor` | `0 7 * * MON` | `0 7 * * MON` | 0.25 vCPU, 512 MiB | 30 | none | none |
 | [Oracle Critical Patch Update advisories (CSAF)](/onprem/processors/oracle-cpu-csaf-processor/)<br>`oracle-cpu-csaf-processor` | `0 14 * * SUN` | `0 14 * * WED` | 0.5 vCPU, 1 GiB | 60 | none | none |
 | [OVHcloud status incidents for CVEs](/onprem/processors/ovhcloud-json-processor/)<br>`ovhcloud-json-processor` | `0 6 * * THU` | `0 6 * * THU` | 0.25 vCPU, 512 MiB | 15 | none | none |
@@ -155,6 +158,7 @@ Credentials are those a task cannot run without; a task missing one is applied s
 | [NCSC-FI vulnerability summaries, alerts and notices (Finland)](/onprem/processors/ncsc-fi-rss-processor/)<br>`ncsc-fi-rss-processor` | `0 6 * * *` | `0 6,18 * * *` | 0.25 vCPU, 512 MiB | 30 | none | none |
 | [NCSC-NL CSAF advisories](/onprem/processors/ncsc-nl-csaf-processor/)<br>`ncsc-nl-csaf-processor` | `0 13 * * *` | `0 13 * * *` | 0.25 vCPU, 512 MiB | 60 | none | none |
 | [ISC security advisories (BIND, Kea, DHCP, Stork)](/onprem/processors/isc-rss-processor/)<br>`isc-rss-processor` | `30 11 * * *` | `30 11 * * *` | 0.25 vCPU, 512 MiB | 30 | none | none |
+| [CERT-IL (Israel) CVE advisories](/onprem/processors/cert-il-fetch-processor/)<br>`cert-il-fetch-processor` | `10 6 * * *` | as published | 0.5 vCPU, 2 GiB | 30 | none | none |
 
 ## Known exploited and threat activity
 
@@ -191,6 +195,9 @@ Credentials are those a task cannot run without; a task missing one is applied s
 | [HackerOne Hacktivity disclosed reports](/onprem/processors/hackerone-json-processor/)<br>`hackerone-json-processor` | `15 6 * * *` | `15 6 * * *` | 0.25 vCPU, 512 MiB | 60 | none | none |
 | [Bugcrowd CrowdStream submissions and disclosures](/onprem/processors/bugcrowd-json-processor/)<br>`bugcrowd-json-processor` | `30 6 * * *` | `30 6 * * *` | 0.25 vCPU, 512 MiB | 60 | none | none |
 | [Trend Micro Zero Day Initiative advisories](/onprem/processors/zdi-rss-processor/)<br>`zdi-rss-processor` | `0 */6 * * *` | `0 */6 * * *` | 0.25 vCPU, 512 MiB | 60 | none | none |
+| [New commits of known repositories](/onprem/processors/repo-head-json-processor/)<br>`repo-head-json-processor` | `0/15 * * * *` | as published | 0.5 vCPU, 1 GiB | 14 | `GITHUB_APP_ID`, `APP_PRIVATE_KEY` | none |
+| [Commits that add or fix vulnerabilities](/onprem/processors/code-change-git-processor/)<br>`code-change-git-processor` | `5/15 * * * *` | as published | 1 vCPU, 2 GiB | 14 | none | none |
+| [AI proof-of-concept sessions](/onprem/processors/aipoc-session-processor/)<br>`aipoc-session-processor` | `0 * * * *` | as published | 0.25 vCPU, 512 MiB | 60 | none | none |
 
 ## Scoring, lifecycle and enrichment
 
@@ -219,15 +226,3 @@ Credentials are those a task cannot run without; a task missing one is applied s
 | [Organisation findings dashboard statistics](/onprem/processors/org-stats-processor/)<br>`org-stats-processor` | `*/15 * * * *` | `*/15 * * * *` | 0.5 vCPU, 1 GiB | 40 | none | none |
 | [Organisation repository graph (analyze insights)](/onprem/processors/insights-org-graph-processor/)<br>`insights-org-graph-processor` | `0 * * * *` | `40 2 * * *` | 0.5 vCPU, 1 GiB | 20 | none | none |
 | [Finding enrichment queue (AI)](/onprem/processors/finding-enrich-queue-processor/)<br>`finding-enrich-queue-processor` | `15 */4 * * *` | `15 */4 * * *` | 0.25 vCPU, 512 MiB | 25 | none | `/v2/exploits/{exploitUuid}/archive` |
-
-## Not yet documented
-
-| Processor | Published | Recommended | CPU, memory | Minutes | Credentials | Raw endpoint |
-|---|---|---|---|---|---|---|
-| `aipoc-session-processor` | `0 * * * *` | as published | 0.25 vCPU, 512 MiB | 60 | none | none |
-| `cert-il-fetch-processor` | `10 6 * * *` | as published | 0.5 vCPU, 2 GiB | 30 | none | none |
-| `code-change-git-processor` | `5/15 * * * *` | as published | 1 vCPU, 2 GiB | 14 | none | none |
-| `msrc-csaf-processor-patch-tuesday` | `0 * * * TUE` | as published | 0.25 vCPU, 512 MiB | 90 | none | none |
-| `msrc-csaf-processor-patch-week` | `0 0/6 * * WED-SAT` | as published | 0.25 vCPU, 512 MiB | 90 | none | none |
-| `pwno-fetch-processor` | `45 5 * * *` | as published | 0.25 vCPU, 512 MiB | 10 | none | none |
-| `repo-head-json-processor` | `0/15 * * * *` | as published | 0.5 vCPU, 1 GiB | 14 | `GITHUB_APP_ID`, `APP_PRIVATE_KEY` | none |

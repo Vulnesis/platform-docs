@@ -64,7 +64,7 @@ The documents are published by Microsoft under its website terms of use and carr
 - A document is in a Patch Tuesday when its initial release date is the second Tuesday of a month (revisions do not move it).
 - VEX statuses override the CSAF statuses for the same products; VEX remediations are added.
 - With the LLM gateway configured ([Bring your own AI](/onprem/components/ai/)), each stored advisory gets CWE, ATT&CK, affected-function and tree-sitter inference after every due advisory is stored, in the time left; the run stats give `aiEnriched` and `aiNotReached`. Without it these fields stay empty.
-- CRIT records for Azure services are not produced on the published command; adding `--emit-crit=true` to the processor's arguments turns them on.
+- The published command has `--emit-crit=true`, which also produces CRIT records for Azure services.
 - The record is keyed on `msrc_CVE-...`, so CVE records reach MSRC content through `x_aliases`. A `msrc_CVE-` id is found by direct lookup when sent in its stored case.
 - `csafUrl`, `vexUrl` and `manifestUrl` in the MSRC routes link the archived documents. With `PUBLIC_BASE_URL` set (onprem-k3s sets it to your API hostname), these links point at `/v2/archive-files/...` on your own API, served from your bucket. Each run writes the `manifest.json` that `manifestUrl` links to for every archive date that has none or whose documents changed, so earlier dates are filled in too.
 - Affected products are Microsoft product names (for example "Windows Server 2022"), with KB build numbers rather than version ranges.
@@ -79,7 +79,7 @@ The documents are published by Microsoft under its website terms of use and carr
 
 ## Scheduling
 
-Recommended `30 19 * * *` (UTC): after the Patch Tuesday release, so a release lands the same day. The published 16:00 UTC run is before the release and picks it up a day late. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler and keep runs from overlapping. Each run downloads only the documents changed since their last read, so extra runs are cheap; a Tuesday evening run catches the release the same day.
+The manifest also runs this image around the release, as `msrc-csaf-processor-patch-tuesday` (hourly on Tuesdays) and `msrc-csaf-processor-patch-week` (every six hours, Wednesday to Saturday). With those on, keep the published 16:00 UTC for the daily run. Without them, recommended `30 19 * * *` (UTC): after the Patch Tuesday release, so a release lands the same day. The published 16:00 UTC run is before the release and picks it up a day late. To change it in onprem-k3s, set the task's cron in `PROCESSORS_SCHEDULES` (`onprem.processors.schedules` on NixOS); in your own orchestration, set it in your scheduler and keep runs from overlapping. Each run downloads only the documents changed since their last read, so extra runs are cheap; a Tuesday evening run catches the release the same day.
 
 `--queue-mb` (default 64) bounds the fetched documents that wait to be stored; see [Memory](/onprem/components/processors/#memory).
 

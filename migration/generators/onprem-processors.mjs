@@ -201,7 +201,8 @@ function hardwareBlock(tasks, commit) {
 function catalogue(tasks, commit, pages) {
   const byGroup = new Map();
   for (const t of tasks) {
-    const p = pages.get(t.name);
+    // scheduleOf: the same processor on a second schedule, documented on its page.
+    const p = pages.get(t.name) ?? (t.scheduleOf && { ...pages.get(t.scheduleOf), recommendedSchedule: undefined });
     const g = p?.group ?? 'Not yet documented';
     if (!byGroup.has(g)) byGroup.set(g, []);
     byGroup.get(g).push({ t, p });
@@ -225,7 +226,7 @@ function catalogue(tasks, commit, pages) {
     rows.sort((a, b) => (a.p?.order ?? 1e9) - (b.p?.order ?? 1e9) || a.t.name.localeCompare(b.t.name));
     lines.push('', `## ${g}`, '', '| Processor | Published | Recommended | CPU, memory | Minutes | Credentials | Raw endpoint |', '|---|---|---|---|---|---|---|');
     for (const { t, p } of rows) {
-      const name = p ? `[${p.title}](/onprem/processors/${t.name}/)<br>${code(t.name)}` : code(t.name);
+      const name = p?.title ? `[${p.title}](/onprem/processors/${t.scheduleOf ?? t.name}/)<br>${code(t.name)}` : code(t.name);
       const { req } = credentials(t);
       lines.push(`| ${name} | ${code(t.schedule)} | ${p?.recommendedSchedule ? code(p.recommendedSchedule) : 'as published'} | ${cpu(t.cpuMillis)}, ${mem(t.memoryMiB)} | ${t.expectedMinutes} | ${req.length ? req.map(code).join(', ') : 'none'} | ${p?.rawEndpoint ?? 'none'} |`);
     }
@@ -267,7 +268,7 @@ async function main() {
   }
   const known = new Set(tasks.map((t) => t.name));
   const stale = readdirSync(pdir).filter((f) => f.endsWith('.md') && !known.has(f.replace(/\.md$/, '')));
-  const missing = tasks.filter((t) => !pages.has(t.name)).map((t) => t.name);
+  const missing = tasks.filter((t) => !pages.has(t.scheduleOf ?? t.name)).map((t) => t.name);
 
   write(join(DOCS, 'reference/processor-catalogue.md'), catalogue(tasks, commit, pages));
   const hw = join(DOCS, 'get-started/hardware.md');
