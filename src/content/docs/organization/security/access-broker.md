@@ -9,11 +9,7 @@ updated: 31 Dec 2026
 
 Access Broker stands in front of an app or API. It proves who is calling, checks each request against your authorisations, adds the secret the app needs, and writes down what it decided. Clients change only the host name they call. Nothing is installed on them, and they never hold the app's secret.
 
-:::note[Pro and Business]
-Access Broker is included in Enterprise. Pro and Business cannot add it in Billing yet. This note goes away when they can.
-:::
-
-Open it at **Access Broker** in the product switcher ([access-broker.vulnes.is](https://access-broker.vulnes.is)). It is included in Enterprise. An owner, admin or developer sets it up; other members see the apps they can open, their own requests and their own log.
+Open it at **Access Broker** in the product switcher ([access-broker.vulnes.is](https://access-broker.vulnes.is)). It is included in Enterprise and self-hosted, and an [add-on](#what-it-costs) for Pro and Business. An owner, admin or developer sets it up; other members see the apps they can open, their own requests and their own log.
 
 ## Set it up
 
@@ -227,6 +223,14 @@ What an approval for good does depends on who manages the authorisations:
 Each log record holds a hash of the one before it, so a record that was changed or taken out breaks the chain. Under **Logs**, an owner, admin or developer can choose **Check the log**. It reads every record that is stored, and says how many are as they were written, or names the first one that is not.
 
 The check cannot see whether the newest records were taken away. It ends with a record number and a hash: keep them. If a later check ends at a lower number, or the record with that number has another hash, the log was changed.
+
+## What it costs
+
+On Pro and Business, Access Broker costs US$7 for each active identity in a calendar month (UTC), billed after the month ends.
+
+An identity is active when a person or machine signed in and was let through to an app at least once in the month. How often does not matter. These do not count: refused requests, callers without a sign-in, Connection check, and an owner who looks at an app as somebody else.
+
+In the month you buy it, only use after the purchase counts. **Settings** shows the number for this month so far.
 
 ## How soon a change works
 
