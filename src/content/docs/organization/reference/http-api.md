@@ -106,6 +106,6 @@ Base URL: `https://www.vulnes.is/api/site/v1/`. Paths below are written from `/v
 
 | Method | Path | Explained in |
 |---|---|---|
-| GET | `/v1/onboarding/{product}` (`resolve`, `factory`, `guardian`) | [Get started and Overview](/organization/get-started/waiting-for-you/) |
+| GET | `/v1/onboarding/{product}` (`resolve`, `factory`, `guardian`, `packageFirewall`, `aiFirewall`, `malscan`) | [Get started and Overview](/organization/get-started/waiting-for-you/) |
 | GET, PUT | `/v1/me/preferences` (`persona`, `lastProduct`) | [Navigation, settings and preferences](/organization/get-started/settings-and-preferences/) |
 

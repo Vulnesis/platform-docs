@@ -3,8 +3,8 @@ title: Get started and Overview
 nav: Get started and Overview
 description: The landing page after sign-in, Get started while you set up, then Overview. Onboarding steps for each role and how they are counted.
 order: 1.6
-sources: [vdb-site/api/internal/onboarding/catalogue.go, vdb-site/api/internal/onboarding/ledger.go, vdb-site/api/internal/handler/onboarding.go, vdb-site/api/internal/handler/onboarding_signals.go, vdb-site/docs/onboarding-api.md, resolve-console/src/pages/resolve/home.vue, console-kit/src/shared/onboarding.ts, console-kit/src/composables/useHomeEntry.ts]
-checked: [vdb-site@0f27d544, resolve-console@72e7bae, console-kit@c02fd999]
+sources: [vdb-site/api/internal/onboarding/catalogue.go, vdb-site/api/internal/onboarding/ledger.go, vdb-site/api/internal/handler/onboarding.go, vdb-site/api/internal/handler/onboarding_signals.go, vdb-site/api/internal/handler/onboarding_products.go, vdb-site/docs/onboarding-api.md, resolve-console/src/pages/resolve/home.vue, console-kit/src/shared/onboarding.ts, console-kit/src/composables/useHomeEntry.ts]
+checked: [vdb-site@5555ecbd, resolve-console@72e7bae, console-kit@c02fd999]
 updated: 31 Dec 2026
 ---
 
@@ -61,6 +61,18 @@ The Software Factory and Guardian have their own Get started and Overview pages,
 
 Without a Keleustes Sandbox (and below Pro), the Software Factory page explains the product and links to **Keleustes Sandboxes**, where one is bought. Without the Guardian add-on, the Guardian page shows its offer.
 
+## Package Firewall, AI Firewall and Malscan
+
+The first entry of each product's menu says **Get started**, with the steps done so far, until the product is set up, and **Overview** after that.
+
+| Product | Page | Step | Done when |
+|---|---|---|---|
+| Package Firewall | `/resolve/package-firewall` | Connect a registry | an ecosystem policy or a mirror exists, or a package has been checked |
+| | | Install a package through it | a request has been checked |
+| AI Firewall | `/resolve/ai-firewall` | Add a model provider | a provider is added |
+| | | Send a request through it | a request is in the log |
+| Malscan | `/resolve/malscan` | Run the first scan | a Malscan run has finished, or a malware scan report has arrived |
+
 ## API
 
-The page reads `GET /api/site/v1/onboarding/resolve` (and `/factory`, `/guardian`), and saves the home page role with `PUT /api/site/v1/me/preferences`. Any member may read them. See the [HTTP API](/organization/reference/http-api/).
+The page reads `GET /api/site/v1/onboarding/resolve` (and `/factory`, `/guardian`, `/packageFirewall`, `/aiFirewall`, `/malscan`), and saves the home page role with `PUT /api/site/v1/me/preferences`. Any member may read them. See the [HTTP API](/organization/reference/http-api/).
