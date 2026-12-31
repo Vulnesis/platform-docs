@@ -3,7 +3,7 @@ title: Access Broker
 description: Put your internal apps and APIs behind one address that checks every request, attaches the secret from your vault and records each decision.
 order: 3
 sources: [vdb-site/docs/access-broker.md, vdb-site/api/internal/handler/access_api.go, vdb-site/api/internal/handler/access_requests.go, smart-access-broker/docs/hosted.md, smart-access-broker/docs/threat-model.md, config-schemas/schemas/AccessApp.schema.json, config-schemas/schemas/AccessRule.schema.json, config-schemas/schemas/AccessAuthMethod.schema.json, config-schemas/schemas/AccessIdentity.schema.json]
-checked: [vdb-site@4e58c19, smart-access-broker@3e8f11b, config-schemas@b624cf8]
+checked: [vdb-site@042ba9d, smart-access-broker@2318eed, config-schemas@d6125e5]
 updated: 31 Dec 2026
 ---
 
@@ -47,7 +47,17 @@ An app accepts one or more of these. Except for a Vulnesis account, a sign-in wo
 | Key in a header, signed request (HMAC) | | The key or signature | The name in the method |
 | No sign-in | Not asked | Not asked | Nothing: only authorisations for anonymous callers apply |
 
-When a person signs in with an SSH, Nostr or SQRL key, or a Bluesky account or DID, that nobody is linked to, the page shows the value to link. They can send it to you.
+When a person signs in with an SSH, Nostr or SQRL key, or a Bluesky account or DID, that nobody is linked to, the page shows the value to link. They can send it to you, or [ask for access](#answer-a-request-for-access) from the same page.
+
+### OpenID Connect and Tailscale
+
+Your provider needs a redirect address. Each sign-in method has its own, which ends with the method's name:
+
+```
+https://access.vulnes.is/.access/callback/<your organisation id>/<name of the method>
+```
+
+Open the method under **Sign-in methods** to copy the whole address. Register it at the provider exactly as shown. When you rename a method, its address changes too.
 
 ### SAML
 
@@ -92,8 +102,8 @@ curl "https://$host$path" -H "X-Access-Time: $time" -H "X-Access-Nonce: $nonce" 
 |---|---|
 | Get started, later Overview | The setup steps that are left. When all are done, the page is called Overview and shows what waits for an answer |
 | My apps | A tile for each app you can open, and the apps you may ask for |
-| Requests | Members who were refused and ask for access |
-| Identities | Who used the broker and when, and the keys and accounts linked to a member or service account |
+| Requests | People who were refused and ask for access |
+| Identities | Who used the broker and when, what each one does, and the keys and accounts linked to a member or service account |
 | Authorisations | Who may do what, in which app, from where |
 | Apps | The apps, their addresses and the state of each address |
 | Logs | Each decision, with the authorisation and the checks behind it |
@@ -108,6 +118,24 @@ curl "https://$host$path" -H "X-Access-Time: $time" -H "X-Access-Nonce: $nonce" 
 ## See it work with Connection check
 
 Every organisation has one app from the start: **Connection check**. Open it from **My apps**. It runs each check that your own apps get, and shows what each one found: the lists, the sign-in, the authorisation and the log record. It sends nothing on, and changes nothing. You can hide its tile in your browser, and an owner can choose in Settings who sees it.
+
+Every member may open it, without an authorisation. A deny list still refuses them.
+
+## Know the caller in your app
+
+The broker tells your app who is calling in the header `X-Vulnesis-Access-Identity`, a signed JWT. Choose what it holds in **Settings**, under **What apps are told**. Check it before you trust it, because an app that can be reached without the broker could get a header that somebody made up:
+
+| Check | Value |
+|---|---|
+| Algorithm | `EdDSA` (Ed25519) |
+| `iss` | `https://access.vulnes.is/.access/org/<your organisation id>` |
+| Keys | The issuer, followed by `/.well-known/jwks.json` |
+| `aud` | The address of your app that you gave the broker, without a path, such as `https://wiki.example.com` |
+| `exp` | Not passed |
+
+Each organisation has its own issuer and key. Compare `iss` with your own, and do not take it from the token. The organisation id is in the redirect address of an OpenID Connect method.
+
+While an owner [looks at the app as somebody else](#look-before-you-answer), the token also has `"preview": true`, and `act` names the owner.
 
 ## Lists
 
@@ -147,7 +175,42 @@ An owner changes these; everybody can read them.
 
 Six kinds hold every setting: [`AccessApp`](/platform-iac/kinds/access-app/), [`AccessProvider`](/platform-iac/kinds/access-provider/), [`AccessAuthMethod`](/platform-iac/kinds/access-auth-method/), [`AccessIdentity`](/platform-iac/kinds/access-identity/), [`AccessRule`](/platform-iac/kinds/access-rule/) and [`AccessList`](/platform-iac/kinds/access-list/). They need the [`vulnesis/resolve` provider](/platform-iac/terraform/) 0.2.0 or later, or the [CLI](/platform-iac/cli/apply/) 0.17.0 or later. Binding a list to chosen apps (`apps` on `AccessList`) needs provider 0.3.0 or CLI 0.18.0. To start from what you have, open **Platform IaC** in Access Broker and choose **Download**.
 
+## Add many people from a file
+
+An owner or admin can upload a list under **Identities**, **Upload a list**. It is a CSV, YAML or JSON file with one row for each email address, at most 500 rows and 512 KB. You see every problem, with its line and how to fix it, and every change before anything is stored.
+
+| Column | Value |
+|---|---|
+| `email` | Needed |
+| `role` | `member`, `developer` or `owner`. Empty means `member` for somebody new, and no change for the others. `admin` is refused |
+| `groups` | Names to use in authorisations, with `;` between them in a CSV file |
+| `protocol` | Empty for a Vulnesis account, or `oidc`, `saml`, `ssh`, `nostr`, `sqrl`, `wireguard`, `bluesky`, `did` or `custom` |
+| `issuer`, `subject`, `accountEmail`, `publicKey` | What the protocol needs: `issuer` and `subject` or `accountEmail` for `oidc`, `issuer` and `subject` for `saml`, `publicKey` for `ssh`, `nostr`, `sqrl` and `wireguard`, `subject` for the rest |
+
+```csv
+email,role,groups,protocol,issuer,subject,accountEmail,publicKey
+jo@example.com,developer,engineering;on-call,oidc,https://login.example.com,00u1abcd,,
+```
+
+People who are new get the normal invitation. A file only adds: it never removes somebody who is not in it. Nobody can change their own role with a file, and an admin cannot lower an owner. All owners hear of each owner that an upload makes.
+
+## See what somebody does
+
+Open a person or service account under **Identities** to see the apps they use, when, from which countries and networks, and how they sign in, over 90 days. What is new in the last seven days stands at the top, such as a first visit from another country, or many more refusals than before. Members see their own.
+
 ## Answer a request for access
+
+A person who is refused can ask for access on that page, with a message. This also works for somebody whose key or account nobody is linked to. You can link that account to a member, invite the person, or reject the request.
+
+Under **Requests**, open a request to see the message, who asks and how they proved it, and every check that ran.
+
+### Look before you answer
+
+Under **See the app with this access**, an owner can pick how much to allow and choose **See it as them**. The app opens as that person would see it if you said yes. You can only read, and it ends after 15 minutes, or when somebody answers the request. The person gets a message that you looked, and the log names both of you. An app with its own sign-in shows its sign-in page.
+
+An app that changes something when a page is only opened, such as a sign-out link, does so here too, as that person.
+
+### What an approval does
 
 An owner or admin can allow the refused path, its folder or the whole app, for good or until a date. An owner can also give access for up to 24 hours. That is not configuration, so it never shows as drift.
 
@@ -159,6 +222,12 @@ What an approval for good does depends on who manages the authorisations:
 | managed as code, with [Drift protection](/platform-iac/guides/drift-protection/) on | No authorisation is written. You get the snippet to add to your code, and the request closes when that code is applied |
 | managed as code, with Drift protection off | The same snippet. You can also apply it at once, and it then shows as drift |
 
+## Check that nobody changed the log
+
+Each log record holds a hash of the one before it, so a record that was changed or taken out breaks the chain. Under **Logs**, an owner, admin or developer can choose **Check the log**. It reads every record that is stored, and says how many are as they were written, or names the first one that is not.
+
+The check cannot see whether the newest records were taken away. It ends with a record number and a hash: keep them. If a later check ends at a lower number, or the record with that number has another hash, the log was changed.
+
 ## How soon a change works
 
 A change normally reaches the hosted broker within about a minute. A person who loses access can keep an open session for about that long.
@@ -168,5 +237,6 @@ A change normally reaches the hosted broker within about a minute. A person who 
 - HTTP, WebSocket, server-sent events and gRPC over HTTP. No other TCP protocols.
 - When two providers fit a request equally well, or none does, the request is refused. A secret is never sent on a guess.
 - The log holds the names of query fields, not their values, and never a token or secret.
+- The broker adds the secret to the request, so the app sees it. An app that repeats request headers in its answers, such as a debug page, shows the secret to the caller.
 
 To run the broker on your own host instead, see [Access Broker on-prem](/onprem/networking/access-broker/).
