@@ -4,7 +4,7 @@ description: Container file rules, the ELF binary pass, rootfs and image archive
 order: 1
 sources: [cli/cmd/specialized_scans.go, cli/cmd/binary_scan.go, cli/cmd/container_sources.go, cli/cmd/scan.go, cli/internal/scan/detector.go, cli/internal/sast/rules/vnx-docker-001.rego, cli/internal/sast/rules/vnx-docker-008.rego]
 checked: [cli@c77a7656d]
-updated: 23 Dec 2026
+updated: 31 Dec 2026
 ---
 
 `vulnesis containers` runs three passes over `--path`:
@@ -18,6 +18,9 @@ It is equivalent to:
 ```bash
 vulnesis scan --enable-containers --no-licenses --no-sast --no-sca --no-secrets --no-iac
 ```
+
+> [!IMPORTANT] Needs CLI 0.18.1 or later
+> On 0.18.0, a container or IaC scan with SAST turned off (`--only containers`, `--only iac`, `--skip sast` or `--no-sast`) ran no container or IaC rules, found nothing and exited 0.
 
 followed by the binary and source passes. The rule pass alone decides the exit code; the other two report errors to stderr and never change it.
 
