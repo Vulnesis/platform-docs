@@ -5,8 +5,8 @@ description: "Classifies stored reference URLs as exploit, sighting, fix, adviso
 order: 907
 group: "Scoring, lifecycle and enrichment"
 sources: ["processors.json@7c297161", "https://www.exploit-db.com"]
-checked: ["vdb-manager@0186262c", "vdb-api@eb3f16f"]
-updated: "24 Dec 2026"
+checked: ["vdb-manager@4dd32ad8", "vdb-api@eb3f16f"]
+updated: "01 Jan 2027"
 recommendedSchedule: "*/15 * * * *"
 rawEndpoint: "`/v2/exploits/{exploitUuid}/archive`"
 ---
@@ -28,7 +28,7 @@ This processor walks the reference URLs that other processors already stored for
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `6ca6c55edd09`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `4dd32ad8d2a2`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -51,7 +51,7 @@ Reference URLs and the labels on them are passed through, tagged with the source
 |---|---|---|
 | Reference URL host and path | `type` (`exploit`, `sighting`, `fix`, `advisory`, `discussion`), `referenceSource` | `/v2/exploits/{identifier}` |
 | Exploit-DB catalogue title | `title` | `/v2/vuln/{identifier}/exploits`, `/v2/exploits/{identifier}` |
-| Exploit-DB catalogue author, date, platform, type; the raw exploit's headers fill only what it lacks | `datePublished`, `platform`, `category` | `/v2/vuln/{identifier}/exploits` |
+| Exploit-DB catalogue author, date, platform, type; the raw exploit's headers fill only what it lacks, never the date | `datePublished`, `platform`, `category` | `/v2/vuln/{identifier}/exploits` |
 | Exploit-DB raw body, GitHub raw file or gist | `fileSize`, `bodyContentHash`, `archiveUrl` | `/v2/vuln/{identifier}/exploits`, `/v2/exploits/{exploitUuid}/archive` |
 | Original link | `originalUrl` | `/v2/vuln/{identifier}/exploits` |
 | Vulnerability Lab `Document Title` | `title` | `/v2/exploits/{identifier}` |
@@ -64,6 +64,8 @@ Reference URLs and the labels on them are passed through, tagged with the source
 - CERT, CISA, Microsoft, Apple, Gentoo, Red Hat, Ubuntu and Debian links become `advisory`. GitHub commit, pull request and release links become `fix`; issues become `discussion`.
 - GitHub repositories whose name contains exploit, poc or cve, plus nuclei-templates and PoC-in-GitHub, are treated as exploits. Only links to a single file or a gist are downloaded and archived.
 - Without a GitHub token, links are still labelled but commit, pull request and gist lookups and gist titles are skipped.
+- One reference is archived up to 16 MiB; a larger one is recorded by its address only. A gist's files are joined in order, and a gist stored in part is logged.
+- An Exploit-DB date is the publication date Exploit-DB gives, not the date written in the exploit's header. Without one the field stays empty until a later run fills it.
 - Bodies are archived only when an object store bucket is configured. A vulnerability that failed or was interrupted, including a failed Exploit-DB or Vulnerability Lab fetch, is tried again on later runs, up to three attempts, using at most a fifth of each batch; after that it waits for its normal refresh. If the Exploit-DB catalogue cannot be read, the run goes on with the exploit headers alone.
 - The repository-name rule is coarse. A repository called "cve-tracker" is labelled an exploit, and a real PoC in a neutrally named repository is missed unless the link points at a file.
 - Most exploit records created here carry nothing but a URL. Counting them as exploit evidence overstates maturity compared with archived PoC code.

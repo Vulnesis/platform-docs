@@ -47,7 +47,7 @@ All 166 enabled processors on their published schedules. These are upper bounds:
 | Peak concurrent memory requests | 40 GiB |
 | Largest single task | 1 vCPU, 7 GiB |
 
-Current at vdb-manager `6ca6c55edd09`; the live values are in [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json). A processor budget below the peak is safe: runs that do not fit wait for capacity, as long as the budget is at least the largest single task.
+Current at vdb-manager `4dd32ad8d2a2`; the live values are in [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json). A processor budget below the peak is safe: runs that do not fit wait for capacity, as long as the budget is at least the largest single task.
 <!-- /processors-json:generated -->
 
 By default each processor runs with its CPU and memory as both request and limit, so the quota (`PROCESSORS_CPU`, `PROCESSORS_MEMORY` in onprem-k3s, or your own scheduler's limits) decides how many run at once. Runs that would exceed it wait until capacity frees, up to each run's deadline. The quota must be at least the largest single task, or that task never starts.

@@ -5,8 +5,8 @@ description: "SUSE Linux Enterprise and openSUSE security advisories from SUSE's
 order: 315
 group: "Linux distributions"
 sources: ["processors.json@7c297161", "https://ftp.suse.com/pub/projects/security/csaf/"]
-checked: ["vdb-manager@7c297161", "vdb-api@eb3f16f"]
-updated: "31 Dec 2026"
+checked: ["vdb-manager@4dd32ad8", "vdb-api@eb3f16f"]
+updated: "01 Jan 2027"
 recommendedSchedule: "30 */6 * * *"
 rawEndpoint: "none"
 ---
@@ -28,7 +28,7 @@ rawEndpoint: "none"
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `6ca6c55edd09`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `4dd32ad8d2a2`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -62,6 +62,7 @@ SUSE marks its CSAF documents TLP:WHITE with a SUSE copyright notice and publish
 - An advisory whose URL answers 403, 404 or 410 is stored as a placeholder with state `DEFERRED`.
 - The processor uses `changes.csv` to fetch only advisories that are new or changed since its last fetch, so in-place revisions are picked up. If `changes.csv` is unavailable it falls back to skipping every advisory already stored, and revisions are missed for that run.
 - The index hash is recorded only after a complete pass, so a run cut short by its time limit leaves the remaining advisories due for the next run.
+- A record lists the advisory's own links (notice, announcement, e-mail), that CVE's page, references and fix links, and the VEX document. Other CVEs' pages, the advisory-wide bug list and the ratings page are left out. Records stored earlier keep their longer lists.
 - Affected products carry no version fields. The fixed package build is embedded in the product name (package, version and SUSE product), and `product_status.fixed` is not read.
 - Several advisories often list the same CVE (one per product line), but there is one `suse` record per CVE, so the most recently stored advisory's products and references are the ones you see.
 

@@ -5,8 +5,8 @@ description: "Checks each CVE for a ProjectDiscovery Nuclei template and Exploit
 order: 809
 group: "Exploits and detection content"
 sources: ["processors.json@7c297161", "https://github.com/projectdiscovery/nuclei-templates"]
-checked: ["vdb-manager@0186262c", "vdb-api@0eee17f"]
-updated: "24 Dec 2026"
+checked: ["vdb-manager@4dd32ad8", "vdb-api@0eee17f"]
+updated: "01 Jan 2027"
 recommendedSchedule: "0 * * * *"
 rawEndpoint: "`/v2/exploits/{exploitUuid}/archive`"
 ---
@@ -28,7 +28,7 @@ This processor walks the CVEs already in your VDB and asks two places whether a 
 | AI | receives the LLM gateway, decision model settings and keys, all optional; see [AI](/onprem/components/ai/) |
 | Runs as | uid 65532, non-root |
 
-Current at vdb-manager `6ca6c55edd09`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
+Current at vdb-manager `4dd32ad8d2a2`. The values change with each release: read the task's entry in the live [processors.json](https://vulnes.is/marketing/downloads/onprem-k3s/processors/main.json) for the current ones.
 <!-- /processors-json:generated -->
 
 ## Source
@@ -49,7 +49,7 @@ Nuclei templates are MIT licensed; keep the copyright notice if you redistribute
 | Template path `{http,network,javascript}/cves/{year}/{CVE}.yaml` | `poc.originalUrl`, `title` (`Nuclei Template: <CVE>`) | `/v2/exploits/{identifier}` |
 | Template YAML body | `archiveUrl`, `fileSize` | `/v2/vuln/{identifier}/exploits`, `/v2/exploits/{exploitUuid}/archive` |
 | Exploit-DB search result `id` | `poc.originalUrl` (`https://www.exploit-db.com/exploits/<id>`) | `/v2/exploits/{identifier}` |
-| Exploit-DB raw header `Title`, `Author`, `Date`, `Platform`, `Type` | `title`, `poc.author`, `poc.datePublished`, `poc.platform`, `poc.category` | `/v2/exploits/{identifier}` |
+| Exploit-DB raw header `Title`, `Author`, `Platform`, `Type` | `title`, `poc.author`, `poc.platform`, `poc.category` | `/v2/exploits/{identifier}` |
 | Exploit-DB raw text | `archiveUrl` | `/v2/vuln/{identifier}/exploits`, `/v2/exploits/{exploitUuid}/archive` |
 
 ## Processing conditions and source shortcomings
@@ -58,7 +58,7 @@ Nuclei templates are MIT licensed; keep the copyright notice if you redistribute
 - The Nuclei check runs only for `CVE-` ids with a year between 2000 and 2099, and only under the `http`, `network` and `javascript` directories. Templates filed elsewhere in the repository (for example `code`, `file`, `dns` or `ssl`) are not found. `GHSA-` ids get only the Exploit-DB search.
 - The template is matched by file name only; it is not parsed, so no severity, tags or matcher details are stored.
 - An Exploit-DB answer that is not the expected JSON (such as a bot challenge page), or a search or file fetch that fails, fails that id. Failed ids are tried again on later runs, up to three attempts, using at most a fifth of each batch.
-- Exploit-DB entries keep the title, type, platform, author, date, port and verified flag from the search answer; the raw file's header fills only what the answer lacks.
+- Exploit-DB entries keep the title, type, platform, author, date, port and verified flag from the search answer; the raw file's header fills only what the answer lacks. The date (`poc.datePublished`) is never taken from the header, which holds when the author wrote the exploit.
 - Exploit records that other processors already wrote for the CVE are linked to it as well.
 - Bodies are archived only when an object store bucket is configured; otherwise the record holds the URL alone.
 - Exploit-DB hits fill the reference's `exploitDb*` columns (id, author, date, platform, type, port, verified), so they appear in the `exploitdb` filter on `/v2/exploits` and the `exploitDb` block of `/v2/exploits/{identifier}`. A Nuclei hit is stored as a `NUCLEI` reference with the template URL and as an exploit record, which `/v2/exploits/{identifier}` returns.
