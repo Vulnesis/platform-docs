@@ -4,8 +4,8 @@ nav: "Access Broker"
 description: "Put rules and a log in front of Headlamp, Traefik, Garage, netdata, the status page and your apps, without handing the browser their secrets."
 order: 8
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/nix/modules/access-broker.nix", "onprem-k3s/scripts/access-broker"]
-checked: ["onprem-k3s@cb59a50"]
-updated: "31 Dec 2026"
+checked: ["onprem-k3s@5c731c1"]
+updated: "02 Jan 2027"
 ---
 The Access Broker stands in front of apps. For every request it finds out who asks, checks your rules, attaches the app's own secret and logs the decision. The browser never holds the secret, and the app needs no change. It is off by default.
 
@@ -32,6 +32,8 @@ It then serves these on the host's tunnel address, to the peers in your host fil
 
 > [!CAREFUL] Every peer is a cluster administrator
 > With Headlamp behind the broker, every WireGuard peer in the host file is a full administrator of the cluster, with no further login, and the broker holds that credential. List only machines for which that is right.
+
+A peer with [`netdata = false`](/onprem/observability/netdata-access/#wireguard) does not get netdata through the broker either, and the refusal is in [the log](#the-log). The rule goes by device, not person: of two peers with one `email`, one can be let in and the other not. With `netdata = false` on every peer, nobody gets in.
 
 `just headlamp`, `just status-page` and `just netdata` go over SSH and not through the broker, so they work when it is down.
 

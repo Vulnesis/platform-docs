@@ -4,7 +4,7 @@ nav: "Netdata access"
 description: "Turn on the Netdata dashboard, what its licence allows, and four ways to open it: an SSH tunnel, WireGuard, your tailnet, or Netdata Cloud."
 order: 3
 sources: ["onprem-k3s/nix/modules/observability.nix", "onprem-k3s/nix/modules/wireguard.nix", "onprem-k3s/scripts/netdata-dashboard", "onprem-k3s/justfile"]
-checked: ["onprem-k3s@36ec4cc"]
+checked: ["onprem-k3s@5c731c1"]
 updated: "02 Jan 2027"
 ---
 Netdata collects metrics and raises alerts from the first install. Its web dashboard is off until you accept its licence, which is separate from Netdata's own and is not open source.
@@ -127,6 +127,8 @@ onprem.wireguard.peers = [
 
 `netdata` is true by default and applies at the next `just nixos-switch`. A peer you add by hand with `wg set` has the tunnel at once, but Netdata refuses it until it is listed in the host file and switched.
 
+The setting also holds for Netdata through the [Access Broker](/onprem/networking/access-broker/). It closes Netdata only: a peer that [Headlamp signs in without its token](/onprem/observability/cluster/#without-the-token-over-wireguard) is a cluster administrator and can still reach the host's metrics through the cluster.
+
 ### Before you start
 
 - WireGuard is enabled on the host and your peer connects ([Break-glass access](/onprem/networking/break-glass/)).
@@ -143,7 +145,7 @@ onprem.wireguard.peers = [
 - The dashboard loads.
 - From another machine on the LAN, a request to port 19999 on the host's address gets no answer.
 
-To keep the dashboard off the tunnel for every peer, set `onprem.observability.netdata.wireguard` to false and run `just nixos-switch`. Peers then open it with `just netdata`, with the SSH alias's `HostName` set to the host's tunnel address.
+To keep the dashboard off the tunnel for every peer, set `onprem.observability.netdata.wireguard` to false and run `just nixos-switch`. Peers then open it with `just netdata`, with the SSH alias's `HostName` set to the host's tunnel address. The Access Broker has its own switch, `onprem.accessBroker.netdata.enable`, which follows this setting unless your host file sets it: set true there, it keeps the broker's way open.
 
 ## Tailscale
 
