@@ -5,7 +5,7 @@ order: 9
 nav: Packages and findings
 sources: [vdb-site/docs/runtime-sensor-api.md, vdb-site/api/internal/handler/runtime.go, vdb-site/api/internal/handler/runtime_sbom.go, vdb-site/api/internal/handler/runtime_sbom_ingest.go, vdb-site/api/internal/handler/runtime_analysis_state.go, vdb-site/api/internal/handler/runtime_lifecycle.go, cli/internal/sensor/agent/metrics.go, cli/internal/sensor/inventory, cli/internal/sysinv, vdb-sca-match/distro.go, vdb-api-cyclonedx-uploads/internal/processor/pipeline.go, vdb-api-cyclonedx-uploads/internal/processor/retire.go, vdb-api-cyclonedx-uploads/internal/processor/confidence.go, vdb-manager/scripts/go-processors/internal/archtracker]
 checked: [cli@d84127e34, vdb-site@07561f7, vdb-api-cyclonedx-uploads@a804297]
-updated: 05 Nov 2026
+updated: "02 Jan 2027"
 ---
 
 A sensor reports the packages on its host when it starts, within a few minutes of a package being installed, upgraded or removed, and otherwise every `inventoryEvery` (6 hours by default): what the package manager says is installed, and which of them a running process has mapped. The site keeps the latest complete report per sensor, builds the host's SBOM from it, and checks it for vulnerabilities.
@@ -97,7 +97,7 @@ If one analysis would resolve more than half of 20 or more findings at once, not
 
 ## When a host is gone
 
-A host that stops reporting is retired: a fleet member within minutes, any other host after 30 days without a report, or a day after its device is revoked. **Retire host** on the Packages tab does it at once. A retired host leaves the sensor list and the "in memory on your hosts" answer, and once no live sensor files findings under the same repository its open findings are resolved the same way. A retired host that reports again comes back, unless its device was revoked.
+A host that stops reporting is retired: a fleet member within minutes, any other host after 30 days without a report, or a day after its device is revoked. **Retire host** on the Packages tab does it at once. A retired host leaves the sensor list and the "in memory on your hosts" answer, and once no live sensor files findings under the same repository its open findings are set to `resolved`. The host gets a CycloneDX VEX document of its own, with the state `resolved_with_pedigree` on each statement and a `pedigree` on each component that names the host, its last report and its retirement. A retired host that reports again comes back, unless its device was revoked, and is analysed again, so findings that still apply reopen.
 
 Each host keeps its latest three analysis SBOMs; older copies are deleted.
 
