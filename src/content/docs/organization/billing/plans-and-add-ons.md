@@ -4,7 +4,7 @@ description: The Resolve Platform plans and add-ons, how a locked feature answer
 order: 1
 sources: [vdb-site/docs/addons.md, vdb-site/api/internal/handler/addons.go, vdb-site/api/internal/handler/addons_checkout.go, vdb-site/api/internal/handler/billing.go, vdb-site/api/internal/handler/entitlements.go, vdb-site/api/main.go, website/src/pages/resolve/billing.vue, website/src/shared/addons.ts, website/src/shared/plan-feature-addons.json, website/src/shared/plan-feature-tiers.json, website/src/components/account-logs/billing-model.ts, cli/AGENTS.md]
 checked: [vdb-site@d2ea72f23, website@7f3b734cd, cli@v4.17.1]
-updated: "29 Dec 2026"
+updated: "02 Jan 2027"
 ---
 
 An organisation is on one Resolve Platform plan, and can add the Package Firewall, Guardian Intel+ and deeper malware analysis add-ons on top. This page covers what each one unlocks, how a locked feature answers, and where to manage billing. Everything here is on **Billing** in the Resolve Platform ([www.vulnes.is/resolve/billing](https://www.vulnes.is/resolve/billing)).
@@ -39,7 +39,7 @@ Guardian Intel+ was called SOC Intelligence; the `kind` is unchanged. It opens i
 | Feature | Floor | Add-on |
 |---|---|---|
 | Detection rule feeds | Pro | Guardian Intel+ |
-| Sensor provisioning | Pro | Guardian Intel+ |
+| Sensor provisioning | Pro | Guardian Intel+, or a Guardian ingest pack |
 | Attack surface | Business | Guardian Intel+ |
 
 The countermeasure, virtual patch and detection rule catalogues are not behind an add-on. They keep their Pro floor, and Guardian Intel+ also opens them below Pro because feeds are curated from them.
@@ -48,7 +48,7 @@ The countermeasure, virtual patch and detection rule catalogues are not behind a
 
 When Guardian Intel+ ends, published feeds are frozen, not removed: the tools fetching them keep getting the last version, nothing updates them, and the feeds page lists them as frozen with the date the add-on ended.
 
-[Guardian](/siem/) is sold separately, as an ingest pack on Business or Enterprise. See [Packs and limits](/siem/reference/packs-and-limits/).
+[Guardian](/siem/) is sold separately, as an ingest pack on Business or Enterprise. A live pack on the Business plan also opens [sensor provisioning](/virtual-patching/sensor/provisioning-profiles/), but not detection rule feeds or the attack surface. See [Packs and limits](/siem/reference/packs-and-limits/).
 
 ### When an add-on is held
 
