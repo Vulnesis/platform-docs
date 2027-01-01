@@ -40,6 +40,7 @@ An app accepts one or more of these. Except for a Vulnesis account, a sign-in wo
 | DID | Pastes a token signed with the DID's key | A signed token | The `did:key`, `did:web` or `did:plc` |
 | SQRL | Scans or opens a code with a SQRL client | | The identity key |
 | Source network | | The caller's address | Nothing: the network is one caller |
+| Web Bot Auth | | A signature with a key from a directory that you accept | The address of the key directory |
 | Key in a header, signed request (HMAC) | | The key or signature | The name in the method |
 | No sign-in | Not asked | Not asked | Nothing: only authorisations for anonymous callers apply |
 
@@ -107,6 +108,10 @@ curl "https://$host$path" -H "X-Access-Time: $time" -H "X-Access-Nonce: $nonce" 
 | Sign-in methods | How callers prove who they are |
 | Deny lists | Addresses, networks and domain names to refuse |
 | Allow lists | The only addresses and networks that may sign in |
+| Agents and services | [What works for a person or on its own](/organization/security/non-human-identities/), and who answers for it |
+| Secret Shield | [Keys that agents use without getting them](/organization/security/secret-shield/) |
+| Needs attention | Agents and keys that wait for a decision |
+| Connections | Identity providers and services where agents are looked for |
 | Platform IaC | Download your settings as Terraform, YAML or CLI commands, upload a file after a preview, and read the schemas |
 | Platform drift | Settings managed as code that differ from the code |
 | Settings | How the broker works for your organisation |
@@ -165,6 +170,7 @@ An owner changes these; everybody can read them.
 | Refusal page | The name and the help text that a refused person sees |
 | My apps | Who sees Connection check, and whether people see the apps they can ask for |
 | What apps are told | Whether an app gets the person's name and email, groups and role, in a signed header |
+| Own limits | Whether people may limit the agents that act for them. Off at the start |
 | Alerts | When to tell you about requests, repeated refusals and an app that stops answering |
 
 ## Manage it as code
@@ -228,7 +234,7 @@ The check cannot see whether the newest records were taken away. It ends with a 
 
 On Pro and Business, Access Broker costs US$7 for each active identity in a calendar month (UTC), billed after the month ends.
 
-An identity is active when a person or machine signed in and was let through to an app at least once in the month. How often does not matter. These do not count: refused requests, callers without a sign-in, Connection check, and an owner who looks at an app as somebody else.
+An identity is active when a person or machine signed in and was let through to an app at least once in the month. How often does not matter. An agent that acts for a person is that person. An agent or service on its own is one identity. Callers that are clearly no person and cannot be identified count once for each origin that they state, if you let them in. These do not count: refused requests, other callers without a sign-in, Connection check, and an owner who looks at an app as somebody else.
 
 In the month you buy it, only use after the purchase counts. **Settings** shows the number for this month so far.
 
@@ -241,6 +247,6 @@ A change normally reaches the hosted broker within about a minute. A person who 
 - HTTP, WebSocket, server-sent events and gRPC over HTTP. No other TCP protocols.
 - When two providers fit a request equally well, or none does, the request is refused. A secret is never sent on a guess.
 - The log holds the names of query fields, not their values, and never a token or secret.
-- The broker adds the secret to the request, so the app sees it. An app that repeats request headers in its answers, such as a debug page, shows the secret to the caller.
+- The broker adds the secret to the request, so the app sees it. An app that repeats request headers in its answers, such as a debug page, shows the secret to the caller. [Secret Shield](/organization/security/secret-shield/) takes its keys out of answers.
 
 To run the broker on your own host instead, see [Access Broker on-prem](/onprem/networking/access-broker/).

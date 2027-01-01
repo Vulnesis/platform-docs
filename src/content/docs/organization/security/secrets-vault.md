@@ -4,7 +4,7 @@ description: The organisation's encrypted store for AI provider keys, sandbox en
 order: 1
 sources: [vdb-site/docs/secrets-vault.md, vdb-site/api/internal/handler/vault_model.go, vdb-site/api/internal/handler/vault_handlers.go, vdb-site/api/internal/handler/vault_service.go, vdb-site/api/internal/handler/vault_connectors.go, vdb-site/api/internal/messaging/catalogue.go]
 checked: [vdb-site@1a06d67]
-updated: 27 Dec 2026
+updated: 02 Jan 2027
 ---
 
 The vault is one place for the secrets Vulnesis uses on your behalf. Every value is encrypted by the Vulnesis key service before it is stored and is never shown again after you save it. Each entry says exactly where it may be used; Belai hosts, Keleustes Sandboxes and the AI Firewall read from it and keep no copy of their own.
@@ -48,6 +48,7 @@ A grant is a **surface**, an **effect** (`allow` or `deny`) and either `all` or 
 |---|---|---|
 | `pix_sandbox` | the sandbox id | Stable across relaunches |
 | `belai_host` | the host id (the page shows its hostname) | |
+| `secret_shield` | only `all` | The value goes to the service that an agent calls, and [never to the agent](/organization/security/secret-shield/). Who may use it is an authorisation in Access Broker |
 | `ai_firewall` | the principal id of the API key making the gateway request | Lets you give different people different provider keys |
 
 ### Overlaps
@@ -135,6 +136,7 @@ Example grant list for a provider key that every sandbox may use except one, and
 
 ## Related
 
+- [Secret Shield](/organization/security/secret-shield/) for keys that agents use without getting them
 - [/ai-firewall/](/ai-firewall/) for how the gateway uses provider keys
 - [Keleustes Sandboxes](/keleustes/sandboxes/managing-sandboxes/)
 - [Messaging](/organization/integrations/messaging/) for connector credentials
