@@ -4,7 +4,7 @@ description: The advisory id formats the VDB API accepts, and the package, purl,
 order: 3
 sources: [vdb-api/internal/handler/inputs_routes.go, vdb-api/internal/handler/inputs_resolve.go, vdb-api/internal/inputs/inputs.go, vdb-api/internal/handler/openapi-v2.json, cli/cmd/vdb_zz_inputs.go]
 checked: [vdb-api@4145f0a, cli@4c8c3b71c]
-updated: "29 Dec 2026"
+updated: "01 Jan 2027"
 ---
 
 ## Advisory ids
@@ -26,6 +26,13 @@ Every route with `{identifier}` in its path takes an advisory id from any family
 | TALOS | `TALOS-2023-1896` | EDB | `EDB-10102` |
 | MFSA | `MFSA2024-51` | JVNDB | `JVNDB-2023-006199` |
 | CNVD | `CNVD-2024-02713` | BDU | `BDU:2024-00390` |
+
+Some ids are all digits (6 to 12), and a bare UUID is also read as an id:
+
+```text
+/v2/vuln/199421
+/v2/vuln/775d435e-b808-4dad-b589-43999be49512
+```
 
 URL-encode ids that contain `:` or `/` when you put them in a path.
 
