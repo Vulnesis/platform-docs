@@ -5,7 +5,7 @@ description: Empty results, skipped modes, failed queries, false positives and s
 order: 4
 sources: [cli/internal/reachability/scanner.go, cli/internal/reachability/discovery.go, cli/internal/reachability/engine.go, cli/cmd/vdb_reachability.go, cli/cmd/cli_sca.go]
 checked: [cli@4c8c3b7]
-updated: 02 Nov 2026
+updated: 01 Jan 2027
 ---
 
 ## `0 direct, 0 transitive (0 queries)`
@@ -14,7 +14,9 @@ The VDB has no tree-sitter query for this CVE yet. Recent CVEs and distribution-
 
 ## Queries ran, nothing matched
 
-`queries_run` is above zero and both lists are empty. In a scan the verdict is `unreachable`, which the Resolve Platform triages as `not_affected` (`code_not_reachable`). Check for reflection or dynamic dispatch before relying on it.
+`queries_run` is above zero and both lists are empty. In a scan the verdict is `unreachable`, and the finding stays `under_investigation` in the Resolve Platform. Check how your code calls the package, including reflection and dynamic dispatch, before you [triage](/vulnerability-management/findings/triage/) it as `not_affected`. Without the installed packages there is less to match, so install dependencies first.
+
+Before CLI v0.19.1 a scan dropped every query match and reported `unreachable`. Upgrade and scan again.
 
 ## `direct skipped: install directory for <eco>/<pkg> not found`
 

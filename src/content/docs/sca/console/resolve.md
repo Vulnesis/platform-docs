@@ -5,7 +5,7 @@ description: How an uploaded scan becomes findings in Resolve, the Supply chain 
 order: 1
 sources: [vdb-site/api/main.go, vdb-site/api/internal/handler/findings.go, vdb-site/api/internal/handler/finding_triage.go, vdb-site/api/internal/handler/scanner_results.go, vdb-site/api/internal/handler/attack_surface.go, website/src/router/public-routes.ts, website/src/shared/findings-workbench.ts, vdb-api/internal/handler/cli_persist.go, vdb-api/internal/handler/v2_cli_sca_reachability.go, vdb-api/internal/handler/v2_cli_finalize.go]
 checked: [vdb-site@1a06d67, website@ad775f3, vdb-api@4145f0a]
-updated: 02 Nov 2026
+updated: 01 Jan 2027
 ---
 
 A scan run while signed in to an organisation is recorded as an ingestion snapshot. Community and unauthenticated scans are not recorded.
@@ -15,7 +15,7 @@ A scan run while signed in to an organisation is recorded as an ingestion snapsh
 | CLI request | Handled by | Records |
 |---|---|---|
 | `POST /v2/cli.sca` | VDB API | The snapshot, scanner run, findings, dependencies and the scan environment (git context, CI, host) |
-| `POST /v2/cli.sca-reachability` | VDB API, after the CLI has answered | Reachability results. `unreachable` sets triage to `not_affected` with `code_not_reachable`; `direct`, `transitive` and `semantic` set `affected`. Writes OpenVEX and re-merges the stored SBOM. |
+| `POST /v2/cli.sca-reachability` | VDB API, after the CLI has answered | Reachability results. `direct`, `transitive` and `semantic` set triage to `affected`; `unreachable` leaves it `under_investigation`. Writes OpenVEX and re-merges the stored SBOM. |
 | `POST /v2/cli.finalize` | VDB API, after the CLI has answered | The gate results and the exit code, on the scan environment |
 | `POST /v2/cli.insights` | VDB API | The dependency graph report behind `/resolve/graph` |
 

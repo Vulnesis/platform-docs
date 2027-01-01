@@ -5,7 +5,7 @@ description: How vulnesis sca and vdb vuln check whether vulnerable code in an i
 order: 1
 sources: [cli/cmd/cli_sca.go, cli/cmd/vdb_reachability.go, cli/cmd/vdb.go, cli/cmd/scan.go, cli/internal/reachability/scanner.go, cli/internal/reachability/symbol_match.go, cli/internal/report/build.go, vdb-api/internal/handler/v2_cli_sca_reachability.go]
 checked: [cli@4c8c3b7, vdb-api@4145f0a]
-updated: 02 Nov 2026
+updated: 01 Jan 2027
 ---
 
 A version match says a package is affected. Reachability asks whether the vulnerable code is on disk in the version you installed, and whether anything in your repository calls it.
@@ -35,6 +35,8 @@ The VDB derives tree-sitter S-expression queries from each advisory's affected s
 | `semantic` | No queries exist, but the advisory's affected routine, file or module names appear in your source | `referenced` |
 | (empty) | No queries and no symbol hit, or the queries could not run | none |
 
+`direct` shows that the vulnerable code is in the installed package, not that your project uses it. `unreachable` shows that no query matched, not that the code cannot be reached.
+
 `semantic` comes from a name-matching fallback that runs when the VDB has no tree-sitter query for a CVE. It is weaker evidence than an AST match: the package's own name often matches any import. It is shown, but it does not count for `--filter reachable` and does not move a package into the `action` group.
 
 A `reachable` signal moves a package into the `action` group. See [Result groups](/sca/scanning/output/#result-groups).
@@ -45,24 +47,24 @@ The scan posts verdicts to `/v2/cli.sca-reachability` after it has answered (the
 
 | Verdict | Triage state set |
 |---|---|
-| `unreachable` | `not_affected`, justification `code_not_reachable` |
+| `unreachable` | `under_investigation` |
 | `direct`, `transitive`, `semantic` | `affected` |
 
-A CVE whose queries did not run is not posted, so it stays `under_investigation` rather than being closed.
+A CVE whose queries did not run is not posted, so it also stays `under_investigation`. A verdict never sets `not_affected`: only your decision does, [triaged](/vulnerability-management/findings/triage/) in the Resolve Platform or recorded in `.vulnesis/memory.yaml`.
 
 ## What a match means
 
 Tree-sitter is syntactic. It does not resolve types and never runs code.
 
 - **A match is not proof of exploitability.** A query for `_.template(x)` also matches a `template` method on any other object called `_`. Read the `captures` before marking a finding affected.
-- **No match is a strong signal, not a guarantee.** Reflection (`obj[name]()`), dynamic dispatch, code generation and framework wiring can reach a symbol the query cannot see. Treat "no match" in Spring, Rails or Django code with care.
+- **No match is not proof.** A query describes the vulnerable code in the library, and your code can reach it through a public function the query does not name. Reflection (`obj[name]()`), dynamic dispatch, code generation and framework wiring also hide calls, so treat "no match" in Spring, Rails or Django code with care.
 
 | Affected package is | Transitive match | Reading |
 |---|---|---|
 | direct | yes | Treat as affected |
-| direct | no | Defensible `not_affected`, after checking for dynamic calls |
+| direct | no | Check how your code calls the package before you record `not_affected` |
 | transitive | yes | Unusual. The match is probably in another dependency's code. |
-| transitive | no | Strong `not_affected` signal |
+| transitive | no | Check how the parent package calls it before you record `not_affected` |
 
 ## Single vulnerability lookups
 
