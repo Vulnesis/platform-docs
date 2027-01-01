@@ -7,7 +7,7 @@ checked: [vdb-site@d2ea72f23, website@7f3b734cd, cli@v4.17.1]
 updated: "02 Jan 2027"
 ---
 
-An organisation is on one Resolve Platform plan, and can add the Package Firewall, Guardian Intel+ and deeper malware analysis add-ons on top. This page covers what each one unlocks, how a locked feature answers, and where to manage billing. Everything here is on **Billing** in the Resolve Platform ([www.vulnes.is/resolve/billing](https://www.vulnes.is/resolve/billing)).
+An organisation is on one Resolve Platform plan, and can add the Package Firewall, Guardian Intel+, deeper malware analysis and Access Broker add-ons on top. This page covers what each one unlocks, how a locked feature answers, and where to manage billing. Everything here is on **Billing** in the Resolve Platform ([www.vulnes.is/resolve/billing](https://www.vulnes.is/resolve/billing)).
 
 ## Plans
 
@@ -33,6 +33,7 @@ An add-on is its own Stripe subscription, bought on top of the plan. Enterprise 
 | Package Firewall | `package_firewall` | $125 / month | Every Package Firewall registry except the pkg.go.dev API (`go-dev`) and the AUR (`aur`), which are free on every plan |
 | Guardian Intel+ | `soc_intelligence` | $399 / month | Attack surface, detection rule feeds and sensor provisioning |
 | Deeper malware analysis | `malscan_detonation` | $65 / month | Up to 500 [submitted files](/malware/guides/submit-a-file/) a month are run to see what they do. Any plan |
+| Access Broker | `access_broker` | US$7 for each active identity in a month | [Access Broker](/organization/security/access-broker/#what-it-costs), on Pro and Business. Billed after the month ends |
 
 Guardian Intel+ was called SOC Intelligence; the `kind` is unchanged. It opens its features on any plan, Community included, and a plan above the floor still needs it. Enterprise includes it. Below the floor you get the floor's caps (one feed per format, as on Pro).
 
