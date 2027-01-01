@@ -21,7 +21,7 @@ export const GROUPS = [
   ['Campaigns', 'Time-boxed remediation work across repositories.', ['Campaign']],
   ['Package firewall', 'What the package firewall lets through.', ['PackageFirewallPolicy', 'PackageList']],
   ['AI firewall', 'What the AI firewall lets models and agents do.', ['AiFirewallPolicy', 'AiProvider', 'AiGovernanceList']],
-  ['Access Broker', 'Who can open your apps and APIs through the [Access Broker](/organization/security/access-broker/).', ['AccessApp', 'AccessProvider', 'AccessAuthMethod', 'AccessIdentity', 'AccessRule', 'AccessList']],
+  ['Access Broker', 'Who can open your apps and APIs through the [Access Broker](/organization/security/access-broker/).', ['AccessApp', 'AccessProvider', 'AccessAuthMethod', 'AccessIdentity', 'AccessRule', 'AccessList', 'AccessConnection', 'AccessProgram', 'AccessHost', 'AccessHostProfile', 'AccessHostMethod']],
   ['Malware', 'Indicators of compromise the organization manages.', ['MalwareIoc']],
   ['Factory', 'Software Factory settings, workflows, triggers, schedules and budgets.', ['FactorySettings', 'FactoryWorkflow', 'FactoryTrigger', 'FactorySchedule', 'FactoryBudget']],
   ['AI libraries', 'Belai agents, crews and library items.', ['AgentProfile', 'Crew', 'LibraryItem']],
@@ -347,6 +347,47 @@ The server does not store this kind. \`vulnesis license\` and \`vulnesis scan --
 
 - Needs the [Access Broker](/organization/security/access-broker/) for your organization. Without it, plan lists the document as skipped and nothing is written.
 - The broker uses a change within two minutes.`,
+  },
+
+  AccessConnection: {
+    sources: ['vdb-site/api/internal/config/access.go'],
+    after: `## How apply treats it
+
+- Needs the [Access Broker](/organization/security/access-broker/) for your organization. Without it, plan lists the document as skipped and nothing is written.
+- The credential is named by its [\`VaultEntry\`](/platform-iac/kinds/vault-entry/). The document never holds the value.
+- It reads first. What happens with an agent that goes around the broker is your choice in \`direct\`. See [Non-human identities](/organization/security/non-human-identities/).`,
+  },
+
+  AccessProgram: {
+    sources: ['vdb-site/api/internal/config/access.go'],
+    after: `## How apply treats it
+
+- Needs the [Access Broker](/organization/security/access-broker/) for your organization. Without it, plan lists the document as skipped and nothing is written.
+- It counts on hosts with Ringfence, the part of the Access Broker that runs on computers and servers. Without Ringfence for your organization nothing uses it.`,
+  },
+
+  AccessHost: {
+    sources: ['vdb-site/api/internal/config/access.go'],
+    after: `## How apply treats it
+
+- Needs the [Access Broker](/organization/security/access-broker/) for your organization. Without it, plan lists the document as skipped and nothing is written.
+- It counts on hosts with Ringfence, the part of the Access Broker that runs on computers and servers. Without Ringfence for your organization nothing uses it.`,
+  },
+
+  AccessHostProfile: {
+    sources: ['vdb-site/api/internal/config/access.go'],
+    after: `## How apply treats it
+
+- Needs the [Access Broker](/organization/security/access-broker/) for your organization. Without it, plan lists the document as skipped and nothing is written.
+- It counts on hosts with Ringfence, the part of the Access Broker that runs on computers and servers. Without Ringfence for your organization nothing uses it.`,
+  },
+
+  AccessHostMethod: {
+    sources: ['vdb-site/api/internal/config/access.go'],
+    after: `## How apply treats it
+
+- Needs the [Access Broker](/organization/security/access-broker/) for your organization. Without it, plan lists the document as skipped and nothing is written.
+- It counts on hosts with Ringfence, the part of the Access Broker that runs on computers and servers. Without Ringfence for your organization nothing uses it.`,
   },
 
   VexSource: {
