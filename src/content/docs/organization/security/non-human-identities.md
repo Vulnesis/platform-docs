@@ -81,7 +81,7 @@ This page groups what is waiting by what to do about it:
 
 An owner can switch on **own limits** under **Settings**, **General**. Everybody can then limit the agents that act for them, under **My apps**: the same as you, only read, or nothing. It is off at the start.
 
-A stricter limit counts within about two minutes. To give an agent more again, the person signs in afresh with a passkey or a second factor, because an agent that runs under their account could press the button too. When you switch own limits off, the ones that exist stay, and an owner can lift them.
+A stricter limit counts within about two minutes. To give an agent more again, the person signs in afresh with a passkey or a second factor, because an agent that runs under their account could press the button too. A limit holds for an agent that its sign-in names. One that is known only by its user agent can call itself something else, and then the limit no longer fits it. Where that matters, let agents only read in the provider. When you switch own limits off, the ones that exist stay, and an owner can lift them.
 
 ## Connections
 
