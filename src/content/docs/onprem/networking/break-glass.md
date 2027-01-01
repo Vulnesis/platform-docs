@@ -5,7 +5,7 @@ description: "Reach the host from off-site over WireGuard: host and peer setting
 order: 7
 sources: ["onprem-k3s/nix/modules/wireguard.nix", "onprem-k3s/docs/operator-manual.md"]
 checked: ["onprem-k3s@d1c0cf9"]
-updated: "30 Dec 2026"
+updated: "02 Jan 2027"
 ---
 WireGuard gives an administrator a private path to the host's SSH, status page and Netdata dashboard from anywhere. It is the break-glass route when you are off-site or the usual management network is unavailable, and the recommended route across a WAN. One UDP port is exposed; SSH is not.
 
@@ -43,7 +43,7 @@ Set these in the host file, then run `just nixos-switch`.
 | `onprem.wireguard.address` | `10.77.0.1/24` | the host's tunnel address and the tunnel subnet |
 | `onprem.wireguard.listenPort` | `51820` | the UDP port |
 | `onprem.wireguard.privateKeyFile` | `/var/lib/wireguard/wg0.key` | the host's private key, generated on first start; it never leaves the host |
-| `onprem.wireguard.peers` | none | one entry per administrator: `name`, `publicKey` (`PEER_PUBLIC_KEY`) and `allowedIPs` (`PEER_TUNNEL_IP/32`) |
+| `onprem.wireguard.peers` | none | one entry per administrator: `name`, `publicKey` (`PEER_PUBLIC_KEY`) and `allowedIPs` (`PEER_TUNNEL_IP/32`); `netdata = false` [keeps a peer off Netdata](/onprem/observability/netdata-access/#wireguard) |
 
 Choose a tunnel subnet that does not overlap your LAN, the peers' networks, or the cluster ranges `10.42.0.0/16` and `10.43.0.0/16`.
 

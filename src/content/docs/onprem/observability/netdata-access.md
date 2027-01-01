@@ -5,7 +5,7 @@ description: "Turn on the Netdata dashboard, what its licence allows, and four w
 order: 3
 sources: ["onprem-k3s/nix/modules/observability.nix", "onprem-k3s/nix/modules/wireguard.nix", "onprem-k3s/scripts/netdata-dashboard", "onprem-k3s/justfile"]
 checked: ["onprem-k3s@36ec4cc"]
-updated: "27 Dec 2026"
+updated: "02 Jan 2027"
 ---
 Netdata collects metrics and raises alerts from the first install. Its web dashboard is off until you accept its licence, which is separate from Netdata's own and is not open source.
 
@@ -116,7 +116,16 @@ The first three need the [dashboard on](#quick-start). Netdata Cloud does not. S
 
 ## WireGuard
 
-With the [dashboard on](#quick-start), access over the tunnel is on by default when WireGuard is on. Every listed peer can open the dashboard at the host's tunnel address, without an SSH session. The host firewall opens port 19999 on `wg0` only, and Netdata answers only the host itself and the listed peers. The dashboard has no sign-in, so a peer you added only for SSH can open it too and read the host's metrics.
+With the [dashboard on](#quick-start), access over the tunnel is on by default when WireGuard is on. Every listed peer can open the dashboard at the host's tunnel address, without an SSH session, unless its entry sets `netdata` to false. The host firewall opens port 19999 on `wg0` only, and Netdata answers only the host itself and the peers allowed here. The dashboard has no sign-in, so set `netdata = false` for a peer that should not read the host's metrics, such as a device added only for SSH:
+
+```nix
+onprem.wireguard.peers = [
+  { name = "laptop"; publicKey = "..."; allowedIPs = [ "10.77.0.2/32" ]; }
+  { name = "phone"; publicKey = "..."; allowedIPs = [ "10.77.0.3/32" ]; netdata = false; }
+];
+```
+
+`netdata` is true by default and applies at the next `just nixos-switch`. A peer you add by hand with `wg set` has the tunnel at once, but Netdata refuses it until it is listed in the host file and switched.
 
 ### Before you start
 
@@ -134,7 +143,7 @@ With the [dashboard on](#quick-start), access over the tunnel is on by default w
 - The dashboard loads.
 - From another machine on the LAN, a request to port 19999 on the host's address gets no answer.
 
-To keep the dashboard off the tunnel, set `onprem.observability.netdata.wireguard` to false and run `just nixos-switch`. Peers then open it with `just netdata`, with the SSH alias's `HostName` set to the host's tunnel address.
+To keep the dashboard off the tunnel for every peer, set `onprem.observability.netdata.wireguard` to false and run `just nixos-switch`. Peers then open it with `just netdata`, with the SSH alias's `HostName` set to the host's tunnel address.
 
 ## Tailscale
 

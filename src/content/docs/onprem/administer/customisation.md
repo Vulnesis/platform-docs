@@ -5,7 +5,7 @@ description: "Every onprem-k3s setting a site can change, with its NixOS option,
 order: 2
 sources: ["onprem-k3s/nix/modules/default.nix", "onprem-k3s/config/example.env", "onprem-k3s/hosts/example.nix", "onprem-k3s/nix/modules/wireguard.nix", "onprem-k3s/nix/modules/status.nix", "onprem-k3s/nix/modules/pgfast.nix"]
 checked: ["onprem-k3s@5edb2a6"]
-updated: "31 Dec 2026"
+updated: "02 Jan 2027"
 ---
 A site customises the reference deployment through one file: `hosts/<name>.nix` on NixOS, or `config/<name>.env` on other Linux. This page lists the settings a site changes. [Install step 3](/onprem/install/3-configure/) says which to set first.
 
@@ -238,7 +238,7 @@ The `onprem.sandbox.*` options and their `SANDBOX_*` variables are listed in [Sa
 | `onprem.wireguard.address` | `10.77.0.1/24` | the host's tunnel address and subnet |
 | `onprem.wireguard.listenPort` | 51820 | the UDP port, opened in the host firewall |
 | `onprem.wireguard.privateKeyFile` | `/var/lib/wireguard/wg0.key` | the host's key, generated on first start |
-| `onprem.wireguard.peers` | none | administrators allowed in: `name`, `publicKey`, `allowedIPs` |
+| `onprem.wireguard.peers` | none | administrators allowed in: `name`, `publicKey`, `allowedIPs`, and `netdata` (default true) for [Netdata access](/onprem/observability/netdata-access/#wireguard) |
 
 See [Break-glass access](/onprem/networking/break-glass/).
 
