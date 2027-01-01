@@ -5,7 +5,7 @@ description: How vulnesis sca and vdb vuln check whether vulnerable code in an i
 order: 1
 sources: [cli/cmd/cli_sca.go, cli/cmd/vdb_reachability.go, cli/cmd/vdb.go, cli/cmd/scan.go, cli/internal/reachability/scanner.go, cli/internal/reachability/symbol_match.go, cli/internal/report/build.go, vdb-api/internal/handler/v2_cli_sca_reachability.go]
 checked: [cli@4c8c3b7, vdb-api@4145f0a]
-updated: 01 Jan 2027
+updated: 02 Jan 2027
 ---
 
 A version match says a package is affected. Reachability asks whether the vulnerable code is on disk in the version you installed, and whether anything in your repository calls it.
@@ -51,7 +51,7 @@ From CLI v0.20.1, `vulnesis sca` also says what your own code does with each vul
 | `imported` | `imported` | Your code imports the package |
 | `no_import` | `no import seen`, on direct dependencies | No import in your own code. Another package may still use it. |
 
-Code usage is information for you, not a reachability verdict: it changes no triage state, VEX statement or gate.
+Code usage is information for you, not a reachability verdict: it changes no triage state, VEX statement or gate. For a scan recorded in your organisation, the [finding page](/sca/console/resolve/#pages) in the Resolve Platform shows it under **In your code**.
 
 It reads JavaScript, TypeScript (also in `.vue`, `.svelte` and `.astro` files), Python, Go, Rust, Java, PHP, Ruby and C#. Kotlin, Scala, Groovy, notebooks, ERB, Haml, Slim, MDX and templ are not parsed: when one of them names the package, the finding says nothing instead of "no import seen". F# and VB are not read. A finding also says nothing when usage could not be checked.
 

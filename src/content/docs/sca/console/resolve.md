@@ -5,7 +5,7 @@ description: How an uploaded scan becomes findings in Resolve, the Supply chain 
 order: 1
 sources: [vdb-site/api/main.go, vdb-site/api/internal/handler/findings.go, vdb-site/api/internal/handler/finding_triage.go, vdb-site/api/internal/handler/scanner_results.go, vdb-site/api/internal/handler/attack_surface.go, website/src/router/public-routes.ts, website/src/shared/findings-workbench.ts, vdb-api/internal/handler/cli_persist.go, vdb-api/internal/handler/v2_cli_sca_reachability.go, vdb-api/internal/handler/v2_cli_finalize.go]
 checked: [vdb-site@1a06d67, website@ad775f3, vdb-api@4145f0a]
-updated: 01 Jan 2027
+updated: 02 Jan 2027
 ---
 
 A scan run while signed in to an organisation is recorded as an ingestion snapshot. Community and unauthenticated scans are not recorded.
@@ -15,7 +15,7 @@ A scan run while signed in to an organisation is recorded as an ingestion snapsh
 | CLI request | Handled by | Records |
 |---|---|---|
 | `POST /v2/cli.sca` | VDB API | The snapshot, scanner run, findings, dependencies and the scan environment (git context, CI, host) |
-| `POST /v2/cli.sca-reachability` | VDB API, after the CLI has answered | Reachability results. `direct`, `transitive` and `semantic` set triage to `affected`; `unreachable` leaves it `under_investigation`. Writes OpenVEX and re-merges the stored SBOM. |
+| `POST /v2/cli.sca-reachability` | VDB API, after the CLI has answered | Reachability results. `direct`, `transitive` and `semantic` set triage to `affected`; `unreachable` leaves it `under_investigation`. Writes OpenVEX and re-merges the stored SBOM. From CLI v0.20.1 it also stores each finding's [code usage](/sca/reachability/overview/#code-usage), which changes no triage state. |
 | `POST /v2/cli.finalize` | VDB API, after the CLI has answered | The gate results and the exit code, on the scan environment |
 | `POST /v2/cli.insights` | VDB API | The dependency graph report behind `/resolve/graph` |
 
@@ -32,7 +32,9 @@ The snapshot link is printed at the end of the run (on stderr when stdout carrie
 | Quality gate | `/resolve/quality-gate` |
 | Safe Harbour, including container curation | `/resolve/safe-harbour` (`?lens=containers`) |
 
-All under https://www.vulnes.is. The finding page shows the CVE, scores, exploits, recorded defences, Vulnesis proof of concept, reachability, VEX, how the package was introduced, artefacts, history and internet exposure (attack surface). `/resolve/container-curation` redirects to the Safe Harbour container lens.
+All under https://www.vulnes.is. The finding page's **In your code** card shows the finding's [code usage](/sca/reachability/overview/#code-usage) (**Function used**, **Imported** or **No import seen**) and, for the first two, the first file and line when known. It is absent when usage was not checked.
+
+The finding page shows the CVE, scores, exploits, recorded defences, Vulnesis proof of concept, reachability, VEX, how the package was introduced, artefacts, history and internet exposure (attack surface). `/resolve/container-curation` redirects to the Safe Harbour container lens.
 
 ## Filters
 
