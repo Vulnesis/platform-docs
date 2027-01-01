@@ -5,7 +5,7 @@ description: The terminal views, the --output targets for CycloneDX and the JSON
 order: 3
 sources: [cli/cmd/scan.go, cli/internal/scanopts/surface.go, cli/internal/report/options.go, cli/internal/report/model.go, cli/internal/report/build.go, cli/internal/report/json.go, cli/internal/report/views.go, cli/internal/report/not_compared.go]
 checked: [cli@c77a7656d]
-updated: "29 Dec 2026"
+updated: "01 Jan 2027"
 ---
 
 ## `--output`
@@ -39,7 +39,7 @@ Snapshot links for the Resolve Platform are printed to stderr when stdout carrie
 }
 ```
 
-Every package carries its group, its fix and, for each advisory, the verdict and the working behind it. Advisories ruled out by version are kept under `ruledOut`.
+Every package carries its group, its fix and, for each advisory, the verdict and the working behind it. From CLI v0.20.1 an advisory also has `codeUsage` and `codeUsageAt` (absent when not checked), and the SBOM has the properties `vulnetix:code-usage` and `vulnetix:code-usage-at`. See [Code usage](/sca/reachability/overview/#code-usage). Advisories ruled out by version are kept under `ruledOut`.
 
 ## Result groups
 
@@ -98,7 +98,7 @@ None of these changes what is found, what goes into JSON or CycloneDX, or the ex
 | `--color` | `auto`, `always`, `never` | `auto` |
 | `--ascii` | | Plain ASCII symbols |
 | `--width` | columns | terminal width, or `COLUMNS` |
-| `-v`, `-vv` | | More detail. `-v` stops folding duplicate problems. |
+| `-v`, `-vv` | | More detail. `-v` stops folding duplicate problems and adds an `in code` line ([code usage](/sca/reachability/overview/#code-usage)). |
 
 `--filter reachable` matches `direct` and `transitive` reachability. The `semantic` signal (the package is referenced by name) is shown as `referenced` and does not count as reachable. See [Reachability](/sca/reachability/overview/).
 

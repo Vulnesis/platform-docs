@@ -41,6 +41,33 @@ The VDB derives tree-sitter S-expression queries from each advisory's affected s
 
 A `reachable` signal moves a package into the `action` group. See [Result groups](/sca/scanning/output/#result-groups).
 
+## Code usage
+
+From CLI v0.20.1, `vulnesis sca` also says what your own code does with each vulnerable package:
+
+| Value | Shown as | Meaning |
+|---|---|---|
+| `function_used` | `function used` | Your code calls a function that the advisory names |
+| `imported` | `imported` | Your code imports the package |
+| `no_import` | `no import seen`, on direct dependencies | No import in your own code. Another package may still use it. |
+
+Code usage is information for you, not a reachability verdict: it changes no triage state, VEX statement or gate.
+
+It reads JavaScript, TypeScript (also in `.vue`, `.svelte` and `.astro` files), Python, Go, Rust, Java, PHP, Ruby and C#. Kotlin, Scala, Groovy, notebooks, ERB, Haml, Slim, MDX and templ are not parsed: when one of them names the package, the finding says nothing instead of "no import seen". F# and VB are not read. A finding also says nothing when usage could not be checked.
+
+The check stops after 30 seconds, and `--reachability off` turns it off.
+
+| You see | Use it to |
+|---|---|
+| `function used` | Start here: open the file and line, then upgrade or mitigate |
+| `imported` | Check whether your code takes untrusted input to the package |
+| `no import seen` | Check whether the dependency can be removed, or what else loads it |
+
+```bash
+vulnesis sca --explain lodash   # the "in code" line gives the first file and line
+vulnesis sca -o report.json     # codeUsage and codeUsageAt on each advisory
+```
+
 ## What the Resolve Platform does with it
 
 The scan posts verdicts to `/v2/cli.sca-reachability` after it has answered (the write does not hold the exit). In the Resolve Platform:
