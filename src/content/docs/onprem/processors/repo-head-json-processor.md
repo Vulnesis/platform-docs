@@ -6,13 +6,10 @@ order: 815
 group: "Exploits and detection content"
 sources: ["processors.json@6ca6c55e", "vdb-manager/scripts/go-processors/cmd/repo-head-json-processor"]
 checked: ["vdb-manager@6ca6c55e"]
-updated: "31 Dec 2026"
+updated: "02 Jan 2027"
 rawEndpoint: "none"
 ---
 `repo-head-json-processor` watches the default branch of public GitHub repositories that the database knows, and queues each new commit range for [code-change-git-processor](/onprem/processors/code-change-git-processor/).
-
-> [!NOTE] Not in release 1.0.0
-> The code change tables come with the next [on-prem release](/onprem/install/images/#releases). Without them a run ends at once with "the database has no code change tables yet": disable it with `PROCESSORS_DISABLED` to save the runs.
 
 ## At a glance
 

@@ -5,7 +5,7 @@ description: "Connect your own LLM gateway, SystemOne decision models and embedd
 order: 5
 sources: ["processors.json@7c297161", "onprem-k3s/docs/ai-gateway.md", "onprem-k3s/secrets.tsv", "onprem-k3s/config/example.env", "onprem-k3s/scripts/ai-routing", "vdb-api/internal/admincli/routing.go"]
 checked: ["vdb-manager@6ca6c55e", "onprem-k3s@ca99ae9"]
-updated: "31 Dec 2026"
+updated: "02 Jan 2027"
 ---
 AI is optional and off by default. Without it, every processor still imports its source; AI adds inferred fields on top (weaknesses, ATT&CK techniques, affected versions, detection content, cloud resource mappings) and guards one heuristic. Vulnesis-hosted AI is never used on a self-hosted install: you point the processors at a gateway you run. The VDB API makes no AI calls.
 
@@ -45,9 +45,6 @@ onprem-k3s installs one gateway, the optional [AI Firewall](/onprem/components/a
 - A Cloudflare AI Gateway URL (`gateway.ai.cloudflare.com`) is the one special case: the token goes in `cf-aig-authorization`, Workers AI ids keep a `workers-ai/` prefix, and `AI_MODELS_API_KEY_<PROVIDER>` is forwarded as the provider key.
 
 ## Model routing
-
-> [!NOTE] Not in release 1.0.0
-> Routing needs the `main` images of the VDB API and the processors, or the next on-prem release.
 
 By default each activity asks the one model in the table above. A route is a list of models that an activity takes instead, so it can prefer a free model and fall back to a paid one, or send decisions to another provider than text. Declare routes in a JSON file, `AI_ROUTING_FILE` (`onprem.processors.ai.routing` on NixOS), then run `just up ai-routing processors`:
 

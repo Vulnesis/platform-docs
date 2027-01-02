@@ -9,9 +9,6 @@ updated: "02 Jan 2027"
 ---
 The Access Broker stands in front of apps. For every request it finds out who asks, checks your rules, attaches the app's own secret and logs the decision. The browser never holds the secret, and the app needs no change. It is off by default.
 
-> [!NOTE] Not in release 1.0.0
-> The broker's image comes with the next [on-prem release](/onprem/install/images/#releases).
-
 ## Turn it on
 
 With [WireGuard](/onprem/networking/break-glass/) on, add to the host file and run `just nixos-switch`:
