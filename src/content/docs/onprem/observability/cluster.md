@@ -81,6 +81,10 @@ onprem.observability.headlamp.operations.addresses.api = [
 
 The parts are `database`, `api`, `object-store`, `package-firewall`, `ai-firewall`, `notifications` and `status`. `public` is true unless you set it to false. Everyone who can sign in to Headlamp sees these entries, so put no secret in them.
 
+### Monitoring
+
+What [Beszel](/onprem/observability/beszel/) sees of the host, read once a minute: CPU, memory and disk, how many checks pass, and one list of what needs attention: alerts, failing checks with the reason, failed services, containers and drives that are not well. It links to Beszel, and to Netdata when that is on. It changes nothing.
+
 ### The Access page
 
 Access lists every way in and every credential the install uses, in one place. It shows no value and changes nothing itself: for each item it gives the line for the host file or the command to run, and opens the page that manages a key.
@@ -272,6 +276,6 @@ A task shown as `suspended: needs KEY` is waiting for a credential: see [install
 
 ## Related
 
-- [Netdata](/onprem/observability/netdata/): the host under the cluster.
+- [Beszel](/onprem/observability/beszel/): the host under the cluster, and the containers with their history.
 - [Checks](/onprem/observability/checks/): what to run and when.
 - [Management plane](/onprem/networking/management-plane/): how these commands reach the host.

@@ -4,8 +4,8 @@ nav: "Overview"
 description: "The three network planes of a self-hosted install: runtime, management and break glass, with every port, direction and default state."
 order: 1
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/nix/modules/host.nix", "onprem-k3s/nix/modules/wireguard.nix"]
-checked: ["onprem-k3s@d1c0cf9"]
-updated: "28 Dec 2026"
+checked: ["onprem-k3s@38c71a6"]
+updated: "02 Jan 2027"
 ---
 Traffic to and from the host falls into three planes. Keeping them separate means an outage in one does not lock you out of the others.
 
@@ -30,7 +30,8 @@ Traffic to and from the host falls into three planes. Keeping them separate mean
 | 51820 UDP | in | break glass | WireGuard | closed unless `onprem.wireguard.enable` is set |
 | 7844 TCP and UDP | out | runtime | [Cloudflare Tunnel](/onprem/networking/cloudflare-tunnel/) connector | only with `onprem.tunnel.enable` |
 | 6443 TCP | none | management | the Kubernetes API | closed to the network; reached through SSH |
-| 19999 TCP | in, on `wg0` only | management | Netdata | reached by SSH tunnel; open to WireGuard peers when `onprem.wireguard.enable` is set |
+| 8085 TCP | in, on `wg0` only | management | Beszel | reached by SSH tunnel; open to WireGuard peers when `onprem.wireguard.enable` is set |
+| 19999 TCP | in, on `wg0` only | management | Netdata, when on | reached by SSH tunnel; open to WireGuard peers when `onprem.wireguard.enable` is set |
 | 8080 TCP | in, on `wg0` only | management | Headlamp | reached by SSH tunnel; open to WireGuard peers when `onprem.wireguard.enable` is set |
 | 443 TCP | out | runtime | registry, manifest, certificate authority, data sources, your AI endpoints | must be allowed |
 | 8099 TCP | host to workstation | management | the first-boot SSH key page | only during [install step 2](/onprem/install/2-host/) |

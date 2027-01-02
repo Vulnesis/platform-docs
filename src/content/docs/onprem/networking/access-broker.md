@@ -1,10 +1,10 @@
 ---
 title: "Access Broker"
 nav: "Access Broker"
-description: "Put rules and a log in front of Headlamp, Traefik, Garage, netdata, the status page and your apps, without handing the browser their secrets."
+description: "Put rules and a log in front of Headlamp, Beszel, Traefik, Garage, netdata, the status page and your apps, without handing the browser their secrets."
 order: 8
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/nix/modules/access-broker.nix", "onprem-k3s/scripts/access-broker"]
-checked: ["onprem-k3s@5c731c1"]
+checked: ["onprem-k3s@38c71a6"]
 updated: "02 Jan 2027"
 ---
 The Access Broker stands in front of apps. For every request it finds out who asks, checks your rules, attaches the app's own secret and logs the decision. The browser never holds the secret, and the app needs no change. It is off by default.
@@ -28,14 +28,15 @@ It then serves these on the host's tunnel address, to the peers in your host fil
 | Status page | `http://10.77.0.1:8090` | it is served over WireGuard | logs who opened it. There is still no login |
 | Traefik dashboard | `http://10.77.0.1:8083` | the broker is on | holds its login; read only |
 | Garage's web admin | `http://10.77.0.1:8084` | the broker is on | holds a token that only reads, or the full one for [its admins](#garages-web-admin) |
+| Beszel | `http://10.77.0.1:8085` | it is served over WireGuard | holds the key without which Beszel does not answer the broker |
 | netdata | `http://10.77.0.1:19999` | [its dashboard](/onprem/observability/netdata-access/) is served over WireGuard | holds the key without which the dashboard does not answer on the tunnel |
 
 > [!CAREFUL] Every peer is a cluster administrator
 > With Headlamp behind the broker, every WireGuard peer in the host file is a full administrator of the cluster, with no further login, and the broker holds that credential. List only machines for which that is right.
 
-A peer with [`netdata = false`](/onprem/observability/netdata-access/#wireguard) does not get netdata through the broker either, and the refusal is in [the log](#the-log). The rule goes by device, not person: of two peers with one `email`, one can be let in and the other not. With `netdata = false` on every peer, nobody gets in.
+A peer with [`netdata = false`](/onprem/observability/netdata-access/#wireguard) does not get netdata through the broker either, nor one with [`beszel = false`](/onprem/observability/beszel/#open-it) Beszel, and the refusal is in [the log](#the-log). The rule goes by device, not person: of two peers with one `email`, one can be let in and the other not. With the setting false on every peer, nobody gets in.
 
-`just headlamp`, `just status-page` and `just netdata` go over SSH and not through the broker, so they work when it is down.
+`just headlamp`, `just beszel`, `just status-page` and `just netdata` go over SSH and not through the broker, so they work when it is down.
 
 ## Garage's web admin
 
@@ -56,7 +57,7 @@ Give the broker other ports first, and the addresses you use now keep working:
 onprem.accessBroker = { enable = true; headlamp.port = 8081; status.port = 8092; netdata.port = 19997; };
 ```
 
-Each page has `enable` and `port` under `onprem.accessBroker.headlamp`, `status`, `traefik`, `garage` and `netdata`. The broker uses port 19998 of the tunnel address for netdata, so keep that one free.
+Each page has `enable` and `port` under `onprem.accessBroker.headlamp`, `status`, `traefik`, `garage`, `beszel` and `netdata`. The broker uses port 19998 of the tunnel address for Beszel and netdata, so keep that one free.
 
 ## Who a peer is
 

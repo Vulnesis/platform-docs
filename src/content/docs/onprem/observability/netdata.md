@@ -4,12 +4,15 @@ nav: "Netdata"
 description: "What Netdata collects on a self-hosted host, the charts and alerts to watch for Postgres and the processors, how long history is kept, and its settings."
 order: 2
 sources: ["onprem-k3s/nix/modules/observability.nix", "onprem-k3s/nix/modules/maintenance.nix", "onprem-k3s/nix/modules/wireguard.nix"]
-checked: ["onprem-k3s@36ec4cc"]
-updated: "30 Dec 2026"
+checked: ["onprem-k3s@38c71a6"]
+updated: "02 Jan 2027"
 ---
-Netdata runs on every NixOS host. It collects per-second metrics for the host and each container, keeps their history on the host, and raises alerts from built-in rules. Its web dashboard has a [separate licence](/onprem/observability/netdata-access/#the-dashboards-licence) and is off until you accept it: run [`just netdata-dashboard`](/onprem/observability/netdata-access/#quick-start). [Netdata access](/onprem/observability/netdata-access/) shows how to open it.
+Netdata is an option beside [Beszel](/onprem/observability/beszel/), for more detail. It is off by default; `onprem.observability.netdata.enable = true` and `just nixos-switch` turn it on, and so does its dashboard. It collects per-second metrics for the host and each container, keeps their history on the host, and raises alerts from built-in rules. Its web dashboard has a [separate licence](/onprem/observability/netdata-access/#the-dashboards-licence) and is off until you accept it: run [`just netdata-dashboard`](/onprem/observability/netdata-access/#quick-start). [Netdata access](/onprem/observability/netdata-access/) shows how to open it.
 
 ![Netdata's dashboard on the host, without signing in: disk reads and writes, CPU, memory, network, pressure and load for one host](/img/onprem-netdata-dashboard-v2-dark.webp)
+
+> [!NOTE] Netdata was on by default before January 2027
+> A host whose host file never named Netdata loses it at the next switch. Set `onprem.observability.netdata.enable = true` to keep it. What it collected stays on the disk.
 
 ## What it collects
 
@@ -76,7 +79,7 @@ A level stops at its size cap before its time limit on a host with many metrics.
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `onprem.observability.netdata.enable` | true | run Netdata |
+| `onprem.observability.netdata.enable` | false; true when the dashboard, `notify` or a claim token is set | run Netdata |
 | `onprem.observability.netdata.dashboard` | false | add the web dashboard. Setting it accepts [its licence](/onprem/observability/netdata-access/#the-dashboards-licence) |
 | `onprem.observability.netdata.wireguard` | follows `onprem.wireguard.enable` | with WireGuard on, serve the dashboard to its peers on the tunnel address, port 19999 |
 | `onprem.observability.netdata.claimTokenFile` | unset | a file holding a Netdata Cloud claim token |

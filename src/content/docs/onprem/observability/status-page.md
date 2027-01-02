@@ -31,7 +31,7 @@ On your workstation, with `HOST` set to the host's SSH alias, run `just status-p
 
 With [`onprem.api.enable = false`](/onprem/administer/customisation/#domain-tls-and-access), the four API checks are left out. They are in `api.yaml`; a `checks.yaml` of your own replaces them too, so do not name them again in another file, as the page does not start with two checks of one name.
 
-The checks run inside the cluster, so they report on the services themselves. For the path from outside, use `just verify-from-here`. For processors use `just proc status`, for backups `just backup status`, and for disks [Netdata](/onprem/observability/netdata/).
+The checks run inside the cluster, so they report on the services themselves. For the path from outside, use `just verify-from-here`. For processors use `just proc status`, for backups `just backup status`, and for disks [Beszel](/onprem/observability/beszel/).
 
 ## Commands
 

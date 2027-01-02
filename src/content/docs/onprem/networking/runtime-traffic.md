@@ -34,6 +34,7 @@ The host and its pods connect outbound over HTTPS, and use your network's DNS an
 | The manifest URL (`vulnes.is` by default) | install, upgrade, and every 6 hours on NixOS | `processors.json` |
 | `docker.io`, `ghcr.io`, `github.com`, `k3s.io` and the other public sources of the platform components | install, upgrade and `just verify` | k3s, CloudNativePG and Postgres, Garage, cert-manager, the backup plugin and mirror image, Headlamp, and the small images the checks run |
 | `cache.nixos.org` and `github.com` | each build of a NixOS host | system packages |
+| `proxy.golang.org`, `sum.golang.org` and `registry.npmjs.org` | the first build of a NixOS host with [Beszel](/onprem/observability/beszel/), and after an update of it | its source packages, as the host compiles it |
 | `web.archive.org` | a build that compiles Netdata, with [its dashboard](/onprem/observability/netdata-access/#what-the-build-needs) on | the pinned dashboard release |
 | `acme-v02.api.letsencrypt.org` | certificate issue and renewal, with `acme` | certificates |
 | `api.cloudflare.com` | certificate issue and renewal, with validation by DNS | the validation records |

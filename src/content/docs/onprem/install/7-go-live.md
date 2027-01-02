@@ -56,4 +56,4 @@ curl -fsS -H "Authorization: ApiKey UUID:API_KEY" "https://api.example.com/v2/pa
 
 ## Next
 
-[Production readiness](/onprem/install/readiness/). [Netdata](/onprem/observability/netdata/) and the [status page](/onprem/observability/status-page/) show how the host is doing.
+[Production readiness](/onprem/install/readiness/). [Beszel](/onprem/observability/beszel/) and the [status page](/onprem/observability/status-page/) show how the host is doing.

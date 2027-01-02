@@ -4,10 +4,10 @@ nav: "Break-glass access"
 description: "Reach the host from off-site over WireGuard: host and peer settings, IPv4 port forwarding and IPv6 firewall rules on your router, checks and recovery."
 order: 7
 sources: ["onprem-k3s/nix/modules/wireguard.nix", "onprem-k3s/docs/operator-manual.md"]
-checked: ["onprem-k3s@d1c0cf9"]
+checked: ["onprem-k3s@38c71a6"]
 updated: "02 Jan 2027"
 ---
-WireGuard gives an administrator a private path to the host's SSH, status page and Netdata dashboard from anywhere. It is the break-glass route when you are off-site or the usual management network is unavailable, and the recommended route across a WAN. One UDP port is exposed; SSH is not.
+WireGuard gives an administrator a private path to the host's SSH, status page and monitoring pages from anywhere. It is the break-glass route when you are off-site or the usual management network is unavailable, and the recommended route across a WAN. One UDP port is exposed; SSH is not.
 
 The host listens. Each administrator's workstation is a peer that dials in. A peer can change networks and the tunnel follows it.
 

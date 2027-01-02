@@ -4,7 +4,7 @@ nav: "Customisation"
 description: "Every onprem-k3s setting a site can change, with its NixOS option, config variable and default, and how to switch each optional feature on or off."
 order: 2
 sources: ["onprem-k3s/nix/modules/default.nix", "onprem-k3s/config/example.env", "onprem-k3s/hosts/example.nix", "onprem-k3s/nix/modules/wireguard.nix", "onprem-k3s/nix/modules/status.nix", "onprem-k3s/nix/modules/pgfast.nix"]
-checked: ["onprem-k3s@5edb2a6"]
+checked: ["onprem-k3s@38c71a6"]
 updated: "02 Jan 2027"
 ---
 A site customises the reference deployment through one file: `hosts/<name>.nix` on NixOS, or `config/<name>.env` on other Linux. This page lists the settings a site changes. [Install step 3](/onprem/install/3-configure/) says which to set first.
@@ -36,7 +36,7 @@ Apply a change with `just nixos-switch` on NixOS, or `just up` on other Linux. O
 | All processors | scheduled | | `onprem.stack.processors = false` |
 | Processor manifest refresh | every 6 hours | `onprem.stack.processorsInterval` | pin `processorsTag` to a commit |
 
-WireGuard, Tailscale, Netdata, Headlamp and the `onprem.stack` options exist on NixOS hosts only.
+WireGuard, Tailscale, Beszel, Netdata, Headlamp and the `onprem.stack` options exist on NixOS hosts only.
 
 ## Host
 
@@ -216,7 +216,8 @@ One address serves every organization on the host, and a running gateway uses a 
 |---|---|---|---|
 | `onprem.notify.enable` | `NOTIFY_ENABLE` | true | run the notify service and point the processors at it |
 | `onprem.notify.rulesDir` | `NOTIFY_RULES_DIR` | `/etc/onprem-k3s/notify` | the directory of rule files on the host |
-| `onprem.notify.hostEnvFile` | `NOTIFY_HOST_ENV` | `/etc/onprem-k3s/notify-host.env` | where the service's address and token are written for senders on the host, such as Netdata |
+| `onprem.notify.hostEnvFile` | `NOTIFY_HOST_ENV` | `/etc/onprem-k3s/notify-host.env` | where the service's address and token are written for senders on the host, such as Beszel and Netdata |
+| `onprem.observability.beszel.notify` | none | as `onprem.notify.enable` | send Beszel's alerts through the notify service. See [Host alerts](/onprem/observability/alerts/#beszel) |
 | `onprem.observability.netdata.notify` | none | false | send Netdata's host alerts through the notify service; needs `onprem.notify.enable`. See [Host alerts](/onprem/observability/alerts/) |
 | `onprem.observability.events.notify` | none | as `onprem.notify.enable` | send the cluster's events to the notify service. See [Events as notifications](/onprem/observability/cluster/#events-as-notifications) |
 | `onprem.observability.events.envFile` | none | `onprem.notify.hostEnvFile` | the address and token of a notify service that runs elsewhere |
@@ -255,7 +256,7 @@ The tunnel's run token is the credential `CLOUDFLARE_TUNNEL_TOKEN`. See [Cloudfl
 | NixOS option | Default | Meaning |
 |---|---|---|
 | `onprem.accessBroker.enable` | false | [rules and a log in front of apps](/onprem/networking/access-broker/) |
-| `onprem.accessBroker.{headlamp,status,traefik,netdata}.{enable,port}` | follow each page | which pages it serves, and on which tunnel port |
+| `onprem.accessBroker.{headlamp,status,traefik,garage,beszel,netdata}.{enable,port}` | follow each page | which pages it serves, and on which tunnel port |
 | `onprem.accessBroker.ports`, `documents` | none | your own apps, sign-in methods, people and rules |
 | `onprem.accessBroker.origin` | the first tunnel port | the broker's own address, for identity provider sign-ins |
 | `onprem.accessBroker.replicas` | 1 | each uses up to 8 Postgres connections and 512 MiB |
@@ -264,7 +265,8 @@ The tunnel's run token is the credential `CLOUDFLARE_TUNNEL_TOKEN`. See [Cloudfl
 
 | NixOS option | Default | Meaning |
 |---|---|---|
-| `onprem.observability.netdata.enable` | true | host metrics |
+| `onprem.observability.beszel.enable` | true | [the monitoring pages](/onprem/observability/beszel/): host, services, containers, checks, alerts. Its other settings are [on its page](/onprem/observability/beszel/#settings) |
+| `onprem.observability.netdata.enable` | false; true when the dashboard, `notify` or a claim token is set | more host metrics, beside Beszel |
 | `onprem.observability.netdata.dashboard` | false | Netdata's web dashboard, under [its own licence](/onprem/observability/netdata-access/#the-dashboards-licence); `just netdata-dashboard` sets it |
 | `onprem.observability.netdata.wireguard` | follows `onprem.wireguard.enable` | serve Netdata to [WireGuard peers](/onprem/observability/netdata-access/#wireguard) |
 | `onprem.observability.netdata.claimTokenFile` | unset | a Netdata Cloud claim token file |

@@ -1,13 +1,13 @@
 ---
 title: "Install on another Linux distribution"
 nav: "Other Linux"
-description: "Install without NixOS: one config file and just recipes. Headlamp, Netdata and WireGuard settings are NixOS only."
+description: "Install without NixOS: one config file and just recipes. Headlamp, Beszel, Netdata and WireGuard settings are NixOS only."
 order: 9
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/config/example.env"]
-checked: ["onprem-k3s@3934434"]
-updated: "30 Dec 2026"
+checked: ["onprem-k3s@38c71a6"]
+updated: "02 Jan 2027"
 ---
-Any distribution with systemd works. Headlamp, Netdata, WireGuard settings and the maintenance timers come with NixOS only, so here you manage the install with `just` recipes.
+Any distribution with systemd works. Headlamp, Beszel, Netdata, WireGuard settings and the maintenance timers come with NixOS only, so here you manage the install with `just` recipes.
 
 ## Before you start
 

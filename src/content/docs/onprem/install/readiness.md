@@ -18,7 +18,7 @@ The install is complete when [step 7](/onprem/install/7-go-live/) passes. It is 
 
 ## Test stability
 
-Run the install under its normal schedule for several days and watch it with [Netdata](/onprem/observability/netdata/) and [Headlamp](/onprem/observability/cluster/). [Checks](/onprem/observability/checks/) has the routine.
+Run the install under its normal schedule for several days and watch it with [Beszel](/onprem/observability/beszel/) and [Headlamp](/onprem/observability/cluster/). [Checks](/onprem/observability/checks/) has the routine.
 
 | Watch | Healthy |
 |---|---|

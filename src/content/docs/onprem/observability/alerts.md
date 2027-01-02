@@ -1,15 +1,28 @@
 ---
 title: "Host alerts as notifications"
 nav: "Host alerts"
-description: "Send Netdata's host alerts through the notification service to your chat channels, webhooks and devices: enable, route, test and turn off."
+description: "Send the host alerts of Beszel and Netdata through the notification service to your chat channels, webhooks and devices: enable, route, test and turn off."
 order: 6
 sources: ["onprem-k3s/docs/operator-manual.md", "onprem-k3s/nix/modules/observability.nix", "onprem-k3s/host/netdata-notify.conf", "onprem-k3s/scripts/notify"]
-checked: ["onprem-k3s@b211ccd"]
-updated: "17 Dec 2026"
+checked: ["onprem-k3s@38c71a6"]
+updated: "02 Jan 2027"
 ---
-Netdata raises alerts for the host: a disk filling, memory running out, a disk at its limit. With this setting, each alert is sent to the [notification service](/onprem/components/notifications/) and follows the same rules and recipients as processor events. One place then tells you about both the host and the processors.
+Beszel and, when it is on, Netdata raise alerts for the host: a disk filling, memory running out, a service that failed. Each alert can go to the [notification service](/onprem/components/notifications/) and follows the same rules and recipients as processor events. One place then tells you about both the host and the processors.
 
-## How an alert travels
+## Beszel
+
+[Beszel's alerts](/onprem/observability/beszel/#alerts) go to the notification service wherever that is on. They reach you once your rule files define a recipient called `ops`: two rules for it are shipped.
+
+| Event | When | Severity |
+|---|---|---|
+| `beszel.health.alert.raised` | an alert is raised, a disk reports a bad SMART state, or Beszel itself is away for five minutes | `warning` or `critical` |
+| `beszel.health.alert.cleared` | it is over | `info` |
+
+Each alert is sent once when it is raised and once when it clears. To change or silence one of the rules, write your own with the same `id`. Test the way with `onprem-beszel-alert-test` on the host: it sends one raised and one cleared event. `onprem.observability.beszel.notify = false` stops the sending.
+
+The rest of this page is about Netdata.
+
+## How a Netdata alert travels
 
 | Step | What happens |
 |---|---|
@@ -31,7 +44,7 @@ Which alerts exist, and their thresholds, are Netdata's own built-in rules. [Net
 
 ## Before you start
 
-- A NixOS host with Netdata on, which is the default.
+- A NixOS host. The setting below also turns Netdata on.
 - Notifications set up and tested: [Set up notifications](/onprem/administer/notifications/) creates the recipients this page routes to.
 
 ## Steps

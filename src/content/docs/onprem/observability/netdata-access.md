@@ -4,10 +4,10 @@ nav: "Netdata access"
 description: "Turn on the Netdata dashboard, what its licence allows, and four ways to open it: an SSH tunnel, WireGuard, your tailnet, or Netdata Cloud."
 order: 3
 sources: ["onprem-k3s/nix/modules/observability.nix", "onprem-k3s/nix/modules/wireguard.nix", "onprem-k3s/scripts/netdata-dashboard", "onprem-k3s/justfile"]
-checked: ["onprem-k3s@5c731c1"]
+checked: ["onprem-k3s@38c71a6"]
 updated: "02 Jan 2027"
 ---
-Netdata collects metrics and raises alerts from the first install. Its web dashboard is off until you accept its licence, which is separate from Netdata's own and is not open source.
+[Netdata](/onprem/observability/netdata/) is off by default. This page turns it on with its web dashboard, whose licence is separate from Netdata's own and is not open source. For monitoring pages with no licence to accept, use [Beszel](/onprem/observability/beszel/).
 
 ## Quick start
 
@@ -25,7 +25,7 @@ Commit your host file afterwards if you keep it in version control. To go off-si
 
 | Part | Licence | On your host |
 |---|---|---|
-| Netdata agent: collection, history, alerts, API | GPL-3.0 or later, open source | on by default |
+| Netdata agent: collection, history, alerts, API | GPL-3.0 or later, open source | off until you turn it or its dashboard on |
 | Netdata dashboard: the web pages | [Netdata Cloud UI License v1.0](https://app.netdata.cloud/LICENSE.txt) (NCUL1), not open source | off until you accept it |
 
 Both are Netdata Inc.'s work. Vulnesis does not include the dashboard in onprem-k3s or in its images: your host downloads it when it builds. The licence is between your organization and Netdata Inc.
@@ -46,8 +46,8 @@ This is a summary, not legal advice. Read the [full terms](https://app.netdata.c
 |---|---|
 | The dashboard on the host | [Quick start](#quick-start), or [set it by hand](#set-it-by-hand) |
 | Metrics in a browser without the dashboard on the host | [Netdata Cloud](#netdata-cloud), under Netdata's own terms for that service |
-| Alerts only | leave the dashboard off, and send [host alerts](/onprem/observability/alerts/) to your channels |
-| Metrics in your own tools | leave the dashboard off, and read Netdata's API, such as `/api/v1/allmetrics?format=prometheus`, on the host or through `just netdata` |
+| Netdata's alerts only | leave the dashboard off, turn on `onprem.observability.netdata.notify`, and send [host alerts](/onprem/observability/alerts/) to your channels |
+| Metrics in your own tools | turn on `onprem.observability.netdata.enable`, leave the dashboard off, and read Netdata's API, such as `/api/v1/allmetrics?format=prometheus`, on the host or through `just netdata` |
 | No Netdata | [turn it off](#turn-netdata-off) |
 
 ### Set it by hand
@@ -195,7 +195,7 @@ By Netdata's design, metrics are stored on the host and pass through Netdata Clo
 
 ## Turn Netdata off
 
-Set `onprem.observability.netdata.enable` to false and run `just nixos-switch`.
+Remove what turns it on, or set `onprem.observability.netdata.enable` to false, and run `just nixos-switch`.
 
 ## Related
 

@@ -4,8 +4,8 @@ nav: "Checks"
 description: "What to check on a self-hosted install daily, weekly and after a change, and the first command to run for each symptom."
 order: 5
 sources: ["onprem-k3s/scripts/verify", "onprem-k3s/docs/operator-manual.md"]
-checked: ["onprem-k3s@b211ccd"]
-updated: "24 Dec 2026"
+checked: ["onprem-k3s@38c71a6"]
+updated: "02 Jan 2027"
 ---
 A healthy install needs little attention. These checks catch the few things that go wrong slowly: a disk filling, a source that stopped answering, a certificate that did not renew.
 
@@ -15,14 +15,14 @@ A healthy install needs little attention. These checks catch the few things that
 |---|---|---|
 | Daily | `just proc status` | recent successes; no task failing on every run |
 | Daily | [Netdata](/onprem/observability/netdata/): active alerts | none critical, and no warning outside a heavy load |
-| Weekly | Netdata: data disk space, and its trend | room for months of growth; a full database is about 1.2 TB and grows |
+| Weekly | Beszel: data disk space, and its trend | room for months of growth; a full database is about 1.2 TB and grows |
 | Weekly | `just verify` | every layer passes |
 | After `just nixos-switch` or `just up` | `just nixos-status`, then `just verify` | every stack part finished; every layer passes |
 | After a network or DNS change | `just dns --check`, `just verify-from-here`, then `/health` on the API name from outside | every record `OK`; ports 80 and 443 answer; 200 |
 | After adding a credential | `just secrets-sync`, `just proc apply`, then `just proc status` | the task is no longer `suspended: needs KEY` |
 | After `just db migrate` or a VDB API update | `vulnesis scan` in a project, then `GET /v2/packages/org?q=PACKAGE` for a package new to the organization ([scan saved](/onprem/install/7-go-live/#check-that-a-scan-is-saved)) | the package is listed once the save finishes |
 
-With the [notification service](/onprem/administer/notifications/) enabled and a rule for failed runs, a failure reaches you as it happens, which replaces the daily look at `just proc status`. [Host alerts](/onprem/observability/alerts/) does the same for the Netdata alerts.
+With the [notification service](/onprem/administer/notifications/) enabled and a rule for failed runs, a failure reaches you as it happens, which replaces the daily look at `just proc status`. [Host alerts](/onprem/observability/alerts/) does the same for the alerts of Beszel and Netdata.
 
 ## What `just verify` proves
 
@@ -54,8 +54,8 @@ A failed processor Job is kept for 7 days, or until three newer failures of the 
 | A processor ends with a statement timeout | Netdata, data disk latency | slow storage: raise `onprem.processors.writeStatementTimeout` / `PROCESSORS_WRITE_STATEMENT_TIMEOUT` |
 | summary-processor ends with "context deadline exceeded" on some statistics | Netdata, data disk latency | slow storage: set `onprem.processors.queryTimeoutScale` / `PROCESSORS_QUERY_TIMEOUT_SCALE`, for example to 4 |
 | Processor runs wait a long time to start | Headlamp, Events in `vdb-proc` | the processor budget, a quota, is full and refuses new runs: raise `onprem.processors.memory` / `PROCESSORS_MEMORY` if the host has room |
-| Pods are killed or evicted | Netdata, memory | the host is short of memory; see [Hardware](/onprem/get-started/hardware/#how-the-memory-divides) |
-| Postgres stops accepting writes | Netdata, data disk space | the data disk is full |
+| Pods are killed or evicted | Beszel, memory | the host is short of memory; see [Hardware](/onprem/get-started/hardware/#how-the-memory-divides) |
+| Postgres stops accepting writes | Beszel, data disk space | the data disk is full |
 | `just nixos-switch` fails | `just nixos-status` | the log names the option or the stack part; `just up` with the part name runs it again |
 | `ssh` reports a changed host key after a reinstall | the host's console | expected: compare the fingerprint, then remove the old key from your known hosts |
 
