@@ -1,10 +1,40 @@
 {
   "schemaVersion": 1,
   "channels": {
-    "1.0": "1.0.0",
-    "latest": "1.0.0"
+    "1.1": "1.1.0",
+    "latest": "1.1.0"
   },
   "releases": [
+    {
+      "version": "1.1.0",
+      "date": "2027-01-02",
+      "vdbApi": {
+        "commit": "0f8ad56908cde8bfe20f630db6a998462e9b4cab",
+        "digest": "sha256:c679323f1842a45334daea1c252dde1991c8e2f42c8b6c3145a2edc5ac1955fe"
+      },
+      "notify": {
+        "commit": "223cc687d1c14ae4858b55f66376f2216bcfcd23",
+        "digest": "sha256:29d808e52953196a54030b4601eac09a31324337b8fec366415361d9cec585c7"
+      },
+      "vdbFirewall": {
+        "commit": "08b2e8d4da09413dd9a06a2c5d4cc0c96cde0149",
+        "digest": "sha256:917b8c935c9e41a8587923202deaaf39fb1d6261af363291edb8355b35f3d9b7"
+      },
+      "vdbAiFirewall": {
+        "commit": "42cd6e6ef1ceb5e657411cfa5aabbf0a32d4b57a",
+        "digest": "sha256:2447f1c134fda2f622ef4b7127b81fbe4f22dc809f89ee1f03961ab476b288ad"
+      },
+      "smartAccessBroker": {
+        "commit": "ce92756338372a80b8244116e85706ef485b7ef4",
+        "digest": "sha256:daf8ba9c65ee771dbda25e617279a094930b470ff01ff29446957c44f686bb06"
+      },
+      "processors": {
+        "commit": "4dd32ad8d2a2cb8a61eb76fdf7eb197a5e58acc5",
+        "sha256": "a8df82d14aabd7a0281e60c31562214842a6938c5f4e82af19b7ef9873778914",
+        "images": 164
+      },
+      "onpremK3sCommit": "2ca6f837b4c066f56d71b13856f901cc02b85756"
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-29",
