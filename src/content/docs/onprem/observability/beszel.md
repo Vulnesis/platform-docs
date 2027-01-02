@@ -4,7 +4,7 @@ nav: "Beszel"
 description: "The monitoring pages of a self-hosted host: what Beszel shows, the ways to open it, its first alerts and checks, what it cannot show, and its settings."
 order: 1.5
 sources: ["onprem-k3s/nix/modules/beszel.nix", "onprem-k3s/beszel-bridge", "onprem-k3s/docs/operator-manual.md"]
-checked: ["onprem-k3s@38c71a6"]
+checked: ["onprem-k3s@1f6532a"]
 updated: "02 Jan 2027"
 ---
 [Beszel](https://beszel.dev) runs on every NixOS host from the first install. It is open source (MIT), keeps its history on the host and sends nothing elsewhere.
@@ -37,7 +37,7 @@ It applies at the next `just nixos-switch`, with and without the Access Broker. 
 | Disks | space and I/O of `/`, the data disk, the fast disk and those you add; SMART state of each drive |
 | Services | every systemd service and timer, with its state, CPU and memory |
 | Containers | everything k3s runs, grouped by namespace, under the name of its Deployment, StatefulSet or CronJob, with CPU, memory, network and logs. Crash loops and the newest failed job show too |
-| Checks | the database, object store, cluster DNS, pods, processors, certificates, backups, and each service that is installed |
+| Checks | the database, object store, cluster DNS, pods, cluster volumes, processors, certificates, backups, and each service that is installed |
 
 ## What it does not show
 
@@ -62,6 +62,8 @@ It applies at the next `just nixos-switch`, with and without the Access Broker. 
 | Certificate | 7 days or less left |
 
 Change them with the bell beside the host. Your changes stay: a switch adds the host, its checks and, once, these alerts, and later changes only the checks it made itself.
+
+The volumes check is newer than version 1.1.0. It fails when the disk behind a volume of the cluster is 85% full, also when Postgres has a disk of its own. Garage keeps its data in folders instead: when they are on a disk of their own, add it to `extraFilesystems`, and the disk alert covers it.
 
 Alerts go to the [notification service](/onprem/observability/alerts/) wherever that is on.
 
