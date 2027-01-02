@@ -90,7 +90,7 @@ An edit reaches a connected sensor within seconds, and every sensor within about
 
 ## Self-update
 
-An enrolled sensor keeps itself on the latest CLI release with nobody at the host. The guard that runs every minute as root checks `github.com/Vulnetix/cli/releases/latest` at most every 6 hours. When there is a newer tag it:
+An enrolled sensor keeps itself on the latest CLI release with nobody at the host. The guard that runs every minute as root checks `github.com/Vulnesis/cli/releases/latest` at most every 6 hours. When there is a newer tag it:
 
 1. downloads that release's `vulnesis-sensor` binary for the host's architecture and checks its SHA-256 against the release's `checksums.txt` (a mismatch stops the update); when the build pins a release signing key, `checksums.txt` must also carry a valid signature (`checksums.txt.sig`), or the update is refused,
 2. runs the new binary with `--version`, then with `selfcheck` (it must accept the installed credential and profile), before swapping it in,
