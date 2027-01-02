@@ -99,6 +99,14 @@ With `use`, several of these go into one request, for services that want two key
 
 **Be careful with `body`.** An agent could save the key as text at the service, and read it there. Switch it on only where a service needs it, and close every path that stores text.
 
+### Try a key
+
+Under **Ways to use a key**, choose the way and the key, write an address, and choose **Send this as a test**. It sends a real request to the service, as you, with every check that an agent's request gets, and shows the answer. Only `GET` and `HEAD` are possible, and not for a key in the body. Your own authorisations decide, so a test can be refused. The log marks it as a test, and it counts for nobody.
+
+### Open a WebSocket
+
+Open it at `/v1/raw` with the same headers, and `https` in `Shield-Url`. It counts as changing something, so the key and the authorisation have to allow `POST` too, and an agent that may only read cannot open one. It ends after an hour at the latest, and the agent opens a new one. The key is taken out of each message that the service sends. One that the service cuts into two messages is not found.
+
 ## Read the answer
 
 The header `Shield-Result` says who answered:
@@ -163,7 +171,7 @@ spec:
 
 - **A service can give the key away in another form.** We find the key in the forms above. One that is reversed or encrypted before it is repeated is not found. That is why the place and the way come first: allow only hosts that you trust with the key.
 - **The agent can still do what you allow.** It cannot take the key with it, but it can use it. Allow only what it needs.
-- Client certificates, HTTP Digest, WebSocket and the `Range` header do not work.
+- Client certificates, HTTP Digest and the `Range` header do not work.
 - What is not `https` does not work, such as databases, SSH and mail.
 - A refresh token that the service replaces at each use does not work, because the new one is not saved.
 

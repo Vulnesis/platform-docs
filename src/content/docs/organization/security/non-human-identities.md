@@ -63,6 +63,16 @@ Choose **Allow** on its page, or answer its request under **Requests**. One form
 
 A blocked caller on its own gets a `403` in JSON with a reference, and asks by that at most once a day for an app.
 
+### Block one for good
+
+Open it and choose **Block for good**. Every app refuses it from then on, and so does every key that agents can use that day, whatever else lets it in. When it acts for people, they keep their own access.
+
+This makes two authorisations that deny, one for apps and one for keys. Their names begin with `blocked-`. To let it in again, remove both under **Authorisations**. The one for keys names the keys that exist that day, so a key you add later needs its own look.
+
+### Hand one over
+
+Whoever answers for an agent can give that to another member: under **My apps**, choose **Hand over** and write their email address. They get a message. What the agent may do stays the same.
+
 ### Needs attention
 
 This page groups what is waiting by what to do about it:

@@ -224,6 +224,10 @@ What an approval for good does depends on who manages the authorisations:
 | managed as code, with [Drift protection](/platform-iac/guides/drift-protection/) on | No authorisation is written. You get the snippet to add to your code, and the request closes when that code is applied |
 | managed as code, with Drift protection off | The same snippet. You can also apply it at once, and it then shows as drift |
 
+## Look at a time, or take the log with you
+
+Under **Logs**, choose the last hour, day, 7 days or 30 days, or two times of your own. **Download** gives what the filters show as a file: CSV for a spreadsheet, or JSON lines, which hold each record as it was written, with its number and hash. One file has at most 100,000 records, and the page says when there are more.
+
 ## Check that nobody changed the log
 
 Each log record holds a hash of the one before it, so a record that was changed or taken out breaks the chain. Under **Logs**, an owner, admin or developer can choose **Check the log**. It reads every record that is stored, and says how many are as they were written, or names the first one that is not.
