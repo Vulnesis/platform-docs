@@ -21,10 +21,11 @@ One secret in the tenant's vault: an AI provider key, an environment variable fo
 | Token and role | An owner, or a person or service account with the developer role, or an Authentik access token for either. As code a developer grants up to developer and cannot change or remove an owner; in the console only an owner manages this kind. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Secret fields | `spec.value`: read on the client from `valueFrom`, sent once, never exported or shown in a plan |
 | Terraform resource | [`vulnesis_vault_entry`](/platform-iac/terraform/resources/#vulnesis_vault_entry), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
-| CLI | Not yet. The latest CLI, v0.18.0, embeds `config-schemas` v1.24.0, which has no `VaultEntry`, so `vulnesis config` refuses the document as an unknown kind before sending it. Use the config API, or Terraform where the kind has a resource, until a CLI release embeds it. |
+| CLI | [`vulnesis config apply`](/platform-iac/cli/apply/), CLI v0.0.1 and later. |
 | Pinned schema | [`v1.26.0/VaultEntry.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.26.0/VaultEntry.schema.json) |
 | Newest schema | [`latest/VaultEntry.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/VaultEntry.schema.json) |
-| First released in | [`v1.26.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.26.0) |
+| First released in | [`v1.5.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.5.0) |
+| Print the built-in copy | `vulnesis config schema VaultEntry` |
 
 ## Minimal
 
@@ -57,7 +58,7 @@ resource "vulnesis_vault_entry" "npm_token" {
 
 Every field that has a schema default, set to that default: [`terraform/vault_entry.tf`](https://github.com/Vulnesis/platform-iac-examples/blob/main/terraform/vault_entry.tf) and [`yaml/VaultEntry.yaml`](https://github.com/Vulnesis/platform-iac-examples/blob/main/yaml/VaultEntry.yaml) in [Vulnesis/platform-iac-examples](https://github.com/Vulnesis/platform-iac-examples).
 
-**CLI** (needs a CLI that embeds this kind; see [Applying this kind](#applying-this-kind))
+**CLI** (applies it)
 
 ```bash
 export VULNESIS_ORG_ID=...    # the organization UUID
@@ -423,7 +424,7 @@ resource "vulnesis_vault_entry" "every_way" {
 
 Every field that has a schema default, set to that default: [`terraform/vault_entry.tf`](https://github.com/Vulnesis/platform-iac-examples/blob/main/terraform/vault_entry.tf) and [`yaml/VaultEntry.yaml`](https://github.com/Vulnesis/platform-iac-examples/blob/main/yaml/VaultEntry.yaml) in [Vulnesis/platform-iac-examples](https://github.com/Vulnesis/platform-iac-examples).
 
-**CLI** (needs a CLI that embeds this kind; see [Applying this kind](#applying-this-kind))
+**CLI** (applies it)
 
 ```bash
 export VULNESIS_ORG_ID=...    # the organization UUID
@@ -650,7 +651,7 @@ Conditions the schema enforces beyond each field's own type. `vulnesis config va
 
 ## Applying this kind
 
-- **Command.** Not yet. The latest CLI, v0.18.0, embeds `config-schemas` v1.24.0, which has no `VaultEntry`, so `vulnesis config` refuses the document as an unknown kind before sending it. Use the config API, or Terraform where the kind has a resource, until a CLI release embeds it. Plan first with [`vulnesis config plan`](/platform-iac/cli/plan/): it shows each object as create, update, delete or no change, with a `planHash` that apply then holds to. Apply writes in one transaction, except for the second phase below.
+- **Command.** `vulnesis config apply -f <file>`; the CLI line above says from which release. Plan first with [`vulnesis config plan`](/platform-iac/cli/plan/): it shows each object as create, update, delete or no change, with a `planHash` that apply then holds to. Apply writes in one transaction, except for the second phase below.
 - **Manager.** Each object records the manager that applied it (`terraform`, `console` or `gitops:<repo>`). `--prune` deletes only objects its own manager owns. See [The manager](/platform-iac/cli/plan/#the-manager) and the [config engine](/platform-iac/reference/engine/).
 - **Second phase.** This kind is not written inside the apply transaction. The other kinds apply and commit first, then each VaultEntry is written on its own, in the tenant vault. One that fails reports `status.phase: Failed` and a `message`, and nothing is recorded for it. The others stay applied and the apply answers 207. Plan again to see what is left. A single `PUT` from the Terraform provider answers 502 `external_failed` instead.
 - **Status.** A failed second-phase write reports phase `Failed` and the entry owns nothing. The phases the engine reports are explained under [status phases](/platform-iac/reference/engine/#status-phases).
@@ -680,4 +681,4 @@ A secret is two arguments, never stored in the plan or the state: `value_wo` (wr
 
 Install, authentication and how state is read: [Terraform and OpenTofu](/platform-iac/terraform/).
 
-Check a file in an editor with the [schema comment](/platform-iac/schemas/editors/) on its first line, or with the engine's `POST /config/validate`. The latest CLI does not know this kind offline.
+Check a file with `vulnesis config validate -f <file>`. See [Validate documents](/platform-iac/cli/validate/). In an editor, start the file with the [schema comment](/platform-iac/schemas/editors/).

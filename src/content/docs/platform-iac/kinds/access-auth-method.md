@@ -21,10 +21,11 @@ One way for callers of the Access Broker to prove who they are. A proof is worth
 | Token and role | An owner, or a service account with the developer role (its ApiKey), or an Authentik access token for either. A member is refused with HTTP 403. See [Credentials for automation](/platform-iac/reference/config-api/#credentials-for-automation). |
 | Applied after | [`VaultEntry`](/platform-iac/kinds/vault-entry/) (deleted before them) |
 | Terraform resource | [`vulnesis_access_auth_method`](/platform-iac/terraform/resources/#vulnesis_access_auth_method), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
-| CLI | Not yet. The latest CLI, v0.18.0, embeds `config-schemas` v1.24.0, which has no `AccessAuthMethod`, so `vulnesis config` refuses the document as an unknown kind before sending it. Use the config API, or Terraform where the kind has a resource, until a CLI release embeds it. |
+| CLI | [`vulnesis config apply`](/platform-iac/cli/apply/), CLI v0.17.0 and later. |
 | Pinned schema | [`v1.26.0/AccessAuthMethod.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.26.0/AccessAuthMethod.schema.json) |
 | Newest schema | [`latest/AccessAuthMethod.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/AccessAuthMethod.schema.json) |
-| First released in | [`v1.26.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.26.0) |
+| First released in | [`v1.23.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.23.0) |
+| Print the built-in copy | `vulnesis config schema AccessAuthMethod` |
 
 ## Minimal
 
@@ -54,7 +55,7 @@ resource "vulnesis_access_auth_method" "vulnesis" {
 
 Every field that has a schema default, set to that default: [`terraform/access_auth_method.tf`](https://github.com/Vulnesis/platform-iac-examples/blob/main/terraform/access_auth_method.tf) and [`yaml/AccessAuthMethod.yaml`](https://github.com/Vulnesis/platform-iac-examples/blob/main/yaml/AccessAuthMethod.yaml) in [Vulnesis/platform-iac-examples](https://github.com/Vulnesis/platform-iac-examples).
 
-**CLI** (needs a CLI that embeds this kind; see [Applying this kind](#applying-this-kind))
+**CLI** (applies it)
 
 ```bash
 export VULNESIS_ORG_ID=...    # the organization UUID
@@ -310,7 +311,7 @@ resource "vulnesis_access_auth_method" "signed_agents" {
 
 Every field that has a schema default, set to that default: [`terraform/access_auth_method.tf`](https://github.com/Vulnesis/platform-iac-examples/blob/main/terraform/access_auth_method.tf) and [`yaml/AccessAuthMethod.yaml`](https://github.com/Vulnesis/platform-iac-examples/blob/main/yaml/AccessAuthMethod.yaml) in [Vulnesis/platform-iac-examples](https://github.com/Vulnesis/platform-iac-examples).
 
-**CLI** (needs a CLI that embeds this kind; see [Applying this kind](#applying-this-kind))
+**CLI** (applies it)
 
 ```bash
 export VULNESIS_ORG_ID=...    # the organization UUID
@@ -504,7 +505,7 @@ Conditions the schema enforces beyond each field's own type. `vulnesis config va
 
 ## Applying this kind
 
-- **Command.** Not yet. The latest CLI, v0.18.0, embeds `config-schemas` v1.24.0, which has no `AccessAuthMethod`, so `vulnesis config` refuses the document as an unknown kind before sending it. Use the config API, or Terraform where the kind has a resource, until a CLI release embeds it. Plan first with [`vulnesis config plan`](/platform-iac/cli/plan/): it shows each object as create, update, delete or no change, with a `planHash` that apply then holds to. Apply writes in one transaction.
+- **Command.** `vulnesis config apply -f <file>`; the CLI line above says from which release. Plan first with [`vulnesis config plan`](/platform-iac/cli/plan/): it shows each object as create, update, delete or no change, with a `planHash` that apply then holds to. Apply writes in one transaction.
 - **Manager.** Each object records the manager that applied it (`terraform`, `console` or `gitops:<repo>`). `--prune` deletes only objects its own manager owns. See [The manager](/platform-iac/cli/plan/#the-manager) and the [config engine](/platform-iac/reference/engine/).
 - **Order.** Applied after [`VaultEntry`](/platform-iac/kinds/vault-entry/), so a document that refers to one by `metadata.name` can be in the same apply. Deleted before them.
 - **Status.** Applied, Unchanged or Deleted, with no other status fields. The phases the engine reports are explained under [status phases](/platform-iac/reference/engine/#status-phases).
@@ -548,4 +549,4 @@ spec:
   type: none
 ```
 
-Check a file in an editor with the [schema comment](/platform-iac/schemas/editors/) on its first line, or with the engine's `POST /config/validate`. The latest CLI does not know this kind offline.
+Check a file with `vulnesis config validate -f <file>`. See [Validate documents](/platform-iac/cli/validate/). In an editor, start the file with the [schema comment](/platform-iac/schemas/editors/).

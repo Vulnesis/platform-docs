@@ -24,7 +24,7 @@ One enrolled host: the name and groups that AccessRules use, whose it is, and it
 | CLI | Not yet. The latest CLI, v0.18.0, embeds `config-schemas` v1.24.0, which has no `AccessHost`, so `vulnesis config` refuses the document as an unknown kind before sending it. Use the config API, or Terraform where the kind has a resource, until a CLI release embeds it. |
 | Pinned schema | [`v1.26.0/AccessHost.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.26.0/AccessHost.schema.json) |
 | Newest schema | [`latest/AccessHost.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/AccessHost.schema.json) |
-| First released in | [`v1.26.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.26.0) |
+| First released in | [`v1.25.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.25.0) |
 
 ## Minimal
 

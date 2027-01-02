@@ -22,10 +22,11 @@ Recorded, attributed exceptions to the licence policy: a licence exempted everyw
 | Objects per tenant | one (`metadata.name: default`) |
 | Token and role | None. The server stores nothing for this kind; validating needs no credential. |
 | Terraform resource | None: the server stores nothing for this kind |
-| CLI | [`vulnesis config validate`](/platform-iac/cli/validate/) reads it; `plan` and `apply` note it and send nothing. |
+| CLI | [`vulnesis config validate`](/platform-iac/cli/validate/) reads it (CLI v0.0.1 and later); `plan` and `apply` note it and send nothing. |
 | Pinned schema | [`v1.26.0/LicenseExceptions.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.26.0/LicenseExceptions.schema.json) |
 | Newest schema | [`latest/LicenseExceptions.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/LicenseExceptions.schema.json) |
-| First released in | [`v1.26.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.26.0) |
+| First released in | [`v1.3.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.3.0) |
+| Print the built-in copy | `vulnesis config schema LicenseExceptions` |
 
 ## Minimal
 

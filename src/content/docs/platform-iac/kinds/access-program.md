@@ -23,7 +23,7 @@ A program on enrolled hosts, for AccessRules to name: how the host recognises it
 | CLI | Not yet. The latest CLI, v0.18.0, embeds `config-schemas` v1.24.0, which has no `AccessProgram`, so `vulnesis config` refuses the document as an unknown kind before sending it. Use the config API, or Terraform where the kind has a resource, until a CLI release embeds it. |
 | Pinned schema | [`v1.26.0/AccessProgram.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.26.0/AccessProgram.schema.json) |
 | Newest schema | [`latest/AccessProgram.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/AccessProgram.schema.json) |
-| First released in | [`v1.26.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.26.0) |
+| First released in | [`v1.25.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.25.0) |
 
 ## Minimal
 

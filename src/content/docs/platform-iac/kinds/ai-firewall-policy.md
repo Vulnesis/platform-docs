@@ -24,10 +24,11 @@ The same document is the file `.vulnesis/ai-firewall.yaml`, which `vulnesis ai-f
 | Applied after | [`AiProvider`](/platform-iac/kinds/ai-provider/) (deleted before them) |
 | CEL fields | `spec.guardrails[].when` (`request`): see [CEL rule expressions](/platform-iac/reference/cel/) |
 | Terraform resource | [`vulnesis_ai_firewall_policy`](/platform-iac/terraform/resources/#vulnesis_ai_firewall_policy), imported by name (see [Terraform and OpenTofu](#terraform-and-opentofu)) |
-| CLI | Not yet. The latest CLI, v0.18.0, embeds `config-schemas` v1.24.0, which has no `AiFirewallPolicy`, so `vulnesis config` refuses the document as an unknown kind before sending it. Use the config API, or Terraform where the kind has a resource, until a CLI release embeds it. |
+| CLI | [`vulnesis config apply`](/platform-iac/cli/apply/), CLI v0.0.1 and later. |
 | Pinned schema | [`v1.26.0/AiFirewallPolicy.schema.json`](https://github.com/Vulnesis/config-schemas/releases/download/v1.26.0/AiFirewallPolicy.schema.json) |
 | Newest schema | [`latest/AiFirewallPolicy.schema.json`](https://github.com/Vulnesis/config-schemas/releases/latest/download/AiFirewallPolicy.schema.json) |
-| First released in | [`v1.26.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.26.0) |
+| First released in | [`v1.1.0`](https://github.com/Vulnesis/config-schemas/releases/tag/v1.1.0) |
+| Print the built-in copy | `vulnesis config schema AiFirewallPolicy` |
 
 ## Minimal
 
@@ -54,7 +55,7 @@ resource "vulnesis_ai_firewall_policy" "default" {
 
 Every field that has a schema default, set to that default: [`terraform/ai_firewall_policy.tf`](https://github.com/Vulnesis/platform-iac-examples/blob/main/terraform/ai_firewall_policy.tf) and [`yaml/AiFirewallPolicy.yaml`](https://github.com/Vulnesis/platform-iac-examples/blob/main/yaml/AiFirewallPolicy.yaml) in [Vulnesis/platform-iac-examples](https://github.com/Vulnesis/platform-iac-examples).
 
-**CLI** (needs a CLI that embeds this kind; see [Applying this kind](#applying-this-kind))
+**CLI** (applies it)
 
 ```bash
 export VULNESIS_ORG_ID=...    # the organization UUID
@@ -305,7 +306,7 @@ resource "vulnesis_ai_firewall_policy" "default" {
 
 Every field that has a schema default, set to that default: [`terraform/ai_firewall_policy.tf`](https://github.com/Vulnesis/platform-iac-examples/blob/main/terraform/ai_firewall_policy.tf) and [`yaml/AiFirewallPolicy.yaml`](https://github.com/Vulnesis/platform-iac-examples/blob/main/yaml/AiFirewallPolicy.yaml) in [Vulnesis/platform-iac-examples](https://github.com/Vulnesis/platform-iac-examples).
 
-**CLI** (needs a CLI that embeds this kind; see [Applying this kind](#applying-this-kind))
+**CLI** (applies it)
 
 ```bash
 export VULNESIS_ORG_ID=...    # the organization UUID
@@ -494,7 +495,7 @@ Conditions the schema enforces beyond each field's own type. `vulnesis config va
 
 ## Applying this kind
 
-- **Command.** Not yet. The latest CLI, v0.18.0, embeds `config-schemas` v1.24.0, which has no `AiFirewallPolicy`, so `vulnesis config` refuses the document as an unknown kind before sending it. Use the config API, or Terraform where the kind has a resource, until a CLI release embeds it. Plan first with [`vulnesis config plan`](/platform-iac/cli/plan/): it shows each object as create, update, delete or no change, with a `planHash` that apply then holds to. Apply writes in one transaction.
+- **Command.** `vulnesis config apply -f <file>`; the CLI line above says from which release. Plan first with [`vulnesis config plan`](/platform-iac/cli/plan/): it shows each object as create, update, delete or no change, with a `planHash` that apply then holds to. Apply writes in one transaction.
 - **Manager.** Each object records the manager that applied it (`terraform`, `console` or `gitops:<repo>`). `--prune` deletes only objects its own manager owns. See [The manager](/platform-iac/cli/plan/#the-manager) and the [config engine](/platform-iac/reference/engine/).
 - **Order.** Applied after [`AiProvider`](/platform-iac/kinds/ai-provider/), so a document that refers to one by `metadata.name` can be in the same apply. Deleted before them.
 - **Status.** Applied, Unchanged or Deleted, with no other status fields. The phases the engine reports are explained under [status phases](/platform-iac/reference/engine/#status-phases).
@@ -522,7 +523,7 @@ Both leave guardrails and model entries the document does not mention alone unle
 - **Export.** `export` writes the live policy with the baseline pinned off, so applying an export is a no-op. Provider keys are never exported.
 
 > [!WHY] The file works in both places
-> Since CLI v0.18.0 `vulnesis config validate`, `plan` and `apply` know this kind, and a file is a Platform IaC document by its content, not its folder. `.vulnesis/ai-firewall.yaml` and a document under `.vulnesis/config` are the same thing: define the policy in one of them. `validate` reads the well-known file since v3.164.0. `plan` and `apply` read the well-known file too since CLI v4.0.0 when no `-f` is given, so `config apply --prune` adopts it. `ai-firewall apply` and `export` are aliases of the config engine for this kind since v4.0.0. See [Which files are Platform IaC documents](/platform-iac/cli/validate/#which-files-are-platform-iac-documents).
+> Since CLI v0.0.1 `vulnesis config validate`, `plan` and `apply` know this kind, and a file is a Platform IaC document by its content, not its folder. `.vulnesis/ai-firewall.yaml` and a document under `.vulnesis/config` are the same thing: define the policy in one of them. `validate` reads the well-known file since v3.164.0. `plan` and `apply` read the well-known file too since CLI v4.0.0 when no `-f` is given, so `config apply --prune` adopts it. `ai-firewall apply` and `export` are aliases of the config engine for this kind since v4.0.0. See [Which files are Platform IaC documents](/platform-iac/cli/validate/#which-files-are-platform-iac-documents).
 
 ## Terraform and OpenTofu
 
@@ -625,4 +626,4 @@ spec:
     holdTimeoutAction: deny
 ```
 
-Check a file in an editor with the [schema comment](/platform-iac/schemas/editors/) on its first line, or with the engine's `POST /config/validate`. The latest CLI does not know this kind offline.
+Check a file with `vulnesis config validate -f <file>`. See [Validate documents](/platform-iac/cli/validate/). In an editor, start the file with the [schema comment](/platform-iac/schemas/editors/).
