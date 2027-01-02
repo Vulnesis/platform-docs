@@ -8,7 +8,7 @@ checked: [vdb-site@1a06d67]
 updated: 02 Nov 2026
 ---
 
-The Resolve Platform calls these on the Vulnesis site API, under `https://www.vulnes.is/api/site`. They authenticate with the signed-in Resolve Platform session, not an API key, and every one needs the Pro plan or above. Routes marked *probe* are called by the probe in your account with the API key pair from `vulnetix/vdb-credentials`; you do not call them.
+The Resolve Platform calls these on the Vulnesis site API, under `https://www.vulnes.is/api/site`. They authenticate with the signed-in Resolve Platform session, not an API key, and every one needs the Pro plan or above. Routes marked *probe* are called by the probe in your account with the API key pair from `vulnesis/vdb-credentials`; you do not call them.
 
 ## AWS
 
@@ -23,7 +23,7 @@ The Resolve Platform calls these on the Vulnesis site API, under `https://www.vu
 | `POST` | `/v1/integrations/aws/sso/poll` | `{deviceCode}`: `pending`, `slow_down` or `authorized` |
 | `GET` | `/v1/integrations/aws/sso/accounts` | Accounts the Identity Center session can reach |
 | `GET` | `/v1/integrations/aws/sso/accounts/{accountId}/roles` | Permission sets in one account |
-| `GET`, `POST`, `DELETE` | `/v1/integrations/aws/sso/accounts/{accountId}/deploy-role` | The `VulnetixCloudscanDeploy` role |
+| `GET`, `POST`, `DELETE` | `/v1/integrations/aws/sso/accounts/{accountId}/deploy-role` | The `VulnesisCloudscanDeploy` role |
 | `POST` | `/v1/integrations/aws/connect` | `{accountId, accountName, roleName}`: choose the account and permission set |
 | `GET`, `POST` | `/v1/integrations/aws/accounts` | Connected accounts; add many |
 | `PATCH` | `/v1/integrations/aws/accounts/{accountId}` | Enable, disable or redeploy one |

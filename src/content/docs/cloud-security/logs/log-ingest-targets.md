@@ -17,8 +17,8 @@ Two Vulnesis products touch your cloud logs, and they handle them differently:
 
 | Log | Where it lives | Who reads it | Used for |
 |---|---|---|---|
-| CloudTrail management events | Trail `vulnetix-management-events`, bucket `vulnetix-cloudtrail-<your-account-id>`, in your account | The probe, through `vulnetix-reporter-logdata` | Verification, and seeding the resource ledger from history (30 days by default, at most 90) |
-| CloudTrail write events | EventBridge rule `vulnetix-cloudtrail-to-reporter` to queue `vulnetix-security-reporter` | The probe | The resource ledger: which repository or CI session created a resource, and an independent record of resources a sweep failed to enumerate |
+| CloudTrail management events | Trail `vulnesis-management-events`, bucket `vulnesis-cloudtrail-<your-account-id>`, in your account | The probe, through `vulnesis-reporter-logdata` | Verification, and seeding the resource ledger from history (30 days by default, at most 90) |
+| CloudTrail write events | EventBridge rule `vulnesis-cloudtrail-to-reporter` to queue `vulnesis-security-reporter` | The probe | The resource ledger: which repository or CI session created a resource, and an independent record of resources a sweep failed to enumerate |
 | Route 53 Resolver query logs | CloudWatch Logs, in your account | The probe, with the `network-logs` source | Matching names against indicators, last 24 hours |
 | VPC flow logs | CloudWatch Logs, in your account | The probe, with the `network-logs` source | Matching addresses against indicators, last 24 hours |
 
@@ -36,6 +36,6 @@ All push targets are on `https://ingest.vulnes.is`. Each needs a Guardian ingest
 | Cloudflare Logpush | `POST /v1/ingest/cloudflare/<dataset>` | `Authorization: Bearer <token>` | Logpush gzip ndjson |
 | Your own events, and the runtime sensor | `POST /v1/ingest/events` | `Authorization: Bearer <token>` | `{"source": "...", "events": [{"table": "...", "row": {...}}]}`, at most 5,000 events |
 
-The AWS routes are what the Guardian delivery CloudFormation stack (`vulnetix-siem`) wires up; deploy it per region from the Guardian Sources page. Its CloudTrail stream carries management write events only while a trail logs them, and the cloud security trail `vulnetix-management-events` does. Details: [Guardian AWS log shipping](/siem/sources/aws/), [Cloudflare](/siem/sources/cloudflare/), [Events API](/siem/sources/events/). The runtime sensor forwards to the events route: [Vulnesis sensor](/virtual-patching/runtime/sensor/).
+The AWS routes are what the Guardian delivery CloudFormation stack (`vulnetix-siem`) wires up; deploy it per region from the Guardian Sources page. Its CloudTrail stream carries management write events only while a trail logs them, and the cloud security trail `vulnesis-management-events` does. Details: [Guardian AWS log shipping](/siem/sources/aws/), [Cloudflare](/siem/sources/cloudflare/), [Events API](/siem/sources/events/). The runtime sensor forwards to the events route: [Vulnesis sensor](/virtual-patching/runtime/sensor/).
 
 Guardian needs the Business plan with a Guardian ingest pack. Cloud security needs Pro. The two are independent: you can run either without the other.

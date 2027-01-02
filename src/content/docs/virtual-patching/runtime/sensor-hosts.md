@@ -79,7 +79,7 @@ Write `/etc/vulnesis-sensor.env` and run `install.sh` from a bootstrap action, o
 | `FeedUrl` | required |
 | `FeedKey` | required |
 | `Mode` | `monitor` |
-| `CredentialsSecret` | `vulnetix/vdb-credentials`, a secret holding `{"orgId": "…", "secret": "…"}` (the org secret, not the HMAC; the document derives the key) |
+| `CredentialsSecret` | `vulnesis/vdb-credentials`, a secret holding `{"orgId": "…", "secret": "…"}` (the org secret, not the HMAC; the document derives the key) |
 | `Listen`, `Upstream` | empty |
 
 ```bash

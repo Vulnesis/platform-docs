@@ -1,6 +1,6 @@
 ---
 title: Connect with IAM Identity Center
-description: Connect AWS accounts through IAM Identity Center with the device authorization flow, the permission set picker and the VulnetixCloudscanDeploy role.
+description: Connect AWS accounts through IAM Identity Center with the device authorization flow, the permission set picker and the VulnesisCloudscanDeploy role.
 order: 10
 nav: IAM Identity Center
 sources: [vdb-site/api/internal/handler/integrations_aws_sso.go, vdb-site/api/internal/handler/integrations_aws_deployrole.go, vdb-site/api/internal/handler/integrations_aws_accounts.go, vdb-site/api/internal/handler/integrations_aws_accounts_provision.go, vdb-site/api/main.go, saas/prisma/models/vdb-api.prisma]
@@ -8,15 +8,15 @@ checked: [vdb-site@1a06d67, saas@50cedf37]
 updated: 02 Nov 2026
 ---
 
-IAM Identity Center is the recommended connector. Vulnesis never stores a long-lived AWS credential for it: it holds the short-lived access portal token from your sign-in and, after the bootstrap stack exists, assumes the `VulnetixSecurityAuditor` role for every later operation. Every call Vulnesis makes in your account appears in your CloudTrail with the role session name `vulnetix-resolve`.
+IAM Identity Center is the recommended connector. Vulnesis never stores a long-lived AWS credential for it: it holds the short-lived access portal token from your sign-in and, after the bootstrap stack exists, assumes the `VulnesisSecurityAuditor` role for every later operation. Every call Vulnesis makes in your account appears in your CloudTrail with the role session name `vulnesis-resolve`.
 
-To deploy the bootstrap stack with Terraform or OpenTofu instead, use the [`aws-onboarding`](/platform-iac/terraform/modules/#aws-onboarding) module. It creates the same `vulnetix-security-bootstrap` stack the Resolve Platform deploys. You then give the account id and the module's `auditor_role_arn` output to the AWS integration in the Resolve Platform, which deploys the pipeline stack.
+To deploy the bootstrap stack with Terraform or OpenTofu instead, use the [`aws-onboarding`](/platform-iac/terraform/modules/#aws-onboarding) module. It creates the same `vulnesis-security-bootstrap` stack the Resolve Platform deploys. You then give the account id and the module's `auditor_role_arn` output to the AWS integration in the Resolve Platform, which deploys the pipeline stack.
 
 ## Device authorization
 
-The flow is the OAuth device authorization grant (RFC 8628). Your browser never redirects back to Vulnetix.
+The flow is the OAuth device authorization grant (RFC 8628). Your browser never redirects back to Vulnesis.
 
-1. Vulnesis registers an OIDC client named `vulnetix-resolve` against your access portal and starts device authorization.
+1. Vulnesis registers an OIDC client named `vulnesis-resolve` against your access portal and starts device authorization.
 2. You approve the user code on AWS's own page.
 3. The Resolve Platform polls. Each poll answers `pending`, `slow_down` or `authorized`; an expired code answers `410` and you start again.
 
@@ -31,7 +31,7 @@ The region is also where the two stacks and the probe are deployed. The trail it
 
 ## Account and permission set
 
-After approval the drawer lists every account and permission set your sign-in can reach. The permission set you pick is the identity the **bootstrap** stack is deployed with, so it must be able to create the resources on [What Vulnesis deploys](/cloud-security/aws/what-gets-deployed/). Everything after bootstrap runs as `VulnetixSecurityAuditor`, not as your permission set.
+After approval the drawer lists every account and permission set your sign-in can reach. The permission set you pick is the identity the **bootstrap** stack is deployed with, so it must be able to create the resources on [What Vulnesis deploys](/cloud-security/aws/what-gets-deployed/). Everything after bootstrap runs as `VulnesisSecurityAuditor`, not as your permission set.
 
 ## When no permission set can deploy
 
@@ -40,16 +40,16 @@ The access portal token can list accounts and permission sets and mint credentia
 | Situation | What you can do |
 |---|---|
 | No permission set is assigned to you in the account | Nothing from the drawer. Get a permission set assigned, or use the [access key connector](/cloud-security/aws/connect-access-key/). |
-| Only read-only sets, but one of them can write IAM | Press **Create deploy role**. Vulnesis creates `VulnetixCloudscanDeploy` with that set's credentials and adopts it for every later deploy. |
+| Only read-only sets, but one of them can write IAM | Press **Create deploy role**. Vulnesis creates `VulnesisCloudscanDeploy` with that set's credentials and adopts it for every later deploy. |
 
-`VulnetixCloudscanDeploy`:
+`VulnesisCloudscanDeploy`:
 
-- carries one inline policy, also named `VulnetixCloudscanDeploy`, which is the same generated deploy policy the access key connector asks for (see [Permissions](/cloud-security/aws/permissions/#the-deploy-policy));
+- carries one inline policy, also named `VulnesisCloudscanDeploy`, which is the same generated deploy policy the access key connector asks for (see [Permissions](/cloud-security/aws/permissions/#the-deploy-policy));
 - trusts the permission set you used to create it. If Vulnesis cannot read that permission set's exact role ARN, the role trusts the account instead, and the drawer says so: anyone in the account already allowed to call `sts:AssumeRole` could then adopt it;
 - is tagged `ManagedBy=Vulnesis`. A role with the same name and no such tag is never modified;
 - is checked on each open: the drawer reports a role that is missing, no longer trusts you, or carries an out-of-date policy.
 
-You can also create the role yourself (Terraform, the IAM console) with that name, the deploy policy and a trust policy naming your identity. Vulnesis treats any role named `VulnetixCloudscanDeploy` the same way.
+You can also create the role yourself (Terraform, the IAM console) with that name, the deploy policy and a trust policy naming your identity. Vulnesis treats any role named `VulnesisCloudscanDeploy` the same way.
 
 API: `GET`, `POST`, `DELETE /v1/integrations/aws/sso/accounts/{accountId}/deploy-role`.
 
