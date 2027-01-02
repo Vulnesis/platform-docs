@@ -33,7 +33,7 @@ Vulnesis mints a token from Wiz's global auth endpoint and then runs a one-row i
 | `tenantDatacenter` | In the clear; shown in the Resolve Platform |
 | `clientSecret` | In the Vulnesis secrets vault. Never returned to the Resolve Platform and never sent to the probe. |
 
-Connecting sets the pipeline stack's `WizVerification` parameter to `true` on the next deploy, which attaches `vulnetix-reporter-wiz` (ECR image metadata and SSM inventory reads) to the probe's role. Disconnecting Wiz removes it again on the next deploy.
+Connecting sets the pipeline stack's `WizVerification` parameter to `true` on the next deploy, which attaches `vulnesis-reporter-wiz` (ECR image metadata and SSM inventory reads) to the probe's role. Disconnecting Wiz removes it again on the next deploy.
 
 | Status | Meaning |
 |---|---|

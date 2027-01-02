@@ -213,7 +213,7 @@ metadata:
   name: sandpit
 spec:
   accountId: "210987654321"
-  roleName: VulnetixCloudscanDeploy
+  roleName: VulnesisCloudscanDeploy
   enabled: false
 ```
 
